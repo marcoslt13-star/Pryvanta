@@ -1,4 +1,4 @@
-/* Monize documentation pages (website/docs/) -- loaded after styles.css, whose
+/* Pryvanta documentation pages (website/docs/) -- loaded after styles.css, whose
    colour tokens, header, buttons and theme switch it reuses. Handwritten, no
    build step. Everything here is scoped under body.docs so the marketing page
    is untouched. */

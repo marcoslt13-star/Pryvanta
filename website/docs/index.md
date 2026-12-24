@@ -1,12 +1,12 @@
-# Monize Documentation
+# Pryvanta Documentation
 
-Welcome to the Monize documentation -- your guide to managing personal finances with Monize, a modern replacement for Microsoft Money.
+Welcome to the Pryvanta documentation -- your guide to managing personal finances with Pryvanta, a modern replacement for Microsoft Money.
 
 ---
 
-## What is Monize?
+## What is Pryvanta?
 
-Monize is a self-hosted, web-based personal finance management application. It provides a full suite of tools for tracking your income, expenses, investments, and net worth -- all from a modern, responsive web interface that works as well on a phone as on a desktop, in the language and number format you prefer.
+Pryvanta is a self-hosted, web-based personal finance management application. It provides a full suite of tools for tracking your income, expenses, investments, and net worth -- all from a modern, responsive web interface that works as well on a phone as on a desktop, in the language and number format you prefer.
 
 ### Key Features
 
@@ -28,7 +28,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Microsoft Money Full-File Import** -- Read a `.mny` file directly: accounts, transactions, transfers, splits, investments, price history, exchange rates and scheduled bills, with every balance reconciled against the file afterwards. See [Importing from Microsoft Money](importing-from-microsoft-money.md)
 - **KMyMoney Full-File Import** -- Read a `.kmy` or `.xml` file directly: accounts, the full category tree, transactions, transfers, splits, investments, price history, exchange rates and scheduled transactions, with every balance and holding reconciled against figures computed from the file. See [Importing from KMyMoney](importing-from-kmymoney.md)
 - **Quicken Migration** -- Bring your history across from Quicken through QIF. See [Importing from Quicken](importing-from-quicken.md)
-- **Share Into Monize** -- Send files from your phone's or computer's share menu straight to a new transaction, the import wizard or the AI Assistant
+- **Share Into Pryvanta** -- Send files from your phone's or computer's share menu straight to a new transaction, the import wizard or the AI Assistant
 
 **Planning and analysis**
 
@@ -71,8 +71,8 @@ Monize is a self-hosted, web-based personal finance management application. It p
 
 | I want to... | Go to... |
 |--------------|----------|
-| Set up Monize for the first time | [Getting Started](getting-started.md) |
-| Install Monize on my phone or desktop as an app | [Getting Started](getting-started.md#installing-as-a-progressive-web-app) |
+| Set up Pryvanta for the first time | [Getting Started](getting-started.md) |
+| Install Pryvanta on my phone or desktop as an app | [Getting Started](getting-started.md#installing-as-a-progressive-web-app) |
 | Import transactions from my bank | [Importing Transactions](importing-transactions.md) |
 | Migrate from Quicken | [Importing from Quicken](importing-from-quicken.md) |
 | Migrate from Microsoft Money | [Importing from Microsoft Money](importing-from-microsoft-money.md) |
@@ -95,7 +95,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | Hold accounts in more than one currency | [Currency Management](currency-management.md) |
 | Ask AI about my finances | [AI](ai.md) |
 | Get spending insights | [AI](ai.md) |
-| Connect Claude Desktop to Monize | [AI](ai.md) |
+| Connect Claude Desktop to Pryvanta | [AI](ai.md) |
 | Configure my preferences, notifications or security settings | [Settings and Security](settings-and-security.md) |
 | Back up or restore my data | [Backup and Restore](backup-and-restore.md) |
 | Set up automatic backups for everyone on my server | [Backup and Restore](backup-and-restore.md#automatic-backups) |

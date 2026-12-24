@@ -1,6 +1,6 @@
 # Shared Expenses
 
-Monize keeps track of **money you spend together with other people**: a trip, a shared apartment, a club. You record who paid for each purchase and who it was for, and Monize works out each person's position and the fewest repayments that settle the group.
+Pryvanta keeps track of **money you spend together with other people**: a trip, a shared apartment, a club. You record who paid for each purchase and who it was for, and Pryvanta works out each person's position and the fewest repayments that settle the group.
 
 Shared entries stay **separate from your personal accounts**. Adding an expense or recording a repayment here does not move money between bank accounts, and nothing in a group appears in your balances, budgets or reports.
 
@@ -30,7 +30,7 @@ Choose **New Group**.
 - **Group Name**, for example "Ski trip" or "Apartment bills".
 - **Your Name** is how you appear to the others in this group.
 - **Settlement Currency** is the currency balances and repayments are worked out in. Purchases can still be in other currencies (see [Foreign Currencies](#foreign-currencies)). The currency is fixed once the group has its first entry.
-- **People**: one row for each person taking part; **Add Person** adds another row. Nobody needs a Monize account. You can record expenses for everyone and [invite them](#inviting-people) later, or never.
+- **People**: one row for each person taking part; **Add Person** adds another row. Nobody needs a Pryvanta account. You can record expenses for everyone and [invite them](#inviting-people) later, or never.
 
 Choose **Create Group**. Keep one group for the whole trip: each purchase can involve a different selection of its people.
 
@@ -181,7 +181,7 @@ The **Balances** tab shows where everyone stands.
 
 ### Recording a Repayment
 
-Monize does not send money. After the money has changed hands, choose **Record Repayment** beside the suggestion, or **Record Other Repayment** for any other payment between two people.
+Pryvanta does not send money. After the money has changed hands, choose **Record Repayment** beside the suggestion, or **Record Other Repayment** for any other payment between two people.
 
 ![The Record Repayment form, filled in from a suggestion: the amount, who paid and who received it](images/shared-expenses-repayment.png)
 
@@ -189,7 +189,7 @@ Monize does not send money. After the money has changed hands, choose **Record R
 
 ### Reminders
 
-When someone who has joined the group with their own Monize account owes money, **Remind** under their suggestion, then **Send Reminder**, sends them a notification that opens the group's balances. You can remind the same person once every 24 hours, and the reminder respects their notification settings and whether they have muted the group.
+When someone who has joined the group with their own Pryvanta account owes money, **Remind** under their suggestion, then **Send Reminder**, sends them a notification that opens the group's balances. You can remind the same person once every 24 hours, and the reminder respects their notification settings and whether they have muted the group.
 
 ---
 
@@ -200,7 +200,7 @@ A purchase can be in any currency. Its amount is converted to the settlement cur
 - the **Agreed Exchange Rate** you entered under **More Options** (the rate stays with the expense), or
 - the **historical market rate** for the purchase date, when you did not enter one.
 
-When Monize has no rate for that currency pair and date, the expense is marked and the group shows a notice: the positions and suggestions wait until the rate is known, and **Known position** shows your position without that expense. Open the marked expense from the notice to enter the rate you agreed, or retry the lookup. See [Currency Management](currency-management.md) for where market rates come from.
+When Pryvanta has no rate for that currency pair and date, the expense is marked and the group shows a notice: the positions and suggestions wait until the rate is known, and **Known position** shows your position without that expense. Open the marked expense from the notice to enter the rate you agreed, or retry the lookup. See [Currency Management](currency-management.md) for where market rates come from.
 
 ---
 
@@ -218,7 +218,7 @@ When Monize has no rate for that currency pair and date, the expense is marked a
 
 ## Inviting People
 
-Anyone in a group can stay a name only. To let a person see the group and add expenses themselves, invite them from **Settings**. They need a Monize account on the same server.
+Anyone in a group can stay a name only. To let a person see the group and add expenses themselves, invite them from **Settings**. They need a Pryvanta account on the same server.
 
 ![The Settings tab: the people in the group with their access, linking to your own people, and the group's options](images/shared-expenses-settings.png)
 
@@ -227,7 +227,7 @@ Choose **Invite** beside the person.
 ![The Invite dialog for Chen, with an optional email restriction](images/shared-expenses-invite.png)
 
 1. Optionally enter **Restrict to email (optional)** so that only that account can use the link.
-2. Choose **Create Invitation**, then **Copy Link** and send it to them however you like. Monize does not email it.
+2. Choose **Create Invitation**, then **Copy Link** and send it to them however you like. Pryvanta does not email it.
 3. They open the link, sign in, and choose **Join Group**. They join as the person already in the group, with that person's history.
 
 A link is valid for 7 days, and creating another one for the same person replaces it. **Remove Access** under **Invite** at the bottom of Settings revokes a link nobody has used yet.
@@ -275,7 +275,7 @@ The **People** tab on the main page is your own list of the people you share cos
 
 ## Notifications
 
-When someone else changes a group you are in, or changes your access, Monize sends you a notification that opens the group. Choose how they reach you under **Settings > Notifications**, in the **Shared expenses** row (see [Settings and Security](settings-and-security.md#notifications)).
+When someone else changes a group you are in, or changes your access, Pryvanta sends you a notification that opens the group. Choose how they reach you under **Settings > Notifications**, in the **Shared expenses** row (see [Settings and Security](settings-and-security.md#notifications)).
 
 ---
 

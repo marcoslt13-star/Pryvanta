@@ -81,7 +81,7 @@ Click the **Customize** gear beside the greeting to put the dashboard into edit 
 
 A widget that has nothing to show yet, such as Top Movers before you have any securities, is drawn in edit mode as a tile with its name, so you can still move or remove it.
 
-Click **Done** to keep the new layout, or **Cancel** (or press **Escape**, or your browser's Back button) to put the layout back the way it was; if you changed anything, Monize asks before throwing the changes away. The layout is not saved until you click **Done**; the hero's settings are the exception, saved as soon as you press **Save** in **Hero Settings**, so Cancel does not undo them. At least one widget must stay on the dashboard. Your layout is saved to your account, so it **syncs across all your devices**.
+Click **Done** to keep the new layout, or **Cancel** (or press **Escape**, or your browser's Back button) to put the layout back the way it was; if you changed anything, Pryvanta asks before throwing the changes away. The layout is not saved until you click **Done**; the hero's settings are the exception, saved as soon as you press **Save** in **Hero Settings**, so Cancel does not undo them. At least one widget must stay on the dashboard. Your layout is saved to your account, so it **syncs across all your devices**.
 
 On a phone, edit mode works the same way: you can add, remove and move widgets, but not change their sizes.
 
@@ -120,7 +120,7 @@ The widgets below are hidden by default and can be added with **Add Widget** in 
 | [Cash Flow Sankey](#cash-flow-sankey) | Where your income came from and where it went | Always |
 | Warranties expiring soon | Warranties that expire in the next 30 days (see [Warranties](warranties.md#dashboard-widget)) | Always |
 | [Retirement Plans](#retirement-plans) | Each retirement plan's current year against its limits | Always (not for delegates) |
-| [Trivia](#trivia) | Facts about your money and your records in Monize, one at a time | Always |
+| [Trivia](#trivia) | Facts about your money and your records in Pryvanta, one at a time | Always |
 
 > [!NOTE]
 > The investment widgets (Top Movers, Portfolio Value, Sector Allocation, Security Type Allocation, and Geographic Allocation) only appear when you have investment holdings, and Favourite Securities only when you have securities.
@@ -413,18 +413,18 @@ The Retirement Plans widget (opt-in) shows the current plan year of each plan yo
 
 ## Trivia
 
-The **Trivia** widget points out something about your Monize, one fact at a time. Each day it shows about eight facts, chosen afresh from everything Monize can say about you. The list changes from day to day: a fact that moves with the calendar or with your latest spending (yesterday's spending, an anniversary) shows when it has something new to say, and the others take turns, so a fact you have seen comes back after about a week. A sentence is also worded a little differently from one day to the next. If you have only a few facts to show, you see all of them. The facts cover six topics, each with its own colour and picture:
+The **Trivia** widget points out something about your Pryvanta, one fact at a time. Each day it shows about eight facts, chosen afresh from everything Pryvanta can say about you. The list changes from day to day: a fact that moves with the calendar or with your latest spending (yesterday's spending, an anniversary) shows when it has something new to say, and the others take turns, so a fact you have seen comes back after about a week. A sentence is also worded a little differently from one day to the next. If you have only a few facts to show, you see all of them. The facts cover six topics, each with its own colour and picture:
 
 - **Net worth**: your high point, your biggest single-month jump, your biggest dip, your largest asset, where you stood a year ago, and the milestones you pass.
 - **Investments**: your gain or loss, your annualized return, your largest holding, your best performer, and the top mover of the latest trading session.
 - **Spending**: yesterday and the last seven days, the month so far against last month, how your budget is pacing, your biggest recent purchase, a streak of days with no spending, and how long it has been since you paid a payee. Over a window that changes (the past 30 or 90 days, the year so far, the past twelve months or all your records) it names the category or payee that took the most, sometimes the second or third largest, and a year-ago month and your biggest spending month.
 - **Income**: over a window, how much of what came in you kept, how many months came out ahead, and your biggest source of income, sometimes the second or third.
-- **Your records**: how many transactions your registers hold and how far back they go, how many payees you keep, how many scheduled transactions Monize tracks, your upcoming bills for the week and the next one due, and the anniversaries of your first transaction and your accounts.
+- **Your records**: how many transactions your registers hold and how far back they go, how many payees you keep, how many scheduled transactions Pryvanta tracks, your upcoming bills for the week and the next one due, and the anniversaries of your first transaction and your accounts.
 - **Warranties**: how many of your warranties are still in cover, which runs out next, and a countdown when one is about to.
 
 A fact's figures are picked out in the sentence. The widget stays the same size whatever the sentence, so the widgets around it never move. It moves to the next fact every 12 seconds, pauses while you point at it, and the arrows below it step through by hand.
 
-The list is rebuilt in the first hours of each day, in your time zone, while the widget is on your dashboard, and a fact is only stated when every figure in it is fully known. Upcoming bills are worked out by that daily rebuild, so a list built when you first open the dashboard has none until the next one. If you have an [AI provider](ai.md) set up, it words the facts in your language, marked **Written by AI from your figures**, and may join two facts of one topic in a sentence; every figure still comes from your own data. The provider is sent the amounts, dates and counts of the day's facts so it knows what each one says, and the wording of yesterday's sentences so it does not repeat them. It is never sent account, security, category, payee or warranty names, or the figures from yesterday's sentences. Without a provider, or if it doesn't answer, Monize words the facts itself from the same calculations. A provider reached through the MCP relay is not used for this. To switch the facts off, use **AI trivia** in [AI Settings](ai.md#ai-trivia).
+The list is rebuilt in the first hours of each day, in your time zone, while the widget is on your dashboard, and a fact is only stated when every figure in it is fully known. Upcoming bills are worked out by that daily rebuild, so a list built when you first open the dashboard has none until the next one. If you have an [AI provider](ai.md) set up, it words the facts in your language, marked **Written by AI from your figures**, and may join two facts of one topic in a sentence; every figure still comes from your own data. The provider is sent the amounts, dates and counts of the day's facts so it knows what each one says, and the wording of yesterday's sentences so it does not repeat them. It is never sent account, security, category, payee or warranty names, or the figures from yesterday's sentences. Without a provider, or if it doesn't answer, Pryvanta words the facts itself from the same calculations. A provider reached through the MCP relay is not used for this. To switch the facts off, use **AI trivia** in [AI Settings](ai.md#ai-trivia).
 
 ## Refreshing Data
 

@@ -1,6 +1,6 @@
 # Warranties
 
-Monize keeps track of **what you bought and when its warranty ends**: the purchase, the receipt, manual and photos that prove it, its serial and model numbers, any claims you made, and a reminder before the coverage runs out. Most warranties start from a transaction that is already in your register, so the purchase and its proof stay together.
+Pryvanta keeps track of **what you bought and when its warranty ends**: the purchase, the receipt, manual and photos that prove it, its serial and model numbers, any claims you made, and a reminder before the coverage runs out. Most warranties start from a transaction that is already in your register, so the purchase and its proof stay together.
 
 A warranty **never moves money**. Its purchase price is there for reference only and is never added to a balance, a report or a total.
 
@@ -27,14 +27,14 @@ The list shows each warranty's **Name** (with the vendor under it), **Status** a
 
 The detail page shows the warranty's end date and days left, its purchase date, its **Purchase Price** and its **Open Claims**, then:
 
-- **Details**: the **Purchase** it was bought with, the **Warranty type**, the **Vendor** (with the payee's logo when Monize has one), the **Model number**, the **Serial numbers**, the **Product page** and the **Notes**.
+- **Details**: the **Purchase** it was bought with, the **Warranty type**, the **Vendor** (with the payee's logo when Pryvanta has one), the **Model number**, the **Serial numbers**, the **Product page** and the **Notes**.
 - **Documents** and **Claims** (see below).
 
 Click the **Purchase** to edit that transaction right there, in the same window the register uses. **View in register** opens the Transactions page with the purchase highlighted. **Switch warranty** in the header jumps to another warranty without going back to the list.
 
 ### Linking the Purchase
 
-A warranty you added on its own, or imported, can be linked to its purchase afterwards. Where the detail page says **No linked transaction**, choose **Link Transaction**: Monize lists your transactions from three days before the warranty's purchase date to two weeks after it, nearest that date first. Change the **From** and **To** dates if the charge posted outside them, or type in the search box to narrow the list by payee, description or notes, then choose **Link** beside the purchase. Transfers, voided transactions and the rows of a joint account that the other owner entered are not offered.
+A warranty you added on its own, or imported, can be linked to its purchase afterwards. Where the detail page says **No linked transaction**, choose **Link Transaction**: Pryvanta lists your transactions from three days before the warranty's purchase date to two weeks after it, nearest that date first. Change the **From** and **To** dates if the charge posted outside them, or type in the search box to narrow the list by payee, description or notes, then choose **Link** beside the purchase. Transfers, voided transactions and the rows of a joint account that the other owner entered are not offered.
 
 ![The Change the Linked Transaction dialog for the headphones warranty: From and To dates around the purchase date, a search box, and the Best Buy purchases in that range, each with a Link button](images/warranties-link-transaction.png)
 
@@ -55,7 +55,7 @@ Click **Add warranty** and fill in:
 | **Warranty type** | **Manufacturer** (the default), **Extended**, **Store** or **Other**. |
 | **Model number**, **Serial numbers** | Click **Add serial number** for each one, up to 10. |
 | **Purchase date** | Required. |
-| **Coverage ends** | **On a date**, **After a duration** (years, months and days from the purchase date; Monize shows the date it works out), or **Never** for a lifetime warranty. A new warranty starts at **After a duration** of 1 year. A lifetime warranty has no end date and no reminder. |
+| **Coverage ends** | **On a date**, **After a duration** (years, months and days from the purchase date; Pryvanta shows the date it works out), or **Never** for a lifetime warranty. A new warranty starts at **After a duration** of 1 year. A lifetime warranty has no end date and no reminder. |
 | **Purchase price** | Optional, with its currency. |
 | **Product page**, **Notes** | Optional. |
 | **Documents** | Optional. **Add attachment** or **Scan document** for the receipt, manual or certificate while creating the warranty; they upload when you save it. |
@@ -121,7 +121,7 @@ Open claims are counted on the list and on the detail page. A claim never change
 
 ## Reminders
 
-Monize reminds you **30 days** and **7 days** before a warranty ends, and **on the day** it expires. Each reminder is sent once; nothing is sent after the day of expiry, or for an archived or lifetime warranty. If you change the end date, the reminders start again for the new date. A reminder opens the warranty's detail page, and like any notification it can be snoozed or repeated from the notification centre.
+Pryvanta reminds you **30 days** and **7 days** before a warranty ends, and **on the day** it expires. Each reminder is sent once; nothing is sent after the day of expiry, or for an archived or lifetime warranty. If you change the end date, the reminders start again for the new date. A reminder opens the warranty's detail page, and like any notification it can be snoozed or repeated from the notification centre.
 
 How a reminder reaches you is set on the **Warranty reminders** row of **How to notify me** in [Settings > Notifications](settings-and-security.md#notifications): it is always in the bell, it is in the email report by default, and alert email, push and UnifiedPush are off until you turn them on.
 
@@ -156,7 +156,7 @@ The linked purchase is shown only when its account is one the delegate may read.
 - A price with a blank or unknown `Currency` uses your default currency.
 - `Tags` is read and reported as not imported (a warranty has no tags).
 
-Choose the file and Monize checks it first: a table shows every row as **Ready** or **Invalid**, with the problem and any note, and the columns it did not import. Nothing is saved until you click **Import**. A file with invalid rows imports nothing unless you tick **Skip the invalid rows and import the rest**.
+Choose the file and Pryvanta checks it first: a table shows every row as **Ready** or **Invalid**, with the problem and any note, and the columns it did not import. Nothing is saved until you click **Import**. A file with invalid rows imports nothing unless you tick **Skip the invalid rows and import the rest**.
 
 ![The Import warranties from CSV dialog checking a file: two rows ready, one invalid, and the Tags column reported as not imported](images/warranties-import-preview.png)
 

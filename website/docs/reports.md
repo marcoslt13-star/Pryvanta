@@ -1,6 +1,6 @@
 # Reports
 
-Monize includes 48 built-in reports across 10 categories, plus custom report builders for your transactions and your investment holdings.
+Pryvanta includes 48 built-in reports across 10 categories, plus custom report builders for your transactions and your investment holdings.
 
 ---
 
@@ -11,7 +11,7 @@ Navigate to **Reports** from the top navigation bar. The Reports page lists ever
 ![The Reports page, with the category filter and the report list](images/reports-page.png)
 
 - **Search reports by name or description...** -- narrows the list as you type
-- **Category** -- buttons for **All Reports** and each category, each with the number of reports in it. Monize remembers the category you picked
+- **Category** -- buttons for **All Reports** and each category, each with the number of reports in it. Pryvanta remembers the category you picked
 - **Density** -- the button showing **Normal**, **Compact**, or **Dense** cycles between three layouts; Dense shows the reports as a table. On a phone the reports are a two-column grid of tiles
 - **New Report** -- create a custom report (see [Custom Report Builder](#custom-report-builder)); on a phone or tablet it is the **+** button in the bar at the bottom of the screen
 
@@ -59,7 +59,7 @@ Beside the buttons, the selected period is shown between two arrows, for example
 
 ### Account Selection
 
-Reports that can be limited to some of your accounts have an accounts selector. Monize remembers your selection for each report between visits. In **Spending by Category**, **Income by Source**, **Income vs Expenses** and **Cash Flow**, opening Transactions from the report carries over the selected accounts. Choose **All Accounts** to see transactions across accounts.
+Reports that can be limited to some of your accounts have an accounts selector. Pryvanta remembers your selection for each report between visits. In **Spending by Category**, **Income by Source**, **Income vs Expenses** and **Cash Flow**, opening Transactions from the report carries over the selected accounts. Choose **All Accounts** to see transactions across accounts.
 
 ### Filtering from Reports to Transactions
 
@@ -99,14 +99,14 @@ In **Spending by Category**, a refund reduces spending in the expense category a
 
 ![The Spending by Category report](images/report-spending-category.png)
 
-If you have [category groups](categories-and-payees.md#category-groups), **Spending by Category** has a category-group filter and a **By category / By group** switch. The filter keeps only spending in the groups you pick; **No group** keeps spending in categories with no group, and uncategorized spending. A category with no group of its own takes its parent's group. **By group** shows one row per group, with its total and share as Monize works them out, and the chart, table and CSV show groups in place of categories. Clicking a group opens the transactions of its categories in Transactions. When that list cannot be exact, for example for a group holding uncategorized spending, or one whose category has a subcategory in another group, the row is not clickable. The filter and the switch are not remembered between visits.
+If you have [category groups](categories-and-payees.md#category-groups), **Spending by Category** has a category-group filter and a **By category / By group** switch. The filter keeps only spending in the groups you pick; **No group** keeps spending in categories with no group, and uncategorized spending. A category with no group of its own takes its parent's group. **By group** shows one row per group, with its total and share as Pryvanta works them out, and the chart, table and CSV show groups in place of categories. Clicking a group opens the transactions of its categories in Transactions. When that list cannot be exact, for example for a group holding uncategorized spending, or one whose category has a subcategory in another group, the row is not clickable. The filter and the switch are not remembered between visits.
 
 #### Investment Fees, Taxes and Income in Category Reports
 
 A fee or a tax on an [investment transaction](investments.md#fees-and-taxes) that you gave an Expense category counts as spending in that category, in **Spending by Category**, the **Monthly & Yearly Breakdown**, **Income vs Expenses**, **Cash Flow**, the category's page and the [budget](budgets.md#category-list) of a line that names the category. A distribution that you gave an Income category counts as income in that category, at its gross amount (the dividend before its taxes came off), in **Income by Source** and the same reports. A fee, a tax or a distribution with no category counts in none of these reports, and the cash deposit of a distribution never counts by itself: only the categories on the investment transaction do, so nothing is counted twice.
 
 > [!NOTE]
-> A trading fee or tax on a buy, a sale or a reinvestment is seen in two places. It is an expense in its category, and it is also inside the investment's cost basis or realized gain, because the cost basis includes what you paid to buy and the proceeds of a sale are after what you paid to sell. Monize does not add the two: giving a charge a category, or taking it away, changes no cost basis, no gain and no balance. **Spending by Category**, the **Monthly Category Breakdown**, **Income vs Expenses**, **Cash Flow**, the **Cash Flow Sankey**, a category's own page and each budget line say how much of their figure is trading fees and taxes ("Of this, $6 is investment trading fees and taxes, which are also inside your investment cost basis and realized gains"). The other side says it too: **Realized Gains & Losses**, the capital gains of **Dividend Income**, the investment report, the **Investment Transaction History** and a security's own page note that gains and cost basis are after fees and taxes, and that a fee or tax you gave a category also appears in your category reports. The taxes withheld from a dividend are in no cost basis and no gain, so they are not noted this way.
+> A trading fee or tax on a buy, a sale or a reinvestment is seen in two places. It is an expense in its category, and it is also inside the investment's cost basis or realized gain, because the cost basis includes what you paid to buy and the proceeds of a sale are after what you paid to sell. Pryvanta does not add the two: giving a charge a category, or taking it away, changes no cost basis, no gain and no balance. **Spending by Category**, the **Monthly Category Breakdown**, **Income vs Expenses**, **Cash Flow**, the **Cash Flow Sankey**, a category's own page and each budget line say how much of their figure is trading fees and taxes ("Of this, $6 is investment trading fees and taxes, which are also inside your investment cost basis and realized gains"). The other side says it too: **Realized Gains & Losses**, the capital gains of **Dividend Income**, the investment report, the **Investment Transaction History** and a security's own page note that gains and cost basis are after fees and taxes, and that a fee or tax you gave a category also appears in your category reports. The taxes withheld from a dividend are in no cost basis and no gain, so they are not noted this way.
 
 ![The Monthly & Yearly Breakdown report](images/report-monthly-breakdown.png)
 
@@ -138,7 +138,7 @@ For example, income of 50,000 and expenses of 45,000 give an operating result of
 
 The gains are the ones the **Realized Gains & Losses** report shows, in your reporting currency, counted on the date of each sale. While the switch is on, the account selector also offers your investment accounts, so you can choose which accounts' sales count; with **All Accounts** every account's sales do. Turning the switch off leaves the investment accounts you chose saved for the next time it is on. A sale whose gain cannot be worked out (shares added with no cost, or a missing exchange rate) is left out, the realized figures are marked partial, and a note under them names the securities and the missing rates and links to the **Realized Gains & Losses** report. A trading fee or tax you gave a category is both an expense and inside a gain, as described [above](#investment-fees-taxes-and-income-in-category-reports), and the report says how much of the expenses it is.
 
-Monize remembers the switch in your browser. A sale belongs to no category group, so realized gains are left out while a category group filter is set or the **By group** view is shown, and a note beside the switch says so. The **Include tagged transfers** stacking switch is hidden while realized gains are shown.
+Pryvanta remembers the switch in your browser. A sale belongs to no category group, so realized gains are left out while a category group filter is set or the **By group** view is shown, and a note beside the switch says so. The **Include tagged transfers** stacking switch is hidden while realized gains are shown.
 
 #### Tag Breakdowns
 
@@ -217,20 +217,20 @@ Beyond the reports above, each loan, mortgage, and line of credit has a dedicate
 | **Goal-Seek** | Work backwards from a target instead of guessing an amount. Choose **"save $X of interest"** or **"be paid off by this month"**, and the simulator solves for the recurring extra payment that hits it -- the solved amount drops straight into the simulator so the schedule, chart, and savings cards all recompute at once. Targets already met report zero needed; unreachable targets say so. |
 | **Saved Scenarios** | Save and name overpayment scenarios per loan so you can revisit and compare different payoff plans over time. Scenarios can be loaded (click a row), renamed, and deleted. Once you have saved more than one, a **scenario comparison chart** draws each as an arc from today to its payoff date, its height being the interest it saves versus paying the minimum (narrower and taller is better) -- with an interactive legend and a tooltip reporting each scenario's real interest saved and payoff date. The panel exports **CSV** and a **PDF** report (headline cards, the chart, and the comparison table). |
 | **Impact of Overpayments Made** | A past-impact section showing how the payments you have already made compare to the original contractual schedule -- extra principal already paid, time already saved, and interest already saved. |
-| **Rate History** | Track interest-rate changes over the life of the loan. Add, edit, and delete rate changes with an effective date; when a rate changes you can keep the current payment (shifting the payoff timeline), set a new payment amount, or recalculate the payment to stay on schedule. A **Detect** button infers past rate changes from your payment history -- including loans where the bank books interest separately from principal -- and entries are badged as **Manual**, **Inferred**, or **Initial**. Detection is **non-destructive**: your account's own rate and payment are set only in the edit form and are never silently overwritten, and when a rate change would affect a linked scheduled payment, Monize shows a before/after preview and asks permission first. |
+| **Rate History** | Track interest-rate changes over the life of the loan. Add, edit, and delete rate changes with an effective date; when a rate changes you can keep the current payment (shifting the payoff timeline), set a new payment amount, or recalculate the payment to stay on schedule. A **Detect** button infers past rate changes from your payment history -- including loans where the bank books interest separately from principal -- and entries are badged as **Manual**, **Inferred**, or **Initial**. Detection is **non-destructive**: your account's own rate and payment are set only in the edit form and are never silently overwritten, and when a rate change would affect a linked scheduled payment, Pryvanta shows a before/after preview and asks permission first. |
 
 > **Exports:** The Loan Schedule, Rate History, and scenario comparison **export to CSV** from the loan detail page, and the payoff comparison chart exports to **PNG**.
 
 ### Investment Reports
 
-Monize includes 13 investment reports for comprehensive portfolio analysis.
+Pryvanta includes 13 investment reports for comprehensive portfolio analysis.
 
 | Report | Description |
 |--------|-------------|
 | **Investment Performance** | Track portfolio returns, gains/losses, and asset allocation over time. Shows current portfolio value and cost basis, and the **Gain/Loss** and **Return** over the period you pick (1D, 1W, MTD, 1M, 3M, YTD, 1Y, 2Y, 5Y, All Time or Custom). Each period is measured from the closing value before it starts, so November is measured from the 31 October close. The periods are calendar periods, so the report's 1M is the current month, not the Investments page's last 30 days. The holdings table gives each security's Gain/Loss and Return for the same period, including its dividends and the buys and sells in it, plus its **% Change** (the price move alone). A position sold during the period still gets its own row, so the rows add up to the period's total. The return chart has a **Portfolio / By account / By security** switch. **Portfolio** draws one line, the cumulative time-weighted return of the whole portfolio, so deposits and withdrawals do not show as steps; **By account** draws one line per investment account (up to 25) from a shared start day; **By security** compares individual securities. A line that cannot be measured over the period is left out and the reason is shown instead of a partial line; the last point of the Portfolio line equals the period's **Return**. In any of the three, **Add a market index** overlays one or more benchmarks (such as the S&P 500) as dashed lines, rebased to 0% on the chart's first day, exactly as on the Security Performance report; an index with no prices for the period is listed with the reason instead. |
 | **Gains, Dividends & Interest** | Track capital gains and losses (realized and unrealized) alongside dividend and interest income, by month, by day, or by security |
 | **Sector Weightings** | Analyze portfolio sector exposure from individual stocks and ETFs, with drill-down showing direct stock vs ETF exposure per sector |
-| **Realized Gains & Losses** | Track realized gains and losses from sold securities for tax planning and performance review, with proceeds, cost basis, and transaction counts. The summary is grouped by security, or by date in months or years (Monize picks months or years from how long the period is, and you can switch); the grouping sits on its own row under the account and date selectors, and the **Bar**/**Table** switch stays beside the refresh and export buttons. A sale's proceeds and a purchase's cost basis are after the fees and taxes on them; a fee or tax that you gave an Expense category also appears in the [category reports](#investment-fees-taxes-and-income-in-category-reports) |
+| **Realized Gains & Losses** | Track realized gains and losses from sold securities for tax planning and performance review, with proceeds, cost basis, and transaction counts. The summary is grouped by security, or by date in months or years (Pryvanta picks months or years from how long the period is, and you can switch); the grouping sits on its own row under the account and date selectors, and the **Bar**/**Table** switch stays beside the refresh and export buttons. A sale's proceeds and a purchase's cost basis are after the fees and taxes on them; a fee or tax that you gave an Expense category also appears in the [category reports](#investment-fees-taxes-and-income-in-category-reports) |
 | **Portfolio Value Over Time** | Visualize total investment portfolio value with historical trends, period returns, and portfolio breakdown. Offers a Total view and a **By-security** stacked-area view (each holding plus a cash band and a rolled-up "other securities" band), a per-security **table view**, **CSV export**, and works across **intraday 1D/1W/1M** ranges as well as longer periods. Like the Investments page chart, it separates the **Value Change** from the **Investment Result**, which leaves out your deposits and withdrawals. |
 | **Investment Transaction History** | Complete history of all investment transactions with filtering by action type (buy, sell, dividend, etc.), account, and date. Each transaction shows its quantity, price, **Fees/Taxes** and total |
 | **Security Type Allocation** | View portfolio allocation by asset type (stocks, ETFs, mutual funds, bonds) with drill-down into individual holdings |
@@ -267,7 +267,7 @@ The results show the **Median final** value, the **10th–90th percentile** rang
 
 ![A Monte Carlo simulation, with its projected portfolio value and the odds of running out](images/report-monte-carlo.png)
 
-A closed account that a saved scenario still names appears in the **Investment accounts** picker marked "(closed)", so you can remove it; Monize refuses to delete an account while a scenario names it.
+A closed account that a saved scenario still names appears in the **Investment accounts** picker marked "(closed)", so you can remove it; Pryvanta refuses to delete an account while a scenario names it.
 
 Click **Save scenario** to keep the inputs, or **Save as...** to keep them under a new name. After a run, **Edit inputs** reopens the inputs and **Run again** reruns the scenario. To compare scenarios, click **Compare** under the Scenarios list, tick two to four scenarios, and click **Compare selected**: the comparison page runs them side by side and offers **Download CSV**.
 
@@ -450,7 +450,7 @@ An **Investment Report** is a table of your holdings with the columns you choose
 
 ![The Create Investment Report page, with its column chooser](images/report-investment-builder.png)
 
-A report with no account selected covers all accounts. A closed account that a saved report still names appears in its account picker marked "(closed)", so you can remove it; Monize refuses to delete an account while a report names it.
+A report with no account selected covers all accounts. A closed account that a saved report still names appears in its account picker marked "(closed)", so you can remove it; Pryvanta refuses to delete an account while a report names it.
 
 Saved investment reports appear under the **Investment** category. When viewing one, you can change the accounts and the **As of date**, switch the **Currency** between each holding's own currency and your home currency, refresh prices, and export to CSV.
 
@@ -508,7 +508,7 @@ For example, rows by **Category** and columns by **Tag key** `Project`:
 
 A transaction can carry more than one tag, so on a **Tag** or **Tag key** axis it appears under each tag it has, and those headers can add up to more than the total. The table says so above it. Every total, the grand total among them, counts each transaction once. A percentage is the figure's signed share of its whole, and an average has none.
 
-When a figure needs an exchange rate Monize does not have, it shows as unknown with the part that could be converted beside it, and the report names the missing rate. A table with more than 2,000 rows or 200 columns is refused; choose a coarser field or narrow the filters.
+When a figure needs an exchange rate Pryvanta does not have, it shows as unknown with the part that could be converted beside it, and the report names the missing rate. A table with more than 2,000 rows or 200 columns is refused; choose a coarser field or narrow the filters.
 
 Click a figure to open the Transactions page filtered by both its row and its column (a cell), by one of them (a total), or by the report alone (the grand total). **Untagged** opens the transactions with no tag. A header the Transactions page cannot filter by, such as **No payee**, a payee typed without being saved, or **No Project**, leaves its figures as plain text rather than opening a list with more in it than the figure. On the report, **Swap rows and columns** turns the table without editing it, and **Export** saves the table in the orientation you see as CSV, which opens in Excel, or as PDF, with every row, folded or not. With **Show percentages**, the CSV has a percentage column beside each column of figures.
 

@@ -1,10 +1,10 @@
 # Importing from Microsoft Money
 
-This is the complete guide to migrating your financial data from Microsoft Money to Monize.
+This is the complete guide to migrating your financial data from Microsoft Money to Pryvanta.
 
 There are two ways to do it:
 
-1. **Import your `.mny` file directly** -- Monize reads the Microsoft Money file itself. This is the recommended method and the one you should use unless something prevents it.
+1. **Import your `.mny` file directly** -- Pryvanta reads the Microsoft Money file itself. This is the recommended method and the one you should use unless something prevents it.
 2. **Export QIF files from Microsoft Money and import those** -- the older, manual method. Use it only if the direct import refuses your file.
 
 For importing from other sources using CSV or OFX/QFX files, see [Importing Transactions](importing-transactions.md).
@@ -13,9 +13,9 @@ For importing from other sources using CSV or OFX/QFX files, see [Importing Tran
 
 ## Overview
 
-Monize reads Microsoft Money `.mny` files directly -- not a QIF export of one, but the file itself, with its accounts, transactions, transfers, splits, securities, price history, exchange rates and scheduled bills intact. Nothing needs to be installed, Microsoft Money does not need to be on the machine, and the file never leaves your Monize server.
+Pryvanta reads Microsoft Money `.mny` files directly -- not a QIF export of one, but the file itself, with its accounts, transactions, transfers, splits, securities, price history, exchange rates and scheduled bills intact. Nothing needs to be installed, Microsoft Money does not need to be on the machine, and the file never leaves your Pryvanta server.
 
-The older route is to export one QIF file per account from Microsoft Money and import those. Monize still supports it in full, but it asks considerably more of you and carries less information across.
+The older route is to export one QIF file per account from Microsoft Money and import those. Pryvanta still supports it in full, but it asks considerably more of you and carries less information across.
 
 ### Which Method to Use
 
@@ -57,9 +57,9 @@ These Money versions have had files imported and checked against what Money itse
 
 **Import into an empty profile.** Version 1 does not merge. It creates what the file describes, and if an account of the same name already exists it adds transactions to it rather than working out which ones you already have. On a profile that already has data you will get duplicates.
 
-If you have been trying Monize out and want to start over from Money, the review step offers **Start fresh**, which runs the same Delete My Data operation as **Settings > Danger Zone** before the import begins. It asks you to type a confirmation word and re-enter your password, and it cannot be undone. It also resets the filters and selections this browser remembered for your pages, keeping your display settings.
+If you have been trying Pryvanta out and want to start over from Money, the review step offers **Start fresh**, which runs the same Delete My Data operation as **Settings > Danger Zone** before the import begins. It asks you to type a confirmation word and re-enter your password, and it cannot be undone. It also resets the filters and selections this browser remembered for your pages, keeping your display settings.
 
-**Work from a copy.** Monize never writes to the file, but a spare copy of three decades of finances costs nothing.
+**Work from a copy.** Pryvanta never writes to the file, but a spare copy of three decades of finances costs nothing.
 
 **Money 97, 98 and 99 files import directly**, with no conversion step, recurring bills included. A few things in them cannot come across exactly:
 
@@ -73,7 +73,7 @@ If you have been trying Monize out and want to start over from Money, the review
 
 **Check the file size limit if you self-host.** The default ceiling is 300 MB, set by `MNY_IMPORT_LIMIT_MB`. See [Troubleshooting the .mny Import](#troubleshooting-the-mny-import) if a large upload fails.
 
-**Read the Money file once.** Monize refuses to import a file whose exact bytes it already imported into your account, so a second click cannot double your data. To import the same file again, use **Start fresh**.
+**Read the Money file once.** Pryvanta refuses to import a file whose exact bytes it already imported into your account, so a second click cannot double your data. To import the same file again, use **Start fresh**.
 
 ### Step by Step
 
@@ -81,7 +81,7 @@ Navigate to **Tools > Import Transactions** to begin.
 
 **Step 1: Upload the file**
 
-Select or drag your `.mny` file onto the upload area. Import Microsoft Money files **one at a time** -- a `.mny` file holds a whole profile, so there is nothing to bulk-select. Monize reads the file on the server and shows a preview. Nothing is written yet.
+Select or drag your `.mny` file onto the upload area. Import Microsoft Money files **one at a time** -- a `.mny` file holds a whole profile, so there is nothing to bulk-select. Pryvanta reads the file on the server and shows a preview. Nothing is written yet.
 
 ![Import wizard: upload your files](images/import-upload-step.png)
 
@@ -99,15 +99,15 @@ This step is worth the minute it takes.
 
 ![Review your Microsoft Money file: the file summary and the counts](images/import-mny-review.png)
 
-- The file summary names the detected Money format (Money 97-99, Money 2000/2001, Money 2002, or Money Plus / Sunset) and the base currency. If the file lacks a table Monize reads, a note says what is skipped because of it.
+- The file summary names the detected Money format (Money 97-99, Money 2000/2001, Money 2002, or Money Plus / Sunset) and the base currency. If the file lacks a table Pryvanta reads, a note says what is skipped because of it.
 - **Counts** for transactions (with the number of transfers linked), payees, categories, tags from classifications, accounts, securities, investment transactions (with share transfers), price history, exchange rates and scheduled bills are each shown against the total in the file, so "40 of 500 payees" is visible before rather than after.
-- **Every account** is listed with its type, currency, transaction count, opening balance and the **final balance computed from the Money file itself**. Compare a few against Money -- that same number is what the verification report reconciles against afterwards. A Money investment account appears as its two Monize halves, " - Cash" and " - Brokerage". An account Monize had to rename (two accounts sharing a name) shows its name in Money underneath, and closed, favourite and excluded-from-net-worth accounts are marked.
+- **Every account** is listed with its type, currency, transaction count, opening balance and the **final balance computed from the Money file itself**. Compare a few against Money -- that same number is what the verification report reconciles against afterwards. A Money investment account appears as its two Pryvanta halves, " - Cash" and " - Brokerage". An account Pryvanta had to rename (two accounts sharing a name) shows its name in Money underneath, and closed, favourite and excluded-from-net-worth accounts are marked.
 - **Untick any account you do not want**, or use **Select all** / **Select none**. Closed accounts are included by default and stay closed; they still hold history worth keeping.
 - **Override an account's currency** with its dropdown if Money had it wrong.
 
 ![The accounts in the Money file, with the balance computed from it](images/import-mny-accounts.png)
 
-- **Scheduled bills** appear as a checkbox list with each bill's account, frequency, next due date and amount, and whether it is a transfer or an investment. Money keeps one row per occurrence, so a long history holds thousands of rows for a handful of real bills; Monize detects the live series and pre-ticks those. An unticked bill is simply not created. A frequency Monize cannot express exactly is marked as the closest one, and bill series missing a template or a usable date are reported as skipped.
+- **Scheduled bills** appear as a checkbox list with each bill's account, frequency, next due date and amount, and whether it is a transfer or an investment. Money keeps one row per occurrence, so a long history holds thousands of rows for a handful of real bills; Pryvanta detects the live series and pre-ticks those. An unticked bill is simply not created. A frequency Pryvanta cannot express exactly is marked as the closest one, and bill series missing a template or a usable date are reported as skipped.
 
 ![The scheduled bills found in the Money file](images/import-mny-bills.png)
 
@@ -125,7 +125,7 @@ Only one import can run at a time for your account. If the server restarts mid-i
 
 **Step 5: Check the verification report**
 
-When the import finishes, the **Balance verification** table lists every account with the balance computed from your Money file, the balance it ended up with in Monize, and the difference. **Holdings verification** compares, for every investment account, the shares Monize now holds against Money's own open tax lots -- Money reconciles against those lots itself, so they are the number to trust. The counts above the tables say what was created.
+When the import finishes, the **Balance verification** table lists every account with the balance computed from your Money file, the balance it ended up with in Pryvanta, and the difference. **Holdings verification** compares, for every investment account, the shares Pryvanta now holds against Money's own open tax lots -- Money reconciles against those lots itself, so they are the number to trust. The counts above the tables say what was created.
 
 A green run says every account reconciles; anything that does not is listed with the difference so you can look at it directly. **Notes about this import** repeats anything the import had to decide. The report downloads as JSON with **Download report** if you want to keep it; **Done** returns to the upload step.
 
@@ -141,8 +141,8 @@ Set on the review step, before you start the import.
 | **Only import categories that are used** | On | Money seeds a full category tree whether you use it or not |
 | **Import closed accounts** | On | Closed accounts keep their history and are created closed |
 | **Import price history** | On | Money's own record of what each security was worth, day by day. Turn it off if you would rather start from live quotes |
-| **Import exchange rates** | On | Historical rates between the currencies in your file, used only for dates Monize has no rate for. Rates already stored are never replaced |
-| **Start fresh: remove my existing Monize data first** | Off | Removes your existing Monize data before importing. Typed confirmation and password required |
+| **Import exchange rates** | On | Historical rates between the currencies in your file, used only for dates Pryvanta has no rate for. Rates already stored are never replaced |
+| **Start fresh: remove my existing Pryvanta data first** | Off | Removes your existing Pryvanta data before importing. Typed confirmation and password required |
 
 ![Import options](images/import-mny-options.png)
 
@@ -152,42 +152,42 @@ With **Start fresh** ticked, **Start import** first opens **Remove Existing Data
 
 ### What Is Imported
 
-- **Accounts** of every type, with opening balances, currencies, and closed and favourite flags. A Money investment account becomes Monize's linked cash and brokerage pair, matching how Money itself stores them. Money's watch accounts ("Investments to Watch", "Anlagefavoriten" in a German Money 2000 file) are created excluded from net worth, since they track quotes rather than money you hold. One that holds nothing, in either half of its pair, starts unticked in the review step; tick it if you want it anyway. The two halves of an investment pair are ticked and unticked together.
+- **Accounts** of every type, with opening balances, currencies, and closed and favourite flags. A Money investment account becomes Pryvanta's linked cash and brokerage pair, matching how Money itself stores them. Money's watch accounts ("Investments to Watch", "Anlagefavoriten" in a German Money 2000 file) are created excluded from net worth, since they track quotes rather than money you hold. One that holds nothing, in either half of its pair, starts unticked in the review step; tick it if you want it anyway. The two halves of an investment pair are ticked and unticked together.
 - **Transactions**, including splits, reference numbers, memos, and the cleared/reconciled status of each. Voided transactions are imported as voided rather than dropped.
 - **Transfers**, using Money's own record of which two rows are the two sides. Nothing is matched by guesswork.
 - **Loan and mortgage payments**, with the principal leg wired to the loan account as a transfer split. Where the payments make it unambiguous, the loan's funding account, payment amount and interest category are filled in too. Money's **Pmt Num** arrives in the loan register's reference number column.
-- **Securities and investment transactions**: buys, sells, dividends, reinvestments, share transfers between accounts, and stock splits, and every other investment activity Money has as a transaction type of its own: short sales and buys to cover (a short position moved between accounts included), medium-term capital gains, other income and other expenses, traded options and employee stock options (both described below). Each trade puts exactly one row in one cash register, wherever Money put it: the account's own cash side for a trade paid out of it, the paying account for one funded from elsewhere. A trade Money linked to no cash moves no cash in Monize either, exactly as in Money, whatever its type. A commission becomes one fee line, and the category Money gives a dividend or other distribution becomes the transaction's Income Category, not a category on its cash row. An other expense becomes one fee line of its whole amount, which keeps its Expense category. A category that cannot be held that way (a trade's, or an Expense category on a distribution) is left off and counted in the import summary; the amounts are imported unchanged. A dividend or other distribution that Money recorded with no amount and a commission larger than its shares times its price would deposit less than nothing, so it is skipped and counted in the import summary; correct it in Money and import again.
+- **Securities and investment transactions**: buys, sells, dividends, reinvestments, share transfers between accounts, and stock splits, and every other investment activity Money has as a transaction type of its own: short sales and buys to cover (a short position moved between accounts included), medium-term capital gains, other income and other expenses, traded options and employee stock options (both described below). Each trade puts exactly one row in one cash register, wherever Money put it: the account's own cash side for a trade paid out of it, the paying account for one funded from elsewhere. A trade Money linked to no cash moves no cash in Pryvanta either, exactly as in Money, whatever its type. A commission becomes one fee line, and the category Money gives a dividend or other distribution becomes the transaction's Income Category, not a category on its cash row. An other expense becomes one fee line of its whole amount, which keeps its Expense category. A category that cannot be held that way (a trade's, or an Expense category on a distribution) is left off and counted in the import summary; the amounts are imported unchanged. A dividend or other distribution that Money recorded with no amount and a commission larger than its shares times its price would deposit less than nothing, so it is skipped and counted in the import summary; correct it in Money and import again.
 - **Traded options** (Money Plus): Buy to Open, Sell to Close, Sell to Open, Buy to Close and Expire, for a held or a written option, arrive as the same [option trades](investments.md#trading-options). Each option becomes a security of type Option with its underlying stock, call or put, strike, expiry and a contract size of 100. An option you already have under the same symbol is reused: an untyped one becomes an Option and gets only the terms it lacks, while one of another type keeps its type and the option's transactions are skipped and listed in the import summary; the stock bought or sold in an exercise of it is kept as Money recorded it, and so is the cash Money moved for a skipped trade, as an ordinary deposit or withdrawal (or a plain line of the split that paid for it), so the account balances still match Money's. An expiry closes the whole position left in that account, whatever number of contracts Money wrote on it, and takes no commission: one Money stored is left off and listed. Money has no transaction type for exercising an option; see "Option exercises are rebuilt" under [Known Limitations](#known-limitations).
 - **Employee stock options**: each grant becomes a security of type Employee stock option, with its company stock, grant date, strike and expiry read from your file, and its grant, vesting and expiry rows feed the [Employee options panel](investments.md#employee-stock-options). An imported grant is marked non-qualified (NSO). If yours is an incentive (ISO) grant, change it on the security before you record any exercise from the panel; for an imported Exercise & Sell, delete that exercise, change the tax kind, and record the exercise again from the Employee options panel. A grant you already have under the same symbol is reused on the same terms as an option: untyped or an Option, it becomes an Employee stock option; of another type, its rows are skipped and listed, together with the purchase and sale of an imported Exercise & Sell, whose cash Money moved still arrives as one ordinary deposit or withdrawal. A security that also holds shares, or that Money typed as a stock or fund, is never made an employee option: its option rows are skipped and listed in the import summary. Money rounds each vest down, so a grant of 50 can vest 48 in Money: the 2 left stay unvested until the expiry, then read as expired, as they did in Money. Money Plus's **Exercise & Sell** arrives as a [same-day sale](investments.md#employee-stock-options): the exercise, a purchase of the shares at the strike and their sale at Money's price, whose cash together comes to exactly what Money moved. A grant whose strike or company stock is missing from the file, or whose stock is in another currency, keeps the exercise as a record that moves no shares and no cash, as does an exercise from Money 2000. Any cash Money recorded for such an exercise arrives as an ordinary deposit in the account Money put it in.
-- **Price history and exchange rates**, both additive -- importing on top of prices a quote provider already fetched converges rather than duplicating. Exchange rates are shared by everyone on your Monize server, so a rate from your file only fills a date Monize has no rate for; it never replaces one already stored.
+- **Price history and exchange rates**, both additive -- importing on top of prices a quote provider already fetched converges rather than duplicating. Exchange rates are shared by everyone on your Pryvanta server, so a rate from your file only fills a date Pryvanta has no rate for; it never replaces one already stored.
 - **Scheduled bills** you ticked, created active and set **not** to post automatically, so nothing lands in your accounts without you.
-- **Classifications**, as tags. Money's two user-named classifications ("Classification 1" and "2", which you may have called *Properties* or *Projects*) become tags named `Classification:Item`, for example `Properties:20 Spring Apartment`. Every transaction, split and scheduled bill that carried the item in Money carries the tag in Monize. Only items a transaction actually uses are created.
+- **Classifications**, as tags. Money's two user-named classifications ("Classification 1" and "2", which you may have called *Properties* or *Projects*) become tags named `Classification:Item`, for example `Properties:20 Spring Apartment`. Every transaction, split and scheduled bill that carried the item in Money carries the tag in Pryvanta. Only items a transaction actually uses are created.
 
 ### What Is Not Imported
 
 | Data type | Notes |
 |---|---|
-| **Budgets** | Money's budget tables have no clean equivalent in Monize's. Recreate with [Budgets](budgets.md) -- Monize can auto-generate budgets from your imported spending history |
+| **Budgets** | Money's budget tables have no clean equivalent in Pryvanta's. Recreate with [Budgets](budgets.md) -- Pryvanta can auto-generate budgets from your imported spending history |
 | **Savings goals** | No equivalent entity |
 | **Attachments** | Files embedded in the Money file |
-| **Categories deeper than two levels** | Flattened into `Parent:Child` names; Monize's category tree is two levels deep |
+| **Categories deeper than two levels** | Flattened into `Parent:Child` names; Pryvanta's category tree is two levels deep |
 | **Tax-deferred account setting** | Money's file has a column for it, but which one has not been confirmed from a real file, so every account arrives unmarked. Turn on **Tax-advantaged** on your RRSP, IRA or similar account after the import, or the [Tax Summary](reports.md#tax-summary) leaves out contributions into it |
 
 ### Known Limitations
 
-**No merge, no de-duplication.** Version 1 targets a fresh profile. Monize refuses to import a file whose exact bytes it already imported into your account, and names the earlier import; to import it again, use **Start fresh**. A different save of the same Money file (whose bytes differ) is not recognised as the same file, and importing it creates the transactions a second time.
+**No merge, no de-duplication.** Version 1 targets a fresh profile. Pryvanta refuses to import a file whose exact bytes it already imported into your account, and names the earlier import; to import it again, use **Start fresh**. A different save of the same Money file (whose bytes differ) is not recognised as the same file, and importing it creates the transactions a second time.
 
 **A failure after the data was saved says so.** If an import fails after its records were written (a final check, for example), the wizard tells you the records are in your account and does not offer to try again: importing the same file again would duplicate them. Check your accounts before importing anything else.
 
-**Securities quoted in another currency than their account.** Money records a trade in the account's currency. Monize stores the trade's price and total in the security's own currency, converted with the exchange rate your file holds for that date, and keeps the cash movement in the account's currency. If your file has no rate for that pair within 45 days before the trade, the market rate for the date is used, or failing that the trade is imported unconverted; either way the report lists it, so you can check the price.
+**Securities quoted in another currency than their account.** Money records a trade in the account's currency. Pryvanta stores the trade's price and total in the security's own currency, converted with the exchange rate your file holds for that date, and keeps the cash movement in the account's currency. If your file has no rate for that pair within 45 days before the trade, the market rate for the date is used, or failing that the trade is imported unconverted; either way the report lists it, so you can check the price.
 
-**Foreign-currency cost basis.** Money stores a foreign holding's cost basis converted to your base currency at the historical rate, not in the security's own currency. Monize imports what the file says, so a holding bought in a currency other than your base one can show a cost basis that differs from what you paid in the original currency. The verification report flags these, and the share counts themselves are unaffected.
+**Foreign-currency cost basis.** Money stores a foreign holding's cost basis converted to your base currency at the historical rate, not in the security's own currency. Pryvanta imports what the file says, so a holding bought in a currency other than your base one can show a cost basis that differs from what you paid in the original currency. The verification report flags these, and the share counts themselves are unaffected.
 
 **Some Money codes are still unconfirmed.** Money's `act` 5 and 14 (a reinvestment variant and a cash corporate action) have never appeared in any file available to this project, and `act` 10, 24, 26 and 30 (Reinvest Interest, short- and long-term capital-gain distributions paid to cash, and Redeem CD/Bond) are known only by name, so their handling is inferred. `act` 12, Money's Add Shares, imports as an Add Shares with the value you entered as its cost basis, and records no income and no cash; a zero value imports with the cost unknown. Files imported before this change keep the reinvestment they were given. Any transaction mapped through one of these codes carries a note in the report rather than being silently accepted. Money Plus's `act` 40, an option code between the trades and the expiries, has never appeared in a file, so a row carrying it is skipped and named in the report.
 
-**Option exercises are rebuilt.** Money records the exercise or assignment of a traded option as two ordinary rows on the same day in the same account: a close of the option, and a purchase or sale of the same number of shares of its stock at the strike plus or minus the option's price, neither linked to cash. Monize recognises each such pair by those figures (not by its memo, which depends on Money's language) and imports it as one [Exercise or Assigned](investments.md#expiry-exercise-and-assignment) entry, with the stock trade at the strike and the option's premium carried into the stock's cost basis or proceeds. Like the rows Money wrote, the pair moves no cash. The import summary lists every rebuilt pair, each row showing Money's figure and then Monize's, because they can differ: Money adds the premium received for a written put to the stock's cost, where Monize takes it off. A pair whose figures do not match to Money's rounding is kept as the two rows Money wrote.
+**Option exercises are rebuilt.** Money records the exercise or assignment of a traded option as two ordinary rows on the same day in the same account: a close of the option, and a purchase or sale of the same number of shares of its stock at the strike plus or minus the option's price, neither linked to cash. Pryvanta recognises each such pair by those figures (not by its memo, which depends on Money's language) and imports it as one [Exercise or Assigned](investments.md#expiry-exercise-and-assignment) entry, with the stock trade at the strike and the option's premium carried into the stock's cost basis or proceeds. Like the rows Money wrote, the pair moves no cash. The import summary lists every rebuilt pair, each row showing Money's figure and then Pryvanta's, because they can differ: Money adds the premium received for a written put to the stock's cost, where Pryvanta takes it off. A pair whose figures do not match to Money's rounding is kept as the two rows Money wrote.
 
-**Securities sharing a symbol.** Money allows two funds with the same ticker. Monize's symbols are unique per user, so the second gets a suffix (`VOO-2`) and a note in the report -- never collapsed into the first. A security with no symbol gets a generated placeholder and is excluded from automatic price updates.
+**Securities sharing a symbol.** Money allows two funds with the same ticker. Pryvanta's symbols are unique per user, so the second gets a suffix (`VOO-2`) and a note in the report -- never collapsed into the first. A security with no symbol gets a generated placeholder and is excluded from automatic price updates.
 
 ### After the Import
 
@@ -207,7 +207,7 @@ Nothing is written unless the whole import succeeds, so a failure leaves your da
 
 | What you see | What it means |
 |---|---|
-| "That file was written by a version of Microsoft Money that Monize cannot read" | Open it once in the free Money Plus Sunset edition, save it, and import the result |
+| "That file was written by a version of Microsoft Money that Pryvanta cannot read" | Open it once in the free Money Plus Sunset edition, save it, and import the result |
 | "That file is not a Microsoft Money (.mny) file" | Wrong file, or the upload was corrupted |
 | "That Money file looks incomplete" | The upload was cut short -- try again |
 | "That Money file was decrypted but its contents could not be read" | The file decrypted but its internals are damaged. Open it in Money and save a fresh copy |
@@ -262,7 +262,7 @@ Create a spreadsheet or list with the following for each account:
 | Opening Balance | $1,234.56 |
 | Opening Balance Date | January 1, 2005 |
 
-> **Why this matters:** The opening balance and date are critical. For imported accounts to show the correct current balance, the opening balance must be set to the balance as of the first transaction date in the QIF file. Microsoft Money often includes an "Opening Balance" transaction in the QIF export, which Monize detects automatically. However, having this information written down gives you a fallback if the auto-detection does not match.
+> **Why this matters:** The opening balance and date are critical. For imported accounts to show the correct current balance, the opening balance must be set to the balance as of the first transaction date in the QIF file. Microsoft Money often includes an "Opening Balance" transaction in the QIF export, which Pryvanta detects automatically. However, having this information written down gives you a fallback if the auto-detection does not match.
 
 ### 3.2 Open Closed Accounts (if needed)
 
@@ -290,7 +290,7 @@ Microsoft Money exports one account at a time, so make a checklist:
 
 ### 3.4 Create export folders
 
-Monize supports bulk-upload of .QIF files. We suggest you create the following folders to store your exported QIFs:
+Pryvanta supports bulk-upload of .QIF files. We suggest you create the following folders to store your exported QIFs:
 - 1-Assets
 - 2-NativeAccounts
 - 3-ForeignAccounts
@@ -361,13 +361,13 @@ You must export each investment account **twice**.
 
 ### File Naming Convention
 
-We recommend you give the files the same name as the source account. Monize attempts to auto-match QIF files to accounts by filename, so closer names mean less manual mapping during import.
+We recommend you give the files the same name as the source account. Pryvanta attempts to auto-match QIF files to accounts by filename, so closer names mean less manual mapping during import.
 
 ---
 
 ## Part 5: Recommended Import Order
 
-The order in which you import your QIF files matters. Monize handles transfers between accounts by matching pending transactions from previously imported files. Importing in the right order ensures transfers are linked correctly and reduces manual cleanup.
+The order in which you import your QIF files matters. Pryvanta handles transfers between accounts by matching pending transactions from previously imported files. Importing in the right order ensures transfers are linked correctly and reduces manual cleanup.
 
 > This ordering applies to the QIF method only. A direct `.mny` import brings every account across in one pass and links transfers from Money's own records, so there is no order to get right.
 
@@ -397,21 +397,21 @@ Loan accounts can't be exported from Microsoft Money, but the transactions will 
 | **2** | **Bank Accounts (Home Currency)** | These are your primary accounts and typically the source/destination of most transfers. Importing them early means subsequent imports can link transfers to these accounts. |
 | **3** | **Bank Accounts (Foreign Currency)** | Foreign currency accounts may have transfers to/from home currency accounts. Importing after home currency accounts ensures the other side of cross-currency transfers already exists. |
 | **4** | **Investment Cash Accounts** | Import the "-Regular" (cash) QIF files for investment accounts next. These contain deposits/withdrawals to the investment account's cash balance, often transferred from bank accounts (already imported). |
-| **5** | **Investment Brokerage Accounts** | Import the "-Investment" QIF files last among the investment pair. These contain buy/sell/dividend transactions. Monize automatically creates the corresponding cash-side transactions in the linked cash account. |
+| **5** | **Investment Brokerage Accounts** | Import the "-Investment" QIF files last among the investment pair. These contain buy/sell/dividend transactions. Pryvanta automatically creates the corresponding cash-side transactions in the linked cash account. |
 
 ### Bulk Import
 
-Monize supports importing multiple QIF files in a single bulk operation. When you select multiple files:
+Pryvanta supports importing multiple QIF files in a single bulk operation. When you select multiple files:
 
 1. Files are processed sequentially in the order listed
 2. Categories, payees, and accounts created in file 1 are available for file 2, and so on
 3. Transfer matching happens across all files in the batch
 
-**The best approach is to select ALL your QIF files at once** and let Monize process them in order. 
+**The best approach is to select ALL your QIF files at once** and let Pryvanta process them in order. 
 
 ---
 
-## Part 6: Importing QIF Files into Monize Step by Step
+## Part 6: Importing QIF Files into Pryvanta Step by Step
 
 Navigate to **Tools > Import Transactions** to begin the import process.
 
@@ -423,7 +423,7 @@ The upload step presents a drag-and-drop area where you can select your QIF file
 
 1. Click the upload area or drag your QIF files onto it
 2. You can select **multiple files** at once for bulk import
-3. Monize parses each file and extracts metadata:
+3. Pryvanta parses each file and extracts metadata:
    - Account type detected from the QIF header
    - Number of transactions
    - Date range of transactions
@@ -437,7 +437,7 @@ After parsing, you advance to account selection.
 
 ### Step 2: Select Destination Account
 
-For each QIF file, you need to specify which Monize account the transactions should be imported into.
+For each QIF file, you need to specify which Pryvanta account the transactions should be imported into.
 
 ![Select Destination Account](images/import-select-account.png)
 
@@ -455,7 +455,7 @@ Choose from the **"Import into account"** dropdown. The dropdown shows all compa
 - For **investment QIF files** (detected type: Investment), only brokerage accounts are shown
 - For **regular QIF files**, all non-brokerage accounts are shown
 
-> **Auto-Matching:** Monize attempts to match QIF filenames to account names automatically. If a match is found, it is pre-selected in the dropdown. When you upload several files at once, every file gets its own dropdown; files matched by name are shown in green, and files Monize could only guess for (by account type) in amber.
+> **Auto-Matching:** Pryvanta attempts to match QIF filenames to account names automatically. If a match is found, it is pre-selected in the dropdown. When you upload several files at once, every file gets its own dropdown; files matched by name are shown in green, and files Pryvanta could only guess for (by account type) in amber.
 
 ![Select Destination Accounts for a bulk import](images/import-select-account-bulk.png)
 
@@ -478,13 +478,13 @@ The new account is created immediately and auto-selected as the destination.
 
 #### Date Format
 
-Monize detects the date format (MM/DD/YYYY, DD/MM/YYYY, YYYY-MM-DD or YYYY-DD-MM) from the dates in each file; the date range in the information box shows how they were read. There is no override on this step, so if the dates look swapped, check your Windows regional date setting and export again.
+Pryvanta detects the date format (MM/DD/YYYY, DD/MM/YYYY, YYYY-MM-DD or YYYY-DD-MM) from the dates in each file; the date range in the information box shows how they were read. There is no override on this step, so if the dates look swapped, check your Windows regional date setting and export again.
 
 ### Step 3: Map Categories
 
-If the QIF file contains category references, you need to map them to Monize categories.
+If the QIF file contains category references, you need to map them to Pryvanta categories.
 
-> **Investment activities paid through another account:** Money exports a dividend, interest payment, sale or other investment activity whose cash went to a different account as `Investment Income:Dividends|[ICICI Bank]`: the activity's category, then the account. Monize lists that category here only for a dividend, interest, capital gain or other distribution, where an Income category you map it to becomes the transaction's Income Category (map it to an existing Income category: one the import creates is an Expense category unless its parent is an Income one, and is then left off and counted in the import summary), and for an "Other income" or "Other expenses" activity: one that names a security is an Other Income or Other Expense transaction of that security, which takes it as its Income Category or on its fee line, and one that names none is a plain cash row, which takes it; a sale's or a transfer's is not listed. Monize posts the activity's cash to the investment account's own cash account, not to ICICI Bank. Import ICICI Bank's QIF file as well: its matching transfer row moves the money from the investment account's cash into ICICI Bank. Without it, the investment's cash balance keeps the proceeds and ICICI Bank never receives them. Only a transfer activity (Transfer In, Transfer Out) moves money to the named account directly.
+> **Investment activities paid through another account:** Money exports a dividend, interest payment, sale or other investment activity whose cash went to a different account as `Investment Income:Dividends|[ICICI Bank]`: the activity's category, then the account. Pryvanta lists that category here only for a dividend, interest, capital gain or other distribution, where an Income category you map it to becomes the transaction's Income Category (map it to an existing Income category: one the import creates is an Expense category unless its parent is an Income one, and is then left off and counted in the import summary), and for an "Other income" or "Other expenses" activity: one that names a security is an Other Income or Other Expense transaction of that security, which takes it as its Income Category or on its fee line, and one that names none is a plain cash row, which takes it; a sale's or a transfer's is not listed. Pryvanta posts the activity's cash to the investment account's own cash account, not to ICICI Bank. Import ICICI Bank's QIF file as well: its matching transfer row moves the money from the investment account's cash into ICICI Bank. Without it, the investment's cash balance keeps the proceeds and ICICI Bank never receives them. Only a transfer activity (Transfer In, Transfer Out) moves money to the named account directly.
 
 ![Map Categories](images/import-map-categories.png)
 
@@ -494,7 +494,7 @@ Categories are displayed in three groups:
 
 1. **Needs attention** (amber border) -- Categories that could not be auto-matched. These require your input.
 2. **Auto-matched to loan accounts** (shown expanded) -- Categories that match loan or mortgage account names, indicating loan payments.
-3. **Auto-matched to categories** (collapsed by default) -- Categories that Monize matched to existing categories. Click **Show *n* auto-matched to categories** to expand and verify.
+3. **Auto-matched to categories** (collapsed by default) -- Categories that Pryvanta matched to existing categories. Click **Show *n* auto-matched to categories** to expand and verify.
 
 #### Summary Line
 
@@ -508,7 +508,7 @@ At the top of the list, a line summarizes the mapping status:
 For each unmatched category, you can:
 
 **Option A: Map to an existing category**
-- Select from the dropdown of existing Monize categories
+- Select from the dropdown of existing Pryvanta categories
 
 **Option B: Create a new category**
 - Enter a new category name under **Or create new**
@@ -521,7 +521,7 @@ For each unmatched category, you can:
 
 #### Loan Category Detection
 
-If a QIF category name matches an existing loan or mortgage account name, Monize detects it as a loan payment. These transactions are imported as transfers to the loan account rather than regular categorized transactions.
+If a QIF category name matches an existing loan or mortgage account name, Pryvanta detects it as a loan payment. These transactions are imported as transfers to the loan account rather than regular categorized transactions.
 
 You can also tick **This is a loan payment** on any category yourself. Then pick the loan under **Select existing loan**, or create it with **Or create new loan**: its name, **Loan type** (Loan or Mortgage), **Institution** and **Initial loan amount** (the original principal).
 
@@ -533,7 +533,7 @@ This step appears only when importing investment QIF files that contain security
 
 #### Security Lookup
 
-Monize can look up securities automatically:
+Pryvanta can look up securities automatically:
 - A lookup runs automatically for every unmatched security when you first reach this step ("Looking up securities...")
 - Click **Lookup** next to any security to search again by what is in its symbol or name field; when several securities fit, you choose one from a list
 - Lookup results fill in the security name, symbol, type, exchange and currency, trying your preferred exchanges (**Settings > Preferences**) first
@@ -650,7 +650,7 @@ These steps apply to the QIF method. After a direct `.mny` import, see [After th
 
 ### 7.1 Verify Account Balances
 
-Compare each account's current balance in Monize against your Microsoft Money records. If balances do not match:
+Compare each account's current balance in Pryvanta against your Microsoft Money records. If balances do not match:
 
 1. Check the opening balance -- it should match the balance as of the first transaction date
 2. Look for missing or duplicate transactions
@@ -658,7 +658,7 @@ Compare each account's current balance in Monize against your Microsoft Money re
 
 ### 7.2 Review Cross-Currency Transfers
 
-Cross-currency transfers from Microsoft Money may need manual adjustment because the QIF format does not include exchange rate information. Monize estimates the receiving side at the historical exchange rate and marks it with an **Estimated amount** badge. Search transactions for `is:provisional` to list those rows. Importing the receiving account's file replaces the estimate with its own amount; otherwise edit the amount to the one that actually arrived, or choose **Confirm amount** on a row whose estimate is right.
+Cross-currency transfers from Microsoft Money may need manual adjustment because the QIF format does not include exchange rate information. Pryvanta estimates the receiving side at the historical exchange rate and marks it with an **Estimated amount** badge. Search transactions for `is:provisional` to list those rows. Importing the receiving account's file replaces the estimate with its own amount; otherwise edit the amount to the one that actually arrived, or choose **Confirm amount** on a row whose estimate is right.
 
 ### 7.3 Verify Investment Holdings
 
@@ -695,7 +695,7 @@ Run the **Uncategorized Transactions** report (**Reports > Uncategorized Transac
 
 ### 7.8 Verify Net Worth
 
-Navigate to the Dashboard and check the Net Worth chart. Monize automatically calculates monthly net worth snapshots after import. Compare the trend against your Microsoft Money net worth report.
+Navigate to the Dashboard and check the Net Worth chart. Pryvanta automatically calculates monthly net worth snapshots after import. Compare the trend against your Microsoft Money net worth report.
 
 ---
 
@@ -742,7 +742,7 @@ For `.mny` import problems, see [Troubleshooting the .mny Import](#troubleshooti
 **Cause:** Importing the same file twice, or transfer transactions appearing in both accounts.
 
 **Solution:**
-- Monize skips the second side of a transfer that is already recorded when importing the other account
+- Pryvanta skips the second side of a transfer that is already recorded when importing the other account
 - If duplicates still appear, use the **Duplicate Transaction Finder** report to identify and remove them
 - For future imports, always import all related files in a single bulk operation
 
@@ -752,7 +752,7 @@ For `.mny` import problems, see [Troubleshooting the .mny Import](#troubleshooti
 
 **Solution:**
 - When possible, import all files at once using bulk import
-- Check that account names in QIF match the Monize account names
+- Check that account names in QIF match the Pryvanta account names
 - Manually link unmatched transfers by editing the transactions
 
 #### Investment Securities Not Found
@@ -796,26 +796,26 @@ For `.mny` import problems, see [Troubleshooting the .mny Import](#troubleshooti
 
 ## Part 10: What Cannot Be Imported via QIF
 
-The QIF format and Microsoft Money export have limitations. The following data must be recreated manually in Monize. Several of these limits do not apply to the direct `.mny` import -- the right-hand column says which.
+The QIF format and Microsoft Money export have limitations. The following data must be recreated manually in Pryvanta. Several of these limits do not apply to the direct `.mny` import -- the right-hand column says which.
 
 | Data Type | Status (QIF) | Notes |
 |-----------|--------|-------|
 | **Account balances** | Auto-detected | Extracted from QIF "Opening Balance" record. The `.mny` import computes and verifies every balance from the file |
 | **Transactions** | Imported | All regular and investment transactions |
-| **Voided transactions** | Imported (as void) | Money exports these as $0.00 rows with a `VOID ` payee prefix and the amount dropped. Monize strips the prefix (so no separate "VOID ..." payees are created), marks the transaction **void**, and adds a note that the original amount was lost in the export. The `.mny` import keeps the original amount |
+| **Voided transactions** | Imported (as void) | Money exports these as $0.00 rows with a `VOID ` payee prefix and the amount dropped. Pryvanta strips the prefix (so no separate "VOID ..." payees are created), marks the transaction **void**, and adds a note that the original amount was lost in the export. The `.mny` import keeps the original amount |
 | **Categories** | Imported | Created during import mapping |
 | **Payees** | Imported | Created automatically from QIF data |
 | **Securities** | Imported | Created during import mapping |
 | **Price history** | Not exported | Imported by the `.mny` import |
 | **Exchange rates** | Not exported | Imported by the `.mny` import |
 | **Scheduled transactions** | Not exported | Must be recreated in Bills & Deposits. Imported by the `.mny` import |
-| **Budgets** | Not exported | Must be recreated using [Budgets](budgets.md) -- Monize can auto-generate budgets from your imported spending history. Not imported by the `.mny` import either |
-| **Savings goals** | Not exported | No equivalent entity in Monize. Not imported by the `.mny` import either |
-| **Reports** | Not applicable | Monize has its own reporting system |
+| **Budgets** | Not exported | Must be recreated using [Budgets](budgets.md) -- Pryvanta can auto-generate budgets from your imported spending history. Not imported by the `.mny` import either |
+| **Savings goals** | Not exported | No equivalent entity in Pryvanta. Not imported by the `.mny` import either |
+| **Reports** | Not applicable | Pryvanta has its own reporting system |
 | **Loan amortization** | Not exported | Loan payment transactions are imported, but amortization schedules must be set up manually |
 | **Account numbers** | Not in QIF | QIF format does not include account numbers |
 | **Cheque images** | Not in QIF | Physical cheque images cannot be exported. Attachments are not imported from `.mny` either |
-| **Online banking links** | Not applicable | Monize does not use online banking connections |
+| **Online banking links** | Not applicable | Pryvanta does not use online banking connections |
 | **Planner/forecast data** | Not exported | Financial plans must be recreated |
 | **Invoices/customers** | Not exported | Business data is not supported |
 
@@ -825,7 +825,7 @@ The QIF format and Microsoft Money export have limitations. The following data m
 
 ### Recommended: Direct .mny Import
 
-1. Work from a copy of the `.mny` file, into an empty Monize profile
+1. Work from a copy of the `.mny` file, into an empty Pryvanta profile
 2. **Tools > Import Transactions**, select the `.mny` file (one at a time)
 3. Enter the file password if prompted
 4. Review accounts, balances, options and scheduled bills -- untick what you do not want
@@ -838,7 +838,7 @@ The QIF format and Microsoft Money export have limitations. The following data m
 3. Investment accounts need two exports (Investment + Regular)
 4. Name each file after its account
 
-### Importing QIF into Monize
+### Importing QIF into Pryvanta
 
 1. **Tools > Import Transactions**
 2. Select all files at once for bulk import

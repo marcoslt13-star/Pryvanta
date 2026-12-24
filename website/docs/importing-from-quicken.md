@@ -1,12 +1,12 @@
 # Importing from Quicken
 
-This is the complete guide to migrating your financial data from Quicken to Monize using QIF file exports. It covers exporting from Quicken, preparing your data, and importing into Monize. For importing from other sources using CSV or OFX/QFX files, see [Importing Transactions](importing-transactions.md). For migrating from Microsoft Money, see [Importing from Microsoft Money](importing-from-microsoft-money.md).
+This is the complete guide to migrating your financial data from Quicken to Pryvanta using QIF file exports. It covers exporting from Quicken, preparing your data, and importing into Pryvanta. For importing from other sources using CSV or OFX/QFX files, see [Importing Transactions](importing-transactions.md). For migrating from Microsoft Money, see [Importing from Microsoft Money](importing-from-microsoft-money.md).
 
 ---
 
 ## Overview
 
-Quicken uses QIF (Quicken Interchange Format) for data export. Monize includes a comprehensive QIF import wizard that handles:
+Quicken uses QIF (Quicken Interchange Format) for data export. Pryvanta includes a comprehensive QIF import wizard that handles:
 
 - Regular banking transactions (chequing, savings, credit cards)
 - Investment transactions (buy, sell, dividends, splits, reinvestments)
@@ -17,7 +17,7 @@ Quicken uses QIF (Quicken Interchange Format) for data export. Monize includes a
 - Security creation and mapping
 - Multi-account full-file exports (all accounts in a single QIF file)
 
-Monize auto-detects whether a QIF file is a single-account export or a full-file export and adapts the import wizard accordingly. Quicken for Mac's `.qmtf` transfer files are QIF under another extension, with section headers in capitals and Mac line endings; Monize reads them exactly like a `.qif` file.
+Pryvanta auto-detects whether a QIF file is a single-account export or a full-file export and adapts the import wizard accordingly. Quicken for Mac's `.qmtf` transfer files are QIF under another extension, with section headers in capitals and Mac line endings; Pryvanta reads them exactly like a `.qif` file.
 
 ---
 
@@ -26,7 +26,7 @@ Monize auto-detects whether a QIF file is a single-account export or a full-file
 > [!WARNING]
 > **Future-Dated Transactions Are Not Supported**
 >
-> Monize does not support importing future-dated transactions. Quicken's QIF export defaults to a far-future end date that includes scheduled and future transactions. **When exporting, always set the "to" date to today's date** to exclude them. See [Removing Future-Dated Transactions](#removing-future-dated-transactions) if you need to clean up a file that was already exported with future transactions.
+> Pryvanta does not support importing future-dated transactions. Quicken's QIF export defaults to a far-future end date that includes scheduled and future transactions. **When exporting, always set the "to" date to today's date** to exclude them. See [Removing Future-Dated Transactions](#removing-future-dated-transactions) if you need to clean up a file that was already exported with future transactions.
 
 ---
 
@@ -40,7 +40,7 @@ Export one account at a time:
 
 1. In Quicken, select the account you want to export
 2. Go to **File > Export > QIF File**
-3. **Important:** Change the **"to"** date to **today's date**. Quicken defaults this to a far-future date (e.g., 31/12/2099), which will include scheduled and future-dated transactions that Monize cannot import.
+3. **Important:** Change the **"to"** date to **today's date**. Quicken defaults this to a far-future date (e.g., 31/12/2099), which will include scheduled and future-dated transactions that Pryvanta cannot import.
 4. Select the transactions to include
 5. Save the `.qif` file with a descriptive name (e.g., `Chequing.qif`, `Visa.qif`)
 6. Repeat for each account
@@ -55,7 +55,7 @@ Export your entire Quicken data file at once:
 
 1. In Quicken, go to **File > Export > QIF File**
 2. Select **All Accounts** (or select multiple accounts)
-3. **Important:** Change the **"to"** date to **today's date**. Quicken defaults this to a far-future date (e.g., 31/12/2099), which will include scheduled and future-dated transactions that Monize cannot import. Set it to today's date to export only past and present transactions.
+3. **Important:** Change the **"to"** date to **today's date**. Quicken defaults this to a far-future date (e.g., 31/12/2099), which will include scheduled and future-dated transactions that Pryvanta cannot import. Set it to today's date to export only past and present transactions.
 4. Ensure categories and tags are included in the export
 5. Save the `.qif` file
 
@@ -115,9 +115,9 @@ If you are importing multiple single-account QIF files, the order matters for tr
 4. Investment Accounts
 ```
 
-Monize matches pending transfers from previously imported files, so importing accounts with the most outgoing transfers first ensures correct linking.
+Pryvanta matches pending transfers from previously imported files, so importing accounts with the most outgoing transfers first ensures correct linking.
 
-> **Tip:** Select all your QIF files at once for bulk import. Monize processes them sequentially and coordinates transfer matching across files.
+> **Tip:** Select all your QIF files at once for bulk import. Pryvanta processes them sequentially and coordinates transfer matching across files.
 
 ### Step 1: Upload QIF Files
 
@@ -125,7 +125,7 @@ Monize matches pending transfers from previously imported files, so importing ac
 
 1. Click the upload area or drag your QIF files onto it
 2. You can select **multiple files** at once for bulk import
-3. Monize parses each file and extracts:
+3. Pryvanta parses each file and extracts:
    - Account type detected from the QIF header
    - Number of transactions
    - Date range of transactions
@@ -135,7 +135,7 @@ Monize matches pending transfers from previously imported files, so importing ac
 
 ### Step 2: Select Destination Account
 
-For each QIF file, specify which Monize account the transactions should be imported into.
+For each QIF file, specify which Pryvanta account the transactions should be imported into.
 
 ![Select Destination Account](images/import-select-account.png)
 
@@ -153,7 +153,7 @@ Choose from the **Import into account** dropdown:
 - For **investment QIF files** (detected type: Investment), only brokerage accounts are shown, and a blue note says so
 - For **regular QIF files**, all non-brokerage accounts are shown
 
-> **Auto-Matching:** Monize matches QIF file names to account names automatically, so `Visa.qif` lands on your "Visa" account. When several files are uploaded together, each gets its own dropdown; files matched by name are shown in green and guesses in amber.
+> **Auto-Matching:** Pryvanta matches QIF file names to account names automatically, so `Visa.qif` lands on your "Visa" account. When several files are uploaded together, each gets its own dropdown; files matched by name are shown in green and guesses in amber.
 
 ![Select Destination Accounts for several QIF files](images/import-select-account-bulk.png)
 
@@ -169,13 +169,13 @@ The new account is auto-selected as the destination. Creating an **Investment** 
 
 #### Date Format
 
-Monize detects the date format from the dates in the file, including Quicken's space-padded dates. There is no override for a single-account file, so if the dates come out swapped (day and month), re-export from Quicken with your system's date format set to the format you expect. A full-file export has a **Date Format** dropdown on its review step (see [Part 4](#part-4-importing-a-full-file-qif-export)).
+Pryvanta detects the date format from the dates in the file, including Quicken's space-padded dates. There is no override for a single-account file, so if the dates come out swapped (day and month), re-export from Quicken with your system's date format set to the format you expect. A full-file export has a **Date Format** dropdown on its review step (see [Part 4](#part-4-importing-a-full-file-qif-export)).
 
-> **Quicken Date Quirk:** Quicken may pad single-digit days with spaces (e.g., `2/ 4/19` instead of `2/4/19`). Monize handles this automatically.
+> **Quicken Date Quirk:** Quicken may pad single-digit days with spaces (e.g., `2/ 4/19` instead of `2/4/19`). Pryvanta handles this automatically.
 
 ### Step 3: Map Categories
 
-Quicken uses colon-separated category paths (e.g., `Food:Groceries`, `Auto:Fuel`, `Fees & Charges:Bank Fee`). Monize automatically parses this hierarchy and matches each path against your existing categories.
+Quicken uses colon-separated category paths (e.g., `Food:Groceries`, `Auto:Fuel`, `Fees & Charges:Bank Fee`). Pryvanta automatically parses this hierarchy and matches each path against your existing categories.
 
 ![Map Categories for a Quicken file: a new category under an existing parent](images/import-quicken-map-categories.png)
 
@@ -183,17 +183,17 @@ A summary line counts the categories that need attention and those matched, and 
 
 1. **Needs attention** (amber border) -- Categories that could not be auto-matched. Require your input.
 2. **Auto-matched to loan accounts** (shown expanded) -- Matched to loan or mortgage account names (imported as payments to the loan account).
-3. **Auto-matched to categories** (collapsed) -- Successfully matched to existing Monize categories. Click **Show *n* auto-matched to categories** to review or change them.
+3. **Auto-matched to categories** (collapsed) -- Successfully matched to existing Pryvanta categories. Click **Show *n* auto-matched to categories** to review or change them.
 
-For a colon path Monize cannot match, the row comes already filled in to create the last level under its parent: `Auto:Parking` suggests a new "Parking" under an existing "Auto", or under a new parent "Auto" if you have none. Accept the suggestion, or change it. For each unmatched category, you can:
-- **Map to existing** -- Select an existing Monize category
+For a colon path Pryvanta cannot match, the row comes already filled in to create the last level under its parent: `Auto:Parking` suggests a new "Parking" under an existing "Auto", or under a new parent "Auto" if you have none. Accept the suggestion, or change it. For each unmatched category, you can:
+- **Map to existing** -- Select an existing Pryvanta category
 - **Or create new** -- Enter a new category name, then pick a **Parent category** (or **+ Create new parent...**)
 - **Skip** -- Leave the dropdown at **Skip (no category)**; categorize later
 - **This is a loan payment** -- Tick it to import the category's transactions as payments to an existing loan, or to a new loan you name with its type, institution and initial amount
 
 #### Automatic Category Hierarchy Creation
 
-When Monize creates new categories from Quicken's colon-separated paths:
+When Pryvanta creates new categories from Quicken's colon-separated paths:
 
 1. It detects the parent-child relationship from the colon separator
 2. Creates the parent category if it does not exist
@@ -208,10 +208,10 @@ This step appears only for investment QIF files containing security references.
 
 ![Map Securities](images/import-map-securities.png)
 
-When you reach the step, Monize looks up every security it could not match to one of yours (the line "Looking up securities..." shows while it runs) and fills in what it finds. A row shows a green border once it is ready and an amber one while it needs attention.
+When you reach the step, Pryvanta looks up every security it could not match to one of yours (the line "Looking up securities..." shows while it runs) and fills in what it finds. A row shows a green border once it is ready and an amber one while it needs attention.
 
 For each security, you can:
-- **Map to existing** -- Select from the dropdown of existing Monize securities (it starts at **Skip (no security)**)
+- **Map to existing** -- Select from the dropdown of existing Pryvanta securities (it starts at **Skip (no security)**)
 - **Or create new (symbol)** -- Enter the symbol, the **Security name**, the **Security type** (Stock, ETF, Mutual Fund, Bond, Option, GIC, Cryptocurrency, Cash/Money Market or Other), the **Exchange** and the **Currency**. Picking an exchange sets the currency that exchange trades in
 - **Lookup** -- Search again by name or symbol. When several securities fit, you choose the right one from a list
 
@@ -224,7 +224,7 @@ This step appears when the QIF file references transfers to other accounts (usin
 ![Map Transfer Accounts](images/import-map-accounts.png)
 
 For each referenced account (names that match one of your accounts are filled in already):
-- **Map to existing** -- Select from the dropdown of existing Monize accounts
+- **Map to existing** -- Select from the dropdown of existing Pryvanta accounts
 - **Or create new** -- Enter the account name, then choose its **Account type** and **Currency**
 
 > **Bulk Import Tip:** If you are importing all files at once, transfers between accounts in the batch are linked automatically. You only need to map accounts that are not part of the current import.
@@ -243,7 +243,7 @@ Click **Import Transactions** to execute. Each file is imported inside a databas
 
 ### Step 7: Import Complete
 
-After import, Monize displays:
+After import, Pryvanta displays:
 
 | Metric | Description |
 |--------|-------------|
@@ -263,7 +263,7 @@ If a loan or mortgage account was created without scheduled payments, **Set Up P
 
 ## Part 4: Importing a Full-File QIF Export
 
-When you upload a full-file QIF export, Monize detects it automatically (by the presence of several `!Account` sections or a `!Type:Cat` category list) and adapts the import wizard.
+When you upload a full-file QIF export, Pryvanta detects it automatically (by the presence of several `!Account` sections or a `!Type:Cat` category list) and adapts the import wizard.
 
 ### How Full-File Import Differs
 
@@ -304,7 +304,7 @@ After importing your Quicken data, take these steps to verify and finalize your 
 
 ### 5.1 Verify Account Balances
 
-Compare each account's current balance in Monize against Quicken. If balances do not match:
+Compare each account's current balance in Pryvanta against Quicken. If balances do not match:
 
 1. Check the opening balance -- it should match the balance as of the first transaction date
 2. Look for missing or duplicate transactions
@@ -389,7 +389,7 @@ Understanding the QIF format can help when troubleshooting or manually editing f
 
 ### Account Type Headers
 
-| QIF Header | Monize Account Type |
+| QIF Header | Pryvanta Account Type |
 |------------|-------------------|
 | `!Type:Bank` | Chequing |
 | `!Type:Cash` | Cash |
@@ -404,7 +404,7 @@ Understanding the QIF format can help when troubleshooting or manually editing f
 - **Category hierarchy:** Uses colon separator (e.g., `Food:Groceries`) unlike Microsoft Money's `/` separator
 - **Date padding:** Quicken may pad single-digit days with spaces (e.g., `2/ 4/19`)
 - **Tags:** Appended after `/` in the category field (e.g., `Food:Groceries/Vacation`)
-- **Investment fees and distributions:** a commission (`O`) is one fee line. The amount of a dividend, interest or capital gain record is what was paid into the account, so Monize reports the gross as that amount plus the commission. The category (`L`) of a dividend, interest, capital gain or reinvestment record becomes the transaction's Income Category when it maps to one of your Income categories, so the income counts in your category reports. A category you leave unmapped is left off. One that maps to a category of another type is left off too, and the import summary says how many transactions it imported without an income category for that reason. A category the import creates for you is an Expense category unless its parent is an Income one, so in **Map Categories** pick an existing Income category (such as **Investment Income: Dividends**) for these. You can also choose one afterwards; see [Fees and Taxes](investments.md#fees-and-taxes)
+- **Investment fees and distributions:** a commission (`O`) is one fee line. The amount of a dividend, interest or capital gain record is what was paid into the account, so Pryvanta reports the gross as that amount plus the commission. The category (`L`) of a dividend, interest, capital gain or reinvestment record becomes the transaction's Income Category when it maps to one of your Income categories, so the income counts in your category reports. A category you leave unmapped is left off. One that maps to a category of another type is left off too, and the import summary says how many transactions it imported without an income category for that reason. A category the import creates for you is an Expense category unless its parent is an Income one, so in **Map Categories** pick an existing Income category (such as **Investment Income: Dividends**) for these. You can also choose one afterwards; see [Fees and Taxes](investments.md#fees-and-taxes)
 - **Employee stock options:** `Grant`, `Vest`, `Exercise` and `Expire` records import as Grant, Vest, Exercise (Employee Option) and Expire (Employee Option), records on the option security that move no cash and no shares and count in the [Employee options panel](investments.md#employee-stock-options). The option security, untyped or of type Option, becomes an Employee stock option; a row on a security of any other type, such as a stock, is refused. If one of them has an amount in the file, the import summary says how many did: check the cash balance, and record the purchase of the shares from an exercise as a Buy of the stock if the file does not already hold one
 - **Full-file sections:** `!Type:Cat` for category definitions, `!Type:Tag` for tag definitions, `!Account` for account blocks
 
@@ -435,7 +435,7 @@ Understanding the QIF format can help when troubleshooting or manually editing f
 **Cause:** Importing the same file twice, or transfer transactions appearing in both accounts.
 
 **Solution:**
-- Monize skips the second side of a transfer that is already recorded when importing the other account
+- Pryvanta skips the second side of a transfer that is already recorded when importing the other account
 - If duplicates still appear, use the **Duplicate Transaction Finder** report
 - For future imports, import all related files in a single bulk operation
 
@@ -477,7 +477,7 @@ Understanding the QIF format can help when troubleshooting or manually editing f
 
 ## Part 9: What Cannot Be Imported
 
-The QIF format and Quicken export have limitations. The following data must be recreated manually in Monize:
+The QIF format and Quicken export have limitations. The following data must be recreated manually in Pryvanta:
 
 | Data Type | Status | Notes |
 |-----------|--------|-------|
@@ -490,12 +490,12 @@ The QIF format and Quicken export have limitations. The following data must be r
 | **Securities** | Imported | Created during import mapping |
 | **Future transactions** | Not supported | Must be removed before import; recreate as scheduled transactions |
 | **Scheduled transactions** | Not exported | Must be recreated in [Bills & Deposits](bills-and-deposits.md) |
-| **Budgets** | Not exported | Must be recreated using [Budgets](budgets.md) -- Monize can auto-generate from imported spending history |
-| **Reports** | Not applicable | Monize has its own reporting system |
+| **Budgets** | Not exported | Must be recreated using [Budgets](budgets.md) -- Pryvanta can auto-generate from imported spending history |
+| **Reports** | Not applicable | Pryvanta has its own reporting system |
 | **Loan amortization** | Not exported | Loan payment transactions are imported, but schedules must be set up manually |
 | **Account numbers** | Not in QIF | QIF format does not include account numbers |
 | **Attachments** | Not in QIF | Receipt images or attached documents cannot be exported |
-| **Online banking links** | Not applicable | Monize does not use online banking connections |
+| **Online banking links** | Not applicable | Pryvanta does not use online banking connections |
 
 ---
 
@@ -508,7 +508,7 @@ The QIF format and Quicken export have limitations. The following data must be r
 3. Set date range to end on or before today (to avoid future transactions)
 4. Save the `.qif` file
 
-### Import into Monize
+### Import into Pryvanta
 
 1. **Tools > Import Transactions**
 2. Upload your QIF file(s), or one full-file export

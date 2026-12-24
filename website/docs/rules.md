@@ -175,7 +175,7 @@ Percentages must add up to exactly 100% when every part is a percentage; otherwi
 
 #### Settling a Loan Installment
 
-**Settle a loan installment** is for a bank debit that pays a mortgage or loan installment as one amount. Choose the **Loan account** and how many **Days before the due date** and **Days after the due date** the bank may take the payment. A matched debit pays the installment due in that window: it becomes a split, with the principal transferred to the loan account and the interest booked to the loan's interest category (or the **Interest category** you choose), both priced by Monize for that installment. A mortgage's [fees](accounts.md#mortgage-fees) each become their own line too, at the amount the fee charges for that installment, and only the rest of the debit is divided into principal and interest. **Debit Above the Installment** and **Debit Below the Installment** decide what happens when the amounts differ by more than a few cents: pay the difference as extra principal, pay the interest first, or leave the transaction alone. Turn off automatic posting on the loan's scheduled payment so the installment is not paid twice; the editor warns you when it is on. The **Payment matching** option on a mortgage or loan creates a rule like this for you; see [Payment Matching](accounts.md#payment-matching).
+**Settle a loan installment** is for a bank debit that pays a mortgage or loan installment as one amount. Choose the **Loan account** and how many **Days before the due date** and **Days after the due date** the bank may take the payment. A matched debit pays the installment due in that window: it becomes a split, with the principal transferred to the loan account and the interest booked to the loan's interest category (or the **Interest category** you choose), both priced by Pryvanta for that installment. A mortgage's [fees](accounts.md#mortgage-fees) each become their own line too, at the amount the fee charges for that installment, and only the rest of the debit is divided into principal and interest. **Debit Above the Installment** and **Debit Below the Installment** decide what happens when the amounts differ by more than a few cents: pay the difference as extra principal, pay the interest first, or leave the transaction alone. Turn off automatic posting on the loan's scheduled payment so the installment is not paid twice; the editor warns you when it is on. The **Payment matching** option on a mortgage or loan creates a rule like this for you; see [Payment Matching](accounts.md#payment-matching).
 
 ---
 
@@ -223,7 +223,7 @@ The **History** section of a saved rule lists the latest transactions it changed
 
 ---
 
-## Rules Elsewhere in Monize
+## Rules Elsewhere in Pryvanta
 
 - **Imports.** Rules set to run on import apply to every imported transaction; they see the payee text as it was in the file. See [Importing Transactions](importing-transactions.md#rules).
 - **Bank Sync preview.** Expanding a row in the preview of a bank account's first sync shows which of your import rules match it and what they would change. See [Previewing and Syncing](settings-and-security.md#previewing-and-syncing).

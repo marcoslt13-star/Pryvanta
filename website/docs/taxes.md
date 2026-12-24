@@ -60,7 +60,7 @@ A guided tour, started from **Settings > Guided Tours**, walks through tax repor
 
 ## Payroll Deductions
 
-Many payroll deductions stop for the year once you have paid their maximum: in Canada, for example, CPP contributions and EI premiums, and in the United States the Social Security tax. A scheduled paycheque in Monize would otherwise keep deducting the same amount all year, so the bills you post and the forecast you plan with would be wrong for the last months of every year. A payroll deduction rule fixes that for one deduction on one paycheque.
+Many payroll deductions stop for the year once you have paid their maximum: in Canada, for example, CPP contributions and EI premiums, and in the United States the Social Security tax. A scheduled paycheque in Pryvanta would otherwise keep deducting the same amount all year, so the bills you post and the forecast you plan with would be wrong for the last months of every year. A payroll deduction rule fixes that for one deduction on one paycheque.
 
 ### Before You Start: a Split Paycheque
 
@@ -110,7 +110,7 @@ Click **+ New Rule**. One form creates the rules for several deductions of one p
 
 **+ Add another category** adds a row for the next deduction of the same bill, and the button beside a row removes it. All the rows are saved together or not at all.
 
-Monize fills in what it can from your history, and says so under the box:
+Pryvanta fills in what it can from your history, and says so under the box:
 
 - **Yearly maximum**: estimated from what the category has already collected. A deduction that stopped this year stopped at its maximum, so the year's total is the estimate; otherwise it is last year's total, or this year's when that is already higher.
 - **Expected per paycheque**: the amount your transactions in this category most often show over the last year.
@@ -134,7 +134,7 @@ What has been paid is read from your transactions at the moment the paycheque po
 
 A rule never changes a transaction that is already posted: it only shapes the next paycheque. Lines that are not deductions (the gross pay) are left alone, and a rule never raises a deduction above the bill's line.
 
-The same reduction shows wherever Monize looks ahead:
+The same reduction shows wherever Pryvanta looks ahead:
 
 - The [Cash Flow Forecast](bills-and-deposits.md#cash-flow-forecast) on the Bills & Deposits page and the dashboard projects each future paycheque with the reduced deduction, the larger net pay that follows, and the full deduction again after the reset date.
 - Editing one occurrence of the paycheque (see [Overriding Individual Occurrences](bills-and-deposits.md#overriding-individual-occurrences)) opens it with the lines as the posting will cap them.
@@ -159,7 +159,7 @@ When two paycheques deduct to the same category (a mid-month and a month-end pay
 
 ### Reminder Before the Reset
 
-Two months before a rule resets, Monize sends a notification asking you to confirm next year's maximum, since most maximums change every year. Nothing changes if you do not act: the rule keeps its values and resets on its date. Open the notification to go to Payroll Deductions and edit the rule. Where the notification is delivered is set under [Notifications](settings-and-security.md#notifications).
+Two months before a rule resets, Pryvanta sends a notification asking you to confirm next year's maximum, since most maximums change every year. Nothing changes if you do not act: the rule keeps its values and resets on its date. Open the notification to go to Payroll Deductions and edit the rule. Where the notification is delivered is set under [Notifications](settings-and-security.md#notifications).
 
 ### This Year and Next Year
 
@@ -177,7 +177,7 @@ The rules list shows the next period's maximum under the current one when they d
 
 ## Retirement Accounts
 
-Many countries cap what you can put into a retirement plan each year, and the contribution year often does not match the calendar year: a contribution to a Canadian RRSP counts for a tax year until about 1 March of the next one. A retirement plan in Monize holds those rules for one plan, such as an RRSP, a 401(k) or a TFSA, and answers the two questions that matter before the deadline: how much has gone in, and how much room is left.
+Many countries cap what you can put into a retirement plan each year, and the contribution year often does not match the calendar year: a contribution to a Canadian RRSP counts for a tax year until about 1 March of the next one. A retirement plan in Pryvanta holds those rules for one plan, such as an RRSP, a 401(k) or a TFSA, and answers the two questions that matter before the deadline: how much has gone in, and how much room is left.
 
 Nothing is entered twice. A plan reads the transactions you already record, so it needs the accounts your contributions arrive in and something that marks a contribution, usually a category.
 
@@ -197,7 +197,7 @@ Open **Tools > Taxes > Retirement Accounts**. With no plans yet, the page explai
 
 Click **Show Other Years**, or the arrow at the top right of the card, to add a row for every other plan year, newest first, back to your first contribution. Each starts folded to its bars, so you can compare the years at a glance; click one to see its details. **Hide Other Years** goes back to the current year alone. A warning triangle beside **Show Other Years** means one of the hidden years has a warning.
 
-**Expand All** shows and opens every year of every plan, and **Collapse All** folds them all to their bars. Monize remembers in this browser which plans show their other years and which years you left open.
+**Expand All** shows and opens every year of every plan, and **Collapse All** folds them all to their bars. Pryvanta remembers in this browser which plans show their other years and which years you left open.
 
 ### Scheduled contributions
 
@@ -249,11 +249,11 @@ If you delete the category or payee that a kind uses, the kind is shown as **Not
 
 ### Entering the Figures for a Year
 
-Limits usually change every year, and a personal limit often comes from your tax authority, so Monize does not supply them. Open the year and click **Enter figures**. To enter next year's limit early, open the current year and click the button for next year beside it. If next year already has a row on the card, open that row instead. For a year before your first contribution, click **Show Other Years** and choose it under **Earlier Plan Year** at the foot of the card.
+Limits usually change every year, and a personal limit often comes from your tax authority, so Pryvanta does not supply them. Open the year and click **Enter figures**. To enter next year's limit early, open the current year and click the button for next year beside it. If next year already has a row on the card, open that row instead. For a year before your first contribution, click **Show Other Years** and choose it under **Earlier Plan Year** at the foot of the card.
 
 ![The figures dialog for an RRSP plan year: the year's deadline, left empty to use the plan's default, the dates contributions count from and to, and the deduction limit](images/taxes-retirement-year.png)
 
-- **Deadline** is only for a year whose deadline is different from the plan's. Leave it empty to use the default. When the default falls on a weekend, the dialog offers the Monday after it; check the date your tax authority gives, since Monize does not know public holidays. Changing one year's deadline also moves the first day of the next year.
+- **Deadline** is only for a year whose deadline is different from the plan's. Leave it empty to use the default. When the default falls on a weekend, the dialog offers the Monday after it; check the date your tax authority gives, since Pryvanta does not know public holidays. Changing one year's deadline also moves the first day of the next year.
 - **The limit** is one amount for each limit of the plan. Zero means there is no room; empty means you do not know it yet.
 
 Until a year has a figure, its limit shows **Not entered** with what has been used so far, and no bar. A limit that carries unused room forward needs a figure for every year from the first one you entered: when one is missing, the card names the year and offers to enter it.

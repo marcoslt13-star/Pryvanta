@@ -6,7 +6,7 @@ This guide covers importing transactions from bank-exported CSV files, OFX/QFX f
 
 ## Overview
 
-Monize can import transactions from files downloaded from your bank or financial institution, or exported from other personal finance software. This is useful for:
+Pryvanta can import transactions from files downloaded from your bank or financial institution, or exported from other personal finance software. This is useful for:
 
 - Regularly importing new transactions from your bank
 - Importing historical transactions from a bank statement download
@@ -25,7 +25,7 @@ The import process uses a step-by-step wizard that guides you through file uploa
 | Format | Extension | Description |
 |--------|-----------|-------------|
 | **CSV** | `.csv` | Comma-separated values. Flexible format -- requires column mapping. Banking or investment (brokerage) transactions. |
-| **OFX** | `.ofx`, `.xml` | Open Financial Exchange. Standardized format used by most banks. Some banks save the newer XML form of OFX with an `.xml` extension; Monize reads the start of an `.xml` file and imports it as OFX when it is one. |
+| **OFX** | `.ofx`, `.xml` | Open Financial Exchange. Standardized format used by most banks. Some banks save the newer XML form of OFX with an `.xml` extension; Pryvanta reads the start of an `.xml` file and imports it as OFX when it is one. |
 | **QFX** | `.qfx` | Quicken Financial Exchange. Identical to OFX with a Quicken-specific wrapper. |
 | **QIF** | `.qif` | Quicken Interchange Format. Supports both Microsoft Money and Quicken exports. See [Importing Quicken QIF Files](#importing-quicken-qif-files) and [Importing from Microsoft Money](importing-from-microsoft-money.md). |
 | **QMTF** | `.qmtf` | Quicken for Mac's transfer file. It is QIF under another extension and imports the same way. |
@@ -48,25 +48,25 @@ You can also start an import from a specific account: on the **Accounts** page, 
 
 ### Sharing Files from Another App
 
-When Monize is installed as an app (see [Installing as a Progressive Web App](getting-started.md#installing-as-a-progressive-web-app)), you can share a bank download to it from your phone's or computer's share sheet. Choose **Import as a statement** on the **Shared with Monize** screen and the wizard opens with the files already loaded, exactly as if you had picked them here. Nothing is imported until you click the import button on the review step.
+When Pryvanta is installed as an app (see [Installing as a Progressive Web App](getting-started.md#installing-as-a-progressive-web-app)), you can share a bank download to it from your phone's or computer's share sheet. Choose **Import as a statement** on the **Shared with Pryvanta** screen and the wizard opens with the files already loaded, exactly as if you had picked them here. Nothing is imported until you click the import button on the review step.
 
 ---
 
 ## Importing CSV Files
 
-CSV is the most flexible import format. Because CSV files have no standard column layout, you must tell Monize which columns contain the date, amount, payee, and other fields.
+CSV is the most flexible import format. Because CSV files have no standard column layout, you must tell Pryvanta which columns contain the date, amount, payee, and other fields.
 
 ### Step 1: Upload CSV Files
 
 1. Click the upload area or drag your CSV file(s) onto it
-2. Monize reads the file and extracts the column headers and sample rows
+2. Pryvanta reads the file and extracts the column headers and sample rows
 3. You can select multiple CSV files for bulk import; they are all read with the mapping you set up for the first one
 
-> **File Format:** Monize auto-detects the delimiter (comma, semicolon, or tab) and the date format. You can override both in the next step.
+> **File Format:** Pryvanta auto-detects the delimiter (comma, semicolon, or tab) and the date format. You can override both in the next step.
 
 ### Step 2: CSV Column Mapping
 
-This step is unique to CSV imports. You configure how Monize interprets your CSV columns.
+This step is unique to CSV imports. You configure how Pryvanta interprets your CSV columns.
 
 ![CSV Column Mapping: the options bar, data preview and column mapping](images/import-csv-column-mapping.png)
 
@@ -92,9 +92,9 @@ At the top of the mapping step, an options bar lets you configure:
 | MMM DD, YYYY | Mar 15, 2026 | Month as a word, month first; also reads March 15 2026 |
 | Custom... | DD.MM.YYYY | Enter any pattern using YYYY/YY, MMM (the month as a word), MM, DD tokens with any separator (-, /, ., comma, space) |
 
-Monize auto-detects the date format by reading every row of the date column and choosing the format that reads the most of them, so a day-first statement is recognized even when its first rows fall on the 1st to the 12th. If dates appear wrong, select the correct format from the dropdown or enter a custom pattern.
+Pryvanta auto-detects the date format by reading every row of the date column and choosing the format that reads the most of them, so a day-first statement is recognized even when its first rows fall on the 1st to the 12th. If dates appear wrong, select the correct format from the dropdown or enter a custom pattern.
 
-A month written as a word is read in any of the languages Monize is available in, in full, abbreviated or as its first three or more letters (Jan, Sept, janv., Mär). A name that could mean two different months (French "jui", for juin or juillet) is not guessed: the row is reported as an unreadable date.
+A month written as a word is read in any of the languages Pryvanta is available in, in full, abbreviated or as its first three or more letters (Jan, Sept, janv., Mär). A name that could mean two different months (French "jui", for juin or juillet) is not guessed: the row is reported as an unreadable date.
 
 A row whose date cannot be read under the chosen format is never imported on a guessed date: a day above 12 under the wrong day/month order, a date that does not exist (30 February), or a row with no date at all. The review step counts these rows and names each by its row in the file, and the completed import lists them among the skipped rows.
 
@@ -104,7 +104,7 @@ A table shows the first 5 rows of your CSV file with column headers. Use this to
 
 #### Auto-Column Matching
 
-Monize automatically suggests column mappings based on your CSV headers. It recognizes common header names such as "Date", "Transaction Date" or "Posting Date"; "Amount"; "Debit"/"Withdrawal" and "Credit"/"Deposit"; "Payee", "Description" or "Merchant"; "Category" and "Subcategory"; "Memo" or "Notes"; "Reference", "Check Number" or "Transaction ID"; "Tags" or "Labels"; and "Status" or "Cleared". You can review and adjust the suggested mappings before proceeding.
+Pryvanta automatically suggests column mappings based on your CSV headers. It recognizes common header names such as "Date", "Transaction Date" or "Posting Date"; "Amount"; "Debit"/"Withdrawal" and "Credit"/"Deposit"; "Payee", "Description" or "Merchant"; "Category" and "Subcategory"; "Memo" or "Notes"; "Reference", "Check Number" or "Transaction ID"; "Tags" or "Labels"; and "Status" or "Cleared". You can review and adjust the suggested mappings before proceeding.
 
 #### Column Mapping
 
@@ -150,7 +150,7 @@ Select the amount type based on how your CSV represents transaction amounts:
 
 ![The transaction type column settings](images/import-csv-type-column.png)
 
-> **Amount Parsing:** Monize handles currency symbols ($, £, €, ¥, ₹ and others) and currency codes or abbreviations before or after the number (`CHF 12.34`, `12.34 kr`, `Fr. 12.34`), thousands separators (including spaces and apostrophes, `1'234.56`), European decimal commas (`18,36` is 18.36 and `1.234,56` is 1234.56), parenthesized negatives (`($50.00)` is `-$50.00`), a minus sign before or after the number (`-12.34`, `12.34-`, including the typographic minus `−12.34`), and `DR` / `CR` markers (`12.34 DR` is -12.34, `12.34 CR` is 12.34). A single separator followed by exactly three digits, such as `1,234`, is read as a thousands separator. An empty amount, or one that is only a dash, is read as zero. A row whose amount cannot be read any of these ways (`N/A`, `12.34 pending`) is not imported: the review step lists it by row and the text the file gave, and the import result counts it among the skipped rows, so it is never imported as 0.00.
+> **Amount Parsing:** Pryvanta handles currency symbols ($, £, €, ¥, ₹ and others) and currency codes or abbreviations before or after the number (`CHF 12.34`, `12.34 kr`, `Fr. 12.34`), thousands separators (including spaces and apostrophes, `1'234.56`), European decimal commas (`18,36` is 18.36 and `1.234,56` is 1234.56), parenthesized negatives (`($50.00)` is `-$50.00`), a minus sign before or after the number (`-12.34`, `12.34-`, including the typographic minus `−12.34`), and `DR` / `CR` markers (`12.34 DR` is -12.34, `12.34 CR` is 12.34). A single separator followed by exactly three digits, such as `1,234`, is read as a thousands separator. An empty amount, or one that is only a dash, is read as zero. A row whose amount cannot be read any of these ways (`N/A`, `12.34 pending`) is not imported: the review step lists it by row and the text the file gave, and the import result counts it among the skipped rows, so it is never imported as 0.00.
 
 #### Transfer Detection Rules
 
@@ -162,34 +162,34 @@ See [Saved Column Mappings](#saved-column-mappings) below for details on saving 
 
 ### Step 3: Select Destination Account
 
-Choose which Monize account the transactions should be imported into.
+Choose which Pryvanta account the transactions should be imported into.
 
 ![Select Destination Account](images/import-select-account.png)
 
-- Select from the **Import into account** dropdown. Monize pre-selects the account whose name best matches the file name, or else an account of the type the file suggests
+- Select from the **Import into account** dropdown. Pryvanta pre-selects the account whose name best matches the file name, or else an account of the type the file suggests
 - Or click **+ Create new account** to create a new account inline: enter the **Account name**, **Account type** and **Currency**, then click **Create**. The new account is selected as the destination straight away
 
 ![Creating an account during import](images/import-create-account.png)
 
 > **Auto-Matching:** If you navigated to the import page from a specific account, that account is pre-selected and, for a single file, this step is skipped.
 
-When you import several files at once, the step lists every file with its transaction count and a destination dropdown (with **+ Create new** under it). Files matched to an account by name are shown in green; files Monize could only guess for are shown in amber, so you know which ones to check.
+When you import several files at once, the step lists every file with its transaction count and a destination dropdown (with **+ Create new** under it). Files matched to an account by name are shown in green; files Pryvanta could only guess for are shown in amber, so you know which ones to check.
 
 ![Select Destination Accounts for a bulk import](images/import-select-account-bulk.png)
 
 ### Step 4: Map Categories
 
-If your CSV file has a category column, Monize extracts the unique category values and asks you to map them to existing Monize categories or create new ones.
+If your CSV file has a category column, Pryvanta extracts the unique category values and asks you to map them to existing Pryvanta categories or create new ones.
 
 ![Map Categories](images/import-map-categories.png)
 
 A summary line counts the categories that need attention, those matched to categories, and those matched to loans. Categories are then displayed in groups:
 1. **Needs attention** (amber border) -- Categories that could not be auto-matched
 2. **Auto-matched to loan accounts** (shown expanded) -- Categories whose name matches a loan or mortgage account; their transactions are imported as payments to that account
-3. **Auto-matched to categories** (collapsed) -- Categories that matched existing Monize categories. Click **Show *n* auto-matched to categories** to check or change them
+3. **Auto-matched to categories** (collapsed) -- Categories that matched existing Pryvanta categories. Click **Show *n* auto-matched to categories** to check or change them
 
 For each category, you can:
-- **Map to existing** -- Select an existing Monize category
+- **Map to existing** -- Select an existing Pryvanta category
 - **Or create new** -- Enter a new category name. A **Parent category** dropdown then appears: leave it at **No parent (top-level)**, pick an existing category, or choose **+ Create new parent...** and name it
 - **Skip** -- Leave the dropdown at **Skip (no category)**; transactions import without a category
 - **This is a loan payment** -- Tick it to send the category's transactions to a loan as payments. Pick the loan under **Select existing loan**, or create one with **Or create new loan**, its **Loan type** (Loan or Mortgage), **Institution** and **Initial loan amount** (the original principal)
@@ -198,7 +198,7 @@ For each category, you can:
 
 ### Step 5: Map Transfer Accounts
 
-If transfer detection rules matched any transactions (see [Transfer Detection](#transfer-detection)), you map the account names they produced to Monize accounts. Each name already matching an account is filled in (green); for any other, pick one under **Map to existing**, or type a name under **Or create new** and choose its **Account type** and **Currency**.
+If transfer detection rules matched any transactions (see [Transfer Detection](#transfer-detection)), you map the account names they produced to Pryvanta accounts. Each name already matching an account is filled in (green); for any other, pick one under **Map to existing**, or type a name under **Or create new** and choose its **Account type** and **Currency**.
 
 ![Map Transfer Accounts](images/import-map-accounts.png)
 
@@ -216,7 +216,7 @@ Click **Import Transactions** to execute the import. Each file is imported insid
 
 ### Possible Duplicates
 
-Before anything is written, Monize compares the file with the transactions already in the destination account. A row with exactly the same amount as an existing transaction, dated up to 3 days before or after it, is a **possible duplicate** -- typically a bill you entered by hand, or posted from its schedule, before the statement arrived. Each existing transaction is matched with at most one row, the closest date first. Payees are not compared, because the bank's text rarely matches the payee you typed. Transfers and loan payments in the file, and rows already imported from an earlier download of the same OFX file, are not compared: they have their own checks.
+Before anything is written, Pryvanta compares the file with the transactions already in the destination account. A row with exactly the same amount as an existing transaction, dated up to 3 days before or after it, is a **possible duplicate** -- typically a bill you entered by hand, or posted from its schedule, before the statement arrived. Each existing transaction is matched with at most one row, the closest date first. Payees are not compared, because the bank's text rarely matches the payee you typed. Transfers and loan payments in the file, and rows already imported from an earlier download of the same OFX file, are not compared: they have their own checks.
 
 When there are possible duplicates, a **Possible duplicates** step lists them immediately before the import. Each row of the file is shown beside the transaction it looks like (date, amount, payee, category, status and memo), and you choose what to do with it:
 
@@ -238,7 +238,7 @@ After a successful import, you see:
 | Metric | Description |
 |--------|-------------|
 | **Imported** | Transactions successfully imported |
-| **Skipped** | Rows not imported: an OFX row imported before ("already imported"), the other side of a transfer that is already recorded ("transfer already recorded"), a possible duplicate you kept your transaction for ("kept your existing transaction instead", see [Possible Duplicates](#possible-duplicates)), a CSV row, QIF record or OFX transaction whose date could not be read ("date could not be read", or "no date"; Monize never makes up a date), or an investment CSV row missing what its action needs ("missing security", "missing quantity", "missing amount", "sell without price or proceeds", "split without ratio"). The skipped rows are listed with their date (for a CSV row, its row number too; for an unreadable date, the date text instead), amount and payee |
+| **Skipped** | Rows not imported: an OFX row imported before ("already imported"), the other side of a transfer that is already recorded ("transfer already recorded"), a possible duplicate you kept your transaction for ("kept your existing transaction instead", see [Possible Duplicates](#possible-duplicates)), a CSV row, QIF record or OFX transaction whose date could not be read ("date could not be read", or "no date"; Pryvanta never makes up a date), or an investment CSV row missing what its action needs ("missing security", "missing quantity", "missing amount", "sell without price or proceeds", "split without ratio"). The skipped rows are listed with their date (for a CSV row, its row number too; for an unreadable date, the date text instead), amount and payee |
 | **Errors** | Transactions that failed (with error details) |
 | **Categories created** | New categories added |
 | **Accounts created** | New accounts added |
@@ -315,7 +315,7 @@ The OFX/QFX import follows the same wizard but skips the column mapping step:
 
 ### Re-Importing Overlapping Downloads
 
-Every OFX row carries the bank's own transaction ID. Monize remembers it, so when you import a download that overlaps one you imported before, the rows already in the account are skipped and listed under **Skipped rows** as "already imported". You can therefore download a generous date range each time without creating duplicates. A row you have since edited to a different date or amount is no longer recognized and imports again.
+Every OFX row carries the bank's own transaction ID. Pryvanta remembers it, so when you import a download that overlaps one you imported before, the rows already in the account are skipped and listed under **Skipped rows** as "already imported". You can therefore download a generous date range each time without creating duplicates. A row you have since edited to a different date or amount is no longer recognized and imports again.
 
 #### Supported OFX Statement Types
 
@@ -328,7 +328,7 @@ Every OFX row carries the bank's own transaction ID. Monize remembers it, so whe
 
 #### OFX Transaction Types
 
-Monize recognizes the following OFX transaction types:
+Pryvanta recognizes the following OFX transaction types:
 
 | OFX Type | Handling |
 |----------|----------|
@@ -350,12 +350,12 @@ Monize recognizes the following OFX transaction types:
 
 ## Importing Quicken QIF Files
 
-Monize supports QIF files exported from Quicken, including both individual account exports and Quicken's full-file export (which contains all accounts, categories, and tags in a single QIF file), as well as Quicken for Mac's `.qmtf` files. Both layouts are auto-detected.
+Pryvanta supports QIF files exported from Quicken, including both individual account exports and Quicken's full-file export (which contains all accounts, categories, and tags in a single QIF file), as well as Quicken for Mac's `.qmtf` files. Both layouts are auto-detected.
 
 > [!IMPORTANT]
 > **Future-Dated Transactions**
 >
-> Monize does not currently support importing future-dated transactions. If your Quicken QIF file contains scheduled or future transactions, you must remove them from the QIF file before importing. See the full guide for details.
+> Pryvanta does not currently support importing future-dated transactions. If your Quicken QIF file contains scheduled or future transactions, you must remove them from the QIF file before importing. See the full guide for details.
 
 Key Quicken QIF features supported:
 - **Colon-separated category hierarchy** (e.g., `Food:Groceries`) -- parent/child categories created automatically
@@ -363,16 +363,16 @@ Key Quicken QIF features supported:
 - **Single-account export** -- one file per account, with bulk import support
 - **Date padding** -- Quicken's space-padded dates (e.g., `2/ 4/19`) handled automatically
 - **Tags** -- extracted from the `/` separator in category fields
-- **Tax settings on categories** -- in a full-file export, a category's `T` (tax-related) line ticks **Include on Tax Reports**, and its `R` line, a TXF tax schedule number, sets the category's tax form and form line (for example `R461` is the W-2 line for federal income tax withheld). Monize resolves `R` against the US TXF numbers (256-685) that Quicken and Microsoft Money both write and against Microsoft Money's Canadian tax line numbers (701-795); the two ranges do not overlap, so a number needs no locale. A number it does not know, or a value that is not a number, is never guessed: the category goes on a neutral line ("Line *n*") of a form called "Microsoft Money tax lines", and the import summary says how many categories that happened to. Rename the line later under [Taxes](taxes.md). The treatment is set from the category type (taxable income for Income, a deduction for Expense, tax paid for the tax-withheld lines of W-2, 1099-G and 1099-R). A category that already has these settings keeps them: the import only fills what is blank, and sets a form and its line together
+- **Tax settings on categories** -- in a full-file export, a category's `T` (tax-related) line ticks **Include on Tax Reports**, and its `R` line, a TXF tax schedule number, sets the category's tax form and form line (for example `R461` is the W-2 line for federal income tax withheld). Pryvanta resolves `R` against the US TXF numbers (256-685) that Quicken and Microsoft Money both write and against Microsoft Money's Canadian tax line numbers (701-795); the two ranges do not overlap, so a number needs no locale. A number it does not know, or a value that is not a number, is never guessed: the category goes on a neutral line ("Line *n*") of a form called "Microsoft Money tax lines", and the import summary says how many categories that happened to. Rename the line later under [Taxes](taxes.md). The treatment is set from the category type (taxable income for Income, a deduction for Expense, tax paid for the tax-withheld lines of W-2, 1099-G and 1099-R). A category that already has these settings keeps them: the import only fills what is blank, and sets a form and its line together
 - **Cleared status** -- Quicken's `*`/`c` (cleared) and `X`/`R` (reconciled) flags
 
-#### Amounts Monize Cannot Read
+#### Amounts Pryvanta Cannot Read
 
-Monize never imports an amount it cannot read as 0.00, and it never guesses. This applies to the `T` and `U` amount of a QIF record, to its split amounts, price, commission and quantity, and to the `TRNAMT` of an OFX transaction. In a CSV file the same holds for the amount column and, in an investment import, for the quantity, price and commission an action needs: text such as "N/A", "1,2.3" or "1.2.3" is reported, and a blank commission still means 0. An unreadable price is not reported when the row amount gives the price. The review step names the column of each such cell (amount, quantity, price or commission). A blank cell is read as unknown, never as an unreadable one, and an unreadable quantity or price on a dividend, interest or capital gain row is also read as unknown, so that row still imports. A record with such an amount is not imported. The review step lists it, and the import result counts it among the skipped rows. A QIF record is named by the line where it starts. An OFX transaction is named by its place in the file.
+Pryvanta never imports an amount it cannot read as 0.00, and it never guesses. This applies to the `T` and `U` amount of a QIF record, to its split amounts, price, commission and quantity, and to the `TRNAMT` of an OFX transaction. In a CSV file the same holds for the amount column and, in an investment import, for the quantity, price and commission an action needs: text such as "N/A", "1,2.3" or "1.2.3" is reported, and a blank commission still means 0. An unreadable price is not reported when the row amount gives the price. The review step names the column of each such cell (amount, quantity, price or commission). A blank cell is read as unknown, never as an unreadable one, and an unreadable quantity or price on a dividend, interest or capital gain row is also read as unknown, so that row still imports. A record with such an amount is not imported. The review step lists it, and the import result counts it among the skipped rows. A QIF record is named by the line where it starts. An OFX transaction is named by its place in the file.
 
-A QIF or OFX amount has fewer allowed forms than a CSV amount. It may have a sign before the number, a currency symbol (`$`, `₹`, `₽`) or a short currency word of up to four letters (`zł`, `kr`, `Kč`, `CAD`) before or after the number, and thousands or decimal separators (`1,234.56`, `1.234,56`, `-1 000,00 zł`). It may not have a minus sign after the number, parentheses, or a DR/CR marker (`12.34-`, `(12.34)`, `12.34 DR`). Monize reports such an amount, as it does `abc`, `12abc34` or `1,2,3.4.5`.
+A QIF or OFX amount has fewer allowed forms than a CSV amount. It may have a sign before the number, a currency symbol (`$`, `₹`, `₽`) or a short currency word of up to four letters (`zł`, `kr`, `Kč`, `CAD`) before or after the number, and thousands or decimal separators (`1,234.56`, `1.234,56`, `-1 000,00 zł`). It may not have a minus sign after the number, parentheses, or a DR/CR marker (`12.34-`, `(12.34)`, `12.34 DR`). Pryvanta reports such an amount, as it does `abc`, `12abc34` or `1,2,3.4.5`.
 
-A blank `T` on an investment record, such as a stock split, is read as 0.00. On a bank, cash or credit card record, a blank `T` is reported. If a record has both `T` and `U`, Monize reports it only when neither one can be read.
+A blank `T` on an investment record, such as a stock split, is read as 0.00. On a bank, cash or credit card record, a blank `T` is reported. If a record has both `T` and `U`, Pryvanta reports it only when neither one can be read.
 
 For the complete step-by-step guide including exporting from Quicken, import order, and troubleshooting, see **[Importing from Quicken](importing-from-quicken.md)**.
 
@@ -400,7 +400,7 @@ For the complete step-by-step guide including exporting from Quicken, import ord
 
 ### CSV Transfer Rules
 
-Since CSV files have no standard way to indicate transfers, Monize lets you define rules that identify transfer transactions based on patterns in the payee or category fields. Click **Add Rule** under **Transfer Detection Rules** on the column mapping step to add one.
+Since CSV files have no standard way to indicate transfers, Pryvanta lets you define rules that identify transfer transactions based on patterns in the payee or category fields. Click **Add Rule** under **Transfer Detection Rules** on the column mapping step to add one.
 
 ![CSV Transfer Detection Rules](images/import-csv-transfer-rules.png)
 
@@ -410,7 +410,7 @@ Each rule reads "*Field* contains *Pattern* as transfer from/to *Account*":
 |------|-------------|
 | **Field** | Which column to match: Payee or Category |
 | **Pattern** | Text to search for (case-insensitive, "contains" matching) |
-| **Account** | The Monize account the transfer goes to or comes from |
+| **Account** | The Pryvanta account the transfer goes to or comes from |
 
 Click **Remove** to delete a rule.
 
@@ -467,7 +467,7 @@ Click the **x** button next to any saved mapping name to delete it.
 
 ## Payee Matching During Import
 
-During import, Monize automatically resolves payee names using the following process:
+During import, Pryvanta automatically resolves payee names using the following process:
 
 1. **Exact match** -- If a payee with the same name already exists, the transaction is assigned to it
 2. **Alias match** -- If a payee alias pattern matches the imported name (see [Payee Aliases](categories-and-payees.md#payee-aliases)), the transaction is assigned to the canonical payee
@@ -489,7 +489,7 @@ After a transaction is imported, your rules set to run on import (**Tools > Rule
 
 ### Before Your First Import
 
-1. **Create your accounts** in Monize first, so they are available as import destinations (or create them inline during the import)
+1. **Create your accounts** in Pryvanta first, so they are available as import destinations (or create them inline during the import)
 2. **Set up payee aliases** for common payees that appear with varying names in bank files (e.g., "STARBUCKS #1234" vs "STARBUCKS #5678")
 3. **Set default categories** on payees, or write rules, to automate categorization during import
 
@@ -514,7 +514,7 @@ After a transaction is imported, your rules set to run on import (**Tools > Rule
 
 **Cause:** The date format was auto-detected incorrectly.
 
-**Solution:** For CSV, change the **Date Format** in the options bar, or enter a custom pattern. Monize defaults to MM/DD/YYYY when every date in the file is ambiguous (both parts are 12 or less). When the file mixes orders, the format that reads the most rows is chosen and the review step lists the others as unreadable, a sign that some rows would import on swapped dates. OFX dates are unambiguous. A QIF record or OFX transaction whose date is not a real day (such as 02/30/2026) or is empty is not imported; the review step and the skipped rows list it by line (QIF) or position (OFX), so correct the date in the file and import it again. For a QIF full-file export, change the **Date Format** on the review step; a single-account QIF file's date format is detected from the file itself.
+**Solution:** For CSV, change the **Date Format** in the options bar, or enter a custom pattern. Pryvanta defaults to MM/DD/YYYY when every date in the file is ambiguous (both parts are 12 or less). When the file mixes orders, the format that reads the most rows is chosen and the review step lists the others as unreadable, a sign that some rows would import on swapped dates. OFX dates are unambiguous. A QIF record or OFX transaction whose date is not a real day (such as 02/30/2026) or is empty is not imported; the review step and the skipped rows list it by line (QIF) or position (OFX), so correct the date in the file and import it again. For a QIF full-file export, change the **Date Format** on the review step; a single-account QIF file's date format is detected from the file itself.
 
 ### Amounts Have Wrong Sign
 

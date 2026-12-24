@@ -59,7 +59,7 @@ Click **Edit** on a tag's row (or the row itself) to modify its name, colour, or
 
 ### Deleting a Tag
 
-Click **Delete** on a tag's row and confirm. When the tag is in use, the confirmation says on how many transactions; the tag is removed from them, and the transactions themselves are not otherwise affected. It also names the category tax form lines that require the tag (see [Tax form lines](categories-and-payees.md)): the tag is removed from them too, and a line left requiring no tag counts every transaction again. Undoing the delete restores the tag on those lines. A tag that a [rule](rules.md) or a saved report still names cannot be deleted: Monize does not open the confirmation, and the dialog says **Cannot delete** the tag, with a count for each kind and a link to where you can see them (**Rules** or **Reports**). Remove the tag from those first, then delete it again. The same check applies when the AI assistant is asked to delete the tag.
+Click **Delete** on a tag's row and confirm. When the tag is in use, the confirmation says on how many transactions; the tag is removed from them, and the transactions themselves are not otherwise affected. It also names the category tax form lines that require the tag (see [Tax form lines](categories-and-payees.md)): the tag is removed from them too, and a line left requiring no tag counts every transaction again. Undoing the delete restores the tag on those lines. A tag that a [rule](rules.md) or a saved report still names cannot be deleted: Pryvanta does not open the confirmation, and the dialog says **Cannot delete** the tag, with a count for each kind and a link to where you can see them (**Rules** or **Reports**). Remove the tag from those first, then delete it again. The same check applies when the AI assistant is asked to delete the tag.
 
 ---
 
@@ -126,7 +126,7 @@ Other actions set the category, the payee or the description, or ask for an AI r
 
 ## KEY:VALUE Tags
 
-Tags understand a **`key:value`** naming convention. Name a tag `country:poland`, `strategy:dividend`, or `account-owner:sam` and Monize treats the part before the colon as a **key** and the part after as its **value**. There is no migration and no separate data model -- it is simply a convention parsed from the tag name, so any tag you name this way works immediately, and tags without a colon behave exactly as before.
+Tags understand a **`key:value`** naming convention. Name a tag `country:poland`, `strategy:dividend`, or `account-owner:sam` and Pryvanta treats the part before the colon as a **key** and the part after as its **value**. There is no migration and no separate data model -- it is simply a convention parsed from the tag name, so any tag you name this way works immediately, and tags without a colon behave exactly as before.
 
 Grouping tags under a shared key lets you slice your data by that key's values -- for example, tag several securities `country:poland`, `country:canada`, and `country:usa`, then chart how your portfolio splits across countries.
 

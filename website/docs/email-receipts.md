@@ -1,6 +1,6 @@
 # Email Receipts
 
-Monize can read **order confirmations from a mailbox** and turn them into itemized transactions: it finds the bank transaction the email belongs to, fills in the line items, and shows you what it proposes before anything changes.
+Pryvanta can read **order confirmations from a mailbox** and turn them into itemized transactions: it finds the bank transaction the email belongs to, fills in the line items, and shows you what it proposes before anything changes.
 
 A bank row says how much and when, not what you bought. An order email says both, so a single Amazon.ca charge can become a split with one line for each thing you bought, each with its own category, and the order number in the description.
 
@@ -11,9 +11,9 @@ This page covers the **Email Receipts** hub (its tabs, the emails it has read, t
 ## How It Works
 
 - **Where it lives.** **Email Receipts** is under **Tools** in the main menu, with five tabs: **Overview**, **Mailbox**, **Profiles**, **Emails** and **Deliveries**, where the packages the shipping emails track are listed (see [Delivery tracking](deliveries.md#the-deliveries-tab)). The Settings page has an **Email Receipts** card that leads to it, and **Settings > Email Receipts** opens the **Mailbox** tab.
-- **What it reads.** Order confirmations are read from a dedicated mailbox over IMAP. Monize **only reads** it: it never changes, moves or deletes a message, and it opens the folder read-only. Old emails can also be uploaded as files (see [Importing Archived Emails](#importing-archived-emails)).
+- **What it reads.** Order confirmations are read from a dedicated mailbox over IMAP. Pryvanta **only reads** it: it never changes, moves or deletes a message, and it opens the folder read-only. Old emails can also be uploaded as files (see [Importing Archived Emails](#importing-archived-emails)).
 - **How often.** With *Read the mailbox automatically* on, the folder is read every 15 minutes. **Poll now** reads it on demand at any time.
-- **Use a dedicated mailbox.** Every message in the folder is read, so it should hold nothing but order confirmations. With Gmail the natural "dedicated mailbox" is a **label**: create a filter that applies a label such as `Receipts` to the shops' confirmations, and point Monize at that label. Gmail labels appear to IMAP as folders (a nested label is written `Parent/Child`).
+- **Use a dedicated mailbox.** Every message in the folder is read, so it should hold nothing but order confirmations. With Gmail the natural "dedicated mailbox" is a **label**: create a filter that applies a label such as `Receipts` to the shops' confirmations, and point Pryvanta at that label. Gmail labels appear to IMAP as folders (a nested label is written `Parent/Child`).
 - **Forwarded emails count.** An email you forward from your main mailbox is read by its original sender and date, so forwarding the shops' confirmations to the dedicated mailbox works.
 - **Who can use it.** The account owner only. A delegate sees neither the hub nor the mailbox settings. In demo mode, connecting a mailbox and writing profiles are turned off.
 - **What it needs on the server.** `ENCRYPTION_KEY` must be set: a mailbox password or sign-in is stored encrypted, and cannot be saved without it.
@@ -23,7 +23,7 @@ This page covers the **Email Receipts** hub (its tabs, the emails it has read, t
 Each email goes through the same steps:
 
 1. **Read.** The **profile** for the email's sender reads the total, the line items, the order number and so on (see [Profiles](#profiles)). An email with no profile can still be read when it carries an order as structured data (schema.org markup that mail clients use for their order cards); many large shops include it. With **AI mode** set to **Automatic**, the AI can also help (see [Mailbox Settings](#mailbox-settings)).
-2. **Match.** Monize looks for the bank transaction the email paid for: by the order number or a reference in the transaction's text, by the amount and the payee, or by the amount within a few days of the purchase.
+2. **Match.** Pryvanta looks for the bank transaction the email paid for: by the order number or a reference in the transaction's text, by the amount and the payee, or by the amount within a few days of the purchase.
 3. **Propose.** It proposes a change to that transaction: a split with one line per item and a category for each, the payee and a description. The proposal waits in the [AI review inbox](#reviewing-and-approving-proposals).
 4. **Approve.** Nothing changes in your register until you approve the proposal, unless you turned on **Apply proposals automatically** and the email met its strict conditions.
 
@@ -48,7 +48,7 @@ Until a mailbox is connected, emails are stored and a profile is approved, the t
 
 ![The Emails tab: the search box, the state and sender filters, and the list of emails with the transaction each one matched and its state](images/email-receipts-emails.png)
 
-The **Emails** tab lists every email Monize has read, newest first, with the transaction it matched and its **State**:
+The **Emails** tab lists every email Pryvanta has read, newest first, with the transaction it matched and its **State**:
 
 | State | Meaning |
 |-------|---------|
@@ -62,7 +62,7 @@ The **Emails** tab lists every email Monize has read, newest first, with the tra
 | **Waiting for the AI** | The email was handed to the AI and its answer has not arrived |
 | **Applied**, **Dismissed**, **Expired** | What became of its proposal |
 | **Waiting for its repayment** | A purchase email waiting for the repayment that pays for it (see [Linked Profiles](#linked-profiles-buy-now-pay-later)) |
-| **Tracking** | A shipping or order email Monize matched to a purchase, by its order number (**Ref #**), tracking number or sender; the row links to that purchase, and its package shows in the transaction (see [Delivery tracking](deliveries.md)). Monize links it on its own and the link stays until you remove the event or stop tracking the package. An order confirmation that is also an applied receipt shows **Applied** and **Tracking** side by side |
+| **Tracking** | A shipping or order email Pryvanta matched to a purchase, by its order number (**Ref #**), tracking number or sender; the row links to that purchase, and its package shows in the transaction (see [Delivery tracking](deliveries.md)). Pryvanta links it on its own and the link stays until you remove the event or stop tracking the package. An order confirmation that is also an applied receipt shows **Applied** and **Tracking** side by side |
 | **Ignored**, **Skipped** | Ignored by you or by its profile; skipped because it was too large or could not be decoded |
 
 Above the list:
@@ -79,7 +79,7 @@ Each row's actions depend on its state: **Approve** a proposal from here, **Choo
 
 **View** opens the email: its sender, the day it arrived (and the day the shop sent it, for a forwarded email), its **State**, the **Profile** that read it (or **Structured data**), how the transaction was **Matched by**, and the transaction itself. **What the profile read** lists the order number, the items with their categories, and the total. The email can be shown as **HTML** (remote images are not loaded), as **Text**, or as the numbered **Lines** a profile's patterns are matched against. When several transactions fit, the dialog lists them under **Transactions that fit** with **Link to this transaction**.
 
-**PDF attachments** says what became of the PDFs the email carries (an invoice, an order confirmation): attached to the transaction once you approve the proposal, waiting for the mailbox, attached, or why some were not. Monize keeps no copy of a PDF; it reads the email again from the mailbox after you approve and attaches each PDF to the transaction like a file you uploaded, so it is part of the transaction from then on (deleting the email or the mailbox does not remove it). In the transaction's attachments, such a PDF shows **From email:** and the subject, which opens the email here.
+**PDF attachments** says what became of the PDFs the email carries (an invoice, an order confirmation): attached to the transaction once you approve the proposal, waiting for the mailbox, attached, or why some were not. Pryvanta keeps no copy of a PDF; it reads the email again from the mailbox after you approve and attaches each PDF to the transaction like a file you uploaded, so it is part of the transaction from then on (deleting the email or the mailbox does not remove it). In the transaction's attachments, such a PDF shows **From email:** and the subject, which opens the email here.
 
 | What the email says | What to do |
 |---------------------|------------|
@@ -94,7 +94,7 @@ Emails read before this feature, emails from **Import archived emails** and emai
 
 #### Choosing the Transaction Yourself
 
-For an email with no transaction, **Choose transaction** opens the email with a **Choose the transaction** section: your transactions between **From** and **To** (at first the days around the purchase), with a search by payee, description or amount. Click **Link** on the one the email paid for, or change the dates to look further, and Monize proposes the change for it as if it had found it itself.
+For an email with no transaction, **Choose transaction** opens the email with a **Choose the transaction** section: your transactions between **From** and **To** (at first the days around the purchase), with a search by payee, description or amount. Click **Link** on the one the email paid for, or change the dates to look further, and Pryvanta proposes the change for it as if it had found it itself.
 
 ![An order email no transaction matched, with the Choose the transaction section listing the transactions around its date, each with Link](images/email-receipts-choose-transaction.png)
 
@@ -104,18 +104,18 @@ For an email with no transaction, **Choose transaction** opens the email with a 
 
 ### Profiles
 
-A **profile** tells Monize how to read the order confirmations of one sender: which emails it reads (the sender domains, and optionally words the subject must contain), the patterns that find the total, the items and the order number, the categories the items get, and how the bank transaction is found. Once approved, a profile runs on its own, without the AI.
+A **profile** tells Pryvanta how to read the order confirmations of one sender: which emails it reads (the sender domains, and optionally words the subject must contain), the patterns that find the total, the items and the order number, the categories the items get, and how the bank transaction is found. Once approved, a profile runs on its own, without the AI.
 
 ![The Profiles tab: the wizard's list of sender domains without a profile, and the approved Best Buy profile](images/email-receipts-profiles.png)
 
-The **Profiles** tab lists every profile with its **Status** (**Draft** or **Approved**, **Written by you** or **Drafted by AI**), its **Payee** and its actions: **Edit**, **Approve** (for a draft), **View JSON** and **Delete**. Deleting a profile keeps what it already read. After you approve or change a profile, Monize offers to process the stored emails of its senders again (**Process now**).
+The **Profiles** tab lists every profile with its **Status** (**Draft** or **Approved**, **Written by you** or **Drafted by AI**), its **Payee** and its actions: **Edit**, **Approve** (for a draft), **View JSON** and **Delete**. Deleting a profile keeps what it already read. After you approve or change a profile, Pryvanta offers to process the stored emails of its senders again (**Process now**).
 
 #### Creating a Profile With the Wizard
 
 **Create a profile for a domain** lists the senders whose emails no approved profile reads; choose one (or **Create a profile** on the Overview) to start the wizard:
 
 1. **Samples.** Click an email to read it and choose the transaction it paid for, then tick up to five emails to write the profile from. For a broker's emails, tick **These emails are brokerage trade confirmations**: they need no transaction.
-2. **Generate.** **Send to AI**: the assistant reads the samples and their transactions and writes a draft profile. Not happy? Write what to change under **Requested Changes** and **Send note to AI**. Without an AI provider in Monize, the request waits in the review inbox for your AI agent, and the wizard says so.
+2. **Generate.** **Send to AI**: the assistant reads the samples and their transactions and writes a draft profile. Not happy? Write what to change under **Requested Changes** and **Send note to AI**. Without an AI provider in Pryvanta, the request waits in the review inbox for your AI agent, and the wizard says so.
 3. **Preview and accept.** The draft is run over the samples and the other emails of the sender, read-only: for each, the transaction you expected, what the draft read, whether they agree, and the outcome. **Accept and process** approves the profile and reads the sender's stored emails with it.
 
 ![The profile wizard for IKEA, at its first step: the stored emails from the sender, each to be paired with the transaction it paid for](images/email-receipts-profile-wizard.png)
@@ -157,11 +157,11 @@ When a purchase is paid later or in instalments, the shop's itemized email and t
 
 A **trade profile** reads a broker's "order filled" email and proposes the investment transaction it reports: a buy, a sell, a cash dividend or a reinvested dividend, with the symbol, the number of shares, the total or price, the commission, the date and the account. Accounts the broker prints alike (a CAD and a USD account) are told apart by currency. A trade already in your ledger is not proposed again, and one that pays a scheduled investment transaction posts that occurrence.
 
-When two people's broker emails reach one mailbox and print the same account name (both "RRSP"), each account rule can also be limited to one person with **Forwarded by**: type the whole email address of the Gmail account that forwards the broker's emails to the mailbox. Upper and lower case do not matter. The rule then applies only to emails that address forwarded; a rule with no address applies to any email. Monize tries the rules in order. If a rule names a different forwarder, Monize skips it and tries the next rule. If no rule fits, the email waits for you. Once any rule of a profile has a **Forwarded by** address, the profile's default account is never used, because it would be a guess between two people. Leave the default account blank in such a profile. This relies on the header that Gmail's automatic forwarding adds, so it does not work for an email someone forwards by hand, or for other mail services that do not add it, and it applies only to emails received after the feature was added. Emails already in the mailbox have no forwarder recorded. The header must name the mailbox as you log in to it: if your mailbox username is a whole address, the header must give that whole address. If it is a name with no domain (Gmail accepts "monizemorley" for sign-in), Monize compares only the part before the @, so "monizemorley@gmail.com" matches. Monize does not treat dots, "+" tags or googlemail.com as aliases. A malformed address at either end of the header leaves the forwarder unknown. Forwarding through more than one person is not supported: Monize records no forwarder and chooses no account for such an email (a rule with no **Forwarded by** address still applies to it, as to any email), so have everyone forward straight to the mailbox. The email's details show who forwarded it, and so does each request in the AI review inbox. When you type an address in **Forwarded by**, the addresses already seen on your stored emails are suggested. **Test against a stored email** also says who automatically forwarded the email it read, and, when a rule of the profile has a **Forwarded by** address, says if no forwarder was found, which tells you whether a rule did not fit or the email had no forwarder at all.
+When two people's broker emails reach one mailbox and print the same account name (both "RRSP"), each account rule can also be limited to one person with **Forwarded by**: type the whole email address of the Gmail account that forwards the broker's emails to the mailbox. Upper and lower case do not matter. The rule then applies only to emails that address forwarded; a rule with no address applies to any email. Pryvanta tries the rules in order. If a rule names a different forwarder, Pryvanta skips it and tries the next rule. If no rule fits, the email waits for you. Once any rule of a profile has a **Forwarded by** address, the profile's default account is never used, because it would be a guess between two people. Leave the default account blank in such a profile. This relies on the header that Gmail's automatic forwarding adds, so it does not work for an email someone forwards by hand, or for other mail services that do not add it, and it applies only to emails received after the feature was added. Emails already in the mailbox have no forwarder recorded. The header must name the mailbox as you log in to it: if your mailbox username is a whole address, the header must give that whole address. If it is a name with no domain (Gmail accepts "monizemorley" for sign-in), Pryvanta compares only the part before the @, so "monizemorley@gmail.com" matches. Pryvanta does not treat dots, "+" tags or googlemail.com as aliases. A malformed address at either end of the header leaves the forwarder unknown. Forwarding through more than one person is not supported: Pryvanta records no forwarder and chooses no account for such an email (a rule with no **Forwarded by** address still applies to it, as to any email), so have everyone forward straight to the mailbox. The email's details show who forwarded it, and so does each request in the AI review inbox. When you type an address in **Forwarded by**, the addresses already seen on your stored emails are suggested. **Test against a stored email** also says who automatically forwarded the email it read, and, when a rule of the profile has a **Forwarded by** address, says if no forwarder was found, which tells you whether a rule did not fit or the email had no forwarder at all.
 
 Wealthsimple's buy and sell emails also print an **Account nickname** line. Dividend emails do not print it. Put the nickname pattern first and the account pattern second in the profile's account patterns (the first one that reads something wins). **Give every nickname rule a Forwarded by address too.** A nickname rule with no address accepts both people's copies of a trade, so your ignore rule is never reached: both copies are proposed, and approving both books the trade twice. If the nickname is only "RRSP", one rule with no address would also put both people's trades in one account. For a nickname that both people's emails print, make one rule with the first person's address and the account, and one rule with the second person's address and **Ignore this email**. Before you rely on it, compare a real trade email from each person: the nickname may be missing from one of them, or be the same in both. An email with no nickname line is read by its account text, so it needs rules for that text too.
 
-For an account that emails both people about every transaction (a spousal account), choose **Ignore this email** instead of an account in the rule for the second person, and give that rule that person's address: an ignore rule without one would ignore everybody's copy, so Monize refuses it. Their copy is then listed on the Emails tab as ignored, with the reason, and proposes nothing, while the first person's copy proposes the trade. The profile test and preview show that the rule ignored the email. If the rule also specifies a currency, Monize checks the currency even when other trade details are missing. Two separate, identical trades are still two trades, because only emails an ignore rule names are dropped. Check a real trade email of the shared account from each person first: if they print only "RRSP", the rules above book each copy to its own person's account and nothing is ignored. If the other person's forwarding stops, your copies stay ignored and nothing warns you that the trade was never proposed.
+For an account that emails both people about every transaction (a spousal account), choose **Ignore this email** instead of an account in the rule for the second person, and give that rule that person's address: an ignore rule without one would ignore everybody's copy, so Pryvanta refuses it. Their copy is then listed on the Emails tab as ignored, with the reason, and proposes nothing, while the first person's copy proposes the trade. The profile test and preview show that the rule ignored the email. If the rule also specifies a currency, Pryvanta checks the currency even when other trade details are missing. Two separate, identical trades are still two trades, because only emails an ignore rule names are dropped. Check a real trade email of the shared account from each person first: if they print only "RRSP", the rules above book each copy to its own person's account and nothing is ignored. If the other person's forwarding stops, your copies stay ignored and nothing warns you that the trade was never proposed.
 
 To read an ignored email again, change or remove the rule, select the email and choose **Restore ignored**. With the rule unchanged it is ignored again. The single **Reprocess** action is not offered for an ignored email, and **Process now** skips it. Adding the rules does not clean up proposals that already wait: if both copies of a trade were proposed, dismiss the extra one before you approve the other, or the trade is booked twice.
 
@@ -195,18 +195,18 @@ The **Mailbox** tab's **Import archived emails** reads exported emails: `.eml`, 
 
 ## Gmail: Choosing How to Connect
 
-There are two ways to connect a Gmail mailbox, and Google's policies -- not Monize -- decide which one fits you. IMAP has no narrower Google scope than `https://mail.google.com/`, which Google classes as **restricted**: an app that asks for it must either be verified by Google (an annual, paid security assessment) or live with the limits Google puts on unverified apps.
+There are two ways to connect a Gmail mailbox, and Google's policies -- not Pryvanta -- decide which one fits you. IMAP has no narrower Google scope than `https://mail.google.com/`, which Google classes as **restricted**: an app that asks for it must either be verified by Google (an annual, paid security assessment) or live with the limits Google puts on unverified apps.
 
 | Path | What you need | Limits | Best for |
 |------|---------------|--------|----------|
 | **A. App password** through the manual IMAP form | A personal Google account with **2-Step Verification** on | Not available for Google Workspace ("work, school or organization") accounts, accounts in Advanced Protection, or accounts whose 2-Step Verification uses security keys only | **Personal Gmail. Start here.** No Google Cloud project, nothing to verify, no expiry. |
 | **B. Connect with Google**, audience *External*, status *Testing* | A Google Cloud project with an OAuth client (set up by the administrator) | Only the **test users** listed on the project (up to 100) can connect, and every grant **expires after 7 days** -- the mailbox then stops and asks to be reconnected | Trying the feature out, or a tiny group that accepts a weekly Reconnect |
 | **C. Connect with Google**, audience *Internal* | A **Google Workspace** organisation, with the Cloud project inside it | Only accounts in that Workspace domain can connect | A family or business on Google Workspace. No verification, no 7-day expiry. |
-| **D. Connect with Google**, *External*, *In production* | Google's restricted-scope verification (about 6 weeks) **plus** a CASA Tier 2 security assessment by a Google-authorised lab, repeated every year, costing hundreds to thousands of dollars | None after verification | Not realistic for a self-hosted deployment. Monize does not offer this. |
+| **D. Connect with Google**, *External*, *In production* | Google's restricted-scope verification (about 6 weeks) **plus** a CASA Tier 2 security assessment by a Google-authorised lab, repeated every year, costing hundreds to thousands of dollars | None after verification | Not realistic for a self-hosted deployment. Pryvanta does not offer this. |
 
 ![The Mailbox tab on a server with Google and Microsoft sign-in set up: Connect with Google and Connect with Microsoft above the manual IMAP form](images/email-receipts-connect-buttons.png)
 
-Both Google paths give Monize the same access: a scope that *could* write to the mailbox. Monize still opens the folder read-only and exposes no write operation, so the mailbox is never changed.
+Both Google paths give Pryvanta the same access: a scope that *could* write to the mailbox. Pryvanta still opens the folder read-only and exposes no write operation, so the mailbox is never changed.
 
 ---
 
@@ -217,14 +217,14 @@ An app password is a 16-character passcode that lets one app sign in to your Goo
 ### 1. Create the app password in Google
 
 1. Turn on **2-Step Verification** for the Google account if it is not already on (Google Account > Security). App passwords exist only on accounts with 2-Step Verification.
-2. Open [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), give the password a name such as `Monize receipts` and click **Create**.
+2. Open [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), give the password a name such as `Pryvanta receipts` and click **Create**.
 3. Copy the 16 characters shown. Google shows them once; spaces are ignored.
 
 > **Advanced Protection:** app passwords are not available on an account enrolled in Google's [Advanced Protection Program](https://landing.google.com/advancedprotection/), and enrolling later revokes any app password already created, so a mailbox saved with one stops working. Use a separate Gmail account for receipts instead.
 
 If the page says app passwords are not available, the account is a Workspace account, is in Advanced Protection, or uses security keys only. Those accounts connect with Google instead (see below) or, for Workspace, ask the administrator for the Internal path.
 
-### 2. Enter the mailbox in Monize
+### 2. Enter the mailbox in Pryvanta
 
 1. Go to **Tools > Email Receipts** and open the **Mailbox** tab.
 2. In the manual form, fill in:
@@ -238,7 +238,7 @@ If the page says app passwords are not available, the account is a Workspace acc
 | **Password** | the 16-character app password |
 | **Folder** | `INBOX`, or the label you dedicated to receipts (a nested label is `Parent/Child`) |
 
-3. Click **Test connection**. Monize logs in and reports *"The connection works. The folder holds N messages."* or the error the server returned.
+3. Click **Test connection**. Pryvanta logs in and reports *"The connection works. The folder holds N messages."* or the error the server returned.
 4. Click **Save mailbox**.
 
 Once saved, the password is never shown again. Editing the mailbox with the password left blank keeps the stored one.
@@ -247,12 +247,12 @@ Once saved, the password is never shown again. Editing the mailbox with the pass
 
 ## Connect with Google (OAuth)
 
-With this path the user never types a password into Monize: they sign in at Google, approve the access, and Monize stores a refresh token (encrypted with `ENCRYPTION_KEY`) that it trades for a short-lived access token every time it reads the mailbox. The IMAP host is always Google's own `imap.gmail.com:993`; the user does not choose a host or port.
+With this path the user never types a password into Pryvanta: they sign in at Google, approve the access, and Pryvanta stores a refresh token (encrypted with `ENCRYPTION_KEY`) that it trades for a short-lived access token every time it reads the mailbox. The IMAP host is always Google's own `imap.gmail.com:993`; the user does not choose a host or port.
 
 The **Connect with Google** button appears only after the administrator has registered an OAuth client and set both of its environment variables. One client serves every user of the deployment.
 
 > [!NOTE]
-> **Monize for Windows:** **Connect with Google** and **Connect with Microsoft** are not available, because they need those server settings. Use [Gmail with an app password](#gmail-with-an-app-password) or [any other IMAP server](#any-other-imap-server).
+> **Pryvanta for Windows:** **Connect with Google** and **Connect with Microsoft** are not available, because they need those server settings. Use [Gmail with an app password](#gmail-with-an-app-password) or [any other IMAP server](#any-other-imap-server).
 
 ### For the administrator
 
@@ -260,7 +260,7 @@ Decide the **audience** first, using the table above: **Internal** if your deplo
 
 1. Sign in to the [Google Cloud console](https://console.cloud.google.com/) and create a project (or pick one). No billing account is needed, and no API has to be enabled: IMAP sign-in uses only the OAuth scope.
 2. Open **Google Auth Platform** (the former "OAuth consent screen"; search for it in the console).
-   - **Branding**: give the app a name such as `Monize` and a support email. Add your deployment's domain under *Authorized domains* if the console asks for one.
+   - **Branding**: give the app a name such as `Pryvanta` and a support email. Add your deployment's domain under *Authorized domains* if the console asks for one.
    - **Audience**: choose **Internal** or **External**. For External, add every Google account that will connect under **Test users** (up to 100). Leave the publishing status on **Testing**.
    - **Data Access**: click **Add or remove scopes** and add `https://mail.google.com/` (it is listed under *Gmail API* or can be pasted manually), plus `openid` and `.../auth/userinfo.email`. Save.
 3. Open **Clients** > **Create client**. Application type **Web application**, any name, and under **Authorized redirect URIs** add exactly:
@@ -282,13 +282,13 @@ EMAIL_RECEIPTS_GOOGLE_CLIENT_SECRET=GOCSPX-...
 
 5. Restart the backend. The **Mailbox** tab now shows **Connect with Google** under **Connect an account**, above the manual form. A provider with only one of the two variables set is not offered at all.
 
-What Monize sends and stores: the authorization request asks for `https://mail.google.com/ openid email` with `access_type=offline` and `prompt=consent`, so Google returns a refresh token on every connection. The login name is the email address from the ID token. The refresh token is the only credential kept, encrypted; the access token lives in memory for one poll.
+What Pryvanta sends and stores: the authorization request asks for `https://mail.google.com/ openid email` with `access_type=offline` and `prompt=consent`, so Google returns a refresh token on every connection. The login name is the email address from the ID token. The refresh token is the only credential kept, encrypted; the access token lives in memory for one poll.
 
 ### For the user
 
 1. Go to the **Mailbox** tab of **Tools > Email Receipts** and click **Connect with Google**.
 2. Choose the Google account. On an External client in Testing, Google warns *"Google hasn't verified this app"*: click **Continue** (this is expected; the administrator's project is unverified by design). An account that is not on the test-user list is refused here.
-3. Approve the access Google lists. The browser returns to Monize's *Connecting the mailbox* page, then to the settings with **Connected to Google as you@gmail.com.**
+3. Approve the access Google lists. The browser returns to Pryvanta's *Connecting the mailbox* page, then to the settings with **Connected to Google as you@gmail.com.**
 4. Set the **Folder** to read (`INBOX` or your receipts label), turn on **Read the mailbox automatically**, choose the **AI mode**, and click **Save settings**. See [Mailbox Settings](#mailbox-settings).
 5. Click **Poll now** to read the folder straight away and follow *View the saved emails*.
 
@@ -297,8 +297,8 @@ What Monize sends and stores: the authorization request asks for `https://mail.g
 ### Reconnect, Disconnect and revoking
 
 - **Reconnect** runs the Google sign-in again and replaces the stored token. Use it when the panel says *"The connection to Google is not active, so the mailbox is not being read. Connect again to resume."* -- on an External/Testing client that happens every 7 days.
-- **Disconnect** deletes Monize's stored token and stops reading the mailbox. Emails already stored are kept.
-- Disconnecting does **not** withdraw the permission you granted. To do that, remove Monize on [Google account permissions](https://myaccount.google.com/permissions); the panel links there. Revoking at Google without disconnecting in Monize is fine too: the next poll records *"The mailbox's sign-in was revoked or has expired"* and stops until you reconnect.
+- **Disconnect** deletes Pryvanta's stored token and stops reading the mailbox. Emails already stored are kept.
+- Disconnecting does **not** withdraw the permission you granted. To do that, remove Pryvanta on [Google account permissions](https://myaccount.google.com/permissions); the panel links there. Revoking at Google without disconnecting in Pryvanta is fine too: the next poll records *"The mailbox's sign-in was revoked or has expired"* and stops until you reconnect.
 
 ---
 
@@ -341,13 +341,13 @@ The **Mailbox** tab holds the connection and these settings. They are the same f
 | Setting | What it does |
 |---------|--------------|
 | **Folder** | The folder to read. It is opened read-only. Changing it starts reading the new folder from the beginning. |
-| **Read the mailbox automatically** | When on, Monize reads the mailbox every 15 minutes. Turning it off does not disconnect the mailbox, and **Poll now** reads it whether this is on or off. |
+| **Read the mailbox automatically** | When on, Pryvanta reads the mailbox every 15 minutes. Turning it off does not disconnect the mailbox, and **Poll now** reads it whether this is on or off. |
 | **AI mode** | **Off**: the poll never calls the AI for receipts. **On demand**: the poll never calls the AI, but you can ask the assistant yourself with **Recognize with AI** or **Prepare a profile with AI**. **Automatic**: the poll asks the AI about a matched receipt that no approved profile could read completely, and drafts a profile for a sender that has none. Every AI answer is a proposal you approve. |
 | **Apply proposals automatically** | Off by default. A proposal whose item categories the AI chose always waits for your approval. A proposal is applied without asking only when an approved profile read the whole email, the transaction was found by an order number or reference, or by exact amount and payee with a single candidate, and the proposal adds up to the cent. A trade confirmation is booked without asking only when its approved trade profile read the whole trade, the price agrees with the shares and the total, and your ledger does not already hold the trade. Everything else waits for your approval. |
 | **Count profile proposals toward the daily AI limit** | On by default. Turn it off when a large batch of stored emails would otherwise use up the daily limit of AI-proposed changes. Every proposal still waits for your approval. |
 | **Attach PDF receipts to the transaction after approval** | On by default. Once you approve an email's proposal, the PDFs it carries are read again from the mailbox and attached to the transaction (see [An Email's Details](#an-emails-details)). Only emails read while this is on are attached. |
 
-The status block shows the **Last poll**, the **Last successful poll** and the **Last error**, and offers **Poll now** and **Delete mailbox**. **Poll now** reports how many emails it saved, skipped and processed, with *View the saved emails*. Deleting the mailbox removes the settings and every stored email from Monize; the emails in the mailbox itself are not touched.
+The status block shows the **Last poll**, the **Last successful poll** and the **Last error**, and offers **Poll now** and **Delete mailbox**. **Poll now** reports how many emails it saved, skipped and processed, with *View the saved emails*. Deleting the mailbox removes the settings and every stored email from Pryvanta; the emails in the mailbox itself are not touched.
 
 ---
 
@@ -360,7 +360,7 @@ The status block shows the **Last poll**, the **Last successful poll** and the *
 | Google: **Error 400: redirect_uri_mismatch** | The redirect URI registered on the client does not equal `PUBLIC_APP_URL` + `/settings/email-receipts/oauth-callback`. Check the scheme (`https`), the host, the port, and that `PUBLIC_APP_URL` has no trailing slash. |
 | Google: **Error 403: access_denied** or *"has not completed the Google verification process"* | The client is External in Testing and this account is not on its **Test users** list; or the client is Internal and the account is outside the Workspace domain. |
 | *"Google hasn't verified this app"* | Expected for an unverified (Testing) client. Click **Continue**. |
-| *"The provider did not grant lasting access. Remove this app's access in your account's security settings and connect again."* | Google returned no refresh token. Remove Monize on [Google account permissions](https://myaccount.google.com/permissions) and click **Connect with Google** again. |
+| *"The provider did not grant lasting access. Remove this app's access in your account's security settings and connect again."* | Google returned no refresh token. Remove Pryvanta on [Google account permissions](https://myaccount.google.com/permissions) and click **Connect with Google** again. |
 | *"The mailbox's sign-in was revoked or has expired. Connect the mailbox again in the mailbox settings."* | On an External/Testing client this is the 7-day expiry; otherwise the grant was revoked or the account password changed. Click **Reconnect**. To stop it recurring, move to the Internal audience or to an app password. |
 | *"This sign-in link is not valid any more. Start connecting the mailbox again."* | The sign-in took too long or the callback was opened twice. Start again from the settings. |
 | *"The provider did not accept the sign-in, so the mailbox was not connected."* | The code exchange failed, most often a wrong client secret or a secret that has expired. The administrator should check the client's credentials. |

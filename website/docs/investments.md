@@ -1,6 +1,6 @@
 # Investments
 
-Monize provides comprehensive investment portfolio tracking with automatic price updates, cost basis calculation, return measurement, and performance reporting.
+Pryvanta provides comprehensive investment portfolio tracking with automatic price updates, cost basis calculation, return measurement, and performance reporting.
 
 ---
 
@@ -22,7 +22,7 @@ At the top of the page:
 
 ## Investment Account Structure
 
-Investment accounts in Monize are composed of two linked accounts:
+Investment accounts in Pryvanta are composed of two linked accounts:
 
 | Component | Purpose |
 |-----------|---------|
@@ -38,7 +38,7 @@ When you create an investment account, both components are created automatically
 - **Dividends** increase the cash balance
 - **Transfers** move cash in or out of the investment account
 
-> **Microsoft Money users:** In Microsoft Money, the cash and securities are combined in a single investment account. Monize separates these for cleaner transaction tracking, but the import process handles this mapping automatically.
+> **Microsoft Money users:** In Microsoft Money, the cash and securities are combined in a single investment account. Pryvanta separates these for cleaner transaction tracking, but the import process handles this mapping automatically.
 
 ---
 
@@ -144,7 +144,7 @@ Each account also has a **Cash** row with its **Available Balance** (click it to
 
 ### Transfers Recorded as Two Rows
 
-If Monize finds a share transfer that was entered twice -- once as a Transfer Out in one account and once as a Transfer In in another -- a **Transfers recorded as two separate rows** card lists each pair with a **Link** button. Until the two rows are linked, the receiving account cannot inherit the cost basis, so its gain reads as unknown.
+If Pryvanta finds a share transfer that was entered twice -- once as a Transfer Out in one account and once as a Transfer In in another -- a **Transfers recorded as two separate rows** card lists each pair with a **Link** button. Until the two rows are linked, the receiving account cannot inherit the cost basis, so its gain reads as unknown.
 
 ---
 
@@ -163,14 +163,14 @@ In the Folio and Pebble [UI styles](settings-and-security.md#theme-and-colour-th
 
 ### Searching the Brokerage Register
 
-The Brokerage register's **Search** box uses the same syntax as the [Transactions search](transactions.md#search-syntax), over a security transaction's own fields. A word finds the transactions whose symbol, security name, action or memo contains it; a word that reads as a number also matches that exact total, number of shares or price, and one that reads as a date matches that date. A line under the box shows how Monize read your search, and the **?** button lists the syntax; choose an example to put it in the box.
+The Brokerage register's **Search** box uses the same syntax as the [Transactions search](transactions.md#search-syntax), over a security transaction's own fields. A word finds the transactions whose symbol, security name, action or memo contains it; a word that reads as a number also matches that exact total, number of shares or price, and one that reads as a date matches that date. A line under the box shows how Pryvanta read your search, and the **?** button lists the syntax; choose an example to put it in the box.
 
 | Type | To find |
 |------|---------|
 | `has:fees` | Transactions with any fee (also `has:taxes`, `has:charges` for either, `has:memo`) |
 | `-has:charges` | Transactions with no fees or taxes |
 | `symbol:aapl` | Symbol or security name contains aapl |
-| `action:reinvest` | Any reinvestment; `action:=buy` finds buys only. The action is matched by its English name as Monize stores it (`buy`, `dividend`, `capital gain`, `reinvest interest`), in any language |
+| `action:reinvest` | Any reinvestment; `action:=buy` finds buys only. The action is matched by its English name as Pryvanta stores it (`buy`, `dividend`, `capital gain`, `reinvest interest`), in any language |
 | `qty:>=100` | 100 shares or more |
 | `price:10..20` | Price from 10 to 20 |
 | `amount:>1000` | Total over 1000 |
@@ -187,7 +187,7 @@ Switch to **Calendar** to see the month as a calendar. The **Layers** buttons ch
 - **Values** -- the portfolio's value at the end of the day
 - **Daily change** -- how much the portfolio moved that day, as a percentage
 
-Use the arrows and **Today** to move between months, or click the month to jump to another one. Notes you have added to days (from any calendar in Monize) appear as banners across their days. Click a day to add a note to it, or to start a new investment transaction on that date.
+Use the arrows and **Today** to move between months, or click the month to jump to another one. Notes you have added to days (from any calendar in Pryvanta) appear as banners across their days. Click a day to add a note to it, or to start a new investment transaction on that date.
 
 ![The investments calendar, showing each day's value and daily change](images/investments-calendar.png)
 
@@ -252,11 +252,11 @@ For the biggest daily moves across your holdings at a glance, add the [Top Mover
 | **Fees and Taxes** | Each fee or tax on its own line (see [Fees and Taxes](#fees-and-taxes)). A transaction may have none |
 | **Description (optional)** | Optional notes |
 | **Status** | Unreconciled, Cleared, Reconciled, or Void. A void transaction stays in the register but moves no shares and no cash |
-| **Total Amount** | The total, calculated from quantity, price and the fees and taxes; you can also type the total and Monize works out the price |
+| **Total Amount** | The total, calculated from quantity, price and the fees and taxes; you can also type the total and Pryvanta works out the price |
 
 Some types ask for different fields: a dividend, interest or distribution asks for a **Gross Amount** (what it paid before fees and taxes) and, except for a return of capital, an optional **Income Category**; a stock split asks for **New shares** and **Old shares**; a transfer asks for the **Cost per Share**; a bond redemption asks for **Accrued Interest**. When the security trades in a different currency from the account, the form adds an **Exchange rate** and a **Converted Total**.
 
-A bond linked to a government bond programme also asks for its **Bond series**. A Polish savings bond's series follows from the date. A US Treasury security is sold at auction, so a buy names its auction: **Find the auction** lists the auctions issued within a month of the transaction's date, read from TreasuryDirect, each with its term, CUSIP, auction, issue and maturity dates, rate and price, and the buttons above the list narrow it to one term. Choosing one fetches the series if Monize does not hold it yet, sets the date to the issue date (when an auction purchase settles) and, when the price is empty, sets it to the auction price; a TIPS price is left to you, because it includes the inflation adjustment the auction price does not. An auction that has been announced but not held is listed and can be chosen once its results are published.
+A bond linked to a government bond programme also asks for its **Bond series**. A Polish savings bond's series follows from the date. A US Treasury security is sold at auction, so a buy names its auction: **Find the auction** lists the auctions issued within a month of the transaction's date, read from TreasuryDirect, each with its term, CUSIP, auction, issue and maturity dates, rate and price, and the buttons above the list narrow it to one term. Choosing one fetches the series if Pryvanta does not hold it yet, sets the date to the issue date (when an auction purchase settles) and, when the price is empty, sets it to the auction price; a TIPS price is left to you, because it includes the inflation adjustment the auction price does not. An auction that has been announced but not held is listed and can be chosen once its results are published.
 
 A US savings bond (Series **I** or **EE**, bought in TreasuryDirect) is not sold at auction: its series is the six-month window its fixed rate is sold for (I202611 is a Series I bond issued from November 2026 to April 2027), and it follows from the date. A savings bond is bought to the cent, so one unit is 0.01 USD of face value: a 1,000.00 USD bond is a quantity of 100,000 at a price of 0.01. Its value is what TreasuryDirect shows: interest is added on the first day of each month and compounded every six months from the issue date (the first day of the month of purchase); it can be cashed from 12 months after the issue date, and cashed before five years it pays the value it had three months earlier. A Series I bond's rate combines its fixed rate with the semiannual inflation rate Treasury announces each May and November; until a period's inflation rate is published its value is unknown. A Series EE bond is worth at least twice its price at 20 years; its rate after 20 years is not published yet, so its value from then on is unknown.
 
@@ -315,22 +315,22 @@ The list holds as many entries as the cash form's quick fill: set it under **Set
 **Quantity**, **Price per Share** and **Total Amount** describe the same trade, so changing one recalculates another -- but only one direction at a time, decided by whichever you last typed:
 
 - Edit **Quantity**, **Price per Share** or a fee or tax and the **Total Amount** recalculates from them.
-- Edit **Total Amount** directly and Monize works out the **Price per Share** that produces it, keeping every cent of what you typed. A brokerage statement that says a sale of 141 shares came to $820.91 is stored as exactly $820.91, rather than rounded to a price of $5.82 and multiplied back out to $820.62.
-- Type **Quantity** and **Price per Share** yourself, then a **Total Amount** that is more than the shares cost (or, for a sale, less than they fetched), and the difference your own fees and taxes do not account for becomes a fee line of its own instead, the way Microsoft Money reads a broker's confirmation: 10 shares at $100.00 for a total of $1,005.00 is a $5.00 fee, not a price of $100.50. Monize resizes that line as you change the total and removes it when nothing is left over; the plus button on another line moves the amount onto that line instead. A total that leaves no such difference works out the price as above.
+- Edit **Total Amount** directly and Pryvanta works out the **Price per Share** that produces it, keeping every cent of what you typed. A brokerage statement that says a sale of 141 shares came to $820.91 is stored as exactly $820.91, rather than rounded to a price of $5.82 and multiplied back out to $820.62.
+- Type **Quantity** and **Price per Share** yourself, then a **Total Amount** that is more than the shares cost (or, for a sale, less than they fetched), and the difference your own fees and taxes do not account for becomes a fee line of its own instead, the way Microsoft Money reads a broker's confirmation: 10 shares at $100.00 for a total of $1,005.00 is a $5.00 fee, not a price of $100.50. Pryvanta resizes that line as you change the total and removes it when nothing is left over; the plus button on another line moves the amount onto that line instead. A total that leaves no such difference works out the price as above.
 
 Whichever of the two you edited last is what gets saved; reopening the transaction later and editing only the description does not re-trigger either recalculation.
 
 ### Un-splitting a Split Cash Transaction
 
-The cash side of an investment transaction is one amount: the trade's. Monize no longer lets you split it into category or transfer lines, but a cash transaction split before that change, often by an import, can still carry lines. While it does, Monize refuses to change, void or delete the investment transaction, because doing so would leave the lines' amounts, and any transfer line's transaction in another account, out of step with the trade.
+The cash side of an investment transaction is one amount: the trade's. Pryvanta no longer lets you split it into category or transfer lines, but a cash transaction split before that change, often by an import, can still carry lines. While it does, Pryvanta refuses to change, void or delete the investment transaction, because doing so would leave the lines' amounts, and any transfer line's transaction in another account, out of step with the trade.
 
-When you hit that refusal (saving the investment transaction, changing its status, or deleting it from either register), Monize offers to **Un-split** the cash transaction instead. The dialog lists every line that will be removed, names the account of each transfer line, whose transaction in that account is deleted with it, and shows the amount, which stays exactly as it is. It also warns you when the cash transaction is reconciled, and, naming the account, when a transfer line's transaction in another account is reconciled, since deleting it changes a completed reconciliation there. When the investment transaction has two split cash transactions (a transfer between two investment accounts), the dialog takes you through both, one after the other. If the cash transaction changes after the dialog opened, nothing is removed: the dialog shows the lines as they are now and asks you to approve again. Approve it, then make your change to the investment transaction again. An un-split cannot be undone from the action history; the lines would have to be entered again by hand. The [AI Assistant](ai.md#making-changes) and the MCP server can make the same change, through a confirmation card that lists the same lines.
+When you hit that refusal (saving the investment transaction, changing its status, or deleting it from either register), Pryvanta offers to **Un-split** the cash transaction instead. The dialog lists every line that will be removed, names the account of each transfer line, whose transaction in that account is deleted with it, and shows the amount, which stays exactly as it is. It also warns you when the cash transaction is reconciled, and, naming the account, when a transfer line's transaction in another account is reconciled, since deleting it changes a completed reconciliation there. When the investment transaction has two split cash transactions (a transfer between two investment accounts), the dialog takes you through both, one after the other. If the cash transaction changes after the dialog opened, nothing is removed: the dialog shows the lines as they are now and asks you to approve again. Approve it, then make your change to the investment transaction again. An un-split cannot be undone from the action history; the lines would have to be entered again by hand. The [AI Assistant](ai.md#making-changes) and the MCP server can make the same change, through a confirmation card that lists the same lines.
 
 ---
 
 ## Stock Options
 
-Monize records two kinds of option, the way Microsoft Money does: **options traded on an exchange** (calls and puts you buy or write in a brokerage account) and **employee stock options** (grants from an employer that vest over time). Both live in an ordinary investment account; there is no separate account type.
+Pryvanta records two kinds of option, the way Microsoft Money does: **options traded on an exchange** (calls and puts you buy or write in a brokerage account) and **employee stock options** (grants from an employer that vest over time). Both live in an ordinary investment account; there is no separate account type.
 
 ### Option Securities
 
@@ -344,7 +344,7 @@ A traded option is a security of type **Option**. Choose that type on the [secur
 | **Expiration date** | The last day the option can be exercised |
 | **Contract size** | Shares per contract. Left empty, a traded option has **100** |
 
-Type the option's symbol in the OCC format your broker shows, such as `AVGO271217C00300000` (a call on AVGO expiring 17 December 2027 at a strike of 300), and Monize fills in whichever of the underlying, call or put, strike and expiry are still empty. The underlying is filled in only when you already have a security with that symbol. Every field stays editable, and a symbol in any other format fills nothing.
+Type the option's symbol in the OCC format your broker shows, such as `AVGO271217C00300000` (a call on AVGO expiring 17 December 2027 at a strike of 300), and Pryvanta fills in whichever of the underlying, call or put, strike and expiry are still empty. The underlying is filled in only when you already have a security with that symbol. Every field stays editable, and a symbol in any other format fills nothing.
 
 ### Trading Options
 
@@ -357,7 +357,7 @@ On a security of type Option, the **Transaction Type** list adds the four option
 | **Sell to Open** | Writes contracts: you sell options you do not hold, and receive the premium. The position goes below zero, like a [short sale](#investment-transaction-types), and the premium is held against it until you close it | Cash increases |
 | **Buy to Close** | Buys back contracts you wrote. What the writing brought in, less what the buy-back cost, is realized on its date | Cash decreases |
 
-For these trades the form asks for **Contracts** in place of shares, and the **Price per Share** is the per-share premium the market quotes (a hint under it reads, for example, "1 contract = 100 shares"). Monize stores the quantity in shares of the underlying, contracts times the contract size, so 2 contracts of 100 at a premium of 3.50 are 200 shares costing 700.00 plus fees. The holdings list shows the position in contracts, and a written position as "(short)": it is worth less than nothing, and counts in net worth that way, just as a short sale does.
+For these trades the form asks for **Contracts** in place of shares, and the **Price per Share** is the per-share premium the market quotes (a hint under it reads, for example, "1 contract = 100 shares"). Pryvanta stores the quantity in shares of the underlying, contracts times the contract size, so 2 contracts of 100 at a premium of 3.50 are 200 shares costing 700.00 plus fees. The holdings list shows the position in contracts, and a written position as "(short)": it is worth less than nothing, and counts in net worth that way, just as a short sale does.
 
 | Example (contract size 100) | Contracts after | Cost after | Cash | Realized |
 |------------|---------|---------|------|----------|
@@ -370,14 +370,14 @@ The four trades work everywhere a buy or a sell does, including [bills and depos
 
 An open option ends in one of three ways, each its own transaction type on the option.
 
-**Expire** closes the whole position at zero, as of the date you give. You enter no quantity, price or cash: Monize takes the whole position the account held just before that date. A long option realizes its remaining cost as a loss; a written option realizes the premium it still holds as a gain. Expire moves no cash.
+**Expire** closes the whole position at zero, as of the date you give. You enter no quantity, price or cash: Pryvanta takes the whole position the account held just before that date. A long option realizes its remaining cost as a loss; a written option realizes the premium it still holds as a gain. Expire moves no cash.
 
 Nothing closes an option for you. Once an open option is past its expiration date, the holdings list marks it **Expired, still open** and gives it no price: the market no longer quotes it, so rather than valuing it at its last close, the portfolio lists it among the holdings missing a price. Beside the badge, **Expire** records the expiry (after you confirm it), and **Record an exercise or assignment instead** opens a new transaction on the option, dated its expiry. The expiration day itself is still priced.
 
 > [!NOTE]
 > Once an expiry is recorded, a change to the option's earlier trades (back-dating one, editing its quantity or deleting it) is refused, because the expiry would no longer close exactly what was open. Delete the expiry, make the change, and record it again.
 
-**Exercise** (on a long option) and **Assigned** (on a written one) close contracts and write the stock trade they cause, in one step. You enter the **Contracts**, and optionally the investment account to **Settle the stock in** (this account by default), a **Commission**, and the cash account the stock trade pays from or into. Monize then writes two linked rows: the option row, and a buy or sale of the underlying at the strike, which carries the cash and the commission. Under the fields, **What this records** shows the stock trade, the strike, and the cash paid or received. When the cash account is in another currency than the stock, the form asks for the exchange rate, as a buy or sale does, and shows what posts to the cash account.
+**Exercise** (on a long option) and **Assigned** (on a written one) close contracts and write the stock trade they cause, in one step. You enter the **Contracts**, and optionally the investment account to **Settle the stock in** (this account by default), a **Commission**, and the cash account the stock trade pays from or into. Pryvanta then writes two linked rows: the option row, and a buy or sale of the underlying at the strike, which carries the cash and the commission. Under the fields, **What this records** shows the stock trade, the strike, and the cash paid or received. When the cash account is in another currency than the stock, the form asks for the exchange rate, as a buy or sale does, and shows what posts to the cash account.
 
 ![The New Investment Transaction form on a call option, with Exercise selected](images/option-exercise-form.png)
 
@@ -392,13 +392,13 @@ The option itself realizes nothing. Its premium moves into the stock trade inste
 
 For example, a put written at a strike of 50 for 2.00 a share, with a 0.65 fee, brought in 199.35. When it is assigned, you buy 100 shares for 5,000.00 in cash, and their cost basis is 4,800.65. If the option's own cost is unknown (it was bought with no price, say), the stock's cost basis or proceeds is shown as unknown too, rather than the strike alone. If you change the option's earlier trades later, the premium carried into the stock is worked out again.
 
-An exercise cannot close more contracts than the account holds on the date, and an assignment more than it has written. Exercising a put, or being assigned on a call, sells shares, so the account the stock settles in needs them: Monize does not open a short position in the stock for you.
+An exercise cannot close more contracts than the account holds on the date, and an assignment more than it has written. Exercising a put, or being assigned on a call, sells shares, so the account the stock settles in needs them: Pryvanta does not open a short position in the stock for you.
 
 The two rows are one entry. The stock row opens read-only, with a link to **Edit the exercise** (or the assignment); editing the option row changes both, and deleting either row deletes both, with the stock trade's cash. Expire, Exercise and Assigned cannot be part of a split transaction or a bill.
 
 ### Employee Stock Options
 
-An employee stock option grant is a security of type **Employee stock option**, tracked in the investment account your employer's plan uses. Monize counts how many options are vested, unvested, exercised and expired, and shows what they would be worth if exercised today. **Employee options are never part of net worth, the portfolio's value or any other total.**
+An employee stock option grant is a security of type **Employee stock option**, tracked in the investment account your employer's plan uses. Pryvanta counts how many options are vested, unvested, exercised and expired, and shows what they would be worth if exercised today. **Employee options are never part of net worth, the portfolio's value or any other total.**
 
 **Adding a grant.** Choose **+ New Transaction**, then **Employee Option Grant** (or **Add a grant** on the panel below). The form asks for:
 
@@ -428,7 +428,7 @@ The counts are always shown. The values need the company stock's price: without 
 
 ![The Exercise employee options form](images/employee-option-exercise-form.png)
 
-| How | What Monize records | Cash |
+| How | What Pryvanta records | Cash |
 |-----|---------------------|------|
 | **Exercise and hold** | An **Exercise (Employee Option)** on the grant, and a **Buy** of the shares at the strike, with the commission | Out: the strike times the shares, plus the commission |
 | **Same-day sale** | The same exercise and buy, then a **Sell** of every share at the **Sale price**, with the commission | In: the sale less what the shares cost at the strike and the commission |
@@ -479,13 +479,13 @@ Click **+ New Security**, or **Edit** on a security's row, to open the security 
 | **Price change alert (%)** | Notify you when the price rises or falls by at least this percentage from one session to the next (leave blank to turn off). **Include a chart in price alerts** adds a price chart to the alert |
 | **Favourite** | Show the security first in lists |
 
-Bonds also have a **Bond kind** and **Country**, which link the security to a supported government bond programme so Monize can work out its value.
+Bonds also have a **Bond kind** and **Country**, which link the security to a supported government bond programme so Pryvanta can work out its value.
 
 ### Prices from a table on a web page
 
 For a security no provider covers (a gold coin, a fund sold only by its issuer), choose **Web page table** as the **Quote Provider** and enter the address of a page that lists its daily prices in a table, such as a "historical prices" page.
 
-- The table is found by its header row, which needs a date column and a closing-price column. The column names are recognised in every language Monize is translated into: for example **Date** / **Close**, **Datum** / **Schluss**, **Fecha** / **Cierre**, **Date** / **Clôture**, **Дата** / **Закрытие**, or **日付** / **終値**. A price word followed by which price it is also counts, such as **Cours de clôture** or **Prezzo di chiusura**. **Open**, **High**, **Low** and **Volume** columns are read when present. An adjusted close (**Adj Close**) is not taken as the close.
+- The table is found by its header row, which needs a date column and a closing-price column. The column names are recognised in every language Pryvanta is translated into: for example **Date** / **Close**, **Datum** / **Schluss**, **Fecha** / **Cierre**, **Date** / **Clôture**, **Дата** / **Закрытие**, or **日付** / **終値**. A price word followed by which price it is also counts, such as **Cours de clôture** or **Prezzo di chiusura**. **Open**, **High**, **Low** and **Volume** columns are read when present. An adjusted close (**Adj Close**) is not taken as the close.
 - Date and number formats are recognised from the cells, so `02.11.26` and `3.609,23 €` read as well as `November 02, 2026` and `95.69`. When a page can be read in more than one way and nothing on it says which, it is refused rather than guessed: a price such as `102,345` or `12.345` could have three decimals or none, and `01/02/2026` could be 1 February or 2 January. The other prices on the page, a dotted date (`02.11.2026`) or the language of the column headers settle the separator (Spanish headers do not, because Spain and Mexico write it differently, and neither does **Date** alone, which is both English and French), and short dates are placed by the order of the rows.
 - The newest row is the current price and every row is added to the price history; the page is read again at every update. A page that shows only recent days builds up history over time.
 - When the cells name a currency (`€`, `£`, or an ISO code such as `CHF`) that differs from the security's, the prices are refused rather than stored in the wrong currency.
@@ -504,13 +504,13 @@ A security you no longer hold can be **Deactivated** from its row: it disappears
 
 ### Exchange Priority
 
-When looking up securities, Monize searches its price providers and ranks results by exchange. If you primarily invest on non-US exchanges, you can set **Preferred Exchanges** in **Settings** to prioritize results from your exchanges. See [Settings > Preferred Exchanges](settings-and-security.md#preferred-exchanges) for details.
+When looking up securities, Pryvanta searches its price providers and ranks results by exchange. If you primarily invest on non-US exchanges, you can set **Preferred Exchanges** in **Settings** to prioritize results from your exchanges. See [Settings > Preferred Exchanges](settings-and-security.md#preferred-exchanges) for details.
 
 ---
 
 ## Cryptocurrency
 
-Monize tracks Bitcoin, Ethereum and other coins in two ways:
+Pryvanta tracks Bitcoin, Ethereum and other coins in two ways:
 
 - **A crypto security** in an investment account, for coins you hold as an investment. The coin has a price history, gains and losses, a cost basis, and a place in your asset allocation, like any other holding. This section explains how
 - **A crypto wallet account**, for coins you spend and transfer. The account is kept in the coin, with a register, transfers, and a balance converted at the coin's exchange rate. See [Cryptocurrency Wallets](accounts.md#cryptocurrency-wallets)
@@ -523,7 +523,7 @@ To track a coin as a security:
 
 Then record buys and sells in the account like any other security, with quantities of up to eight decimal places (`0.00512340` BTC).
 
-- **Prices** are refreshed daily, weekends included, because crypto markets do not close, and every 15 minutes while Monize is open (see [Automatic Updates](#automatic-updates)). The last year of prices is fetched when you add the security; to value a past date further back, use **Add Another Year of History** on its Price history tab (see [Historical Prices](#historical-prices)). Bitcoin's history reaches back to 2014 at most, and most other coins have less
+- **Prices** are refreshed daily, weekends included, because crypto markets do not close, and every 15 minutes while Pryvanta is open (see [Automatic Updates](#automatic-updates)). The last year of prices is fetched when you add the security; to value a past date further back, use **Add Another Year of History** on its Price history tab (see [Historical Prices](#historical-prices)). Bitcoin's history reaches back to 2014 at most, and most other coins have less
 - **Value in your reporting currency** is converted through your normal [exchange rates](currency-management.md), like any other holding. A `BTC-EUR` holding in a EUR account shows in your reporting currency, say CAD, at the EUR rate
 - **No price in your currency?** Some coins have no pair in some currencies: there is no `BTC-ZAR`, for example. See [Coins Priced in Another Currency](#coins-priced-in-another-currency)
 - **A coin per currency**: if you buy the same coin in two currencies, add a security for each (`BTC-EUR` and `BTC-USD`) and keep each in an account in that currency
@@ -533,12 +533,12 @@ Then record buys and sells in the account like any other security, with quantiti
 
 ### Coins Priced in Another Currency
 
-If you buy a coin in a currency that has no pair of its own, Monize can convert its prices. Record the security in the currency you trade in, and give it a symbol that does have prices. To hold Bitcoin bought in South African rand:
+If you buy a coin in a currency that has no pair of its own, Pryvanta can convert its prices. Record the security in the currency you trade in, and give it a symbol that does have prices. To hold Bitcoin bought in South African rand:
 
 1. Add or edit the security in **Tools > Securities**
 2. Set the **Symbol** to a pair with prices, such as `BTC-USD`, and the **Type** to **Cryptocurrency**. If you click **Lookup** while adding a security, it fills in the pair's currency, so do the next step after it
 3. Set the **Currency** to the one you trade in (`ZAR`). The form then says that prices for `BTC-USD` are in USD and will be converted to ZAR
-4. Save. Monize fetches prices for as long as you have held the coin, and for at least the last year, and converts each at the exchange rate for its own date
+4. Save. Pryvanta fetches prices for as long as you have held the coin, and for at least the last year, and converts each at the exchange rate for its own date
 
 Your trades stay as you recorded them. Converted prices show as **Yahoo (converted)** in the price history.
 
@@ -546,7 +546,7 @@ Your trades stay as you recorded them. Converted prices show as **Yahoo (convert
 - **If you change the currency later**, the fetched prices are replaced with ones in the new currency. Prices you entered yourself stay as you typed them
 - **Weekends** use Friday's exchange rate, because currency markets are closed
 - **The daily change** includes the exchange rate's own movement that day
-- **If a day has no exchange rate**, it gets no price, and Monize tells you which days. Update the prices again later, or [enter a price yourself](#historical-prices)
+- **If a day has no exchange rate**, it gets no price, and Pryvanta tells you which days. Update the prices again later, or [enter a price yourself](#historical-prices)
 - **If nothing is fetched**, check that **Disable automatic price updates** is off for the security. Imports often turn it on. If the price provider was unavailable when you saved, open the security's price history and click **Force Update Prices**
 
 ---
@@ -581,7 +581,7 @@ A bond linked to a government bond programme (a Polish savings bond or a US Trea
 - The **Overview** tab starts with **Your series** (each series you hold, valued on the date you pick), **The bond kind** (the terms of its newest series) and **On sale now**.
 - The **Price history** tab becomes **Terms history**.
 
-The bond data on both comes from the issuer's official source. Monize reads it when you press **Refresh** on the security's page, when you record a purchase that needs a series it does not hold yet, and every day for a bond kind with **Fetch new series of this bond kind automatically** turned on (in **The bond kind** card or the security's form).
+The bond data on both comes from the issuer's official source. Pryvanta reads it when you press **Refresh** on the security's page, when you record a purchase that needs a series it does not hold yet, and every day for a bond kind with **Fetch new series of this bond kind automatically** turned on (in **The bond kind** card or the security's form).
 
 #### On Sale Now
 
@@ -589,13 +589,13 @@ The bond data on both comes from the issuer's official source. Monize reads it w
 
 A rate that depends on a benchmark (inflation, a central bank rate) is unknown for the periods that have not started. Those periods are valued at the values in **Assumptions**, prefilled with the latest published value; change one to see what it does to every row, or use **Use the latest published values** to go back. A figure that rests on an assumption carries a **Projected** badge.
 
-*No series is on sale today* means no series of this bond kind has a sale window that includes today among the series Monize holds. The issuer may have nothing on sale, or Monize has not read the current offer yet: press **Refresh** on the security's page to read it.
+*No series is on sale today* means no series of this bond kind has a sale window that includes today among the series Pryvanta holds. The issuer may have nothing on sale, or Pryvanta has not read the current offer yet: press **Refresh** on the security's page to read it.
 
 #### Terms History
 
 **Terms history** charts how the terms changed from one sale month to the next: the first-period rate (or annual rate) and the margin or spread, with the series you hold marked, and the early redemption fee. A month with no stored series is a gap in the line, never a value drawn from its neighbours, and the months missing from the catalog are listed. Below the charts, **Every stored series** lists each series by year, the ones you hold highlighted.
 
-*No series of this product is stored yet* means Monize holds no series of this bond kind. Each **Refresh** on the security's page fetches up to eight missing series, newest first, and **Fetch new series of this bond kind automatically** fills the rest day by day, oldest first.
+*No series of this product is stored yet* means Pryvanta holds no series of this bond kind. Each **Refresh** on the security's page fetches up to eight missing series, newest first, and **Fetch new series of this bond kind automatically** fills the rest day by day, oldest first.
 
 ---
 
@@ -606,7 +606,7 @@ Security prices are updated automatically and can also be refreshed manually.
 ### Automatic Updates
 
 - **Schedule:** Weekdays (Monday-Friday) at 5:00 PM New York time, and weekends too for cryptocurrency
-- **While Monize is open:** Every 15 minutes, on whatever page you are on, Monize also refreshes the price of each security whose market is trading at that moment. A cryptocurrency trades around the clock, every day; any other security trades during its exchange's session, in the exchange's own time zone. A security priced by the London Stock Exchange or Deutsche Börse is refreshed during that exchange's session (8:00 AM to 4:30 PM London time, or 9:00 AM to 5:30 PM Frankfurt time), and one whose provider reports no session (MSN, a web page, or one never refreshed yet) during the New York session, 9:30 AM to 4:00 PM. The figures on screen update in place, with no message and no reload. Nothing is refreshed while the Monize tab is in the background; coming back to it after 15 minutes or more refreshes at once
+- **While Pryvanta is open:** Every 15 minutes, on whatever page you are on, Pryvanta also refreshes the price of each security whose market is trading at that moment. A cryptocurrency trades around the clock, every day; any other security trades during its exchange's session, in the exchange's own time zone. A security priced by the London Stock Exchange or Deutsche Börse is refreshed during that exchange's session (8:00 AM to 4:30 PM London time, or 9:00 AM to 5:30 PM Frankfurt time), and one whose provider reports no session (MSN, a web page, or one never refreshed yet) during the New York session, 9:30 AM to 4:00 PM. The figures on screen update in place, with no message and no reload. Nothing is refreshed while the Pryvanta tab is in the background; coming back to it after 15 minutes or more refreshes at once
 - **Source:** Each security's quote provider -- Yahoo Finance by default, or MSN, the London Stock Exchange, Deutsche Börse, a table on a web page, or the bond engine
 - **Data:** Daily prices (close, plus open, high, low and volume where the provider supplies them)
 
@@ -630,25 +630,25 @@ To manage prices:
 
 ![The Price history tab of a security](images/security-price-history.png)
 
-Each price shows its **Source** -- the provider, a manual entry, or a transaction. Manual prices take priority over provider prices for the same date. If you delete a manual price and investment transactions exist on that date, Monize backfills the price from the transaction's buy or sell price.
+Each price shows its **Source** -- the provider, a manual entry, or a transaction. Manual prices take priority over provider prices for the same date. If you delete a manual price and investment transactions exist on that date, Pryvanta backfills the price from the transaction's buy or sell price.
 
 The Price history tab also has **Force Update Prices**, which re-fetches the whole period you have held the security, and **Add Another Year of History**, which fetches one more year of older prices.
 
 ### Price Backfill from Transactions
 
-Monize can populate security prices from your investment transaction history. When you buy or sell a security at a specific price, that price can be used to fill gaps in the price history. This is especially useful for securities with automatic price updates disabled, or securities no provider can price.
+Pryvanta can populate security prices from your investment transaction history. When you buy or sell a security at a specific price, that price can be used to fill gaps in the price history. This is especially useful for securities with automatic price updates disabled, or securities no provider can price.
 
 Transaction-based prices are created automatically during import. For existing data, an administrator can trigger a backfill from the browser console (see [Issues](#issues) below).
 
 ### Historical Prices
 
-When you add a new security, Monize fetches its last year of prices so that historical valuations and charts are accurate. Use **Add Another Year of History** on the security's Price history tab to go further back.
+When you add a new security, Pryvanta fetches its last year of prices so that historical valuations and charts are accurate. Use **Add Another Year of History** on the security's Price history tab to go further back.
 
 ---
 
 ## Holdings and Cost Basis
 
-Monize tracks your cost basis using the **average cost method**.
+Pryvanta tracks your cost basis using the **average cost method**.
 
 ### How Average Cost Works
 
@@ -678,7 +678,7 @@ When all shares of a security are sold, the holding is removed from your portfol
 
 ## Investment Reports
 
-Monize includes 13 dedicated investment reports. Navigate to **Reports** and choose the **Investment** category to see them.
+Pryvanta includes 13 dedicated investment reports. Navigate to **Reports** and choose the **Investment** category to see them.
 
 | Report | Description |
 |--------|-------------|
@@ -702,7 +702,7 @@ You can also build your own holdings reports with the **Investment Report** buil
 
 ## Importing Investment Data
 
-Importing investment data from Microsoft Money requires special handling. See the [Importing from Microsoft Money](importing-from-microsoft-money.md) guide for complete details. KMyMoney users: the [Importing from KMyMoney](importing-from-kmymoney.md) guide covers the same ground for `.kmy` and `.xml` files, including how a KMyMoney investment account and its brokerage cash account become Monize's cash and brokerage pair.
+Importing investment data from Microsoft Money requires special handling. See the [Importing from Microsoft Money](importing-from-microsoft-money.md) guide for complete details. KMyMoney users: the [Importing from KMyMoney](importing-from-kmymoney.md) guide covers the same ground for `.kmy` and `.xml` files, including how a KMyMoney investment account and its brokerage cash account become Pryvanta's cash and brokerage pair.
 
 ### Key Points
 
@@ -710,13 +710,13 @@ Importing investment data from Microsoft Money requires special handling. See th
 - If you use the older QIF method instead, Microsoft Money exports investment accounts as two separate QIF files: "Investment" type for securities transactions and "Regular" type for cash transactions
 - Import the investment brokerage file first, then the cash file
 - With QIF, securities must be mapped to existing records or created during import
-- Monize automatically creates the linked cash transactions when importing investment QIF files
+- Pryvanta automatically creates the linked cash transactions when importing investment QIF files
 
 For the recommended QIF import order, see [Recommended Import Order](importing-from-microsoft-money.md#part-5-recommended-import-order).
 
 ## Issues
 ### Backfilling historical security price info does not complete
-You may encounter an issue where backfilling historical security price info doesn't work, possibly because of price provider rate limits. For a single security, open its **Price history** tab and click **Force Update Prices**. To re-load every security at once, press F12 to open the browser developer tools while logged in as a Monize administrator. Go to the console and run:
+You may encounter an issue where backfilling historical security price info doesn't work, possibly because of price provider rate limits. For a single security, open its **Price history** tab and click **Force Update Prices**. To re-load every security at once, press F12 to open the browser developer tools while logged in as a Pryvanta administrator. Go to the console and run:
 ```
 fetch('/api/v1/securities/prices/backfill', {
   method: 'POST',
@@ -724,7 +724,7 @@ fetch('/api/v1/securities/prices/backfill', {
 }).then(r => r.json()).then(console.log)
 ```
 ### Backfilling historical price info from transaction info
-Similarly, since version 1.5.8 Monize can use security transaction history to populate the security prices. This doesn't run on existing data automatically, but an administrator can trigger it from the browser console:
+Similarly, since version 1.5.8 Pryvanta can use security transaction history to populate the security prices. This doesn't run on existing data automatically, but an administrator can trigger it from the browser console:
 ```
 fetch('/api/v1/securities/prices/backfill-transactions', {
   method: 'POST',

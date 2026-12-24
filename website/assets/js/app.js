@@ -1,7 +1,7 @@
-/* Monize marketing site — vanilla JS, no dependencies */
+/* Pryvanta marketing site — vanilla JS, no dependencies */
 (function(){
 
-/* ================= Monize site — assets/js/app.js ================= */
+/* ================= Pryvanta site — assets/js/app.js ================= */
 (function(){
 'use strict';
 
@@ -175,7 +175,7 @@ var TOUR = [
   desc:'Forty-six built-in reports in ten categories, favouritable and searchable, plus a builder for the ones you invent.',
   shots:'reports-page:The report catalogue|report-spending-category:Spending by category|report-income-expenses:Income versus expenses|report-net-worth:Net worth over time|report-chart-table:Flip any report between chart and table|custom-report-builder:Custom report builder'},
  {id:'ai', em:'🤖', name:'AI Assistant', url:'/ai',
-  desc:'Ask questions in plain language, get streamed answers, and let Monize flag anomalies on its own.',
+  desc:'Ask questions in plain language, get streamed answers, and let Pryvanta flag anomalies on its own.',
   shots:'ai-chat:Natural-language queries, answered from your own data|ai-settings:Bring your own provider, model and API key'},
  {id:'import', em:'📥', name:'Import', url:'/import',
   desc:'A four-step wizard for CSV, OFX/QFX and QIF — or a full Microsoft Money or KMyMoney file in one go.',
@@ -282,10 +282,10 @@ var FORMATS = [
 ];
 
 var FAQ = [
- ['Is Monize free?','Yes. It is open source under the AGPL-3.0 licence — no subscription, no feature tiers and no paywall around your own data. You provide the server.'],
- ['Does Monize connect to my bank automatically?','No, and that is deliberate. Monize is import-driven: CSV, OFX/QFX, QIF or a full Microsoft Money or KMyMoney file. Nothing hands your banking credentials to a third-party aggregator.'],
- ['Where does my financial data live?','On whatever machine you run it on, in your own PostgreSQL database. There is no Monize cloud and no telemetry.'],
- ['Do I have to use the AI features?','Not at all — they are off until you add a provider. If you do want them, you can point Monize at a local Ollama model so nothing leaves your network, and only the data needed for a specific question is ever sent.'],
+ ['Is Pryvanta free?','Yes. It is open source under the AGPL-3.0 licence — no subscription, no feature tiers and no paywall around your own data. You provide the server.'],
+ ['Does Pryvanta connect to my bank automatically?','No, and that is deliberate. Pryvanta is import-driven: CSV, OFX/QFX, QIF or a full Microsoft Money or KMyMoney file. Nothing hands your banking credentials to a third-party aggregator.'],
+ ['Where does my financial data live?','On whatever machine you run it on, in your own PostgreSQL database. There is no Pryvanta cloud and no telemetry.'],
+ ['Do I have to use the AI features?','Not at all — they are off until you add a provider. If you do want them, you can point Pryvanta at a local Ollama model so nothing leaves your network, and only the data needed for a specific question is ever sent.'],
  ['Can I really migrate 30 years of Microsoft Money?','That is the reason it exists. The author imported 30+ years of .mny data and reconciled every balance against the original file with no discrepancies. The documentation has a step-by-step guide.'],
  ['Will it work on my phone?','Yes. The interface is responsive and installable as a Progressive Web App, so it gets its own window and home-screen icon on desktop and mobile.'],
  ['Who wrote it, and should I worry?','It was written almost entirely with AI assistance by a self-described non-programmer — the project says so up front. It has been through repeated security audits, NPM audits and ZAP scans, and supports 2FA and OIDC, but read the caution note in the README and make your own call.'],
