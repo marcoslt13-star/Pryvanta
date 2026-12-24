@@ -59,6 +59,9 @@ jobs:
   backend-lint:
     name: Backend Lint & Type Check
     runs-on: ubuntu-latest
+    # tsc runs out of memory on Node's default heap (about 2 GB on this runner).
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
     defaults:
       run:
         working-directory: backend
@@ -312,6 +315,9 @@ jobs:
   frontend-lint:
     name: Frontend Lint & Type Check
     runs-on: ubuntu-latest
+    # tsc runs out of memory on Node's default heap (about 2 GB on this runner).
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
     defaults:
       run:
         working-directory: frontend
