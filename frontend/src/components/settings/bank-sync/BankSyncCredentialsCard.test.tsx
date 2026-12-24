@@ -92,7 +92,7 @@ describe('BankSyncCredentialsCard', () => {
 
   describe('redirect URL scheme', () => {
     const WARNING =
-      'A "Production" application accepts only an https redirect URL. This one uses http, so it works only with a "Sandbox" application. Set PUBLIC_APP_URL to the https address of Monize.';
+      'A "Production" application accepts only an https redirect URL. This one uses http, so it works only with a "Sandbox" application. Set PUBLIC_APP_URL to the https address of Pryvanta.';
 
     it('warns that an http redirect URL works only with a Sandbox application', () => {
       renderCard(status({ redirectUrl: 'http://monize.example/settings/bank-sync/callback' }));
@@ -247,7 +247,7 @@ describe('BankSyncCredentialsCard', () => {
         within(items[0]).getByRole('link', { name: 'Enable Banking' }),
       ).toHaveAttribute('href', ENABLE_BANKING_SITE_URL);
       expect(items[1]).toHaveTextContent(
-        'Select "Production". Monize reads your real bank accounts only through a Production application. Select "Sandbox" only if you want to try the connection first: it shows only demo data from test banks.',
+        'Select "Production". Pryvanta reads your real bank accounts only through a Production application. Select "Sandbox" only if you want to try the connection first: it shows only demo data from test banks.',
       );
       expect(items[2]).toHaveTextContent('Keep "Generate in the browser" for the private key.');
       expect(items[3]).toHaveTextContent(
@@ -258,7 +258,7 @@ describe('BankSyncCredentialsCard', () => {
       ).toBeInTheDocument();
       expect(items[4]).toHaveTextContent(/^Select "Register"\./);
       expect(items[5]).toHaveTextContent(
-        'For "Production", the new application shows "Inactive". Select "Activate by linking accounts", select the country, your bank and the usage type ("personal" for a personal account, "business" for a company account), and select "Link". Then sign in at your bank and authorize your accounts. Do not select "Request activation": it asks for general availability, which personal use does not need. Without linked accounts the bank returns no accounts. Later, when you connect the bank in Monize, select the same usage type.',
+        'For "Production", the new application shows "Inactive". Select "Activate by linking accounts", select the country, your bank and the usage type ("personal" for a personal account, "business" for a company account), and select "Link". Then sign in at your bank and authorize your accounts. Do not select "Request activation": it asks for general availability, which personal use does not need. Without linked accounts the bank returns no accounts. Later, when you connect the bank in Pryvanta, select the same usage type.',
       );
       expect(items[6]).toHaveTextContent(
         'Enter the application ID from the application list, and load the private key file here.',
@@ -272,7 +272,7 @@ describe('BankSyncCredentialsCard', () => {
 
       const items = within(screen.getByRole('list')).getAllByRole('listitem');
       expect(within(items[3]).getByText('Application name').tagName).toBe('DT');
-      expect(within(items[3]).getByText('Monize').tagName).toBe('SPAN');
+      expect(within(items[3]).getByText('Pryvanta').tagName).toBe('SPAN');
       expect(within(items[3]).queryByRole('link')).toBeNull();
       expect(items[2].querySelector('dt')).toBeNull();
       expect(screen.queryByText(/For personal use: describe the application/)).toBeNull();
@@ -284,7 +284,7 @@ describe('BankSyncCredentialsCard', () => {
       const paragraph = screen.getByText(/^After you connect your bank, Enable Banking can read/);
       expect(paragraph.tagName).toBe('P');
       expect(paragraph).toHaveTextContent(
-        'After you connect your bank, Enable Banking can read your bank data: your account data passes through its service on the way to Monize. Enable Banking states that it does not store this data. Its terms apply: Enable Banking API terms.',
+        'After you connect your bank, Enable Banking can read your bank data: your account data passes through its service on the way to Pryvanta. Enable Banking states that it does not store this data. Its terms apply: Enable Banking API terms.',
       );
       const link = within(paragraph).getByRole('link', { name: 'Enable Banking API terms' });
       expect(link).toHaveAttribute('href', ENABLE_BANKING_API_TERMS_URL);
@@ -302,7 +302,7 @@ describe('BankSyncCredentialsCard', () => {
 
       const list = screen.getByRole('list');
       const note = screen.getByText(
-        'Transactions from a Sandbox application are demo data. Link a Sandbox bank account only to a test account in Monize, not to an account that holds your real transactions.',
+        'Transactions from a Sandbox application are demo data. Link a Sandbox bank account only to a test account in Pryvanta, not to an account that holds your real transactions.',
       );
       expect(note.tagName).toBe('P');
       expect(list.contains(note)).toBe(false);

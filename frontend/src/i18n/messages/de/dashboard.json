@@ -97,8 +97,8 @@
       "incomeSurplusMonths": "Monate der letzten {windowMonths}, in denen mehr einging als ausging: {surplusMonths}.",
       "incomeTopSource": "{topSourceName} machte in den letzten zwölf Monaten {topSourcePercent} Ihres Einkommens aus.",
       "activityTransactions": "Transaktionen in Ihren Konten: {transactionCount}, zurück bis {firstTransactionMonth}.",
-      "activityPayees": "Zahlungsempfänger, die Sie in Monize führen: {payeeCount}. Kategorien: {categoryCount}.",
-      "activityScheduled": "Geplante Transaktionen, die Monize für Sie verfolgt: {scheduledCount}.",
+      "activityPayees": "Zahlungsempfänger, die Sie in Pryvanta führen: {payeeCount}. Kategorien: {categoryCount}.",
+      "activityScheduled": "Geplante Transaktionen, die Pryvanta für Sie verfolgt: {scheduledCount}.",
       "warrantiesCovered": "Garantien, die Sie erfassen und die noch gelten: {warrantyCount}.",
       "warrantiesNextExpiry": "Die nächste Garantie, die abläuft, ist {nextWarrantyName}, im {nextWarrantyMonth}.",
       "spendingMonthToDateLess": "Bis {mtdThrough} haben Sie diesen Monat {mtdSpent} ausgegeben, {mtdDifference} weniger als zum gleichen Tag im Vormonat ({mtdPreviousSpent}).",
@@ -113,8 +113,8 @@
       "spendingBudgetPace": "{budgetName} — Nettoausgaben: {budgetSpent} ({budgetUsedPercent}). Budget: {budgetTotal}. {budgetMonthPercent} des Monats sind vergangen.",
       "investmentsTopMoverUp": "Die stärkste Bewegung am {moverSession} hatte {moverSymbol}: plus {moverPercent}, das hat Ihrer Position {moverValueChange} hinzugefügt.",
       "investmentsTopMoverDown": "Die stärkste Bewegung am {moverSession} hatte {moverSymbol}: minus {moverPercent}, das hat Ihrer Position {moverValueChange} abgezogen.",
-      "activityAnniversary": "Diese Woche sind es {anniversaryYears} seit Ihrer ersten Transaktion in Monize am {anniversaryFirstDate}.",
-      "activityAccountAnniversary": "Ihr Konto {anniversaryAccountName} wird diese Woche in Monize {anniversaryAccountYears} alt: Die erste Transaktion war am {anniversaryAccountSince}.",
+      "activityAnniversary": "Diese Woche sind es {anniversaryYears} seit Ihrer ersten Transaktion in Pryvanta am {anniversaryFirstDate}.",
+      "activityAccountAnniversary": "Ihr Konto {anniversaryAccountName} wird diese Woche in Pryvanta {anniversaryAccountYears} alt: Die erste Transaktion war am {anniversaryAccountSince}.",
       "netWorthMilestone": "Im {milestoneMonth} hat Ihr Nettovermögen {milestoneAmount} überschritten.",
       "activityTransactionMilestone": "In den letzten 30 Tagen haben Sie die Transaktion mit der Nummer {transactionMilestone} erfasst.",
       "warrantiesExpiresSoon": "Ihre Garantie für {expiringWarrantyName} läuft am {expiringWarrantyDate} ab, das sind noch {expiringWarrantyDays}.",
@@ -222,12 +222,12 @@
         "c": "Seit {firstTransactionMonth} haben Sie so viele Transaktionen erfasst: {transactionCount}."
       },
       "activityPayees": {
-        "b": "In Monize führen Sie diese Anzahlen: Zahlungsempfänger {payeeCount}, Kategorien {categoryCount}.",
-        "c": "Monize enthält Ihre Zahlungsempfänger ({payeeCount}) und Ihre Kategorien ({categoryCount})."
+        "b": "In Pryvanta führen Sie diese Anzahlen: Zahlungsempfänger {payeeCount}, Kategorien {categoryCount}.",
+        "c": "Pryvanta enthält Ihre Zahlungsempfänger ({payeeCount}) und Ihre Kategorien ({categoryCount})."
       },
       "activityScheduled": {
-        "b": "Monize verfolgt Ihre geplanten Transaktionen, insgesamt {scheduledCount}.",
-        "c": "In Monize eingerichtet und für Sie geplant: {scheduledCount}."
+        "b": "Pryvanta verfolgt Ihre geplanten Transaktionen, insgesamt {scheduledCount}.",
+        "c": "In Pryvanta eingerichtet und für Sie geplant: {scheduledCount}."
       },
       "warrantiesCovered": {
         "b": "Noch in Garantie, unter den Garantien, die Sie erfassen: {warrantyCount}.",
@@ -286,12 +286,12 @@
         "c": "Am {moverSession} bewegte sich {moverSymbol} am stärksten, minus {moverPercent}, ein Verlust von {moverValueChange} für Ihre Position."
       },
       "activityAnniversary": {
-        "b": "Ihre erste Transaktion in Monize war am {anniversaryFirstDate}, und diese Woche sind es {anniversaryYears} seither.",
-        "c": "Diese Woche sind es {anniversaryYears}, seit Sie Ihre erste Transaktion in Monize erfasst haben, am {anniversaryFirstDate}."
+        "b": "Ihre erste Transaktion in Pryvanta war am {anniversaryFirstDate}, und diese Woche sind es {anniversaryYears} seither.",
+        "c": "Diese Woche sind es {anniversaryYears}, seit Sie Ihre erste Transaktion in Pryvanta erfasst haben, am {anniversaryFirstDate}."
       },
       "activityAccountAnniversary": {
-        "b": "Ihr Konto {anniversaryAccountName} erscheint in Monize erstmals am {anniversaryAccountSince}, und diese Woche wird es {anniversaryAccountYears} alt.",
-        "c": "Diese Woche wird Ihr Konto {anniversaryAccountName} in Monize {anniversaryAccountYears} alt, gerechnet ab der ersten Transaktion am {anniversaryAccountSince}."
+        "b": "Ihr Konto {anniversaryAccountName} erscheint in Pryvanta erstmals am {anniversaryAccountSince}, und diese Woche wird es {anniversaryAccountYears} alt.",
+        "c": "Diese Woche wird Ihr Konto {anniversaryAccountName} in Pryvanta {anniversaryAccountYears} alt, gerechnet ab der ersten Transaktion am {anniversaryAccountSince}."
       },
       "netWorthMilestone": {
         "b": "Ihr Nettovermögen überschritt {milestoneAmount} im {milestoneMonth}.",

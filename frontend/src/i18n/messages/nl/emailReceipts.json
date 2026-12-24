@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Mailbox",
-    "description": "Bestelbevestigingen worden via IMAP gelezen uit een speciale mailbox. Monize leest hem alleen: er wordt nooit een bericht gewijzigd, verplaatst of verwijderd.",
+    "description": "Bestelbevestigingen worden via IMAP gelezen uit een speciale mailbox. Pryvanta leest hem alleen: er wordt nooit een bericht gewijzigd, verplaatst of verwijderd.",
     "loading": "Mailbox laden",
     "dedicatedWarning": "Gebruik een speciale mailbox. Elk bericht in de map wordt gelezen, dus de map moet alleen bestelbevestigingen bevatten.",
     "encryptionUnavailable": "Deze server kan geen geheimen versleutelen, dus een mailboxwachtwoord of -verbinding kan niet worden opgeslagen. Vraag de beheerder om versleuteling in te stellen.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Een account koppelen",
-      "explanation": "Google en Microsoft 365 weigeren meestal een gewoon wachtwoord. Log in via de provider: je geeft Monize toegang tot de mailbox en typt het wachtwoord ervan nooit hier in.",
+      "explanation": "Google en Microsoft 365 weigeren meestal een gewoon wachtwoord. Log in via de provider: je geeft Pryvanta toegang tot de mailbox en typt het wachtwoord ervan nooit hier in.",
       "connect": {
         "google": "Koppelen met Google",
         "microsoft": "Koppelen met Microsoft"
@@ -39,11 +39,11 @@
       "disconnect": "Ontkoppelen",
       "disconnectDialog": {
         "title": "De mailbox ontkoppelen?",
-        "message": "Monize verwijdert de opgeslagen toegang tot {provider} en stopt met het lezen van de mailbox. Al opgeslagen e-mails blijven bewaard."
+        "message": "Pryvanta verwijdert de opgeslagen toegang tot {provider} en stopt met het lezen van de mailbox. Al opgeslagen e-mails blijven bewaard."
       },
       "disconnected": "Mailbox ontkoppeld",
       "disconnectFailed": "De mailbox kon niet worden ontkoppeld",
-      "revokeNote": "Ontkoppelen trekt de toestemming die je hebt gegeven niet in. Verwijder Monize op de machtigingenpagina van {provider} om die in te trekken.",
+      "revokeNote": "Ontkoppelen trekt de toestemming die je hebt gegeven niet in. Verwijder Pryvanta op de machtigingenpagina van {provider} om die in te trekken.",
       "revokeLink": {
         "google": "Machtigingen van het Google-account openen",
         "microsoft": "Machtigingen voor Microsoft-apps openen"
@@ -80,7 +80,7 @@
       "folderLabel": "Map",
       "folderHelp": "De map die wordt gelezen. Hij wordt alleen-lezen geopend.",
       "enabledLabel": "De mailbox automatisch lezen",
-      "enabledHelp": "Bepaalt alleen het automatisch lezen: als dit aan staat, leest Monize de mailbox elke 15 minuten. Uitzetten koppelt de mailbox niet los, en Nu ophalen leest hem ongeacht of dit aan of uit staat.",
+      "enabledHelp": "Bepaalt alleen het automatisch lezen: als dit aan staat, leest Pryvanta de mailbox elke 15 minuten. Uitzetten koppelt de mailbox niet los, en Nu ophalen leest hem ongeacht of dit aan of uit staat.",
       "aiModeLabel": "AI-modus",
       "aiModeHelp": "Of het ophalen de AI-provider mag gebruiken die je voor bonnen hebt ingesteld. Herkennen met AI en Profiel laten opstellen door AI vragen de assistent in de chat, ongeacht de modus, en een AI-antwoord is altijd een voorstel of concept dat jij goedkeurt.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Importresultaat",
         "file": "{name}: {stored} opgeslagen, {duplicates} dubbele, {skipped} overgeslagen",
         "summary": "{processed, plural, one {# wachtende e-mail verwerkt.} other {# wachtende e-mails verwerkt.}}",
-        "pendingLeft": "{count, plural, one {# e-mail wacht nog op verwerking. Monize verwerkt die bij het volgende lezen van de mailbox.} other {# e-mails wachten nog op verwerking. Monize verwerkt ze bij het volgende lezen van de mailbox.}}",
+        "pendingLeft": "{count, plural, one {# e-mail wacht nog op verwerking. Pryvanta verwerkt die bij het volgende lezen van de mailbox.} other {# e-mails wachten nog op verwerking. Pryvanta verwerkt ze bij het volgende lezen van de mailbox.}}",
         "processFailed": "{count, plural, one {# e-mail kon niet worden verwerkt.} other {# e-mails konden niet worden verwerkt.}}",
-        "processingStopped": "Het verwerken van de geïmporteerde e-mails is gestopt. De e-mails blijven bewaard. Monize verwerkt ze bij het volgende lezen van de mailbox.",
+        "processingStopped": "Het verwerken van de geïmporteerde e-mails is gestopt. De e-mails blijven bewaard. Pryvanta verwerkt ze bij het volgende lezen van de mailbox.",
         "truncated": "{count} berichten zijn niet gelezen omdat een import een limiet heeft. Importeer ze opnieuw in een tweede ronde.",
         "oversized": "{name}: {count} berichten groter dan {max} zijn niet verzonden.",
         "stopped": "De import is gestopt na {done} van {total} delen. De e-mails die al zijn geïmporteerd, blijven bewaard. Importeer dezelfde bestanden opnieuw om verder te gaan. E-mails die al zijn geïmporteerd, worden niet dubbel opgeslagen.",
@@ -471,7 +471,7 @@
       "delete": "Verwijderen",
       "readHelp": "Het profiel leest elke overeenkomende e-mail in met de patronen hieronder.",
       "ignoreHelp": "Elke e-mail die bij dit profiel past, wordt bij aankomst genegeerd: hij stelt niets voor. Voor afzenders met wier e-mail je nooit iets wilt doen.",
-      "deleteHelp": "Elke e-mail die bij dit profiel past, wordt bij aankomst uit Monize verwijderd (hij blijft in je mailbox). Een verwijderde e-mail kan niet worden teruggehaald.",
+      "deleteHelp": "Elke e-mail die bij dit profiel past, wordt bij aankomst uit Pryvanta verwijderd (hij blijft in je mailbox). Een verwijderde e-mail kan niet worden teruggehaald.",
       "noReading": "Dit profiel leest niets in, dus het heeft geen patronen, categorieën of koppeling nodig. De afzenderdomeinen en onderwerpwoorden hierboven bepalen welke e-mails het neemt."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Een mailbox koppelen",
-        "body": "Gebruik een aparte mailbox die je bestelbevestigingen ontvangt. Monize leest hem alleen.",
+        "body": "Gebruik een aparte mailbox die je bestelbevestigingen ontvangt. Pryvanta leest hem alleen.",
         "action": "Een mailbox koppelen"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Een profiel voor een afzender maken",
-        "body": "Een profiel vertelt Monize hoe de bestelbevestigingen van één afzender moeten worden gelezen. Schrijf er een, of laat een concept opstellen uit een opgeslagen e-mail.",
+        "body": "Een profiel vertelt Pryvanta hoe de bestelbevestigingen van één afzender moeten worden gelezen. Schrijf er een, of laat een concept opstellen uit een opgeslagen e-mail.",
         "action": "De profielen openen"
       },
       "review": {

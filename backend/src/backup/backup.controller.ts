@@ -144,7 +144,7 @@ export class BackupController {
       "x-export-password",
     );
 
-    this.setBackupDownloadHeaders(res, !!encryptionPassword, "monize-backup");
+    this.setBackupDownloadHeaders(res, !!encryptionPassword, "pryvanta-backup");
     await this.backupService.streamExport(req.user.id, res, encryptionPassword);
   }
 
@@ -164,7 +164,7 @@ export class BackupController {
       req.user.id,
       dto,
     );
-    this.setBackupDownloadHeaders(res, encrypted, "monize-support-backup");
+    this.setBackupDownloadHeaders(res, encrypted, "pryvanta-support-backup");
     res.send(buffer);
   }
 
@@ -217,9 +217,9 @@ export class BackupController {
   @HttpCode(HttpStatus.ACCEPTED)
   @ApiOperation({
     summary:
-      "Restore user data from a backup file (gzipped JSON or encrypted Monize backup)",
+      "Restore user data from a backup file (gzipped JSON or encrypted Pryvanta backup)",
     description:
-      "Answers 202 with the restore's status once the file is decrypted, parsed and validated and the caller has re-authenticated; the restore then runs to a commit or a rollback in the background, and GET backup/restore/runs/:id reports how it ended. A proxy in front of Monize can close a long request without losing the outcome (issue #3077). Every refusal below is answered before the 202.",
+      "Answers 202 with the restore's status once the file is decrypted, parsed and validated and the caller has re-authenticated; the restore then runs to a commit or a rollback in the background, and GET backup/restore/runs/:id reports how it ended. A proxy in front of Pryvanta can close a long request without losing the outcome (issue #3077). Every refusal below is answered before the 202.",
   })
   @ApiResponse({
     status: 202,

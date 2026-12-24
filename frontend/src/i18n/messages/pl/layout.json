@@ -27,8 +27,8 @@
     "dismissAriaLabel": "Zamknij ostrzeżenie o HTTPS"
   },
   "updateBanner": {
-    "availableWithVersion": "Dostępna jest wersja Monize v{version}",
-    "availableGeneric": "Dostępna jest nowa wersja Monize",
+    "availableWithVersion": "Dostępna jest wersja Pryvanta v{version}",
+    "availableGeneric": "Dostępna jest nowa wersja Pryvanta",
     "runningVersion": "(działa wersja v{version})",
     "releaseNotes": "Informacje o wydaniu",
     "dismiss": "Zamknij",
@@ -167,25 +167,25 @@
     "collapsedTitleWithContext": "{title} – {context}"
   },
   "bootSplash": {
-    "loading": "Ładowanie Monize",
+    "loading": "Ładowanie Pryvanta",
     "slowMessage": "To trwa dłużej niż zwykle. Sprawdź swoje połączenie.",
     "reload": "Załaduj aplikację ponownie"
   },
   "offlineFallback": {
     "title": "Nie można się połączyć",
-    "message": "Monize nie może połączyć się z serwerem. Sprawdź swoje połączenie i spróbuj ponownie.",
+    "message": "Pryvanta nie może połączyć się z serwerem. Sprawdź swoje połączenie i spróbuj ponownie.",
     "retry": "Spróbuj ponownie"
   },
   "pushBanner": {
     "enableTitle": "Włączyć powiadomienia?",
-    "enableBody": "Monize może przypominać na tym urządzeniu o rachunkach i limitach budżetu, także gdy aplikacja jest zamknięta. Przeglądarka poprosi o zgodę.",
+    "enableBody": "Pryvanta może przypominać na tym urządzeniu o rachunkach i limitach budżetu, także gdy aplikacja jest zamknięta. Przeglądarka poprosi o zgodę.",
     "enableButton": "Włącz",
     "enabling": "Włączanie…",
-    "installIosTitle": "Najpierw dodaj Monize do ekranu głównego.",
-    "installIosBody": "Na iPhonie i iPadzie powiadomienia działają tylko z zainstalowanej aplikacji. Dotknij Udostępnij, potem Dodaj do ekranu głównego, i otwórz Monize stamtąd.",
-    "blockedTitle": "Powiadomienia dla Monize są zablokowane.",
-    "blockedBody": "Zezwól na nie w ustawieniach witryny w przeglądarce dla tej strony. Monize nie może zapytać ponownie samo z siebie.",
-    "blockedIosBody": "Otwórz Ustawienia iOS, potem Powiadomienia, potem Monize, i zezwól tam. Jeśli Monize nie ma na liście, usuń je z ekranu głównego i dodaj ponownie.",
+    "installIosTitle": "Najpierw dodaj Pryvanta do ekranu głównego.",
+    "installIosBody": "Na iPhonie i iPadzie powiadomienia działają tylko z zainstalowanej aplikacji. Dotknij Udostępnij, potem Dodaj do ekranu głównego, i otwórz Pryvanta stamtąd.",
+    "blockedTitle": "Powiadomienia dla Pryvanta są zablokowane.",
+    "blockedBody": "Zezwól na nie w ustawieniach witryny w przeglądarce dla tej strony. Pryvanta nie może zapytać ponownie samo z siebie.",
+    "blockedIosBody": "Otwórz Ustawienia iOS, potem Powiadomienia, potem Pryvanta, i zezwól tam. Jeśli Pryvanta nie ma na liście, usuń je z ekranu głównego i dodaj ponownie.",
     "dismiss": "Nie teraz"
   }
 }

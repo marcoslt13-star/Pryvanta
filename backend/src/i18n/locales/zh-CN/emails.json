@@ -1,13 +1,13 @@
 {
   "test": {
-    "subject": "Monize 测试邮件",
-    "heading": "Monize 测试邮件",
+    "subject": "Pryvanta 测试邮件",
+    "heading": "Pryvanta 测试邮件",
     "greeting": "您好，{{ name }}，",
-    "body": "这是一封来自 Monize 的测试邮件。如果您收到了此邮件，说明您的邮件通知功能运行正常。"
+    "body": "这是一封来自 Pryvanta 的测试邮件。如果您收到了此邮件，说明您的邮件通知功能运行正常。"
   },
   "billReminder": {
-    "subjectOne": "Monize：1 个即将到期的账单需要关注",
-    "subjectMany": "Monize：{{ count }} 个即将到期的账单需要关注",
+    "subjectOne": "Pryvanta：1 个即将到期的账单需要关注",
+    "subjectMany": "Pryvanta：{{ count }} 个即将到期的账单需要关注",
     "heading": "即将到期账单提醒",
     "greeting": "您好，{{ name }}，",
     "introOne": "您有 1 个即将到期的账单需要关注：",
@@ -25,8 +25,8 @@
     "button": "查看账单与存款"
   },
   "mortgageReminder": {
-    "subject": "Monize：1 笔抵押贷款的利率期限即将结束",
-    "subjectPlural": "Monize：{{ count }} 笔抵押贷款的利率期限即将结束",
+    "subject": "Pryvanta：1 笔抵押贷款的利率期限即将结束",
+    "subjectPlural": "Pryvanta：{{ count }} 笔抵押贷款的利率期限即将结束",
     "heading": "抵押贷款利率期限提醒",
     "greeting": "您好，{{ name }}，",
     "introOne": "您有 1 笔抵押贷款的当前利率期限即将结束。请在结束前联系贷款机构，安排下一期利率或续期：",
@@ -45,8 +45,8 @@
     "info": "信息"
   },
   "budgetAlertImmediate": {
-    "subject": "Monize：提醒 - {{ title }}",
-    "subjectPlural": "Monize：{{ count }} 个提醒需要关注",
+    "subject": "Pryvanta：提醒 - {{ title }}",
+    "subjectPlural": "Pryvanta：{{ count }} 个提醒需要关注",
     "heading": "提醒",
     "greeting": "您好，{{ name }}，",
     "intro": "您的预算需要关注：",
@@ -56,7 +56,7 @@
     "button": "查看预算"
   },
   "budgetWeeklyDigest": {
-    "subject": "Monize：您的每周预算摘要",
+    "subject": "Pryvanta：您的每周预算摘要",
     "heading": "每周预算摘要",
     "greeting": "您好，{{ name }}，",
     "intro": "以下是您的每周预算摘要：<strong>{{ budgets }}</strong>",
@@ -74,8 +74,8 @@
     "button": "查看预算仪表盘"
   },
   "budgetMonthlySummary": {
-    "subject": "Monize：月度预算摘要 - {{ period }}",
-    "subjectPlural": "Monize：{{ count }} 个预算的月度摘要",
+    "subject": "Pryvanta：月度预算摘要 - {{ period }}",
+    "subjectPlural": "Pryvanta：{{ count }} 个预算的月度摘要",
     "heading": "月度预算摘要",
     "greeting": "您好，{{ name }}，",
     "intro": "以下是刚刚结束的周期的月度预算摘要：",
@@ -89,10 +89,10 @@
     "button": "查看预算仪表盘"
   },
   "oidcLink": {
-    "subject": "Monize：确认 SSO 账户关联",
+    "subject": "Pryvanta：确认 SSO 账户关联",
     "heading": "关联您的 SSO 账户",
     "greeting": "您好，{{ name }}，",
-    "intro": "有人尝试通过 SSO 使用与您现有 Monize 账户匹配的电子邮件登录。要将您的 SSO 身份关联到此账户，请点击下方按钮：",
+    "intro": "有人尝试通过 SSO 使用与您现有 Pryvanta 账户匹配的电子邮件登录。要将您的 SSO 身份关联到此账户，请点击下方按钮：",
     "button": "确认账户关联",
     "disclaimer": "如果您未发起此请求，可以安全忽略此邮件。链接将在 1 小时后过期。"
   },
@@ -100,11 +100,11 @@
     "subject": "账户已暂时锁定",
     "heading": "账户已暂时锁定",
     "greeting": "您好，{{ name }}，",
-    "body1": "由于多次登录失败，您的 Monize 账户已被暂时锁定。这是保护您账户安全的措施。",
+    "body1": "由于多次登录失败，您的 Pryvanta 账户已被暂时锁定。这是保护您账户安全的措施。",
     "body2": "锁定将自动过期。如果您未尝试登录，建议立即重置密码。"
   },
   "passwordReset": {
-    "subject": "Monize 密码重置",
+    "subject": "Pryvanta 密码重置",
     "heading": "密码重置请求",
     "greeting": "您好，{{ name }}，",
     "intro": "我们收到了您的密码重置请求。点击下方按钮设置新密码：",
@@ -112,69 +112,69 @@
     "disclaimer": "此链接将在 1 小时后过期。如果您未请求密码重置，可以安全忽略此邮件。"
   },
   "emailVerification": {
-    "subject": "验证您的 Monize 邮箱",
+    "subject": "验证您的 Pryvanta 邮箱",
     "heading": "验证您的邮箱地址",
     "greeting": "您好，{{ name }}，",
-    "intro": "感谢您注册 Monize。请确认您的邮箱地址以激活账户并登录：",
+    "intro": "感谢您注册 Pryvanta。请确认您的邮箱地址以激活账户并登录：",
     "button": "验证邮箱",
-    "disclaimer": "此链接将在 24 小时后过期。如果您未创建 Monize 账户，可以安全忽略此邮件。"
+    "disclaimer": "此链接将在 24 小时后过期。如果您未创建 Pryvanta 账户，可以安全忽略此邮件。"
   },
   "emailChangeConfirm": {
-    "subject": "确认您的 Monize 新邮箱",
+    "subject": "确认您的 Pryvanta 新邮箱",
     "heading": "确认您的新邮箱地址",
     "greeting": "您好，{{ name }}，",
-    "intro": "有人请求将此地址用于 Monize 账户。在您点击下方按钮确认之前，您的邮箱不会更改：",
+    "intro": "有人请求将此地址用于 Pryvanta 账户。在您点击下方按钮确认之前，您的邮箱不会更改：",
     "button": "确认更改邮箱",
     "disclaimer": "此链接将在 24 小时后过期。如果您未请求此更改，可以安全忽略此邮件。"
   },
   "emailChangeNotice": {
-    "subject": "已请求更改 Monize 邮箱",
+    "subject": "已请求更改 Pryvanta 邮箱",
     "heading": "已请求更改邮箱",
     "greeting": "您好，{{ name }}，",
-    "body1": "有人请求将您的 Monize 账户邮箱地址更改为 {{ email }}。只有从该地址确认后，更改才会生效。",
+    "body1": "有人请求将您的 Pryvanta 账户邮箱地址更改为 {{ email }}。只有从该地址确认后，更改才会生效。",
     "body2": "如果这不是您发起的请求，请立即更改密码，并检查已登录您账户的设备。"
   },
   "accountInvite": {
-    "subject": "您的 Monize 账户已准备就绪",
-    "heading": "您的 Monize 账户已准备就绪",
+    "subject": "您的 Pryvanta 账户已准备就绪",
+    "heading": "您的 Pryvanta 账户已准备就绪",
     "greeting": "您好，{{ name }}，",
-    "intro": "管理员已为您创建了 Monize 账户。点击下方按钮设置密码并登录：",
+    "intro": "管理员已为您创建了 Pryvanta 账户。点击下方按钮设置密码并登录：",
     "button": "设置密码",
     "disclaimer": "此链接将在 24 小时后过期。如果您未期待此邮件，可以安全忽略。"
   },
   "delegateInvite": {
-    "subject": "您已受邀加入 Monize",
-    "heading": "您已受邀加入 Monize",
+    "subject": "您已受邀加入 Pryvanta",
+    "heading": "您已受邀加入 Pryvanta",
     "greeting": "您好，{{ name }}，",
-    "intro": "{{ owner }} 邀请您作为委托人访问其 Monize 账户。点击下方按钮设置密码并开始使用：",
+    "intro": "{{ owner }} 邀请您作为委托人访问其 Pryvanta 账户。点击下方按钮设置密码并开始使用：",
     "button": "设置密码",
     "disclaimer": "此链接将在 24 小时后过期。如果您未期待此邀请，可以安全忽略此邮件。"
   },
   "emergencyAccessReminder": {
-    "subjectOne": "Monize：您的账户已有 1 天未活跃",
-    "subjectMany": "Monize：您的账户已有 {{ daysSinceLogin }} 天未活跃",
-    "heading": "Monize 紧急访问提醒",
+    "subjectOne": "Pryvanta：您的账户已有 1 天未活跃",
+    "subjectMany": "Pryvanta：您的账户已有 {{ daysSinceLogin }} 天未活跃",
+    "heading": "Pryvanta 紧急访问提醒",
     "greeting": "您好，{{ name }}，",
     "grantPhraseToday": "今天",
     "grantPhraseFutureOne": "1 天后",
     "grantPhraseFutureMany": "{{ count }} 天后",
-    "bodyOne": "您已有 <strong>1 天</strong>未登录 Monize。如果您继续不活跃，您指定的紧急联系人将 {{ grantPhrase }} 获得对您账户的完全访问权限。",
-    "bodyMany": "您已有 <strong>{{ daysSinceLogin }} 天</strong>未登录 Monize。如果您继续不活跃，您指定的紧急联系人将 {{ grantPhrase }} 获得对您账户的完全访问权限。",
+    "bodyOne": "您已有 <strong>1 天</strong>未登录 Pryvanta。如果您继续不活跃，您指定的紧急联系人将 {{ grantPhrase }} 获得对您账户的完全访问权限。",
+    "bodyMany": "您已有 <strong>{{ daysSinceLogin }} 天</strong>未登录 Pryvanta。如果您继续不活跃，您指定的紧急联系人将 {{ grantPhrase }} 获得对您账户的完全访问权限。",
     "contactsLabel": "指定联系人：",
     "button": "立即登录",
     "footer": "登录将重置计时器。如果您不再需要此功能，可以在设置 → 紧急访问中将其禁用。"
   },
   "emergencyAccessGrant": {
-    "subject": "您已获得对 {{ owner }} 的 Monize 账户的紧急访问权限",
+    "subject": "您已获得对 {{ owner }} 的 Pryvanta 账户的紧急访问权限",
     "heading": "紧急访问已授权",
     "greeting": "您好，{{ name }}，",
-    "body": "<strong>{{ owner }}</strong> 之前将您指定为其 Monize 账户的紧急联系人。由于他们已长时间未登录，现授予您完全访问权限以接管该账户。",
+    "body": "<strong>{{ owner }}</strong> 之前将您指定为其 Pryvanta 账户的紧急联系人。由于他们已长时间未登录，现授予您完全访问权限以接管该账户。",
     "claimIntro": "要获取访问权限，请点击下方链接并设置新密码。您将以账户持有人身份登录。",
     "button": "领取紧急访问权限",
     "expiry": "此链接有效期至 <strong>{{ expiry }}</strong>，且只能使用一次。如果多位联系人收到了此邮件，第一个领取者将接管账户。"
   },
   "emergencyAccessGrantRevoked": {
-    "subject": "Monize：您不在期间紧急访问权限已被授予",
+    "subject": "Pryvanta：您不在期间紧急访问权限已被授予",
     "heading": "您不在期间紧急访问权限已被授予",
     "greeting": "您好，{{ name }}，",
     "body1": "由于您的账户已处于不活跃状态，您指定的紧急联系人收到了接管账户的链接。您现在已重新登录，因此<strong>这些链接已被撤销</strong>，安全保障已重新启动。",
@@ -182,39 +182,39 @@
     "button": "查看紧急访问"
   },
   "providerOutage": {
-    "subject": "Monize：{{ provider }} 无响应",
+    "subject": "Pryvanta：{{ provider }} 无响应",
     "heading": "市场数据提供方不可用",
     "greeting": "您好，{{ name }}，",
-    "intro": "自 {{ since }} 起（{{ duration }}），Monize 一直无法连接 <strong>{{ provider }}</strong>。对该提供方的请求已暂停，并会以逐渐延长的间隔重试。",
+    "intro": "自 {{ since }} 起（{{ duration }}），Pryvanta 一直无法连接 <strong>{{ provider }}</strong>。对该提供方的请求已暂停，并会以逐渐延长的间隔重试。",
     "labelFailures": "失败尝试次数",
     "labelLastError": "最近一次错误",
     "labelLastSuccess": "最近一次成功响应",
     "valueNever": "从未",
     "valueUnknown": "未知",
-    "impact": "依赖该提供方的价格、图表和指数对比在其恢复响应前可能缺失或过时。Monize 中记录的数据没有丢失。",
+    "impact": "依赖该提供方的价格、图表和指数对比在其恢复响应前可能缺失或过时。Pryvanta 中记录的数据没有丢失。",
     "whatToCheck": "如果提供方本身正常，请检查此服务器的出站网络访问和 DNS——无法解析或无法连接提供方的容器正是以这种方式失败的。",
     "throttleNote": "提供方恢复后你会再收到一封邮件。关于同一提供方的告警最多每 {{ hours }} 小时发送一次，因此反复抖动的提供方不会填满你的收件箱。",
     "durationMinutes": "{{ minutes }} 分钟",
     "durationHoursMinutes": "{{ hours }} 小时 {{ minutes }} 分钟"
   },
   "providerRecovery": {
-    "subject": "Monize：{{ provider }} 已恢复响应",
+    "subject": "Pryvanta：{{ provider }} 已恢复响应",
     "heading": "市场数据提供方已恢复响应",
     "greeting": "您好，{{ name }}，",
     "intro": "<strong>{{ provider }}</strong> 已于 {{ restoredAt }} 恢复响应，本次故障持续了 {{ duration }}。",
     "backfill": "故障期间缺失的价格和指数历史会在下一次计划刷新时补齐，无需任何操作。"
   },
   "systemAlert": {
-    "subject": "Monize: {{ title }}",
+    "subject": "Pryvanta: {{ title }}",
     "heading": "系统警报",
     "greeting": "您好，{{ name }}，",
-    "intro": "您的 Monize 部署出现了需要管理员关注的问题。",
+    "intro": "您的 Pryvanta 部署出现了需要管理员关注的问题。",
     "footer": "此警报也会显示在应用的通知铃铛中。无论有多少个服务器副本发现该问题，每次事件最多只会生成一条警报。"
   },
   "notificationImmediate": {
-    "subject": "您有一条新的 Monize 通知",
-    "eyebrow": "Monize 通知",
-    "button": "在 Monize 中打开",
+    "subject": "您有一条新的 Pryvanta 通知",
+    "eyebrow": "Pryvanta 通知",
+    "button": "在 Pryvanta 中打开",
     "footer": "您收到此邮件是因为此通知类型已开启即时邮件。可在设置、通知中更改。"
   },
   "notificationCopy": {
@@ -275,7 +275,7 @@
       },
       "smtpFailure": {
         "title": "邮件发送失败",
-        "message": "Monize 无法发送邮件：{{ error }}。通知和提醒未能送达。"
+        "message": "Pryvanta 无法发送邮件：{{ error }}。通知和提醒未能送达。"
       },
       "providerOutage": {
         "title": "{{ provider }} 无响应",
@@ -319,9 +319,9 @@
       "expiringTitleToday": "{{ institution }}：银行访问权限今天到期",
       "expiringTitleOneDay": "{{ institution }}：银行访问权限将在 1 天内到期",
       "expiringTitleDays": "{{ institution }}：银行访问权限将在 {{ days }} 天内到期",
-      "expiringMessage": "您授权 Monize 读取 {{ institution }} 的有效期至 {{ date }} 结束。请在 Monize 中续期连接以继续同步。",
+      "expiringMessage": "您授权 Pryvanta 读取 {{ institution }} 的有效期至 {{ date }} 结束。请在 Pryvanta 中续期连接以继续同步。",
       "expiredTitle": "{{ institution }}：银行访问权限已到期",
-      "expiredMessage": "您授权 Monize 读取 {{ institution }} 的有效期已结束。请在 Monize 中续期连接以恢复同步。",
+      "expiredMessage": "您授权 Pryvanta 读取 {{ institution }} 的有效期已结束。请在 Pryvanta 中续期连接以恢复同步。",
       "failedTitle": "{{ institution }}：同步失败",
       "failedMessage": "{{ institution }} 的每日同步在以下账户失败：{{ accounts }}。请打开银行同步设置查看原因。",
       "failedCredentialsMessage": "由于银行同步凭据缺失或被拒绝，{{ institution }} 的每日同步无法启动。请在银行同步设置中检查凭据。",
@@ -402,11 +402,11 @@
     },
     "security": {
       "oauthTitle": "新应用已连接：{{ clientName }}",
-      "oauthMessage": "应用 {{ clientName }} 刚刚获得了访问您 Monize 账户的权限。如果不是您本人操作，请立即修改密码：这会撤销所有已连接应用的访问权限。",
-      "oauthConnectedTitle": "有新应用连接到您的 Monize 账户",
+      "oauthMessage": "应用 {{ clientName }} 刚刚获得了访问您 Pryvanta 账户的权限。如果不是您本人操作，请立即修改密码：这会撤销所有已连接应用的访问权限。",
+      "oauthConnectedTitle": "有新应用连接到您的 Pryvanta 账户",
       "oauthConnectedMessage": "一个自称 {{ clientName }} 的应用程序已获得访问权限，其授权将发送到 {{ destination }}。如果不是您本人操作，请在设置的“已连接的应用”中撤销。",
       "relayTitle": "新连接已回应您的 AI 聊天",
-      "relayMessage": "一个此前从未回应过您 Monize AI 聊天的连接刚刚获取了一条提示。如果您没有连接此助手，请修改密码。"
+      "relayMessage": "一个此前从未回应过您 Pryvanta AI 聊天的连接刚刚获取了一条提示。如果您没有连接此助手，请修改密码。"
     },
     "payrollDeduction": {
       "resetTitle": "{{ category }}：请确认明年的上限",
@@ -414,18 +414,18 @@
     },
     "shared": {
       "title": "共同支出",
-      "message": "共享群组有更新。打开 Monize 查看。"
+      "message": "共享群组有更新。打开 Pryvanta 查看。"
     }
   },
   "backupOffsite": {
-    "copySubject": "Monize 备份 {{ filename }}",
-    "copyHeading": "您的 Monize 备份已作为附件发送",
-    "copyIntro": "这是您 Monize 账户 {{ date }} 的自动{{ tier }}备份。文件已附在本邮件中。",
-    "copyEncrypted": "附件已使用您的 Monize 备份密码加密。没有该密码无法打开，Monize 也无法为您找回，请将密码保存在本邮箱以外的地方。",
-    "copyRestore": "要恢复它，请打开 Monize，前往 设置、备份与恢复，上传此文件并输入您的备份密码。",
+    "copySubject": "Pryvanta 备份 {{ filename }}",
+    "copyHeading": "您的 Pryvanta 备份已作为附件发送",
+    "copyIntro": "这是您 Pryvanta 账户 {{ date }} 的自动{{ tier }}备份。文件已附在本邮件中。",
+    "copyEncrypted": "附件已使用您的 Pryvanta 备份密码加密。没有该密码无法打开，Pryvanta 也无法为您找回，请将密码保存在本邮箱以外的地方。",
+    "copyRestore": "要恢复它，请打开 Pryvanta，前往 设置、备份与恢复，上传此文件并输入您的备份密码。",
     "copyVerify": "上面的 SHA-256 针对的是附件的字节内容，因此您以后可以核对所保留的副本是否就是本邮件送达的那一份。",
-    "tooLargeSubject": "Monize 备份 {{ filename }} 过大，无法通过邮件发送",
-    "tooLargeHeading": "您的 Monize 备份未通过邮件发送",
+    "tooLargeSubject": "Pryvanta 备份 {{ filename }} 过大，无法通过邮件发送",
+    "tooLargeHeading": "您的 Pryvanta 备份未通过邮件发送",
     "tooLargeIntro": "今天的备份为 {{ size }}，超过了此部署对邮件发送备份所允许的 {{ limit }}（BACKUP_EMAIL_MAX_BYTES）。",
     "tooLargeNoBytes": "本邮件未附带任何内容，也不提供下载链接：下载链接需要一个能够从存储中读回您备份的凭据，而此功能并不持有这样的凭据。",
     "tooLargeUnaffected": "备份本身已正常写入。此服务器上的副本不受影响；若您启用了 S3 目标，那里的副本同样不受影响。",

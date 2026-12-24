@@ -860,12 +860,12 @@ export class BudgetAlertService {
         alerts.length === 1
           ? t(
               "emails.budgetAlertImmediate.subject",
-              `Monize: Alert - ${alertData[0].title}`,
+              `Pryvanta: Alert - ${alertData[0].title}`,
               { title: alertData[0].title },
             )
           : t(
               "emails.budgetAlertImmediate.subjectPlural",
-              `Monize: ${alerts.length} alerts need attention`,
+              `Pryvanta: ${alerts.length} alerts need attention`,
               { count: alerts.length },
             );
 
@@ -1011,7 +1011,7 @@ export class BudgetAlertService {
 
     const subject = t(
       "emails.budgetWeeklyDigest.subject",
-      "Monize: Your weekly budget summary",
+      "Pryvanta: Your weekly budget summary",
     );
 
     // Claim this user's digest for the run date before anything leaves the

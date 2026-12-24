@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Mailbox",
-    "description": "Order confirmations are read from a dedicated mailbox over IMAP. Monize only reads it: it never changes, moves or deletes a message.",
+    "description": "Order confirmations are read from a dedicated mailbox over IMAP. Pryvanta only reads it: it never changes, moves or deletes a message.",
     "loading": "Loading the mailbox",
     "dedicatedWarning": "Use a dedicated mailbox. Every message in the folder is read, so it should hold nothing but order confirmations.",
     "encryptionUnavailable": "This server cannot encrypt secrets, so a mailbox password or connection cannot be saved. Ask the administrator to set up encryption.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Connect an account",
-      "explanation": "Google and Microsoft 365 usually refuse a plain password. Sign in with the provider instead: you grant Monize access to the mailbox and never type its password here.",
+      "explanation": "Google and Microsoft 365 usually refuse a plain password. Sign in with the provider instead: you grant Pryvanta access to the mailbox and never type its password here.",
       "connect": {
         "google": "Connect with Google",
         "microsoft": "Connect with Microsoft"
@@ -39,11 +39,11 @@
       "disconnect": "Disconnect",
       "disconnectDialog": {
         "title": "Disconnect the mailbox?",
-        "message": "Monize will delete its stored access to {provider} and stop reading the mailbox. Emails already stored are kept."
+        "message": "Pryvanta will delete its stored access to {provider} and stop reading the mailbox. Emails already stored are kept."
       },
       "disconnected": "Mailbox disconnected",
       "disconnectFailed": "Could not disconnect the mailbox",
-      "revokeNote": "Disconnecting does not remove the permission you granted. To withdraw it, remove Monize on the {provider} permissions page.",
+      "revokeNote": "Disconnecting does not remove the permission you granted. To withdraw it, remove Pryvanta on the {provider} permissions page.",
       "revokeLink": {
         "google": "Open Google account permissions",
         "microsoft": "Open Microsoft app permissions"
@@ -80,7 +80,7 @@
       "folderLabel": "Folder",
       "folderHelp": "The folder to read. It is opened read-only.",
       "enabledLabel": "Read the mailbox automatically",
-      "enabledHelp": "Controls only the automatic reading: when on, Monize reads the mailbox every 15 minutes. Turning it off does not disconnect the mailbox, and Poll now reads it whether this is on or off.",
+      "enabledHelp": "Controls only the automatic reading: when on, Pryvanta reads the mailbox every 15 minutes. Turning it off does not disconnect the mailbox, and Poll now reads it whether this is on or off.",
       "aiModeLabel": "AI mode",
       "aiModeHelp": "Whether the poll may use the AI provider you configured on receipts. Recognize with AI and Prepare a profile with AI ask the assistant in the chat whatever the mode, and an AI answer is always a proposal or a draft that you approve.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Import result",
         "file": "{name}: {stored} stored, {duplicates} duplicates, {skipped} skipped",
         "summary": "{processed, plural, one {Processed # waiting email.} other {Processed # waiting emails.}}",
-        "pendingLeft": "{count, plural, one {# email still waits to be processed. Monize processes it at the next mailbox read.} other {# emails still wait to be processed. Monize processes them at the next mailbox read.}}",
+        "pendingLeft": "{count, plural, one {# email still waits to be processed. Pryvanta processes it at the next mailbox read.} other {# emails still wait to be processed. Pryvanta processes them at the next mailbox read.}}",
         "processFailed": "{count, plural, one {# email could not be processed.} other {# emails could not be processed.}}",
-        "processingStopped": "Processing the imported emails stopped. The emails are kept. Monize processes them at the next mailbox read.",
+        "processingStopped": "Processing the imported emails stopped. The emails are kept. Pryvanta processes them at the next mailbox read.",
         "truncated": "{count} messages were not read because one import has a limit. Import them again in a second run.",
         "oversized": "{name}: {count} messages larger than {max} were not sent.",
         "stopped": "The import stopped after {done} of {total} parts. The emails already imported are kept. Import the same files again to continue. Emails already imported are not stored twice.",
@@ -471,7 +471,7 @@
       "delete": "Delete them",
       "readHelp": "The profile reads each email it matches with the patterns below.",
       "ignoreHelp": "Every email this profile matches is ignored as it arrives: it proposes nothing. For senders whose mail you never want to deal with.",
-      "deleteHelp": "Every email this profile matches is deleted from Monize as it arrives (it stays in your mailbox). A deleted email cannot be brought back.",
+      "deleteHelp": "Every email this profile matches is deleted from Pryvanta as it arrives (it stays in your mailbox). A deleted email cannot be brought back.",
       "noReading": "This profile reads nothing, so it needs no patterns, categories or matching. The sender domains and subject words above decide which emails it takes."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Connect a mailbox",
-        "body": "Use a dedicated mailbox that receives your order confirmations. Monize only reads it.",
+        "body": "Use a dedicated mailbox that receives your order confirmations. Pryvanta only reads it.",
         "action": "Connect a mailbox"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Create a profile for a sender",
-        "body": "A profile tells Monize how to read one sender's order confirmations. Write one, or draft it from a stored email.",
+        "body": "A profile tells Pryvanta how to read one sender's order confirmations. Write one, or draft it from a stored email.",
         "action": "Open the profiles"
       },
       "review": {

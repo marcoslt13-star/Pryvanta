@@ -183,7 +183,7 @@
     "sectorTab": "類股",
     "countryTab": "国家",
     "assetClassTab": "資產類別",
-    "sectorEmpty": "未儲存類股組成。對於基金與 ETF，Monize 會從資料來源補齊。",
+    "sectorEmpty": "未儲存類股組成。對於基金與 ETF，Pryvanta 會從資料來源補齊。",
     "countryEmpty": "未儲存國家組成。你可以在編輯該證券時輸入。",
     "assetClassEmpty": "尚未儲存資產類別組成。",
     "remainder": "{percent} 未分类",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "此系列只能在 {from} 至 {to} 之間購買。此批次購於 {purchaseDate},因此不予估值。",
       "PURCHASE_AFTER_MATURITY": "此系列已於 {maturityDate} 到期。此批次於 {purchaseDate} 買入，即在到期日當天或之後，因此不予估值。"
     },
-    "marketPriceRequired": "此證券包含一個在市場上交易的系列，因此其價格不由條款決定。Monize 不會為其寫入價格：請自行輸入價格。下方各批次的價值根據條款計算，不是市場價值。",
+    "marketPriceRequired": "此證券包含一個在市場上交易的系列，因此其價格不由條款決定。Pryvanta 不會為其寫入價格：請自行輸入價格。下方各批次的價值根據條款計算，不是市場價值。",
     "partial": {
       "title": "此估值不完整,請將這些數字視為部分資料。",
       "terms": "債券條款不完整(例如未安裝日曆)。",

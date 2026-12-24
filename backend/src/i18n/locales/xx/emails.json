@@ -1,13 +1,13 @@
 {
   "test": {
-    "subject": "[XX-Monize Test Email-XX]",
-    "heading": "[XX-Monize Test Email-XX]",
+    "subject": "[XX-Pryvanta Test Email-XX]",
+    "heading": "[XX-Pryvanta Test Email-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "body": "[XX-This is a test email from Monize. If you received this, your email notifications are working correctly.-XX]"
+    "body": "[XX-This is a test email from Pryvanta. If you received this, your email notifications are working correctly.-XX]"
   },
   "billReminder": {
-    "subjectOne": "[XX-Monize: 1 upcoming bill needs attention-XX]",
-    "subjectMany": "[XX-Monize: {{ count }} upcoming bills need attention-XX]",
+    "subjectOne": "[XX-Pryvanta: 1 upcoming bill needs attention-XX]",
+    "subjectMany": "[XX-Pryvanta: {{ count }} upcoming bills need attention-XX]",
     "heading": "[XX-Upcoming Bill Reminder-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
     "introOne": "[XX-You have 1 upcoming bill that needs attention:-XX]",
@@ -25,8 +25,8 @@
     "button": "[XX-View Bills &amp; Deposits-XX]"
   },
   "mortgageReminder": {
-    "subject": "[XX-Monize: 1 mortgage rate term ending soon-XX]",
-    "subjectPlural": "[XX-Monize: {{ count }} mortgage rate terms ending soon-XX]",
+    "subject": "[XX-Pryvanta: 1 mortgage rate term ending soon-XX]",
+    "subjectPlural": "[XX-Pryvanta: {{ count }} mortgage rate terms ending soon-XX]",
     "heading": "[XX-Mortgage Rate Term Reminder-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
     "introOne": "[XX-You have 1 mortgage whose current rate term ends soon. Contact your lender before it ends to arrange your next rate or renewal:-XX]",
@@ -45,8 +45,8 @@
     "info": "[XX-Info-XX]"
   },
   "budgetAlertImmediate": {
-    "subject": "[XX-Monize: Alert - {{ title }}-XX]",
-    "subjectPlural": "[XX-Monize: {{ count }} alerts need attention-XX]",
+    "subject": "[XX-Pryvanta: Alert - {{ title }}-XX]",
+    "subjectPlural": "[XX-Pryvanta: {{ count }} alerts need attention-XX]",
     "heading": "[XX-Alert-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
     "intro": "[XX-Your budget needs attention:-XX]",
@@ -56,7 +56,7 @@
     "button": "[XX-View Budget-XX]"
   },
   "budgetWeeklyDigest": {
-    "subject": "[XX-Monize: Your weekly budget summary-XX]",
+    "subject": "[XX-Pryvanta: Your weekly budget summary-XX]",
     "heading": "[XX-Weekly Budget Summary-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
     "intro": "[XX-Here is your weekly budget summary for: <strong>{{ budgets }}</strong>-XX]",
@@ -74,8 +74,8 @@
     "button": "[XX-View Budget Dashboard-XX]"
   },
   "budgetMonthlySummary": {
-    "subject": "[XX-Monize: Monthly budget summary - {{ period }}-XX]",
-    "subjectPlural": "[XX-Monize: Monthly budget summary for {{ count }} budgets-XX]",
+    "subject": "[XX-Pryvanta: Monthly budget summary - {{ period }}-XX]",
+    "subjectPlural": "[XX-Pryvanta: Monthly budget summary for {{ count }} budgets-XX]",
     "heading": "[XX-Monthly Budget Summary-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
     "intro": "[XX-Here is your monthly budget summary for the period that just closed:-XX]",
@@ -89,10 +89,10 @@
     "button": "[XX-View Budget Dashboard-XX]"
   },
   "oidcLink": {
-    "subject": "[XX-Monize: Confirm SSO Account Link-XX]",
+    "subject": "[XX-Pryvanta: Confirm SSO Account Link-XX]",
     "heading": "[XX-Link Your SSO Account-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "intro": "[XX-Someone attempted to sign in via SSO with an email that matches your existing Monize account. To link your SSO identity to this account, click the button below:-XX]",
+    "intro": "[XX-Someone attempted to sign in via SSO with an email that matches your existing Pryvanta account. To link your SSO identity to this account, click the button below:-XX]",
     "button": "[XX-Confirm Account Link-XX]",
     "disclaimer": "[XX-If you did not initiate this request, you can safely ignore this email. The link expires in 1 hour.-XX]"
   },
@@ -100,11 +100,11 @@
     "subject": "[XX-Account Temporarily Locked-XX]",
     "heading": "[XX-Account Temporarily Locked-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "body1": "[XX-Your Monize account has been temporarily locked due to multiple failed login attempts. This is a security measure to protect your account.-XX]",
+    "body1": "[XX-Your Pryvanta account has been temporarily locked due to multiple failed login attempts. This is a security measure to protect your account.-XX]",
     "body2": "[XX-The lock will expire automatically. If you did not attempt to log in, we recommend resetting your password immediately.-XX]"
   },
   "passwordReset": {
-    "subject": "[XX-Monize Password Reset-XX]",
+    "subject": "[XX-Pryvanta Password Reset-XX]",
     "heading": "[XX-Password Reset Request-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
     "intro": "[XX-We received a request to reset your password. Click the button below to set a new password:-XX]",
@@ -112,69 +112,69 @@
     "disclaimer": "[XX-This link will expire in 1 hour. If you did not request a password reset, you can safely ignore this email.-XX]"
   },
   "emailVerification": {
-    "subject": "[XX-Verify your Monize email-XX]",
+    "subject": "[XX-Verify your Pryvanta email-XX]",
     "heading": "[XX-Verify your email address-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "intro": "[XX-Thanks for signing up for Monize. Please confirm your email address to activate your account and sign in:-XX]",
+    "intro": "[XX-Thanks for signing up for Pryvanta. Please confirm your email address to activate your account and sign in:-XX]",
     "button": "[XX-Verify Email-XX]",
-    "disclaimer": "[XX-This link will expire in 24 hours. If you did not create a Monize account, you can safely ignore this email.-XX]"
+    "disclaimer": "[XX-This link will expire in 24 hours. If you did not create a Pryvanta account, you can safely ignore this email.-XX]"
   },
   "emailChangeConfirm": {
-    "subject": "[XX-Confirm your new Monize email-XX]",
+    "subject": "[XX-Confirm your new Pryvanta email-XX]",
     "heading": "[XX-Confirm your new email address-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "intro": "[XX-A request was made to use this address for a Monize account. Your email will not change until you confirm it by clicking the button below:-XX]",
+    "intro": "[XX-A request was made to use this address for a Pryvanta account. Your email will not change until you confirm it by clicking the button below:-XX]",
     "button": "[XX-Confirm Email Change-XX]",
     "disclaimer": "[XX-This link will expire in 24 hours. If you did not request this change, you can safely ignore this email.-XX]"
   },
   "emailChangeNotice": {
-    "subject": "[XX-Monize email change requested-XX]",
+    "subject": "[XX-Pryvanta email change requested-XX]",
     "heading": "[XX-Email change requested-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "body1": "[XX-A request was made to change the email address of your Monize account to {{ email }}. The change takes effect only once it is confirmed from that address.-XX]",
+    "body1": "[XX-A request was made to change the email address of your Pryvanta account to {{ email }}. The change takes effect only once it is confirmed from that address.-XX]",
     "body2": "[XX-If you did not make this request, change your password immediately and review the devices signed in to your account.-XX]"
   },
   "accountInvite": {
-    "subject": "[XX-Your Monize account is ready-XX]",
-    "heading": "[XX-Your Monize account is ready-XX]",
+    "subject": "[XX-Your Pryvanta account is ready-XX]",
+    "heading": "[XX-Your Pryvanta account is ready-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "intro": "[XX-An administrator has created a Monize account for you. Click the button below to set your password and sign in:-XX]",
+    "intro": "[XX-An administrator has created a Pryvanta account for you. Click the button below to set your password and sign in:-XX]",
     "button": "[XX-Set Your Password-XX]",
     "disclaimer": "[XX-This link will expire in 24 hours. If you were not expecting this, you can safely ignore this email.-XX]"
   },
   "delegateInvite": {
-    "subject": "[XX-You have been invited to Monize-XX]",
-    "heading": "[XX-You have been invited to Monize-XX]",
+    "subject": "[XX-You have been invited to Pryvanta-XX]",
+    "heading": "[XX-You have been invited to Pryvanta-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "intro": "[XX-{{ owner }} has invited you to access their Monize account as a delegate. Click the button below to set your password and get started:-XX]",
+    "intro": "[XX-{{ owner }} has invited you to access their Pryvanta account as a delegate. Click the button below to set your password and get started:-XX]",
     "button": "[XX-Set Your Password-XX]",
     "disclaimer": "[XX-This link will expire in 24 hours. If you were not expecting this invitation, you can safely ignore this email.-XX]"
   },
   "emergencyAccessReminder": {
-    "subjectOne": "[XX-Monize: your account has been inactive for 1 day-XX]",
-    "subjectMany": "[XX-Monize: your account has been inactive for {{ daysSinceLogin }} days-XX]",
-    "heading": "[XX-Monize Emergency Access Reminder-XX]",
+    "subjectOne": "[XX-Pryvanta: your account has been inactive for 1 day-XX]",
+    "subjectMany": "[XX-Pryvanta: your account has been inactive for {{ daysSinceLogin }} days-XX]",
+    "heading": "[XX-Pryvanta Emergency Access Reminder-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
     "grantPhraseToday": "[XX-today-XX]",
     "grantPhraseFutureOne": "[XX-in 1 day-XX]",
     "grantPhraseFutureMany": "[XX-in {{ count }} days-XX]",
-    "bodyOne": "[XX-You have not signed in to Monize for <strong>1 day</strong>. If you remain inactive, your designated emergency contacts will be granted full access to your account {{ grantPhrase }}.-XX]",
-    "bodyMany": "[XX-You have not signed in to Monize for <strong>{{ daysSinceLogin }} days</strong>. If you remain inactive, your designated emergency contacts will be granted full access to your account {{ grantPhrase }}.-XX]",
+    "bodyOne": "[XX-You have not signed in to Pryvanta for <strong>1 day</strong>. If you remain inactive, your designated emergency contacts will be granted full access to your account {{ grantPhrase }}.-XX]",
+    "bodyMany": "[XX-You have not signed in to Pryvanta for <strong>{{ daysSinceLogin }} days</strong>. If you remain inactive, your designated emergency contacts will be granted full access to your account {{ grantPhrase }}.-XX]",
     "contactsLabel": "[XX-Designated contacts:-XX]",
     "button": "[XX-Sign in now-XX]",
     "footer": "[XX-Signing in resets the timer. If you no longer want this feature enabled, you can disable it from Settings → Emergency Access.-XX]"
   },
   "emergencyAccessGrant": {
-    "subject": "[XX-You have been granted emergency access to {{ owner }}'s Monize account-XX]",
+    "subject": "[XX-You have been granted emergency access to {{ owner }}'s Pryvanta account-XX]",
     "heading": "[XX-Emergency Access Granted-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "body": "[XX-<strong>{{ owner }}</strong> previously designated you as an emergency contact on their Monize account. Because they have not signed in for an extended period, you are now being granted full access to take over the account.-XX]",
+    "body": "[XX-<strong>{{ owner }}</strong> previously designated you as an emergency contact on their Pryvanta account. Because they have not signed in for an extended period, you are now being granted full access to take over the account.-XX]",
     "claimIntro": "[XX-To claim access, click the link below and set a new password. You will be signed in as the account holder.-XX]",
     "button": "[XX-Claim Emergency Access-XX]",
     "expiry": "[XX-This link is valid until <strong>{{ expiry }}</strong> and can only be used once. If multiple contacts received this email, the first to claim will take over the account.-XX]"
   },
   "emergencyAccessGrantRevoked": {
-    "subject": "[XX-Monize: emergency access was granted while you were away-XX]",
+    "subject": "[XX-Pryvanta: emergency access was granted while you were away-XX]",
     "heading": "[XX-Emergency Access Was Granted While You Were Away-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
     "body1": "[XX-Because your account had been inactive, your designated emergency contacts were sent links to take over your account. You have now signed back in, so <strong>those links have been revoked</strong> and the safeguard has been re-armed.-XX]",
@@ -182,39 +182,39 @@
     "button": "[XX-Review Emergency Access-XX]"
   },
   "providerOutage": {
-    "subject": "[XX-Monize: {{ provider }} is not responding-XX]",
+    "subject": "[XX-Pryvanta: {{ provider }} is not responding-XX]",
     "heading": "[XX-Market data provider unavailable-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "intro": "[XX-Monize has not been able to reach <strong>{{ provider }}</strong> since {{ since }} ({{ duration }}). Requests to it are suspended for now and retried at widening intervals.-XX]",
+    "intro": "[XX-Pryvanta has not been able to reach <strong>{{ provider }}</strong> since {{ since }} ({{ duration }}). Requests to it are suspended for now and retried at widening intervals.-XX]",
     "labelFailures": "[XX-Failed attempts-XX]",
     "labelLastError": "[XX-Last error-XX]",
     "labelLastSuccess": "[XX-Last successful response-XX]",
     "valueNever": "[XX-never-XX]",
     "valueUnknown": "[XX-unknown-XX]",
-    "impact": "[XX-Prices, charts and index comparisons that depend on this provider may be missing or out of date until it answers again. Nothing recorded in Monize has been lost.-XX]",
+    "impact": "[XX-Prices, charts and index comparisons that depend on this provider may be missing or out of date until it answers again. Nothing recorded in Pryvanta has been lost.-XX]",
     "whatToCheck": "[XX-If the provider itself is up, check this server's outbound network access and DNS -- a container that cannot resolve or reach the provider fails exactly this way.-XX]",
     "throttleNote": "[XX-You will get one more email when it recovers. Alerts about the same provider are sent at most once every {{ hours }} hours, so a provider that keeps flapping cannot fill your inbox.-XX]",
     "durationMinutes": "[XX-{{ minutes }} min-XX]",
     "durationHoursMinutes": "[XX-{{ hours }} h {{ minutes }} min-XX]"
   },
   "providerRecovery": {
-    "subject": "[XX-Monize: {{ provider }} is answering again-XX]",
+    "subject": "[XX-Pryvanta: {{ provider }} is answering again-XX]",
     "heading": "[XX-Market data provider is answering again-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
     "intro": "[XX-<strong>{{ provider }}</strong> answered again at {{ restoredAt }}. The outage lasted {{ duration }}.-XX]",
     "backfill": "[XX-Prices and index history missed during the outage are picked up by the next scheduled refresh; no action is needed.-XX]"
   },
   "systemAlert": {
-    "subject": "[XX-Monize: {{ title }}-XX]",
+    "subject": "[XX-Pryvanta: {{ title }}-XX]",
     "heading": "[XX-System alert-XX]",
     "greeting": "[XX-Hi {{ name }},-XX]",
-    "intro": "[XX-An issue on your Monize deployment needs an administrator's attention.-XX]",
+    "intro": "[XX-An issue on your Pryvanta deployment needs an administrator's attention.-XX]",
     "footer": "[XX-This alert is also shown in the app's notification bell. It is raised at most once per occurrence, however many server replicas noticed it.-XX]"
   },
   "notificationImmediate": {
-    "subject": "[XX-You have a new Monize notification-XX]",
-    "eyebrow": "[XX-Monize notification-XX]",
-    "button": "[XX-Open in Monize-XX]",
+    "subject": "[XX-You have a new Pryvanta notification-XX]",
+    "eyebrow": "[XX-Pryvanta notification-XX]",
+    "button": "[XX-Open in Pryvanta-XX]",
     "footer": "[XX-You are receiving this because immediate email is on for this notification type. Change it in Settings, Notifications.-XX]"
   },
   "notificationCopy": {
@@ -260,11 +260,11 @@
     },
     "security": {
       "oauthTitle": "[XX-New app connected: {{ clientName }}-XX]",
-      "oauthMessage": "[XX-The application {{ clientName }} was just granted access to your Monize account. If this wasn't you, change your password now: that revokes every connected application's access.-XX]",
-      "oauthConnectedTitle": "[XX-New app connected to your Monize account-XX]",
+      "oauthMessage": "[XX-The application {{ clientName }} was just granted access to your Pryvanta account. If this wasn't you, change your password now: that revokes every connected application's access.-XX]",
+      "oauthConnectedTitle": "[XX-New app connected to your Pryvanta account-XX]",
       "oauthConnectedMessage": "[XX-An application calling itself {{ clientName }} was granted access, and its authorizations go to {{ destination }}. If this wasn't you, revoke it in Settings under Connected Apps.-XX]",
       "relayTitle": "[XX-A new connection answered your AI chat-XX]",
-      "relayMessage": "[XX-A connection that has not answered your Monize AI chat before just picked up a prompt. If you did not connect this assistant, change your password.-XX]"
+      "relayMessage": "[XX-A connection that has not answered your Pryvanta AI chat before just picked up a prompt. If you did not connect this assistant, change your password.-XX]"
     },
     "payrollDeduction": {
       "resetTitle": "[XX-{{ category }}: confirm next year's maximum-XX]",
@@ -303,7 +303,7 @@
       },
       "smtpFailure": {
         "title": "[XX-Email delivery is failing-XX]",
-        "message": "[XX-Monize could not send email: {{ error }}. Notifications and reminders are not being delivered.-XX]"
+        "message": "[XX-Pryvanta could not send email: {{ error }}. Notifications and reminders are not being delivered.-XX]"
       },
       "providerOutage": {
         "title": "[XX-{{ provider }} is not responding-XX]",
@@ -347,9 +347,9 @@
       "expiringTitleToday": "[XX-{{ institution }}: bank access ends today-XX]",
       "expiringTitleOneDay": "[XX-{{ institution }}: bank access ends within 1 day-XX]",
       "expiringTitleDays": "[XX-{{ institution }}: bank access ends within {{ days }} days-XX]",
-      "expiringMessage": "[XX-Your consent for Monize to read {{ institution }} ends on {{ date }}. Renew the connection in Monize to keep syncing.-XX]",
+      "expiringMessage": "[XX-Your consent for Pryvanta to read {{ institution }} ends on {{ date }}. Renew the connection in Pryvanta to keep syncing.-XX]",
       "expiredTitle": "[XX-{{ institution }}: bank access has ended-XX]",
-      "expiredMessage": "[XX-Your consent for Monize to read {{ institution }} has ended. Renew the connection in Monize to resume syncing.-XX]",
+      "expiredMessage": "[XX-Your consent for Pryvanta to read {{ institution }} has ended. Renew the connection in Pryvanta to resume syncing.-XX]",
       "failedTitle": "[XX-{{ institution }}: sync failed-XX]",
       "failedMessage": "[XX-The daily sync of {{ institution }} failed for: {{ accounts }}. Open bank sync settings to see why.-XX]",
       "failedCredentialsMessage": "[XX-The daily sync of {{ institution }} could not start because the bank sync credentials are missing or were rejected. Check them in bank sync settings.-XX]",
@@ -414,18 +414,18 @@
     },
     "shared": {
       "title": "[XX-Shared expenses-XX]",
-      "message": "[XX-A shared group has an update. Open Monize to review it.-XX]"
+      "message": "[XX-A shared group has an update. Open Pryvanta to review it.-XX]"
     }
   },
   "backupOffsite": {
-    "copySubject": "[XX-Monize backup {{ filename }}-XX]",
-    "copyHeading": "[XX-Your Monize backup is attached-XX]",
-    "copyIntro": "[XX-This is the automatic {{ tier }} backup of your Monize account for {{ date }}. The file is attached to this email.-XX]",
-    "copyEncrypted": "[XX-The attachment is encrypted with your Monize backup password. It cannot be opened without that password, and Monize cannot recover it for you -- keep the password somewhere other than this mailbox.-XX]",
-    "copyRestore": "[XX-To restore it, open Monize, go to Settings, Backup &amp; Restore, upload this file and enter your backup password.-XX]",
+    "copySubject": "[XX-Pryvanta backup {{ filename }}-XX]",
+    "copyHeading": "[XX-Your Pryvanta backup is attached-XX]",
+    "copyIntro": "[XX-This is the automatic {{ tier }} backup of your Pryvanta account for {{ date }}. The file is attached to this email.-XX]",
+    "copyEncrypted": "[XX-The attachment is encrypted with your Pryvanta backup password. It cannot be opened without that password, and Pryvanta cannot recover it for you -- keep the password somewhere other than this mailbox.-XX]",
+    "copyRestore": "[XX-To restore it, open Pryvanta, go to Settings, Backup &amp; Restore, upload this file and enter your backup password.-XX]",
     "copyVerify": "[XX-The SHA-256 above is of the attached bytes, so you can check later that the copy you kept is the one this email delivered.-XX]",
-    "tooLargeSubject": "[XX-Monize backup {{ filename }} was too large to email-XX]",
-    "tooLargeHeading": "[XX-Your Monize backup was not emailed-XX]",
+    "tooLargeSubject": "[XX-Pryvanta backup {{ filename }} was too large to email-XX]",
+    "tooLargeHeading": "[XX-Your Pryvanta backup was not emailed-XX]",
     "tooLargeIntro": "[XX-Today's backup is {{ size }}, which is over the {{ limit }} this deployment allows for an emailed backup (BACKUP_EMAIL_MAX_BYTES).-XX]",
     "tooLargeNoBytes": "[XX-Nothing was attached to this email, and no download link is offered -- a link would need a credential that could read your backups back out of storage, which this feature does not hold.-XX]",
     "tooLargeUnaffected": "[XX-The backup itself was written normally. The copy on this server is unaffected, and so is the copy on your S3 destination if you have one enabled.-XX]",

@@ -249,8 +249,8 @@ export function BackupRestoreSection({ user }: BackupRestoreSectionProps) {
       // put in Content-Disposition: a toast is gone in five seconds, a filename
       // is still there when somebody reaches for this file in a crisis.
       const filename = complete
-        ? `monize-backup-${today}.${extension}`
-        : `monize-backup-${today}-INCOMPLETE.${extension}`;
+        ? `pryvanta-backup-${today}.${extension}`
+        : `pryvanta-backup-${today}-INCOMPLETE.${extension}`;
       downloadBlob(blob, filename);
 
       if (complete) {

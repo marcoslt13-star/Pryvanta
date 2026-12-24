@@ -249,7 +249,7 @@ test("shared-access-add-existing", async () => {
     .getByPlaceholder("Delegate email")
     .fill("sam.taylor@monize.example");
   await expect(
-    dialog.getByText("This person already has a Monize login"),
+    dialog.getByText("This person already has a Pryvanta login"),
   ).toBeVisible({
     timeout: 15_000,
   });

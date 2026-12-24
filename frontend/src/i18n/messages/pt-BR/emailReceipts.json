@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Caixa de e-mail",
-    "description": "As confirmações de pedido são lidas de uma caixa de e-mail dedicada por IMAP. O Monize apenas a lê: nunca altera, move nem exclui uma mensagem.",
+    "description": "As confirmações de pedido são lidas de uma caixa de e-mail dedicada por IMAP. A Pryvanta apenas a lê: nunca altera, move nem exclui uma mensagem.",
     "loading": "Carregando a caixa de e-mail",
     "dedicatedWarning": "Use uma caixa de e-mail dedicada. Todas as mensagens da pasta são lidas, então ela deve conter somente confirmações de pedido.",
     "encryptionUnavailable": "Este servidor não consegue criptografar segredos, então não é possível salvar a senha nem a conexão de uma caixa de e-mail. Peça ao administrador que configure a criptografia.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Conectar uma conta",
-      "explanation": "O Google e o Microsoft 365 costumam recusar uma senha simples. Entre pelo provedor: você concede ao Monize acesso à caixa de e-mail e nunca digita a senha dela aqui.",
+      "explanation": "O Google e o Microsoft 365 costumam recusar uma senha simples. Entre pelo provedor: você concede à Pryvanta acesso à caixa de e-mail e nunca digita a senha dela aqui.",
       "connect": {
         "google": "Conectar com o Google",
         "microsoft": "Conectar com a Microsoft"
@@ -39,11 +39,11 @@
       "disconnect": "Desconectar",
       "disconnectDialog": {
         "title": "Desconectar a caixa de e-mail?",
-        "message": "O Monize vai excluir o acesso armazenado a {provider} e parar de ler a caixa de e-mail. Os e-mails já armazenados são mantidos."
+        "message": "A Pryvanta vai excluir o acesso armazenado a {provider} e parar de ler a caixa de e-mail. Os e-mails já armazenados são mantidos."
       },
       "disconnected": "Caixa de e-mail desconectada",
       "disconnectFailed": "Não foi possível desconectar a caixa de e-mail",
-      "revokeNote": "Desconectar não remove a permissão que você concedeu. Para retirá-la, remova o Monize na página de permissões de {provider}.",
+      "revokeNote": "Desconectar não remove a permissão que você concedeu. Para retirá-la, remova a Pryvanta na página de permissões de {provider}.",
       "revokeLink": {
         "google": "Abrir as permissões da conta Google",
         "microsoft": "Abrir as permissões de aplicativos da Microsoft"
@@ -80,7 +80,7 @@
       "folderLabel": "Pasta",
       "folderHelp": "A pasta a ser lida. Ela é aberta somente para leitura.",
       "enabledLabel": "Ler a caixa de e-mail automaticamente",
-      "enabledHelp": "Controla apenas a leitura automática: quando ativado, o Monize lê a caixa de e-mail a cada 15 minutos. Desativá-lo não desconecta a caixa de e-mail, e Verificar agora a lê esteja isto ativado ou não.",
+      "enabledHelp": "Controla apenas a leitura automática: quando ativado, a Pryvanta lê a caixa de e-mail a cada 15 minutos. Desativá-lo não desconecta a caixa de e-mail, e Verificar agora a lê esteja isto ativado ou não.",
       "aiModeLabel": "Modo de IA",
       "aiModeHelp": "Define se a verificação pode usar nos recibos o provedor de IA que você configurou. Reconhecer com IA e Redigir analisador com IA pedem ajuda ao assistente no chat seja qual for o modo, e uma resposta da IA é sempre uma proposta ou um rascunho que você aprova.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Resultado da importação",
         "file": "{name}: {stored} salvos, {duplicates} duplicados, {skipped} ignorados",
         "summary": "{processed, plural, one {# e-mail em espera processado.} other {# e-mails em espera processados.}}",
-        "pendingLeft": "{count, plural, one {# e-mail ainda aguarda processamento. O Monize o processa na próxima leitura da caixa de e-mail.} other {# e-mails ainda aguardam processamento. O Monize os processa na próxima leitura da caixa de e-mail.}}",
+        "pendingLeft": "{count, plural, one {# e-mail ainda aguarda processamento. A Pryvanta o processa na próxima leitura da caixa de e-mail.} other {# e-mails ainda aguardam processamento. A Pryvanta os processa na próxima leitura da caixa de e-mail.}}",
         "processFailed": "{count, plural, one {Não foi possível processar # e-mail.} other {Não foi possível processar # e-mails.}}",
-        "processingStopped": "O processamento dos e-mails importados foi interrompido. Os e-mails foram mantidos. O Monize os processa na próxima leitura da caixa de e-mail.",
+        "processingStopped": "O processamento dos e-mails importados foi interrompido. Os e-mails foram mantidos. A Pryvanta os processa na próxima leitura da caixa de e-mail.",
         "truncated": "{count} mensagens não foram lidas porque uma importação tem um limite. Importe-as de novo em uma segunda execução.",
         "oversized": "{name}: {count} mensagens maiores que {max} não foram enviadas.",
         "stopped": "A importação parou após {done} de {total} partes. Os e-mails já importados são mantidos. Importe os mesmos arquivos de novo para continuar. Os e-mails já importados não são salvos duas vezes.",
@@ -471,7 +471,7 @@
       "delete": "Excluir",
       "readHelp": "O analisador lê cada e-mail correspondente com os padrões abaixo.",
       "ignoreHelp": "Cada e-mail que corresponde a este analisador é ignorado quando chega: não propõe nada. Para remetentes com cujos e-mails você nunca quer lidar.",
-      "deleteHelp": "Cada e-mail que corresponde a este analisador é excluído do Monize quando chega (continua na sua caixa de entrada). Um e-mail excluído não pode ser recuperado.",
+      "deleteHelp": "Cada e-mail que corresponde a este analisador é excluído da Pryvanta quando chega (continua na sua caixa de entrada). Um e-mail excluído não pode ser recuperado.",
       "noReading": "Este analisador não lê nada, então não precisa de padrões, categorias nem correspondência. Os domínios dos remetentes e as palavras do assunto acima decidem quais e-mails ele recebe."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Conectar uma caixa de e-mail",
-        "body": "Use uma caixa de e-mail dedicada que receba as suas confirmações de pedido. O Monize apenas a lê.",
+        "body": "Use uma caixa de e-mail dedicada que receba as suas confirmações de pedido. A Pryvanta apenas a lê.",
         "action": "Conectar uma caixa de e-mail"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Criar um perfil para um remetente",
-        "body": "Um perfil diz ao Monize como ler as confirmações de pedido de um remetente. Escreva um ou redija-o a partir de um e-mail armazenado.",
+        "body": "Um perfil diz à Pryvanta como ler as confirmações de pedido de um remetente. Escreva um ou redija-o a partir de um e-mail armazenado.",
         "action": "Abrir os perfis"
       },
       "review": {

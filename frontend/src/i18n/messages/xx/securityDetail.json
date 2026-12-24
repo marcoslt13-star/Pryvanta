@@ -183,7 +183,7 @@
     "sectorTab": "[XX-Sector-XX]",
     "countryTab": "[XX-Country-XX]",
     "assetClassTab": "[XX-Asset class-XX]",
-    "sectorEmpty": "[XX-No sector breakdown is stored. Monize fills this in from the provider for funds and ETFs.-XX]",
+    "sectorEmpty": "[XX-No sector breakdown is stored. Pryvanta fills this in from the provider for funds and ETFs.-XX]",
     "countryEmpty": "[XX-No country breakdown is stored. You can enter one when editing the security.-XX]",
     "assetClassEmpty": "[XX-No asset class breakdown is stored yet.-XX]",
     "remainder": "[XX-{percent} unclassified-XX]",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "[XX-This series can only be bought from {from} to {to}. This lot was bought on {purchaseDate}, so it is not valued.-XX]",
       "PURCHASE_AFTER_MATURITY": "[XX-This series matured on {maturityDate}. This lot was bought on {purchaseDate}, on or after that day, so it is not valued.-XX]"
     },
-    "marketPriceRequired": "[XX-This security holds a series that trades on a market, so its price is not a function of its terms. Monize writes no price for it: enter the price yourself. The values of the lots below are worked out from the terms and are not market values.-XX]",
+    "marketPriceRequired": "[XX-This security holds a series that trades on a market, so its price is not a function of its terms. Pryvanta writes no price for it: enter the price yourself. The values of the lots below are worked out from the terms and are not market values.-XX]",
     "partial": {
       "title": "[XX-This valuation is incomplete, so read the figures as partial.-XX]",
       "terms": "[XX-The terms of the bond are incomplete (for example a calendar is not installed).-XX]",

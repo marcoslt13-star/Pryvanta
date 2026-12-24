@@ -32,8 +32,8 @@ describe('header search slot', () => {
     if (style === 'standard') expect(label).toHaveClass('sr-only');
     else {
       // The label collapses to the magnifying glass where the header row is
-      // too narrow for the text (below md, and from xl to 2xl).
-      expect(label).toHaveClass('max-md:sr-only', 'xl:max-2xl:sr-only');
+      // too narrow for the text (below md, and in the compact header).
+      expect(label).toHaveClass('max-md:sr-only', 'xl:group-not-data-[roomy]/header:sr-only');
       expect(label).not.toHaveClass('sr-only');
     }
     const trigger = screen.getByRole('button', { name: /Search or jump to/ });

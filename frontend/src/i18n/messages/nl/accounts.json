@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Geïmporteerde bankbetalingen aan deze hypotheek koppelen} other {Geïmporteerde bankbetalingen aan deze lening koppelen}}",
-    "toggleHelp": "Wanneer een geïmporteerde banktransactie overeenkomt met het begunstigdepatroon, verrekent Monize deze met de geplande betaling en splitst deze in aflossing en rente, in plaats van een afzonderlijke rekeningtransactie te boeken.",
+    "toggleHelp": "Wanneer een geïmporteerde banktransactie overeenkomt met het begunstigdepatroon, verrekent Pryvanta deze met de geplande betaling en splitst deze in aflossing en rente, in plaats van een afzonderlijke rekeningtransactie te boeken.",
     "payeePattern": "Begunstigdepatroon",
     "payeePatternPlaceholder": "bijv. *MIJN BANK*",
     "descriptionPattern": "Omschrijvingspatroon (optioneel)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Registreer tariefwijzigingen in <link>Leninggegevens</link>.",
     "termLength": "Rentevaste periode",
-    "termLengthHelp": "Hoe lang je rente of contracttermijn loopt, bijvoorbeeld 5 jaar vaste rente. Monize kan je herinneren voordat die afloopt. Laat op 0 jaar en 0 maanden voor geen rentevaste periode.",
+    "termLengthHelp": "Hoe lang je rente of contracttermijn loopt, bijvoorbeeld 5 jaar vaste rente. Pryvanta kan je herinneren voordat die afloopt. Laat op 0 jaar en 0 maanden voor geen rentevaste periode.",
     "amortizationPeriod": "Afschrijvingstermijn",
     "years": "Jaar",
     "months": "Maanden",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "Weet je het niet zeker? Vul een paar termijnen in",
       "title": "Vind je hypotheekvorm",
-      "intro": "Neem twee of drie opeenvolgende termijnen over van een overzicht, de oudste eerst. De schuld is optioneel: daarmee en met de rente kan Monize zien of de rente twee keer per jaar wordt samengesteld.",
+      "intro": "Neem twee of drie opeenvolgende termijnen over van een overzicht, de oudste eerst. De schuld is optioneel: daarmee en met de rente kan Pryvanta zien of de rente twee keer per jaar wordt samengesteld.",
       "installment": "Termijn {number}",
       "principal": "Aflossing",
       "interest": "Rente",

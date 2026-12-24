@@ -449,7 +449,7 @@ describe("AuthController (e2e)", () => {
       );
       expect(mockEmailService.sendMail).toHaveBeenCalledWith(
         "test@example.com",
-        "Monize Password Reset",
+        "Pryvanta Password Reset",
         expect.any(String),
       );
     });

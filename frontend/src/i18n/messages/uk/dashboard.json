@@ -97,8 +97,8 @@
       "incomeSurplusMonths": "Місяці з останніх {windowMonths}, у які надійшло більше, ніж витрачено: {surplusMonths}.",
       "incomeTopSource": "{topSourceName} приніс {topSourcePercent} вашого доходу за останні дванадцять місяців.",
       "activityTransactions": "Транзакцій у ваших реєстрах: {transactionCount}, починаючи з {firstTransactionMonth}.",
-      "activityPayees": "Одержувачів платежів у Monize: {payeeCount}. Категорій: {categoryCount}.",
-      "activityScheduled": "Запланованих транзакцій, які Monize відстежує для вас: {scheduledCount}.",
+      "activityPayees": "Одержувачів платежів у Pryvanta: {payeeCount}. Категорій: {categoryCount}.",
+      "activityScheduled": "Запланованих транзакцій, які Pryvanta відстежує для вас: {scheduledCount}.",
       "warrantiesCovered": "Гарантії, які ви відстежуєте і які ще діють: {warrantyCount}.",
       "warrantiesNextExpiry": "Наступна гарантія, термін дії якої спливає, це {nextWarrantyName}, у {nextWarrantyMonth}.",
       "spendingMonthToDateLess": "Станом на {mtdThrough} цього місяця ви витратили {mtdSpent}. Це на {mtdDifference} менше, ніж до того самого дня минулого місяця ({mtdPreviousSpent}).",
@@ -113,8 +113,8 @@
       "spendingBudgetPace": "{budgetName} — Чисті витрати: {budgetSpent} ({budgetUsedPercent}). Бюджет: {budgetTotal}. {budgetMonthPercent} місяця минуло.",
       "investmentsTopMoverUp": "Найбільше рухався папір {moverSymbol}, сесія {moverSession}: зростання на {moverPercent}, до вашої позиції додалося {moverValueChange}.",
       "investmentsTopMoverDown": "Найбільше рухався папір {moverSymbol}, сесія {moverSession}: падіння на {moverPercent}, ваша позиція зменшилася на {moverValueChange}.",
-      "activityAnniversary": "Цього тижня виповнюється {anniversaryYears} з вашої першої транзакції в Monize, дата: {anniversaryFirstDate}.",
-      "activityAccountAnniversary": "Рахунку «{anniversaryAccountName}» цього тижня виповнюється {anniversaryAccountYears} у Monize. Перша транзакція, дата: {anniversaryAccountSince}.",
+      "activityAnniversary": "Цього тижня виповнюється {anniversaryYears} з вашої першої транзакції в Pryvanta, дата: {anniversaryFirstDate}.",
+      "activityAccountAnniversary": "Рахунку «{anniversaryAccountName}» цього тижня виповнюється {anniversaryAccountYears} у Pryvanta. Перша транзакція, дата: {anniversaryAccountSince}.",
       "netWorthMilestone": "Місяць, коли ваші чисті активи перевищили {milestoneAmount}: {milestoneMonth}.",
       "activityTransactionMilestone": "За останні 30 днів у ваших реєстрах з'явилася транзакція з номером {transactionMilestone}.",
       "warrantiesExpiresSoon": "Гарантія «{expiringWarrantyName}» спливає через {expiringWarrantyDays}, дата: {expiringWarrantyDate}.",
@@ -222,12 +222,12 @@
         "c": "Від {firstTransactionMonth} ви записали транзакцій: {transactionCount}."
       },
       "activityPayees": {
-        "b": "Що ви зберігаєте в Monize: одержувачів {payeeCount}, категорій {categoryCount}.",
-        "c": "У Monize зберігаються ваші одержувачі ({payeeCount}) і категорії ({categoryCount})."
+        "b": "Що ви зберігаєте в Pryvanta: одержувачів {payeeCount}, категорій {categoryCount}.",
+        "c": "У Pryvanta зберігаються ваші одержувачі ({payeeCount}) і категорії ({categoryCount})."
       },
       "activityScheduled": {
-        "b": "Monize відстежує заплановані транзакції, усього: {scheduledCount}.",
-        "c": "Налаштовано в Monize і заплановано для вас транзакцій: {scheduledCount}."
+        "b": "Pryvanta відстежує заплановані транзакції, усього: {scheduledCount}.",
+        "c": "Налаштовано в Pryvanta і заплановано для вас транзакцій: {scheduledCount}."
       },
       "warrantiesCovered": {
         "b": "З гарантій, які ви відстежуєте, ще діють: {warrantyCount}.",
@@ -286,12 +286,12 @@
         "c": "Сесія {moverSession}: найсильніше рухався папір {moverSymbol}, падіння на {moverPercent}, втрата за позицією {moverValueChange}."
       },
       "activityAnniversary": {
-        "b": "Ваша перша транзакція в Monize була {anniversaryFirstDate}, і цього тижня виповнюється {anniversaryYears}.",
-        "c": "Дата вашої першої транзакції в Monize: {anniversaryFirstDate}. Цього тижня виповнюється {anniversaryYears}."
+        "b": "Ваша перша транзакція в Pryvanta була {anniversaryFirstDate}, і цього тижня виповнюється {anniversaryYears}.",
+        "c": "Дата вашої першої транзакції в Pryvanta: {anniversaryFirstDate}. Цього тижня виповнюється {anniversaryYears}."
       },
       "activityAccountAnniversary": {
-        "b": "Рахунок «{anniversaryAccountName}» уперше з'явився в Monize {anniversaryAccountSince}, і цього тижня йому виповнюється {anniversaryAccountYears}.",
-        "c": "Рахунку «{anniversaryAccountName}» цього тижня виповнюється {anniversaryAccountYears} у Monize, рахуючи від першої транзакції {anniversaryAccountSince}."
+        "b": "Рахунок «{anniversaryAccountName}» уперше з'явився в Pryvanta {anniversaryAccountSince}, і цього тижня йому виповнюється {anniversaryAccountYears}.",
+        "c": "Рахунку «{anniversaryAccountName}» цього тижня виповнюється {anniversaryAccountYears} у Pryvanta, рахуючи від першої транзакції {anniversaryAccountSince}."
       },
       "netWorthMilestone": {
         "b": "Ваші чисті активи перевищили {milestoneAmount} у місяці {milestoneMonth}.",

@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Cocokkan pembayaran bank yang diimpor dengan KPR ini} other {Cocokkan pembayaran bank yang diimpor dengan pinjaman ini}}",
-    "toggleHelp": "Saat transaksi bank yang diimpor cocok dengan pola penerima, Monize menggunakannya untuk melunasi pembayaran terjadwal dan memisahkannya menjadi pokok dan bunga, bukan mencatat transaksi tagihan terpisah.",
+    "toggleHelp": "Saat transaksi bank yang diimpor cocok dengan pola penerima, Pryvanta menggunakannya untuk melunasi pembayaran terjadwal dan memisahkannya menjadi pokok dan bunga, bukan mencatat transaksi tagihan terpisah.",
     "payeePattern": "Pola penerima pembayaran",
     "payeePatternPlaceholder": "mis. *BANK SAYA*",
     "descriptionPattern": "Pola deskripsi (opsional)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Catat perubahan tarif di <link>Detail Pinjaman</link>.",
     "termLength": "Jangka Waktu Bunga Tetap",
-    "termLengthHelp": "Berapa lama suku bunga atau jangka waktu kontrak Anda berlaku, misalnya bunga tetap 5 tahun. Monize dapat mengingatkan Anda sebelum berakhir. Biarkan di 0 tahun dan 0 bulan jika tidak ada jangka waktu.",
+    "termLengthHelp": "Berapa lama suku bunga atau jangka waktu kontrak Anda berlaku, misalnya bunga tetap 5 tahun. Pryvanta dapat mengingatkan Anda sebelum berakhir. Biarkan di 0 tahun dan 0 bulan jika tidak ada jangka waktu.",
     "amortizationPeriod": "Periode Amortisasi",
     "years": "Tahun",
     "months": "Bulan",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "Tidak yakin? Masukkan beberapa angsuran",
       "title": "Temukan Jenis Hipotek Anda",
-      "intro": "Salin dua atau tiga angsuran berturut-turut dari rekening koran, mulai dari yang terlama. Saldo bersifat opsional: dengan saldo dan suku bunga, Monize dapat mengetahui apakah bunga dimajemukkan dua kali setahun.",
+      "intro": "Salin dua atau tiga angsuran berturut-turut dari rekening koran, mulai dari yang terlama. Saldo bersifat opsional: dengan saldo dan suku bunga, Pryvanta dapat mengetahui apakah bunga dimajemukkan dua kali setahun.",
       "installment": "Angsuran {number}",
       "principal": "Pokok",
       "interest": "Bunga",

@@ -183,7 +183,7 @@
     "sectorTab": "Sector",
     "countryTab": "País",
     "assetClassTab": "Clase de activo",
-    "sectorEmpty": "No hay desglose por sectores guardado. Monize lo rellena desde el proveedor para fondos y ETF.",
+    "sectorEmpty": "No hay desglose por sectores guardado. Pryvanta lo rellena desde el proveedor para fondos y ETF.",
     "countryEmpty": "No hay desglose por países guardado. Puedes introducirlo al editar el valor.",
     "assetClassEmpty": "Todavía no hay desglose por clase de activo guardado.",
     "remainder": "{percent} sin clasificar",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Esta serie solo puede comprarse del {from} al {to}. Este lote se compró el {purchaseDate}, por lo que no se valora.",
       "PURCHASE_AFTER_MATURITY": "Esta serie venció el {maturityDate}. Este lote se compró el {purchaseDate}, en esa fecha o después, por lo que no se valora."
     },
-    "marketPriceRequired": "Este valor contiene una serie que cotiza en un mercado, por lo que su precio no depende de sus condiciones. Monize no escribe ningún precio para ella: introduzca el precio usted mismo. Los valores de los lotes de abajo se calculan a partir de las condiciones y no son valores de mercado.",
+    "marketPriceRequired": "Este valor contiene una serie que cotiza en un mercado, por lo que su precio no depende de sus condiciones. Pryvanta no escribe ningún precio para ella: introduzca el precio usted mismo. Los valores de los lotes de abajo se calculan a partir de las condiciones y no son valores de mercado.",
     "partial": {
       "title": "Esta valoración está incompleta; interprete las cifras como parciales.",
       "terms": "Las condiciones del bono están incompletas (por ejemplo, no hay un calendario instalado).",

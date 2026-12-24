@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Buzón",
-    "description": "Las confirmaciones de pedido se leen por IMAP desde un buzón dedicado. Monize solo lo lee: nunca modifica, mueve ni elimina ningún mensaje.",
+    "description": "Las confirmaciones de pedido se leen por IMAP desde un buzón dedicado. Pryvanta solo lo lee: nunca modifica, mueve ni elimina ningún mensaje.",
     "loading": "Cargando el buzón",
     "dedicatedWarning": "Usa un buzón dedicado. Se lee cada mensaje de la carpeta, así que solo debería contener confirmaciones de pedido.",
     "encryptionUnavailable": "Este servidor no puede cifrar secretos, así que no se puede guardar la contraseña ni la conexión de un buzón. Pide al administrador que configure el cifrado.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Conectar una cuenta",
-      "explanation": "Google y Microsoft 365 suelen rechazar una contraseña normal. Inicia sesión con el proveedor: concedes a Monize acceso al buzón y nunca escribes aquí su contraseña.",
+      "explanation": "Google y Microsoft 365 suelen rechazar una contraseña normal. Inicia sesión con el proveedor: concedes a Pryvanta acceso al buzón y nunca escribes aquí su contraseña.",
       "connect": {
         "google": "Conectar con Google",
         "microsoft": "Conectar con Microsoft"
@@ -39,11 +39,11 @@
       "disconnect": "Desconectar",
       "disconnectDialog": {
         "title": "¿Desconectar el buzón?",
-        "message": "Monize eliminará su acceso guardado a {provider} y dejará de leer el buzón. Los correos ya guardados se conservan."
+        "message": "Pryvanta eliminará su acceso guardado a {provider} y dejará de leer el buzón. Los correos ya guardados se conservan."
       },
       "disconnected": "Buzón desconectado",
       "disconnectFailed": "No se pudo desconectar el buzón",
-      "revokeNote": "Desconectar no elimina el permiso que concediste. Para retirarlo, quita Monize en la página de permisos de {provider}.",
+      "revokeNote": "Desconectar no elimina el permiso que concediste. Para retirarlo, quita Pryvanta en la página de permisos de {provider}.",
       "revokeLink": {
         "google": "Abrir los permisos de la cuenta de Google",
         "microsoft": "Abrir los permisos de aplicaciones de Microsoft"
@@ -80,7 +80,7 @@
       "folderLabel": "Carpeta",
       "folderHelp": "La carpeta que se lee. Se abre en solo lectura.",
       "enabledLabel": "Leer el buzón automáticamente",
-      "enabledHelp": "Controla solo la lectura automática: si está activado, Monize lee el buzón cada 15 minutos. Desactivarlo no desconecta el buzón, y Consultar ahora lo lee tanto si está activado como si no.",
+      "enabledHelp": "Controla solo la lectura automática: si está activado, Pryvanta lee el buzón cada 15 minutos. Desactivarlo no desconecta el buzón, y Consultar ahora lo lee tanto si está activado como si no.",
       "aiModeLabel": "Modo de IA",
       "aiModeHelp": "Si la consulta puede usar el proveedor de IA que configuraste en los recibos. Reconocer con IA y Preparar un perfil con IA consultan al asistente en el chat sea cual sea el modo, y una respuesta de la IA es siempre una propuesta o un borrador que tú apruebas.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Resultado de la importación",
         "file": "{name}: {stored} guardados, {duplicates} duplicados, {skipped} omitidos",
         "summary": "{processed, plural, one {Se procesó # correo en espera.} other {Se procesaron # correos en espera.}}",
-        "pendingLeft": "{count, plural, one {# correo sigue esperando a ser procesado. Monize lo procesa en la próxima lectura del buzón.} other {# correos siguen esperando a ser procesados. Monize los procesa en la próxima lectura del buzón.}}",
+        "pendingLeft": "{count, plural, one {# correo sigue esperando a ser procesado. Pryvanta lo procesa en la próxima lectura del buzón.} other {# correos siguen esperando a ser procesados. Pryvanta los procesa en la próxima lectura del buzón.}}",
         "processFailed": "{count, plural, one {No se pudo procesar # correo.} other {No se pudieron procesar # correos.}}",
-        "processingStopped": "Se detuvo el procesamiento de los correos importados. Los correos se conservan. Monize los procesa en la próxima lectura del buzón.",
+        "processingStopped": "Se detuvo el procesamiento de los correos importados. Los correos se conservan. Pryvanta los procesa en la próxima lectura del buzón.",
         "truncated": "{count} mensajes no se leyeron porque una importación tiene un límite. Impórtelos de nuevo en una segunda ejecución.",
         "oversized": "{name}: no se enviaron {count} mensajes de más de {max}.",
         "stopped": "La importación se detuvo después de {done} de {total} partes. Los correos ya importados se conservan. Importe los mismos archivos otra vez para continuar. Los correos ya importados no se guardan dos veces.",
@@ -471,7 +471,7 @@
       "delete": "Eliminarlos",
       "readHelp": "El perfil lee cada correo coincidente con los patrones de abajo.",
       "ignoreHelp": "Cada correo que coincide con este perfil se ignora al llegar: no propone nada. Para remitentes con cuyo correo nunca quieres tratar.",
-      "deleteHelp": "Cada correo que coincide con este perfil se elimina de Monize al llegar (sigue en tu buzón). Un correo eliminado no se puede recuperar.",
+      "deleteHelp": "Cada correo que coincide con este perfil se elimina de Pryvanta al llegar (sigue en tu buzón). Un correo eliminado no se puede recuperar.",
       "noReading": "Este perfil no lee nada, así que no necesita patrones, categorías ni vinculación. Los dominios de remitente y las palabras del asunto de arriba deciden qué correos toma."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Conecta un buzón",
-        "body": "Usa un buzón dedicado que reciba tus confirmaciones de pedido. Monize solo lo lee.",
+        "body": "Usa un buzón dedicado que reciba tus confirmaciones de pedido. Pryvanta solo lo lee.",
         "action": "Conectar un buzón"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Crea un perfil para un remitente",
-        "body": "Un perfil le dice a Monize cómo leer las confirmaciones de pedido de un remitente. Escribe uno o redáctalo a partir de un correo guardado.",
+        "body": "Un perfil le dice a Pryvanta cómo leer las confirmaciones de pedido de un remitente. Escribe uno o redáctalo a partir de un correo guardado.",
         "action": "Abrir los perfiles"
       },
       "review": {

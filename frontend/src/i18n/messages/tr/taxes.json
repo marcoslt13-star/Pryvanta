@@ -239,7 +239,7 @@
     "retry": "Tekrar dene",
     "emptyState": {
       "title": "Henüz emeklilik planı yok",
-      "body": "Bir plan, katkıların girdiği hesapları, her yılın limitini ve nelerin katkı sayılacağını belirler. Monize de her plan yılında, planın kendi son tarihine kadar ne kadar katkı yapıldığını ve geriye ne kadar katkı hakkı kaldığını gösterir.",
+      "body": "Bir plan, katkıların girdiği hesapları, her yılın limitini ve nelerin katkı sayılacağını belirler. Pryvanta de her plan yılında, planın kendi son tarihine kadar ne kadar katkı yapıldığını ve geriye ne kadar katkı hakkı kaldığını gösterir.",
       "createButton": "İlk Planınızı Oluşturun"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "{plan} planının {year} plan yılı için son tarihi ve limit rakamları.",
       "deadline": "Son tarih",
       "deadlineHelp": "Planın varsayılanını ({date}) kullanmak için boş bırakın.",
-      "weekendNote": "Varsayılan son tarih ({date}) hafta sonuna denk geliyor. Monize resmi tatilleri bilmez, bu yüzden vergi idarenizin verdiği tarihi kontrol edin.",
+      "weekendNote": "Varsayılan son tarih ({date}) hafta sonuna denk geliyor. Pryvanta resmi tatilleri bilmez, bu yüzden vergi idarenizin verdiği tarihi kontrol edin.",
       "useSuggestion": "Pazartesi {date} tarihini kullan",
       "window": "Katkılar {start} ile {end} arasında sayılır.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Önceki yıllardan kalanlar dahil, o yılın tüm katkı hakkını girersiniz.",
-        "CUMULATIVE": "Yalnızca her yılın yeni hakkını girersiniz, önceki yıllarda kullanılmayanı Monize ekler."
+        "CUMULATIVE": "Yalnızca her yılın yeni hakkını girersiniz, önceki yıllarda kullanılmayanı Pryvanta ekler."
       },
       "add": "Başka Limit Ekle",
       "moveUp": "{index}. limiti yukarı taşı",

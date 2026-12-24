@@ -183,7 +183,7 @@
     "sectorTab": "Ngành",
     "countryTab": "Quốc gia",
     "assetClassTab": "Loại tài sản",
-    "sectorEmpty": "Chưa lưu cơ cấu theo ngành. Monize lấy phần này từ nhà cung cấp cho quỹ và ETF.",
+    "sectorEmpty": "Chưa lưu cơ cấu theo ngành. Pryvanta lấy phần này từ nhà cung cấp cho quỹ và ETF.",
     "countryEmpty": "Chưa lưu cơ cấu theo quốc gia. Bạn có thể nhập khi sửa chứng khoán.",
     "assetClassEmpty": "Chưa lưu cơ cấu theo loại tài sản.",
     "remainder": "{percent} chưa phân loại",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Chuỗi này chỉ có thể mua từ {from} đến {to}. Lô này được mua vào {purchaseDate} nên không được định giá.",
       "PURCHASE_AFTER_MATURITY": "Chuỗi này đã đáo hạn vào {maturityDate}. Lô này được mua vào {purchaseDate}, đúng ngày đó hoặc sau đó, nên không được định giá."
     },
-    "marketPriceRequired": "Chứng khoán này có một chuỗi được giao dịch trên thị trường nên giá của nó không suy ra từ điều khoản. Monize không ghi giá cho chuỗi này: hãy tự nhập giá. Giá trị các lô bên dưới được tính từ điều khoản và không phải giá trị thị trường.",
+    "marketPriceRequired": "Chứng khoán này có một chuỗi được giao dịch trên thị trường nên giá của nó không suy ra từ điều khoản. Pryvanta không ghi giá cho chuỗi này: hãy tự nhập giá. Giá trị các lô bên dưới được tính từ điều khoản và không phải giá trị thị trường.",
     "partial": {
       "title": "Định giá này chưa đầy đủ, vì vậy hãy hiểu các con số là một phần.",
       "terms": "Điều khoản của trái phiếu chưa đầy đủ (ví dụ chưa cài lịch).",

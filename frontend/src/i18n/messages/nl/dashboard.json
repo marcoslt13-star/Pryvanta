@@ -97,8 +97,8 @@
       "incomeSurplusMonths": "Maanden van de afgelopen {windowMonths} waarin er meer binnenkwam dan eruit ging: {surplusMonths}.",
       "incomeTopSource": "{topSourceName} leverde in de afgelopen twaalf maanden {topSourcePercent} van je inkomen op.",
       "activityTransactions": "Transacties in je registers: {transactionCount}, teruggaand tot {firstTransactionMonth}.",
-      "activityPayees": "Begunstigden die je in Monize bewaart: {payeeCount}. Categorieën: {categoryCount}.",
-      "activityScheduled": "Geplande transacties die Monize voor je bijhoudt: {scheduledCount}.",
+      "activityPayees": "Begunstigden die je in Pryvanta bewaart: {payeeCount}. Categorieën: {categoryCount}.",
+      "activityScheduled": "Geplande transacties die Pryvanta voor je bijhoudt: {scheduledCount}.",
       "warrantiesCovered": "Garanties die je bijhoudt en die nog lopen: {warrantyCount}.",
       "warrantiesNextExpiry": "De eerstvolgende garantie die afloopt is {nextWarrantyName}, in {nextWarrantyMonth}.",
       "spendingMonthToDateLess": "Tot en met {mtdThrough} heb je deze maand {mtdSpent} uitgegeven, {mtdDifference} minder dan op dezelfde dag vorige maand ({mtdPreviousSpent}).",
@@ -113,8 +113,8 @@
       "spendingBudgetPace": "{budgetName} — Netto-uitgaven: {budgetSpent} ({budgetUsedPercent}). Budget: {budgetTotal}. {budgetMonthPercent} van de maand is verstreken.",
       "investmentsTopMoverUp": "Je grootste beweger op {moverSession} was {moverSymbol}, {moverPercent} omhoog, wat {moverValueChange} aan je positie toevoegde.",
       "investmentsTopMoverDown": "Je grootste beweger op {moverSession} was {moverSymbol}, {moverPercent} omlaag, wat {moverValueChange} van je positie afhaalde.",
-      "activityAnniversary": "Deze week is het {anniversaryYears} geleden dat je je eerste transactie in Monize registreerde, op {anniversaryFirstDate}.",
-      "activityAccountAnniversary": "Je rekening {anniversaryAccountName} bestaat deze week {anniversaryAccountYears} in Monize: de eerste transactie was op {anniversaryAccountSince}.",
+      "activityAnniversary": "Deze week is het {anniversaryYears} geleden dat je je eerste transactie in Pryvanta registreerde, op {anniversaryFirstDate}.",
+      "activityAccountAnniversary": "Je rekening {anniversaryAccountName} bestaat deze week {anniversaryAccountYears} in Pryvanta: de eerste transactie was op {anniversaryAccountSince}.",
       "netWorthMilestone": "In {milestoneMonth} ging je nettovermogen over {milestoneAmount} heen.",
       "activityTransactionMilestone": "In de afgelopen 30 dagen registreerde je transactie nummer {transactionMilestone}.",
       "warrantiesExpiresSoon": "De garantie van {expiringWarrantyName} loopt over {expiringWarrantyDays} af, op {expiringWarrantyDate}.",
@@ -222,12 +222,12 @@
         "c": "Sinds {firstTransactionMonth} heb je dit aantal transacties geregistreerd: {transactionCount}."
       },
       "activityPayees": {
-        "b": "In Monize bewaar je deze aantallen: begunstigden {payeeCount}, categorieën {categoryCount}.",
-        "c": "Monize bewaart je begunstigden ({payeeCount}) en je categorieën ({categoryCount})."
+        "b": "In Pryvanta bewaar je deze aantallen: begunstigden {payeeCount}, categorieën {categoryCount}.",
+        "c": "Pryvanta bewaart je begunstigden ({payeeCount}) en je categorieën ({categoryCount})."
       },
       "activityScheduled": {
-        "b": "Monize houdt je geplande transacties bij, {scheduledCount} in totaal.",
-        "c": "In Monize ingesteld en voor je gepland: {scheduledCount}."
+        "b": "Pryvanta houdt je geplande transacties bij, {scheduledCount} in totaal.",
+        "c": "In Pryvanta ingesteld en voor je gepland: {scheduledCount}."
       },
       "warrantiesCovered": {
         "b": "Nog lopend, van de garanties die je bijhoudt: {warrantyCount}.",
@@ -286,12 +286,12 @@
         "c": "Op {moverSession} was je grootste beweger {moverSymbol}, {moverPercent} omlaag, een verlies van {moverValueChange} op je positie."
       },
       "activityAnniversary": {
-        "b": "Je eerste transactie in Monize was op {anniversaryFirstDate}, en deze week is dat {anniversaryYears} geleden.",
-        "c": "{anniversaryYears} geleden, deze week, registreerde je je eerste transactie in Monize, op {anniversaryFirstDate}."
+        "b": "Je eerste transactie in Pryvanta was op {anniversaryFirstDate}, en deze week is dat {anniversaryYears} geleden.",
+        "c": "{anniversaryYears} geleden, deze week, registreerde je je eerste transactie in Pryvanta, op {anniversaryFirstDate}."
       },
       "activityAccountAnniversary": {
-        "b": "Je rekening {anniversaryAccountName} verschijnt in Monize voor het eerst op {anniversaryAccountSince}, en deze week bestaat ze {anniversaryAccountYears}.",
-        "c": "Deze week komt je rekening {anniversaryAccountName} in Monize op {anniversaryAccountYears}, gerekend vanaf de eerste transactie op {anniversaryAccountSince}."
+        "b": "Je rekening {anniversaryAccountName} verschijnt in Pryvanta voor het eerst op {anniversaryAccountSince}, en deze week bestaat ze {anniversaryAccountYears}.",
+        "c": "Deze week komt je rekening {anniversaryAccountName} in Pryvanta op {anniversaryAccountYears}, gerekend vanaf de eerste transactie op {anniversaryAccountSince}."
       },
       "netWorthMilestone": {
         "b": "Je nettovermogen kwam in {milestoneMonth} boven {milestoneAmount}.",

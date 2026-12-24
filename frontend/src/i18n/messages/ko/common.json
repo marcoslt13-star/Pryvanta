@@ -1,4 +1,5 @@
 {
+  "appDescription": "재무 • 투자 • 자산",
   "chartFlag": {
     "dismiss": "이 값 숨기기"
   },
@@ -17,7 +18,7 @@
     "showNextLogin": "다음 로그인 시 표시",
     "close": "닫기",
     "unavailable": "이 버전의 릴리스 노트를 사용할 수 없습니다.",
-    "englishOnly": "아래 릴리스 노트는 영어로만 제공됩니다. 가이드 투어를 포함한 Monize 자체는 언어 설정을 따릅니다."
+    "englishOnly": "아래 릴리스 노트는 영어로만 제공됩니다. 가이드 투어를 포함한 Pryvanta 자체는 언어 설정을 따릅니다."
   },
   "transferPayee": "{direction, select, to {{name}(으)로 이체} other {{name}에서 이체}}",
   "transferBadge": "이체",
@@ -296,7 +297,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(추정 금액 포함)",
-    "explanation": "추정 금액 포함: 이 수치의 {count, plural, other {# 개 금액}}은 Monize가 통화 간 이체의 상대편에 대해 과거 환율로 추정한 값입니다. 해당 계좌의 자체 파일을 가져오거나 금액을 확인할 때까지 추정치로 남습니다. 목록을 보려면 거래에서 is:provisional을 검색하세요."
+    "explanation": "추정 금액 포함: 이 수치의 {count, plural, other {# 개 금액}}은 Pryvanta가 통화 간 이체의 상대편에 대해 과거 환율로 추정한 값입니다. 해당 계좌의 자체 파일을 가져오거나 금액을 확인할 때까지 추정치로 남습니다. 목록을 보려면 거래에서 is:provisional을 검색하세요."
   },
   "unknownAmount": {
     "marker": "—",

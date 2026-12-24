@@ -263,7 +263,7 @@
       "splitGuideName2": "juros",
       "loanGuide": "Use isto para um débito bancário que paga uma prestação de crédito à habitação ou empréstimo como um único valor. Em “Se”, corresponda o débito pela conta, pelo texto do beneficiário ou pela descrição. A transação passa a ser uma divisão: o capital é transferido para a conta do empréstimo e os juros vão para a categoria de juros, ambos calculados para a prestação que pagam. Dica: desative o lançamento automático do pagamento agendado do empréstimo para que a prestação não seja paga duas vezes, e use o painel Teste antes de guardar.",
       "loan": {
-        "help": "O débito correspondido paga a próxima prestação do empréstimo com vencimento próximo dessa data. O Monize calcula o capital e os juros dessa prestação; nunca introduz um valor.",
+        "help": "O débito correspondido paga a próxima prestação do empréstimo com vencimento próximo dessa data. A Pryvanta calcula o capital e os juros dessa prestação; nunca introduz um valor.",
         "account": "Conta do empréstimo",
         "accountPlaceholder": "Selecione um crédito à habitação ou empréstimo...",
         "noLoans": "Não tem nenhuma conta de crédito à habitação ou empréstimo em aberto para liquidar.",

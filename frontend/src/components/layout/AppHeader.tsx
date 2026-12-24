@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
+import { useHeaderFit } from '@/hooks/useHeaderFit';
 import { useHasMobileTabBar } from '@/hooks/useIsMobile';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
@@ -139,6 +140,9 @@ export function AppHeader() {
   // Below `xl` it stays put: the page's title collapses into it.
   const { ref: headerRef, offset: scrollOffset } =
     useHideOnScroll<HTMLElement>(!hasTabBar);
+  // From `xl` the row is compact unless its full spacing fits: the
+  // `group-not-data-[roomy]/header` classes here and in the header slots.
+  useHeaderFit(headerRef, !hasTabBar);
   const anyMenuOpen =
     mobileMenuOpen || toolsExpanded || aiOpen || adminOpen;
   const headerOffset = anyMenuOpen ? 0 : scrollOffset;
@@ -231,14 +235,10 @@ export function AppHeader() {
           d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
         />
       </svg>
-      {/* Hidden again from xl, where the nav links (also xl:flex) start
-          competing for the same row: at 1280px -- the default E2E
-          viewport and a common laptop width -- the row was already as
-          wide as the plan's own "watch out" warned, and the header's
-          shell clips rather than scrolls (SwipeShell's
-          overflow-x-clip), so an overflowing Logout button is
-          unclickable, not just unreachable without a scroll. */}
-      <span className="hidden sm:inline xl:hidden 2xl:inline">
+      {/* Hidden in the compact header: the row clips rather than scrolls
+          (SwipeShell's overflow-x-clip), so an overflowing Log out is
+          unclickable. */}
+      <span className="hidden sm:inline xl:inline-block xl:max-w-40 xl:truncate xl:group-not-data-[roomy]/header:hidden">
         {user?.firstName || user?.email}
       </span>
     </button>
@@ -260,13 +260,13 @@ export function AppHeader() {
       // about where the history and notification panels open.
       // Reaches up through the body's safe-area padding and pads itself instead,
       // so once pinned its controls clear the status bar of an installed app.
-      className={`ui-app-header sticky top-0 z-40 mt-[calc(env(safe-area-inset-top)*-1)] pt-[env(safe-area-inset-top)] ${HEADER_SURFACE_CLASS} ${
+      className={`ui-app-header group/header sticky top-0 z-40 mt-[calc(env(safe-area-inset-top)*-1)] pt-[env(safe-area-inset-top)] ${HEADER_SURFACE_CLASS} ${
         anyMenuOpen ? 'transition-transform duration-200 ease-out' : ''
       }`}
     >
-      <div className="px-4 sm:px-6 lg:px-12">
-        <div className="flex justify-between h-16">
-          <div className="flex items-center max-xl:min-w-0 max-xl:flex-1 max-xl:pr-2">
+      <div className="px-4 sm:px-6 lg:px-12 xl:group-not-data-[roomy]/header:px-6">
+        <div data-header-row className="flex justify-between h-16">
+          <div className="flex items-center max-xl:min-w-0 max-xl:flex-1 max-xl:pr-2 xl:group-not-data-[roomy]/header:pr-2">
             {collapsedTitle ? (
               <CollapsedHeaderTitleView content={collapsedTitle} />
             ) : (
@@ -320,24 +320,24 @@ export function AppHeader() {
 
             <button
               onClick={() => router.push('/dashboard')}
-              className="ui-wordmark hidden xl:flex items-center gap-2 text-2xl font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
+              className="ui-wordmark hidden xl:flex xl:shrink-0 items-center gap-2 text-2xl font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
             >
               <Image
                 src="/icons/monize-logo-transparent.svg"
-                alt="Monize"
+                alt="Pryvanta"
                 width={32}
                 height={32}
                 className="ui-wordmark-logo rounded"
                 priority
               />
-              <span className="hidden xl:inline">Monize</span>
+              <span className="hidden xl:inline">Pryvanta</span>
             </button>
             {renderForStyle(uiStyle, HEADER_HISTORY_VARIANTS, {})}
             {(!isDelegateView ||
               visibleNavLinks.length > 0 ||
               visibleToolsLinks.length > 0 ||
               showAiMenu) && (
-              <nav className="ui-nav hidden xl:ml-8 xl:flex xl:items-center xl:space-x-4">
+              <nav className="ui-nav hidden xl:ml-8 xl:flex xl:items-center xl:space-x-4 xl:group-not-data-[roomy]/header:ml-3 xl:group-not-data-[roomy]/header:space-x-0 xl:group-not-data-[roomy]/header:gap-0! xl:group-not-data-[roomy]/header:[&_.ui-nav-link]:px-1.5!">
                 {renderForStyle(uiStyle, HEADER_HOME_TAB_VARIANTS, {
                   active: pathname === '/dashboard',
                   onOpen: () => router.push('/dashboard'),
@@ -524,7 +524,7 @@ export function AppHeader() {
               </nav>
             )}
           </div>
-          <div className="flex max-xl:flex-shrink-0 items-center space-x-1 sm:space-x-4 xl:space-x-1 2xl:space-x-4">
+          <div data-header-actions className="flex flex-shrink-0 items-center space-x-1 sm:space-x-4 xl:group-not-data-[roomy]/header:space-x-0">
             {renderForStyle(uiStyle, HEADER_SEARCH_VARIANTS, {})}
             <ActionHistoryPanel />
             <NotificationBell />

@@ -38,7 +38,7 @@
     "description": "Doorloop de functies van de app stap voor stap.",
     "backLink": "Terug naar instellingen",
     "pageTitle": "Begeleide rondleidingen",
-    "pageSubtitle": "Alle rondleidingen die Monize biedt, op één plek. Start er wanneer je wilt een — je kunt een rondleiding met Escape verlaten en hier weer oppakken.",
+    "pageSubtitle": "Alle rondleidingen die Pryvanta biedt, op één plek. Start er wanneer je wilt een — je kunt een rondleiding met Escape verlaten en hier weer oppakken.",
     "meta": "{steps} · {status}",
     "metaWithRelease": "{steps} · {release} · {status}",
     "stepCount": "{count, plural, one {# stap} other {# stappen}}",
@@ -61,10 +61,10 @@
   },
   "intro": {
     "basics": {
-      "title": "Introductie tot Monize",
+      "title": "Introductie tot Pryvanta",
       "steps": {
         "welcome": {
-          "title": "Welkom bij Monize",
+          "title": "Welkom bij Pryvanta",
           "body": "Deze korte rondleiding laat u de kern van de app zien. U kunt op elk moment stoppen door op **Escape** te drukken of op **Rondleiding beëindigen** te klikken."
         },
         "dashboard": {
@@ -105,7 +105,7 @@
         },
         "currencyField": {
           "title": "Bedrag en valuta",
-          "body": "Voer hier het bedrag van de transactie in. In een andere valuta betaald? Stel naast het bedrag de valuta in en voer het in zoals het in rekening is gebracht — Monize rekent dit om naar de valuta van de rekening."
+          "body": "Voer hier het bedrag van de transactie in. In een andere valuta betaald? Stel naast het bedrag de valuta in en voer het in zoals het in rekening is gebracht — Pryvanta rekent dit om naar de valuta van de rekening."
         },
         "closeForm": {
           "title": "Sluit het formulier om verder te gaan",
@@ -134,22 +134,22 @@
       }
     },
     "gettingTheMost": {
-      "title": "Haal meer uit Monize",
+      "title": "Haal meer uit Pryvanta",
       "steps": {
         "welcome": {
-          "title": "Haal het meeste uit Monize",
+          "title": "Haal het meeste uit Pryvanta",
           "body": "Deze rondleiding brengt u naar functies en sneltoetsen die u makkelijk over het hoofd ziet maar die veel tijd besparen, en laat u ze stuk voor stuk uitproberen. Niets wat u typt wordt opgeslagen, tenzij u het zelf opslaat. Als een tip meer te bieden heeft, opent een link de bijbehorende handleiding of een eigen rondleiding. Als u een link volgt, eindigt deze rondleiding, en u kunt hem opnieuw volgen via **Instellingen > Begeleide rondleidingen**."
         },
         "payeeLookup": {
           "title": "Laat de gegevens van begunstigden invullen",
-          "body": "**Begunstigde opzoeken** zoekt de website, het adres en het telefoonnummer van een begunstigde, zodat u ze niet hoeft te typen. Hier zet u het aan: kies **Instellen** onder Google Places, voer uw eigen Google Places API-sleutel in en zet **Google Places gebruiken voor het opzoeken van begunstigden** aan. Het gratis niveau van Google staat **1.000 zoekopdrachten per maand** toe, en Monize stopt standaard bij die grens, zodat u binnen het gratis tegoed blijft. Ook een AI-provider kan zoekopdrachten beantwoorden en kan daarnaast een e-mailadres vinden.",
+          "body": "**Begunstigde opzoeken** zoekt de website, het adres en het telefoonnummer van een begunstigde, zodat u ze niet hoeft te typen. Hier zet u het aan: kies **Instellen** onder Google Places, voer uw eigen Google Places API-sleutel in en zet **Google Places gebruiken voor het opzoeken van begunstigden** aan. Het gratis niveau van Google staat **1.000 zoekopdrachten per maand** toe, en Pryvanta stopt standaard bij die grens, zodat u binnen het gratis tegoed blijft. Ook een AI-provider kan zoekopdrachten beantwoorden en kan daarnaast een e-mailadres vinden.",
           "links": {
             "setup": "Google Places instellen"
           }
         },
         "emailReceipts": {
           "title": "Laat uw bonnen de details invullen",
-          "body": "Dit is **E-mailbonnen**. Zodra u een mailbox koppelt, leest Monize uw orderbevestigingen, koppelt elke e-mail aan de transactie waarmee is betaald en stelt de regels voor, elk met een categorie. Het tabblad **Bezorgingen** gebruikt dezelfde e-mails om te volgen wat nog onderweg is. Open de tabbladen om rond te kijken.",
+          "body": "Dit is **E-mailbonnen**. Zodra u een mailbox koppelt, leest Pryvanta uw orderbevestigingen, koppelt elke e-mail aan de transactie waarmee is betaald en stelt de regels voor, elk met een categorie. Het tabblad **Bezorgingen** gebruikt dezelfde e-mails om te volgen wat nog onderweg is. Open de tabbladen om rond te kijken.",
           "links": {
             "receiptsTour": "Volg de rondleiding Bonnen uit e-mail",
             "deliveriesTour": "Volg de rondleiding Pakketbezorging"
@@ -278,7 +278,7 @@
           },
           "fxFeePercent": {
             "title": "Stel de omrekenkosten in",
-            "body": "Voer hier de transactiekosten voor vreemde valuta van de rekening in als percentage — bijvoorbeeld 2,5. Monize verwerkt ze in het omgerekende bedrag van elke buitenlandse aankoop, zodat de kosten automatisch worden vastgelegd."
+            "body": "Voer hier de transactiekosten voor vreemde valuta van de rekening in als percentage — bijvoorbeeld 2,5. Pryvanta verwerkt ze in het omgerekende bedrag van elke buitenlandse aankoop, zodat de kosten automatisch worden vastgelegd."
           },
           "closeAccountForm": {
             "title": "Opslaan en sluiten",
@@ -302,7 +302,7 @@
           },
           "enterAmount": {
             "title": "Voer het in rekening gebrachte bedrag in",
-            "body": "Typ het totaal precies zoals het op uw afschrift staat. Monize zoekt de **wisselkoers** op voor de datum van de transactie, toont het omgerekende totaal ernaast en verwerkt de **transactiekosten voor vreemde valuta** die u op de rekening hebt ingesteld — het bijschrift eronder benoemt beide. Rondde uw bank anders af? Pas de koers of het omgerekende totaal aan tot op de cent."
+            "body": "Typ het totaal precies zoals het op uw afschrift staat. Pryvanta zoekt de **wisselkoers** op voor de datum van de transactie, toont het omgerekende totaal ernaast en verwerkt de **transactiekosten voor vreemde valuta** die u op de rekening hebt ingesteld — het bijschrift eronder benoemt beide. Rondde uw bank anders af? Pas de koers of het omgerekende totaal aan tot op de cent."
           },
           "closeTransactionForm": {
             "title": "Sluit het formulier",
@@ -323,7 +323,7 @@
             "fallbackBody": "Het rapport **Kosten vreemde valuta** brengt buitenlandse aankopen van al uw rekeningen en valuta's samen. Het is nu niet in beeld — een zoekopdracht of een categoriefilter kan het verbergen — maar u vindt het bij **Rapporten**."
           },
           "finish": {
-            "title": "Dit was vreemde valuta in Monize",
+            "title": "Dit was vreemde valuta in Pryvanta",
             "body": "Stel de kosten één keer in, voer aankopen in zoals ze in rekening zijn gebracht, en de kosten houden zichzelf bij. U kunt deze rondleiding altijd opnieuw doen via **Begeleide rondleidingen** in **Instellingen**."
           }
         }
@@ -352,7 +352,7 @@
         "steps": {
           "welcome": {
             "title": "Elk effect op één pagina",
-            "body": "Effecten zaten eerder in drie losse dialoogvensters. Nu heeft elk een eigen pagina die alles samenbrengt: wat je aanhoudt, hoe het is gegaan en alles wat Monize erover weet. Hier de korte versie."
+            "body": "Effecten zaten eerder in drie losse dialoogvensters. Nu heeft elk een eigen pagina die alles samenbrengt: wat je aanhoudt, hoe het is gegaan en alles wat Pryvanta erover weet. Hier de korte versie."
           },
           "openDetail": {
             "title": "Een effect openen",
@@ -369,7 +369,7 @@
           },
           "keyInfo": {
             "title": "Wat het instrument is",
-            "body": "Naast de grafiek: soort effect, beurs, valuta, de koersaanbieder die Monize gebruikt en de laatst vastgelegde koers. Daaronder laat de kaart **Opbouw** zien waaruit een fonds bestaat: wissel tussen de opbouw per sector, per land en per beleggingscategorie."
+            "body": "Naast de grafiek: soort effect, beurs, valuta, de koersaanbieder die Pryvanta gebruikt en de laatst vastgelegde koers. Daaronder laat de kaart **Opbouw** zien waaruit een fonds bestaat: wissel tussen de opbouw per sector, per land en per beleggingscategorie."
           },
           "tabs": {
             "title": "De details eronder",
@@ -390,7 +390,7 @@
           },
           "findReport": {
             "title": "GEM vinden onder Rapporten",
-            "body": "Open hier het rapport **GEM-strategie**. Het staat in de categorie **Beleggingen**. Het rapport is ook beschikbaar wanneer je nog geen beleggingsinstrumenten of posities in Monize hebt vastgelegd.",
+            "body": "Open hier het rapport **GEM-strategie**. Het staat in de categorie **Beleggingen**. Het rapport is ook beschikbaar wanneer je nog geen beleggingsinstrumenten of posities in Pryvanta hebt vastgelegd.",
             "fallbackBody": "De rapportkaart is nu niet zichtbaar, meestal door een filter. Kies **Volgende** en de rondleiding opent het GEM-rapport direct. Later vind je het onder **Rapporten** in de categorie **Beleggingen**."
           },
           "page": {
@@ -403,7 +403,7 @@
           },
           "action": {
             "title": "Een suggestie, geen automatische order",
-            "body": "De grafiek vergelijkt de toegewezen instrumenten. **Wat moet ik doen?** zet het signaal om in een mogelijke verkoop en aankoop en schat belasting en kosten wanneer er genoeg gegevens zijn. Monize stuurt nooit een order naar je broker. Nadat je echt via je broker hebt gehandeld, leg je de boekingen vast in Monize; gebruik **Markeren als uitgevoerd** daarna alleen als aantekening dat je het signaal hebt uitgevoerd."
+            "body": "De grafiek vergelijkt de toegewezen instrumenten. **Wat moet ik doen?** zet het signaal om in een mogelijke verkoop en aankoop en schat belasting en kosten wanneer er genoeg gegevens zijn. Pryvanta stuurt nooit een order naar je broker. Nadat je echt via je broker hebt gehandeld, leg je de boekingen vast in Pryvanta; gebruik **Markeren als uitgevoerd** daarna alleen als aantekening dat je het signaal hebt uitgevoerd."
           },
           "reasoning": {
             "title": "Waarom koos GEM dit?",
@@ -427,7 +427,7 @@
           },
           "addInstruments": {
             "title": "Nog geen instrumenten? Begin hier",
-            "body": "GEM heeft in elke rol een instrument nodig om iets te kunnen beslissen. Is een rol leeg, dan biedt de kaart **Rollen en instrumenten** een snelkoppeling die voorbeeld-ETF's toevoegt. Kies eerst bij **Toe te voegen noteringen** de regio waar je broker echt kan handelen: **Amerika** of **Europa (UCITS)**. De toevoegknop maakt de instrumentgegevens direct aan in Monize, nog voordat je de GEM-configuratie opslaat; er wordt niets gekocht. Alleen lege rollen worden gevuld, en een passend instrument dat al in je lijst staat kan opnieuw worden gebruikt. Controleer elk symbool, elke beurs en elke valuta. Deze voorbeelden zijn geen aanbeveling. Staat de snelkoppeling er niet, dan zijn je rollen al gevuld en kun je ze hieronder nalopen.",
+            "body": "GEM heeft in elke rol een instrument nodig om iets te kunnen beslissen. Is een rol leeg, dan biedt de kaart **Rollen en instrumenten** een snelkoppeling die voorbeeld-ETF's toevoegt. Kies eerst bij **Toe te voegen noteringen** de regio waar je broker echt kan handelen: **Amerika** of **Europa (UCITS)**. De toevoegknop maakt de instrumentgegevens direct aan in Pryvanta, nog voordat je de GEM-configuratie opslaat; er wordt niets gekocht. Alleen lege rollen worden gevuld, en een passend instrument dat al in je lijst staat kan opnieuw worden gebruikt. Controleer elk symbool, elke beurs en elke valuta. Deze voorbeelden zijn geen aanbeveling. Staat de snelkoppeling er niet, dan zijn je rollen al gevuld en kun je ze hieronder nalopen.",
             "fallbackBody": "Het instellingenformulier is niet geladen, dus de rondleiding kan de rollenkaart niet aanwijzen. Er is geen instelling gewijzigd. Gebruik de opnieuw-proberen-optie op de pagina, of doe de rondleiding later opnieuw via **Begeleide rondleidingen** in **Instellingen**."
           },
           "roles": {
@@ -436,11 +436,11 @@
           },
           "save": {
             "title": "Nakijken voordat je opslaat",
-            "body": "Controleer de rekeninglijst, elke notering en de valuta's, en dan **Instellingen opslaan** om het scenario te bewaren en het rapport opnieuw te berekenen op basis van de beschikbare koershistorie. Opslaan is wat de volgende stappen iets te tonen geeft. Er wordt daarmee nog steeds geen order geplaatst, en je hoeft niet op te slaan om deze rondleiding af te ronden. Ontbreken koersen of zijn ze te oud, dan meldt Monize dat het signaal niet beschikbaar is in plaats van te gokken."
+            "body": "Controleer de rekeninglijst, elke notering en de valuta's, en dan **Instellingen opslaan** om het scenario te bewaren en het rapport opnieuw te berekenen op basis van de beschikbare koershistorie. Opslaan is wat de volgende stappen iets te tonen geeft. Er wordt daarmee nog steeds geen order geplaatst, en je hoeft niet op te slaan om deze rondleiding af te ronden. Ontbreken koersen of zijn ze te oud, dan meldt Pryvanta dat het signaal niet beschikbaar is in plaats van te gokken."
           },
           "finish": {
             "title": "Kom terug bij de volgende evaluatie",
-            "body": "GEM neemt één beslissing per periode, en de datum van de volgende staat boven aan het rapport. Tot die dag hoef je niets te doen. Is het zover, kijk dan of het signaal veranderd is; zo ja, handel via je broker en leg de boekingen vast in Monize, zodat de portefeuillevergelijking blijft kloppen. Je kunt deze rondleiding altijd opnieuw doen via **Begeleide rondleidingen** in **Instellingen**."
+            "body": "GEM neemt één beslissing per periode, en de datum van de volgende staat boven aan het rapport. Tot die dag hoef je niets te doen. Is het zover, kijk dan of het signaal veranderd is; zo ja, handel via je broker en leg de boekingen vast in Pryvanta, zodat de portefeuillevergelijking blijft kloppen. Je kunt deze rondleiding altijd opnieuw doen via **Begeleide rondleidingen** in **Instellingen**."
           }
         }
       }
@@ -450,12 +450,12 @@
         "title": "Meldingen",
         "steps": {
           "welcome": {
-            "title": "Monize kan het je nu laten weten",
+            "title": "Pryvanta kan het je nu laten weten",
             "body": "Een rekening die vervalt, een budget dat eroverheen gaat, een saldo dat een grens passeert die jij hebt gezet, een mislukte back-up. Deze rondleiding laat zien waar dat binnenkomt en hoe je kiest wat je per e-mail of op je telefoon bereikt."
           },
           "bell": {
             "title": "De bel is het origineel",
-            "body": "Elke melding die Monize maakt, wordt hier vastgelegd — wat je verder ook aan of uit zet. E-mail en push zijn kopieën die daarna verstuurd worden; deze lijst is het origineel, en het getal op de bel telt wat je nog niet gelezen hebt."
+            "body": "Elke melding die Pryvanta maakt, wordt hier vastgelegd — wat je verder ook aan of uit zet. E-mail en push zijn kopieën die daarna verstuurd worden; deze lijst is het origineel, en het getal op de bel telt wat je nog niet gelezen hebt."
           },
           "panel": {
             "title": "Wat een melding meebrengt",
@@ -475,7 +475,7 @@
           },
           "push": {
             "title": "Je apparaten",
-            "body": "Registreer hier een browser en Monize kan die bereiken terwijl de app dicht is. Monize ondertekent zijn eigen berichten, dus er zit geen Google- of Apple-account tussen. Elk apparaat is apart te testen en te verwijderen, en een apparaat dat niet meer bereikbaar is, zegt waarom. Op een iPhone werkt dit zodra Monize op het beginscherm staat; heeft je beheerder push niet aangezet voor deze installatie, dan staat dat hier in plaats daarvan."
+            "body": "Registreer hier een browser en Pryvanta kan die bereiken terwijl de app dicht is. Pryvanta ondertekent zijn eigen berichten, dus er zit geen Google- of Apple-account tussen. Elk apparaat is apart te testen en te verwijderen, en een apparaat dat niet meer bereikbaar is, zegt waarom. Op een iPhone werkt dit zodra Pryvanta op het beginscherm staat; heeft je beheerder push niet aangezet voor deze installatie, dan staat dat hier in plaats daarvan."
           },
           "portfolio": {
             "title": "Beweging van beleggingen",
@@ -604,7 +604,7 @@
           },
           "reminders": {
             "title": "Herinneringen voordat de dekking afloopt",
-            "body": "Monize herinnert je 30 dagen en 7 dagen voordat een garantie verloopt, en op de dag zelf. De herinneringen komen hier binnen, en je kunt er een uitstellen of de garantie ervan openen. Kies onder **Instellingen**, in **Meldingen**, bij **Garantieherinneringen** hoe ze je bereiken."
+            "body": "Pryvanta herinnert je 30 dagen en 7 dagen voordat een garantie verloopt, en op de dag zelf. De herinneringen komen hier binnen, en je kunt er een uitstellen of de garantie ervan openen. Kies onder **Instellingen**, in **Meldingen**, bij **Garantieherinneringen** hoe ze je bereiken."
           }
         }
       },
@@ -613,7 +613,7 @@
         "steps": {
           "welcome": {
             "title": "Stop inhoudingen bij hun jaarmaximum",
-            "body": "Sommige inhoudingen op je loon, zoals pensioen of werkloosheidsverzekering, stoppen zodra het jaarmaximum is bereikt en beginnen het volgende jaar opnieuw. Een looninhoudingsregel vertelt Monize dat maximum, zodat je loon de inhouding niet meer inhoudt zodra het is bereikt. **Voordat je begint, heb je een geplande loonrekening nodig:** je loon ingesteld als geplande storting, met de inhoudingen als aparte regels."
+            "body": "Sommige inhoudingen op je loon, zoals pensioen of werkloosheidsverzekering, stoppen zodra het jaarmaximum is bereikt en beginnen het volgende jaar opnieuw. Een looninhoudingsregel vertelt Pryvanta dat maximum, zodat je loon de inhouding niet meer inhoudt zodra het is bereikt. **Voordat je begint, heb je een geplande loonrekening nodig:** je loon ingesteld als geplande storting, met de inhoudingen als aparte regels."
           },
           "payrollBill": {
             "title": "Stel eerst je loon in",
@@ -645,7 +645,7 @@
           },
           "reminders": {
             "title": "Een herinnering voor elke reset",
-            "body": "Twee maanden voordat een regel wordt gereset, vraagt Monize je hier het maximum voor volgend jaar te bevestigen. Doe je niets, dan houdt de regel zijn maximum en wordt hij op zijn datum gereset. Kies onder **Instellingen**, in **Meldingen**, bij **Rekeningen en gepland** hoe de herinneringen je bereiken."
+            "body": "Twee maanden voordat een regel wordt gereset, vraagt Pryvanta je hier het maximum voor volgend jaar te bevestigen. Doe je niets, dan houdt de regel zijn maximum en wordt hij op zijn datum gereset. Kies onder **Instellingen**, in **Meldingen**, bij **Rekeningen en gepland** hoe de herinneringen je bereiken."
           }
         }
       },
@@ -662,7 +662,7 @@
           },
           "newGroup": {
             "title": "Begin met je groep",
-            "body": "Bij **Nieuwe groep** stel je de reisnaam, deelnemers en afrekenvaluta in. Deelnemers hebben geen Monize-account nodig. Bij elke aankoop kunnen andere groepsleden betrokken zijn."
+            "body": "Bij **Nieuwe groep** stel je de reisnaam, deelnemers en afrekenvaluta in. Deelnemers hebben geen Pryvanta-account nodig. Bij elke aankoop kunnen andere groepsleden betrokken zijn."
           },
           "chooseGroup": {
             "title": "Verken een groep",
@@ -718,7 +718,7 @@
         "steps": {
           "welcome": {
             "title": "De gebruikershandleiding, naast je werk",
-            "body": "De Monize-gebruikershandleiding opent nu in de app, naast de pagina waarop je zit, met schermafbeeldingen in jouw thema. Hij wordt meegeleverd met je Monize en werkt dus offline. Deze rondleiding laat zien waar je hem vindt."
+            "body": "De Pryvanta-gebruikershandleiding opent nu in de app, naast de pagina waarop je zit, met schermafbeeldingen in jouw thema. Hij wordt meegeleverd met je Pryvanta en werkt dus offline. Deze rondleiding laat zien waar je hem vindt."
           },
           "pageHelp": {
             "title": "Open de help voor deze pagina",
@@ -782,11 +782,11 @@
         "steps": {
           "welcome": {
             "title": "Belastingrapportage op jouw manier",
-            "body": "Vertel Monize welke categorieën in je belastingaangifte horen, op welk formulier en welke regel elk ervan komt, en welke rekeningen fiscaal voordelig zijn. Het rapport **Belastingoverzicht** telt alles op voor je belastingjaar. Deze rondleiding laat zien waar elke instelling staat."
+            "body": "Vertel Pryvanta welke categorieën in je belastingaangifte horen, op welk formulier en welke regel elk ervan komt, en welke rekeningen fiscaal voordelig zijn. Het rapport **Belastingoverzicht** telt alles op voor je belastingjaar. Deze rondleiding laat zien waar elke instelling staat."
           },
           "taxFormsCard": {
             "title": "Belastingformulieren en regels",
-            "body": "Onder **Hulpmiddelen**, **Belastingen** bevat deze kaart de belastingformulieren waarop je aangifte doet. Monize levert zelf geen formulieren mee, dus je voegt de formulieren toe die je indient."
+            "body": "Onder **Hulpmiddelen**, **Belastingen** bevat deze kaart de belastingformulieren waarop je aangifte doet. Pryvanta levert zelf geen formulieren mee, dus je voegt de formulieren toe die je indient."
           },
           "formsAndLines": {
             "title": "Formulieren en hun regels",
@@ -845,7 +845,7 @@
         "steps": {
           "welcome": {
             "title": "Houd je pensioeninleg bij",
-            "body": "Een RRSP, TFSA of 401(k) begrenst wat je elk jaar kunt inleggen, vaak met een deadline die na het einde van het jaar valt. Een pensioenplan in Monize leest de transacties die je al vastlegt en laat zien hoeveel er is ingelegd en hoeveel ruimte er over is. Deze rondleiding laat zien hoe je er een opzet."
+            "body": "Een RRSP, TFSA of 401(k) begrenst wat je elk jaar kunt inleggen, vaak met een deadline die na het einde van het jaar valt. Een pensioenplan in Pryvanta leest de transacties die je al vastlegt en laat zien hoeveel er is ingelegd en hoeveel ruimte er over is. Deze rondleiding laat zien hoe je er een opzet."
           },
           "retirementCard": {
             "title": "Pensioenrekeningen",
@@ -869,7 +869,7 @@
           },
           "kinds": {
             "title": "Bijdragetypen",
-            "body": "Vertel Monize welke transacties inleg zijn: een categorie, een begunstigde, overboekingen naar het plan of een combinatie. Voeg een tweede type toe om bijvoorbeeld de inleg van je werkgever apart te houden van die van jezelf. Een **Belastingbehandeling** zet het type op een regel van het **Belastingoverzicht**."
+            "body": "Vertel Pryvanta welke transacties inleg zijn: een categorie, een begunstigde, overboekingen naar het plan of een combinatie. Voeg een tweede type toe om bijvoorbeeld de inleg van je werkgever apart te houden van die van jezelf. Een **Belastingbehandeling** zet het type op een regel van het **Belastingoverzicht**."
           },
           "closePlan": {
             "title": "Opslaan of annuleren",
@@ -894,7 +894,7 @@
         "steps": {
           "welcome": {
             "title": "Volg je pakketten",
-            "body": "Monize kan laten zien waar de dingen zijn die je hebt gekocht. Het leest de verzendmails die in je mailbox van **E-mailbonnen** binnenkomen, zoals \"je bestelling is verzonden\" of \"bezorgd\", koppelt elke mail aan de aankoop waar hij bij hoort en volgt het pakket tot aan je deur. Een bezorging verplaatst nooit geld en wijzigt de transactie niet. Deze rondleiding laat zien waar alles staat."
+            "body": "Pryvanta kan laten zien waar de dingen zijn die je hebt gekocht. Het leest de verzendmails die in je mailbox van **E-mailbonnen** binnenkomen, zoals \"je bestelling is verzonden\" of \"bezorgd\", koppelt elke mail aan de aankoop waar hij bij hoort en volgt het pakket tot aan je deur. Een bezorging verplaatst nooit geld en wijzigt de transactie niet. Deze rondleiding laat zien waar alles staat."
           },
           "dashboardWidget": {
             "title": "Bezorgingen op het dashboard",
@@ -902,12 +902,12 @@
           },
           "tab": {
             "title": "Het tabblad Bezorgingen",
-            "body": "Elk gevolgd pakket staat op het tabblad **Bezorgingen** van **Hulpmiddelen**, **E-mailbonnen**. Monize vindt de aankoop bij een mail via een trackingnummer dat het al kent, via de bon die aan de transactie is gekoppeld, via het bestelnummer in het **Ref #** van de transactie, of via de website van de winkel bij de begunstigde."
+            "body": "Elk gevolgd pakket staat op het tabblad **Bezorgingen** van **Hulpmiddelen**, **E-mailbonnen**. Pryvanta vindt de aankoop bij een mail via een trackingnummer dat het al kent, via de bon die aan de transactie is gekoppeld, via het bestelnummer in het **Ref #** van de transactie, of via de website van de winkel bij de begunstigde."
           },
           "summary": {
             "title": "Waar je pakketten zijn",
             "body": "De tegels tellen de pakketten die wachten op verzending, onderweg zijn, worden bezorgd en in de laatste 30 dagen zijn bezorgd. **Vraagt aandacht** telt de pakketten zonder recente update en de mails die nergens bij pasten op. Daaronder toont een ringdiagram de pakketten onderweg per status, en een grafiek laat zien hoe lang je bezorgde pakketten in elke status bleven.",
-            "fallbackBody": "Er wordt nog niets gevolgd. Zodra Monize een verzendmail aan een aankoop koppelt, tellen tegels hier je pakketten die wachten op verzending, onderweg zijn, worden bezorgd en onlangs zijn bezorgd, en telt **Vraagt aandacht** de pakketten zonder recente update en de mails die nergens bij pasten. Daaronder toont een ringdiagram de pakketten onderweg per status, en een grafiek laat zien hoe lang elke status duurde."
+            "fallbackBody": "Er wordt nog niets gevolgd. Zodra Pryvanta een verzendmail aan een aankoop koppelt, tellen tegels hier je pakketten die wachten op verzending, onderweg zijn, worden bezorgd en onlangs zijn bezorgd, en telt **Vraagt aandacht** de pakketten zonder recente update en de mails die nergens bij pasten. Daaronder toont een ringdiagram de pakketten onderweg per status, en een grafiek laat zien hoe lang elke status duurde."
           },
           "packages": {
             "title": "Je pakketten",
@@ -915,7 +915,7 @@
           },
           "unmatched": {
             "title": "Niet-gekoppelde mails",
-            "body": "Een bezorgmail waaruit Monize een status las, maar die het aan geen enkele aankoop kon koppelen, wacht hier. Kies de aankoop waar hij bij hoort en klik op **Koppelen**, of klik op **Negeren** als de mail niet over iets van jou gaat."
+            "body": "Een bezorgmail waaruit Pryvanta een status las, maar die het aan geen enkele aankoop kon koppelen, wacht hier. Kies de aankoop waar hij bij hoort en klik op **Koppelen**, of klik op **Negeren** als de mail niet over iets van jou gaat."
           },
           "newTransaction": {
             "title": "Het bestelnummer is de sleutel",
@@ -923,7 +923,7 @@
           },
           "referenceNumber": {
             "title": "Referentienummer",
-            "body": "Zet het bestelnummer van de winkel in **Referentienummer** (**Ref #**). Noemt een verzendmail dat nummer, dan koppelt Monize het pakket aan deze aankoop. Het moet minstens vier tekens lang zijn. De bonlezer vult het in wanneer dat lukt, en het **?** naast het label legt het altijd uit."
+            "body": "Zet het bestelnummer van de winkel in **Referentienummer** (**Ref #**). Noemt een verzendmail dat nummer, dan koppelt Pryvanta het pakket aan deze aankoop. Het moet minstens vier tekens lang zijn. De bonlezer vult het in wanneer dat lukt, en het **?** naast het label legt het altijd uit."
           },
           "closeForm": {
             "title": "Sluit het formulier",
@@ -931,7 +931,7 @@
           },
           "done": {
             "title": "Klaar",
-            "body": "Koppel je mailbox bij **E-mailbonnen** als je dat nog niet hebt gedaan, en houd bestelnummers bij in **Ref #**. Monize doet de rest zodra de verzendmails binnenkomen. De handleiding legt uit hoe het koppelen werkt, bestellingen met meerdere pakketten en meer."
+            "body": "Koppel je mailbox bij **E-mailbonnen** als je dat nog niet hebt gedaan, en houd bestelnummers bij in **Ref #**. Pryvanta doet de rest zodra de verzendmails binnenkomen. De handleiding legt uit hoe het koppelen werkt, bestellingen met meerdere pakketten en meer."
           }
         }
       }
@@ -943,11 +943,11 @@
       "steps": {
         "welcome": {
           "title": "Waarom bonnen uit e-mail lezen",
-          "body": "Een banktransactie laat zien hoeveel u betaalde en wanneer. Ze laat niet zien wat u kocht. De orderbevestiging per e-mail wel. Monize leest deze e-mails, vindt de transactie waarvoor elke e-mail de betaling was en stelt een omschrijving, een begunstigde en een splitsing per regel voor, met een categorie voor elke regel. U keurt elk voorstel goed voordat het een transactie wijzigt."
+          "body": "Een banktransactie laat zien hoeveel u betaalde en wanneer. Ze laat niet zien wat u kocht. De orderbevestiging per e-mail wel. Pryvanta leest deze e-mails, vindt de transactie waarvoor elke e-mail de betaling was en stelt een omschrijving, een begunstigde en een splitsing per regel voor, met een categorie voor elke regel. U keurt elk voorstel goed voordat het een transactie wijzigt."
         },
         "aiRequired": {
           "title": "In de praktijk hebt u een AI-aanbieder nodig",
-          "body": "Monize leest een e-mail met een **profiel**: een set patronen voor één afzenderdomein, bijvoorbeeld één winkel. U kunt een profiel met de hand schrijven, maar elk patroon moet precies passen bij de regels in de e-mails van die winkel, dus in de praktijk schrijft een AI het. De AI schrijft het profiel één keer, op basis van een paar voorbeeld-e-mails. Nadat u het hebt goedgekeurd, leest het profiel elke nieuwe e-mail van die winkel zonder de AI."
+          "body": "Pryvanta leest een e-mail met een **profiel**: een set patronen voor één afzenderdomein, bijvoorbeeld één winkel. U kunt een profiel met de hand schrijven, maar elk patroon moet precies passen bij de regels in de e-mails van die winkel, dus in de praktijk schrijft een AI het. De AI schrijft het profiel één keer, op basis van een paar voorbeeld-e-mails. Nadat u het hebt goedgekeurd, leest het profiel elke nieuwe e-mail van die winkel zonder de AI."
         },
         "aiProviders": {
           "title": "Stel eerst een AI-aanbieder in",
@@ -955,7 +955,7 @@
         },
         "tabs": {
           "title": "Vier tabbladen, in de volgorde van gebruik",
-          "body": "**Overzicht** toont wat Monize heeft gelezen. Koppel bij **Mailbox** een mailbox die alleen orderbevestigingen bevat. Monize leest hem alleen: het verplaatst, markeert of verwijdert nooit een bericht. **Profielen** bevat één profiel per winkel. **E-mails** toont elke e-mail en de status ervan."
+          "body": "**Overzicht** toont wat Pryvanta heeft gelezen. Koppel bij **Mailbox** een mailbox die alleen orderbevestigingen bevat. Pryvanta leest hem alleen: het verplaatst, markeert of verwijdert nooit een bericht. **Profielen** bevat één profiel per winkel. **E-mails** toont elke e-mail en de status ervan."
         },
         "uncovered": {
           "title": "Winkels zonder profiel",
@@ -964,8 +964,8 @@
         },
         "profiles": {
           "title": "Uw profielen",
-          "body": "Elke rij is één profiel, goedgekeurd of concept. **Nieuw profiel handmatig maken** opent de editor voor een met de hand geschreven profiel. Gebruik het om een klein detail in een concept van de AI te corrigeren. Wanneer u een profiel goedkeurt, leest Monize meteen de e-mails van het bijbehorende domein.",
-          "fallbackBody": "U hebt nog geen profielen. Elk profiel dat u accepteert, verschijnt hier als een rij, bijvoorbeeld **Shop Example**, domein **shop.example**, status **Goedgekeurd**. **Nieuw profiel handmatig maken** opent de editor voor een met de hand geschreven profiel. Gebruik het alleen om een klein detail in een concept van de AI te corrigeren. Wanneer u een profiel goedkeurt, leest Monize meteen de e-mails van het bijbehorende domein."
+          "body": "Elke rij is één profiel, goedgekeurd of concept. **Nieuw profiel handmatig maken** opent de editor voor een met de hand geschreven profiel. Gebruik het om een klein detail in een concept van de AI te corrigeren. Wanneer u een profiel goedkeurt, leest Pryvanta meteen de e-mails van het bijbehorende domein.",
+          "fallbackBody": "U hebt nog geen profielen. Elk profiel dat u accepteert, verschijnt hier als een rij, bijvoorbeeld **Shop Example**, domein **shop.example**, status **Goedgekeurd**. **Nieuw profiel handmatig maken** opent de editor voor een met de hand geschreven profiel. Gebruik het alleen om een klein detail in een concept van de AI te corrigeren. Wanneer u een profiel goedkeurt, leest Pryvanta meteen de e-mails van het bijbehorende domein."
         },
         "reviews": {
           "title": "Keur de voorstellen goed",
@@ -980,7 +980,7 @@
       "steps": {
         "welcome": {
           "title": "Een overzicht van wat u verwijdert",
-          "body": "Monize bewaart elke transactie die u verwijdert. Het overzicht is alleen-lezen. Het toont wat is verwijderd, wanneer, door wie en hoe."
+          "body": "Pryvanta bewaart elke transactie die u verwijdert. Het overzicht is alleen-lezen. Het toont wat is verwijderd, wanneer, door wie en hoe."
         },
         "link": {
           "title": "Open het overzicht",
@@ -1035,7 +1035,7 @@
         },
         "done": {
           "title": "Snel toevoegen vanaf elke plek",
-          "body": "U kunt ook een regel met een bedrag in het opdrachtenpalet typen en **Snel toevoegen** kiezen. Monize opent de pagina Transacties en Snel toevoegen leest uw regel."
+          "body": "U kunt ook een regel met een bedrag in het opdrachtenpalet typen en **Snel toevoegen** kiezen. Pryvanta opent de pagina Transacties en Snel toevoegen leest uw regel."
         }
       }
     }

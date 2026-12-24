@@ -183,7 +183,7 @@
     "sectorTab": "Sektor",
     "countryTab": "Kraj",
     "assetClassTab": "Klasa aktywów",
-    "sectorEmpty": "Nie zapisano podziału na sektory. Monize uzupełnia go od dostawcy dla funduszy i ETF-ów.",
+    "sectorEmpty": "Nie zapisano podziału na sektory. Pryvanta uzupełnia go od dostawcy dla funduszy i ETF-ów.",
     "countryEmpty": "Nie zapisano podziału na kraje. Możesz go wpisać przy edycji papieru wartościowego.",
     "assetClassEmpty": "Nie zapisano jeszcze podziału na klasy aktywów.",
     "remainder": "{percent} niesklasyfikowane",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Tę serię można kupić tylko od {from} do {to}. Ta partia została kupiona {purchaseDate}, więc nie jest wyceniana.",
       "PURCHASE_AFTER_MATURITY": "Ta seria została wykupiona w dniu {maturityDate}. Tę partię kupiono w dniu {purchaseDate}, czyli w tym dniu lub po nim, więc nie jest wyceniana."
     },
-    "marketPriceRequired": "Ten papier wartościowy zawiera serię notowaną na rynku, więc jej cena nie wynika z warunków emisji. Monize nie zapisuje dla niej ceny: wpisz cenę samodzielnie. Wartości partii poniżej wyliczono z warunków emisji i nie są wartościami rynkowymi.",
+    "marketPriceRequired": "Ten papier wartościowy zawiera serię notowaną na rynku, więc jej cena nie wynika z warunków emisji. Pryvanta nie zapisuje dla niej ceny: wpisz cenę samodzielnie. Wartości partii poniżej wyliczono z warunków emisji i nie są wartościami rynkowymi.",
     "partial": {
       "title": "Wycena jest niepełna, dlatego traktuj te kwoty jako cząstkowe.",
       "terms": "Warunki obligacji są niekompletne (na przykład nie zainstalowano kalendarza).",

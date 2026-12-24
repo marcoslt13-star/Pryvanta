@@ -99,7 +99,7 @@ const badgePng = decodePng(readFileSync(resolve(publicDir, badgePath.replace(/^\
 
 describe('push notification badge', () => {
   it('is not one of the app icons -- those are opaque, so they mask to a square', () => {
-    const appIcons = (buildManifest(null).icons ?? []).map((icon) => icon.src);
+    const appIcons = (buildManifest(null, null, '').icons ?? []).map((icon) => icon.src);
     expect(appIcons).not.toContain(badgePath);
     expect(swSource).not.toMatch(/badge:\s*['"]/);
   });

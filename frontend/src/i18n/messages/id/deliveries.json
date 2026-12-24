@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Belum ada paket yang dilacak",
-      "description": "Monize melacak pembelian secara otomatis begitu ada surel pengiriman di kotak surel Anda yang cocok dengannya. Simpan nomor pesanan di Nomor Referensi transaksi agar surel dapat menemukannya."
+      "description": "Pryvanta melacak pembelian secara otomatis begitu ada surel pengiriman di kotak surel Anda yang cocok dengannya. Simpan nomor pesanan di Nomor Referensi transaksi agar surel dapat menemukannya."
     },
     "summary": {
       "label": "Ringkasan pengiriman",

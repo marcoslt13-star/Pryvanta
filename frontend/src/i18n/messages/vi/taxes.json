@@ -239,7 +239,7 @@
     "retry": "Thử lại",
     "emptyState": {
       "title": "Chưa có kế hoạch hưu trí",
-      "body": "Một kế hoạch cho biết các tài khoản nhận khoản đóng góp, hạn mức của từng năm và giao dịch nào được tính là đóng góp. Monize sẽ hiển thị số đã đóng góp trong mỗi năm kế hoạch, đến hạn chót riêng của kế hoạch, và phần còn được đóng góp.",
+      "body": "Một kế hoạch cho biết các tài khoản nhận khoản đóng góp, hạn mức của từng năm và giao dịch nào được tính là đóng góp. Pryvanta sẽ hiển thị số đã đóng góp trong mỗi năm kế hoạch, đến hạn chót riêng của kế hoạch, và phần còn được đóng góp.",
       "createButton": "Tạo kế hoạch đầu tiên"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "Hạn chót và các hạn mức của {plan} cho năm kế hoạch {year}.",
       "deadline": "Hạn chót",
       "deadlineHelp": "Để trống để dùng mặc định của kế hoạch, {date}.",
-      "weekendNote": "Hạn chót mặc định, {date}, rơi vào cuối tuần. Monize không biết các ngày lễ, nên hãy kiểm tra ngày do cơ quan thuế của bạn công bố.",
+      "weekendNote": "Hạn chót mặc định, {date}, rơi vào cuối tuần. Pryvanta không biết các ngày lễ, nên hãy kiểm tra ngày do cơ quan thuế của bạn công bố.",
       "useSuggestion": "Dùng thứ Hai {date}",
       "window": "Các khoản đóng góp được tính từ {start} đến {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Bạn nhập toàn bộ phần được đóng góp của năm đó, gồm cả phần còn lại từ các năm trước.",
-        "CUMULATIVE": "Bạn chỉ nhập phần được đóng góp mới của mỗi năm, và Monize cộng thêm phần các năm trước chưa dùng."
+        "CUMULATIVE": "Bạn chỉ nhập phần được đóng góp mới của mỗi năm, và Pryvanta cộng thêm phần các năm trước chưa dùng."
       },
       "add": "Thêm hạn mức khác",
       "moveUp": "Di chuyển hạn mức {index} lên",

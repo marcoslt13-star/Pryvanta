@@ -6,7 +6,7 @@
   "backToSignIn": "Powrót do logowania",
   "ownerFallback": "właściciel konta",
   "ownerFirstNameFallback": "właściciel",
-  "intro": "Cześć {contactName}, zostałeś wyznaczony jako kontakt awaryjny na koncie Monize wskazanym w wiadomości e-mail, z której tu przyszedłeś.",
+  "intro": "Cześć {contactName}, zostałeś wyznaczony jako kontakt awaryjny na koncie Pryvanta wskazanym w wiadomości e-mail, z której tu przyszedłeś.",
   "introDetail": "Ustawienie hasła tutaj zaloguje Cię jako posiadacza konta i da Ci pełny dostęp do konta. Istniejące sesje zostaną unieważnione, a poprzednie dane logowania zastąpione.",
   "messageHeading": "Wiadomość od {name}",
   "newPasswordLabel": "Nowe hasło",

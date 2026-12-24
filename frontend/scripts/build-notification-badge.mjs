@@ -240,7 +240,8 @@ function crc32(buffer) {
 
 export function buildBadgePng() {
   const svg = readFileSync(SOURCE_SVG, 'utf8');
-  const pathData = svg.match(/\sd="([^"]+)"/)?.[1];
+  // Every path of the mark: the arc and the bars are separate elements.
+  const pathData = [...svg.matchAll(/\sd="([^"]+)"/g)].map((match) => match[1]).join(' ');
   if (!pathData) throw new Error(`No path found in ${SOURCE_SVG}`);
 
   const subpaths = parsePath(pathData);

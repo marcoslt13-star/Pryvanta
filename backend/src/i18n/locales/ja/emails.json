@@ -1,13 +1,13 @@
 {
   "test": {
-    "subject": "Monize テストメール",
-    "heading": "Monize テストメール",
+    "subject": "Pryvanta テストメール",
+    "heading": "Pryvanta テストメール",
     "greeting": "{{ name }} 様、",
-    "body": "これはMonizeからのテストメールです。このメールが届いた場合、メール通知が正常に機能しています。"
+    "body": "これはPryvantaからのテストメールです。このメールが届いた場合、メール通知が正常に機能しています。"
   },
   "billReminder": {
-    "subjectOne": "Monize: 1件の支払いにご注意ください",
-    "subjectMany": "Monize: {{ count }} 件の支払いにご注意ください",
+    "subjectOne": "Pryvanta: 1件の支払いにご注意ください",
+    "subjectMany": "Pryvanta: {{ count }} 件の支払いにご注意ください",
     "heading": "支払い予定リマインダー",
     "greeting": "{{ name }} 様、",
     "introOne": "1件の支払いが近づいています：",
@@ -25,8 +25,8 @@
     "button": "支払い予定を確認する"
   },
   "mortgageReminder": {
-    "subject": "Monize: 1件の住宅ローンの金利期間がまもなく終了します",
-    "subjectPlural": "Monize: {{ count }} 件の住宅ローンの金利期間がまもなく終了します",
+    "subject": "Pryvanta: 1件の住宅ローンの金利期間がまもなく終了します",
+    "subjectPlural": "Pryvanta: {{ count }} 件の住宅ローンの金利期間がまもなく終了します",
     "heading": "住宅ローン金利期間リマインダー",
     "greeting": "{{ name }} 様、",
     "introOne": "1件の住宅ローンの現在の金利期間がまもなく終了します。終了前に貸し手に連絡し、次の金利または更新を手配してください：",
@@ -45,8 +45,8 @@
     "info": "情報"
   },
   "budgetAlertImmediate": {
-    "subject": "Monize: アラート - {{ title }}",
-    "subjectPlural": "Monize: {{ count }} 件のアラートにご注意ください",
+    "subject": "Pryvanta: アラート - {{ title }}",
+    "subjectPlural": "Pryvanta: {{ count }} 件のアラートにご注意ください",
     "heading": "アラート",
     "greeting": "{{ name }} 様、",
     "intro": "予算に注意が必要です：",
@@ -56,7 +56,7 @@
     "button": "予算を確認する"
   },
   "budgetWeeklyDigest": {
-    "subject": "Monize: 週次予算サマリー",
+    "subject": "Pryvanta: 週次予算サマリー",
     "heading": "週次予算サマリー",
     "greeting": "{{ name }} 様、",
     "intro": "以下の週次予算サマリーです：<strong>{{ budgets }}</strong>",
@@ -74,8 +74,8 @@
     "button": "予算ダッシュボードを確認する"
   },
   "budgetMonthlySummary": {
-    "subject": "Monize: 月次予算サマリー - {{ period }}",
-    "subjectPlural": "Monize: {{ count }} 件の予算の月次サマリー",
+    "subject": "Pryvanta: 月次予算サマリー - {{ period }}",
+    "subjectPlural": "Pryvanta: {{ count }} 件の予算の月次サマリー",
     "heading": "月次予算サマリー",
     "greeting": "{{ name }} 様、",
     "intro": "先月の期間が終了した月次予算サマリーです：",
@@ -89,10 +89,10 @@
     "button": "予算ダッシュボードを確認する"
   },
   "oidcLink": {
-    "subject": "Monize: SSOアカウントのリンクを確認してください",
+    "subject": "Pryvanta: SSOアカウントのリンクを確認してください",
     "heading": "SSOアカウントをリンクする",
     "greeting": "{{ name }} 様、",
-    "intro": "SSOを通じてサインインしようとした際に、既存のMonizeアカウントと一致するメールアドレスが見つかりました。SSOのIDをこのアカウントにリンクするには、以下のボタンをクリックしてください：",
+    "intro": "SSOを通じてサインインしようとした際に、既存のPryvantaアカウントと一致するメールアドレスが見つかりました。SSOのIDをこのアカウントにリンクするには、以下のボタンをクリックしてください：",
     "button": "アカウントのリンクを確認する",
     "disclaimer": "このリクエストを開始していない場合は、このメールを無視してください。リンクは1時間後に有効期限が切れます。"
   },
@@ -100,11 +100,11 @@
     "subject": "アカウントが一時的にロックされました",
     "heading": "アカウントが一時的にロックされました",
     "greeting": "{{ name }} 様、",
-    "body1": "ログイン試行が複数回失敗したため、Monizeアカウントが一時的にロックされました。これはアカウントを保護するためのセキュリティ対策です。",
+    "body1": "ログイン試行が複数回失敗したため、Pryvantaアカウントが一時的にロックされました。これはアカウントを保護するためのセキュリティ対策です。",
     "body2": "ロックは自動的に解除されます。ログイン試行に心当たりがない場合は、直ちにパスワードをリセットすることをお勧めします。"
   },
   "passwordReset": {
-    "subject": "Monize パスワードリセット",
+    "subject": "Pryvanta パスワードリセット",
     "heading": "パスワードリセットのリクエスト",
     "greeting": "{{ name }} 様、",
     "intro": "パスワードをリセットするリクエストを受け付けました。以下のボタンをクリックして新しいパスワードを設定してください：",
@@ -112,69 +112,69 @@
     "disclaimer": "このリンクは1時間後に有効期限が切れます。パスワードリセットをリクエストしていない場合は、このメールを無視してください。"
   },
   "emailVerification": {
-    "subject": "Monizeのメールアドレスを確認してください",
+    "subject": "Pryvantaのメールアドレスを確認してください",
     "heading": "メールアドレスを確認してください",
     "greeting": "{{ name }} 様、",
-    "intro": "Monizeにご登録いただきありがとうございます。メールアドレスを確認してアカウントを有効化し、サインインしてください：",
+    "intro": "Pryvantaにご登録いただきありがとうございます。メールアドレスを確認してアカウントを有効化し、サインインしてください：",
     "button": "メールを確認する",
-    "disclaimer": "このリンクは24時間後に有効期限が切れます。Monizeアカウントを作成していない場合は、このメールを無視してください。"
+    "disclaimer": "このリンクは24時間後に有効期限が切れます。Pryvantaアカウントを作成していない場合は、このメールを無視してください。"
   },
   "emailChangeConfirm": {
-    "subject": "Monizeの新しいメールアドレスを確認してください",
+    "subject": "Pryvantaの新しいメールアドレスを確認してください",
     "heading": "新しいメールアドレスを確認してください",
     "greeting": "{{ name }} 様、",
-    "intro": "このアドレスをMonizeアカウントで使用するリクエストがありました。下のボタンをクリックして確認するまで、メールアドレスは変更されません：",
+    "intro": "このアドレスをPryvantaアカウントで使用するリクエストがありました。下のボタンをクリックして確認するまで、メールアドレスは変更されません：",
     "button": "メールアドレスの変更を確認する",
     "disclaimer": "このリンクは24時間後に有効期限が切れます。この変更をリクエストしていない場合は、このメールを無視してください。"
   },
   "emailChangeNotice": {
-    "subject": "Monizeのメールアドレス変更がリクエストされました",
+    "subject": "Pryvantaのメールアドレス変更がリクエストされました",
     "heading": "メールアドレスの変更がリクエストされました",
     "greeting": "{{ name }} 様、",
-    "body1": "Monizeアカウントのメールアドレスを {{ email }} に変更するリクエストがありました。変更は、そのアドレスから確認された時点で有効になります。",
+    "body1": "Pryvantaアカウントのメールアドレスを {{ email }} に変更するリクエストがありました。変更は、そのアドレスから確認された時点で有効になります。",
     "body2": "このリクエストに心当たりがない場合は、すぐにパスワードを変更し、アカウントにサインインしているデバイスを確認してください。"
   },
   "accountInvite": {
-    "subject": "Monizeアカウントの準備ができました",
-    "heading": "Monizeアカウントの準備ができました",
+    "subject": "Pryvantaアカウントの準備ができました",
+    "heading": "Pryvantaアカウントの準備ができました",
     "greeting": "{{ name }} 様、",
-    "intro": "管理者がMonizeアカウントを作成しました。以下のボタンをクリックしてパスワードを設定し、サインインしてください：",
+    "intro": "管理者がPryvantaアカウントを作成しました。以下のボタンをクリックしてパスワードを設定し、サインインしてください：",
     "button": "パスワードを設定する",
     "disclaimer": "このリンクは24時間後に有効期限が切れます。ご不明な点がある場合は、このメールを無視してください。"
   },
   "delegateInvite": {
-    "subject": "Monizeに招待されました",
-    "heading": "Monizeに招待されました",
+    "subject": "Pryvantaに招待されました",
+    "heading": "Pryvantaに招待されました",
     "greeting": "{{ name }} 様、",
-    "intro": "{{ owner }} があなたをMonizeアカウントの代理人として招待しました。以下のボタンをクリックしてパスワードを設定し、始めてください：",
+    "intro": "{{ owner }} があなたをPryvantaアカウントの代理人として招待しました。以下のボタンをクリックしてパスワードを設定し、始めてください：",
     "button": "パスワードを設定する",
     "disclaimer": "このリンクは24時間後に有効期限が切れます。この招待に心当たりがない場合は、このメールを無視してください。"
   },
   "emergencyAccessReminder": {
-    "subjectOne": "Monize: あなたのアカウントは1日間非アクティブです",
-    "subjectMany": "Monize: あなたのアカウントは {{ daysSinceLogin }} 日間非アクティブです",
-    "heading": "Monize 緊急アクセスリマインダー",
+    "subjectOne": "Pryvanta: あなたのアカウントは1日間非アクティブです",
+    "subjectMany": "Pryvanta: あなたのアカウントは {{ daysSinceLogin }} 日間非アクティブです",
+    "heading": "Pryvanta 緊急アクセスリマインダー",
     "greeting": "{{ name }} 様、",
     "grantPhraseToday": "本日",
     "grantPhraseFutureOne": "1日後",
     "grantPhraseFutureMany": "{{ count }} 日後",
-    "bodyOne": "Monizeに<strong>1日間</strong>サインインしていません。このまま非アクティブの状態が続くと、指定した緊急連絡先に{{ grantPhrase }}アカウントへのフルアクセスが付与されます。",
-    "bodyMany": "Monizeに<strong>{{ daysSinceLogin }} 日間</strong>サインインしていません。このまま非アクティブの状態が続くと、指定した緊急連絡先に{{ grantPhrase }}アカウントへのフルアクセスが付与されます。",
+    "bodyOne": "Pryvantaに<strong>1日間</strong>サインインしていません。このまま非アクティブの状態が続くと、指定した緊急連絡先に{{ grantPhrase }}アカウントへのフルアクセスが付与されます。",
+    "bodyMany": "Pryvantaに<strong>{{ daysSinceLogin }} 日間</strong>サインインしていません。このまま非アクティブの状態が続くと、指定した緊急連絡先に{{ grantPhrase }}アカウントへのフルアクセスが付与されます。",
     "contactsLabel": "指定した緊急連絡先：",
     "button": "今すぐサインインする",
     "footer": "サインインするとタイマーがリセットされます。この機能が不要な場合は、設定 → 緊急アクセスから無効にできます。"
   },
   "emergencyAccessGrant": {
-    "subject": "{{ owner }} のMonizeアカウントへの緊急アクセスが付与されました",
+    "subject": "{{ owner }} のPryvantaアカウントへの緊急アクセスが付与されました",
     "heading": "緊急アクセスが付与されました",
     "greeting": "{{ name }} 様、",
-    "body": "<strong>{{ owner }}</strong> があなたをMonizeアカウントの緊急連絡先として指定していました。彼らは長期間サインインしていないため、アカウントを引き継ぐためのフルアクセスが付与されました。",
+    "body": "<strong>{{ owner }}</strong> があなたをPryvantaアカウントの緊急連絡先として指定していました。彼らは長期間サインインしていないため、アカウントを引き継ぐためのフルアクセスが付与されました。",
     "claimIntro": "アクセスを取得するには、以下のリンクをクリックして新しいパスワードを設定してください。アカウントホルダーとしてサインインされます。",
     "button": "緊急アクセスを取得する",
     "expiry": "このリンクは<strong>{{ expiry }}</strong>まで有効で、一度のみ使用できます。複数の連絡先がこのメールを受け取った場合、最初に取得した人がアカウントを引き継ぎます。"
   },
   "emergencyAccessGrantRevoked": {
-    "subject": "Monize: 不在中に緊急アクセスが付与されました",
+    "subject": "Pryvanta: 不在中に緊急アクセスが付与されました",
     "heading": "不在中に緊急アクセスが付与されました",
     "greeting": "{{ name }} 様、",
     "body1": "アカウントが非アクティブだったため、指定した緊急連絡先にアカウントを引き継ぐリンクが送信されました。あなたが再度サインインしたため、<strong>それらのリンクは無効化されました</strong>。セーフガードは再設定されました。",
@@ -182,39 +182,39 @@
     "button": "緊急アクセスを確認する"
   },
   "providerOutage": {
-    "subject": "Monize: {{ provider }} が応答していません",
+    "subject": "Pryvanta: {{ provider }} が応答していません",
     "heading": "市場データプロバイダーに接続できません",
     "greeting": "{{ name }} 様、",
-    "intro": "Monize は {{ since }} から（{{ duration }}）<strong>{{ provider }}</strong> に接続できていません。このプロバイダーへのリクエストは現在停止しており、間隔を広げながら再試行します。",
+    "intro": "Pryvanta は {{ since }} から（{{ duration }}）<strong>{{ provider }}</strong> に接続できていません。このプロバイダーへのリクエストは現在停止しており、間隔を広げながら再試行します。",
     "labelFailures": "失敗した試行回数",
     "labelLastError": "最後のエラー",
     "labelLastSuccess": "最後に成功した応答",
     "valueNever": "なし",
     "valueUnknown": "不明",
-    "impact": "このプロバイダーに依存する価格・チャート・指数比較は、復旧するまで欠落または古い値になる可能性があります。Monize に記録されたデータは失われていません。",
+    "impact": "このプロバイダーに依存する価格・チャート・指数比較は、復旧するまで欠落または古い値になる可能性があります。Pryvanta に記録されたデータは失われていません。",
     "whatToCheck": "プロバイダー側が稼働している場合は、このサーバーの外向き通信と DNS を確認してください。プロバイダーの名前を解決できない、または到達できないコンテナーは、まさにこの形で失敗します。",
     "throttleNote": "復旧時にもう 1 通メールが届きます。同じプロバイダーに関する通知は最大でも {{ hours }} 時間に 1 回しか送信しないため、不安定なプロバイダーで受信トレイが埋まることはありません。",
     "durationMinutes": "{{ minutes }} 分",
     "durationHoursMinutes": "{{ hours }} 時間 {{ minutes }} 分"
   },
   "providerRecovery": {
-    "subject": "Monize: {{ provider }} が再び応答しています",
+    "subject": "Pryvanta: {{ provider }} が再び応答しています",
     "heading": "市場データプロバイダーが復旧しました",
     "greeting": "{{ name }} 様、",
     "intro": "<strong>{{ provider }}</strong> は {{ restoredAt }} に再び応答しました。障害は {{ duration }} 続きました。",
     "backfill": "障害中に取得できなかった価格と指数の履歴は、次回の定期更新で補完されます。対応は不要です。"
   },
   "systemAlert": {
-    "subject": "Monize: {{ title }}",
+    "subject": "Pryvanta: {{ title }}",
     "heading": "システムアラート",
     "greeting": "{{ name }} 様、",
-    "intro": "Monize の環境で管理者の対応が必要な問題が発生しています。",
+    "intro": "Pryvanta の環境で管理者の対応が必要な問題が発生しています。",
     "footer": "このアラートはアプリの通知ベルにも表示されます。サーバーのレプリカ数にかかわらず、1 件の事象につき最大 1 回だけ発生します。"
   },
   "notificationImmediate": {
-    "subject": "新しい Monize の通知があります",
-    "eyebrow": "Monize の通知",
-    "button": "Monize で開く",
+    "subject": "新しい Pryvanta の通知があります",
+    "eyebrow": "Pryvanta の通知",
+    "button": "Pryvanta で開く",
     "footer": "この通知タイプで即時メールが有効になっているため送信されています。設定の通知で変更できます。"
   },
   "notificationCopy": {
@@ -275,7 +275,7 @@
       },
       "smtpFailure": {
         "title": "メール送信に失敗しています",
-        "message": "Monize はメールを送信できませんでした: {{ error }}。通知やリマインダーが配信されていません。"
+        "message": "Pryvanta はメールを送信できませんでした: {{ error }}。通知やリマインダーが配信されていません。"
       },
       "providerOutage": {
         "title": "{{ provider }} が応答していません",
@@ -319,9 +319,9 @@
       "expiringTitleToday": "{{ institution }}: 銀行へのアクセスは本日終了します",
       "expiringTitleOneDay": "{{ institution }}: 銀行へのアクセスは 1 日以内に終了します",
       "expiringTitleDays": "{{ institution }}: 銀行へのアクセスは {{ days }} 日以内に終了します",
-      "expiringMessage": "Monize が {{ institution }} を読み取るための同意は {{ date }} に終了します。同期を続けるには、Monize で接続を更新してください。",
+      "expiringMessage": "Pryvanta が {{ institution }} を読み取るための同意は {{ date }} に終了します。同期を続けるには、Pryvanta で接続を更新してください。",
       "expiredTitle": "{{ institution }}: 銀行へのアクセスは終了しました",
-      "expiredMessage": "Monize が {{ institution }} を読み取るための同意は終了しました。同期を再開するには、Monize で接続を更新してください。",
+      "expiredMessage": "Pryvanta が {{ institution }} を読み取るための同意は終了しました。同期を再開するには、Pryvanta で接続を更新してください。",
       "failedTitle": "{{ institution }}: 同期に失敗しました",
       "failedMessage": "{{ institution }} の毎日の同期が次の口座で失敗しました: {{ accounts }}。原因は銀行同期の設定で確認してください。",
       "failedCredentialsMessage": "銀行同期の認証情報がないか拒否されたため、{{ institution }} の毎日の同期を開始できませんでした。銀行同期の設定で認証情報を確認してください。",
@@ -402,11 +402,11 @@
     },
     "security": {
       "oauthTitle": "新しいアプリが接続されました: {{ clientName }}",
-      "oauthMessage": "アプリケーション {{ clientName }} に、お使いの Monize アカウントへのアクセスが付与されました。心当たりがない場合は、今すぐパスワードを変更してください。接続中のすべてのアプリケーションのアクセスが取り消されます。",
-      "oauthConnectedTitle": "Monize アカウントに新しいアプリが接続されました",
+      "oauthMessage": "アプリケーション {{ clientName }} に、お使いの Pryvanta アカウントへのアクセスが付与されました。心当たりがない場合は、今すぐパスワードを変更してください。接続中のすべてのアプリケーションのアクセスが取り消されます。",
+      "oauthConnectedTitle": "Pryvanta アカウントに新しいアプリが接続されました",
       "oauthConnectedMessage": "{{ clientName }} と名乗るアプリケーションにアクセスが付与されました。その認可は {{ destination }} に送られます。心当たりがない場合は、設定の「接続済みアプリ」で取り消してください。",
       "relayTitle": "新しい接続が AI チャットに応答しました",
-      "relayMessage": "これまで Monize の AI チャットに応答したことのない接続が、プロンプトを取得しました。このアシスタントを接続していない場合は、パスワードを変更してください。"
+      "relayMessage": "これまで Pryvanta の AI チャットに応答したことのない接続が、プロンプトを取得しました。このアシスタントを接続していない場合は、パスワードを変更してください。"
     },
     "payrollDeduction": {
       "resetTitle": "{{ category }}：来年の上限額を確認してください",
@@ -414,18 +414,18 @@
     },
     "shared": {
       "title": "共同支出",
-      "message": "共有グループが更新されました。Monizeを開いて確認してください。"
+      "message": "共有グループが更新されました。Pryvantaを開いて確認してください。"
     }
   },
   "backupOffsite": {
-    "copySubject": "Monize バックアップ {{ filename }}",
-    "copyHeading": "Monize のバックアップを添付しました",
-    "copyIntro": "これは {{ date }} 時点の Monize アカウントの自動{{ tier }}バックアップです。ファイルはこのメールに添付されています。",
-    "copyEncrypted": "添付ファイルは Monize のバックアップパスワードで暗号化されています。そのパスワードなしでは開けず、Monize が復元することもできません。パスワードはこのメールボックス以外の場所に保管してください。",
-    "copyRestore": "復元するには、Monize を開き、設定、バックアップと復元 に移動して、このファイルをアップロードし、バックアップパスワードを入力してください。",
+    "copySubject": "Pryvanta バックアップ {{ filename }}",
+    "copyHeading": "Pryvanta のバックアップを添付しました",
+    "copyIntro": "これは {{ date }} 時点の Pryvanta アカウントの自動{{ tier }}バックアップです。ファイルはこのメールに添付されています。",
+    "copyEncrypted": "添付ファイルは Pryvanta のバックアップパスワードで暗号化されています。そのパスワードなしでは開けず、Pryvanta が復元することもできません。パスワードはこのメールボックス以外の場所に保管してください。",
+    "copyRestore": "復元するには、Pryvanta を開き、設定、バックアップと復元 に移動して、このファイルをアップロードし、バックアップパスワードを入力してください。",
     "copyVerify": "上の SHA-256 は添付されたバイト列のものです。保管したコピーがこのメールで届いたものと同じかどうか、後から確認できます。",
-    "tooLargeSubject": "Monize バックアップ {{ filename }} はメールで送るには大きすぎました",
-    "tooLargeHeading": "Monize のバックアップはメール送信されませんでした",
+    "tooLargeSubject": "Pryvanta バックアップ {{ filename }} はメールで送るには大きすぎました",
+    "tooLargeHeading": "Pryvanta のバックアップはメール送信されませんでした",
     "tooLargeIntro": "本日のバックアップは {{ size }} で、このデプロイがメール送信するバックアップに許可している {{ limit }} を超えています（BACKUP_EMAIL_MAX_BYTES）。",
     "tooLargeNoBytes": "このメールには何も添付されておらず、ダウンロードリンクも提供されません。リンクにはストレージからバックアップを読み出せる認証情報が必要ですが、この機能はそれを保持していません。",
     "tooLargeUnaffected": "バックアップ自体は通常どおり書き込まれました。このサーバー上のコピーに影響はなく、S3 の保存先を有効にしている場合はそちらのコピーにも影響はありません。",

@@ -11,7 +11,7 @@
  * description of the relay.
  */
 export const RELAY_TURN_GUIDANCE = [
-  "You are answering a prompt from the Monize web chat. The chat shows the user a 'your assistant went quiet' message when it hears nothing from you for a few minutes, and your own thinking time is silent to it.",
+  "You are answering a prompt from the Pryvanta web chat. The chat shows the user a 'your assistant went quiet' message when it hears nothing from you for a few minutes, and your own thinking time is silent to it.",
   "- Send report_progress IMMEDIATELY, before reading attachments or planning, with a brief plan and a rough estimate. Then send one at least every minute or two.",
   "- Think briefly, then act. The relay sees only your tool calls, progress updates and final answer -- never your reasoning -- so a long silent think is indistinguishable from a dead agent, and the answer is dropped once the turn times out. Break analysis into small tool calls and narrate decisions instead of deliberating.",
   "- Make each update say what you just did, what is left and a rough estimate.",

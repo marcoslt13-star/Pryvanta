@@ -263,7 +263,7 @@
       "splitGuideName2": "bunga",
       "loanGuide": "Gunakan ini untuk debit bank yang membayar angsuran hipotek atau pinjaman sebagai satu jumlah. Di “Jika”, cocokkan debit berdasarkan akun, teks penerima, atau deskripsinya. Transaksi menjadi pemecahan: pokok ditransfer ke akun pinjaman dan bunga masuk ke kategori bunga, keduanya dihitung untuk angsuran yang dibayarnya. Tips: matikan posting otomatis pada pembayaran terjadwal pinjaman agar angsuran tidak dibayar dua kali, dan gunakan panel Uji sebelum menyimpan.",
       "loan": {
-        "help": "Debit yang cocok membayar angsuran pinjaman berikutnya yang jatuh tempo dekat tanggalnya. Monize menghitung pokok dan bunga untuk angsuran itu; Anda tidak pernah mengetikkan jumlah.",
+        "help": "Debit yang cocok membayar angsuran pinjaman berikutnya yang jatuh tempo dekat tanggalnya. Pryvanta menghitung pokok dan bunga untuk angsuran itu; Anda tidak pernah mengetikkan jumlah.",
         "account": "Akun pinjaman",
         "accountPlaceholder": "Pilih hipotek atau pinjaman...",
         "noLoans": "Anda tidak memiliki akun hipotek atau pinjaman terbuka untuk dilunasi.",

@@ -159,7 +159,7 @@
     },
     "smtpFailure": {
       "title": "이메일 발송이 실패하고 있음",
-      "message": "Monize가 이메일을 보내지 못했습니다: {error}. 알림과 미리 알림이 전달되지 않고 있습니다."
+      "message": "Pryvanta가 이메일을 보내지 못했습니다: {error}. 알림과 미리 알림이 전달되지 않고 있습니다."
     },
     "providerOutage": {
       "title": "{provider}가 응답하지 않음",
@@ -182,9 +182,9 @@
     "expiringTitleToday": "{institution}: 은행 접근이 오늘 종료됩니다",
     "expiringTitleOneDay": "{institution}: 은행 접근이 1일 이내에 종료됩니다",
     "expiringTitleDays": "{institution}: 은행 접근이 {days}일 이내에 종료됩니다",
-    "expiringMessage": "Monize가 {institution}을(를) 읽도록 한 동의가 {date}에 종료됩니다. 동기화를 계속하려면 Monize에서 연결을 갱신하세요.",
+    "expiringMessage": "Pryvanta가 {institution}을(를) 읽도록 한 동의가 {date}에 종료됩니다. 동기화를 계속하려면 Pryvanta에서 연결을 갱신하세요.",
     "expiredTitle": "{institution}: 은행 접근이 종료되었습니다",
-    "expiredMessage": "Monize가 {institution}을(를) 읽도록 한 동의가 종료되었습니다. 동기화를 다시 시작하려면 Monize에서 연결을 갱신하세요.",
+    "expiredMessage": "Pryvanta가 {institution}을(를) 읽도록 한 동의가 종료되었습니다. 동기화를 다시 시작하려면 Pryvanta에서 연결을 갱신하세요.",
     "failedTitle": "{institution}: 동기화 실패",
     "failedMessage": "{institution}의 일일 동기화가 다음 계정에서 실패했습니다: {accounts}. 이유는 은행 동기화 설정에서 확인하세요.",
     "failedCredentialsMessage": "은행 동기화 자격 증명이 없거나 거부되어 {institution}의 일일 동기화를 시작할 수 없었습니다. 은행 동기화 설정에서 자격 증명을 확인하세요.",
@@ -214,11 +214,11 @@
   },
   "security": {
     "oauthTitle": "새 앱이 연결되었습니다: {clientName}",
-    "oauthMessage": "애플리케이션 {clientName}에 Monize 계정 접근 권한이 방금 부여되었습니다. 본인이 아니라면 지금 비밀번호를 변경하세요. 연결된 모든 애플리케이션의 접근 권한이 취소됩니다.",
-    "oauthConnectedTitle": "Monize 계정에 새 앱이 연결되었습니다",
+    "oauthMessage": "애플리케이션 {clientName}에 Pryvanta 계정 접근 권한이 방금 부여되었습니다. 본인이 아니라면 지금 비밀번호를 변경하세요. 연결된 모든 애플리케이션의 접근 권한이 취소됩니다.",
+    "oauthConnectedTitle": "Pryvanta 계정에 새 앱이 연결되었습니다",
     "oauthConnectedMessage": "스스로를 {clientName}(이)라고 부르는 애플리케이션에 접근 권한이 부여되었으며, 해당 권한 부여 정보는 {destination}(으)로 전송됩니다. 본인이 아니라면 설정의 “연결된 앱”에서 취소하세요.",
     "relayTitle": "새 연결이 AI 채팅에 응답했습니다",
-    "relayMessage": "이전에 Monize AI 채팅에 응답한 적 없는 연결이 방금 프롬프트를 가져갔습니다. 이 어시스턴트를 연결하지 않았다면 비밀번호를 변경하세요."
+    "relayMessage": "이전에 Pryvanta AI 채팅에 응답한 적 없는 연결이 방금 프롬프트를 가져갔습니다. 이 어시스턴트를 연결하지 않았다면 비밀번호를 변경하세요."
   },
   "payrollDeduction": {
     "resetTitle": "{category}: 내년 상한액을 확인하세요",
@@ -226,68 +226,68 @@
   },
   "shared": {
     "title": "공동 지출",
-    "message": "공유 그룹에 변경 사항이 있습니다. Monize를 열어 확인하세요."
+    "message": "공유 그룹에 변경 사항이 있습니다. Pryvanta를 열어 확인하세요."
   },
   "native": {
     "payments": {
       "title": "결제 알림",
-      "body": "청구서 또는 예약된 결제에 확인이 필요합니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "청구서 또는 예약된 결제에 확인이 필요합니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "budgets": {
       "title": "예산 경고",
-      "body": "예산 중 하나에 확인이 필요합니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "예산 중 하나에 확인이 필요합니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "system": {
       "title": "시스템 알림",
-      "body": "Monize에서 시스템 알림이 있습니다. 자세한 내용은 앱을 열어 확인하세요."
+      "body": "Pryvanta에서 시스템 알림이 있습니다. 자세한 내용은 앱을 열어 확인하세요."
     },
     "balances": {
       "title": "잔액 경고",
-      "body": "계좌 잔액이 설정한 기준값을 넘었습니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "계좌 잔액이 설정한 기준값을 넘었습니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "investments": {
       "title": "투자 변동",
-      "body": "오늘 투자 자산에 변동이 있었습니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "오늘 투자 자산에 변동이 있었습니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "strategies": {
       "title": "전략 신호",
-      "body": "전략 중 하나의 추천이 변경되었습니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "전략 중 하나의 추천이 변경되었습니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "bank_sync": {
       "title": "은행 연결",
-      "body": "은행 연결에 확인이 필요합니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "은행 연결에 확인이 필요합니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "bank_sync_activity": {
       "title": "은행 동기화",
-      "body": "은행 동기화에 새로운 소식이 있습니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "은행 동기화에 새로운 소식이 있습니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "email_receipts": {
       "title": "이메일 영수증에 주의가 필요합니다",
-      "body": "수신함의 일부 이메일에는 프로필이 필요하거나 수정이 필요합니다. 자세한 내용은 Monize를 열어주세요."
+      "body": "수신함의 일부 이메일에는 프로필이 필요하거나 수정이 필요합니다. 자세한 내용은 Pryvanta를 열어주세요."
     },
     "bonds": {
       "title": "채권 알림",
-      "body": "보유 중인 채권에 새로운 소식이 있습니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "보유 중인 채권에 새로운 소식이 있습니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "ai_review": {
       "title": "AI 검토 제안",
-      "body": "일부 AI 검토 제안이 회원님의 결정을 기다리고 있습니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "일부 AI 검토 제안이 회원님의 결정을 기다리고 있습니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "warranties": {
       "title": "보증 알림",
-      "body": "보증 중 하나가 곧 만료됩니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "보증 중 하나가 곧 만료됩니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "shared_expenses": {
       "title": "공동 지출",
-      "body": "공유 그룹에 변경 사항이 있습니다. Monize를 열어 확인하세요."
+      "body": "공유 그룹에 변경 사항이 있습니다. Pryvanta를 열어 확인하세요."
     },
     "security": {
       "title": "보안 알림",
-      "body": "Monize 계정에 접근할 수 있는 대상이 변경되었습니다. 자세한 내용은 Monize를 열어 확인하세요."
+      "body": "Pryvanta 계정에 접근할 수 있는 대상이 변경되었습니다. 자세한 내용은 Pryvanta를 열어 확인하세요."
     },
     "fallback": {
-      "title": "Monize",
-      "body": "Monize에 새 알림이 있습니다."
+      "title": "Pryvanta",
+      "body": "Pryvanta에 새 알림이 있습니다."
     }
   }
 }

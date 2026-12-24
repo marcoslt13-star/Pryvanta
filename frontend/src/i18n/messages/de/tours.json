@@ -38,7 +38,7 @@
     "description": "Gehen Sie die Funktionen der App Schritt für Schritt durch.",
     "backLink": "Zurück zu den Einstellungen",
     "pageTitle": "Geführte Touren",
-    "pageSubtitle": "Alle Rundgänge, die Monize bietet, an einem Ort. Starten Sie jederzeit einen — eine Tour lässt sich mit Escape verlassen und von hier aus wieder aufnehmen.",
+    "pageSubtitle": "Alle Rundgänge, die Pryvanta bietet, an einem Ort. Starten Sie jederzeit einen — eine Tour lässt sich mit Escape verlassen und von hier aus wieder aufnehmen.",
     "meta": "{steps} · {status}",
     "metaWithRelease": "{steps} · {release} · {status}",
     "stepCount": "{count, plural, one {# Schritt} other {# Schritte}}",
@@ -61,10 +61,10 @@
   },
   "intro": {
     "basics": {
-      "title": "Einführung in Monize",
+      "title": "Einführung in Pryvanta",
       "steps": {
         "welcome": {
-          "title": "Willkommen bei Monize",
+          "title": "Willkommen bei Pryvanta",
           "body": "Diese kurze Tour zeigt Ihnen die wichtigsten Bereiche der App. Sie können jederzeit über **Escape** oder **Tour beenden** aussteigen."
         },
         "dashboard": {
@@ -105,7 +105,7 @@
         },
         "currencyField": {
           "title": "Betrag und Währung",
-          "body": "Hier geben Sie den Betrag der Buchung ein. In einer anderen Währung bezahlt? Legen Sie neben dem Betrag die Währung fest und geben Sie ihn wie belastet ein — Monize rechnet ihn für Sie in die Kontowährung um."
+          "body": "Hier geben Sie den Betrag der Buchung ein. In einer anderen Währung bezahlt? Legen Sie neben dem Betrag die Währung fest und geben Sie ihn wie belastet ein — Pryvanta rechnet ihn für Sie in die Kontowährung um."
         },
         "closeForm": {
           "title": "Schließen Sie das Formular, um fortzufahren",
@@ -134,22 +134,22 @@
       }
     },
     "gettingTheMost": {
-      "title": "Mehr aus Monize herausholen",
+      "title": "Mehr aus Pryvanta herausholen",
       "steps": {
         "welcome": {
-          "title": "Mehr aus Monize herausholen",
+          "title": "Mehr aus Pryvanta herausholen",
           "body": "Diese Tour führt Sie zu Funktionen und Tastenkürzeln, die man leicht übersieht, die aber viel Zeit sparen, und Sie können jede davon ausprobieren. Nichts, was Sie eingeben, wird gespeichert, es sei denn, Sie speichern es selbst. Wo ein Tipp mehr zu bieten hat, öffnet ein Link die zugehörige Anleitung oder eine eigene Tour. Wenn Sie einem Link folgen, endet diese Tour, und Sie können sie unter **Einstellungen > Geführte Touren** erneut starten."
         },
         "payeeLookup": {
           "title": "Angaben zu Zahlungsempfängern automatisch ergänzen",
-          "body": "Die **Zahlungsempfänger-Suche** findet Website, Adresse und Telefonnummer eines Zahlungsempfängers, damit Sie diese nicht eintippen müssen. Hier schalten Sie sie ein: Wählen Sie unter Google Places **Einrichten**, geben Sie Ihren eigenen Google Places API-Schlüssel ein und aktivieren Sie **Google Places für die Zahlungsempfänger-Suche verwenden**. Die kostenlose Stufe von Google erlaubt **1.000 Abfragen pro Monat**, und Monize stoppt standardmäßig an dieser Grenze. So bleiben Sie im kostenlosen Rahmen. Auch ein KI-Anbieter kann Abfragen beantworten und dabei zusätzlich eine E-Mail-Adresse finden.",
+          "body": "Die **Zahlungsempfänger-Suche** findet Website, Adresse und Telefonnummer eines Zahlungsempfängers, damit Sie diese nicht eintippen müssen. Hier schalten Sie sie ein: Wählen Sie unter Google Places **Einrichten**, geben Sie Ihren eigenen Google Places API-Schlüssel ein und aktivieren Sie **Google Places für die Zahlungsempfänger-Suche verwenden**. Die kostenlose Stufe von Google erlaubt **1.000 Abfragen pro Monat**, und Pryvanta stoppt standardmäßig an dieser Grenze. So bleiben Sie im kostenlosen Rahmen. Auch ein KI-Anbieter kann Abfragen beantworten und dabei zusätzlich eine E-Mail-Adresse finden.",
           "links": {
             "setup": "Google Places einrichten"
           }
         },
         "emailReceipts": {
           "title": "Belege liefern die Details",
-          "body": "Das ist **E-Mail-Belege**. Sobald Sie ein Postfach verbinden, liest Monize Ihre Bestellbestätigungen, ordnet jede E-Mail der Buchung zu, mit der bezahlt wurde, und schlägt die einzelnen Positionen vor, jede mit einer Kategorie. Der Tab **Lieferungen** nutzt dieselben E-Mails, um zu verfolgen, was noch unterwegs ist. Öffnen Sie die Tabs, um sich umzusehen.",
+          "body": "Das ist **E-Mail-Belege**. Sobald Sie ein Postfach verbinden, liest Pryvanta Ihre Bestellbestätigungen, ordnet jede E-Mail der Buchung zu, mit der bezahlt wurde, und schlägt die einzelnen Positionen vor, jede mit einer Kategorie. Der Tab **Lieferungen** nutzt dieselben E-Mails, um zu verfolgen, was noch unterwegs ist. Öffnen Sie die Tabs, um sich umzusehen.",
           "links": {
             "receiptsTour": "Tour „Belege aus E-Mails“ starten",
             "deliveriesTour": "Tour „Paketlieferungen“ starten"
@@ -278,7 +278,7 @@
           },
           "fxFeePercent": {
             "title": "Umrechnungsgebühr festlegen",
-            "body": "Geben Sie hier die Fremdwährungsgebühr des Kontos als Prozentsatz ein — etwa 2,5. Monize rechnet sie in den umgerechneten Betrag jeder Fremdwährungsbuchung ein, sodass die Gebühr automatisch erfasst wird."
+            "body": "Geben Sie hier die Fremdwährungsgebühr des Kontos als Prozentsatz ein — etwa 2,5. Pryvanta rechnet sie in den umgerechneten Betrag jeder Fremdwährungsbuchung ein, sodass die Gebühr automatisch erfasst wird."
           },
           "closeAccountForm": {
             "title": "Speichern und schließen",
@@ -302,7 +302,7 @@
           },
           "enterAmount": {
             "title": "Geben Sie den belasteten Betrag ein",
-            "body": "Tippen Sie den Gesamtbetrag genau so ein, wie er auf Ihrer Abrechnung steht. Monize ruft den **Wechselkurs** für das Datum der Buchung ab, zeigt daneben den umgerechneten Gesamtbetrag und rechnet die **Fremdwährungsgebühr** ein, die Sie für das Konto festgelegt haben — die Bildunterschrift darunter führt beides auf. Hat Ihre Bank anders gerundet? Passen Sie den Kurs oder den umgerechneten Betrag centgenau an."
+            "body": "Tippen Sie den Gesamtbetrag genau so ein, wie er auf Ihrer Abrechnung steht. Pryvanta ruft den **Wechselkurs** für das Datum der Buchung ab, zeigt daneben den umgerechneten Gesamtbetrag und rechnet die **Fremdwährungsgebühr** ein, die Sie für das Konto festgelegt haben — die Bildunterschrift darunter führt beides auf. Hat Ihre Bank anders gerundet? Passen Sie den Kurs oder den umgerechneten Betrag centgenau an."
           },
           "closeTransactionForm": {
             "title": "Formular schließen",
@@ -323,7 +323,7 @@
             "fallbackBody": "Der Bericht **Fremdwährungsgebühren** fasst Fremdwährungseinkäufe über alle Konten und Währungen hinweg zusammen. Gerade ist er nicht zu sehen — eine Suche oder ein Kategoriefilter kann ihn ausblenden — Sie finden ihn unter **Berichte**."
           },
           "finish": {
-            "title": "Das war Fremdwährung in Monize",
+            "title": "Das war Fremdwährung in Pryvanta",
             "body": "Einmal eine Gebühr festlegen, Einkäufe wie belastet erfassen — und die Gebühren führen sich von selbst. Sie können diese Tour jederzeit im Bereich **Geführte Touren** in den **Einstellungen** wiederholen."
           }
         }
@@ -352,7 +352,7 @@
         "steps": {
           "welcome": {
             "title": "Jedes Wertpapier auf einer Seite",
-            "body": "Wertpapiere waren früher drei getrennte Dialoge. Jetzt hat jedes eine eigene Seite, die alles zusammenführt: was du hältst, wie es sich entwickelt hat und alles, was Monize darüber weiß. Hier die Kurzfassung."
+            "body": "Wertpapiere waren früher drei getrennte Dialoge. Jetzt hat jedes eine eigene Seite, die alles zusammenführt: was du hältst, wie es sich entwickelt hat und alles, was Pryvanta darüber weiß. Hier die Kurzfassung."
           },
           "openDetail": {
             "title": "Ein Wertpapier öffnen",
@@ -369,7 +369,7 @@
           },
           "keyInfo": {
             "title": "Was das Instrument ist",
-            "body": "Neben dem Diagramm: Wertpapierart, Börse, Währung, der Kursanbieter, den Monize nutzt, und der letzte erfasste Kurs. Darunter zeigt die Karte **Aufteilung**, woraus ein Fonds besteht — wechsle zwischen Sektor-, Länder- und Anlageklassenaufteilung."
+            "body": "Neben dem Diagramm: Wertpapierart, Börse, Währung, der Kursanbieter, den Pryvanta nutzt, und der letzte erfasste Kurs. Darunter zeigt die Karte **Aufteilung**, woraus ein Fonds besteht — wechsle zwischen Sektor-, Länder- und Anlageklassenaufteilung."
           },
           "tabs": {
             "title": "Die Details darunter",
@@ -390,7 +390,7 @@
           },
           "findReport": {
             "title": "GEM unter Berichte finden",
-            "body": "Öffnen Sie hier den Bericht **GEM-Strategie**. Er liegt in der Kategorie **Investitionen**. Der Bericht steht auch dann zur Verfügung, wenn Sie noch keine Anlageinstrumente oder Depotbestände in Monize erfasst haben.",
+            "body": "Öffnen Sie hier den Bericht **GEM-Strategie**. Er liegt in der Kategorie **Investitionen**. Der Bericht steht auch dann zur Verfügung, wenn Sie noch keine Anlageinstrumente oder Depotbestände in Pryvanta erfasst haben.",
             "fallbackBody": "Die Berichtskarte ist gerade nicht sichtbar, meist wegen eines Filters. Wählen Sie **Weiter**, dann öffnet die Tour den GEM-Bericht direkt. Später finden Sie ihn unter **Berichte** in der Kategorie **Investitionen**."
           },
           "page": {
@@ -403,7 +403,7 @@
           },
           "action": {
             "title": "Ein Hinweis, keine automatische Order",
-            "body": "Das Diagramm vergleicht die zugewiesenen Instrumente. **Was soll ich tun?** übersetzt das Signal in einen möglichen Verkauf mit anschließendem Kauf und schätzt Steuer und Gebühr, sofern genügend Daten vorliegen. Monize sendet niemals eine Order an Ihre Bank oder Ihren Broker. Nachdem Sie über Ihren Broker tatsächlich gehandelt haben, erfassen Sie die Buchungen in Monize; **Als ausgeführt markieren** dient danach nur als Notiz, dass Sie das Signal umgesetzt haben."
+            "body": "Das Diagramm vergleicht die zugewiesenen Instrumente. **Was soll ich tun?** übersetzt das Signal in einen möglichen Verkauf mit anschließendem Kauf und schätzt Steuer und Gebühr, sofern genügend Daten vorliegen. Pryvanta sendet niemals eine Order an Ihre Bank oder Ihren Broker. Nachdem Sie über Ihren Broker tatsächlich gehandelt haben, erfassen Sie die Buchungen in Pryvanta; **Als ausgeführt markieren** dient danach nur als Notiz, dass Sie das Signal umgesetzt haben."
           },
           "reasoning": {
             "title": "Warum hat GEM das gewählt?",
@@ -427,7 +427,7 @@
           },
           "addInstruments": {
             "title": "Noch keine Instrumente? Hier anfangen",
-            "body": "GEM braucht in jeder Rolle ein Instrument, um überhaupt entscheiden zu können. Ist eine Rolle leer, bietet die Karte **Rollen und Instrumente** eine Abkürzung, die beispielhafte ETFs anlegt. Wählen Sie zuerst unter **Hinzuzufügende Notierungen** die Region, an der Ihr Broker tatsächlich handeln kann: **Amerika** oder **Europa (UCITS)**. Die Schaltfläche legt die Instrumenten-Einträge sofort in Monize an, noch bevor Sie die GEM-Konfiguration speichern; gekauft wird dabei nichts. Es werden nur leere Rollen gefüllt, und ein passendes Instrument aus Ihrer Liste kann wiederverwendet werden. Prüfen Sie jedes Kürzel, jede Börse und jede Währung. Diese Beispiele sind keine Empfehlung. Fehlt die Abkürzung, sind Ihre Rollen bereits gefüllt und Sie können sie unten durchsehen.",
+            "body": "GEM braucht in jeder Rolle ein Instrument, um überhaupt entscheiden zu können. Ist eine Rolle leer, bietet die Karte **Rollen und Instrumente** eine Abkürzung, die beispielhafte ETFs anlegt. Wählen Sie zuerst unter **Hinzuzufügende Notierungen** die Region, an der Ihr Broker tatsächlich handeln kann: **Amerika** oder **Europa (UCITS)**. Die Schaltfläche legt die Instrumenten-Einträge sofort in Pryvanta an, noch bevor Sie die GEM-Konfiguration speichern; gekauft wird dabei nichts. Es werden nur leere Rollen gefüllt, und ein passendes Instrument aus Ihrer Liste kann wiederverwendet werden. Prüfen Sie jedes Kürzel, jede Börse und jede Währung. Diese Beispiele sind keine Empfehlung. Fehlt die Abkürzung, sind Ihre Rollen bereits gefüllt und Sie können sie unten durchsehen.",
             "fallbackBody": "Das Einstellungsformular wurde nicht geladen, daher kann die Tour nicht auf die Rollenkarte zeigen. Es wurde keine Einstellung geändert. Nutzen Sie die Wiederholen-Option auf der Seite, oder starten Sie die Tour später über **Geführte Touren** in den **Einstellungen**."
           },
           "roles": {
@@ -436,11 +436,11 @@
           },
           "save": {
             "title": "Vor dem Speichern prüfen",
-            "body": "Prüfen Sie die Kontenliste, jede Notierung und die Währungen, dann **Konfiguration speichern**, um das Szenario abzulegen und den Bericht aus der verfügbaren Kurshistorie neu zu berechnen. Erst das Speichern gibt den nächsten Schritten etwas zu zeigen. Eine Order wird dadurch weiterhin nicht erteilt, und Sie müssen nicht speichern, um diese Tour zu beenden. Fehlen Kurse oder sind sie zu alt, zeigt Monize an, dass das Signal nicht verfügbar ist, statt zu raten."
+            "body": "Prüfen Sie die Kontenliste, jede Notierung und die Währungen, dann **Konfiguration speichern**, um das Szenario abzulegen und den Bericht aus der verfügbaren Kurshistorie neu zu berechnen. Erst das Speichern gibt den nächsten Schritten etwas zu zeigen. Eine Order wird dadurch weiterhin nicht erteilt, und Sie müssen nicht speichern, um diese Tour zu beenden. Fehlen Kurse oder sind sie zu alt, zeigt Pryvanta an, dass das Signal nicht verfügbar ist, statt zu raten."
           },
           "finish": {
             "title": "Kommen Sie zur nächsten Auswertung wieder",
-            "body": "GEM trifft eine Entscheidung pro Zeitraum, und das Datum der nächsten steht oben im Bericht. Bis dahin ist nichts zu tun. Wenn sie ansteht, prüfen Sie, ob sich das Signal geändert hat; wenn ja, handeln Sie über Ihren Broker und erfassen Sie die Buchungen in Monize, damit der Portfoliovergleich weiter aufgeht. Diese Tour können Sie jederzeit über **Geführte Touren** in den **Einstellungen** erneut starten."
+            "body": "GEM trifft eine Entscheidung pro Zeitraum, und das Datum der nächsten steht oben im Bericht. Bis dahin ist nichts zu tun. Wenn sie ansteht, prüfen Sie, ob sich das Signal geändert hat; wenn ja, handeln Sie über Ihren Broker und erfassen Sie die Buchungen in Pryvanta, damit der Portfoliovergleich weiter aufgeht. Diese Tour können Sie jederzeit über **Geführte Touren** in den **Einstellungen** erneut starten."
           }
         }
       }
@@ -450,12 +450,12 @@
         "title": "Benachrichtigungen",
         "steps": {
           "welcome": {
-            "title": "Monize kann Ihnen jetzt Bescheid geben",
+            "title": "Pryvanta kann Ihnen jetzt Bescheid geben",
             "body": "Eine fällige Rechnung, ein überschrittenes Budget, ein Kontostand, der eine von Ihnen gesetzte Grenze kreuzt, eine fehlgeschlagene Sicherung. Diese Führung zeigt, wo das ankommt und wie Sie festlegen, was Sie per E-Mail oder auf dem Handy erreicht."
           },
           "bell": {
             "title": "Die Glocke ist das Original",
-            "body": "Jede Benachrichtigung, die Monize auslöst, wird hier festgehalten — unabhängig davon, was Sie sonst ein- oder ausschalten. E-Mail und Push sind Kopien, die weitergeschickt werden; diese Liste ist das Original, und die Zahl an der Glocke zählt, was Sie noch nicht gelesen haben."
+            "body": "Jede Benachrichtigung, die Pryvanta auslöst, wird hier festgehalten — unabhängig davon, was Sie sonst ein- oder ausschalten. E-Mail und Push sind Kopien, die weitergeschickt werden; diese Liste ist das Original, und die Zahl an der Glocke zählt, was Sie noch nicht gelesen haben."
           },
           "panel": {
             "title": "Was eine Benachrichtigung mitbringt",
@@ -475,7 +475,7 @@
           },
           "push": {
             "title": "Ihre Geräte",
-            "body": "Melden Sie hier einen Browser an, dann erreicht Monize ihn auch bei geschlossener App. Monize signiert seine Nachrichten selbst, es steht also kein Google- oder Apple-Konto dazwischen. Jedes Gerät lässt sich einzeln testen und entfernen, und ein Gerät, das nicht mehr erreichbar ist, nennt den Grund. Auf dem iPhone funktioniert das, sobald Monize zum Home-Bildschirm hinzugefügt wurde; hat Ihre Administration Push für diese Instanz nicht freigeschaltet, steht das hier stattdessen."
+            "body": "Melden Sie hier einen Browser an, dann erreicht Pryvanta ihn auch bei geschlossener App. Pryvanta signiert seine Nachrichten selbst, es steht also kein Google- oder Apple-Konto dazwischen. Jedes Gerät lässt sich einzeln testen und entfernen, und ein Gerät, das nicht mehr erreichbar ist, nennt den Grund. Auf dem iPhone funktioniert das, sobald Pryvanta zum Home-Bildschirm hinzugefügt wurde; hat Ihre Administration Push für diese Instanz nicht freigeschaltet, steht das hier stattdessen."
           },
           "portfolio": {
             "title": "Wertentwicklung der Anlagen",
@@ -604,7 +604,7 @@
           },
           "reminders": {
             "title": "Erinnerungen vor Ablauf des Schutzes",
-            "body": "Monize erinnert Sie 30 Tage und 7 Tage vor Ablauf einer Garantie sowie am Ablauftag selbst. Die Erinnerungen erscheinen hier, und Sie können eine zurückstellen oder die Garantie direkt daraus öffnen. Wie sie Sie erreichen, legen Sie in den **Einstellungen** unter **Benachrichtigungen** bei **Garantie-Erinnerungen** fest."
+            "body": "Pryvanta erinnert Sie 30 Tage und 7 Tage vor Ablauf einer Garantie sowie am Ablauftag selbst. Die Erinnerungen erscheinen hier, und Sie können eine zurückstellen oder die Garantie direkt daraus öffnen. Wie sie Sie erreichen, legen Sie in den **Einstellungen** unter **Benachrichtigungen** bei **Garantie-Erinnerungen** fest."
           }
         }
       },
@@ -613,7 +613,7 @@
         "steps": {
           "welcome": {
             "title": "Abzüge bei ihrem Jahreshöchstbetrag stoppen",
-            "body": "Manche Abzüge vom Gehalt, etwa für die Rente oder die Arbeitslosenversicherung, enden, sobald der Jahreshöchstbetrag erreicht ist, und beginnen im nächsten Jahr neu. Eine Lohnabzugsregel teilt Monize diesen Höchstbetrag mit, damit die Gehaltsbuchung den Abzug nicht mehr einbehält, sobald er erreicht ist. **Bevor Sie beginnen, brauchen Sie eine geplante Gehaltsbuchung:** Ihr Gehalt als geplante Einzahlung, mit den Abzügen als eigenen Zeilen."
+            "body": "Manche Abzüge vom Gehalt, etwa für die Rente oder die Arbeitslosenversicherung, enden, sobald der Jahreshöchstbetrag erreicht ist, und beginnen im nächsten Jahr neu. Eine Lohnabzugsregel teilt Pryvanta diesen Höchstbetrag mit, damit die Gehaltsbuchung den Abzug nicht mehr einbehält, sobald er erreicht ist. **Bevor Sie beginnen, brauchen Sie eine geplante Gehaltsbuchung:** Ihr Gehalt als geplante Einzahlung, mit den Abzügen als eigenen Zeilen."
           },
           "payrollBill": {
             "title": "Zuerst Ihr Gehalt einrichten",
@@ -645,7 +645,7 @@
           },
           "reminders": {
             "title": "Eine Erinnerung vor jeder Rücksetzung",
-            "body": "Zwei Monate bevor eine Regel zurückgesetzt wird, bittet Monize Sie hier, den Höchstbetrag für das nächste Jahr zu bestätigen. Tun Sie nichts, behält die Regel ihren Höchstbetrag und wird an ihrem Datum zurückgesetzt. Wie die Erinnerungen Sie erreichen, legen Sie in den **Einstellungen** unter **Benachrichtigungen** bei **Rechnungen und Geplantes** fest."
+            "body": "Zwei Monate bevor eine Regel zurückgesetzt wird, bittet Pryvanta Sie hier, den Höchstbetrag für das nächste Jahr zu bestätigen. Tun Sie nichts, behält die Regel ihren Höchstbetrag und wird an ihrem Datum zurückgesetzt. Wie die Erinnerungen Sie erreichen, legen Sie in den **Einstellungen** unter **Benachrichtigungen** bei **Rechnungen und Geplantes** fest."
           }
         }
       },
@@ -662,7 +662,7 @@
           },
           "newGroup": {
             "title": "Mit der Gruppe beginnen",
-            "body": "Unter **Neue Gruppe** legst du den Reisenamen, die Personen und die Abrechnungswährung fest. Die Personen brauchen kein Monize-Konto. An jedem Einkauf können andere Mitglieder beteiligt sein."
+            "body": "Unter **Neue Gruppe** legst du den Reisenamen, die Personen und die Abrechnungswährung fest. Die Personen brauchen kein Pryvanta-Konto. An jedem Einkauf können andere Mitglieder beteiligt sein."
           },
           "chooseGroup": {
             "title": "Eine Gruppe erkunden",
@@ -718,7 +718,7 @@
         "steps": {
           "welcome": {
             "title": "Die Anleitung, direkt neben Ihrer Arbeit",
-            "body": "Die Monize-Anleitung öffnet sich jetzt in der App, neben der Seite, auf der Sie sind, mit Screenshots in Ihrem Design. Sie gehört zu Ihrer Monize-Installation und funktioniert deshalb auch offline. Diese Tour zeigt, wo Sie sie finden."
+            "body": "Die Pryvanta-Anleitung öffnet sich jetzt in der App, neben der Seite, auf der Sie sind, mit Screenshots in Ihrem Design. Sie gehört zu Ihrer Pryvanta-Installation und funktioniert deshalb auch offline. Diese Tour zeigt, wo Sie sie finden."
           },
           "pageHelp": {
             "title": "Hilfe zu dieser Seite öffnen",
@@ -782,11 +782,11 @@
         "steps": {
           "welcome": {
             "title": "Steuerberichte, ganz nach Ihren Vorstellungen",
-            "body": "Legen Sie in Monize fest, welche Kategorien in Ihre Steuererklärung gehören, auf welches Formular und welche Zeile sie jeweils kommen und welche Konten steuerbegünstigt sind. Der Bericht **Steuerübersicht** fasst alles für Ihr Steuerjahr zusammen. Diese Tour zeigt, wo sich jede Einstellung befindet."
+            "body": "Legen Sie in Pryvanta fest, welche Kategorien in Ihre Steuererklärung gehören, auf welches Formular und welche Zeile sie jeweils kommen und welche Konten steuerbegünstigt sind. Der Bericht **Steuerübersicht** fasst alles für Ihr Steuerjahr zusammen. Diese Tour zeigt, wo sich jede Einstellung befindet."
           },
           "taxFormsCard": {
             "title": "Steuerformulare & Zeilen",
-            "body": "Unter **Tools**, **Steuern** enthält diese Karte die Steuerformulare, für die Sie Angaben machen. Monize liefert keine eigenen Formulare mit, daher fügen Sie die hinzu, die Sie einreichen."
+            "body": "Unter **Tools**, **Steuern** enthält diese Karte die Steuerformulare, für die Sie Angaben machen. Pryvanta liefert keine eigenen Formulare mit, daher fügen Sie die hinzu, die Sie einreichen."
           },
           "formsAndLines": {
             "title": "Formulare und ihre Zeilen",
@@ -845,7 +845,7 @@
         "steps": {
           "welcome": {
             "title": "Altersvorsorge-Einzahlungen im Blick",
-            "body": "Ein RRSP, ein TFSA oder ein 401(k) begrenzt, was Sie jedes Jahr einzahlen können, oft mit einer Frist nach dem Jahresende. Ein Altersvorsorgeplan in Monize liest die Buchungen, die Sie ohnehin erfassen, und zeigt, wie viel eingezahlt wurde und wie viel Spielraum bleibt. Diese Tour zeigt, wie Sie einen einrichten."
+            "body": "Ein RRSP, ein TFSA oder ein 401(k) begrenzt, was Sie jedes Jahr einzahlen können, oft mit einer Frist nach dem Jahresende. Ein Altersvorsorgeplan in Pryvanta liest die Buchungen, die Sie ohnehin erfassen, und zeigt, wie viel eingezahlt wurde und wie viel Spielraum bleibt. Diese Tour zeigt, wie Sie einen einrichten."
           },
           "retirementCard": {
             "title": "Altersvorsorgekonten",
@@ -894,7 +894,7 @@
         "steps": {
           "welcome": {
             "title": "Pakete verfolgen",
-            "body": "Monize kann zeigen, wo Ihre Einkäufe gerade sind. Es liest die Versand-E-Mails in Ihrem Postfach unter **E-Mail-Belege**, etwa „Ihre Bestellung wurde versandt“ oder „zugestellt“, ordnet jede dem Kauf zu, zu dem sie gehört, und verfolgt das Paket bis zu Ihrer Tür. Eine Lieferung bewegt nie Geld und ändert die Buchung nicht. Diese Tour zeigt, wo alles zu finden ist."
+            "body": "Pryvanta kann zeigen, wo Ihre Einkäufe gerade sind. Es liest die Versand-E-Mails in Ihrem Postfach unter **E-Mail-Belege**, etwa „Ihre Bestellung wurde versandt“ oder „zugestellt“, ordnet jede dem Kauf zu, zu dem sie gehört, und verfolgt das Paket bis zu Ihrer Tür. Eine Lieferung bewegt nie Geld und ändert die Buchung nicht. Diese Tour zeigt, wo alles zu finden ist."
           },
           "dashboardWidget": {
             "title": "Lieferungen auf dem Dashboard",
@@ -902,12 +902,12 @@
           },
           "tab": {
             "title": "Der Tab Lieferungen",
-            "body": "Jedes verfolgte Paket steht im Tab **Lieferungen** unter **Tools**, **E-Mail-Belege**. Monize findet den Kauf zu einer E-Mail über eine bereits bekannte Sendungsnummer, über den mit der Buchung verknüpften Beleg, über die Bestellnummer in der **Ref.-Nr.** der Buchung oder über die Website des Shops beim Zahlungsempfänger."
+            "body": "Jedes verfolgte Paket steht im Tab **Lieferungen** unter **Tools**, **E-Mail-Belege**. Pryvanta findet den Kauf zu einer E-Mail über eine bereits bekannte Sendungsnummer, über den mit der Buchung verknüpften Beleg, über die Bestellnummer in der **Ref.-Nr.** der Buchung oder über die Website des Shops beim Zahlungsempfänger."
           },
           "summary": {
             "title": "Wo Ihre Pakete sind",
             "body": "Die Kacheln zählen die Pakete, die auf den Versand warten, unterwegs sind, in der Zustellung sind oder in den letzten 30 Tagen zugestellt wurden. **Erfordert Aufmerksamkeit** zählt die Pakete ohne neue Nachricht und die E-Mails, die zu nichts passten. Darunter zeigt ein Ringdiagramm die Pakete auf dem Weg nach Status, und ein Diagramm zeigt, wie lange Ihre zugestellten Pakete in jedem Status blieben.",
-            "fallbackBody": "Noch wird nichts verfolgt. Sobald Monize eine Versand-E-Mail einem Kauf zuordnet, zählen Kacheln hier Ihre Pakete, die auf den Versand warten, unterwegs sind, in der Zustellung sind oder kürzlich zugestellt wurden, und **Erfordert Aufmerksamkeit** zählt die ohne neue Nachricht und die E-Mails, die zu nichts passten. Darunter zeigt ein Ringdiagramm die Pakete auf dem Weg nach Status, und ein Diagramm zeigt, wie lange jeder Status dauerte."
+            "fallbackBody": "Noch wird nichts verfolgt. Sobald Pryvanta eine Versand-E-Mail einem Kauf zuordnet, zählen Kacheln hier Ihre Pakete, die auf den Versand warten, unterwegs sind, in der Zustellung sind oder kürzlich zugestellt wurden, und **Erfordert Aufmerksamkeit** zählt die ohne neue Nachricht und die E-Mails, die zu nichts passten. Darunter zeigt ein Ringdiagramm die Pakete auf dem Weg nach Status, und ein Diagramm zeigt, wie lange jeder Status dauerte."
           },
           "packages": {
             "title": "Ihre Pakete",
@@ -915,7 +915,7 @@
           },
           "unmatched": {
             "title": "Nicht zugeordnete E-Mails",
-            "body": "Eine Liefer-E-Mail, aus der Monize einen Status gelesen hat, die es aber keinem Kauf zuordnen konnte, wartet hier. Wählen Sie den Kauf, zu dem sie gehört, und klicken Sie auf **Verknüpfen**, oder klicken Sie auf **Verwerfen**, wenn die E-Mail nichts mit Ihnen zu tun hat."
+            "body": "Eine Liefer-E-Mail, aus der Pryvanta einen Status gelesen hat, die es aber keinem Kauf zuordnen konnte, wartet hier. Wählen Sie den Kauf, zu dem sie gehört, und klicken Sie auf **Verknüpfen**, oder klicken Sie auf **Verwerfen**, wenn die E-Mail nichts mit Ihnen zu tun hat."
           },
           "newTransaction": {
             "title": "Die Bestellnummer ist der Schlüssel",
@@ -923,7 +923,7 @@
           },
           "referenceNumber": {
             "title": "Referenznummer",
-            "body": "Tragen Sie die Bestellnummer des Shops in **Referenznummer** (**Ref.-Nr.**) ein. Nennt eine Versand-E-Mail diese Nummer, verknüpft Monize das Paket mit diesem Kauf. Sie muss mindestens vier Zeichen lang sein. Der Belegleser trägt sie ein, wenn er kann, und das **?** neben der Bezeichnung erklärt sie jederzeit."
+            "body": "Tragen Sie die Bestellnummer des Shops in **Referenznummer** (**Ref.-Nr.**) ein. Nennt eine Versand-E-Mail diese Nummer, verknüpft Pryvanta das Paket mit diesem Kauf. Sie muss mindestens vier Zeichen lang sein. Der Belegleser trägt sie ein, wenn er kann, und das **?** neben der Bezeichnung erklärt sie jederzeit."
           },
           "closeForm": {
             "title": "Formular schließen",
@@ -931,7 +931,7 @@
           },
           "done": {
             "title": "Alles bereit",
-            "body": "Verbinden Sie Ihr Postfach unter **E-Mail-Belege**, falls noch nicht geschehen, und tragen Sie Bestellnummern in die **Ref.-Nr.** ein. Den Rest erledigt Monize, sobald die Versand-E-Mails eintreffen. Die Anleitung erklärt, wie die Zuordnung funktioniert, Bestellungen mit mehreren Paketen und mehr."
+            "body": "Verbinden Sie Ihr Postfach unter **E-Mail-Belege**, falls noch nicht geschehen, und tragen Sie Bestellnummern in die **Ref.-Nr.** ein. Den Rest erledigt Pryvanta, sobald die Versand-E-Mails eintreffen. Die Anleitung erklärt, wie die Zuordnung funktioniert, Bestellungen mit mehreren Paketen und mehr."
           }
         }
       }
@@ -943,11 +943,11 @@
       "steps": {
         "welcome": {
           "title": "Warum Belege aus E-Mails lesen",
-          "body": "Eine Banktransaktion zeigt, wie viel Sie wann bezahlt haben. Sie zeigt nicht, was Sie gekauft haben. Das zeigt die Bestellbestätigung per E-Mail. Monize liest diese E-Mails, findet die Transaktion, die jede davon bezahlt hat, und schlägt eine Beschreibung, einen Zahlungsempfänger und eine Aufteilung nach Positionen mit je einer Kategorie vor. Jeden Vorschlag bestätigen Sie, bevor er eine Transaktion ändert."
+          "body": "Eine Banktransaktion zeigt, wie viel Sie wann bezahlt haben. Sie zeigt nicht, was Sie gekauft haben. Das zeigt die Bestellbestätigung per E-Mail. Pryvanta liest diese E-Mails, findet die Transaktion, die jede davon bezahlt hat, und schlägt eine Beschreibung, einen Zahlungsempfänger und eine Aufteilung nach Positionen mit je einer Kategorie vor. Jeden Vorschlag bestätigen Sie, bevor er eine Transaktion ändert."
         },
         "aiRequired": {
           "title": "In der Praxis brauchen Sie einen KI-Anbieter",
-          "body": "Monize liest eine E-Mail mit einem **Profil**: einem Satz von Mustern für eine Absenderdomain, zum Beispiel für einen Shop. Sie können ein Profil von Hand schreiben, aber jedes Muster muss genau zu den Zeilen der E-Mails dieses Shops passen. In der Praxis schreibt es deshalb eine KI. Die KI schreibt das Profil einmal, anhand weniger Beispiel-E-Mails. Nach Ihrer Bestätigung liest das Profil jede neue E-Mail dieses Shops ohne die KI."
+          "body": "Pryvanta liest eine E-Mail mit einem **Profil**: einem Satz von Mustern für eine Absenderdomain, zum Beispiel für einen Shop. Sie können ein Profil von Hand schreiben, aber jedes Muster muss genau zu den Zeilen der E-Mails dieses Shops passen. In der Praxis schreibt es deshalb eine KI. Die KI schreibt das Profil einmal, anhand weniger Beispiel-E-Mails. Nach Ihrer Bestätigung liest das Profil jede neue E-Mail dieses Shops ohne die KI."
         },
         "aiProviders": {
           "title": "Richten Sie zuerst einen KI-Anbieter ein",
@@ -955,7 +955,7 @@
         },
         "tabs": {
           "title": "Vier Tabs, in der Reihenfolge der Nutzung",
-          "body": "**Übersicht** zeigt, was Monize gelesen hat. Verbinden Sie unter **Postfach** ein Postfach, das nur Bestellbestätigungen enthält. Monize liest es nur: Es verschiebt, markiert oder löscht nie eine Nachricht. **Profile** enthält ein Profil pro Shop. **E-Mails** listet jede E-Mail mit ihrem Status auf."
+          "body": "**Übersicht** zeigt, was Pryvanta gelesen hat. Verbinden Sie unter **Postfach** ein Postfach, das nur Bestellbestätigungen enthält. Pryvanta liest es nur: Es verschiebt, markiert oder löscht nie eine Nachricht. **Profile** enthält ein Profil pro Shop. **E-Mails** listet jede E-Mail mit ihrem Status auf."
         },
         "uncovered": {
           "title": "Shops ohne Profil",
@@ -964,8 +964,8 @@
         },
         "profiles": {
           "title": "Ihre Profile",
-          "body": "Jede Zeile ist ein Profil, genehmigt oder Entwurf. **Neues Profil manuell erstellen** öffnet den Editor für ein von Hand geschriebenes Profil. Nutzen Sie ihn, um ein kleines Detail in einem Entwurf der KI zu korrigieren. Wenn Sie ein Profil genehmigen, liest Monize die E-Mails seiner Domain sofort.",
-          "fallbackBody": "Sie haben noch keine Profile. Jedes Profil, das Sie übernehmen, erscheint hier als eine Zeile, zum Beispiel **Shop Example**, Domain **shop.example**, Status **Freigegeben**. **Neues Profil manuell erstellen** öffnet den Editor für ein von Hand geschriebenes Profil. Nutzen Sie ihn nur, um ein kleines Detail in einem Entwurf der KI zu korrigieren. Wenn Sie ein Profil genehmigen, liest Monize die E-Mails seiner Domain sofort."
+          "body": "Jede Zeile ist ein Profil, genehmigt oder Entwurf. **Neues Profil manuell erstellen** öffnet den Editor für ein von Hand geschriebenes Profil. Nutzen Sie ihn, um ein kleines Detail in einem Entwurf der KI zu korrigieren. Wenn Sie ein Profil genehmigen, liest Pryvanta die E-Mails seiner Domain sofort.",
+          "fallbackBody": "Sie haben noch keine Profile. Jedes Profil, das Sie übernehmen, erscheint hier als eine Zeile, zum Beispiel **Shop Example**, Domain **shop.example**, Status **Freigegeben**. **Neues Profil manuell erstellen** öffnet den Editor für ein von Hand geschriebenes Profil. Nutzen Sie ihn nur, um ein kleines Detail in einem Entwurf der KI zu korrigieren. Wenn Sie ein Profil genehmigen, liest Pryvanta die E-Mails seiner Domain sofort."
         },
         "reviews": {
           "title": "Vorschläge bestätigen",
@@ -980,7 +980,7 @@
       "steps": {
         "welcome": {
           "title": "Eine Aufzeichnung dessen, was Sie löschen",
-          "body": "Monize speichert jede Transaktion, die Sie löschen. Die Aufzeichnung ist schreibgeschützt. Sie zeigt, was gelöscht wurde, wann, von wem und wie."
+          "body": "Pryvanta speichert jede Transaktion, die Sie löschen. Die Aufzeichnung ist schreibgeschützt. Sie zeigt, was gelöscht wurde, wann, von wem und wie."
         },
         "link": {
           "title": "Aufzeichnung öffnen",
@@ -1035,7 +1035,7 @@
         },
         "done": {
           "title": "Schnellerfassung von überall",
-          "body": "Sie können eine Zeile mit einem Betrag auch in die Befehlspalette eingeben und **Schnellerfassung** wählen. Monize öffnet dann die Seite „Buchungen“, und die Schnellerfassung liest Ihre Zeile."
+          "body": "Sie können eine Zeile mit einem Betrag auch in die Befehlspalette eingeben und **Schnellerfassung** wählen. Pryvanta öffnet dann die Seite „Buchungen“, und die Schnellerfassung liest Ihre Zeile."
         }
       }
     }

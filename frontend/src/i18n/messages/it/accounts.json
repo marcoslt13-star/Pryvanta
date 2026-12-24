@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Associa i pagamenti bancari importati a questo mutuo} other {Associa i pagamenti bancari importati a questo prestito}}",
-    "toggleHelp": "Quando una transazione bancaria importata corrisponde al modello del beneficiario, Monize la usa per saldare il pagamento pianificato e la suddivide in capitale e interessi, invece di registrare una transazione di fattura separata.",
+    "toggleHelp": "Quando una transazione bancaria importata corrisponde al modello del beneficiario, Pryvanta la usa per saldare il pagamento pianificato e la suddivide in capitale e interessi, invece di registrare una transazione di fattura separata.",
     "payeePattern": "Pattern del beneficiario",
     "payeePatternPlaceholder": "es. *LA MIA BANCA*",
     "descriptionPattern": "Pattern della descrizione (opzionale)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Registra le variazioni del tasso nei <link>dettagli del prestito</link>.",
     "termLength": "Periodo a tasso fisso",
-    "termLengthHelp": "Per quanto tempo vale il tuo tasso di interesse o il termine del contratto, ad esempio un tasso fisso a 5 anni. Monize può ricordartelo prima della scadenza. Lascia a 0 anni e 0 mesi per nessun termine.",
+    "termLengthHelp": "Per quanto tempo vale il tuo tasso di interesse o il termine del contratto, ad esempio un tasso fisso a 5 anni. Pryvanta può ricordartelo prima della scadenza. Lascia a 0 anni e 0 mesi per nessun termine.",
     "amortizationPeriod": "Periodo di ammortamento",
     "years": "Anni",
     "months": "Mesi",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "Non sei sicuro? Inserisci alcune rate",
       "title": "Scopri il tipo di mutuo",
-      "intro": "Copia due o tre rate consecutive da un estratto conto, dalla più vecchia. Il debito residuo è facoltativo: con questo e il tasso di interesse, Monize può capire se gli interessi si capitalizzano due volte l'anno.",
+      "intro": "Copia due o tre rate consecutive da un estratto conto, dalla più vecchia. Il debito residuo è facoltativo: con questo e il tasso di interesse, Pryvanta può capire se gli interessi si capitalizzano due volte l'anno.",
       "installment": "Rata {number}",
       "principal": "Quota capitale",
       "interest": "Interessi",

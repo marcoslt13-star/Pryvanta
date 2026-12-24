@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Postfach",
-    "description": "Bestellbestätigungen werden über IMAP aus einem eigens dafür vorgesehenen Postfach gelesen. Monize liest es nur: Es ändert, verschiebt oder löscht niemals eine Nachricht.",
+    "description": "Bestellbestätigungen werden über IMAP aus einem eigens dafür vorgesehenen Postfach gelesen. Pryvanta liest es nur: Es ändert, verschiebt oder löscht niemals eine Nachricht.",
     "loading": "Postfach wird geladen",
     "dedicatedWarning": "Verwende ein eigenes Postfach. Jede Nachricht im Ordner wird gelesen, daher sollte er nur Bestellbestätigungen enthalten.",
     "encryptionUnavailable": "Dieser Server kann keine Geheimnisse verschlüsseln, daher können ein Postfachpasswort oder eine Verbindung nicht gespeichert werden. Bitte den Administrator, die Verschlüsselung einzurichten.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Konto verbinden",
-      "explanation": "Google und Microsoft 365 lehnen ein einfaches Passwort meist ab. Melde dich stattdessen beim Anbieter an: Du gewährst Monize Zugriff auf das Postfach und gibst dessen Passwort hier nie ein.",
+      "explanation": "Google und Microsoft 365 lehnen ein einfaches Passwort meist ab. Melde dich stattdessen beim Anbieter an: Du gewährst Pryvanta Zugriff auf das Postfach und gibst dessen Passwort hier nie ein.",
       "connect": {
         "google": "Mit Google verbinden",
         "microsoft": "Mit Microsoft verbinden"
@@ -39,11 +39,11 @@
       "disconnect": "Trennen",
       "disconnectDialog": {
         "title": "Postfach trennen?",
-        "message": "Monize löscht den gespeicherten Zugriff auf {provider} und liest das Postfach nicht mehr. Bereits gespeicherte E-Mails bleiben erhalten."
+        "message": "Pryvanta löscht den gespeicherten Zugriff auf {provider} und liest das Postfach nicht mehr. Bereits gespeicherte E-Mails bleiben erhalten."
       },
       "disconnected": "Postfach getrennt",
       "disconnectFailed": "Das Postfach konnte nicht getrennt werden",
-      "revokeNote": "Das Trennen entzieht die erteilte Berechtigung nicht. Um sie zurückzuziehen, entferne Monize auf der Berechtigungsseite von {provider}.",
+      "revokeNote": "Das Trennen entzieht die erteilte Berechtigung nicht. Um sie zurückzuziehen, entferne Pryvanta auf der Berechtigungsseite von {provider}.",
       "revokeLink": {
         "google": "Berechtigungen des Google-Kontos öffnen",
         "microsoft": "Microsoft-App-Berechtigungen öffnen"
@@ -80,7 +80,7 @@
       "folderLabel": "Ordner",
       "folderHelp": "Der Ordner, der gelesen wird. Er wird schreibgeschützt geöffnet.",
       "enabledLabel": "Postfach automatisch lesen",
-      "enabledHelp": "Steuert nur das automatische Lesen: Wenn aktiviert, liest Monize das Postfach alle 15 Minuten. Das Ausschalten trennt das Postfach nicht, und Jetzt abrufen liest es, egal ob dies an oder aus ist.",
+      "enabledHelp": "Steuert nur das automatische Lesen: Wenn aktiviert, liest Pryvanta das Postfach alle 15 Minuten. Das Ausschalten trennt das Postfach nicht, und Jetzt abrufen liest es, egal ob dies an oder aus ist.",
       "aiModeLabel": "KI-Modus",
       "aiModeHelp": "Ob der Abruf den von dir eingerichteten KI-Anbieter für Belege verwenden darf. Mit KI erkennen und Profil mit KI entwerfen fragen unabhängig vom Modus den Assistenten im Chat, und eine KI-Antwort ist immer ein Vorschlag oder ein Entwurf, den du freigibst.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Importergebnis",
         "file": "{name}: {stored} gespeichert, {duplicates} Duplikate, {skipped} übersprungen",
         "summary": "{processed, plural, one {# wartende E-Mail verarbeitet.} other {# wartende E-Mails verarbeitet.}}",
-        "pendingLeft": "{count, plural, one {# E-Mail wartet noch auf die Verarbeitung. Monize verarbeitet sie beim nächsten Lesen des Postfachs.} other {# E-Mails warten noch auf die Verarbeitung. Monize verarbeitet sie beim nächsten Lesen des Postfachs.}}",
+        "pendingLeft": "{count, plural, one {# E-Mail wartet noch auf die Verarbeitung. Pryvanta verarbeitet sie beim nächsten Lesen des Postfachs.} other {# E-Mails warten noch auf die Verarbeitung. Pryvanta verarbeitet sie beim nächsten Lesen des Postfachs.}}",
         "processFailed": "{count, plural, one {# E-Mail konnte nicht verarbeitet werden.} other {# E-Mails konnten nicht verarbeitet werden.}}",
-        "processingStopped": "Die Verarbeitung der importierten E-Mails wurde beendet. Die E-Mails bleiben gespeichert. Monize verarbeitet sie beim nächsten Lesen des Postfachs.",
+        "processingStopped": "Die Verarbeitung der importierten E-Mails wurde beendet. Die E-Mails bleiben gespeichert. Pryvanta verarbeitet sie beim nächsten Lesen des Postfachs.",
         "truncated": "{count} Nachrichten wurden nicht gelesen, weil ein Import ein Limit hat. Importieren Sie sie in einem zweiten Durchgang erneut.",
         "oversized": "{name}: {count} Nachrichten, die größer als {max} sind, wurden nicht gesendet.",
         "stopped": "Der Import wurde nach {done} von {total} Teilen beendet. Bereits importierte E-Mails bleiben erhalten. Importieren Sie dieselben Dateien erneut, um fortzufahren. Bereits importierte E-Mails werden nicht doppelt gespeichert.",
@@ -471,7 +471,7 @@
       "delete": "Löschen",
       "readHelp": "Das Profil liest jede passende E-Mail mit den Mustern unten aus.",
       "ignoreHelp": "Jede E-Mail, die zu diesem Profil passt, wird beim Eintreffen ignoriert: Sie schlägt nichts vor. Für Absender, mit deren E-Mails du nie etwas zu tun haben willst.",
-      "deleteHelp": "Jede E-Mail, die zu diesem Profil passt, wird beim Eintreffen aus Monize gelöscht (in deinem Postfach bleibt sie). Eine gelöschte E-Mail lässt sich nicht zurückholen.",
+      "deleteHelp": "Jede E-Mail, die zu diesem Profil passt, wird beim Eintreffen aus Pryvanta gelöscht (in deinem Postfach bleibt sie). Eine gelöschte E-Mail lässt sich nicht zurückholen.",
       "noReading": "Dieses Profil liest nichts aus und braucht daher keine Muster, Kategorien oder Zuordnung. Die Absenderdomains und Betreffwörter oben bestimmen, welche E-Mails es übernimmt."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Postfach verbinden",
-        "body": "Verwende ein eigenes Postfach, das deine Bestellbestätigungen empfängt. Monize liest es nur.",
+        "body": "Verwende ein eigenes Postfach, das deine Bestellbestätigungen empfängt. Pryvanta liest es nur.",
         "action": "Postfach verbinden"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Ein Profil für einen Absender erstellen",
-        "body": "Ein Profil sagt Monize, wie es die Bestellbestätigungen eines Absenders lesen soll. Schreibe eines oder erstelle einen Entwurf aus einer gespeicherten E-Mail.",
+        "body": "Ein Profil sagt Pryvanta, wie es die Bestellbestätigungen eines Absenders lesen soll. Schreibe eines oder erstelle einen Entwurf aus einer gespeicherten E-Mail.",
         "action": "Profile öffnen"
       },
       "review": {

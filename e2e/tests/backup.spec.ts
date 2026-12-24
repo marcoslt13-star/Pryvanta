@@ -52,7 +52,7 @@ test.describe('Backup & restore', () => {
 
     // `.mzbe` is the encrypted envelope; `.json.gz` would mean the capture did
     // not happen, which is the defect this suite exists to catch.
-    expect(download.suggestedFilename()).toMatch(/monize-backup.*\.mzbe$/);
+    expect(download.suggestedFilename()).toMatch(/pryvanta-backup.*\.mzbe$/);
   });
 
   test('keeps automatic backup settings out of Settings for a non-admin', async ({

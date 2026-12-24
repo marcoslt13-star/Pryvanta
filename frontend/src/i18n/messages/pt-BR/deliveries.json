@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Nenhum pacote acompanhado ainda",
-      "description": "O Monize acompanha uma compra automaticamente assim que um e-mail de envio na sua caixa de e-mail corresponder a ela. Mantenha o número do pedido no Número de Referência da transação para que os e-mails possam encontrá-la."
+      "description": "A Pryvanta acompanha uma compra automaticamente assim que um e-mail de envio na sua caixa de e-mail corresponder a ela. Mantenha o número do pedido no Número de Referência da transação para que os e-mails possam encontrá-la."
     },
     "summary": {
       "label": "Resumo das entregas",

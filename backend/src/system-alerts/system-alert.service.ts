@@ -312,9 +312,13 @@ export class SystemAlertService {
         },
         t,
       );
-      const subject = t("emails.systemAlert.subject", `Monize: ${copy.title}`, {
-        title: copy.title,
-      });
+      const subject = t(
+        "emails.systemAlert.subject",
+        `Pryvanta: ${copy.title}`,
+        {
+          title: copy.title,
+        },
+      );
       await this.emailService.sendMail(admin.email, subject, html);
       return true;
     } catch (error) {

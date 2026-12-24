@@ -132,8 +132,8 @@ export function buildConsentExpiringNotification(
     severity: consentReminderSeverity(threshold),
     title: `${institutionName}: bank access ends ${within}`,
     message:
-      `Your consent for Monize to read ${institutionName} ends on ` +
-      `${localValidUntil}. Renew the connection in Monize to keep syncing.`,
+      `Your consent for Pryvanta to read ${institutionName} ends on ` +
+      `${localValidUntil}. Renew the connection in Pryvanta to keep syncing.`,
     data: {
       connectionId: connection.connectionId,
       institutionName,
@@ -160,8 +160,8 @@ export function buildConsentExpiredNotification(
     severity: NotificationSeverity.CRITICAL,
     title: `${institutionName}: bank access has ended`,
     message:
-      `Your consent for Monize to read ${institutionName} has ended. ` +
-      "Renew the connection in Monize to resume syncing.",
+      `Your consent for Pryvanta to read ${institutionName} has ended. ` +
+      "Renew the connection in Pryvanta to resume syncing.",
     data: {
       connectionId: connection.connectionId,
       institutionName,

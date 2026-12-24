@@ -12,7 +12,7 @@ import {
  * model, so it is declared here rather than cast away at the call site.
  *
  * Files only: no `title`, `text` or `url` params. Declaring those would put
- * Monize in the share sheet for every piece of text on the device, and a plain
+ * Pryvanta in the share sheet for every piece of text on the device, and a plain
  * text share has no destination here that is not a guess.
  */
 type ShareTargetManifest = MetadataRoute.Manifest & {
@@ -33,22 +33,23 @@ type ShareTargetManifest = MetadataRoute.Manifest & {
 // the default light palette is served, matching the pre-cookie behaviour.
 export function buildManifest(
   theme: ResolvedTheme | null,
-  colorTheme: ColorTheme | null = null,
+  colorTheme: ColorTheme | null,
+  description: string,
 ): ShareTargetManifest {
   const page = bootPageColor(colorTheme, theme);
   return {
     // The manifest URL varies with the theme query string, so the app's
     // identity is pinned explicitly -- every variant is the same app.
     id: '/',
-    name: 'Monize - Personal Finance Manager',
-    short_name: 'Monize',
-    description: 'Track your finances, manage budgets, and monitor investments',
+    name: 'Pryvanta - Personal Finance Manager',
+    short_name: 'Pryvanta',
+    description,
     start_url: '/',
     display: 'standalone',
     background_color: page,
     theme_color: page,
     orientation: 'portrait-primary',
-    // Put Monize in the OS share sheet for receipts and statement exports. The
+    // Put Pryvanta in the OS share sheet for receipts and statement exports. The
     // POST is answered by the service worker, which stashes the files and sends
     // the user to /share to review them -- nothing is imported or attached
     // without an explicit action there. The accept list is derived in

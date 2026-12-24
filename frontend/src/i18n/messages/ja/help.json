@@ -51,7 +51,7 @@
     "tour": {
       "prompt": "このページにはガイド付きツアーがあります。"
     },
-    "version": "Monize {version} のガイド",
+    "version": "Pryvanta {version} のガイド",
     "latestOnline": "最新のガイドは monize.net にあります"
   },
   "search": {

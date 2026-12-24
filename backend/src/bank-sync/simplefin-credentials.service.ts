@@ -133,7 +133,7 @@ export class SimplefinCredentialsService {
           status: "failed",
           lastError: tr(
             "errors.bankSync.simplefinDisconnected",
-            "SimpleFIN was disconnected in Monize. Reconnect to resume syncing; revoke the app token in SimpleFIN Bridge to remove remote access.",
+            "SimpleFIN was disconnected in Pryvanta. Reconnect to resume syncing; revoke the app token in SimpleFIN Bridge to remove remote access.",
           ),
         },
       );

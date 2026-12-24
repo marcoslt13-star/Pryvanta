@@ -38,7 +38,7 @@
     "description": "Walk through the app's features step by step.",
     "backLink": "Back to Settings",
     "pageTitle": "Guided tours",
-    "pageSubtitle": "Every walkthrough Monize offers, in one place. Start one anytime — you can leave a tour with Escape and pick it up again from here.",
+    "pageSubtitle": "Every walkthrough Pryvanta offers, in one place. Start one anytime — you can leave a tour with Escape and pick it up again from here.",
     "meta": "{steps} · {status}",
     "metaWithRelease": "{steps} · {release} · {status}",
     "stepCount": "{count, plural, one {# step} other {# steps}}",
@@ -61,10 +61,10 @@
   },
   "intro": {
     "basics": {
-      "title": "Introduction to Monize",
+      "title": "Introduction to Pryvanta",
       "steps": {
         "welcome": {
-          "title": "Welcome to Monize",
+          "title": "Welcome to Pryvanta",
           "body": "This quick tour shows you around the core of the app. You can leave anytime by pressing **Escape** or **End tour**."
         },
         "dashboard": {
@@ -105,7 +105,7 @@
         },
         "currencyField": {
           "title": "Amount and currency",
-          "body": "Enter what the transaction cost here. Paid in another currency? Set the entry currency beside the amount and type it as charged — Monize converts it to the account currency for you."
+          "body": "Enter what the transaction cost here. Paid in another currency? Set the entry currency beside the amount and type it as charged — Pryvanta converts it to the account currency for you."
         },
         "closeForm": {
           "title": "Close the form to continue",
@@ -134,22 +134,22 @@
       }
     },
     "gettingTheMost": {
-      "title": "Getting the most out of Monize",
+      "title": "Getting the most out of Pryvanta",
       "steps": {
         "welcome": {
-          "title": "Getting the most out of Monize",
+          "title": "Getting the most out of Pryvanta",
           "body": "This tour takes you to features and shortcuts that are easy to miss but save a lot of time, and lets you try each one. Nothing you type is saved unless you save it yourself. Where a tip has more to it, a link opens its guide or its own tour. Following a link ends this tour, and you can take it again from **Settings > Guided Tours**."
         },
         "payeeLookup": {
           "title": "Fill in payee details for you",
-          "body": "**Payee Lookup** finds a payee's website, address and phone number, so you do not type them in. This is where you turn it on: choose **Set up** under Google Places, enter your own Google Places API key, and switch on **Use Google Places for payee lookups**. Google's free tier allows **1,000 lookups each month**, and Monize stops at that limit by default, so you stay inside the free allowance. An AI provider can answer lookups too, and can also find an email address.",
+          "body": "**Payee Lookup** finds a payee's website, address and phone number, so you do not type them in. This is where you turn it on: choose **Set up** under Google Places, enter your own Google Places API key, and switch on **Use Google Places for payee lookups**. Google's free tier allows **1,000 lookups each month**, and Pryvanta stops at that limit by default, so you stay inside the free allowance. An AI provider can answer lookups too, and can also find an email address.",
           "links": {
             "setup": "Set up Google Places"
           }
         },
         "emailReceipts": {
           "title": "Let your receipts write the details",
-          "body": "This is **Email Receipts**. Once you connect a mailbox, Monize reads your order confirmation emails, matches each one to the transaction that paid for it and proposes the line items, each with a category. The **Deliveries** tab uses the same emails to track what is still on its way. Open the tabs to look around.",
+          "body": "This is **Email Receipts**. Once you connect a mailbox, Pryvanta reads your order confirmation emails, matches each one to the transaction that paid for it and proposes the line items, each with a category. The **Deliveries** tab uses the same emails to track what is still on its way. Open the tabs to look around.",
           "links": {
             "receiptsTour": "Take the Email Receipts tour",
             "deliveriesTour": "Take the Package Deliveries tour"
@@ -278,7 +278,7 @@
           },
           "fxFeePercent": {
             "title": "Set the conversion fee",
-            "body": "Enter the account's foreign-transaction fee here as a percentage — 2.5, say. Monize folds it into the converted amount of every foreign purchase, so the fee is captured for you."
+            "body": "Enter the account's foreign-transaction fee here as a percentage — 2.5, say. Pryvanta folds it into the converted amount of every foreign purchase, so the fee is captured for you."
           },
           "closeAccountForm": {
             "title": "Save and close",
@@ -302,7 +302,7 @@
           },
           "enterAmount": {
             "title": "Enter the amount you were charged",
-            "body": "Type the total exactly as it appears on your statement. Monize looks up the **exchange rate** for the transaction's date, shows the converted total beside it, and folds in the **foreign-transaction fee** you set on the account — the caption below spells out both. Bank rounded differently? Edit the rate or the converted total to match to the cent."
+            "body": "Type the total exactly as it appears on your statement. Pryvanta looks up the **exchange rate** for the transaction's date, shows the converted total beside it, and folds in the **foreign-transaction fee** you set on the account — the caption below spells out both. Bank rounded differently? Edit the rate or the converted total to match to the cent."
           },
           "closeTransactionForm": {
             "title": "Close the form",
@@ -323,7 +323,7 @@
             "fallbackBody": "The **Foreign-Currency Fees** report gathers foreign purchases across all your accounts and currencies in one place. It is not on screen right now — a search or a category filter can hide it — but you will find it in **Reports**."
           },
           "finish": {
-            "title": "That's foreign currency in Monize",
+            "title": "That's foreign currency in Pryvanta",
             "body": "Set a fee once, enter purchases as charged, and the fees track themselves. You can retake this tour anytime from the **Guided tours** section in **Settings**."
           }
         }
@@ -352,7 +352,7 @@
         "steps": {
           "welcome": {
             "title": "Every security on one page",
-            "body": "Securities used to be three separate dialogs. There is now a page per security that gathers the lot: what you hold, what it has done, and everything Monize knows about it. Here is the quick version."
+            "body": "Securities used to be three separate dialogs. There is now a page per security that gathers the lot: what you hold, what it has done, and everything Pryvanta knows about it. Here is the quick version."
           },
           "openDetail": {
             "title": "Open a security",
@@ -369,7 +369,7 @@
           },
           "keyInfo": {
             "title": "What the instrument is",
-            "body": "Beside the chart: security type, exchange, currency, the quote provider Monize uses, and the price it last recorded. Underneath, the **Breakdown** card shows what a fund is made of — switch between its sector, country and asset-class splits."
+            "body": "Beside the chart: security type, exchange, currency, the quote provider Pryvanta uses, and the price it last recorded. Underneath, the **Breakdown** card shows what a fund is made of — switch between its sector, country and asset-class splits."
           },
           "tabs": {
             "title": "The detail underneath",
@@ -390,7 +390,7 @@
           },
           "findReport": {
             "title": "Find GEM under Reports",
-            "body": "Open the **GEM Strategy** report here. It lives in the **Investment** category. The report is available even when you have no investment instruments or brokerage holdings in Monize yet.",
+            "body": "Open the **GEM Strategy** report here. It lives in the **Investment** category. The report is available even when you have no investment instruments or brokerage holdings in Pryvanta yet.",
             "fallbackBody": "The report card is not visible right now, usually because of a filter. Choose **Next** and the tour will open the GEM report directly. You can find it later under **Reports** in the **Investment** category."
           },
           "page": {
@@ -403,7 +403,7 @@
           },
           "action": {
             "title": "A suggestion, not an automatic order",
-            "body": "The chart compares the assigned instruments. **What should I do?** turns the signal into a possible sell-and-buy operation and estimates tax and commission when enough data is available. Monize never sends an order to your broker. After making a real trade through your broker, record the transactions in Monize; then use **Mark as executed** only as a note that you carried out the signal."
+            "body": "The chart compares the assigned instruments. **What should I do?** turns the signal into a possible sell-and-buy operation and estimates tax and commission when enough data is available. Pryvanta never sends an order to your broker. After making a real trade through your broker, record the transactions in Pryvanta; then use **Mark as executed** only as a note that you carried out the signal."
           },
           "reasoning": {
             "title": "Why did GEM choose this?",
@@ -427,7 +427,7 @@
           },
           "addInstruments": {
             "title": "No instruments yet? Start here",
-            "body": "GEM needs an instrument in each role before it can decide anything. When a role is empty, this **Roles and instruments** card offers a shortcut that adds example ETFs. First use **Listings to add** to pick the region your broker can actually trade: **Americas** or **Europe (UCITS)**. The add button creates instrument records in Monize straight away, before you save the GEM configuration; it does not buy anything. It fills only empty roles and may reuse a matching instrument already in your list. Check every symbol, exchange, and currency. These examples are not a recommendation. If the shortcut is not shown, your roles are already filled and you can review them below.",
+            "body": "GEM needs an instrument in each role before it can decide anything. When a role is empty, this **Roles and instruments** card offers a shortcut that adds example ETFs. First use **Listings to add** to pick the region your broker can actually trade: **Americas** or **Europe (UCITS)**. The add button creates instrument records in Pryvanta straight away, before you save the GEM configuration; it does not buy anything. It fills only empty roles and may reuse a matching instrument already in your list. Check every symbol, exchange, and currency. These examples are not a recommendation. If the shortcut is not shown, your roles are already filled and you can review them below.",
             "fallbackBody": "The settings form has not loaded, so the tour cannot point to the roles card. No settings were changed. Use the page's retry control, or retake the tour later from **Guided tours** in **Settings**."
           },
           "roles": {
@@ -436,11 +436,11 @@
           },
           "save": {
             "title": "Review before saving",
-            "body": "Check the account list, each listing, and the currencies, then **Save configuration** to store the scenario and recalculate the report from the available price history. Saving is what gives the next few steps something to show. It still does not place a trade, and you do not have to save to finish this tour. If prices are missing or too old, Monize shows that the signal is unavailable instead of guessing."
+            "body": "Check the account list, each listing, and the currencies, then **Save configuration** to store the scenario and recalculate the report from the available price history. Saving is what gives the next few steps something to show. It still does not place a trade, and you do not have to save to finish this tour. If prices are missing or too old, Pryvanta shows that the signal is unavailable instead of guessing."
           },
           "finish": {
             "title": "Come back at the next evaluation",
-            "body": "GEM makes one decision per period, and the date of the next one is at the top of the report. There is nothing to do until then. When it arrives, check whether the signal changed; if it did, place the trades through your broker and record them in Monize so the portfolio comparison keeps adding up. You can retake this tour anytime from **Guided tours** in **Settings**."
+            "body": "GEM makes one decision per period, and the date of the next one is at the top of the report. There is nothing to do until then. When it arrives, check whether the signal changed; if it did, place the trades through your broker and record them in Pryvanta so the portfolio comparison keeps adding up. You can retake this tour anytime from **Guided tours** in **Settings**."
           }
         }
       }
@@ -450,12 +450,12 @@
         "title": "Notifications",
         "steps": {
           "welcome": {
-            "title": "Monize can tell you things now",
+            "title": "Pryvanta can tell you things now",
             "body": "A bill falling due, a budget going over, a balance crossing a line you set, a backup that failed. This walkthrough covers where those arrive, and how you choose which ones reach you by email or on your phone."
           },
           "bell": {
             "title": "The bell is the record",
-            "body": "Every notification Monize raises is written here, whatever else you switch on or off. Email and push are copies sent onward; this list is the original, and the number on the bell counts what you have not read yet."
+            "body": "Every notification Pryvanta raises is written here, whatever else you switch on or off. Email and push are copies sent onward; this list is the original, and the number on the bell counts what you have not read yet."
           },
           "panel": {
             "title": "What a notification carries",
@@ -475,7 +475,7 @@
           },
           "push": {
             "title": "Your devices",
-            "body": "Register a browser here and Monize can reach it while the app is closed. It signs its own messages, so there is no Google or Apple account in the middle. Each device can be tested and removed on its own, and a device that stops being reachable says why. On an iPhone this works once Monize is added to the Home Screen; if your administrator has not switched push on for this instance, this block says so instead."
+            "body": "Register a browser here and Pryvanta can reach it while the app is closed. It signs its own messages, so there is no Google or Apple account in the middle. Each device can be tested and removed on its own, and a device that stops being reachable says why. On an iPhone this works once Pryvanta is added to the Home Screen; if your administrator has not switched push on for this instance, this block says so instead."
           },
           "portfolio": {
             "title": "Investment movement",
@@ -604,7 +604,7 @@
           },
           "reminders": {
             "title": "Reminders before coverage ends",
-            "body": "Monize reminds you 30 days and 7 days before a warranty expires, and on the day. The reminders arrive here, and you can snooze one or open the warranty from it. Choose how they reach you under **Settings**, in **Notifications**, as **Warranty reminders**."
+            "body": "Pryvanta reminds you 30 days and 7 days before a warranty expires, and on the day. The reminders arrive here, and you can snooze one or open the warranty from it. Choose how they reach you under **Settings**, in **Notifications**, as **Warranty reminders**."
           }
         }
       },
@@ -613,7 +613,7 @@
         "steps": {
           "welcome": {
             "title": "Stop deductions at their yearly maximum",
-            "body": "Some paycheque deductions, such as pension or employment insurance, stop once the year's maximum is collected and start again the next year. A payroll deduction rule tells Monize that maximum, so the paycheque stops collecting the deduction when it is reached. **Before you start, you need a payroll scheduled bill:** your paycheque set up as a scheduled deposit, with its deductions as separate lines."
+            "body": "Some paycheque deductions, such as pension or employment insurance, stop once the year's maximum is collected and start again the next year. A payroll deduction rule tells Pryvanta that maximum, so the paycheque stops collecting the deduction when it is reached. **Before you start, you need a payroll scheduled bill:** your paycheque set up as a scheduled deposit, with its deductions as separate lines."
           },
           "payrollBill": {
             "title": "First, set up your paycheque",
@@ -645,7 +645,7 @@
           },
           "reminders": {
             "title": "A reminder before each reset",
-            "body": "Two months before a rule resets, Monize asks you here to confirm next year's maximum. If you do nothing, the rule keeps its maximum and resets on its date. Choose how the reminders reach you under **Settings**, in **Notifications**, as **Bills and scheduled**."
+            "body": "Two months before a rule resets, Pryvanta asks you here to confirm next year's maximum. If you do nothing, the rule keeps its maximum and resets on its date. Choose how the reminders reach you under **Settings**, in **Notifications**, as **Bills and scheduled**."
           }
         }
       },
@@ -662,7 +662,7 @@
           },
           "newGroup": {
             "title": "Start with your group",
-            "body": "**New Group** brings together the trip name, people and settlement currency. People do not need Monize accounts. Each purchase can involve different members."
+            "body": "**New Group** brings together the trip name, people and settlement currency. People do not need Pryvanta accounts. Each purchase can involve different members."
           },
           "chooseGroup": {
             "title": "Explore a group",
@@ -718,7 +718,7 @@
         "steps": {
           "welcome": {
             "title": "The user guide, beside your work",
-            "body": "The Monize user guide now opens inside the app, next to the page you are on, with screenshots in your theme. It comes with your Monize, so it works offline. This tour shows where to find it."
+            "body": "The Pryvanta user guide now opens inside the app, next to the page you are on, with screenshots in your theme. It comes with your Pryvanta, so it works offline. This tour shows where to find it."
           },
           "pageHelp": {
             "title": "Open help for this page",
@@ -782,11 +782,11 @@
         "steps": {
           "welcome": {
             "title": "Tax reporting, set up your way",
-            "body": "Tell Monize which categories belong on your taxes, the form and line each one goes on, and which accounts are tax-advantaged. The **Tax Summary** report adds it all up for your tax year. This tour shows where each setting lives."
+            "body": "Tell Pryvanta which categories belong on your taxes, the form and line each one goes on, and which accounts are tax-advantaged. The **Tax Summary** report adds it all up for your tax year. This tour shows where each setting lives."
           },
           "taxFormsCard": {
             "title": "Tax forms & lines",
-            "body": "Under **Tools**, **Taxes**, this card holds the tax forms you report on. Monize ships no forms of its own, so you add the ones you file."
+            "body": "Under **Tools**, **Taxes**, this card holds the tax forms you report on. Pryvanta ships no forms of its own, so you add the ones you file."
           },
           "formsAndLines": {
             "title": "Forms and their lines",
@@ -845,7 +845,7 @@
         "steps": {
           "welcome": {
             "title": "Track your retirement contributions",
-            "body": "An RRSP, a TFSA or a 401(k) caps what you can put in each year, often with a deadline that falls after the year ends. A retirement plan in Monize reads the transactions you already record and shows how much has gone in and how much room is left. This tour shows how to set one up."
+            "body": "An RRSP, a TFSA or a 401(k) caps what you can put in each year, often with a deadline that falls after the year ends. A retirement plan in Pryvanta reads the transactions you already record and shows how much has gone in and how much room is left. This tour shows how to set one up."
           },
           "retirementCard": {
             "title": "Retirement Accounts",
@@ -869,7 +869,7 @@
           },
           "kinds": {
             "title": "Contribution kinds",
-            "body": "Tell Monize which transactions are contributions: a category, a payee, transfers into the plan, or a mix. Add a second kind to keep, for example, an employer's contributions apart from yours. A **Tax treatment** puts the kind on a line of the **Tax Summary**."
+            "body": "Tell Pryvanta which transactions are contributions: a category, a payee, transfers into the plan, or a mix. Add a second kind to keep, for example, an employer's contributions apart from yours. A **Tax treatment** puts the kind on a line of the **Tax Summary**."
           },
           "closePlan": {
             "title": "Save or cancel",
@@ -894,7 +894,7 @@
         "steps": {
           "welcome": {
             "title": "Follow your packages",
-            "body": "Monize can show where the things you bought are. It reads the shipping emails that reach your **Email Receipts** mailbox, such as \"your order has shipped\" or \"delivered\", matches each one to the purchase it belongs to, and follows the package to your door. A delivery never moves money or changes the transaction. This tour shows where it all lives."
+            "body": "Pryvanta can show where the things you bought are. It reads the shipping emails that reach your **Email Receipts** mailbox, such as \"your order has shipped\" or \"delivered\", matches each one to the purchase it belongs to, and follows the package to your door. A delivery never moves money or changes the transaction. This tour shows where it all lives."
           },
           "dashboardWidget": {
             "title": "Deliveries on the dashboard",
@@ -902,12 +902,12 @@
           },
           "tab": {
             "title": "The Deliveries tab",
-            "body": "Every tracked package is on the **Deliveries** tab of **Tools**, **Email Receipts**. Monize finds the purchase for an email by a tracking number it already knows, by the receipt linked to the transaction, by the order number in the transaction's **Ref #**, or by the shop's website on the payee."
+            "body": "Every tracked package is on the **Deliveries** tab of **Tools**, **Email Receipts**. Pryvanta finds the purchase for an email by a tracking number it already knows, by the receipt linked to the transaction, by the order number in the transaction's **Ref #**, or by the shop's website on the payee."
           },
           "summary": {
             "title": "Where your packages are",
             "body": "The tiles count the packages awaiting shipment, in transit, out for delivery, and delivered in the last 30 days. **Needs attention** adds up the packages with no recent update and the emails that matched nothing. Below them, a donut shows the packages on the way by status, and a chart shows how long your delivered packages spent in each status.",
-            "fallbackBody": "Nothing is tracked yet. Once Monize matches a shipping email to a purchase, tiles here count your packages awaiting shipment, in transit, out for delivery and recently delivered, and **Needs attention** counts the ones with no recent update and the emails that matched nothing. Below them, a donut shows the packages on the way by status, and a chart shows how long each status lasted."
+            "fallbackBody": "Nothing is tracked yet. Once Pryvanta matches a shipping email to a purchase, tiles here count your packages awaiting shipment, in transit, out for delivery and recently delivered, and **Needs attention** counts the ones with no recent update and the emails that matched nothing. Below them, a donut shows the packages on the way by status, and a chart shows how long each status lasted."
           },
           "packages": {
             "title": "Your packages",
@@ -915,7 +915,7 @@
           },
           "unmatched": {
             "title": "Unmatched emails",
-            "body": "A delivery email that Monize read a status from but could not match to a purchase waits here. Choose the purchase it belongs to and click **Link**, or click **Dismiss** if the email is not about anything of yours."
+            "body": "A delivery email that Pryvanta read a status from but could not match to a purchase waits here. Choose the purchase it belongs to and click **Link**, or click **Dismiss** if the email is not about anything of yours."
           },
           "newTransaction": {
             "title": "The order number is the key",
@@ -923,7 +923,7 @@
           },
           "referenceNumber": {
             "title": "Reference Number",
-            "body": "Put the shop's order number in **Reference Number** (**Ref #**). When a shipping email mentions that number, Monize links the package to this purchase. It needs at least four characters. The receipt reader fills it in when it can, and the **?** beside the label explains it any time."
+            "body": "Put the shop's order number in **Reference Number** (**Ref #**). When a shipping email mentions that number, Pryvanta links the package to this purchase. It needs at least four characters. The receipt reader fills it in when it can, and the **?** beside the label explains it any time."
           },
           "closeForm": {
             "title": "Close the form",
@@ -931,7 +931,7 @@
           },
           "done": {
             "title": "You're set",
-            "body": "Connect your mailbox under **Email Receipts** if you have not yet, and keep order numbers in **Ref #**. Monize does the rest as the shipping emails arrive. The guide covers how matching works, orders with several packages and more."
+            "body": "Connect your mailbox under **Email Receipts** if you have not yet, and keep order numbers in **Ref #**. Pryvanta does the rest as the shipping emails arrive. The guide covers how matching works, orders with several packages and more."
           }
         }
       }
@@ -943,11 +943,11 @@
       "steps": {
         "welcome": {
           "title": "Why read receipts from email",
-          "body": "A bank transaction tells you how much you paid and when. It does not tell you what you bought. The order confirmation email does. Monize reads these emails, finds the transaction that each one paid for and proposes a description, a payee and a split by line item, with a category for each line. You approve each proposal before it changes a transaction."
+          "body": "A bank transaction tells you how much you paid and when. It does not tell you what you bought. The order confirmation email does. Pryvanta reads these emails, finds the transaction that each one paid for and proposes a description, a payee and a split by line item, with a category for each line. You approve each proposal before it changes a transaction."
         },
         "aiRequired": {
           "title": "In practice, you need an AI provider",
-          "body": "Monize reads an email with a **profile**: a set of patterns for one sender domain, for example one shop. You can write a profile by hand, but each pattern must match the exact lines of that shop's emails, so in practice an AI writes it. The AI writes the profile one time, from a few sample emails. After you approve it, the profile reads each new email from that shop without the AI."
+          "body": "Pryvanta reads an email with a **profile**: a set of patterns for one sender domain, for example one shop. You can write a profile by hand, but each pattern must match the exact lines of that shop's emails, so in practice an AI writes it. The AI writes the profile one time, from a few sample emails. After you approve it, the profile reads each new email from that shop without the AI."
         },
         "aiProviders": {
           "title": "Set up an AI provider first",
@@ -955,7 +955,7 @@
         },
         "tabs": {
           "title": "Four tabs, in the order you use them",
-          "body": "**Overview** shows what Monize has read. In **Mailbox**, connect a mailbox that holds only order confirmations. Monize only reads it: it never moves, flags or deletes a message. **Profiles** holds one profile for each shop. **Emails** lists each email and its state."
+          "body": "**Overview** shows what Pryvanta has read. In **Mailbox**, connect a mailbox that holds only order confirmations. Pryvanta only reads it: it never moves, flags or deletes a message. **Profiles** holds one profile for each shop. **Emails** lists each email and its state."
         },
         "uncovered": {
           "title": "Shops with no profile",
@@ -964,8 +964,8 @@
         },
         "profiles": {
           "title": "Your profiles",
-          "body": "Each row is one profile, approved or draft. **Create a new profile manually** opens the editor for a profile written by hand. Use it to correct a small detail in a draft from the AI. When you approve a profile, Monize reads the emails from its domain immediately.",
-          "fallbackBody": "You have no profiles yet. Each profile you accept appears here as one row, for example **Shop Example**, domain **shop.example**, status **Approved**. **Create a new profile manually** opens the editor for a profile written by hand. Use it only to correct a small detail in a draft from the AI. When you approve a profile, Monize reads the emails from its domain immediately."
+          "body": "Each row is one profile, approved or draft. **Create a new profile manually** opens the editor for a profile written by hand. Use it to correct a small detail in a draft from the AI. When you approve a profile, Pryvanta reads the emails from its domain immediately.",
+          "fallbackBody": "You have no profiles yet. Each profile you accept appears here as one row, for example **Shop Example**, domain **shop.example**, status **Approved**. **Create a new profile manually** opens the editor for a profile written by hand. Use it only to correct a small detail in a draft from the AI. When you approve a profile, Pryvanta reads the emails from its domain immediately."
         },
         "reviews": {
           "title": "Approve the proposals",
@@ -980,7 +980,7 @@
       "steps": {
         "welcome": {
           "title": "A record of what you delete",
-          "body": "Monize keeps a record of every transaction you delete. The record is read-only. It shows what was deleted, when, who deleted it and how."
+          "body": "Pryvanta keeps a record of every transaction you delete. The record is read-only. It shows what was deleted, when, who deleted it and how."
         },
         "link": {
           "title": "Open the record",
@@ -1035,7 +1035,7 @@
         },
         "done": {
           "title": "Quick Add from anywhere",
-          "body": "You can also type a line with an amount into the command palette and choose **Quick add**. Monize opens the Transactions page with Quick Add reading your line."
+          "body": "You can also type a line with an amount into the command palette and choose **Quick add**. Pryvanta opens the Transactions page with Quick Add reading your line."
         }
       }
     }

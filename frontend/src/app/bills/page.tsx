@@ -613,7 +613,7 @@ function BillsContent() {
   const handleExport = useCallback(() => {
     const stamp = format(new Date(), 'yyyy-MM-dd_HHmmss');
     exportToCsv(
-      `Monize_Bills_${stamp}.csv`,
+      `Pryvanta_Bills_${stamp}.csv`,
       BILLS_CSV_HEADERS,
       buildBillsCsvRows(filteredTransactions),
     );

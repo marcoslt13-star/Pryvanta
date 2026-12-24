@@ -205,7 +205,7 @@ const click = async (name: string | RegExp) => {
   });
 };
 
-const linkSelect = () => getSelectByLabel('Monize account');
+const linkSelect = () => getSelectByLabel('Pryvanta account');
 const optionLabels = () => selectOptionLabels(linkSelect());
 
 beforeEach(() => {
@@ -929,7 +929,7 @@ describe('BankSyncConnectionCard', () => {
     it('says when no account can be linked', () => {
       renderCard(connection(), { accounts: [account({ id: 'usd', currencyCode: 'USD' })] });
 
-      expect(screen.getByText(/No open Monize account of this currency/)).toBeInTheDocument();
+      expect(screen.getByText(/No open Pryvanta account of this currency/)).toBeInTheDocument();
     });
 
     it('asks for the start date before linking, filled with the default the server chose', async () => {
@@ -1414,7 +1414,7 @@ describe('BankSyncConnectionCard', () => {
       expect(screen.getByText('EUR 1000.00')).toBeInTheDocument();
       expect(screen.queryByText('Difference')).toBeNull();
       expect(
-        screen.getByText(/bank balance is in PLN and the Monize account is in EUR/),
+        screen.getByText(/bank balance is in PLN and the Pryvanta account is in EUR/),
       ).toBeInTheDocument();
     });
 
@@ -1432,7 +1432,7 @@ describe('BankSyncConnectionCard', () => {
       );
 
       expect(screen.getByText('EUR 10.00')).toBeInTheDocument();
-      expect(screen.queryByText('Monize balance')).toBeNull();
+      expect(screen.queryByText('Pryvanta balance')).toBeNull();
       expect(screen.queryByText('Difference')).toBeNull();
     });
   });

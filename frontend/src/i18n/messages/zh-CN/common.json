@@ -1,4 +1,5 @@
 {
+  "appDescription": "财务 • 投资 • 财富",
   "chartFlag": {
     "dismiss": "隐藏此值"
   },
@@ -17,7 +18,7 @@
     "showNextLogin": "下次登录时显示",
     "close": "关闭",
     "unavailable": "此版本的版本说明不可用。",
-    "englishOnly": "下面的版本说明仅提供英文。Monize 本身（包括引导教程）会遵循你的语言设置。"
+    "englishOnly": "下面的版本说明仅提供英文。Pryvanta 本身（包括引导教程）会遵循你的语言设置。"
   },
   "transferPayee": "{direction, select, to {转账至 {name}} other {自 {name} 转入}}",
   "transferBadge": "转账",
@@ -296,7 +297,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "（包含估算金额）",
-    "explanation": "包含估算金额：此数字中有 {count, plural, other {# 笔金额}}是 Monize 按历史汇率为跨币种转账的另一方估算的。在该账户自己的文件导入或金额被确认之前，它们仍是估算值。在交易中搜索 is:provisional 可列出它们。"
+    "explanation": "包含估算金额：此数字中有 {count, plural, other {# 笔金额}}是 Pryvanta 按历史汇率为跨币种转账的另一方估算的。在该账户自己的文件导入或金额被确认之前，它们仍是估算值。在交易中搜索 is:provisional 可列出它们。"
   },
   "unknownAmount": {
     "marker": "—",

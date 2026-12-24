@@ -263,7 +263,7 @@
       "splitGuideName2": "juros",
       "loanGuide": "Use isto para um débito bancário que paga uma parcela de hipoteca ou empréstimo em um único valor. Em “Se”, corresponda o débito pela conta, pelo texto do favorecido ou pela descrição. A transação se torna uma divisão: o principal é transferido para a conta do empréstimo e os juros vão para a categoria de juros, ambos calculados para a parcela que pagam. Dica: desative o registro automático do pagamento agendado do empréstimo para que a parcela não seja paga duas vezes, e use o painel Teste antes de salvar.",
       "loan": {
-        "help": "O débito correspondido paga a próxima parcela do empréstimo que vence perto dessa data. O Monize calcula o principal e os juros dessa parcela; você nunca digita um valor.",
+        "help": "O débito correspondido paga a próxima parcela do empréstimo que vence perto dessa data. A Pryvanta calcula o principal e os juros dessa parcela; você nunca digita um valor.",
         "account": "Conta do empréstimo",
         "accountPlaceholder": "Selecione uma hipoteca ou empréstimo...",
         "noLoans": "Você não tem nenhuma conta de hipoteca ou empréstimo em aberto para liquidar.",

@@ -1127,7 +1127,7 @@ export class AuthService implements OnModuleInit {
       const html = oidcLinkTemplate(user.firstName || "", confirmUrl, t);
       await this.emailService.sendMail(
         user.email,
-        t("emails.oidcLink.subject", "Monize: Confirm SSO Account Link"),
+        t("emails.oidcLink.subject", "Pryvanta: Confirm SSO Account Link"),
         html,
       );
     } catch (err) {

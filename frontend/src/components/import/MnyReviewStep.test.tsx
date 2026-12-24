@@ -780,12 +780,12 @@ describe('MnyReviewStep with a KMyMoney import', () => {
       render(<MnyReviewStep {...withFixes(shortened)} />);
 
       expect(
-        screen.getByRole('heading', { name: '1 name is too long for Monize' }),
+        screen.getByRole('heading', { name: '1 name is too long for Pryvanta' }),
       ).toBeInTheDocument();
       expect(screen.getByText('Payee')).toBeInTheDocument();
       expect(screen.getByText(sepa)).toBeInTheDocument();
       const input = screen.getByRole('textbox', {
-        name: 'Payee: name in Monize',
+        name: 'Payee: name in Pryvanta',
       });
       expect(input).toHaveValue(shortened);
       expect(input).toHaveAttribute('maxLength', '255');
@@ -796,7 +796,7 @@ describe('MnyReviewStep with a KMyMoney import', () => {
       render(<MnyReviewStep {...withFixes(shortened)} />);
 
       fireEvent.change(
-        screen.getByRole('textbox', { name: 'Payee: name in Monize' }),
+        screen.getByRole('textbox', { name: 'Payee: name in Pryvanta' }),
         { target: { value: 'Stadtwerke' } },
       );
 
@@ -842,7 +842,7 @@ describe('MnyReviewStep with a KMyMoney import', () => {
     it('shows nothing when every name fits', () => {
       render(<MnyReviewStep {...props} />);
 
-      expect(screen.queryByText(/too long for Monize/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/too long for Pryvanta/)).not.toBeInTheDocument();
     });
   });
 });

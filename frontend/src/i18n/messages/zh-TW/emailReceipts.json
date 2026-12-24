@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "信箱",
-    "description": "訂單確認郵件透過 IMAP 從專用信箱讀取。Monize 只會讀取郵件，絕不會修改、移動或刪除任何郵件。",
+    "description": "訂單確認郵件透過 IMAP 從專用信箱讀取。Pryvanta 只會讀取郵件，絕不會修改、移動或刪除任何郵件。",
     "loading": "正在載入信箱",
     "dedicatedWarning": "請使用專用信箱。資料夾中的每封郵件都會被讀取，因此其中只應存放訂單確認郵件。",
     "encryptionUnavailable": "此伺服器無法加密機密資訊，因此無法儲存信箱密碼或連線。請聯絡管理員設定加密。",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "連接帳戶",
-      "explanation": "Google 和 Microsoft 365 通常會拒絕一般密碼。請改為透過服務供應商登入：您授予 Monize 存取信箱的權限，無需在此輸入信箱密碼。",
+      "explanation": "Google 和 Microsoft 365 通常會拒絕一般密碼。請改為透過服務供應商登入：您授予 Pryvanta 存取信箱的權限，無需在此輸入信箱密碼。",
       "connect": {
         "google": "使用 Google 連接",
         "microsoft": "使用 Microsoft 連接"
@@ -39,11 +39,11 @@
       "disconnect": "中斷連線",
       "disconnectDialog": {
         "title": "中斷信箱連線？",
-        "message": "Monize 將刪除已儲存的 {provider} 存取憑證，並停止讀取信箱。已儲存的郵件會保留。"
+        "message": "Pryvanta 將刪除已儲存的 {provider} 存取憑證，並停止讀取信箱。已儲存的郵件會保留。"
       },
       "disconnected": "信箱已中斷連線",
       "disconnectFailed": "無法中斷信箱連線",
-      "revokeNote": "中斷連線不會撤銷您已授予的權限。如需撤銷，請在 {provider} 的權限頁面中移除 Monize。",
+      "revokeNote": "中斷連線不會撤銷您已授予的權限。如需撤銷，請在 {provider} 的權限頁面中移除 Pryvanta。",
       "revokeLink": {
         "google": "開啟 Google 帳戶權限",
         "microsoft": "開啟 Microsoft 應用程式權限"
@@ -80,7 +80,7 @@
       "folderLabel": "資料夾",
       "folderHelp": "要讀取的資料夾。將以唯讀方式開啟。",
       "enabledLabel": "自動讀取信箱",
-      "enabledHelp": "僅控制自動讀取：開啟後，Monize 每 15 分鐘讀取一次信箱。關閉不會中斷信箱連線，無論此項開啟或關閉，「立即檢查」都會讀取信箱。",
+      "enabledHelp": "僅控制自動讀取：開啟後，Pryvanta 每 15 分鐘讀取一次信箱。關閉不會中斷信箱連線，無論此項開啟或關閉，「立即檢查」都會讀取信箱。",
       "aiModeLabel": "AI 模式",
       "aiModeHelp": "檢查時是否允許對收據使用您設定的 AI 供應商。無論哪種模式，「用 AI 辨識」和「用 AI 起草解析器」都會在聊天中詢問助理，AI 的回答一律只是供您核准的提議或草稿。",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "匯入結果",
         "file": "{name}：已儲存 {stored} 封，重複 {duplicates} 封，已略過 {skipped} 封",
         "summary": "{processed, plural, other {已處理 # 封等待中的郵件。}}",
-        "pendingLeft": "{count, plural, other {還有 # 封郵件等待處理。Monize 會在下次讀取信箱時處理它們。}}",
+        "pendingLeft": "{count, plural, other {還有 # 封郵件等待處理。Pryvanta 會在下次讀取信箱時處理它們。}}",
         "processFailed": "{count, plural, other {有 # 封郵件無法處理。}}",
-        "processingStopped": "已匯入郵件的處理已停止。郵件已保留。Monize 會在下次讀取信箱時處理它們。",
+        "processingStopped": "已匯入郵件的處理已停止。郵件已保留。Pryvanta 會在下次讀取信箱時處理它們。",
         "truncated": "由於單次匯入有上限，有 {count} 封郵件未被讀取。請在第二次執行中再次匯入。",
         "oversized": "{name}：有 {count} 封大於 {max} 的郵件未傳送。",
         "stopped": "匯入在完成 {done} 個部分（共 {total} 個）後停止。已匯入的郵件會保留。如要繼續，請再次匯入相同的檔案。已匯入的郵件不會重複儲存。",
@@ -471,7 +471,7 @@
       "delete": "刪除",
       "readHelp": "解析器使用下方的模式讀取每封相符的郵件。",
       "ignoreHelp": "與此解析器相符的每封郵件抵達時都會被忽略：它不會提出任何提議。適用於你永遠不想處理其郵件的寄件者。",
-      "deleteHelp": "與此解析器相符的每封郵件抵達時都會從 Monize 中刪除（仍保留在你的信箱中）。刪除的郵件無法復原。",
+      "deleteHelp": "與此解析器相符的每封郵件抵達時都會從 Pryvanta 中刪除（仍保留在你的信箱中）。刪除的郵件無法復原。",
       "noReading": "此解析器不讀取任何內容，因此不需要模式、類別或比對。上方的寄件者網域和主旨字詞決定它接收哪些郵件。"
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "連接信箱",
-        "body": "請使用專門接收訂單確認郵件的信箱。Monize 只會讀取它。",
+        "body": "請使用專門接收訂單確認郵件的信箱。Pryvanta 只會讀取它。",
         "action": "連接信箱"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "為寄件者建立設定檔",
-        "body": "設定檔告訴 Monize 如何讀取某個寄件者的訂單確認郵件。可以自己撰寫，也可以根據已儲存的郵件起草。",
+        "body": "設定檔告訴 Pryvanta 如何讀取某個寄件者的訂單確認郵件。可以自己撰寫，也可以根據已儲存的郵件起草。",
         "action": "開啟設定檔"
       },
       "review": {

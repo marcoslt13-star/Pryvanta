@@ -27,8 +27,8 @@
     "dismissAriaLabel": "[XX-Dismiss HTTPS warning-XX]"
   },
   "updateBanner": {
-    "availableWithVersion": "[XX-Monize v{version} is available-XX]",
-    "availableGeneric": "[XX-A new version of Monize is available-XX]",
+    "availableWithVersion": "[XX-Pryvanta v{version} is available-XX]",
+    "availableGeneric": "[XX-A new version of Pryvanta is available-XX]",
     "runningVersion": "[XX-(running v{version})-XX]",
     "releaseNotes": "[XX-Release notes-XX]",
     "dismiss": "[XX-Dismiss-XX]",
@@ -167,25 +167,25 @@
     "collapsedTitleWithContext": "[XX-{title} – {context}-XX]"
   },
   "bootSplash": {
-    "loading": "[XX-Loading Monize-XX]",
+    "loading": "[XX-Loading Pryvanta-XX]",
     "slowMessage": "[XX-This is taking longer than expected. Check your connection.-XX]",
     "reload": "[XX-Reload the app-XX]"
   },
   "offlineFallback": {
     "title": "[XX-Unable to connect-XX]",
-    "message": "[XX-Monize could not reach the server. Check your connection and try again.-XX]",
+    "message": "[XX-Pryvanta could not reach the server. Check your connection and try again.-XX]",
     "retry": "[XX-Try again-XX]"
   },
   "pushBanner": {
     "enableTitle": "[XX-Turn on notifications?-XX]",
-    "enableBody": "[XX-Monize can remind you about bills and budget limits on this device, even when the app is closed. Your browser will ask you to allow it.-XX]",
+    "enableBody": "[XX-Pryvanta can remind you about bills and budget limits on this device, even when the app is closed. Your browser will ask you to allow it.-XX]",
     "enableButton": "[XX-Turn on-XX]",
     "enabling": "[XX-Turning on…-XX]",
-    "installIosTitle": "[XX-Add Monize to your Home Screen first.-XX]",
-    "installIosBody": "[XX-On iPhone and iPad, notifications only work from the installed app. Tap Share, then Add to Home Screen, and open Monize from there.-XX]",
-    "blockedTitle": "[XX-Notifications are blocked for Monize.-XX]",
-    "blockedBody": "[XX-Allow them in your browser's site settings for this page. Monize cannot ask again on its own.-XX]",
-    "blockedIosBody": "[XX-Open iOS Settings, then Notifications, then Monize, and allow them there. If Monize is not listed, remove it from the Home Screen and add it again.-XX]",
+    "installIosTitle": "[XX-Add Pryvanta to your Home Screen first.-XX]",
+    "installIosBody": "[XX-On iPhone and iPad, notifications only work from the installed app. Tap Share, then Add to Home Screen, and open Pryvanta from there.-XX]",
+    "blockedTitle": "[XX-Notifications are blocked for Pryvanta.-XX]",
+    "blockedBody": "[XX-Allow them in your browser's site settings for this page. Pryvanta cannot ask again on its own.-XX]",
+    "blockedIosBody": "[XX-Open iOS Settings, then Notifications, then Pryvanta, and allow them there. If Pryvanta is not listed, remove it from the Home Screen and add it again.-XX]",
     "dismiss": "[XX-Not now-XX]"
   }
 }

@@ -1,64 +1,64 @@
 {
   "test": {
-    "title": "Notifikasi uji coba Monize",
+    "title": "Notifikasi uji coba Pryvanta",
     "body": "Notifikasi push berfungsi di perangkat ini."
   },
   "notification": {
     "payments": {
       "title": "Pengingat pembayaran",
-      "body": "Sebuah tagihan atau pembayaran terjadwal memerlukan perhatian Anda. Buka Monize untuk detailnya."
+      "body": "Sebuah tagihan atau pembayaran terjadwal memerlukan perhatian Anda. Buka Pryvanta untuk detailnya."
     },
     "budgets": {
       "title": "Peringatan anggaran",
-      "body": "Salah satu anggaran Anda memerlukan perhatian. Buka Monize untuk detailnya."
+      "body": "Salah satu anggaran Anda memerlukan perhatian. Buka Pryvanta untuk detailnya."
     },
     "system": {
       "title": "Pemberitahuan sistem",
-      "body": "Monize memiliki pemberitahuan sistem untuk Anda. Buka aplikasi untuk detailnya."
+      "body": "Pryvanta memiliki pemberitahuan sistem untuk Anda. Buka aplikasi untuk detailnya."
     },
     "balances": {
       "title": "Peringatan saldo",
-      "body": "Saldo sebuah akun melewati ambang batas yang Anda tetapkan. Buka Monize untuk detailnya."
+      "body": "Saldo sebuah akun melewati ambang batas yang Anda tetapkan. Buka Pryvanta untuk detailnya."
     },
     "investments": {
       "title": "Pergerakan investasi",
-      "body": "Investasi Anda bergerak hari ini. Buka Monize untuk detailnya."
+      "body": "Investasi Anda bergerak hari ini. Buka Pryvanta untuk detailnya."
     },
     "strategies": {
       "title": "Sinyal strategi",
-      "body": "Salah satu strategi Anda mengubah rekomendasinya. Buka Monize untuk detailnya."
+      "body": "Salah satu strategi Anda mengubah rekomendasinya. Buka Pryvanta untuk detailnya."
     },
     "bank_sync": {
       "title": "Koneksi bank",
-      "body": "Sebuah koneksi bank memerlukan perhatian Anda. Buka Monize untuk detailnya."
+      "body": "Sebuah koneksi bank memerlukan perhatian Anda. Buka Pryvanta untuk detailnya."
     },
     "bank_sync_activity": {
       "title": "Sinkronisasi bank",
-      "body": "Sinkronisasi bank Anda memiliki kabar. Buka Monize untuk detailnya."
+      "body": "Sinkronisasi bank Anda memiliki kabar. Buka Pryvanta untuk detailnya."
     },
     "email_receipts": {
       "title": "Tanda terima email memerlukan perhatian",
-      "body": "Beberapa email di kotak masuk tanda terima Anda memerlukan profil atau perbaikan. Buka Monize untuk detailnya."
+      "body": "Beberapa email di kotak masuk tanda terima Anda memerlukan profil atau perbaikan. Buka Pryvanta untuk detailnya."
     },
     "bonds": {
       "title": "Pemberitahuan obligasi",
-      "body": "Salah satu obligasi Anda memiliki kabar baru. Buka Monize untuk melihat detailnya."
+      "body": "Salah satu obligasi Anda memiliki kabar baru. Buka Pryvanta untuk melihat detailnya."
     },
     "ai_review": {
       "title": "Usulan tinjauan AI",
-      "body": "Beberapa usulan tinjauan AI menunggu keputusan Anda. Buka Monize untuk melihat detailnya."
+      "body": "Beberapa usulan tinjauan AI menunggu keputusan Anda. Buka Pryvanta untuk melihat detailnya."
     },
     "warranties": {
       "title": "Pengingat garansi",
-      "body": "Salah satu garansi Anda segera berakhir. Buka Monize untuk melihat detailnya."
+      "body": "Salah satu garansi Anda segera berakhir. Buka Pryvanta untuk melihat detailnya."
     },
     "security": {
       "title": "Pemberitahuan keamanan",
-      "body": "Ada perubahan pada siapa yang dapat mengakses akun Monize Anda. Buka Monize untuk melihat detailnya."
+      "body": "Ada perubahan pada siapa yang dapat mengakses akun Pryvanta Anda. Buka Pryvanta untuk melihat detailnya."
     },
     "shared_expenses": {
       "title": "Pengeluaran bersama",
-      "body": "Ada pembaruan di grup bersama. Buka Monize untuk meninjaunya."
+      "body": "Ada pembaruan di grup bersama. Buka Pryvanta untuk meninjaunya."
     }
   },
   "actions": {

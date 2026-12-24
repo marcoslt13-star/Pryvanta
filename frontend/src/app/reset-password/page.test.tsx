@@ -112,7 +112,7 @@ describe('ResetPasswordPage', () => {
     await act(async () => {
       render(<ResetPasswordPage />);
     });
-    expect(screen.getByAltText('Monize')).toBeInTheDocument();
+    expect(screen.getByAltText('Pryvanta')).toBeInTheDocument();
   });
 
   it('renders the new password field when token is present', async () => {

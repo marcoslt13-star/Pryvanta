@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "[XX-No packages tracked yet-XX]",
-      "description": "[XX-Monize tracks a purchase on its own once a shipping email in your mailbox matches it. Keep the order number in the transaction's Ref # so the emails can find it.-XX]"
+      "description": "[XX-Pryvanta tracks a purchase on its own once a shipping email in your mailbox matches it. Keep the order number in the transaction's Ref # so the emails can find it.-XX]"
     },
     "summary": {
       "label": "[XX-Delivery summary-XX]",

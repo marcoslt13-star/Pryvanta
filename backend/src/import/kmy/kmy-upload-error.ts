@@ -37,7 +37,7 @@ export const KMY_ERROR_MESSAGES: Record<
   kmyEncryptedFile: () =>
     tr(
       "errors.import.kmyEncryptedFile",
-      "That KMyMoney file is encrypted with GPG, which Monize cannot open. In KMyMoney, turn off encryption (Settings, Configure KMyMoney, Encryption) and save the file again, or decrypt a copy with gpg -d, then import that.",
+      "That KMyMoney file is encrypted with GPG, which Pryvanta cannot open. In KMyMoney, turn off encryption (Settings, Configure KMyMoney, Encryption) and save the file again, or decrypt a copy with gpg -d, then import that.",
     ),
   kmySqliteDatabase: () =>
     tr(
@@ -62,17 +62,17 @@ export const KMY_ERROR_MESSAGES: Record<
   kmyTooManyRecords: () =>
     tr(
       "errors.import.kmyTooManyRecords",
-      "That KMyMoney file holds more records than Monize imports from one file.",
+      "That KMyMoney file holds more records than Pryvanta imports from one file.",
     ),
   kmyMappingFailed: () =>
     tr(
       "errors.import.kmyMappingFailed",
-      "Monize could not convert this KMyMoney file. This is a fault in Monize, not in your file, and nothing was saved. Please report it.",
+      "Pryvanta could not convert this KMyMoney file. This is a fault in Pryvanta, not in your file, and nothing was saved. Please report it.",
     ),
   kmySyncNeedsStartFresh: () =>
     tr(
       "errors.import.kmySyncNeedsStartFresh",
-      "This profile already holds KMyMoney data imported before Monize could sync a KMyMoney file, so importing this file could duplicate it. Start fresh, or confirm that this is a different KMyMoney file and import it alongside.",
+      "This profile already holds KMyMoney data imported before Pryvanta could sync a KMyMoney file, so importing this file could duplicate it. Start fresh, or confirm that this is a different KMyMoney file and import it alongside.",
     ),
   kmyXmlTooLarge: (limitMb) =>
     tr(

@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Importierte Bankzahlungen dieser Hypothek zuordnen} other {Importierte Bankzahlungen diesem Kredit zuordnen}}",
-    "toggleHelp": "Wenn eine importierte Banktransaktion zum Empfängermuster passt, verrechnet Monize sie mit der geplanten Zahlung und teilt sie in Tilgung und Zinsen auf, statt eine separate Rechnungsbuchung zu erstellen.",
+    "toggleHelp": "Wenn eine importierte Banktransaktion zum Empfängermuster passt, verrechnet Pryvanta sie mit der geplanten Zahlung und teilt sie in Tilgung und Zinsen auf, statt eine separate Rechnungsbuchung zu erstellen.",
     "payeePattern": "Zahlungsempfänger-Muster",
     "payeePatternPlaceholder": "z. B. *MEINE BANK*",
     "descriptionPattern": "Beschreibungsmuster (optional)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Zinsänderungen in den <link>Kreditdetails</link> erfassen.",
     "termLength": "Zinsbindung",
-    "termLengthHelp": "Wie lange Ihr Zinssatz oder Ihre Vertragslaufzeit gilt, zum Beispiel 5 Jahre Festzins. Monize kann Sie vor dem Ende erinnern. Bei 0 Jahren und 0 Monaten belassen, wenn keine Zinsbindung gilt.",
+    "termLengthHelp": "Wie lange Ihr Zinssatz oder Ihre Vertragslaufzeit gilt, zum Beispiel 5 Jahre Festzins. Pryvanta kann Sie vor dem Ende erinnern. Bei 0 Jahren und 0 Monaten belassen, wenn keine Zinsbindung gilt.",
     "amortizationPeriod": "Tilgungszeitraum",
     "years": "Jahre",
     "months": "Monate",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "Nicht sicher? Geben Sie einige Raten ein",
       "title": "Ihre Hypothekenart ermitteln",
-      "intro": "Übernehmen Sie zwei oder drei aufeinanderfolgende Raten von einem Kontoauszug, die älteste zuerst. Die Restschuld ist optional: Mit ihr und dem Zinssatz kann Monize erkennen, ob die Zinsen zweimal im Jahr kapitalisiert werden.",
+      "intro": "Übernehmen Sie zwei oder drei aufeinanderfolgende Raten von einem Kontoauszug, die älteste zuerst. Die Restschuld ist optional: Mit ihr und dem Zinssatz kann Pryvanta erkennen, ob die Zinsen zweimal im Jahr kapitalisiert werden.",
       "installment": "Rate {number}",
       "principal": "Tilgung",
       "interest": "Zinsen",

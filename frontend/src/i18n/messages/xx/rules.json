@@ -263,7 +263,7 @@
       "splitGuideName2": "[XX-interest-XX]",
       "loanGuide": "[XX-Use this for a bank debit that pays a mortgage or loan installment as one amount. In “If”, match the debit by its account, payee text or description. The transaction becomes a split: the principal is transferred to the loan account and the interest goes to the interest category, both priced for the installment it pays. Tip: turn off automatic posting on the loan's scheduled payment so the installment is not paid twice, and use the Test panel before saving.-XX]",
       "loan": {
-        "help": "[XX-The matched debit pays the next installment of the loan due near its date. Monize works out the principal and interest for that installment; you never type an amount.-XX]",
+        "help": "[XX-The matched debit pays the next installment of the loan due near its date. Pryvanta works out the principal and interest for that installment; you never type an amount.-XX]",
         "account": "[XX-Loan account-XX]",
         "accountPlaceholder": "[XX-Select a mortgage or loan...-XX]",
         "noLoans": "[XX-You have no open mortgage or loan account to settle.-XX]",

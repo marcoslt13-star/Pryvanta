@@ -137,7 +137,7 @@ describe('HelpPanel: footer and the mapped tour', () => {
   it('shows the manifest version and the monize.net pointer', async () => {
     await renderPanel();
     expect(
-      await screen.findByText('Guide for Monize 1.21.0 · The latest guide is on monize.net'),
+      await screen.findByText('Guide for Pryvanta 1.21.0 · The latest guide is on monize.net'),
     ).toBeInTheDocument();
   });
 

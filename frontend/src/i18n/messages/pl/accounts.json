@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Dopasuj zaimportowane płatności bankowe do tego kredytu hipotecznego} other {Dopasuj zaimportowane płatności bankowe do tego kredytu}}",
-    "toggleHelp": "Gdy zaimportowana transakcja bankowa pasuje do wzorca odbiorcy, Monize rozlicza nią zaplanowaną płatność i dzieli ją na kapitał i odsetki, zamiast rejestrować osobną transakcję rachunku.",
+    "toggleHelp": "Gdy zaimportowana transakcja bankowa pasuje do wzorca odbiorcy, Pryvanta rozlicza nią zaplanowaną płatność i dzieli ją na kapitał i odsetki, zamiast rejestrować osobną transakcję rachunku.",
     "payeePattern": "Wzorzec odbiorcy",
     "payeePatternPlaceholder": "np. *MÓJ BANK*",
     "descriptionPattern": "Wzorzec opisu (opcjonalnie)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Zarejestruj zmiany oprocentowania w <link>szczegółach kredytu</link>.",
     "termLength": "Okres stałej stopy",
-    "termLengthHelp": "Jak długo obowiązuje Twoja stopa procentowa lub okres umowy, na przykład stała stopa na 5 lat. Monize może przypomnieć Ci o tym przed jego końcem. Pozostaw 0 lat i 0 miesięcy, aby nie ustawiać okresu.",
+    "termLengthHelp": "Jak długo obowiązuje Twoja stopa procentowa lub okres umowy, na przykład stała stopa na 5 lat. Pryvanta może przypomnieć Ci o tym przed jego końcem. Pozostaw 0 lat i 0 miesięcy, aby nie ustawiać okresu.",
     "amortizationPeriod": "Okres spłaty",
     "years": "Lata",
     "months": "Miesiące",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "Nie wiesz? Wpisz kilka rat",
       "title": "Ustal rodzaj kredytu hipotecznego",
-      "intro": "Przepisz z wyciągu dwie lub trzy kolejne raty, od najstarszej. Saldo jest opcjonalne: na jego podstawie i oprocentowania Monize może ustalić, czy odsetki są kapitalizowane dwa razy w roku.",
+      "intro": "Przepisz z wyciągu dwie lub trzy kolejne raty, od najstarszej. Saldo jest opcjonalne: na jego podstawie i oprocentowania Pryvanta może ustalić, czy odsetki są kapitalizowane dwa razy w roku.",
       "installment": "Rata {number}",
       "principal": "Kapitał",
       "interest": "Odsetki",

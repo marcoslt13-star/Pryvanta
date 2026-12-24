@@ -220,7 +220,7 @@ export class SystemAlertMonitorService {
         // The same sentence as the localized catalog entry
         // (`system.smtpFailure.message`), so the stored row and the rendered
         // copy cannot disagree; the probe's verdict travels in `data`.
-        `Monize could not send email: ${lastError ?? "unknown error"}. ` +
+        `Pryvanta could not send email: ${lastError ?? "unknown error"}. ` +
         "Notifications and reminders are not being delivered.",
       data: {
         system: true,

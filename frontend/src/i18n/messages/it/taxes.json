@@ -239,7 +239,7 @@
     "retry": "Riprova",
     "emptyState": {
       "title": "Ancora nessun piano pensionistico",
-      "body": "Un piano indica i conti su cui arrivano i contributi di una persona, il limite di ogni anno e ciò che conta come contributo. Monize mostra poi quanto è stato versato in ogni anno del piano, fino alla scadenza propria del piano, e quanto margine resta.",
+      "body": "Un piano indica i conti su cui arrivano i contributi di una persona, il limite di ogni anno e ciò che conta come contributo. Pryvanta mostra poi quanto è stato versato in ogni anno del piano, fino alla scadenza propria del piano, e quanto margine resta.",
       "createButton": "Crea il tuo primo piano"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "La scadenza e gli importi dei limiti di {plan} per l’anno del piano {year}.",
       "deadline": "Scadenza",
       "deadlineHelp": "Lascia vuoto per usare la scadenza predefinita del piano, {date}.",
-      "weekendNote": "La scadenza predefinita, {date}, cade in un fine settimana. Monize non conosce i giorni festivi, quindi controlla la data indicata dalla tua autorità fiscale.",
+      "weekendNote": "La scadenza predefinita, {date}, cade in un fine settimana. Pryvanta non conosce i giorni festivi, quindi controlla la data indicata dalla tua autorità fiscale.",
       "useSuggestion": "Usa lunedì {date}",
       "window": "I contributi contano dal {start} al {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Inserisci tutto il margine dell’anno, compreso quello rimasto dagli anni precedenti.",
-        "CUMULATIVE": "Inserisci solo il nuovo margine di ogni anno, e Monize aggiunge quello che gli anni precedenti hanno lasciato inutilizzato."
+        "CUMULATIVE": "Inserisci solo il nuovo margine di ogni anno, e Pryvanta aggiunge quello che gli anni precedenti hanno lasciato inutilizzato."
       },
       "add": "Aggiungi un altro limite",
       "moveUp": "Sposta su il limite {index}",

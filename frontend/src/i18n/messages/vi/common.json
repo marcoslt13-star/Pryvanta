@@ -1,4 +1,5 @@
 {
+  "appDescription": "Tài chính • Đầu tư • Tài sản",
   "chartFlag": {
     "dismiss": "Ẩn giá trị này"
   },
@@ -17,7 +18,7 @@
     "showNextLogin": "Hiển thị ở lần đăng nhập tiếp theo",
     "close": "Đóng",
     "unavailable": "Không có ghi chú phát hành cho phiên bản này.",
-    "englishOnly": "Ghi chú phát hành bên dưới chỉ có bằng tiếng Anh. Bản thân Monize, bao gồm các hướng dẫn tương tác, tuân theo cài đặt ngôn ngữ của bạn."
+    "englishOnly": "Ghi chú phát hành bên dưới chỉ có bằng tiếng Anh. Bản thân Pryvanta, bao gồm các hướng dẫn tương tác, tuân theo cài đặt ngôn ngữ của bạn."
   },
   "transferPayee": "{direction, select, to {Chuyển khoản đến {name}} other {Chuyển khoản từ {name}}}",
   "transferBadge": "Chuyển khoản",
@@ -296,7 +297,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(bao gồm số tiền ước tính)",
-    "explanation": "Bao gồm số tiền ước tính: {count, plural, other {# số tiền trong con số này là ước tính}} do Monize tính theo tỷ giá lịch sử cho phía bên kia của một giao dịch chuyển tiền giữa các loại tiền tệ. Mỗi khoản vẫn là ước tính cho đến khi tệp riêng của tài khoản đó được nhập hoặc số tiền được xác nhận. Tìm is:provisional trong giao dịch để liệt kê chúng."
+    "explanation": "Bao gồm số tiền ước tính: {count, plural, other {# số tiền trong con số này là ước tính}} do Pryvanta tính theo tỷ giá lịch sử cho phía bên kia của một giao dịch chuyển tiền giữa các loại tiền tệ. Mỗi khoản vẫn là ước tính cho đến khi tệp riêng của tài khoản đó được nhập hoặc số tiền được xác nhận. Tìm is:provisional trong giao dịch để liệt kê chúng."
   },
   "unknownAmount": {
     "marker": "—",

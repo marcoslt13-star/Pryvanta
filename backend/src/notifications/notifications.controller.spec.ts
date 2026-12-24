@@ -95,7 +95,7 @@ describe("NotificationsController", () => {
       expect(mockUsersService.findById).toHaveBeenCalledWith("user-1");
       expect(mockEmailService.sendMail).toHaveBeenCalledWith(
         "test@example.com",
-        "Monize Test Email",
+        "Pryvanta Test Email",
         expect.any(String),
       );
     });

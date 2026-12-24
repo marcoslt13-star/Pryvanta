@@ -239,7 +239,7 @@
     "retry": "重試",
     "emptyState": {
       "title": "尚無退休計畫",
-      "body": "計畫會指定提撥進入的帳戶、每年的額度，以及哪些交易算作提撥。之後 Monize 會依計畫年度顯示截至計畫自己截止日期的已提撥金額，以及剩餘的可提撥額度。",
+      "body": "計畫會指定提撥進入的帳戶、每年的額度，以及哪些交易算作提撥。之後 Pryvanta 會依計畫年度顯示截至計畫自己截止日期的已提撥金額，以及剩餘的可提撥額度。",
       "createButton": "建立您的第一個計畫"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "{plan} 在計畫年度 {year} 的截止日期和額度數據。",
       "deadline": "截止日期",
       "deadlineHelp": "留空則使用計畫的預設值 {date}。",
-      "weekendNote": "預設截止日期 {date} 是週末。Monize 不知道國定假日，請核對稅務機關公布的日期。",
+      "weekendNote": "預設截止日期 {date} 是週末。Pryvanta 不知道國定假日，請核對稅務機關公布的日期。",
       "useSuggestion": "使用週一 {date}",
       "window": "從 {start} 到 {end} 的提撥會被統計。",
       "amount": "{limit}（{currency}）",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "您輸入該年度全部的可提撥額度，包括往年剩餘的部分。",
-        "CUMULATIVE": "您只輸入每年新增的額度，Monize 會加上往年未用完的部分。"
+        "CUMULATIVE": "您只輸入每年新增的額度，Pryvanta 會加上往年未用完的部分。"
       },
       "add": "再新增一個額度",
       "moveUp": "將額度 {index} 上移",

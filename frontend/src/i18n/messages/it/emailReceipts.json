@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Casella di posta",
-    "description": "Le conferme d'ordine vengono lette via IMAP da una casella di posta dedicata. Monize la legge soltanto: non modifica, non sposta e non elimina mai alcun messaggio.",
+    "description": "Le conferme d'ordine vengono lette via IMAP da una casella di posta dedicata. Pryvanta la legge soltanto: non modifica, non sposta e non elimina mai alcun messaggio.",
     "loading": "Caricamento della casella di posta",
     "dedicatedWarning": "Usa una casella di posta dedicata. Ogni messaggio della cartella viene letto, quindi dovrebbe contenere solo conferme d'ordine.",
     "encryptionUnavailable": "Questo server non può cifrare i segreti, quindi non è possibile salvare la password o la connessione di una casella di posta. Chiedi all'amministratore di configurare la cifratura.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Collega un account",
-      "explanation": "Google e Microsoft 365 di solito rifiutano una semplice password. Accedi invece con il provider: concedi a Monize l'accesso alla casella di posta senza digitare qui la sua password.",
+      "explanation": "Google e Microsoft 365 di solito rifiutano una semplice password. Accedi invece con il provider: concedi a Pryvanta l'accesso alla casella di posta senza digitare qui la sua password.",
       "connect": {
         "google": "Collega con Google",
         "microsoft": "Collega con Microsoft"
@@ -39,11 +39,11 @@
       "disconnect": "Scollega",
       "disconnectDialog": {
         "title": "Scollegare la casella di posta?",
-        "message": "Monize eliminerà l'accesso salvato a {provider} e smetterà di leggere la casella di posta. Le email già salvate vengono conservate."
+        "message": "Pryvanta eliminerà l'accesso salvato a {provider} e smetterà di leggere la casella di posta. Le email già salvate vengono conservate."
       },
       "disconnected": "Casella di posta scollegata",
       "disconnectFailed": "Impossibile scollegare la casella di posta",
-      "revokeNote": "Scollegare non rimuove l'autorizzazione che hai concesso. Per ritirarla, rimuovi Monize dalla pagina delle autorizzazioni di {provider}.",
+      "revokeNote": "Scollegare non rimuove l'autorizzazione che hai concesso. Per ritirarla, rimuovi Pryvanta dalla pagina delle autorizzazioni di {provider}.",
       "revokeLink": {
         "google": "Apri le autorizzazioni dell'account Google",
         "microsoft": "Apri le autorizzazioni delle app Microsoft"
@@ -80,7 +80,7 @@
       "folderLabel": "Cartella",
       "folderHelp": "La cartella da leggere. Viene aperta in sola lettura.",
       "enabledLabel": "Leggi la casella di posta automaticamente",
-      "enabledHelp": "Controlla solo la lettura automatica: se attivo, Monize legge la casella di posta ogni 15 minuti. Disattivarlo non scollega la casella, e Controlla ora la legge sia che sia attivo sia che non lo sia.",
+      "enabledHelp": "Controlla solo la lettura automatica: se attivo, Pryvanta legge la casella di posta ogni 15 minuti. Disattivarlo non scollega la casella, e Controlla ora la legge sia che sia attivo sia che non lo sia.",
       "aiModeLabel": "Modalità IA",
       "aiModeHelp": "Indica se il controllo può usare il provider IA che hai configurato per le ricevute. Riconosci con l'IA e Prepara un profilo con l'IA interpellano l'assistente nella chat qualunque sia la modalità, e una risposta dell'IA è sempre una proposta o una bozza che approvi tu.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Risultato dell'importazione",
         "file": "{name}: {stored} salvati, {duplicates} duplicati, {skipped} ignorati",
         "summary": "{processed, plural, one {# email in attesa elaborata.} other {# email in attesa elaborate.}}",
-        "pendingLeft": "{count, plural, one {# email attende ancora di essere elaborata. Monize la elabora alla prossima lettura della casella.} other {# email attendono ancora di essere elaborate. Monize le elabora alla prossima lettura della casella.}}",
+        "pendingLeft": "{count, plural, one {# email attende ancora di essere elaborata. Pryvanta la elabora alla prossima lettura della casella.} other {# email attendono ancora di essere elaborate. Pryvanta le elabora alla prossima lettura della casella.}}",
         "processFailed": "{count, plural, one {# email non ha potuto essere elaborata.} other {# email non hanno potuto essere elaborate.}}",
-        "processingStopped": "L’elaborazione delle email importate si è interrotta. Le email restano salvate. Monize le elabora alla prossima lettura della casella.",
+        "processingStopped": "L’elaborazione delle email importate si è interrotta. Le email restano salvate. Pryvanta le elabora alla prossima lettura della casella.",
         "truncated": "{count} messaggi non sono stati letti perché un'importazione ha un limite. Importali di nuovo in una seconda esecuzione.",
         "oversized": "{name}: {count} messaggi più grandi di {max} non sono stati inviati.",
         "stopped": "L'importazione si è fermata dopo {done} parti su {total}. Le email già importate sono conservate. Importa di nuovo gli stessi file per continuare. Le email già importate non vengono salvate due volte.",
@@ -471,7 +471,7 @@
       "delete": "Eliminarle",
       "readHelp": "Il profilo legge ogni email corrispondente con i modelli qui sotto.",
       "ignoreHelp": "Ogni email che corrisponde a questo profilo viene ignorata all'arrivo: non propone nulla. Per i mittenti con le cui email non vuoi mai avere a che fare.",
-      "deleteHelp": "Ogni email che corrisponde a questo profilo viene eliminata da Monize all'arrivo (resta nella tua casella di posta). Un'email eliminata non può essere recuperata.",
+      "deleteHelp": "Ogni email che corrisponde a questo profilo viene eliminata da Pryvanta all'arrivo (resta nella tua casella di posta). Un'email eliminata non può essere recuperata.",
       "noReading": "Questo profilo non legge nulla, quindi non servono modelli, categorie né abbinamento. I domini dei mittenti e le parole dell'oggetto qui sopra decidono quali email prende."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Collega una casella di posta",
-        "body": "Usa una casella di posta dedicata che riceva le tue conferme d'ordine. Monize la legge soltanto.",
+        "body": "Usa una casella di posta dedicata che riceva le tue conferme d'ordine. Pryvanta la legge soltanto.",
         "action": "Collega una casella di posta"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Crea un profilo per un mittente",
-        "body": "Un profilo dice a Monize come leggere le conferme d'ordine di un mittente. Scrivine uno oppure preparane una bozza da un'email salvata.",
+        "body": "Un profilo dice a Pryvanta come leggere le conferme d'ordine di un mittente. Scrivine uno oppure preparane una bozza da un'email salvata.",
         "action": "Apri i profili"
       },
       "review": {

@@ -239,7 +239,7 @@
     "retry": "Réessayer",
     "emptyState": {
       "title": "Aucun plan de retraite pour l’instant",
-      "body": "Un plan indique les comptes sur lesquels arrivent les cotisations d’une personne, le plafond de chaque année et ce qui compte comme cotisation. Monize affiche ensuite ce qui a été cotisé pour chaque année du plan, jusqu’à l’échéance propre au plan, et la marge restante.",
+      "body": "Un plan indique les comptes sur lesquels arrivent les cotisations d’une personne, le plafond de chaque année et ce qui compte comme cotisation. Pryvanta affiche ensuite ce qui a été cotisé pour chaque année du plan, jusqu’à l’échéance propre au plan, et la marge restante.",
       "createButton": "Créer votre premier plan"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "L’échéance et les montants des plafonds de {plan} pour l’année du plan {year}.",
       "deadline": "Échéance",
       "deadlineHelp": "Laissez vide pour utiliser l’échéance par défaut du plan, {date}.",
-      "weekendNote": "L’échéance par défaut, {date}, tombe un week-end. Monize ne connaît pas les jours fériés, vérifiez donc la date indiquée par votre administration fiscale.",
+      "weekendNote": "L’échéance par défaut, {date}, tombe un week-end. Pryvanta ne connaît pas les jours fériés, vérifiez donc la date indiquée par votre administration fiscale.",
       "useSuggestion": "Utiliser le lundi {date}",
       "window": "Les cotisations comptent du {start} au {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Vous saisissez toute la marge de l’année, y compris ce qui reste des années précédentes.",
-        "CUMULATIVE": "Vous saisissez uniquement la nouvelle marge de chaque année, et Monize ajoute ce que les années précédentes ont laissé inutilisé."
+        "CUMULATIVE": "Vous saisissez uniquement la nouvelle marge de chaque année, et Pryvanta ajoute ce que les années précédentes ont laissé inutilisé."
       },
       "add": "Ajouter un autre plafond",
       "moveUp": "Monter le plafond {index}",

@@ -276,7 +276,7 @@
   },
   "provisional": {
     "label": "[XX-Estimated amount-XX]",
-    "tooltip": "[XX-Monize estimated this amount at the historical exchange rate when it imported the other account's side of this transfer. It stays an estimate until this account's own file is imported or you confirm the amount.-XX]",
+    "tooltip": "[XX-Pryvanta estimated this amount at the historical exchange rate when it imported the other account's side of this transfer. It stays an estimate until this account's own file is imported or you confirm the amount.-XX]",
     "confirmAction": "[XX-Confirm amount-XX]",
     "confirmActionTitle": "[XX-Keep this amount as the actual amount received or paid-XX]",
     "confirmed": "[XX-Amount confirmed-XX]",

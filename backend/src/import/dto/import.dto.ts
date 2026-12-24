@@ -1107,7 +1107,7 @@ export class CsvColumnMappingConfigDto {
 
   @ApiPropertyOptional({
     description:
-      "Column index for reconciliation status field (values are mapped to Monize statuses via keyword matching)",
+      "Column index for reconciliation status field (values are mapped to Pryvanta statuses via keyword matching)",
   })
   @IsOptional()
   @IsInt()

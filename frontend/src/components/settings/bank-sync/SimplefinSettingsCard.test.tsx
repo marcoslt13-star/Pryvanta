@@ -149,7 +149,7 @@ describe("SimpleFIN settings", () => {
   it("confirms local removal and explains separate remote revocation", async () => {
     api.getStatus.mockResolvedValue(status(true));
     await mount();
-    await click("Remove SimpleFIN from Monize");
+    await click("Remove SimpleFIN from Pryvanta");
     const dialog = screen.getByRole("dialog");
     expect(
       within(dialog).getByText(/Revoke the app token in Bridge/),
@@ -158,7 +158,7 @@ describe("SimpleFIN settings", () => {
     await act(async () => {
       fireEvent.click(
         within(dialog).getByRole("button", {
-          name: "Remove SimpleFIN from Monize",
+          name: "Remove SimpleFIN from Pryvanta",
         }),
       );
     });
@@ -226,7 +226,7 @@ describe("SimpleFIN settings", () => {
         screen.getByText("Could not load SimpleFIN status."),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Remove SimpleFIN from Monize" }),
+        screen.getByRole("button", { name: "Remove SimpleFIN from Pryvanta" }),
       ).toBeDisabled();
     } finally {
       timer.mockRestore();

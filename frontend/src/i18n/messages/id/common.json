@@ -1,4 +1,5 @@
 {
+  "appDescription": "Keuangan • Investasi • Kekayaan",
   "chartFlag": {
     "dismiss": "Sembunyikan nilai ini"
   },
@@ -17,7 +18,7 @@
     "showNextLogin": "Tampilkan saat masuk berikutnya",
     "close": "Tutup",
     "unavailable": "Catatan rilis untuk versi ini tidak tersedia.",
-    "englishOnly": "Catatan rilis di bawah ini hanya tersedia dalam bahasa Inggris. Monize sendiri, termasuk tur berpanduan, mengikuti pengaturan bahasa Anda."
+    "englishOnly": "Catatan rilis di bawah ini hanya tersedia dalam bahasa Inggris. Pryvanta sendiri, termasuk tur berpanduan, mengikuti pengaturan bahasa Anda."
   },
   "transferPayee": "{direction, select, to {Transfer ke {name}} other {Transfer dari {name}}}",
   "transferBadge": "Transfer",
@@ -296,7 +297,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(termasuk jumlah perkiraan)",
-    "explanation": "Termasuk jumlah perkiraan: {count, plural, other {# jumlah dalam angka ini adalah perkiraan}} yang dibuat Monize dengan kurs historis untuk sisi lain dari transfer lintas mata uang. Masing-masing tetap perkiraan sampai file milik akun tersebut diimpor atau jumlahnya dikonfirmasi. Cari is:provisional di transaksi untuk menampilkannya."
+    "explanation": "Termasuk jumlah perkiraan: {count, plural, other {# jumlah dalam angka ini adalah perkiraan}} yang dibuat Pryvanta dengan kurs historis untuk sisi lain dari transfer lintas mata uang. Masing-masing tetap perkiraan sampai file milik akun tersebut diimpor atau jumlahnya dikonfirmasi. Cari is:provisional di transaksi untuk menampilkannya."
   },
   "unknownAmount": {
     "marker": "—",

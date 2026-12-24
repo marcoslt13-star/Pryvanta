@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Noch keine Pakete verfolgt",
-      "description": "Monize verfolgt einen Einkauf von selbst, sobald eine Versand-E-Mail in Ihrem Postfach dazu passt. Tragen Sie die Bestellnummer in die Referenznummer der Buchung ein, damit die E-Mails sie finden."
+      "description": "Pryvanta verfolgt einen Einkauf von selbst, sobald eine Versand-E-Mail in Ihrem Postfach dazu passt. Tragen Sie die Bestellnummer in die Referenznummer der Buchung ein, damit die E-Mails sie finden."
     },
     "summary": {
       "label": "Lieferübersicht",

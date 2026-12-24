@@ -193,7 +193,7 @@ describe('MailboxForm', () => {
     it('says in its tooltip that the switch controls only the automatic reading every 15 minutes, and that Poll now works either way', async () => {
       await renderForm(makeMailbox());
       const help = screen.getByRole('button', { name: /^Controls only the automatic reading/ });
-      expect(help).toHaveAccessibleName(/when on, Monize reads the mailbox every 15 minutes/);
+      expect(help).toHaveAccessibleName(/when on, Pryvanta reads the mailbox every 15 minutes/);
       expect(help).toHaveAccessibleName(/does not disconnect the mailbox/);
       expect(help).toHaveAccessibleName(/Poll now reads it whether this is on or off/);
     });

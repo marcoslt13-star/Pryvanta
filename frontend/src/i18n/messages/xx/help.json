@@ -51,7 +51,7 @@
     "tour": {
       "prompt": "[XX-This page has a guided tour.-XX]"
     },
-    "version": "[XX-Guide for Monize {version}-XX]",
+    "version": "[XX-Guide for Pryvanta {version}-XX]",
     "latestOnline": "[XX-The latest guide is on monize.net-XX]"
   },
   "search": {

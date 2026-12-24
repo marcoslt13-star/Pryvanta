@@ -29,7 +29,7 @@ export function buildEmailReceiptsAttentionNotification(
     type: NotificationType.EMAIL_RECEIPTS_ATTENTION,
     severity: NotificationSeverity.INFO,
     title: "Email receipts need attention",
-    message: `Your receipts inbox holds ${counts.noParser} without a profile and ${counts.parseFailed} that their profile did not recognize. Open Monize to review.`,
+    message: `Your receipts inbox holds ${counts.noParser} without a profile and ${counts.parseFailed} that their profile did not recognize. Open Pryvanta to review.`,
     data: { noParser: counts.noParser, parseFailed: counts.parseFailed },
     // The receipts hub on its Emails tab (the tab has no status parameter).
     target: "/email-receipts?tab=emails",

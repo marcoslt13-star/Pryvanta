@@ -2,7 +2,7 @@
   "language": {
     "label": "Bahasa",
     "browserOption": "Gunakan lokal browser (deteksi otomatis: {locale})",
-    "helpText": "Pilih bahasa yang digunakan di seluruh antarmuka Monize. Format angka dan tanggal dikendalikan secara terpisah di bawah.",
+    "helpText": "Pilih bahasa yang digunakan di seluruh antarmuka Pryvanta. Format angka dan tanggal dikendalikan secara terpisah di bawah.",
     "saved": "Bahasa diperbarui",
     "saveFailed": "Gagal menyimpan bahasa"
   },
@@ -145,7 +145,7 @@
     "preferredExchangesHelp": "Pilih hingga 3 bursa dalam urutan prioritas. Ini akan diprioritaskan saat mencari keamanan dokumen.",
     "exchangePriorityPlaceholder": "Prioritas {n}",
     "defaultQuoteProviderLabel": "Penyedia Kuotasi Saham Bawaan",
-    "defaultQuoteProviderHelp": "Digunakan saat keamanan dokumen tidak memiliki penggantian penyedia. Jika penyedia yang dipilih gagal, Monize secara otomatis mencoba yang lain.",
+    "defaultQuoteProviderHelp": "Digunakan saat keamanan dokumen tidak memiliki penggantian penyedia. Jika penyedia yang dipilih gagal, Pryvanta secara otomatis mencoba yang lain.",
     "msnNoIntradayNote": "Catatan: MSN Money tidak menyediakan data kuotasi intraday, sehingga rentang 1D / 1W / 1M pada grafik Nilai Portofolio Dari Waktu ke Waktu tidak tersedia untuk kepemilikan yang dilacak MSN.",
     "msnNotConfigured": "MSN dipilih sebagai penyedia kuotasi bawaan, tetapi MSN_API_KEY tidak dikonfigurasi di server. Kuotasi MSN akan gagal hingga administrator menetapkan variabel lingkungan dan memulai ulang backend.",
     "dateFormatLabel": "Format Tanggal",
@@ -158,11 +158,11 @@
     "taxYearStartDayLabel": "Tanggal mulai tahun pajak",
     "taxYearStartHelp": "Laporan Ringkasan Pajak mencakup satu tahun pajak mulai dari tanggal ini. Biarkan 1 Januari untuk tahun pajak kalender.",
     "showCreatedAtLabel": "Tampilkan Tanggal Dibuat di formulir transaksi",
-    "showCreatedAtTooltip": "Menampilkan tanggal dan waktu transaksi pertama kali dibuat pada formulir transaksi. Ini terpisah dari tanggal transaksi dan dapat membantu Anda mengetahui kapan entri sebenarnya ditambahkan ke Monize.",
+    "showCreatedAtTooltip": "Menampilkan tanggal dan waktu transaksi pertama kali dibuat pada formulir transaksi. Ini terpisah dari tanggal transaksi dan dapat membantu Anda mengetahui kapan entri sebenarnya ditambahkan ke Pryvanta.",
     "showWhatsNewLabel": "Tampilkan Yang Baru setelah pembaruan",
-    "showWhatsNewTooltip": "Menampilkan ringkasan catatan rilis saat pertama kali Anda masuk setelah Monize diperbarui ke versi baru. Anda selalu dapat membukanya kembali dengan mengeklik nomor versi di bagian bawah halaman ini atau di layar masuk.",
+    "showWhatsNewTooltip": "Menampilkan ringkasan catatan rilis saat pertama kali Anda masuk setelah Pryvanta diperbarui ke versi baru. Anda selalu dapat membukanya kembali dengan mengeklik nomor versi di bagian bawah halaman ini atau di layar masuk.",
     "lockReconciledLabel": "Kunci transaksi yang direkonsiliasi",
-    "lockReconciledTooltip": "Saat ini nonaktif, Monize memperingatkan Anda sebelum perubahan yang akan menggeser tanggal atau jumlah transaksi yang direkonsiliasi, lalu mengizinkannya. Saat aktif, transaksi yang direkonsiliasi sama sekali tidak dapat diedit, dihapus, atau dibatalkan rekonsiliasinya. Nonaktifkan lagi untuk melakukan koreksi.",
+    "lockReconciledTooltip": "Saat ini nonaktif, Pryvanta memperingatkan Anda sebelum perubahan yang akan menggeser tanggal atau jumlah transaksi yang direkonsiliasi, lalu mengizinkannya. Saat aktif, transaksi yang direkonsiliasi sama sekali tidak dapat diedit, dihapus, atau dibatalkan rekonsiliasinya. Nonaktifkan lagi untuk melakukan koreksi.",
     "investmentDescriptionAsCashPayeeLabel": "Tampilkan deskripsi investasi sebagai penerima baris kas",
     "investmentDescriptionAsCashPayeeTooltip": "Jika aktif, baris kas yang terhubung dengan transaksi investasi menampilkan deskripsi transaksi sebagai penerima (misalnya nama sekuritas), dan teks yang dihasilkan seperti \"Dividend: ABC 10.00\" pindah ke deskripsi baris kas. Transaksi tanpa deskripsi tetap memakai penerima yang dihasilkan. Berlaku untuk transaksi yang Anda simpan setelah opsi ini diaktifkan; baris kas yang sudah ada tidak diubah.",
     "timeFormatLabel": "Format Waktu",
@@ -216,7 +216,7 @@
     "uiStyleOptions": {
       "standard": {
         "name": "Standar",
-        "description": "Tampilan Monize yang sudah dikenal."
+        "description": "Tampilan Pryvanta yang sudah dikenal."
       },
       "folio": {
         "name": "Folio",
@@ -336,13 +336,13 @@
       "collapsedDevicesUnavailable": "Daftar perangkat tidak tersedia",
       "diagnostics": {
         "summary": "Diagnostik notifikasi",
-        "intro": "Apa yang dilaporkan peramban dan perangkat ini ke Monize tentang notifikasi. Segarkan setelah mengubah pengaturan, lalu gunakan Salin untuk mengirim laporan lengkap.",
+        "intro": "Apa yang dilaporkan peramban dan perangkat ini ke Pryvanta tentang notifikasi. Segarkan setelah mengubah pengaturan, lalu gunakan Salin untuk mengirim laporan lengkap.",
         "refresh": "Segarkan",
         "copy": "Salin laporan",
         "copied": "Diagnostik disalin ke papan klip"
       },
-      "description": "Daftarkan perangkat ini agar Monize dapat menghubunginya bahkan saat aplikasi ditutup. Untuk saat ini hanya notifikasi uji yang dikirim lewat jalur ini; sisanya tetap masuk ke bel.",
-      "androidNotify": "Di Android, izin yang diberikan saja tidak cukup: sistem masih dapat menyembunyikan notifikasi. Tekan dan tahan ikon Monize di layar utama, ketuk Info aplikasi, lalu Notifikasi, dan pastikan semuanya aktif.",
+      "description": "Daftarkan perangkat ini agar Pryvanta dapat menghubunginya bahkan saat aplikasi ditutup. Untuk saat ini hanya notifikasi uji yang dikirim lewat jalur ini; sisanya tetap masuk ke bel.",
+      "androidNotify": "Di Android, izin yang diberikan saja tidak cukup: sistem masih dapat menyembunyikan notifikasi. Tekan dan tahan ikon Pryvanta di layar utama, ketuk Info aplikasi, lalu Notifikasi, dan pastikan semuanya aktif.",
       "permissionHint": "Saat Anda mengaktifkannya, peramban akan meminta izin untuk menampilkan notifikasi. Tidak ada yang dikirim sebelum Anda mengizinkan.",
       "enableButton": "Aktifkan di perangkat ini",
       "enablingButton": "Mengaktifkan...",
@@ -359,22 +359,22 @@
       "unnamedDevice": "Perangkat tanpa nama",
       "noLiveDevices": "Belum ada perangkat terdaftar. Aktifkan push di perangkat ini untuk mengirim uji coba.",
       "noDeliverableDevices": "Semua perangkat sudah keluar, jadi pengujian tidak dapat dikirim ke mana pun. Notifikasi push dilanjutkan di perangkat saat Anda masuk lagi di sana.",
-      "notConfigured": "Push peramban tidak tersedia di instans Monize ini. Administrator dapat mengaktifkannya di area Admin.",
-      "disabledByAdmin": "Administrator telah mematikan push peramban untuk instans Monize ini.",
-      "keyUnreadable": "Monize tidak dapat membaca pasangan kunci push instans ini, sehingga tidak ada yang terkirim. Administrator dapat memulihkannya dengan merotasi pasangan kunci di area Admin.",
-      "serverKeyMissing": "Instance Monize ini tidak memiliki kunci enkripsi yang dibutuhkan untuk membuka pasangan kunci push-nya, sehingga tidak ada yang dapat dikirim. Administrator harus menyetelnya di deployment dan memulai ulang.",
-      "statusUnavailable": "Monize tidak dapat memeriksa apakah push peramban tersedia. Muat ulang halaman untuk mencoba lagi.",
-      "devicesUnavailable": "Monize tidak dapat memuat perangkat terdaftar Anda. Semua hal lain di halaman ini tetap berfungsi; muat ulang untuk mencoba lagi.",
+      "notConfigured": "Push peramban tidak tersedia di instans Pryvanta ini. Administrator dapat mengaktifkannya di area Admin.",
+      "disabledByAdmin": "Administrator telah mematikan push peramban untuk instans Pryvanta ini.",
+      "keyUnreadable": "Pryvanta tidak dapat membaca pasangan kunci push instans ini, sehingga tidak ada yang terkirim. Administrator dapat memulihkannya dengan merotasi pasangan kunci di area Admin.",
+      "serverKeyMissing": "Instance Pryvanta ini tidak memiliki kunci enkripsi yang dibutuhkan untuk membuka pasangan kunci push-nya, sehingga tidak ada yang dapat dikirim. Administrator harus menyetelnya di deployment dan memulai ulang.",
+      "statusUnavailable": "Pryvanta tidak dapat memeriksa apakah push peramban tersedia. Muat ulang halaman untuk mencoba lagi.",
+      "devicesUnavailable": "Pryvanta tidak dapat memuat perangkat terdaftar Anda. Semua hal lain di halaman ini tetap berfungsi; muat ulang untuk mencoba lagi.",
       "unsupported": {
         "unsupported": "Peramban ini tidak dapat menerima notifikasi push.",
-        "denied": "Notifikasi diblokir untuk Monize di peramban ini. Izinkan di pengaturan situs peramban, lalu muat ulang halaman ini.",
-        "ios-browser": "Di iPhone dan iPad, notifikasi push hanya berfungsi setelah Monize dipasang ke Layar Utama. Gunakan Bagikan, lalu Tambahkan ke Layar Utama, dan buka Monize dari sana.",
+        "denied": "Notifikasi diblokir untuk Pryvanta di peramban ini. Izinkan di pengaturan situs peramban, lalu muat ulang halaman ini.",
+        "ios-browser": "Di iPhone dan iPad, notifikasi push hanya berfungsi setelah Pryvanta dipasang ke Layar Utama. Gunakan Bagikan, lalu Tambahkan ke Layar Utama, dan buka Pryvanta dari sana.",
         "shell": {
-          "electron": "Notifikasi tidak tersedia di jendela desktop Monize. Buka Monize di browser dari menu baki (\"Open in browser\"), dan notifikasi push tetap berfungsi di sana.",
-          "capacitor": "Notifikasi push belum tersedia di aplikasi Monize untuk Android. Buka Monize di browser untuk menerimanya."
+          "electron": "Notifikasi tidak tersedia di jendela desktop Pryvanta. Buka Pryvanta di browser dari menu baki (\"Open in browser\"), dan notifikasi push tetap berfungsi di sana.",
+          "capacitor": "Notifikasi push belum tersedia di aplikasi Pryvanta untuk Android. Buka Pryvanta di browser untuk menerimanya."
         }
       },
-      "native": "Aplikasi desktop Monize menampilkan notifikasi Anda di PC ini selama aplikasi berjalan, juga saat jendelanya ditutup ke baki, jadi tidak ada yang perlu diaktifkan di sini. Pengaturan notifikasi Windows menentukan cara notifikasi tersebut muncul.",
+      "native": "Aplikasi desktop Pryvanta menampilkan notifikasi Anda di PC ini selama aplikasi berjalan, juga saat jendelanya ditutup ke baki, jadi tidak ada yang perlu diaktifkan di sini. Pengaturan notifikasi Windows menentukan cara notifikasi tersebut muncul.",
       "disabledReason": {
         "GONE": "Tidak dapat dijangkau lagi. Aktifkan kembali push di peramban tersebut.",
         "KEY_ROTATED": "Dinonaktifkan saat instans ini merotasi pasangan kunci push. Aktifkan kembali push di peramban tersebut.",
@@ -383,10 +383,10 @@
       "toasts": {
         "enabled": "Notifikasi push diaktifkan di perangkat ini",
         "enableFailed": "Tidak dapat mengaktifkan notifikasi push",
-        "permissionDenied": "Peramban ini memblokir notifikasi Monize. Izinkan di pengaturan situs lalu coba lagi.",
-        "permissionDeniedIos": "Notifikasi diblokir untuk Monize. Buka Pengaturan iOS, lalu Notifikasi, lalu Monize, untuk mengizinkannya.",
+        "permissionDenied": "Peramban ini memblokir notifikasi Pryvanta. Izinkan di pengaturan situs lalu coba lagi.",
+        "permissionDeniedIos": "Notifikasi diblokir untuk Pryvanta. Buka Pengaturan iOS, lalu Notifikasi, lalu Pryvanta, untuk mengizinkannya.",
         "permissionDismissed": "Notifikasi tidak diaktifkan. Pilih Izinkan saat peramban bertanya.",
-        "permissionNoPrompt": "Notifikasi tidak diaktifkan dan tidak ada permintaan yang muncul. Buka Pengaturan iOS, lalu Notifikasi, lalu Monize, dan izinkan di sana. Jika Monize tidak ada dalam daftar, hapus dari Layar Utama, tambahkan kembali (Bagikan, lalu Tambah ke Layar Utama) lalu coba sekali lagi.",
+        "permissionNoPrompt": "Notifikasi tidak diaktifkan dan tidak ada permintaan yang muncul. Buka Pengaturan iOS, lalu Notifikasi, lalu Pryvanta, dan izinkan di sana. Jika Pryvanta tidak ada dalam daftar, hapus dari Layar Utama, tambahkan kembali (Bagikan, lalu Tambah ke Layar Utama) lalu coba sekali lagi.",
         "removed": "Perangkat dihapus",
         "removeFailed": "Tidak dapat menghapus perangkat",
         "testSent": "{count, plural, other {Notifikasi uji coba dikirim ke # perangkat}}",
@@ -422,7 +422,7 @@
     },
     "preferences": {
       "heading": "Cara memberi tahu saya",
-      "description": "Pilih jenis mana yang dikirim Monize lewat email atau push, dan seberapa sering.",
+      "description": "Pilih jenis mana yang dikirim Pryvanta lewat email atau push, dan seberapa sering.",
       "categoryHeader": "Notifikasi",
       "channels": {
         "emailReport": "Email (laporan)",
@@ -500,7 +500,7 @@
   "about": {
     "heading": "Tentang",
     "description": "Apa yang dijalankan instans ini, serta di mana menemukan catatan rilis, lisensi, dan kebijakan keamanan.",
-    "appName": "Monize",
+    "appName": "Pryvanta",
     "tagline": "Manajemen keuangan pribadi yang di-host sendiri.",
     "versionLabel": "Versi",
     "versionUnknown": "Tidak diketahui",
@@ -715,9 +715,9 @@
   },
   "connectedApps": {
     "heading": "Aplikasi Terhubung",
-    "description": "Aplikasi yang Anda izinkan masuk ke akun Monize Anda dari layar persetujuannya, seperti asisten AI yang terhubung melalui MCP. Setiap baris diawali dengan tujuan otorisasi aplikasi, karena nama aplikasi adalah apa pun yang dipilihnya sendiri. Cabut aplikasi apa pun yang tidak Anda kenali.",
+    "description": "Aplikasi yang Anda izinkan masuk ke akun Pryvanta Anda dari layar persetujuannya, seperti asisten AI yang terhubung melalui MCP. Setiap baris diawali dengan tujuan otorisasi aplikasi, karena nama aplikasi adalah apa pun yang dipilihnya sendiri. Cabut aplikasi apa pun yang tidak Anda kenali.",
     "emptyTitle": "Tidak ada aplikasi terhubung",
-    "emptyDescription": "Saat Anda mengizinkan aplikasi di layar persetujuan Monize, aplikasi itu muncul di sini.",
+    "emptyDescription": "Saat Anda mengizinkan aplikasi di layar persetujuan Pryvanta, aplikasi itu muncul di sini.",
     "loadError": "Aplikasi terhubung tidak dapat dimuat, sehingga daftar ini mungkin tidak lengkap.",
     "retryButton": "Coba lagi",
     "callsItself": "Menyebut dirinya “{name}”",
@@ -736,7 +736,7 @@
     "revokeAriaLabel": "Cabut {name}",
     "revokeModal": {
       "title": "Cabut aplikasi ini?",
-      "message": "“{name}” langsung kehilangan akses ke akun Monize Anda. Untuk menggunakannya lagi, hubungkan kembali dari aplikasinya.",
+      "message": "“{name}” langsung kehilangan akses ke akun Pryvanta Anda. Untuk menggunakannya lagi, hubungkan kembali dari aplikasinya.",
       "confirmLabel": "Cabut",
       "revoking": "Mencabut..."
     },
@@ -748,7 +748,7 @@
   },
   "autoBackup": {
     "heading": "Pencadangan Otomatis",
-    "description": "Satu jadwal untuk seluruh deployment: server mencadangkan data setiap akun ke penyimpanan di bawah ini. Karena Monize berjalan di Docker, folder lokal harus dipetakan ke dalam kontainer sebagai volume (mis. -v /host/backups:/data/backups).",
+    "description": "Satu jadwal untuk seluruh deployment: server mencadangkan data setiap akun ke penyimpanan di bawah ini. Karena Pryvanta berjalan di Docker, folder lokal harus dipetakan ke dalam kontainer sebagai volume (mis. -v /host/backups:/data/backups).",
     "adminManagedNote": "Hanya administrator yang dapat mengubah kebijakan ini, dan kebijakan ini berlaku untuk setiap akun pada deployment ini, masing-masing ke folder tersendiri.",
     "demoDisabledNote": "Kontrol ini hanya-baca dalam mode demo.",
     "loadingText": "Memuat...",
@@ -1073,20 +1073,20 @@
     "sharedDataLabel": "Data bersama: {count}",
     "editAccessButton": "Edit akses",
     "resetPasswordButton": "Atur ulang kata sandi",
-    "resetPasswordDisabledTitle": "Orang ini mengelola kata sandi mereka sendiri (mereka memiliki akun Monize sendiri atau akses delegasi di tempat lain).",
+    "resetPasswordDisabledTitle": "Orang ini mengelola kata sandi mereka sendiri (mereka memiliki akun Pryvanta sendiri atau akses delegasi di tempat lain).",
     "removeButton": "Hapus",
     "createModal": {
       "title": "Tambah delegasi",
       "description": "Berikan akses terbatas kepada orang lain ke akun Anda.",
       "emailLabel": "Surel",
       "emailPlaceholder": "Surel delegasi",
-      "checkingEmail": "Memeriksa email ini terhadap akun Monize yang sudah ada…",
+      "checkingEmail": "Memeriksa email ini terhadap akun Pryvanta yang sudah ada…",
       "retryEmailCheck": "Periksa lagi",
       "firstNameLabel": "Nama depan",
       "firstNamePlaceholder": "Nama depan (opsional)",
       "lastNameLabel": "Nama belakang",
       "lastNamePlaceholder": "Nama belakang (opsional)",
-      "existingAccountNotice": "Orang ini sudah memiliki login Monize. Mereka akan menyimpan kredensial mereka sendiri dan hanya diberikan akses bersama tambahan — tidak diperlukan kata sandi atau undangan.",
+      "existingAccountNotice": "Orang ini sudah memiliki login Pryvanta. Mereka akan menyimpan kredensial mereka sendiri dan hanya diberikan akses bersama tambahan — tidak diperlukan kata sandi atau undangan.",
       "sendInviteLabel": "Kirim undangan surel alih-alih menetapkan kata sandi",
       "passwordLabel": "Kata Sandi",
       "passwordPlaceholder": "Tetapkan kata sandi",
@@ -1094,7 +1094,7 @@
     },
     "revokeDialog": {
       "title": "Hapus delegasi",
-      "message": "Hapus delegasi ini? Mereka kehilangan akses ke akun Anda. Jika mereka tidak memiliki akses bersama lain dan tidak pernah mengklaim surel ini sebagai akun Monize mereka sendiri, login yang dikelola pemilik juga dihapus.",
+      "message": "Hapus delegasi ini? Mereka kehilangan akses ke akun Anda. Jika mereka tidak memiliki akses bersama lain dan tidak pernah mengklaim surel ini sebagai akun Pryvanta mereka sendiri, login yang dikelola pemilik juga dihapus.",
       "removingButton": "Menghapus...",
       "removeButton": "Hapus"
     },
@@ -1118,7 +1118,7 @@
       "revokeFailed": "Gagal mencabut delegasi",
       "resetPasswordFailed": "Gagal mengatur ulang kata sandi",
       "copyFailed": "Tidak dapat menyalin ke papan klip",
-      "lookupFailed": "Tidak dapat memeriksa email ini terhadap akun Monize yang sudah ada. Penambahan delegasi ditunda sampai pemeriksaan itu berhasil, sehingga kata sandi yang sudah ada tidak pernah tertimpa secara keliru."
+      "lookupFailed": "Tidak dapat memeriksa email ini terhadap akun Pryvanta yang sudah ada. Penambahan delegasi ditunda sampai pemeriksaan itu berhasil, sehingga kata sandi yang sudah ada tidak pernah tertimpa secara keliru."
     },
     "jointLabel": "{count, plural, other {# akun bersama}}"
   },
@@ -1168,7 +1168,7 @@
     "accounts": {
       "noAccounts": "Tidak ada akun untuk diberikan.",
       "grantAll": "Berikan semua",
-      "jointRequiresFullAccount": "Akun bersama hanya dapat dibagikan dengan pengguna yang memiliki akun Monize sendiri",
+      "jointRequiresFullAccount": "Akun bersama hanya dapat dibagikan dengan pengguna yang memiliki akun Pryvanta sendiri",
       "grantAllLabel": "{op} semua akun {type}",
       "grantLabel": "Akses {op} ke {account}"
     },
@@ -1220,7 +1220,7 @@
     },
     "toursCard": {
       "title": "Tur Berpandu",
-      "description": "Semua tur yang ditawarkan Monize, lengkap dengan yang sudah Anda lihat. Mulai atau ulangi salah satunya."
+      "description": "Semua tur yang ditawarkan Pryvanta, lengkap dengan yang sudah Anda lihat. Mulai atau ulangi salah satunya."
     },
     "emergencyAccessCard": {
       "title": "Akses Darurat",
@@ -1285,7 +1285,7 @@
       "how": {
         "intro": "Saat diaktifkan, obrolan AI tidak memanggil LLM sisi server. Sebagai gantinya:",
         "step1": "Anda menjalankan agen MCP (mis. Claude CLI) di mesin Anda sendiri, masuk ke langganan Anda.",
-        "step2": "Agen melakukan long-polling ke Monize untuk perintah yang Anda ketik di obrolan dan menjawabnya menggunakan alat Monize.",
+        "step2": "Agen melakukan long-polling ke Pryvanta untuk perintah yang Anda ketik di obrolan dan menjawabnya menggunakan alat Pryvanta.",
         "step3": "Jawaban dialirkan kembali ke obrolan. Titik status menunjukkan apakah agen Anda terhubung.",
         "note": "Tidak ada yang berjalan hingga agen Anda terhubung dan mendengarkan. Obrolan menampilkan instruksi koneksi."
       }
@@ -1599,7 +1599,7 @@
       "keyUnreadable": "Server ini tidak dapat membaca kunci API yang tersimpan. Ini terjadi saat cadangan dipulihkan ke instance lain, atau setelah kunci enkripsi berubah. Masukkan kembali kuncinya untuk memperbaikinya.",
       "encryptionUnavailable": "Server ini tidak memiliki kunci enkripsi, jadi kunci API tidak dapat disimpan dengan aman. Minta administrator Anda menyiapkannya.",
       "modalTitle": "Google Places",
-      "modalSubtitle": "Monize mengirim nama penerima dan alamat yang sudah Anda miliki ke Google, dan tidak menyimpan apa pun di sana.",
+      "modalSubtitle": "Pryvanta mengirim nama penerima dan alamat yang sudah Anda miliki ke Google, dan tidak menyimpan apa pun di sana.",
       "apiKeyLabel": "Kunci API",
       "apiKeyPlaceholder": "Tempel kunci API Google Places Anda",
       "apiKeyHelp": "Buat kunci di konsol Google Cloud dengan Places API (New) diaktifkan. Biarkan kosong untuk mempertahankan kunci yang sudah disimpan.",
@@ -1656,14 +1656,14 @@
       "syncFailed": "Tidak dapat menyinkronkan bank Anda.",
       "needsPreview": "Pratinjau dan impor setiap rekening yang tertaut satu kali sebelum menyinkronkan semuanya.",
       "timeLabel": "Waktu sinkronisasi harian ({timezone})",
-      "timeHelp": "Bank dengan sinkronisasi otomatis disinkronkan sekali sehari pada waktu ini. Jika Monize tidak berjalan saat itu, sinkronisasi dijalankan tidak lama setelah Monize dimulai kembali.",
+      "timeHelp": "Bank dengan sinkronisasi otomatis disinkronkan sekali sehari pada waktu ini. Jika Pryvanta tidak berjalan saat itu, sinkronisasi dijalankan tidak lama setelah Pryvanta dimulai kembali.",
       "timeSaved": "Waktu sinkronisasi harian disimpan",
       "timeFailed": "Tidak dapat menyimpan waktu sinkronisasi harian.",
       "timeLoadFailed": "Tidak dapat memuat waktu sinkronisasi harian."
     },
     "credentials": {
       "title": "Aplikasi Enable Banking",
-      "subtitle": "Monize membaca rekening bank Anda melalui aplikasi Enable Banking milik Anda sendiri. Daftarkan satu di panel kontrol Enable Banking, lalu masukkan ID aplikasi dan kunci privatnya di sini.",
+      "subtitle": "Pryvanta membaca rekening bank Anda melalui aplikasi Enable Banking milik Anda sendiri. Daftarkan satu di panel kontrol Enable Banking, lalu masukkan ID aplikasi dan kunci privatnya di sini.",
       "notConfigured": "Belum ada aplikasi yang disiapkan.",
       "applicationId": "ID Aplikasi",
       "keyStored": "Kunci privat tersimpan.",
@@ -1677,7 +1677,7 @@
       "redirectUrlLabel": "URL Pengalihan",
       "redirectUrlHelp": "Daftarkan URL persis ini sebagai URL pengalihan di panel kontrol Enable Banking. Bank Anda mengembalikan Anda ke URL ini setelah Anda memberi otorisasi akses.",
       "redirectUrlNotPublic": "URL pengalihan tidak harus dapat diakses dari internet. Hanya browser Anda yang membukanya.",
-      "redirectUrlHttpWarning": "Aplikasi “Production” hanya menerima URL pengalihan https. URL ini memakai http, jadi hanya berfungsi dengan aplikasi “Sandbox”. Atur PUBLIC_APP_URL ke alamat https Monize.",
+      "redirectUrlHttpWarning": "Aplikasi “Production” hanya menerima URL pengalihan https. URL ini memakai http, jadi hanya berfungsi dengan aplikasi “Sandbox”. Atur PUBLIC_APP_URL ke alamat https Pryvanta.",
       "copy": "Salin",
       "copied": "Disalin",
       "copyFailed": "Tidak dapat menyalin",
@@ -1692,33 +1692,33 @@
       "removeFailed": "Tidak dapat menghapus kredensial",
       "removeConfirm": {
         "title": "Hapus kredensial",
-        "message": "ID aplikasi dan kunci privat yang tersimpan dihapus dari Monize. Anda perlu memasukkannya lagi sebelum dapat menghubungkan bank atau menyinkronkan.",
+        "message": "ID aplikasi dan kunci privat yang tersimpan dihapus dari Pryvanta. Anda perlu memasukkannya lagi sebelum dapat menghubungkan bank atau menyinkronkan.",
         "confirm": "Hapus"
       },
       "help": {
         "show": "Tampilkan bantuan penyiapan",
         "hide": "Sembunyikan bantuan penyiapan",
         "whatIsTitle": "Apa itu Enable Banking?",
-        "whatIsBody": "Enable Banking adalah perusahaan berlisensi di UE sebagai penyedia layanan informasi rekening (AISP) berdasarkan PSD2. Perusahaan ini terhubung ke bank Anda atas nama Anda dan memberi Monize akses hanya-baca ke rekening, saldo, dan transaksi Anda. Anda masuk di bank Anda sendiri. Monize dan Enable Banking tidak pernah melihat kata sandi bank Anda. Enable Banking bekerja dengan bank di Wilayah Ekonomi Eropa.",
-        "dataFlow": "Setelah Anda menghubungkan bank, Enable Banking dapat membaca data bank Anda: data rekening Anda melewati layanannya dalam perjalanan ke Monize. Enable Banking menyatakan bahwa mereka tidak menyimpan data ini. Ketentuan mereka berlaku: <terms>ketentuan API Enable Banking</terms>.",
+        "whatIsBody": "Enable Banking adalah perusahaan berlisensi di UE sebagai penyedia layanan informasi rekening (AISP) berdasarkan PSD2. Perusahaan ini terhubung ke bank Anda atas nama Anda dan memberi Pryvanta akses hanya-baca ke rekening, saldo, dan transaksi Anda. Anda masuk di bank Anda sendiri. Pryvanta dan Enable Banking tidak pernah melihat kata sandi bank Anda. Enable Banking bekerja dengan bank di Wilayah Ekonomi Eropa.",
+        "dataFlow": "Setelah Anda menghubungkan bank, Enable Banking dapat membaca data bank Anda: data rekening Anda melewati layanannya dalam perjalanan ke Pryvanta. Enable Banking menyatakan bahwa mereka tidak menyimpan data ini. Ketentuan mereka berlaku: <terms>ketentuan API Enable Banking</terms>.",
         "whatIsFree": "Untuk penggunaan pribadi, aplikasi gratis dalam mode produksi terbatas sudah cukup. Aplikasi ini hanya membaca rekening yang Anda tautkan kepadanya di panel kontrol.",
         "setupTitle": "Cara menyiapkannya",
         "step1": "Buat akun di <link>Enable Banking</link> (pilih “Get Started” dan tunggu email konfirmasi). Lalu masuk ke panel kontrol dan buka “API applications”.",
-        "step2": "Pilih “Production”. Monize membaca rekening bank asli Anda hanya melalui aplikasi Production. Pilih “Sandbox” hanya jika Anda ingin mencoba koneksi terlebih dahulu: Sandbox hanya menampilkan data demo dari bank uji coba.",
+        "step2": "Pilih “Production”. Pryvanta membaca rekening bank asli Anda hanya melalui aplikasi Production. Pilih “Sandbox” hanya jika Anda ingin mencoba koneksi terlebih dahulu: Sandbox hanya menampilkan data demo dari bank uji coba.",
         "step3": "Biarkan “Generate in the browser” terpilih untuk kunci privat.",
         "step4": "Masukkan nilai di bawah ini ke dalam formulir. Untuk “Production”, semua kolom wajib diisi.",
         "registrationValuesTitle": "Nilai yang ditempel ke formulir",
         "registrationValuesNote": "Label dan nilai tetap dalam bahasa Inggris karena panel kontrol berbahasa Inggris.",
-        "registrationTemplatesNote": "Kedua URL mengarah ke templat Monize. Dalam mode terbatas, Enable Banking tidak memeriksanya. Jika orang lain menggunakan instans Monize Anda, terbitkan halaman Anda sendiri dengan nama Anda.",
+        "registrationTemplatesNote": "Kedua URL mengarah ke templat Pryvanta. Dalam mode terbatas, Enable Banking tidak memeriksanya. Jika orang lain menggunakan instans Pryvanta Anda, terbitkan halaman Anda sendiri dengan nama Anda.",
         "emailPlaceholder": "Alamat email Anda",
         "copyField": "Salin {field}",
         "step5": "Pilih “Register”. Browser Anda menyimpan file kunci privat (.pem). Jaga kerahasiaan file ini.",
-        "step6": "Untuk “Production”, aplikasi baru menampilkan “Inactive”. Pilih “Activate by linking accounts”, pilih negara, bank Anda, dan jenis penggunaan (“personal” untuk rekening pribadi, “business” untuk rekening perusahaan), lalu pilih “Link”. Kemudian masuk ke bank Anda dan otorisasi rekening Anda. Jangan pilih “Request activation”: itu meminta ketersediaan umum, yang tidak diperlukan untuk penggunaan pribadi. Tanpa rekening yang ditautkan, bank tidak mengembalikan rekening apa pun. Nanti, saat Anda menghubungkan bank di Monize, pilih jenis penggunaan yang sama.",
+        "step6": "Untuk “Production”, aplikasi baru menampilkan “Inactive”. Pilih “Activate by linking accounts”, pilih negara, bank Anda, dan jenis penggunaan (“personal” untuk rekening pribadi, “business” untuk rekening perusahaan), lalu pilih “Link”. Kemudian masuk ke bank Anda dan otorisasi rekening Anda. Jangan pilih “Request activation”: itu meminta ketersediaan umum, yang tidak diperlukan untuk penggunaan pribadi. Tanpa rekening yang ditautkan, bank tidak mengembalikan rekening apa pun. Nanti, saat Anda menghubungkan bank di Pryvanta, pilih jenis penggunaan yang sama.",
         "step7": "Masukkan ID aplikasi dari daftar aplikasi, lalu muat file kunci privat di sini.",
-        "sandboxNote": "Transaksi dari aplikasi Sandbox adalah data demo. Tautkan rekening bank Sandbox hanya ke akun uji di Monize, bukan ke akun yang berisi transaksi asli Anda.",
+        "sandboxNote": "Transaksi dari aplikasi Sandbox adalah data demo. Tautkan rekening bank Sandbox hanya ke akun uji di Pryvanta, bukan ke akun yang berisi transaksi asli Anda.",
         "networkTitle": "Akses jaringan",
-        "networkBody": "Saat bank mengembalikan Anda, browser Anda membuka URL pengalihan. Server Enable Banking tidak terhubung ke Monize. Jadi, Monize tidak perlu dapat dijangkau dari internet atau dari alamat IP Enable Banking. URL pengalihan harus terbuka di browser yang Anda gunakan untuk memberi otorisasi akses.",
-        "networkOutbound": "Server Monize harus dapat terhubung ke api.enablebanking.com melalui HTTPS (port 443)."
+        "networkBody": "Saat bank mengembalikan Anda, browser Anda membuka URL pengalihan. Server Enable Banking tidak terhubung ke Pryvanta. Jadi, Pryvanta tidak perlu dapat dijangkau dari internet atau dari alamat IP Enable Banking. URL pengalihan harus terbuka di browser yang Anda gunakan untuk memberi otorisasi akses.",
+        "networkOutbound": "Server Pryvanta harus dapat terhubung ke api.enablebanking.com melalui HTTPS (port 443)."
       },
       "modalSource": "Dapatkan ID aplikasi dan kunci privat dari <link>panel kontrol Enable Banking</link>."
     },
@@ -1745,19 +1745,19 @@
     },
     "connections": {
       "title": "Bank yang terhubung",
-      "subtitle": "Setiap rekening bank ditautkan ke satu akun Monize, dan transaksinya yang sudah dibukukan diimpor ke dalamnya.",
+      "subtitle": "Setiap rekening bank ditautkan ke satu akun Pryvanta, dan transaksinya yang sudah dibukukan diimpor ke dalamnya.",
       "connect": "Hubungkan bank",
       "credentialsFirst": "Siapkan kredensial Enable Banking Anda di atas sebelum menghubungkan bank.",
       "loadFailed": "Tidak dapat memuat koneksi bank Anda.",
       "empty": {
         "title": "Belum ada bank yang terhubung",
-        "description": "Hubungkan bank untuk mengimpor transaksinya yang sudah dibukukan ke akun Monize Anda."
+        "description": "Hubungkan bank untuk mengimpor transaksinya yang sudah dibukukan ke akun Pryvanta Anda."
       }
     },
     "connect": {
       "title": "Hubungkan bank",
       "subtitle": "Anda akan dialihkan ke bank untuk memberi otorisasi akses hanya-baca.",
-      "whySecondAuthorization": "Di sini Anda memberi otorisasi lagi di bank Anda, meskipun Anda sudah menautkan rekening yang sama di panel kontrol Enable Banking. Panel kontrol hanya mencantumkan rekening mana yang boleh dibaca aplikasi, dan persetujuannya berakhir pada hari yang sama. Langkah ini memberi Monize persetujuannya sendiri untuk membaca saldo dan transaksi, hingga 180 hari. Saat persetujuan hampir berakhir, kartu koneksi menampilkan “Perbarui persetujuan”.",
+      "whySecondAuthorization": "Di sini Anda memberi otorisasi lagi di bank Anda, meskipun Anda sudah menautkan rekening yang sama di panel kontrol Enable Banking. Panel kontrol hanya mencantumkan rekening mana yang boleh dibaca aplikasi, dan persetujuannya berakhir pada hari yang sama. Langkah ini memberi Pryvanta persetujuannya sendiri untuk membaca saldo dan transaksi, hingga 180 hari. Saat persetujuan hampir berakhir, kartu koneksi menampilkan “Perbarui persetujuan”.",
       "countryLabel": "Negara",
       "countryPlaceholder": "Pilih negara",
       "institutionLabel": "Bank",
@@ -1773,7 +1773,7 @@
       "continue": "Lanjutkan ke bank",
       "continuing": "Menghubungkan...",
       "cancel": "Batal",
-      "unsafeUrl": "Alamat bank yang dikembalikan server bukan alamat https yang aman, sehingga Monize tidak membukanya.",
+      "unsafeUrl": "Alamat bank yang dikembalikan server bukan alamat https yang aman, sehingga Pryvanta tidak membukanya.",
       "failed": "Tidak dapat memulai koneksi"
     },
     "connection": {
@@ -1800,7 +1800,7 @@
       "disconnectFailed": "Tidak dapat memutuskan bank",
       "disconnectConfirm": {
         "title": "Putuskan {bank}",
-        "message": "Monize berhenti menyinkronkan bank ini dan meminta bank mengakhiri akses. Transaksi yang sudah diimpor tetap ada, dan menghubungkan bank lagi tidak mengimpornya untuk kedua kalinya.",
+        "message": "Pryvanta berhenti menyinkronkan bank ini dan meminta bank mengakhiri akses. Transaksi yang sudah diimpor tetap ada, dan menghubungkan bank lagi tidak mengimpornya untuk kedua kalinya.",
         "confirm": "Putuskan"
       },
       "pendingHint": "Otorisasi di bank belum diselesaikan. Perbarui persetujuan untuk mencoba kembali; akun yang sudah ditautkan tetap tersimpan.",
@@ -1839,9 +1839,9 @@
     },
     "account": {
       "unnamed": "Rekening bank tanpa nama",
-      "linkLabel": "Akun Monize",
+      "linkLabel": "Akun Pryvanta",
       "notLinked": "Belum ditautkan",
-      "noEligibleAccounts": "Tidak ada akun Monize terbuka dengan mata uang ini yang tersedia untuk ditautkan.",
+      "noEligibleAccounts": "Tidak ada akun Pryvanta terbuka dengan mata uang ini yang tersedia untuk ditautkan.",
       "linkFailed": "Tidak dapat menautkan akun",
       "unlinked": "Tautan akun dilepas",
       "unlinkFailed": "Tidak dapat melepas tautan akun",
@@ -1858,11 +1858,11 @@
       "bankBalanceAsOf": "{amount} per {date}",
       "balanceNotReported": "Tidak dilaporkan oleh bank",
       "balanceNotSynced": "Belum disinkronkan",
-      "monizeBalance": "Saldo Monize",
+      "monizeBalance": "Saldo Pryvanta",
       "difference": "Selisih",
       "differenceHelp": "Saldo bank adalah saldo yang dilaporkan bank pada tanggal yang ditampilkan. Saldo ini dapat mencakup transaksi yang belum dibukukan bank, atau dibukukan setelah tanggal tersebut, sehingga selisih kecil di antara sinkronisasi adalah hal yang wajar.",
-      "differenceHidden": "Saldo bank dalam {bankCurrency} dan akun Monize dalam {monizeCurrency}, sehingga selisih tidak ditampilkan.",
-      "deletedNote": "Transaksi yang Anda hapus di Monize tidak diimpor lagi oleh sinkronisasi berikutnya, sehingga baris yang dihapus tetap terhapus.",
+      "differenceHidden": "Saldo bank dalam {bankCurrency} dan akun Pryvanta dalam {monizeCurrency}, sehingga selisih tidak ditampilkan.",
+      "deletedNote": "Transaksi yang Anda hapus di Pryvanta tidak diimpor lagi oleh sinkronisasi berikutnya, sehingga baris yang dihapus tetap terhapus.",
       "createNew": "Buat akun baru",
       "suggestedName": "{type} {number}",
       "createdLinked": "Akun dibuat dan ditautkan",
@@ -1875,7 +1875,7 @@
       "title": "Tautkan ke {account}",
       "editTitle": "Tanggal mulai untuk {account}",
       "syncFromLabel": "Impor transaksi mulai",
-      "syncFromHelp": "Diisi dengan tanggal yang dipilih Monize secara default. Kosongkan kolom dan Monize akan memilihnya untuk Anda.",
+      "syncFromHelp": "Diisi dengan tanggal yang dipilih Pryvanta secara default. Kosongkan kolom dan Pryvanta akan memilihnya untuk Anda.",
       "beforeCutoff": "Transaksi yang dibukukan bank sebelum tanggal ini tidak pernah diimpor.",
       "duplicateWarning": "Tanggal yang lebih awal dari transaksi terbaru di akun dapat membuat duplikat transaksi yang sudah Anda masukkan.",
       "save": "Tautkan akun",
@@ -1886,7 +1886,7 @@
       "editSaved": "Tanggal mulai disimpan",
       "saveFailed": "Tidak dapat menyimpan tautan",
       "loadingDefaults": "Membaca akun...",
-      "defaultsFailed": "Transaksi terbaru di akun ini tidak dapat dibaca, sehingga Monize tidak dapat mengatakan apakah tanggal mulai ini dapat membuat duplikat.",
+      "defaultsFailed": "Transaksi terbaru di akun ini tidak dapat dibaca, sehingga Pryvanta tidak dapat mengatakan apakah tanggal mulai ini dapat membuat duplikat.",
       "newestTransaction": "Transaksi terbaru di akun ini: {date}",
       "emptyAccount": "{days, plural, other {Akun kosong: impor mencakup # hari terakhir}}"
     },
@@ -1913,7 +1913,7 @@
     },
     "callback": {
       "title": "Menghubungkan bank Anda",
-      "subtitle": "Harap tunggu sementara Monize menyelesaikan koneksi",
+      "subtitle": "Harap tunggu sementara Pryvanta menyelesaikan koneksi",
       "success": "Bank terhubung",
       "successNamed": "Terhubung ke {bank}",
       "bankError": "Bank Anda tidak memberikan akses: {message}",
@@ -1937,7 +1937,7 @@
     },
     "preview": {
       "title": "Pratinjau impor ke {account}",
-      "description": "Tidak ada yang diimpor sampai Anda mengonfirmasi. Ini yang dilaporkan bank dan yang akan dilakukan Monize pada setiap transaksi.",
+      "description": "Tidak ada yang diimpor sampai Anda mengonfirmasi. Ini yang dilaporkan bank dan yang akan dilakukan Pryvanta pada setiap transaksi.",
       "loading": "Membaca bank...",
       "loadFailed": "Pratinjau akun ini tidak dapat dibuat",
       "retry": "Coba lagi",
@@ -1946,14 +1946,14 @@
       "importing": "Mengimpor...",
       "importFailed": "Transaksi tidak dapat diimpor",
       "planChanged": "Data bank berubah sejak pratinjau ini, sehingga tidak ada yang diimpor. Pratinjau dibaca ulang: periksa dan impor sekali lagi.",
-      "monizeBalance": "Saldo Monize sekarang",
-      "balanceAfter": "Saldo Monize setelah impor",
+      "monizeBalance": "Saldo Pryvanta sekarang",
+      "balanceAfter": "Saldo Pryvanta setelah impor",
       "bankBalance": "Saldo bank",
       "bankBalanceAsOf": "{amount} per {date}",
       "bankBalanceNotReported": "Tidak dilaporkan oleh bank",
       "difference": "Selisih setelah impor",
-      "differenceHelp": "Saldo bank dikurangi saldo Monize setelah impor. Nol berarti keduanya sama. Saldo bank dapat mencakup transaksi yang belum dibukukan bank, jadi selisih kecil itu normal.",
-      "differenceHidden": "Saldo bank dalam {bankCurrency} dan akun Monize dalam {monizeCurrency}, sehingga selisih tidak ditampilkan.",
+      "differenceHelp": "Saldo bank dikurangi saldo Pryvanta setelah impor. Nol berarti keduanya sama. Saldo bank dapat mencakup transaksi yang belum dibukukan bank, jadi selisih kecil itu normal.",
+      "differenceHidden": "Saldo bank dalam {bankCurrency} dan akun Pryvanta dalam {monizeCurrency}, sehingga selisih tidak ditampilkan.",
       "filterLabel": "Tampilkan transaksi",
       "filter": {
         "all": "Semua",
@@ -2045,9 +2045,9 @@
       "failed": "Permintaan tidak dapat diselesaikan. Periksa status koneksi sebelum memakai token baru.",
       "loadFailed": "Status SimpleFIN tidak dapat dimuat.",
       "encryptionRequired": "Minta administrator mengonfigurasi enkripsi sebelum menghubungkan SimpleFIN.",
-      "remove": "Hapus SimpleFIN dari Monize",
+      "remove": "Hapus SimpleFIN dari Pryvanta",
       "removeTitle": "Hapus akses untuk semua institusi?",
-      "removeBody": "Ini menonaktifkan semua sinkronisasi SimpleFIN di Monize dan mempertahankan riwayat. Cabut token aplikasi di Bridge untuk mengakhiri akses jarak jauh.",
+      "removeBody": "Ini menonaktifkan semua sinkronisasi SimpleFIN di Pryvanta dan mempertahankan riwayat. Cabut token aplikasi di Bridge untuk mengakhiri akses jarak jauh.",
       "replaceTitle": "Ganti akses SimpleFIN?",
       "replaceBody": "Ini mengganti akses semua institusi. Pemetaan akun yang ada tetap dipertahankan; identitas yang berubah perlu ditinjau.",
       "quota": "{remaining} permintaan tersisa",

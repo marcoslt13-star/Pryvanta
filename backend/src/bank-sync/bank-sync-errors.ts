@@ -140,7 +140,7 @@ export function mapBankSyncProviderError(
       return new BadGatewayException(
         text(
           "errors.bankSync.providerInvalidResponse",
-          "The bank sync provider sent an answer this version of Monize does not understand.",
+          "The bank sync provider sent an answer this version of Pryvanta does not understand.",
         ),
       );
   }

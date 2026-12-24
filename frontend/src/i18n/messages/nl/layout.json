@@ -27,8 +27,8 @@
     "dismissAriaLabel": "HTTPS-waarschuwing sluiten"
   },
   "updateBanner": {
-    "availableWithVersion": "Monize v{version} is beschikbaar",
-    "availableGeneric": "Er is een nieuwe versie van Monize beschikbaar",
+    "availableWithVersion": "Pryvanta v{version} is beschikbaar",
+    "availableGeneric": "Er is een nieuwe versie van Pryvanta beschikbaar",
     "runningVersion": "(actief: v{version})",
     "releaseNotes": "Release-opmerkingen",
     "dismiss": "Sluiten",
@@ -167,25 +167,25 @@
     "collapsedTitleWithContext": "{title} – {context}"
   },
   "bootSplash": {
-    "loading": "Monize wordt geladen",
+    "loading": "Pryvanta wordt geladen",
     "slowMessage": "Dit duurt langer dan verwacht. Controleer je verbinding.",
     "reload": "App opnieuw laden"
   },
   "offlineFallback": {
     "title": "Kan geen verbinding maken",
-    "message": "Monize kon de server niet bereiken. Controleer je verbinding en probeer het opnieuw.",
+    "message": "Pryvanta kon de server niet bereiken. Controleer je verbinding en probeer het opnieuw.",
     "retry": "Opnieuw proberen"
   },
   "pushBanner": {
     "enableTitle": "Meldingen aanzetten?",
-    "enableBody": "Monize kan je op dit apparaat aan rekeningen en budgetgrenzen herinneren, ook als de app gesloten is. Je browser vraagt om toestemming.",
+    "enableBody": "Pryvanta kan je op dit apparaat aan rekeningen en budgetgrenzen herinneren, ook als de app gesloten is. Je browser vraagt om toestemming.",
     "enableButton": "Aanzetten",
     "enabling": "Wordt aangezet…",
-    "installIosTitle": "Voeg Monize eerst toe aan je beginscherm.",
-    "installIosBody": "Op iPhone en iPad werken meldingen alleen vanuit de geïnstalleerde app. Tik op Deel, dan op Zet op beginscherm, en open Monize daarvandaan.",
-    "blockedTitle": "Meldingen zijn geblokkeerd voor Monize.",
-    "blockedBody": "Sta ze toe in de site-instellingen van je browser voor deze pagina. Monize kan het niet zelf opnieuw vragen.",
-    "blockedIosBody": "Open iOS-instellingen, dan Meldingen, dan Monize, en sta ze daar toe. Staat Monize er niet bij, verwijder het dan van het beginscherm en voeg het opnieuw toe.",
+    "installIosTitle": "Voeg Pryvanta eerst toe aan je beginscherm.",
+    "installIosBody": "Op iPhone en iPad werken meldingen alleen vanuit de geïnstalleerde app. Tik op Deel, dan op Zet op beginscherm, en open Pryvanta daarvandaan.",
+    "blockedTitle": "Meldingen zijn geblokkeerd voor Pryvanta.",
+    "blockedBody": "Sta ze toe in de site-instellingen van je browser voor deze pagina. Pryvanta kan het niet zelf opnieuw vragen.",
+    "blockedIosBody": "Open iOS-instellingen, dan Meldingen, dan Pryvanta, en sta ze daar toe. Staat Pryvanta er niet bij, verwijder het dan van het beginscherm en voeg het opnieuw toe.",
     "dismiss": "Niet nu"
   }
 }

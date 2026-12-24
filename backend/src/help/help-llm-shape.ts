@@ -40,7 +40,7 @@ export const LLM_HELP_NO_MATCH_NOTICE =
   "No section of the user guide matched. The guide is in English and is " +
   "searched by the question's words: if the query was not in English words, " +
   "search again in English. Otherwise say the guide does not cover this, " +
-  "rather than answering from your own idea of Monize.";
+  "rather than answering from your own idea of Pryvanta.";
 
 /** The `search_help` tool's input, after its schema has validated it. */
 export interface LlmHelpQuery {

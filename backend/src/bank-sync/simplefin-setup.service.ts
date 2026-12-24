@@ -227,7 +227,7 @@ export class SimplefinSetupService {
         throw new ServiceUnavailableException(
           tr(
             "errors.bankSync.simplefinClaimStorageFailed",
-            "SimpleFIN consumed the setup token, but Monize could not confirm saving the credential. Check connection status first. If not connected, revoke the app token in Bridge and generate a new setup token.",
+            "SimpleFIN consumed the setup token, but Pryvanta could not confirm saving the credential. Check connection status first. If not connected, revoke the app token in Bridge and generate a new setup token.",
           ),
         );
       }

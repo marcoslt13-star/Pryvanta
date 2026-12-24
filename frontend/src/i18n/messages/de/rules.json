@@ -263,7 +263,7 @@
       "splitGuideName2": "zinsen",
       "loanGuide": "Verwende dies für eine Bankabbuchung, die eine Hypotheken- oder Darlehensrate als einen Betrag bezahlt. Gleiche die Abbuchung unter „Wenn“ nach Konto, Zahlungsempfängertext oder Beschreibung ab. Die Transaktion wird zu einer Aufteilung: Die Tilgung wird auf das Darlehenskonto überwiesen, und die Zinsen gehen in die Zinskategorie, beide bewertet für die Rate, die sie bezahlen. Tipp: Schalte die automatische Buchung der geplanten Zahlung des Darlehens aus, damit die Rate nicht doppelt bezahlt wird, und nutze den Bereich Test, bevor du speicherst.",
       "loan": {
-        "help": "Die passende Abbuchung bezahlt die nächste Rate des Darlehens, die nahe ihrem Datum fällig ist. Monize ermittelt Tilgung und Zinsen für diese Rate; du gibst nie einen Betrag ein.",
+        "help": "Die passende Abbuchung bezahlt die nächste Rate des Darlehens, die nahe ihrem Datum fällig ist. Pryvanta ermittelt Tilgung und Zinsen für diese Rate; du gibst nie einen Betrag ein.",
         "account": "Darlehenskonto",
         "accountPlaceholder": "Hypothek oder Darlehen auswählen...",
         "noLoans": "Du hast kein offenes Hypotheken- oder Darlehenskonto zum Begleichen.",

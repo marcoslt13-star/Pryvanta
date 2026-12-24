@@ -164,7 +164,7 @@ export class MnyImportOptionsDto {
   @ApiPropertyOptional({
     type: [MnyRenameDto],
     description:
-      "Names for the file's names too long for Monize (KMyMoney only); any not named here is shortened",
+      "Names for the file's names too long for Pryvanta (KMyMoney only); any not named here is shortened",
     maxItems: MNY_MAX_OPTION_ITEMS,
   })
   @IsOptional()

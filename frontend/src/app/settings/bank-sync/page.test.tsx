@@ -314,7 +314,7 @@ describe("BankSyncSettingsPage", () => {
     await renderPage();
 
     const [first, second] = screen
-      .getAllByLabelText("Monize account")
+      .getAllByLabelText("Pryvanta account")
       .map(nativeSelectOf);
     expect(selectOptionLabels(first)).toEqual([
       "Not linked",

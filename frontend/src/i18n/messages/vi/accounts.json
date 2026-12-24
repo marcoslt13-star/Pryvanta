@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Khớp các khoản thanh toán ngân hàng đã nhập với khoản vay thế chấp này} other {Khớp các khoản thanh toán ngân hàng đã nhập với khoản vay này}}",
-    "toggleHelp": "Khi một giao dịch ngân hàng đã nhập khớp với mẫu người nhận, Monize sẽ dùng nó để thanh toán khoản đã lên lịch và chia thành gốc và lãi, thay vì ghi một giao dịch hóa đơn riêng.",
+    "toggleHelp": "Khi một giao dịch ngân hàng đã nhập khớp với mẫu người nhận, Pryvanta sẽ dùng nó để thanh toán khoản đã lên lịch và chia thành gốc và lãi, thay vì ghi một giao dịch hóa đơn riêng.",
     "payeePattern": "Mẫu người nhận",
     "payeePatternPlaceholder": "vd. *NGÂN HÀNG CỦA TÔI*",
     "descriptionPattern": "Mẫu mô tả (không bắt buộc)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Ghi lại các thay đổi lãi suất trong <link>chi tiết khoản vay</link>.",
     "termLength": "Kỳ lãi suất cố định",
-    "termLengthHelp": "Lãi suất hoặc kỳ hạn hợp đồng của bạn kéo dài bao lâu, ví dụ lãi suất cố định 5 năm. Monize có thể nhắc bạn trước khi kết thúc. Để 0 năm và 0 tháng nếu không có thời hạn.",
+    "termLengthHelp": "Lãi suất hoặc kỳ hạn hợp đồng của bạn kéo dài bao lâu, ví dụ lãi suất cố định 5 năm. Pryvanta có thể nhắc bạn trước khi kết thúc. Để 0 năm và 0 tháng nếu không có thời hạn.",
     "amortizationPeriod": "Thời gian khấu hao",
     "years": "Năm",
     "months": "Tháng",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "Không chắc? Nhập vài kỳ trả góp",
       "title": "Tìm loại thế chấp của bạn",
-      "intro": "Sao chép hai hoặc ba kỳ trả góp liên tiếp từ sao kê, kỳ cũ nhất trước. Dư nợ là tùy chọn: khi có dư nợ và lãi suất, Monize có thể biết lãi có được nhập gốc hai lần mỗi năm hay không.",
+      "intro": "Sao chép hai hoặc ba kỳ trả góp liên tiếp từ sao kê, kỳ cũ nhất trước. Dư nợ là tùy chọn: khi có dư nợ và lãi suất, Pryvanta có thể biết lãi có được nhập gốc hai lần mỗi năm hay không.",
       "installment": "Kỳ trả góp {number}",
       "principal": "Gốc",
       "interest": "Lãi",

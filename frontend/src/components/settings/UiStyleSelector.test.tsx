@@ -50,7 +50,7 @@ describe('UiStyleSelector', () => {
     render(<UiStyleSelector value="standard" onChange={() => {}} colorTheme="default" onColorThemeChange={() => {}} />);
     expect(screen.getAllByRole('radio')).toHaveLength(UI_STYLES.length);
     expect(screen.getByRole('radiogroup')).toBeInTheDocument();
-    expect(screen.getByText('The familiar Monize look.')).toBeInTheDocument();
+    expect(screen.getByText('The familiar Pryvanta look.')).toBeInTheDocument();
     expect(screen.getByText(/Ledger-inspired/)).toBeInTheDocument();
     expect(screen.getByText(/Bold type, rounded colour blocks/)).toBeInTheDocument();
   });

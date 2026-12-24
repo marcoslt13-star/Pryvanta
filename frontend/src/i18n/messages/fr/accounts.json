@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Associer les paiements bancaires importés à ce prêt hypothécaire} other {Associer les paiements bancaires importés à ce prêt}}",
-    "toggleHelp": "Lorsqu'une opération bancaire importée correspond au modèle de bénéficiaire, Monize l'utilise pour régler le paiement prévu et la répartit entre capital et intérêts, au lieu d'enregistrer une opération de facture distincte.",
+    "toggleHelp": "Lorsqu'une opération bancaire importée correspond au modèle de bénéficiaire, Pryvanta l'utilise pour régler le paiement prévu et la répartit entre capital et intérêts, au lieu d'enregistrer une opération de facture distincte.",
     "payeePattern": "Modèle de bénéficiaire",
     "payeePatternPlaceholder": "ex. *MA BANQUE*",
     "descriptionPattern": "Modèle de description (facultatif)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Enregistrez les changements de taux dans les <link>détails du prêt</link>.",
     "termLength": "Terme à taux fixe",
-    "termLengthHelp": "Durée de votre taux d'intérêt ou du terme de votre contrat, par exemple un taux fixe de 5 ans. Monize peut vous le rappeler avant son échéance. Laisser à 0 ans et 0 mois pour aucun terme.",
+    "termLengthHelp": "Durée de votre taux d'intérêt ou du terme de votre contrat, par exemple un taux fixe de 5 ans. Pryvanta peut vous le rappeler avant son échéance. Laisser à 0 ans et 0 mois pour aucun terme.",
     "amortizationPeriod": "Période d'amortissement",
     "years": "Années",
     "months": "Mois",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "Vous hésitez ? Saisissez quelques échéances",
       "title": "Trouver votre type de prêt hypothécaire",
-      "intro": "Recopiez deux ou trois échéances consécutives d'un relevé, de la plus ancienne à la plus récente. Le solde est facultatif : avec lui et le taux d'intérêt, Monize peut déterminer si les intérêts sont composés deux fois par an.",
+      "intro": "Recopiez deux ou trois échéances consécutives d'un relevé, de la plus ancienne à la plus récente. Le solde est facultatif : avec lui et le taux d'intérêt, Pryvanta peut déterminer si les intérêts sont composés deux fois par an.",
       "installment": "Échéance {number}",
       "principal": "Capital",
       "interest": "Intérêts",

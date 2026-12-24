@@ -6,7 +6,7 @@
   "backToSignIn": "Kembali ke halaman masuk",
   "ownerFallback": "pemilik akun",
   "ownerFirstNameFallback": "pemilik",
-  "intro": "Halo {contactName}, Anda ditunjuk sebagai kontak darurat pada akun Monize yang disebutkan dalam email yang membawa Anda ke sini.",
+  "intro": "Halo {contactName}, Anda ditunjuk sebagai kontak darurat pada akun Pryvanta yang disebutkan dalam email yang membawa Anda ke sini.",
   "introDetail": "Menetapkan kata sandi di sini akan masuk ke akun sebagai pemegang akun dan memberikan Anda akses penuh ke akun. Sesi yang ada dicabut dan kredensial sebelumnya diganti.",
   "messageHeading": "Pesan dari {name}",
   "newPasswordLabel": "Kata Sandi Baru",

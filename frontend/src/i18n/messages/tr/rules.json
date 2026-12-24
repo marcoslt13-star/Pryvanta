@@ -263,7 +263,7 @@
       "splitGuideName2": "faiz",
       "loanGuide": "Bir ipotek veya kredi taksitini tek tutar olarak ödeyen bir banka çekimi için bunu kullanın. “Eğer”de çekimi hesabına, alıcı metnine veya açıklamasına göre eşleştirin. İşlem bir bölmeye dönüşür: anapara kredi hesabına transfer edilir, faiz ise faiz kategorisine gider; her ikisi de ödediği taksite göre fiyatlandırılır. İpucu: taksidin iki kez ödenmemesi için bu kredinin zamanlanmış ödemesinde otomatik kaydı kapatın ve kaydetmeden önce Test panelini kullanın.",
       "loan": {
-        "help": "Eşleşen çekim, tarihine yakın vadesi olan kredinin bir sonraki taksitini öder. Monize bu taksit için anaparayı ve faizi hesaplar; tutarı siz asla yazmazsınız.",
+        "help": "Eşleşen çekim, tarihine yakın vadesi olan kredinin bir sonraki taksitini öder. Pryvanta bu taksit için anaparayı ve faizi hesaplar; tutarı siz asla yazmazsınız.",
         "account": "Kredi hesabı",
         "accountPlaceholder": "Bir ipotek veya kredi seçin...",
         "noLoans": "Kapatılacak açık bir ipotek veya kredi hesabınız yok.",

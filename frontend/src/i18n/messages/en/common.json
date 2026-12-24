@@ -1,4 +1,5 @@
 {
+  "appDescription": "Finance • Investments • Wealth",
   "chartFlag": {
     "dismiss": "Hide this value"
   },
@@ -17,7 +18,7 @@
     "showNextLogin": "Show at next login",
     "close": "Close",
     "unavailable": "Release notes for this version aren't available.",
-    "englishOnly": "The release notes below are in English only. Monize itself, including the guided tours, follows your language setting."
+    "englishOnly": "The release notes below are in English only. Pryvanta itself, including the guided tours, follows your language setting."
   },
   "transferPayee": "{direction, select, to {Transfer to {name}} other {Transfer from {name}}}",
   "transferBadge": "Transfer",
@@ -296,7 +297,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(includes estimated amounts)",
-    "explanation": "Includes estimated amounts: {count, plural, one {# amount in this figure is an estimate} other {# amounts in this figure are estimates}} Monize made at the historical exchange rate for the other side of a cross-currency transfer. Each stays an estimate until that account's own file is imported or the amount is confirmed. Search transactions for is:provisional to list them."
+    "explanation": "Includes estimated amounts: {count, plural, one {# amount in this figure is an estimate} other {# amounts in this figure are estimates}} Pryvanta made at the historical exchange rate for the other side of a cross-currency transfer. Each stays an estimate until that account's own file is imported or the amount is confirmed. Search transactions for is:provisional to list them."
   },
   "unknownAmount": {
     "marker": "—",

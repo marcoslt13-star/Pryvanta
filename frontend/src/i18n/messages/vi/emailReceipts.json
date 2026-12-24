@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Hộp thư",
-    "description": "Email xác nhận đơn hàng được đọc từ một hộp thư riêng qua IMAP. Monize chỉ đọc: không bao giờ thay đổi, di chuyển hay xóa bất kỳ thư nào.",
+    "description": "Email xác nhận đơn hàng được đọc từ một hộp thư riêng qua IMAP. Pryvanta chỉ đọc: không bao giờ thay đổi, di chuyển hay xóa bất kỳ thư nào.",
     "loading": "Đang tải hộp thư",
     "dedicatedWarning": "Hãy dùng một hộp thư riêng. Mọi thư trong thư mục đều được đọc, nên thư mục chỉ nên chứa email xác nhận đơn hàng.",
     "encryptionUnavailable": "Máy chủ này không thể mã hóa thông tin bí mật, nên không thể lưu mật khẩu hay kết nối của hộp thư. Hãy nhờ quản trị viên thiết lập mã hóa.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Kết nối tài khoản",
-      "explanation": "Google và Microsoft 365 thường từ chối mật khẩu thông thường. Thay vào đó, hãy đăng nhập qua nhà cung cấp: bạn cấp cho Monize quyền truy cập hộp thư và không cần nhập mật khẩu của nó ở đây.",
+      "explanation": "Google và Microsoft 365 thường từ chối mật khẩu thông thường. Thay vào đó, hãy đăng nhập qua nhà cung cấp: bạn cấp cho Pryvanta quyền truy cập hộp thư và không cần nhập mật khẩu của nó ở đây.",
       "connect": {
         "google": "Kết nối với Google",
         "microsoft": "Kết nối với Microsoft"
@@ -39,11 +39,11 @@
       "disconnect": "Ngắt kết nối",
       "disconnectDialog": {
         "title": "Ngắt kết nối hộp thư?",
-        "message": "Monize sẽ xóa quyền truy cập đã lưu vào {provider} và ngừng đọc hộp thư. Các email đã lưu được giữ lại."
+        "message": "Pryvanta sẽ xóa quyền truy cập đã lưu vào {provider} và ngừng đọc hộp thư. Các email đã lưu được giữ lại."
       },
       "disconnected": "Đã ngắt kết nối hộp thư",
       "disconnectFailed": "Không thể ngắt kết nối hộp thư",
-      "revokeNote": "Ngắt kết nối không thu hồi quyền bạn đã cấp. Để thu hồi, hãy gỡ Monize trên trang quyền của {provider}.",
+      "revokeNote": "Ngắt kết nối không thu hồi quyền bạn đã cấp. Để thu hồi, hãy gỡ Pryvanta trên trang quyền của {provider}.",
       "revokeLink": {
         "google": "Mở quyền của tài khoản Google",
         "microsoft": "Mở quyền của ứng dụng Microsoft"
@@ -80,7 +80,7 @@
       "folderLabel": "Thư mục",
       "folderHelp": "Thư mục cần đọc. Thư mục được mở ở chế độ chỉ đọc.",
       "enabledLabel": "Tự động đọc hộp thư",
-      "enabledHelp": "Chỉ điều khiển việc đọc tự động: khi bật, Monize đọc hộp thư mỗi 15 phút. Tắt không làm ngắt kết nối hộp thư, và Kiểm tra ngay vẫn đọc hộp thư dù mục này bật hay tắt.",
+      "enabledHelp": "Chỉ điều khiển việc đọc tự động: khi bật, Pryvanta đọc hộp thư mỗi 15 phút. Tắt không làm ngắt kết nối hộp thư, và Kiểm tra ngay vẫn đọc hộp thư dù mục này bật hay tắt.",
       "aiModeLabel": "Chế độ AI",
       "aiModeHelp": "Có cho phép lần kiểm tra dùng nhà cung cấp AI bạn đã cấu hình cho các hóa đơn hay không. Nhận dạng bằng AI và Nhờ AI soạn trình phân tích hỏi trợ lý trong cuộc trò chuyện ở mọi chế độ, và câu trả lời của AI luôn là một đề xuất hoặc bản nháp để bạn phê duyệt.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Kết quả nhập",
         "file": "{name}: đã lưu {stored}, trùng lặp {duplicates}, bỏ qua {skipped}",
         "summary": "{processed, plural, other {Đã xử lý # email đang chờ.}}",
-        "pendingLeft": "{count, plural, other {# email vẫn đang chờ xử lý. Monize sẽ xử lý chúng ở lần đọc hộp thư tiếp theo.}}",
+        "pendingLeft": "{count, plural, other {# email vẫn đang chờ xử lý. Pryvanta sẽ xử lý chúng ở lần đọc hộp thư tiếp theo.}}",
         "processFailed": "{count, plural, other {Không thể xử lý # email.}}",
-        "processingStopped": "Việc xử lý các email đã nhập đã dừng. Các email vẫn được giữ lại. Monize sẽ xử lý chúng ở lần đọc hộp thư tiếp theo.",
+        "processingStopped": "Việc xử lý các email đã nhập đã dừng. Các email vẫn được giữ lại. Pryvanta sẽ xử lý chúng ở lần đọc hộp thư tiếp theo.",
         "truncated": "{count} thư chưa được đọc vì mỗi lần nhập có một giới hạn. Hãy nhập lại chúng trong lần chạy thứ hai.",
         "oversized": "{name}: {count} thư lớn hơn {max} đã không được gửi.",
         "stopped": "Quá trình nhập đã dừng sau {done} trên {total} phần. Các email đã nhập vẫn được giữ lại. Hãy nhập lại cùng các tệp để tiếp tục. Email đã nhập sẽ không bị lưu hai lần.",
@@ -471,7 +471,7 @@
       "delete": "Xóa",
       "readHelp": "Trình phân tích đọc mỗi email khớp bằng các mẫu bên dưới.",
       "ignoreHelp": "Mọi email khớp với trình phân tích này đều bị bỏ qua khi đến: chúng không đề xuất gì. Dành cho người gửi mà bạn không bao giờ muốn xử lý thư của họ.",
-      "deleteHelp": "Mọi email khớp với trình phân tích này đều bị xóa khỏi Monize khi đến (vẫn còn trong hộp thư của bạn). Email đã xóa không thể khôi phục.",
+      "deleteHelp": "Mọi email khớp với trình phân tích này đều bị xóa khỏi Pryvanta khi đến (vẫn còn trong hộp thư của bạn). Email đã xóa không thể khôi phục.",
       "noReading": "Trình phân tích này không đọc gì, nên không cần mẫu, danh mục hay khớp giao dịch. Các tên miền người gửi và từ trong tiêu đề ở trên quyết định nó nhận những email nào."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Kết nối hộp thư",
-        "body": "Hãy dùng một hộp thư riêng nhận các email xác nhận đơn hàng của bạn. Monize chỉ đọc hộp thư này.",
+        "body": "Hãy dùng một hộp thư riêng nhận các email xác nhận đơn hàng của bạn. Pryvanta chỉ đọc hộp thư này.",
         "action": "Kết nối hộp thư"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Tạo hồ sơ cho một người gửi",
-        "body": "Hồ sơ cho Monize biết cách đọc email xác nhận đơn hàng của một người gửi. Hãy tự viết một hồ sơ, hoặc soạn bản nháp từ một email đã lưu.",
+        "body": "Hồ sơ cho Pryvanta biết cách đọc email xác nhận đơn hàng của một người gửi. Hãy tự viết một hồ sơ, hoặc soạn bản nháp từ một email đã lưu.",
         "action": "Mở các hồ sơ"
       },
       "review": {

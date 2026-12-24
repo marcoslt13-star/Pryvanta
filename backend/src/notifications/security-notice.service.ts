@@ -38,7 +38,7 @@ export function oauthClientAuthorizedNotice(facts: {
   return {
     type: NotificationType.OAUTH_CLIENT_AUTHORIZED,
     severity: NotificationSeverity.WARNING,
-    title: "New app connected to your Monize account",
+    title: "New app connected to your Pryvanta account",
     message:
       `An application calling itself ${clientName} was granted access, and its authorizations go to ${destination}. ` +
       "If this wasn't you, revoke it in Settings under Connected Apps.",
@@ -60,7 +60,7 @@ export function relayCredentialFirstUseNotice(
     severity: NotificationSeverity.WARNING,
     title: "A new connection answered your AI chat",
     message:
-      "A connection that has not answered your Monize AI chat before just picked up a prompt. " +
+      "A connection that has not answered your Pryvanta AI chat before just picked up a prompt. " +
       "If you did not connect this assistant, change your password.",
     data: { credentialKind },
     target: "/settings",

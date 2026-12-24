@@ -239,7 +239,7 @@
     "retry": "Intentar de nuevo",
     "emptyState": {
       "title": "Aún no hay planes de jubilación",
-      "body": "Un plan indica las cuentas en las que llegan las aportaciones de una persona, el límite de cada año y qué cuenta como aportación. Monize muestra entonces lo aportado en cada año del plan, hasta el plazo propio del plan, y cuánto margen queda.",
+      "body": "Un plan indica las cuentas en las que llegan las aportaciones de una persona, el límite de cada año y qué cuenta como aportación. Pryvanta muestra entonces lo aportado en cada año del plan, hasta el plazo propio del plan, y cuánto margen queda.",
       "createButton": "Crear su primer plan"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "El plazo y las cifras de los límites de {plan} para el año del plan {year}.",
       "deadline": "Plazo",
       "deadlineHelp": "Déjelo vacío para usar el plazo predeterminado del plan, {date}.",
-      "weekendNote": "El plazo predeterminado, {date}, cae en fin de semana. Monize no conoce los festivos, así que compruebe la fecha que indique su administración tributaria.",
+      "weekendNote": "El plazo predeterminado, {date}, cae en fin de semana. Pryvanta no conoce los festivos, así que compruebe la fecha que indique su administración tributaria.",
       "useSuggestion": "Usar el lunes {date}",
       "window": "Las aportaciones cuentan del {start} al {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Usted introduce todo el margen del año, incluido lo que quedó de años anteriores.",
-        "CUMULATIVE": "Usted introduce solo el margen nuevo de cada año, y Monize suma lo que dejaron sin usar los años anteriores."
+        "CUMULATIVE": "Usted introduce solo el margen nuevo de cada año, y Pryvanta suma lo que dejaron sin usar los años anteriores."
       },
       "add": "Añadir otro límite",
       "moveUp": "Subir el límite {index}",

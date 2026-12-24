@@ -41,59 +41,59 @@ export const PUSH_CATEGORY_COPY: Readonly<
 > = {
   [NotificationCategory.PAYMENTS]: {
     title: "Payment reminder",
-    body: "A bill or scheduled payment needs your attention. Open Monize for the details.",
+    body: "A bill or scheduled payment needs your attention. Open Pryvanta for the details.",
   },
   [NotificationCategory.BUDGETS]: {
     title: "Budget alert",
-    body: "One of your budgets needs your attention. Open Monize for the details.",
+    body: "One of your budgets needs your attention. Open Pryvanta for the details.",
   },
   [NotificationCategory.SYSTEM]: {
     title: "System notice",
-    body: "Monize has a system notice for you. Open the app for the details.",
+    body: "Pryvanta has a system notice for you. Open the app for the details.",
   },
   [NotificationCategory.BALANCES]: {
     title: "Balance alert",
-    body: "An account balance crossed a threshold you set. Open Monize for the details.",
+    body: "An account balance crossed a threshold you set. Open Pryvanta for the details.",
   },
   [NotificationCategory.INVESTMENTS]: {
     title: "Investment movement",
-    body: "Your investments moved today. Open Monize for the details.",
+    body: "Your investments moved today. Open Pryvanta for the details.",
   },
   [NotificationCategory.STRATEGIES]: {
     title: "Strategy signal",
-    body: "One of your strategies changed its recommendation. Open Monize for the details.",
+    body: "One of your strategies changed its recommendation. Open Pryvanta for the details.",
   },
   [NotificationCategory.BANK_SYNC]: {
     title: "Bank connection",
-    body: "A bank connection needs your attention. Open Monize for the details.",
+    body: "A bank connection needs your attention. Open Pryvanta for the details.",
   },
   [NotificationCategory.BANK_SYNC_ACTIVITY]: {
     title: "Bank sync",
-    body: "Your bank sync has news. Open Monize for the details.",
+    body: "Your bank sync has news. Open Pryvanta for the details.",
   },
   [NotificationCategory.EMAIL_RECEIPTS]: {
     title: "Email receipts need attention",
-    body: "Some emails in your receipts inbox need a profile or a fix. Open Monize for the details.",
+    body: "Some emails in your receipts inbox need a profile or a fix. Open Pryvanta for the details.",
   },
   [NotificationCategory.BONDS]: {
     title: "Bond notice",
-    body: "One of your bonds has news. Open Monize for the details.",
+    body: "One of your bonds has news. Open Pryvanta for the details.",
   },
   [NotificationCategory.AI_REVIEW]: {
     title: "AI review proposals",
-    body: "Some AI review proposals wait for your decision. Open Monize for the details.",
+    body: "Some AI review proposals wait for your decision. Open Pryvanta for the details.",
   },
   [NotificationCategory.SHARED_EXPENSES]: {
     title: "Shared expenses",
-    body: "A shared group has an update. Open Monize to review it.",
+    body: "A shared group has an update. Open Pryvanta to review it.",
   },
   [NotificationCategory.WARRANTIES]: {
     title: "Warranty reminder",
-    body: "One of your warranties expires soon. Open Monize for the details.",
+    body: "One of your warranties expires soon. Open Pryvanta for the details.",
   },
   [NotificationCategory.SECURITY]: {
     title: "Security notice",
-    body: "Something changed in who can access your Monize account. Open Monize for the details.",
+    body: "Something changed in who can access your Pryvanta account. Open Pryvanta for the details.",
   },
 };
 
@@ -488,7 +488,7 @@ export class NotificationDispatchService {
     );
     const subject = t(
       "emails.notificationImmediate.subject",
-      "You have a new Monize notification",
+      "You have a new Pryvanta notification",
     );
     await this.email.sendMail(recipient.email, subject, html);
   }

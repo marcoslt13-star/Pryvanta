@@ -46,7 +46,8 @@ export class SharedNotificationsService {
             ...navigation,
             severity: NotificationSeverity.INFO,
             title: "Shared expenses",
-            message: "A shared group has an update. Open Monize to review it.",
+            message:
+              "A shared group has an update. Open Pryvanta to review it.",
             data: { groupId: item.group_id, accessChanged: item.revoked },
             dedupeKey: `shared:${item.activity_id}`,
           },

@@ -38,7 +38,7 @@
     "description": "Pelajari fitur-fitur aplikasi langkah demi langkah.",
     "backLink": "Kembali ke Pengaturan",
     "pageTitle": "Tur berpandu",
-    "pageSubtitle": "Semua tur yang ditawarkan Monize dalam satu tempat. Mulai kapan saja — Anda bisa keluar dari tur dengan Escape dan melanjutkannya lagi dari sini.",
+    "pageSubtitle": "Semua tur yang ditawarkan Pryvanta dalam satu tempat. Mulai kapan saja — Anda bisa keluar dari tur dengan Escape dan melanjutkannya lagi dari sini.",
     "meta": "{steps} · {status}",
     "metaWithRelease": "{steps} · {release} · {status}",
     "stepCount": "{count, plural, other {# langkah}}",
@@ -61,10 +61,10 @@
   },
   "intro": {
     "basics": {
-      "title": "Pengenalan Monize",
+      "title": "Pengenalan Pryvanta",
       "steps": {
         "welcome": {
-          "title": "Selamat datang di Monize",
+          "title": "Selamat datang di Pryvanta",
           "body": "Tur singkat ini menunjukkan bagian inti aplikasi. Anda bisa keluar kapan saja dengan menekan **Escape** atau **Akhiri tur**."
         },
         "dashboard": {
@@ -105,7 +105,7 @@
         },
         "currencyField": {
           "title": "Jumlah dan mata uang",
-          "body": "Masukkan jumlah transaksinya di sini. Membayar dalam mata uang lain? Atur mata uang di samping jumlah dan masukkan sesuai yang dibebankan — Monize akan mengonversinya ke mata uang akun untuk Anda."
+          "body": "Masukkan jumlah transaksinya di sini. Membayar dalam mata uang lain? Atur mata uang di samping jumlah dan masukkan sesuai yang dibebankan — Pryvanta akan mengonversinya ke mata uang akun untuk Anda."
         },
         "closeForm": {
           "title": "Tutup formulir untuk melanjutkan",
@@ -134,22 +134,22 @@
       }
     },
     "gettingTheMost": {
-      "title": "Memaksimalkan Monize",
+      "title": "Memaksimalkan Pryvanta",
       "steps": {
         "welcome": {
-          "title": "Memaksimalkan Monize",
+          "title": "Memaksimalkan Pryvanta",
           "body": "Tur ini membawa Anda ke fitur dan pintasan yang mudah terlewat tetapi sangat menghemat waktu, dan memungkinkan Anda mencoba masing-masing. Apa pun yang Anda ketik tidak disimpan kecuali Anda sendiri yang menyimpannya. Jika sebuah tips punya penjelasan lebih lanjut, sebuah tautan membuka panduannya atau turnya sendiri. Membuka tautan akan mengakhiri tur ini, dan Anda bisa mengikutinya lagi dari **Pengaturan > Tur Berpandu**."
         },
         "payeeLookup": {
           "title": "Isi detail penerima untuk Anda",
-          "body": "**Pencarian penerima** menemukan situs web, alamat, dan nomor telepon penerima, sehingga Anda tidak perlu mengetiknya. Di sinilah Anda mengaktifkannya: pilih **Siapkan** di bawah Google Places, masukkan kunci API Google Places milik Anda, lalu aktifkan **Gunakan Google Places untuk pencarian penerima**. Paket gratis Google mengizinkan **1.000 pencarian setiap bulan**, dan secara bawaan Monize berhenti di batas itu, sehingga Anda tetap dalam jatah gratis. Penyedia AI juga bisa menjawab pencarian, dan juga bisa menemukan alamat surel.",
+          "body": "**Pencarian penerima** menemukan situs web, alamat, dan nomor telepon penerima, sehingga Anda tidak perlu mengetiknya. Di sinilah Anda mengaktifkannya: pilih **Siapkan** di bawah Google Places, masukkan kunci API Google Places milik Anda, lalu aktifkan **Gunakan Google Places untuk pencarian penerima**. Paket gratis Google mengizinkan **1.000 pencarian setiap bulan**, dan secara bawaan Pryvanta berhenti di batas itu, sehingga Anda tetap dalam jatah gratis. Penyedia AI juga bisa menjawab pencarian, dan juga bisa menemukan alamat surel.",
           "links": {
             "setup": "Siapkan Google Places"
           }
         },
         "emailReceipts": {
           "title": "Biarkan struk mengisi detailnya",
-          "body": "Ini adalah **Struk Surel**. Setelah Anda menghubungkan kotak surat, Monize membaca surel konfirmasi pesanan Anda, mencocokkan setiap surel dengan transaksi yang membayarnya, dan mengusulkan item barisnya, masing-masing dengan kategori. Tab **Pengiriman** memakai surel yang sama untuk melacak apa yang masih dalam perjalanan. Buka tab-tabnya untuk melihat-lihat.",
+          "body": "Ini adalah **Struk Surel**. Setelah Anda menghubungkan kotak surat, Pryvanta membaca surel konfirmasi pesanan Anda, mencocokkan setiap surel dengan transaksi yang membayarnya, dan mengusulkan item barisnya, masing-masing dengan kategori. Tab **Pengiriman** memakai surel yang sama untuk melacak apa yang masih dalam perjalanan. Buka tab-tabnya untuk melihat-lihat.",
           "links": {
             "receiptsTour": "Ikuti tur Struk dari surel",
             "deliveriesTour": "Ikuti tur Pengiriman paket"
@@ -278,7 +278,7 @@
           },
           "fxFeePercent": {
             "title": "Tetapkan biaya konversi",
-            "body": "Masukkan biaya transaksi mata uang asing akun ini di sini dalam persen — misalnya 2,5. Monize menyertakannya ke dalam jumlah terkonversi setiap pembelian luar negeri, sehingga biayanya tercatat untuk Anda."
+            "body": "Masukkan biaya transaksi mata uang asing akun ini di sini dalam persen — misalnya 2,5. Pryvanta menyertakannya ke dalam jumlah terkonversi setiap pembelian luar negeri, sehingga biayanya tercatat untuk Anda."
           },
           "closeAccountForm": {
             "title": "Simpan dan tutup",
@@ -302,7 +302,7 @@
           },
           "enterAmount": {
             "title": "Masukkan jumlah yang ditagihkan",
-            "body": "Ketik totalnya persis seperti yang tertera di rekening koran Anda. Monize mencari **kurs** untuk tanggal transaksi, menampilkan total terkonversi di sebelahnya, dan menyertakan **biaya transaksi mata uang asing** yang Anda atur pada akun — keterangan di bawah menjabarkan keduanya. Bank membulatkan berbeda? Ubah kursnya atau total terkonversinya agar cocok hingga sen terakhir."
+            "body": "Ketik totalnya persis seperti yang tertera di rekening koran Anda. Pryvanta mencari **kurs** untuk tanggal transaksi, menampilkan total terkonversi di sebelahnya, dan menyertakan **biaya transaksi mata uang asing** yang Anda atur pada akun — keterangan di bawah menjabarkan keduanya. Bank membulatkan berbeda? Ubah kursnya atau total terkonversinya agar cocok hingga sen terakhir."
           },
           "closeTransactionForm": {
             "title": "Tutup formulirnya",
@@ -323,7 +323,7 @@
             "fallbackBody": "Laporan **Biaya mata uang asing** mengumpulkan pembelian luar negeri dari semua akun dan mata uang Anda dalam satu tempat. Saat ini tidak terlihat — pencarian atau filter kategori bisa menyembunyikannya — tetapi Anda akan menemukannya di **Laporan**."
           },
           "finish": {
-            "title": "Itulah mata uang asing di Monize",
+            "title": "Itulah mata uang asing di Pryvanta",
             "body": "Atur biayanya sekali, masukkan pembelian sesuai yang ditagihkan, dan biayanya terlacak sendiri. Anda bisa mengulang tur ini kapan saja dari bagian **Tur berpandu** di **Pengaturan**."
           }
         }
@@ -352,7 +352,7 @@
         "steps": {
           "welcome": {
             "title": "Setiap efek dalam satu halaman",
-            "body": "Efek sebelumnya tersebar di tiga dialog. Kini masing-masing punya halaman sendiri yang mengumpulkan semuanya: apa yang Anda pegang, bagaimana perjalanannya, dan semua yang Monize ketahui tentangnya. Ini versi singkatnya."
+            "body": "Efek sebelumnya tersebar di tiga dialog. Kini masing-masing punya halaman sendiri yang mengumpulkan semuanya: apa yang Anda pegang, bagaimana perjalanannya, dan semua yang Pryvanta ketahui tentangnya. Ini versi singkatnya."
           },
           "openDetail": {
             "title": "Membuka sebuah efek",
@@ -369,7 +369,7 @@
           },
           "keyInfo": {
             "title": "Apa instrumen ini",
-            "body": "Di samping grafik: jenis efek, bursa, mata uang, penyedia kuotasi yang Monize pakai, dan harga terakhir yang tercatat. Di bawahnya, kartu **Rincian** menunjukkan isi sebuah reksa dana: beralih antara rincian sektor, negara, dan kelas aset."
+            "body": "Di samping grafik: jenis efek, bursa, mata uang, penyedia kuotasi yang Pryvanta pakai, dan harga terakhir yang tercatat. Di bawahnya, kartu **Rincian** menunjukkan isi sebuah reksa dana: beralih antara rincian sektor, negara, dan kelas aset."
           },
           "tabs": {
             "title": "Detail di bawahnya",
@@ -390,7 +390,7 @@
           },
           "findReport": {
             "title": "Temukan GEM di Laporan",
-            "body": "Buka laporan **Strategi GEM** di sini. Laporan ini ada di kategori **Investasi**. Laporan tetap tersedia meski Anda belum punya instrumen investasi atau posisi yang dicatat di Monize.",
+            "body": "Buka laporan **Strategi GEM** di sini. Laporan ini ada di kategori **Investasi**. Laporan tetap tersedia meski Anda belum punya instrumen investasi atau posisi yang dicatat di Pryvanta.",
             "fallbackBody": "Kartu laporan tidak terlihat sekarang, biasanya karena filter. Pilih **Berikutnya** dan tur akan membuka laporan GEM secara langsung. Nanti Anda dapat menemukannya di **Laporan**, kategori **Investasi**."
           },
           "page": {
@@ -403,7 +403,7 @@
           },
           "action": {
             "title": "Saran, bukan order otomatis",
-            "body": "Grafik membandingkan instrumen yang ditetapkan. **Apa yang harus saya lakukan?** menerjemahkan sinyal menjadi kemungkinan operasi jual lalu beli, serta memperkirakan pajak dan komisi bila datanya cukup. Monize tidak pernah mengirim order ke broker Anda. Setelah benar-benar bertransaksi melalui broker, catat transaksinya di Monize; baru gunakan **Tandai sudah dilakukan** hanya sebagai catatan bahwa Anda menjalankan sinyal itu."
+            "body": "Grafik membandingkan instrumen yang ditetapkan. **Apa yang harus saya lakukan?** menerjemahkan sinyal menjadi kemungkinan operasi jual lalu beli, serta memperkirakan pajak dan komisi bila datanya cukup. Pryvanta tidak pernah mengirim order ke broker Anda. Setelah benar-benar bertransaksi melalui broker, catat transaksinya di Pryvanta; baru gunakan **Tandai sudah dilakukan** hanya sebagai catatan bahwa Anda menjalankan sinyal itu."
           },
           "reasoning": {
             "title": "Mengapa GEM memilih ini?",
@@ -427,7 +427,7 @@
           },
           "addInstruments": {
             "title": "Belum punya instrumen? Mulai di sini",
-            "body": "GEM butuh satu instrumen di setiap peran agar bisa memutuskan apa pun. Ketika sebuah peran kosong, kartu **Peran dan instrumen** menawarkan jalan singkat yang menambahkan ETF contoh. Pertama, di **Pencatatan yang ditambahkan**, pilih kawasan yang benar-benar dapat ditransaksikan broker Anda: **Amerika** atau **Eropa (UCITS)**. Tombol tambah langsung membuat catatan instrumen di Monize, bahkan sebelum Anda menyimpan konfigurasi GEM; tombol itu tidak membeli apa pun. Hanya peran yang kosong yang diisi, dan instrumen yang cocok dan sudah ada di daftar Anda dapat dipakai ulang. Periksa setiap simbol, bursa, dan mata uang. Contoh-contoh ini bukan rekomendasi. Jika jalan singkat itu tidak muncul, peran Anda sudah terisi dan Anda bisa memeriksanya di bawah.",
+            "body": "GEM butuh satu instrumen di setiap peran agar bisa memutuskan apa pun. Ketika sebuah peran kosong, kartu **Peran dan instrumen** menawarkan jalan singkat yang menambahkan ETF contoh. Pertama, di **Pencatatan yang ditambahkan**, pilih kawasan yang benar-benar dapat ditransaksikan broker Anda: **Amerika** atau **Eropa (UCITS)**. Tombol tambah langsung membuat catatan instrumen di Pryvanta, bahkan sebelum Anda menyimpan konfigurasi GEM; tombol itu tidak membeli apa pun. Hanya peran yang kosong yang diisi, dan instrumen yang cocok dan sudah ada di daftar Anda dapat dipakai ulang. Periksa setiap simbol, bursa, dan mata uang. Contoh-contoh ini bukan rekomendasi. Jika jalan singkat itu tidak muncul, peran Anda sudah terisi dan Anda bisa memeriksanya di bawah.",
             "fallbackBody": "Formulir pengaturan belum termuat, jadi tur tidak dapat menunjuk kartu peran. Tidak ada pengaturan yang diubah. Gunakan tombol coba lagi di halaman ini, atau ulangi tur nanti dari **Tur berpandu** di **Pengaturan**."
           },
           "roles": {
@@ -436,11 +436,11 @@
           },
           "save": {
             "title": "Periksa sebelum menyimpan",
-            "body": "Periksa daftar rekening, setiap pencatatan, dan mata uangnya, lalu **Simpan konfigurasi** untuk menyimpan skenario dan menghitung ulang laporan dari riwayat harga yang tersedia. Penyimpanan inilah yang memberi langkah-langkah berikutnya sesuatu untuk ditampilkan. Itu tetap tidak mengirim order apa pun, dan Anda tidak perlu menyimpan untuk menyelesaikan tur ini. Jika harga tidak ada atau terlalu lama, Monize menampilkan bahwa sinyal tidak tersedia daripada menebak."
+            "body": "Periksa daftar rekening, setiap pencatatan, dan mata uangnya, lalu **Simpan konfigurasi** untuk menyimpan skenario dan menghitung ulang laporan dari riwayat harga yang tersedia. Penyimpanan inilah yang memberi langkah-langkah berikutnya sesuatu untuk ditampilkan. Itu tetap tidak mengirim order apa pun, dan Anda tidak perlu menyimpan untuk menyelesaikan tur ini. Jika harga tidak ada atau terlalu lama, Pryvanta menampilkan bahwa sinyal tidak tersedia daripada menebak."
           },
           "finish": {
             "title": "Kembalilah pada evaluasi berikutnya",
-            "body": "GEM mengambil satu keputusan per periode, dan tanggal evaluasi berikutnya ada di bagian atas laporan. Sampai hari itu tidak ada yang perlu dilakukan. Ketika tiba, periksa apakah sinyalnya berubah; jika ya, lakukan transaksinya melalui broker Anda dan catat di Monize agar perbandingan portofolio tetap cocok. Anda dapat mengulangi tur ini kapan saja dari **Tur berpandu** di **Pengaturan**."
+            "body": "GEM mengambil satu keputusan per periode, dan tanggal evaluasi berikutnya ada di bagian atas laporan. Sampai hari itu tidak ada yang perlu dilakukan. Ketika tiba, periksa apakah sinyalnya berubah; jika ya, lakukan transaksinya melalui broker Anda dan catat di Pryvanta agar perbandingan portofolio tetap cocok. Anda dapat mengulangi tur ini kapan saja dari **Tur berpandu** di **Pengaturan**."
           }
         }
       }
@@ -450,12 +450,12 @@
         "title": "Notifikasi",
         "steps": {
           "welcome": {
-            "title": "Monize kini bisa memberi tahu Anda",
+            "title": "Pryvanta kini bisa memberi tahu Anda",
             "body": "Tagihan yang jatuh tempo, anggaran yang terlampaui, saldo yang melewati batas yang Anda tetapkan, cadangan yang gagal. Panduan ini menunjukkan ke mana semua itu tiba, dan bagaimana Anda memilih mana yang sampai lewat email atau di ponsel."
           },
           "bell": {
             "title": "Loncengnya adalah catatannya",
-            "body": "Setiap notifikasi yang dibuat Monize ditulis di sini, apa pun yang Anda nyalakan atau matikan di tempat lain. Email dan push adalah salinan yang dikirim menyusul; daftar ini adalah aslinya, dan angka pada lonceng menghitung yang belum Anda baca."
+            "body": "Setiap notifikasi yang dibuat Pryvanta ditulis di sini, apa pun yang Anda nyalakan atau matikan di tempat lain. Email dan push adalah salinan yang dikirim menyusul; daftar ini adalah aslinya, dan angka pada lonceng menghitung yang belum Anda baca."
           },
           "panel": {
             "title": "Apa yang dibawa sebuah notifikasi",
@@ -475,7 +475,7 @@
           },
           "push": {
             "title": "Perangkat Anda",
-            "body": "Daftarkan sebuah peramban di sini dan Monize bisa menjangkaunya meski aplikasi tertutup. Monize menandatangani pesannya sendiri, jadi tidak ada akun Google atau Apple di tengah. Tiap perangkat bisa diuji dan dilepas sendiri-sendiri, dan perangkat yang tak lagi terjangkau menyebutkan alasannya. Di iPhone ini berjalan setelah Monize ditambahkan ke Layar Utama; bila administrator belum mengaktifkan push pada instansi ini, keterangannya muncul di sini."
+            "body": "Daftarkan sebuah peramban di sini dan Pryvanta bisa menjangkaunya meski aplikasi tertutup. Pryvanta menandatangani pesannya sendiri, jadi tidak ada akun Google atau Apple di tengah. Tiap perangkat bisa diuji dan dilepas sendiri-sendiri, dan perangkat yang tak lagi terjangkau menyebutkan alasannya. Di iPhone ini berjalan setelah Pryvanta ditambahkan ke Layar Utama; bila administrator belum mengaktifkan push pada instansi ini, keterangannya muncul di sini."
           },
           "portfolio": {
             "title": "Pergerakan nilai investasi",
@@ -604,7 +604,7 @@
           },
           "reminders": {
             "title": "Pengingat sebelum perlindungan berakhir",
-            "body": "Monize mengingatkan Anda 30 hari dan 7 hari sebelum garansi berakhir, serta pada hari itu juga. Pengingat muncul di sini, dan Anda dapat menunda pengingat atau membuka garansinya dari situ. Pilih cara pengingat sampai kepada Anda di **Pengaturan**, di bagian **Notifikasi**, sebagai **Pengingat garansi**."
+            "body": "Pryvanta mengingatkan Anda 30 hari dan 7 hari sebelum garansi berakhir, serta pada hari itu juga. Pengingat muncul di sini, dan Anda dapat menunda pengingat atau membuka garansinya dari situ. Pilih cara pengingat sampai kepada Anda di **Pengaturan**, di bagian **Notifikasi**, sebagai **Pengingat garansi**."
           }
         }
       },
@@ -613,7 +613,7 @@
         "steps": {
           "welcome": {
             "title": "Hentikan potongan di batas maksimum tahunannya",
-            "body": "Beberapa potongan gaji, seperti dana pensiun atau asuransi ketenagakerjaan, berhenti setelah batas maksimum tahun itu tercapai dan mulai lagi tahun berikutnya. Aturan potongan gaji memberi tahu Monize batas maksimum itu, sehingga gaji berhenti memotong potongan tersebut setelah batasnya tercapai. **Sebelum mulai, Anda memerlukan tagihan gaji terjadwal:** gaji Anda yang diatur sebagai setoran terjadwal, dengan potongannya sebagai baris terpisah."
+            "body": "Beberapa potongan gaji, seperti dana pensiun atau asuransi ketenagakerjaan, berhenti setelah batas maksimum tahun itu tercapai dan mulai lagi tahun berikutnya. Aturan potongan gaji memberi tahu Pryvanta batas maksimum itu, sehingga gaji berhenti memotong potongan tersebut setelah batasnya tercapai. **Sebelum mulai, Anda memerlukan tagihan gaji terjadwal:** gaji Anda yang diatur sebagai setoran terjadwal, dengan potongannya sebagai baris terpisah."
           },
           "payrollBill": {
             "title": "Pertama, atur gaji Anda",
@@ -645,7 +645,7 @@
           },
           "reminders": {
             "title": "Pengingat sebelum setiap reset",
-            "body": "Dua bulan sebelum aturan direset, Monize meminta Anda di sini untuk mengonfirmasi batas maksimum tahun berikutnya. Jika Anda tidak melakukan apa pun, aturan mempertahankan batas maksimumnya dan direset pada tanggalnya. Pilih cara pengingat sampai kepada Anda di **Pengaturan**, di bagian **Notifikasi**, sebagai **Tagihan dan terjadwal**."
+            "body": "Dua bulan sebelum aturan direset, Pryvanta meminta Anda di sini untuk mengonfirmasi batas maksimum tahun berikutnya. Jika Anda tidak melakukan apa pun, aturan mempertahankan batas maksimumnya dan direset pada tanggalnya. Pilih cara pengingat sampai kepada Anda di **Pengaturan**, di bagian **Notifikasi**, sebagai **Tagihan dan terjadwal**."
           }
         }
       },
@@ -662,7 +662,7 @@
           },
           "newGroup": {
             "title": "Mulai dengan grup Anda",
-            "body": "**Grup baru** mengumpulkan nama perjalanan, peserta, dan mata uang penyelesaian. Peserta tidak memerlukan akun Monize. Setiap pembelian dapat melibatkan anggota yang berbeda."
+            "body": "**Grup baru** mengumpulkan nama perjalanan, peserta, dan mata uang penyelesaian. Peserta tidak memerlukan akun Pryvanta. Setiap pembelian dapat melibatkan anggota yang berbeda."
           },
           "chooseGroup": {
             "title": "Jelajahi sebuah grup",
@@ -718,7 +718,7 @@
         "steps": {
           "welcome": {
             "title": "Panduan pengguna, di samping pekerjaan Anda",
-            "body": "Panduan pengguna Monize kini terbuka di dalam aplikasi, di samping halaman yang sedang Anda buka, lengkap dengan tangkapan layar sesuai tema Anda. Panduan ini ikut dalam Monize Anda, sehingga bisa dibuka secara offline. Tur ini menunjukkan tempat menemukannya."
+            "body": "Panduan pengguna Pryvanta kini terbuka di dalam aplikasi, di samping halaman yang sedang Anda buka, lengkap dengan tangkapan layar sesuai tema Anda. Panduan ini ikut dalam Pryvanta Anda, sehingga bisa dibuka secara offline. Tur ini menunjukkan tempat menemukannya."
           },
           "pageHelp": {
             "title": "Buka bantuan untuk halaman ini",
@@ -782,11 +782,11 @@
         "steps": {
           "welcome": {
             "title": "Pelaporan pajak, sesuai keinginan Anda",
-            "body": "Beri tahu Monize kategori mana yang masuk ke pajak Anda, formulir dan baris mana untuk masing-masing, dan akun mana yang bebas pajak. Laporan **Ringkasan Pajak** menjumlahkan semuanya untuk tahun pajak Anda. Tur ini menunjukkan letak setiap pengaturan."
+            "body": "Beri tahu Pryvanta kategori mana yang masuk ke pajak Anda, formulir dan baris mana untuk masing-masing, dan akun mana yang bebas pajak. Laporan **Ringkasan Pajak** menjumlahkan semuanya untuk tahun pajak Anda. Tur ini menunjukkan letak setiap pengaturan."
           },
           "taxFormsCard": {
             "title": "Formulir & baris pajak",
-            "body": "Di **Alat**, **Pajak**, kartu ini memuat formulir pajak yang Anda laporkan. Monize tidak menyertakan formulir bawaan, jadi Anda menambahkan formulir yang Anda ajukan."
+            "body": "Di **Alat**, **Pajak**, kartu ini memuat formulir pajak yang Anda laporkan. Pryvanta tidak menyertakan formulir bawaan, jadi Anda menambahkan formulir yang Anda ajukan."
           },
           "formsAndLines": {
             "title": "Formulir dan barisnya",
@@ -845,7 +845,7 @@
         "steps": {
           "welcome": {
             "title": "Pantau kontribusi pensiun Anda",
-            "body": "RRSP, TFSA, atau 401(k) membatasi jumlah yang dapat Anda setor setiap tahun, sering kali dengan tenggat setelah tahun berakhir. Rencana pensiun di Monize membaca transaksi yang sudah Anda catat dan menunjukkan berapa yang sudah masuk dan berapa ruang yang tersisa. Tur ini menunjukkan cara membuatnya."
+            "body": "RRSP, TFSA, atau 401(k) membatasi jumlah yang dapat Anda setor setiap tahun, sering kali dengan tenggat setelah tahun berakhir. Rencana pensiun di Pryvanta membaca transaksi yang sudah Anda catat dan menunjukkan berapa yang sudah masuk dan berapa ruang yang tersisa. Tur ini menunjukkan cara membuatnya."
           },
           "retirementCard": {
             "title": "Rekening Pensiun",
@@ -869,7 +869,7 @@
           },
           "kinds": {
             "title": "Jenis kontribusi",
-            "body": "Beri tahu Monize transaksi mana yang merupakan kontribusi: kategori, penerima, transfer ke rencana, atau gabungannya. Tambahkan jenis kedua untuk memisahkan, misalnya, kontribusi pemberi kerja dari kontribusi Anda. **Perlakuan Pajak** menempatkan jenis tersebut pada baris **Ringkasan Pajak**."
+            "body": "Beri tahu Pryvanta transaksi mana yang merupakan kontribusi: kategori, penerima, transfer ke rencana, atau gabungannya. Tambahkan jenis kedua untuk memisahkan, misalnya, kontribusi pemberi kerja dari kontribusi Anda. **Perlakuan Pajak** menempatkan jenis tersebut pada baris **Ringkasan Pajak**."
           },
           "closePlan": {
             "title": "Simpan atau batal",
@@ -894,7 +894,7 @@
         "steps": {
           "welcome": {
             "title": "Lacak paket Anda",
-            "body": "Monize dapat menunjukkan di mana barang yang Anda beli berada. Monize membaca surel pengiriman yang masuk ke kotak surel **Struk Surel** Anda, seperti \"pesanan Anda telah dikirim\" atau \"telah diterima\", mencocokkan masing-masing dengan pembeliannya, dan melacak paket sampai ke depan pintu Anda. Pengiriman tidak pernah memindahkan uang atau mengubah transaksi. Tur ini menunjukkan letak semuanya."
+            "body": "Pryvanta dapat menunjukkan di mana barang yang Anda beli berada. Pryvanta membaca surel pengiriman yang masuk ke kotak surel **Struk Surel** Anda, seperti \"pesanan Anda telah dikirim\" atau \"telah diterima\", mencocokkan masing-masing dengan pembeliannya, dan melacak paket sampai ke depan pintu Anda. Pengiriman tidak pernah memindahkan uang atau mengubah transaksi. Tur ini menunjukkan letak semuanya."
           },
           "dashboardWidget": {
             "title": "Pengiriman di dasbor",
@@ -902,12 +902,12 @@
           },
           "tab": {
             "title": "Tab Pengiriman",
-            "body": "Setiap paket yang dilacak ada di tab **Pengiriman** pada **Alat**, **Struk Surel**. Monize menemukan pembelian untuk sebuah surel melalui nomor resi yang sudah dikenalnya, struk yang tertaut ke transaksi, nomor pesanan di **Ref #** transaksi, atau situs web toko pada penerima."
+            "body": "Setiap paket yang dilacak ada di tab **Pengiriman** pada **Alat**, **Struk Surel**. Pryvanta menemukan pembelian untuk sebuah surel melalui nomor resi yang sudah dikenalnya, struk yang tertaut ke transaksi, nomor pesanan di **Ref #** transaksi, atau situs web toko pada penerima."
           },
           "summary": {
             "title": "Di mana paket Anda",
             "body": "Ubin menghitung paket yang menunggu dikirim, dalam perjalanan, sedang diantar, dan diterima dalam 30 hari terakhir. **Perlu perhatian** menjumlahkan paket tanpa kabar terbaru dan surel yang tidak cocok dengan apa pun. Di bawahnya, diagram donat menampilkan paket dalam perjalanan menurut status, dan sebuah diagram menunjukkan berapa lama paket yang sudah diterima berada di setiap status.",
-            "fallbackBody": "Belum ada yang dilacak. Begitu Monize mencocokkan surel pengiriman dengan pembelian, ubin di sini menghitung paket Anda yang menunggu dikirim, dalam perjalanan, sedang diantar, dan baru diterima, dan **Perlu perhatian** menghitung yang tanpa kabar terbaru serta surel yang tidak cocok dengan apa pun. Di bawahnya, diagram donat menampilkan paket dalam perjalanan menurut status, dan sebuah diagram menunjukkan berapa lama setiap status berlangsung."
+            "fallbackBody": "Belum ada yang dilacak. Begitu Pryvanta mencocokkan surel pengiriman dengan pembelian, ubin di sini menghitung paket Anda yang menunggu dikirim, dalam perjalanan, sedang diantar, dan baru diterima, dan **Perlu perhatian** menghitung yang tanpa kabar terbaru serta surel yang tidak cocok dengan apa pun. Di bawahnya, diagram donat menampilkan paket dalam perjalanan menurut status, dan sebuah diagram menunjukkan berapa lama setiap status berlangsung."
           },
           "packages": {
             "title": "Paket Anda",
@@ -915,7 +915,7 @@
           },
           "unmatched": {
             "title": "Surel yang tidak cocok",
-            "body": "Surel pengiriman yang statusnya terbaca oleh Monize tetapi tidak dapat dicocokkan dengan pembelian menunggu di sini. Pilih pembelian yang sesuai lalu klik **Tautkan**, atau klik **Abaikan** jika surel itu tidak terkait dengan apa pun milik Anda."
+            "body": "Surel pengiriman yang statusnya terbaca oleh Pryvanta tetapi tidak dapat dicocokkan dengan pembelian menunggu di sini. Pilih pembelian yang sesuai lalu klik **Tautkan**, atau klik **Abaikan** jika surel itu tidak terkait dengan apa pun milik Anda."
           },
           "newTransaction": {
             "title": "Nomor pesanan adalah kuncinya",
@@ -923,7 +923,7 @@
           },
           "referenceNumber": {
             "title": "Nomor Referensi",
-            "body": "Isi nomor pesanan toko di **Nomor Referensi** (**Ref #**). Saat surel pengiriman menyebut nomor itu, Monize menautkan paket ke pembelian ini. Panjangnya minimal empat karakter. Pembaca struk mengisinya bila bisa, dan **?** di samping label menjelaskannya kapan saja."
+            "body": "Isi nomor pesanan toko di **Nomor Referensi** (**Ref #**). Saat surel pengiriman menyebut nomor itu, Pryvanta menautkan paket ke pembelian ini. Panjangnya minimal empat karakter. Pembaca struk mengisinya bila bisa, dan **?** di samping label menjelaskannya kapan saja."
           },
           "closeForm": {
             "title": "Tutup formulir",
@@ -931,7 +931,7 @@
           },
           "done": {
             "title": "Semua siap",
-            "body": "Hubungkan kotak surel Anda di **Struk Surel** jika belum, dan simpan nomor pesanan di **Ref #**. Monize mengerjakan sisanya saat surel pengiriman tiba. Panduan menjelaskan cara pencocokan bekerja, pesanan dengan beberapa paket, dan lainnya."
+            "body": "Hubungkan kotak surel Anda di **Struk Surel** jika belum, dan simpan nomor pesanan di **Ref #**. Pryvanta mengerjakan sisanya saat surel pengiriman tiba. Panduan menjelaskan cara pencocokan bekerja, pesanan dengan beberapa paket, dan lainnya."
           }
         }
       }
@@ -943,11 +943,11 @@
       "steps": {
         "welcome": {
           "title": "Mengapa membaca struk dari surel",
-          "body": "Transaksi bank menunjukkan berapa yang Anda bayar dan kapan. Transaksi itu tidak menunjukkan apa yang Anda beli. Surel konfirmasi pesanan menunjukkannya. Monize membaca surel ini, menemukan transaksi yang dibayar oleh tiap surel, dan mengusulkan deskripsi, penerima pembayaran, serta pemisahan per item dengan satu kategori untuk setiap baris. Anda menyetujui setiap usulan sebelum usulan itu mengubah transaksi."
+          "body": "Transaksi bank menunjukkan berapa yang Anda bayar dan kapan. Transaksi itu tidak menunjukkan apa yang Anda beli. Surel konfirmasi pesanan menunjukkannya. Pryvanta membaca surel ini, menemukan transaksi yang dibayar oleh tiap surel, dan mengusulkan deskripsi, penerima pembayaran, serta pemisahan per item dengan satu kategori untuk setiap baris. Anda menyetujui setiap usulan sebelum usulan itu mengubah transaksi."
         },
         "aiRequired": {
           "title": "Dalam praktiknya, Anda memerlukan penyedia AI",
-          "body": "Monize membaca surel dengan **profil**: sekumpulan pola untuk satu domain pengirim, misalnya satu toko. Anda dapat menulis profil dengan tangan, tetapi setiap pola harus cocok dengan baris yang persis sama di surel toko itu, sehingga dalam praktiknya AI yang menulisnya. AI menulis profil satu kali, dari beberapa contoh surel. Setelah Anda menyetujuinya, profil membaca setiap surel baru dari toko itu tanpa AI."
+          "body": "Pryvanta membaca surel dengan **profil**: sekumpulan pola untuk satu domain pengirim, misalnya satu toko. Anda dapat menulis profil dengan tangan, tetapi setiap pola harus cocok dengan baris yang persis sama di surel toko itu, sehingga dalam praktiknya AI yang menulisnya. AI menulis profil satu kali, dari beberapa contoh surel. Setelah Anda menyetujuinya, profil membaca setiap surel baru dari toko itu tanpa AI."
         },
         "aiProviders": {
           "title": "Siapkan penyedia AI terlebih dahulu",
@@ -955,7 +955,7 @@
         },
         "tabs": {
           "title": "Empat tab, sesuai urutan pemakaian",
-          "body": "**Ringkasan** menampilkan apa yang telah dibaca Monize. Di **Kotak surel**, hubungkan kotak surel yang hanya berisi konfirmasi pesanan. Monize hanya membacanya: tidak pernah memindahkan, menandai, atau menghapus pesan. **Profil** berisi satu profil untuk setiap toko. **Surel** mencantumkan setiap surel beserta statusnya."
+          "body": "**Ringkasan** menampilkan apa yang telah dibaca Pryvanta. Di **Kotak surel**, hubungkan kotak surel yang hanya berisi konfirmasi pesanan. Pryvanta hanya membacanya: tidak pernah memindahkan, menandai, atau menghapus pesan. **Profil** berisi satu profil untuk setiap toko. **Surel** mencantumkan setiap surel beserta statusnya."
         },
         "uncovered": {
           "title": "Toko tanpa profil",
@@ -964,8 +964,8 @@
         },
         "profiles": {
           "title": "Profil Anda",
-          "body": "Setiap baris adalah satu profil, disetujui atau draf. **Buat profil baru secara manual** membuka editor untuk profil yang ditulis dengan tangan. Gunakan untuk memperbaiki detail kecil pada draf dari AI. Saat Anda menyetujui profil, Monize langsung membaca surel dari domainnya.",
-          "fallbackBody": "Anda belum memiliki profil. Setiap profil yang Anda terima muncul di sini sebagai satu baris, misalnya **Shop Example**, domain **shop.example**, status **Disetujui**. **Buat profil baru secara manual** membuka editor untuk profil yang ditulis dengan tangan. Gunakan hanya untuk memperbaiki detail kecil pada draf dari AI. Saat Anda menyetujui profil, Monize langsung membaca surel dari domainnya."
+          "body": "Setiap baris adalah satu profil, disetujui atau draf. **Buat profil baru secara manual** membuka editor untuk profil yang ditulis dengan tangan. Gunakan untuk memperbaiki detail kecil pada draf dari AI. Saat Anda menyetujui profil, Pryvanta langsung membaca surel dari domainnya.",
+          "fallbackBody": "Anda belum memiliki profil. Setiap profil yang Anda terima muncul di sini sebagai satu baris, misalnya **Shop Example**, domain **shop.example**, status **Disetujui**. **Buat profil baru secara manual** membuka editor untuk profil yang ditulis dengan tangan. Gunakan hanya untuk memperbaiki detail kecil pada draf dari AI. Saat Anda menyetujui profil, Pryvanta langsung membaca surel dari domainnya."
         },
         "reviews": {
           "title": "Setujui usulan",
@@ -980,7 +980,7 @@
       "steps": {
         "welcome": {
           "title": "Catatan dari apa yang Anda hapus",
-          "body": "Monize menyimpan catatan setiap transaksi yang Anda hapus. Catatan ini hanya dapat dibaca. Catatan menunjukkan apa yang dihapus, kapan, siapa yang menghapus, dan bagaimana."
+          "body": "Pryvanta menyimpan catatan setiap transaksi yang Anda hapus. Catatan ini hanya dapat dibaca. Catatan menunjukkan apa yang dihapus, kapan, siapa yang menghapus, dan bagaimana."
         },
         "link": {
           "title": "Buka catatan",
@@ -1035,7 +1035,7 @@
         },
         "done": {
           "title": "Tambah Cepat dari mana saja",
-          "body": "Anda juga bisa mengetik baris berisi jumlah di palet perintah lalu memilih **Tambah Cepat**. Monize membuka halaman Transaksi dengan Tambah Cepat membaca baris Anda."
+          "body": "Anda juga bisa mengetik baris berisi jumlah di palet perintah lalu memilih **Tambah Cepat**. Pryvanta membuka halaman Transaksi dengan Tambah Cepat membaca baris Anda."
         }
       }
     }

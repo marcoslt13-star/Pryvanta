@@ -38,7 +38,7 @@
     "description": "Percorra as funcionalidades da aplicação passo a passo.",
     "backLink": "Voltar às Definições",
     "pageTitle": "Visitas guiadas",
-    "pageSubtitle": "Todas as visitas guiadas que o Monize oferece, num só lugar. Inicie uma a qualquer momento — pode sair de uma visita com Escape e retomá-la a partir daqui.",
+    "pageSubtitle": "Todas as visitas guiadas que a Pryvanta oferece, num só lugar. Inicie uma a qualquer momento — pode sair de uma visita com Escape e retomá-la a partir daqui.",
     "meta": "{steps} · {status}",
     "metaWithRelease": "{steps} · {release} · {status}",
     "stepCount": "{count, plural, one {# passo} other {# passos}}",
@@ -61,10 +61,10 @@
   },
   "intro": {
     "basics": {
-      "title": "Introdução ao Monize",
+      "title": "Introdução à Pryvanta",
       "steps": {
         "welcome": {
-          "title": "Bem-vindo ao Monize",
+          "title": "Bem-vindo à Pryvanta",
           "body": "Esta visita guiada rápida mostra-lhe o essencial da aplicação. Pode sair a qualquer momento premindo **Escape** ou **Terminar visita guiada**."
         },
         "dashboard": {
@@ -105,7 +105,7 @@
         },
         "currencyField": {
           "title": "Montante e moeda",
-          "body": "Introduza aqui o montante da transação. Pagou noutra moeda? Defina a moeda ao lado do montante e introduza-o tal como foi cobrado — o Monize converte-o para a moeda da conta por si."
+          "body": "Introduza aqui o montante da transação. Pagou noutra moeda? Defina a moeda ao lado do montante e introduza-o tal como foi cobrado — a Pryvanta converte-o para a moeda da conta por si."
         },
         "closeForm": {
           "title": "Feche o formulário para continuar",
@@ -134,22 +134,22 @@
       }
     },
     "gettingTheMost": {
-      "title": "Tirar o máximo partido do Monize",
+      "title": "Tirar o máximo partido da Pryvanta",
       "steps": {
         "welcome": {
-          "title": "Tirar o máximo partido do Monize",
+          "title": "Tirar o máximo partido da Pryvanta",
           "body": "Esta visita guiada leva-o a funcionalidades e atalhos fáceis de passar despercebidos, mas que poupam muito tempo, e deixa-o experimentar cada um. Nada do que escrever é guardado, a não ser que o guarde. Quando uma dica tem mais para mostrar, uma ligação abre o respetivo guia ou a sua própria visita guiada. Seguir uma ligação termina esta visita guiada, e pode fazê-la novamente em **Definições > Visitas guiadas**."
         },
         "payeeLookup": {
           "title": "Preencha os dados dos beneficiários por si",
-          "body": "A **Pesquisa de beneficiários** encontra o site, a morada e o número de telefone de um beneficiário, para não ter de os escrever. É aqui que a ativa: escolha **Configurar** em Google Places, introduza a sua própria chave da API do Google Places e ative **Usar o Google Places na pesquisa de beneficiários**. O nível gratuito da Google permite **1000 pesquisas por mês**, e o Monize para nesse limite por predefinição, para se manter dentro da quota gratuita. Um fornecedor de IA também pode responder às pesquisas e pode ainda encontrar um endereço de e-mail.",
+          "body": "A **Pesquisa de beneficiários** encontra o site, a morada e o número de telefone de um beneficiário, para não ter de os escrever. É aqui que a ativa: escolha **Configurar** em Google Places, introduza a sua própria chave da API do Google Places e ative **Usar o Google Places na pesquisa de beneficiários**. O nível gratuito da Google permite **1000 pesquisas por mês**, e a Pryvanta para nesse limite por predefinição, para se manter dentro da quota gratuita. Um fornecedor de IA também pode responder às pesquisas e pode ainda encontrar um endereço de e-mail.",
           "links": {
             "setup": "Configurar o Google Places"
           }
         },
         "emailReceipts": {
           "title": "Deixe os recibos escrever os detalhes",
-          "body": "Estes são os **Recibos por e-mail**. Depois de ligar uma caixa de correio, o Monize lê os seus e-mails de confirmação de encomenda, associa cada um à transação que o pagou e propõe as linhas de itens, cada uma com uma categoria. O separador **Entregas** usa os mesmos e-mails para acompanhar o que ainda está a caminho. Abra os separadores para explorar.",
+          "body": "Estes são os **Recibos por e-mail**. Depois de ligar uma caixa de correio, a Pryvanta lê os seus e-mails de confirmação de encomenda, associa cada um à transação que o pagou e propõe as linhas de itens, cada uma com uma categoria. O separador **Entregas** usa os mesmos e-mails para acompanhar o que ainda está a caminho. Abra os separadores para explorar.",
           "links": {
             "receiptsTour": "Fazer a visita guiada Recibos por e-mail",
             "deliveriesTour": "Fazer a visita guiada Entregas de encomendas"
@@ -278,7 +278,7 @@
           },
           "fxFeePercent": {
             "title": "Defina a comissão de conversão",
-            "body": "Introduza aqui a comissão de transação em moeda estrangeira da conta em percentagem — 2,5, por exemplo. O Monize incorpora-a no montante convertido de cada compra no estrangeiro, pelo que a comissão fica registada por si."
+            "body": "Introduza aqui a comissão de transação em moeda estrangeira da conta em percentagem — 2,5, por exemplo. A Pryvanta incorpora-a no montante convertido de cada compra no estrangeiro, pelo que a comissão fica registada por si."
           },
           "closeAccountForm": {
             "title": "Guardar e fechar",
@@ -302,7 +302,7 @@
           },
           "enterAmount": {
             "title": "Introduza o montante que lhe foi cobrado",
-            "body": "Escreva o total exatamente como aparece no seu extrato. O Monize consulta a **taxa de câmbio** para a data da transação, mostra ao lado o total convertido e incorpora a **comissão de transação em moeda estrangeira** que definiu na conta — a legenda abaixo detalha ambas. O banco arredondou de outra forma? Edite a taxa ou o total convertido para acertar ao cêntimo."
+            "body": "Escreva o total exatamente como aparece no seu extrato. A Pryvanta consulta a **taxa de câmbio** para a data da transação, mostra ao lado o total convertido e incorpora a **comissão de transação em moeda estrangeira** que definiu na conta — a legenda abaixo detalha ambas. O banco arredondou de outra forma? Edite a taxa ou o total convertido para acertar ao cêntimo."
           },
           "closeTransactionForm": {
             "title": "Feche o formulário",
@@ -323,7 +323,7 @@
             "fallbackBody": "O relatório **Comissões em moeda estrangeira** reúne as compras no estrangeiro de todas as suas contas e moedas num só lugar. Não está visível agora — uma pesquisa ou um filtro de categoria pode ocultá-lo — mas encontra-o em **Relatórios**."
           },
           "finish": {
-            "title": "Isto é a moeda estrangeira no Monize",
+            "title": "Isto é a moeda estrangeira na Pryvanta",
             "body": "Defina a comissão uma vez, introduza as compras tal como lhe foram cobradas, e as comissões acompanham-se sozinhas. Pode repetir esta visita quando quiser na secção **Visitas guiadas** das **Definições**."
           }
         }
@@ -352,7 +352,7 @@
         "steps": {
           "welcome": {
             "title": "Cada título numa só página",
-            "body": "Os títulos estavam antes repartidos por três janelas. Agora cada um tem a sua página, que reúne tudo: o que detém, como se comportou e tudo o que o Monize sabe sobre ele. Esta é a versão curta."
+            "body": "Os títulos estavam antes repartidos por três janelas. Agora cada um tem a sua página, que reúne tudo: o que detém, como se comportou e tudo o que a Pryvanta sabe sobre ele. Esta é a versão curta."
           },
           "openDetail": {
             "title": "Abrir um título",
@@ -369,7 +369,7 @@
           },
           "keyInfo": {
             "title": "O que é o instrumento",
-            "body": "Ao lado do gráfico: tipo de título, bolsa, moeda, o fornecedor de cotações que o Monize usa e a última cotação registada. Abaixo, o cartão **Composição** mostra de que é feito um fundo: alterne entre a composição por setor, por país e por classe de ativos."
+            "body": "Ao lado do gráfico: tipo de título, bolsa, moeda, o fornecedor de cotações que a Pryvanta usa e a última cotação registada. Abaixo, o cartão **Composição** mostra de que é feito um fundo: alterne entre a composição por setor, por país e por classe de ativos."
           },
           "tabs": {
             "title": "O detalhe mais abaixo",
@@ -390,7 +390,7 @@
           },
           "findReport": {
             "title": "Encontrar a GEM em Relatórios",
-            "body": "Abra aqui o relatório **Estratégia GEM**. Está na categoria **Investimentos**. O relatório está disponível mesmo que ainda não tenha instrumentos de investimento nem posições registadas no Monize.",
+            "body": "Abra aqui o relatório **Estratégia GEM**. Está na categoria **Investimentos**. O relatório está disponível mesmo que ainda não tenha instrumentos de investimento nem posições registadas na Pryvanta.",
             "fallbackBody": "O cartão do relatório não está visível neste momento, normalmente por causa de um filtro. Escolha **Seguinte** e a visita abrirá o relatório GEM diretamente. Mais tarde encontrá-lo-á em **Relatórios**, na categoria **Investimentos**."
           },
           "page": {
@@ -403,7 +403,7 @@
           },
           "action": {
             "title": "Uma sugestão, não uma ordem automática",
-            "body": "O gráfico compara os instrumentos atribuídos. **O que devo fazer?** traduz o sinal numa possível operação de venda e compra e estima imposto e comissão quando há dados suficientes. O Monize nunca envia uma ordem para a sua corretora. Depois de negociar realmente através da sua corretora, registe os lançamentos no Monize; use então **Marcar como executada** apenas como nota de que cumpriu o sinal."
+            "body": "O gráfico compara os instrumentos atribuídos. **O que devo fazer?** traduz o sinal numa possível operação de venda e compra e estima imposto e comissão quando há dados suficientes. A Pryvanta nunca envia uma ordem para a sua corretora. Depois de negociar realmente através da sua corretora, registe os lançamentos na Pryvanta; use então **Marcar como executada** apenas como nota de que cumpriu o sinal."
           },
           "reasoning": {
             "title": "Porque é que a GEM escolheu isto?",
@@ -427,7 +427,7 @@
           },
           "addInstruments": {
             "title": "Ainda sem instrumentos? Comece aqui",
-            "body": "A GEM precisa de um instrumento em cada papel para poder decidir algo. Quando um papel está vazio, o cartão **Papéis e instrumentos** oferece um atalho que adiciona ETF de exemplo. Escolha primeiro, em **Cotações a adicionar**, a região em que a sua corretora realmente negocia: **Américas** ou **Europa (UCITS)**. O botão de adicionar cria os registos dos instrumentos no Monize de imediato, antes de guardar a configuração da GEM; não compra nada. Só os papéis vazios são preenchidos, e um instrumento correspondente que já esteja na sua lista pode ser reutilizado. Verifique cada símbolo, cada bolsa e cada moeda. Estes exemplos não são uma recomendação. Se o atalho não aparecer, os seus papéis já estão preenchidos e pode revê-los abaixo.",
+            "body": "A GEM precisa de um instrumento em cada papel para poder decidir algo. Quando um papel está vazio, o cartão **Papéis e instrumentos** oferece um atalho que adiciona ETF de exemplo. Escolha primeiro, em **Cotações a adicionar**, a região em que a sua corretora realmente negocia: **Américas** ou **Europa (UCITS)**. O botão de adicionar cria os registos dos instrumentos na Pryvanta de imediato, antes de guardar a configuração da GEM; não compra nada. Só os papéis vazios são preenchidos, e um instrumento correspondente que já esteja na sua lista pode ser reutilizado. Verifique cada símbolo, cada bolsa e cada moeda. Estes exemplos não são uma recomendação. Se o atalho não aparecer, os seus papéis já estão preenchidos e pode revê-los abaixo.",
             "fallbackBody": "O formulário de definições não foi carregado, pelo que a visita não pode apontar para o cartão dos papéis. Nenhuma definição foi alterada. Use a opção de repetir da página, ou refaça a visita mais tarde em **Visitas guiadas** nas **Definições**."
           },
           "roles": {
@@ -436,11 +436,11 @@
           },
           "save": {
             "title": "Reveja antes de guardar",
-            "body": "Confirme a lista de contas, cada cotação e as moedas, e depois **Guardar configuração** para armazenar o cenário e recalcular o relatório a partir do histórico de preços disponível. É o gravar que dá aos passos seguintes algo para mostrar. Continua a não colocar qualquer ordem, e não precisa de guardar para terminar esta visita. Se faltarem preços ou estes forem demasiado antigos, o Monize indica que o sinal não está disponível em vez de adivinhar."
+            "body": "Confirme a lista de contas, cada cotação e as moedas, e depois **Guardar configuração** para armazenar o cenário e recalcular o relatório a partir do histórico de preços disponível. É o gravar que dá aos passos seguintes algo para mostrar. Continua a não colocar qualquer ordem, e não precisa de guardar para terminar esta visita. Se faltarem preços ou estes forem demasiado antigos, a Pryvanta indica que o sinal não está disponível em vez de adivinhar."
           },
           "finish": {
             "title": "Volte na avaliação seguinte",
-            "body": "A GEM toma uma decisão por período, e a data da próxima está no topo do relatório. Até esse dia não há nada a fazer. Quando chegar, verifique se o sinal mudou; se mudou, execute as operações através da sua corretora e registe-as no Monize, para que a comparação da carteira continue a bater. Pode repetir esta visita a qualquer momento em **Visitas guiadas** nas **Definições**."
+            "body": "A GEM toma uma decisão por período, e a data da próxima está no topo do relatório. Até esse dia não há nada a fazer. Quando chegar, verifique se o sinal mudou; se mudou, execute as operações através da sua corretora e registe-as na Pryvanta, para que a comparação da carteira continue a bater. Pode repetir esta visita a qualquer momento em **Visitas guiadas** nas **Definições**."
           }
         }
       }
@@ -450,12 +450,12 @@
         "title": "Notificações",
         "steps": {
           "welcome": {
-            "title": "O Monize já o pode avisar",
+            "title": "A Pryvanta já o pode avisar",
             "body": "Uma fatura a vencer, um orçamento ultrapassado, um saldo que cruza um limite que definiu, uma cópia de segurança falhada. Esta visita mostra onde isso chega e como escolhe o que o alcança por email ou no telemóvel."
           },
           "bell": {
             "title": "O sino é o registo",
-            "body": "Todas as notificações que o Monize gera são escritas aqui, independentemente do que ligue ou desligue. O email e as notificações push são cópias enviadas depois; esta lista é o original, e o número no sino conta o que ainda não leu."
+            "body": "Todas as notificações que a Pryvanta gera são escritas aqui, independentemente do que ligue ou desligue. O email e as notificações push são cópias enviadas depois; esta lista é o original, e o número no sino conta o que ainda não leu."
           },
           "panel": {
             "title": "O que uma notificação traz",
@@ -475,7 +475,7 @@
           },
           "push": {
             "title": "Os seus dispositivos",
-            "body": "Registe aqui um navegador e o Monize consegue alcançá-lo com a aplicação fechada. Assina as suas próprias mensagens, por isso não há nenhuma conta Google ou Apple pelo meio. Cada dispositivo pode ser testado e removido por si só, e um dispositivo que deixa de estar acessível diz porquê. No iPhone funciona depois de adicionar o Monize ao ecrã principal; se o seu administrador não tiver ligado as notificações push nesta instância, é isso que aparece aqui."
+            "body": "Registe aqui um navegador e a Pryvanta consegue alcançá-lo com a aplicação fechada. Assina as suas próprias mensagens, por isso não há nenhuma conta Google ou Apple pelo meio. Cada dispositivo pode ser testado e removido por si só, e um dispositivo que deixa de estar acessível diz porquê. No iPhone funciona depois de adicionar a Pryvanta ao ecrã principal; se o seu administrador não tiver ligado as notificações push nesta instância, é isso que aparece aqui."
           },
           "portfolio": {
             "title": "Movimento dos investimentos",
@@ -604,7 +604,7 @@
           },
           "reminders": {
             "title": "Lembretes antes do fim da cobertura",
-            "body": "O Monize envia um lembrete 30 dias e 7 dias antes de uma garantia expirar, e no próprio dia. Os lembretes chegam aqui, e pode adiar um deles ou abrir a garantia a partir dele. Escolha como lhe chegam em **Definições**, em **Notificações**, como **Lembretes de garantia**."
+            "body": "A Pryvanta envia um lembrete 30 dias e 7 dias antes de uma garantia expirar, e no próprio dia. Os lembretes chegam aqui, e pode adiar um deles ou abrir a garantia a partir dele. Escolha como lhe chegam em **Definições**, em **Notificações**, como **Lembretes de garantia**."
           }
         }
       },
@@ -613,7 +613,7 @@
         "steps": {
           "welcome": {
             "title": "Pare as deduções no máximo anual",
-            "body": "Algumas deduções do vencimento, como a reforma ou o seguro de desemprego, param quando o máximo do ano é atingido e recomeçam no ano seguinte. Uma regra de dedução salarial indica esse máximo ao Monize, para que o vencimento deixe de descontar a dedução quando ele é atingido. **Antes de começar, precisa de uma fatura de salário agendada:** o seu vencimento configurado como um depósito agendado, com as deduções em linhas separadas."
+            "body": "Algumas deduções do vencimento, como a reforma ou o seguro de desemprego, param quando o máximo do ano é atingido e recomeçam no ano seguinte. Uma regra de dedução salarial indica esse máximo à Pryvanta, para que o vencimento deixe de descontar a dedução quando ele é atingido. **Antes de começar, precisa de uma fatura de salário agendada:** o seu vencimento configurado como um depósito agendado, com as deduções em linhas separadas."
           },
           "payrollBill": {
             "title": "Primeiro, configure o seu vencimento",
@@ -645,7 +645,7 @@
           },
           "reminders": {
             "title": "Um lembrete antes de cada reinício",
-            "body": "Dois meses antes de uma regra reiniciar, o Monize pede-lhe aqui que confirme o máximo do ano seguinte. Se não fizer nada, a regra mantém o máximo e reinicia na sua data. Escolha como os lembretes lhe chegam em **Definições**, em **Notificações**, como **Contas e agendados**."
+            "body": "Dois meses antes de uma regra reiniciar, a Pryvanta pede-lhe aqui que confirme o máximo do ano seguinte. Se não fizer nada, a regra mantém o máximo e reinicia na sua data. Escolha como os lembretes lhe chegam em **Definições**, em **Notificações**, como **Contas e agendados**."
           }
         }
       },
@@ -662,7 +662,7 @@
           },
           "newGroup": {
             "title": "Comece pelo seu grupo",
-            "body": "Em **Novo grupo**, indique o nome da viagem, as pessoas e a moeda de acerto de contas. As pessoas não precisam de contas Monize. Cada compra pode envolver membros diferentes."
+            "body": "Em **Novo grupo**, indique o nome da viagem, as pessoas e a moeda de acerto de contas. As pessoas não precisam de contas Pryvanta. Cada compra pode envolver membros diferentes."
           },
           "chooseGroup": {
             "title": "Explore um grupo",
@@ -718,7 +718,7 @@
         "steps": {
           "welcome": {
             "title": "O guia do utilizador, junto ao seu trabalho",
-            "body": "O guia do utilizador do Monize abre agora dentro da aplicação, junto à página em que está, com capturas de ecrã no seu tema. Vem incluído no seu Monize, por isso funciona offline. Esta visita mostra onde o encontrar."
+            "body": "O guia do utilizador da Pryvanta abre agora dentro da aplicação, junto à página em que está, com capturas de ecrã no seu tema. Vem incluído no seu Pryvanta, por isso funciona offline. Esta visita mostra onde o encontrar."
           },
           "pageHelp": {
             "title": "Abra a ajuda desta página",
@@ -782,11 +782,11 @@
         "steps": {
           "welcome": {
             "title": "Relatórios fiscais, à sua maneira",
-            "body": "Indique ao Monize que categorias entram nos seus impostos, em que formulário e linha vai cada uma e que contas têm benefício fiscal. O relatório **Resumo Fiscal** soma tudo para o seu ano fiscal. Esta visita mostra onde fica cada definição."
+            "body": "Indique à Pryvanta que categorias entram nos seus impostos, em que formulário e linha vai cada uma e que contas têm benefício fiscal. O relatório **Resumo Fiscal** soma tudo para o seu ano fiscal. Esta visita mostra onde fica cada definição."
           },
           "taxFormsCard": {
             "title": "Formulários e linhas fiscais",
-            "body": "Em **Ferramentas**, **Impostos**, este cartão reúne os formulários fiscais que declara. O Monize não traz formulários próprios, por isso adiciona os que entrega."
+            "body": "Em **Ferramentas**, **Impostos**, este cartão reúne os formulários fiscais que declara. A Pryvanta não traz formulários próprios, por isso adiciona os que entrega."
           },
           "formsAndLines": {
             "title": "Formulários e as suas linhas",
@@ -845,7 +845,7 @@
         "steps": {
           "welcome": {
             "title": "Acompanhe as suas contribuições para a reforma",
-            "body": "Um RRSP, uma TFSA ou um 401(k) limitam o que pode contribuir em cada ano, muitas vezes com um prazo que termina depois do fim do ano. Um plano de reforma no Monize lê as transações que já regista e mostra quanto já entrou e quanta margem resta. Esta visita mostra como criar um."
+            "body": "Um RRSP, uma TFSA ou um 401(k) limitam o que pode contribuir em cada ano, muitas vezes com um prazo que termina depois do fim do ano. Um plano de reforma na Pryvanta lê as transações que já regista e mostra quanto já entrou e quanta margem resta. Esta visita mostra como criar um."
           },
           "retirementCard": {
             "title": "Contas de reforma",
@@ -869,7 +869,7 @@
           },
           "kinds": {
             "title": "Tipos de contribuição",
-            "body": "Indique ao Monize que transações são contribuições: uma categoria, um beneficiário, as transferências para o plano ou uma combinação. Adicione um segundo tipo para separar, por exemplo, as contribuições do empregador das suas. Um **Tratamento fiscal** coloca o tipo numa linha do **Resumo Fiscal**."
+            "body": "Indique à Pryvanta que transações são contribuições: uma categoria, um beneficiário, as transferências para o plano ou uma combinação. Adicione um segundo tipo para separar, por exemplo, as contribuições do empregador das suas. Um **Tratamento fiscal** coloca o tipo numa linha do **Resumo Fiscal**."
           },
           "closePlan": {
             "title": "Guardar ou cancelar",
@@ -894,7 +894,7 @@
         "steps": {
           "welcome": {
             "title": "Acompanhe as suas encomendas",
-            "body": "O Monize pode mostrar onde estão as coisas que comprou. Lê os e-mails de envio que chegam à sua caixa de **Recibos por e-mail**, como «a sua encomenda foi enviada» ou «entregue», associa cada um à compra a que pertence e acompanha a encomenda até à sua porta. Uma entrega nunca move dinheiro nem altera a transação. Este tour mostra onde fica tudo."
+            "body": "A Pryvanta pode mostrar onde estão as coisas que comprou. Lê os e-mails de envio que chegam à sua caixa de **Recibos por e-mail**, como «a sua encomenda foi enviada» ou «entregue», associa cada um à compra a que pertence e acompanha a encomenda até à sua porta. Uma entrega nunca move dinheiro nem altera a transação. Este tour mostra onde fica tudo."
           },
           "dashboardWidget": {
             "title": "Entregas no painel",
@@ -902,12 +902,12 @@
           },
           "tab": {
             "title": "O separador Entregas",
-            "body": "Cada encomenda acompanhada está no separador **Entregas** de **Ferramentas**, **Recibos por e-mail**. O Monize encontra a compra de um e-mail por um número de seguimento que já conhece, pelo recibo ligado à transação, pelo número da encomenda na **Ref. #** da transação ou pelo site da loja indicado no beneficiário."
+            "body": "Cada encomenda acompanhada está no separador **Entregas** de **Ferramentas**, **Recibos por e-mail**. A Pryvanta encontra a compra de um e-mail por um número de seguimento que já conhece, pelo recibo ligado à transação, pelo número da encomenda na **Ref. #** da transação ou pelo site da loja indicado no beneficiário."
           },
           "summary": {
             "title": "Onde estão as suas encomendas",
             "body": "Os blocos contam as encomendas a aguardar envio, em trânsito, em distribuição e entregues nos últimos 30 dias. **Requer atenção** soma as encomendas sem atualização recente e os e-mails que não corresponderam a nada. Por baixo, um gráfico em anel mostra as encomendas a caminho por estado, e um gráfico mostra quanto tempo as encomendas entregues ficaram em cada estado.",
-            "fallbackBody": "Ainda não está a acompanhar nada. Quando o Monize associar um e-mail de envio a uma compra, os blocos aqui contam as suas encomendas a aguardar envio, em trânsito, em distribuição e entregues recentemente, e **Requer atenção** conta as que não têm atualização recente e os e-mails que não corresponderam a nada. Por baixo, um gráfico em anel mostra as encomendas a caminho por estado, e um gráfico mostra quanto tempo durou cada estado."
+            "fallbackBody": "Ainda não está a acompanhar nada. Quando a Pryvanta associar um e-mail de envio a uma compra, os blocos aqui contam as suas encomendas a aguardar envio, em trânsito, em distribuição e entregues recentemente, e **Requer atenção** conta as que não têm atualização recente e os e-mails que não corresponderam a nada. Por baixo, um gráfico em anel mostra as encomendas a caminho por estado, e um gráfico mostra quanto tempo durou cada estado."
           },
           "packages": {
             "title": "As suas encomendas",
@@ -915,7 +915,7 @@
           },
           "unmatched": {
             "title": "E-mails sem correspondência",
-            "body": "Aqui fica um e-mail de entrega do qual o Monize leu um estado mas que não conseguiu associar a nenhuma compra. Escolha a compra a que pertence e clique em **Associar**, ou clique em **Ignorar** se o e-mail não for sobre nada seu."
+            "body": "Aqui fica um e-mail de entrega do qual a Pryvanta leu um estado mas que não conseguiu associar a nenhuma compra. Escolha a compra a que pertence e clique em **Associar**, ou clique em **Ignorar** se o e-mail não for sobre nada seu."
           },
           "newTransaction": {
             "title": "O número da encomenda é a chave",
@@ -923,7 +923,7 @@
           },
           "referenceNumber": {
             "title": "Número de Referência",
-            "body": "Introduza o número da encomenda da loja em **Número de Referência** (**Ref. #**). Quando um e-mail de envio menciona esse número, o Monize liga a encomenda a esta compra. Precisa de pelo menos quatro caracteres. O leitor de recibos preenche-o quando consegue, e o **?** junto à etiqueta explica-o a qualquer momento."
+            "body": "Introduza o número da encomenda da loja em **Número de Referência** (**Ref. #**). Quando um e-mail de envio menciona esse número, a Pryvanta liga a encomenda a esta compra. Precisa de pelo menos quatro caracteres. O leitor de recibos preenche-o quando consegue, e o **?** junto à etiqueta explica-o a qualquer momento."
           },
           "closeForm": {
             "title": "Fechar o formulário",
@@ -931,7 +931,7 @@
           },
           "done": {
             "title": "Tudo pronto",
-            "body": "Ligue a sua caixa em **Recibos por e-mail** se ainda não o fez, e guarde os números das encomendas na **Ref. #**. O Monize trata do resto à medida que chegam os e-mails de envio. O guia explica como funciona a associação, as encomendas com vários volumes e muito mais."
+            "body": "Ligue a sua caixa em **Recibos por e-mail** se ainda não o fez, e guarde os números das encomendas na **Ref. #**. A Pryvanta trata do resto à medida que chegam os e-mails de envio. O guia explica como funciona a associação, as encomendas com vários volumes e muito mais."
           }
         }
       }
@@ -943,11 +943,11 @@
       "steps": {
         "welcome": {
           "title": "Porquê ler recibos por e-mail",
-          "body": "Uma transação bancária mostra quanto pagou e quando. Não mostra o que comprou. O e-mail de confirmação da encomenda mostra. O Monize lê estes e-mails, encontra a transação que cada um pagou e propõe uma descrição, um beneficiário e uma divisão por linha, com uma categoria para cada linha. Aprova cada proposta antes de ela alterar uma transação."
+          "body": "Uma transação bancária mostra quanto pagou e quando. Não mostra o que comprou. O e-mail de confirmação da encomenda mostra. A Pryvanta lê estes e-mails, encontra a transação que cada um pagou e propõe uma descrição, um beneficiário e uma divisão por linha, com uma categoria para cada linha. Aprova cada proposta antes de ela alterar uma transação."
         },
         "aiRequired": {
           "title": "Na prática, precisa de um fornecedor de IA",
-          "body": "O Monize lê um e-mail com um **perfil**: um conjunto de padrões para um domínio de remetente, por exemplo uma loja. Pode escrever um perfil à mão, mas cada padrão tem de corresponder às linhas exatas dos e-mails dessa loja, por isso, na prática, é uma IA que o escreve. A IA escreve o perfil uma só vez, a partir de alguns e-mails de exemplo. Depois de o aprovar, o perfil lê cada novo e-mail dessa loja sem a IA."
+          "body": "A Pryvanta lê um e-mail com um **perfil**: um conjunto de padrões para um domínio de remetente, por exemplo uma loja. Pode escrever um perfil à mão, mas cada padrão tem de corresponder às linhas exatas dos e-mails dessa loja, por isso, na prática, é uma IA que o escreve. A IA escreve o perfil uma só vez, a partir de alguns e-mails de exemplo. Depois de o aprovar, o perfil lê cada novo e-mail dessa loja sem a IA."
         },
         "aiProviders": {
           "title": "Configure primeiro um fornecedor de IA",
@@ -955,7 +955,7 @@
         },
         "tabs": {
           "title": "Quatro separadores, pela ordem de utilização",
-          "body": "**Visão geral** mostra o que o Monize leu. Em **Caixa de correio**, ligue uma caixa que contenha apenas confirmações de encomendas. O Monize só a lê: nunca move, assinala nem elimina uma mensagem. **Perfis** contém um perfil por loja. **E-mails** lista cada e-mail e o seu estado."
+          "body": "**Visão geral** mostra o que a Pryvanta leu. Em **Caixa de correio**, ligue uma caixa que contenha apenas confirmações de encomendas. A Pryvanta só a lê: nunca move, assinala nem elimina uma mensagem. **Perfis** contém um perfil por loja. **E-mails** lista cada e-mail e o seu estado."
         },
         "uncovered": {
           "title": "Lojas sem perfil",
@@ -964,8 +964,8 @@
         },
         "profiles": {
           "title": "Os seus perfis",
-          "body": "Cada linha é um perfil, aprovado ou rascunho. **Criar um novo perfil manualmente** abre o editor de um perfil escrito à mão. Use-o para corrigir um pequeno detalhe num rascunho da IA. Quando aprova um perfil, o Monize lê de imediato os e-mails do seu domínio.",
-          "fallbackBody": "Ainda não tem perfis. Cada perfil que aceitar aparece aqui como uma linha, por exemplo **Shop Example**, domínio **shop.example**, estado **Aprovado**. **Criar um novo perfil manualmente** abre o editor de um perfil escrito à mão. Use-o apenas para corrigir um pequeno detalhe num rascunho da IA. Quando aprova um perfil, o Monize lê de imediato os e-mails do seu domínio."
+          "body": "Cada linha é um perfil, aprovado ou rascunho. **Criar um novo perfil manualmente** abre o editor de um perfil escrito à mão. Use-o para corrigir um pequeno detalhe num rascunho da IA. Quando aprova um perfil, a Pryvanta lê de imediato os e-mails do seu domínio.",
+          "fallbackBody": "Ainda não tem perfis. Cada perfil que aceitar aparece aqui como uma linha, por exemplo **Shop Example**, domínio **shop.example**, estado **Aprovado**. **Criar um novo perfil manualmente** abre o editor de um perfil escrito à mão. Use-o apenas para corrigir um pequeno detalhe num rascunho da IA. Quando aprova um perfil, a Pryvanta lê de imediato os e-mails do seu domínio."
         },
         "reviews": {
           "title": "Aprove as propostas",
@@ -980,7 +980,7 @@
       "steps": {
         "welcome": {
           "title": "Um registo do que elimina",
-          "body": "O Monize guarda um registo de cada transação que elimina. O registo é só de leitura. Mostra o que foi eliminado, quando, por quem e como."
+          "body": "A Pryvanta guarda um registo de cada transação que elimina. O registo é só de leitura. Mostra o que foi eliminado, quando, por quem e como."
         },
         "link": {
           "title": "Abrir o registo",
@@ -1035,7 +1035,7 @@
         },
         "done": {
           "title": "Adição rápida a partir de qualquer lado",
-          "body": "Também pode escrever uma linha com um montante na paleta de comandos e escolher **Adição rápida**. O Monize abre a página Transações com a adição rápida a ler a sua linha."
+          "body": "Também pode escrever uma linha com um montante na paleta de comandos e escolher **Adição rápida**. A Pryvanta abre a página Transações com a adição rápida a ler a sua linha."
         }
       }
     }

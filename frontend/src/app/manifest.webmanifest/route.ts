@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
+import { getTranslations } from 'next-intl/server';
 import { isColorTheme } from '@/lib/color-themes';
 import { buildManifest } from '@/lib/pwa-manifest';
 import {
@@ -34,7 +35,12 @@ export async function GET(request: NextRequest) {
   const theme = isResolvedTheme(rawTheme) ? rawTheme : null;
   const colorTheme = isColorTheme(rawColorTheme) ? rawColorTheme : null;
 
-  return NextResponse.json(buildManifest(theme, colorTheme), {
+  // The proxy skips dotted paths, so `i18n/request.ts` resolves this one from
+  // the locale cookie, or Accept-Language on a cookieless update check.
+  const t = await getTranslations('common');
+  const manifest = buildManifest(theme, colorTheme, t('appDescription'));
+
+  return NextResponse.json(manifest, {
     headers: {
       'Content-Type': 'application/manifest+json',
       // Let the browser revalidate on each manifest update check so a theme

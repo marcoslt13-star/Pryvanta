@@ -50,7 +50,7 @@ export const ENABLE_BANKING_FORM_LABELS = {
 export const ENABLE_BANKING_REGISTRATION = {
   environment: 'Production',
   keyOption: 'Generate in the browser (using SubtleCrypto) and export private key',
-  applicationName: 'Monize',
+  applicationName: 'Pryvanta',
   description:
-    'Self-hosted personal finance manager (Monize) that reads my own bank accounts for personal budgeting. Read-only access.',
+    'Self-hosted personal finance manager (Pryvanta) that reads my own bank accounts for personal budgeting. Read-only access.',
 } as const;

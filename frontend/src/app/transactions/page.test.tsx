@@ -4093,7 +4093,7 @@ describe('TransactionsPage', () => {
 
       const [filename, headers, rows] = mockExportToCsv.mock.calls[0];
 
-      expect(filename).toMatch(/^Monize_Transactions_\d{4}-\d{2}-\d{2}_\d{6}\.csv$/);
+      expect(filename).toMatch(/^Pryvanta_Transactions_\d{4}-\d{2}-\d{2}_\d{6}\.csv$/);
       expect(headers).toEqual(['Date', 'Account', 'Payee', 'Category', 'Description', 'Tags', 'Amount', 'Currency', 'Status']);
       expect(rows).toHaveLength(2);
       expect(rows[0]).toEqual(['2026-02-01', 'Checking', 'Store', 'Groceries', 'Weekly shop', 'Essential', -50, 'USD', 'UNRECONCILED']);
@@ -4313,7 +4313,7 @@ describe('TransactionsPage', () => {
       });
 
       const [filename] = mockExportToCsv.mock.calls[0];
-      expect(filename).toMatch(/^Monize/);
+      expect(filename).toMatch(/^Pryvanta/);
       expect(filename).toMatch(/\.csv$/);
     });
 

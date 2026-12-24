@@ -437,7 +437,7 @@ describe("notification email copy", () => {
         NotificationType.OAUTH_CLIENT_AUTHORIZED,
         examples.OAUTH_CLIENT_AUTHORIZED,
       );
-      expect(oauth.title).toBe("New app connected to your Monize account");
+      expect(oauth.title).toBe("New app connected to your Pryvanta account");
       expect(oauth.message).toContain("calling itself Claude Desktop");
       expect(oauth.message).toContain("go to https://claude.test");
       // A notice stored before it carried the destination keeps its own copy.

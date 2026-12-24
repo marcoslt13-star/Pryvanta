@@ -107,8 +107,8 @@ describe('AppHeader', () => {
 
   it('renders the Monize logo and brand name', () => {
     render(<AppHeader />);
-    expect(screen.getByText('Monize')).toBeInTheDocument();
-    expect(screen.getByAltText('Monize')).toBeInTheDocument();
+    expect(screen.getByText('Pryvanta')).toBeInTheDocument();
+    expect(screen.getByAltText('Pryvanta')).toBeInTheDocument();
   });
 
   it('renders main navigation links in desktop nav', () => {
@@ -258,7 +258,7 @@ describe('AppHeader', () => {
 
   it('navigates to dashboard when logo is clicked', () => {
     render(<AppHeader />);
-    const logoButton = screen.getByText('Monize');
+    const logoButton = screen.getByText('Pryvanta');
     fireEvent.click(logoButton);
     expect(mockPush).toHaveBeenCalledWith('/dashboard');
   });

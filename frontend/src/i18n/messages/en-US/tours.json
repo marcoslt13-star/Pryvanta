@@ -4,7 +4,7 @@
       "payrollDeductions": {
         "steps": {
           "welcome": {
-            "body": "Some paycheck deductions, such as pension or employment insurance, stop once the year's maximum is collected and start again the next year. A payroll deduction rule tells Monize that maximum, so the paycheck stops collecting the deduction when it is reached. **Before you start, you need a payroll scheduled bill:** your paycheck set up as a scheduled deposit, with its deductions as separate lines."
+            "body": "Some paycheck deductions, such as pension or employment insurance, stop once the year's maximum is collected and start again the next year. A payroll deduction rule tells Pryvanta that maximum, so the paycheck stops collecting the deduction when it is reached. **Before you start, you need a payroll scheduled bill:** your paycheck set up as a scheduled deposit, with its deductions as separate lines."
           },
           "payrollBill": {
             "title": "First, set up your paycheck",

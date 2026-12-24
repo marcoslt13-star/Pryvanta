@@ -1,4 +1,5 @@
 {
+  "appDescription": "Finans • Yatırımlar • Servet",
   "chartFlag": {
     "dismiss": "Bu değeri gizle"
   },
@@ -17,7 +18,7 @@
     "showNextLogin": "Sonraki girişte göster",
     "close": "Kapat",
     "unavailable": "Bu sürüme ait sürüm notları mevcut değil.",
-    "englishOnly": "Aşağıdaki sürüm notları yalnızca İngilizcedir. Rehberli turlar dahil Monize'nin kendisi dil ayarınızı kullanır."
+    "englishOnly": "Aşağıdaki sürüm notları yalnızca İngilizcedir. Rehberli turlar dahil Pryvanta'nın kendisi dil ayarınızı kullanır."
   },
   "transferPayee": "{direction, select, to {{name} hesabına transfer} other {{name} hesabından transfer}}",
   "transferBadge": "Transfer",
@@ -296,7 +297,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(tahmini tutarlar içerir)",
-    "explanation": "Tahmini tutarlar içerir: bu rakamdaki {count, plural, other {# tutar}}, Monize'ın dövizler arası bir transferin diğer tarafı için geçmiş döviz kuruyla yaptığı tahminlerdir. Her biri, o hesabın kendi dosyası içe aktarılana veya tutar onaylanana kadar tahmin olarak kalır. Listelemek için işlemlerde is:provisional araması yapın."
+    "explanation": "Tahmini tutarlar içerir: bu rakamdaki {count, plural, other {# tutar}}, Pryvanta'nın dövizler arası bir transferin diğer tarafı için geçmiş döviz kuruyla yaptığı tahminlerdir. Her biri, o hesabın kendi dosyası içe aktarılana veya tutar onaylanana kadar tahmin olarak kalır. Listelemek için işlemlerde is:provisional araması yapın."
   },
   "unknownAmount": {
     "marker": "—",

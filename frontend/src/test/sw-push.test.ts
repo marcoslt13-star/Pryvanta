@@ -346,7 +346,7 @@ describe('service worker push handling', () => {
       await sw.dispatchPush(payload, { malformed });
 
       expect(sw.shown).toHaveLength(1);
-      expect(sw.shown[0].title).toBe('Monize');
+      expect(sw.shown[0].title).toBe('Pryvanta');
       expect(sw.shown[0].options.data.target).toBe('/');
     },
   );
@@ -356,7 +356,7 @@ describe('service worker push handling', () => {
 
     await sw.dispatchPush({ title: 42, body: '', target: '/x' });
 
-    expect(sw.shown[0].title).toBe('Monize');
+    expect(sw.shown[0].title).toBe('Pryvanta');
     expect(sw.shown[0].options.body).toContain('notification');
   });
 
