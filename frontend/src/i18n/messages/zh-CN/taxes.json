@@ -239,7 +239,7 @@
     "retry": "重试",
     "emptyState": {
       "title": "尚无退休计划",
-      "body": "计划会指定缴款进入的账户、每年的额度，以及哪些交易算作缴款。之后 Monize 会按计划年度显示截至计划自己截止日期的已缴金额，以及剩余的可缴额度。",
+      "body": "计划会指定缴款进入的账户、每年的额度，以及哪些交易算作缴款。之后 Pryvanta 会按计划年度显示截至计划自己截止日期的已缴金额，以及剩余的可缴额度。",
       "createButton": "创建您的第一个计划"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "{plan} 在计划年度 {year} 的截止日期和额度数据。",
       "deadline": "截止日期",
       "deadlineHelp": "留空则使用计划的默认值 {date}。",
-      "weekendNote": "默认截止日期 {date} 是周末。Monize 不知道公共假日，请核对税务机关给出的日期。",
+      "weekendNote": "默认截止日期 {date} 是周末。Pryvanta 不知道公共假日，请核对税务机关给出的日期。",
       "useSuggestion": "使用周一 {date}",
       "window": "从 {start} 到 {end} 的缴款会被统计。",
       "amount": "{limit}（{currency}）",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "您输入该年度全部的可缴额度，包括往年剩余的部分。",
-        "CUMULATIVE": "您只输入每年新增的额度，Monize 会加上往年未用完的部分。"
+        "CUMULATIVE": "您只输入每年新增的额度，Pryvanta 会加上往年未用完的部分。"
       },
       "add": "再添加一个额度",
       "moveUp": "将额度 {index} 上移",

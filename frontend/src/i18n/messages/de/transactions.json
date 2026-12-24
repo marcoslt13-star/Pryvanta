@@ -276,7 +276,7 @@
   },
   "provisional": {
     "label": "Geschätzter Betrag",
-    "tooltip": "Monize hat diesen Betrag beim Import der Gegenseite dieser Überweisung aus dem anderen Konto zum historischen Wechselkurs geschätzt. Er bleibt eine Schätzung, bis die eigene Datei dieses Kontos importiert wird oder Sie den Betrag bestätigen.",
+    "tooltip": "Pryvanta hat diesen Betrag beim Import der Gegenseite dieser Überweisung aus dem anderen Konto zum historischen Wechselkurs geschätzt. Er bleibt eine Schätzung, bis die eigene Datei dieses Kontos importiert wird oder Sie den Betrag bestätigen.",
     "confirmAction": "Betrag bestätigen",
     "confirmActionTitle": "Diesen Betrag als tatsächlich erhaltenen oder gezahlten Betrag übernehmen",
     "confirmed": "Betrag bestätigt",

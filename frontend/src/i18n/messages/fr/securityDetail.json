@@ -183,7 +183,7 @@
     "sectorTab": "Secteur",
     "countryTab": "Pays",
     "assetClassTab": "Classe d'actifs",
-    "sectorEmpty": "Aucune répartition sectorielle enregistrée. Monize la renseigne depuis le fournisseur pour les fonds et les ETF.",
+    "sectorEmpty": "Aucune répartition sectorielle enregistrée. Pryvanta la renseigne depuis le fournisseur pour les fonds et les ETF.",
     "countryEmpty": "Aucune répartition par pays enregistrée. Vous pouvez la saisir en modifiant le titre.",
     "assetClassEmpty": "Aucune répartition par classe d'actifs enregistrée pour l'instant.",
     "remainder": "{percent} non classé",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Cette série ne peut être achetée que du {from} au {to}. Ce lot a été acheté le {purchaseDate} ; il n'est donc pas valorisé.",
       "PURCHASE_AFTER_MATURITY": "Cette série est arrivée à échéance le {maturityDate}. Ce lot a été acheté le {purchaseDate}, à cette date ou après, il n'est donc pas valorisé."
     },
-    "marketPriceRequired": "Ce titre contient une série négociée sur un marché, son prix ne découle donc pas de ses conditions. Monize n'enregistre aucun prix pour elle : saisissez le prix vous-même. Les valeurs des lots ci-dessous sont calculées à partir des conditions et ne sont pas des valeurs de marché.",
+    "marketPriceRequired": "Ce titre contient une série négociée sur un marché, son prix ne découle donc pas de ses conditions. Pryvanta n'enregistre aucun prix pour elle : saisissez le prix vous-même. Les valeurs des lots ci-dessous sont calculées à partir des conditions et ne sont pas des valeurs de marché.",
     "partial": {
       "title": "Cette valorisation est incomplète : lisez les chiffres comme partiels.",
       "terms": "Les conditions de l'obligation sont incomplètes (par exemple, un calendrier n'est pas installé).",

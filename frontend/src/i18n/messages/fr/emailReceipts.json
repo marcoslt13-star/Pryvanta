@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Boîte mail",
-    "description": "Les confirmations de commande sont lues en IMAP dans une boîte mail dédiée. Monize ne fait que la lire : il ne modifie, ne déplace et ne supprime jamais aucun message.",
+    "description": "Les confirmations de commande sont lues en IMAP dans une boîte mail dédiée. Pryvanta ne fait que la lire : il ne modifie, ne déplace et ne supprime jamais aucun message.",
     "loading": "Chargement de la boîte mail",
     "dedicatedWarning": "Utilisez une boîte mail dédiée. Tous les messages du dossier sont lus, il ne doit donc contenir que des confirmations de commande.",
     "encryptionUnavailable": "Ce serveur ne peut pas chiffrer les secrets, le mot de passe ou la connexion d'une boîte mail ne peut donc pas être enregistré. Demandez à l'administrateur de configurer le chiffrement.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Connecter un compte",
-      "explanation": "Google et Microsoft 365 refusent généralement un simple mot de passe. Connectez-vous plutôt auprès du fournisseur : vous accordez à Monize l'accès à la boîte mail sans jamais saisir ici son mot de passe.",
+      "explanation": "Google et Microsoft 365 refusent généralement un simple mot de passe. Connectez-vous plutôt auprès du fournisseur : vous accordez à Pryvanta l'accès à la boîte mail sans jamais saisir ici son mot de passe.",
       "connect": {
         "google": "Se connecter avec Google",
         "microsoft": "Se connecter avec Microsoft"
@@ -39,11 +39,11 @@
       "disconnect": "Déconnecter",
       "disconnectDialog": {
         "title": "Déconnecter la boîte mail ?",
-        "message": "Monize supprimera son accès enregistré à {provider} et cessera de lire la boîte mail. Les e-mails déjà enregistrés sont conservés."
+        "message": "Pryvanta supprimera son accès enregistré à {provider} et cessera de lire la boîte mail. Les e-mails déjà enregistrés sont conservés."
       },
       "disconnected": "Boîte mail déconnectée",
       "disconnectFailed": "Impossible de déconnecter la boîte mail",
-      "revokeNote": "La déconnexion ne retire pas l'autorisation que vous avez accordée. Pour la retirer, supprimez Monize dans la page des autorisations de {provider}.",
+      "revokeNote": "La déconnexion ne retire pas l'autorisation que vous avez accordée. Pour la retirer, supprimez Pryvanta dans la page des autorisations de {provider}.",
       "revokeLink": {
         "google": "Ouvrir les autorisations du compte Google",
         "microsoft": "Ouvrir les autorisations d'applications Microsoft"
@@ -80,7 +80,7 @@
       "folderLabel": "Dossier",
       "folderHelp": "Le dossier à lire. Il est ouvert en lecture seule.",
       "enabledLabel": "Lire la boîte mail automatiquement",
-      "enabledHelp": "Ne contrôle que la lecture automatique : lorsque cette option est activée, Monize relève la boîte mail toutes les 15 minutes. La désactiver ne déconnecte pas la boîte mail, et Relever maintenant la relève qu'elle soit activée ou non.",
+      "enabledHelp": "Ne contrôle que la lecture automatique : lorsque cette option est activée, Pryvanta relève la boîte mail toutes les 15 minutes. La désactiver ne déconnecte pas la boîte mail, et Relever maintenant la relève qu'elle soit activée ou non.",
       "aiModeLabel": "Mode IA",
       "aiModeHelp": "Indique si la relève peut utiliser le fournisseur d'IA que vous avez configuré pour les reçus. Reconnaître avec l'IA et Préparer un profil avec l'IA sollicitent l'assistant dans le chat quel que soit le mode, et une réponse de l'IA est toujours une proposition ou un brouillon que vous approuvez.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Résultat de l'import",
         "file": "{name} : {stored} enregistrés, {duplicates} doublons, {skipped} ignorés",
         "summary": "{processed, plural, one {# e-mail en attente traité.} other {# e-mails en attente traités.}}",
-        "pendingLeft": "{count, plural, one {# e-mail attend encore d’être traité. Monize le traite à la prochaine lecture de la boîte aux lettres.} other {# e-mails attendent encore d’être traités. Monize les traite à la prochaine lecture de la boîte aux lettres.}}",
+        "pendingLeft": "{count, plural, one {# e-mail attend encore d’être traité. Pryvanta le traite à la prochaine lecture de la boîte aux lettres.} other {# e-mails attendent encore d’être traités. Pryvanta les traite à la prochaine lecture de la boîte aux lettres.}}",
         "processFailed": "{count, plural, one {# e-mail n’a pas pu être traité.} other {# e-mails n’ont pas pu être traités.}}",
-        "processingStopped": "Le traitement des e-mails importés s’est arrêté. Les e-mails sont conservés. Monize les traite à la prochaine lecture de la boîte aux lettres.",
+        "processingStopped": "Le traitement des e-mails importés s’est arrêté. Les e-mails sont conservés. Pryvanta les traite à la prochaine lecture de la boîte aux lettres.",
         "truncated": "{count} messages n'ont pas été lus, car un import a une limite. Importez-les à nouveau lors d'une seconde passe.",
         "oversized": "{name} : {count} messages de plus de {max} n'ont pas été envoyés.",
         "stopped": "L'importation s'est arrêtée après {done} parties sur {total}. Les e-mails déjà importés sont conservés. Importez de nouveau les mêmes fichiers pour continuer. Les e-mails déjà importés ne sont pas enregistrés deux fois.",
@@ -471,7 +471,7 @@
       "delete": "Les supprimer",
       "readHelp": "Le profil lit chaque e-mail correspondant avec les motifs ci-dessous.",
       "ignoreHelp": "Chaque e-mail correspondant à ce profil est ignoré à son arrivée : il ne propose rien. Pour les expéditeurs dont vous ne voulez jamais traiter le courrier.",
-      "deleteHelp": "Chaque e-mail correspondant à ce profil est supprimé de Monize à son arrivée (il reste dans votre boîte aux lettres). Un e-mail supprimé ne peut pas être récupéré.",
+      "deleteHelp": "Chaque e-mail correspondant à ce profil est supprimé de Pryvanta à son arrivée (il reste dans votre boîte aux lettres). Un e-mail supprimé ne peut pas être récupéré.",
       "noReading": "Ce profil ne lit rien : il n'a besoin ni de motifs, ni de catégories, ni de rapprochement. Les domaines d'expéditeur et les mots du sujet ci-dessus décident des e-mails qu'il prend."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Connecter une boîte mail",
-        "body": "Utilisez une boîte mail dédiée qui reçoit vos confirmations de commande. Monize ne fait que la lire.",
+        "body": "Utilisez une boîte mail dédiée qui reçoit vos confirmations de commande. Pryvanta ne fait que la lire.",
         "action": "Connecter une boîte mail"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Créer un profil pour un expéditeur",
-        "body": "Un profil indique à Monize comment lire les confirmations de commande d'un expéditeur. Rédigez-en un, ou faites-en un brouillon à partir d'un e-mail enregistré.",
+        "body": "Un profil indique à Pryvanta comment lire les confirmations de commande d'un expéditeur. Rédigez-en un, ou faites-en un brouillon à partir d'un e-mail enregistré.",
         "action": "Ouvrir les profils"
       },
       "review": {

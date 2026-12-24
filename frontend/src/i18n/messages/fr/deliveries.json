@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Aucun colis suivi pour l'instant",
-      "description": "Monize suit un achat de lui-même dès qu'un e-mail d'expédition de votre boîte mail y correspond. Indiquez le numéro de commande dans le numéro de référence de la transaction pour que les e-mails puissent la retrouver."
+      "description": "Pryvanta suit un achat de lui-même dès qu'un e-mail d'expédition de votre boîte mail y correspond. Indiquez le numéro de commande dans le numéro de référence de la transaction pour que les e-mails puissent la retrouver."
     },
     "summary": {
       "label": "Résumé des livraisons",

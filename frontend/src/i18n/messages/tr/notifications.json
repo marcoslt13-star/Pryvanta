@@ -159,7 +159,7 @@
     },
     "smtpFailure": {
       "title": "E-posta gönderimi başarısız oluyor",
-      "message": "Monize e-posta gönderemedi: {error}. Bildirimler ve hatırlatıcılar iletilemiyor."
+      "message": "Pryvanta e-posta gönderemedi: {error}. Bildirimler ve hatırlatıcılar iletilemiyor."
     },
     "providerOutage": {
       "title": "{provider} yanıt vermiyor",
@@ -182,9 +182,9 @@
     "expiringTitleToday": "{institution}: banka erişimi bugün sona eriyor",
     "expiringTitleOneDay": "{institution}: banka erişimi 1 gün içinde sona eriyor",
     "expiringTitleDays": "{institution}: banka erişimi {days} gün içinde sona eriyor",
-    "expiringMessage": "Monize'in {institution} kaydını okumasına verdiğiniz onay {date} tarihinde sona eriyor. Senkronizasyonu sürdürmek için Monize'de bağlantıyı yenileyin.",
+    "expiringMessage": "Pryvanta'nın {institution} kaydını okumasına verdiğiniz onay {date} tarihinde sona eriyor. Senkronizasyonu sürdürmek için Pryvanta'da bağlantıyı yenileyin.",
     "expiredTitle": "{institution}: banka erişimi sona erdi",
-    "expiredMessage": "Monize'in {institution} kaydını okumasına verdiğiniz onay sona erdi. Senkronizasyonu yeniden başlatmak için Monize'de bağlantıyı yenileyin.",
+    "expiredMessage": "Pryvanta'nın {institution} kaydını okumasına verdiğiniz onay sona erdi. Senkronizasyonu yeniden başlatmak için Pryvanta'da bağlantıyı yenileyin.",
     "failedTitle": "{institution}: senkronizasyon başarısız",
     "failedMessage": "{institution} günlük senkronizasyonu şu hesaplar için başarısız oldu: {accounts}. Nedenini görmek için banka senkronizasyonu ayarlarını açın.",
     "failedCredentialsMessage": "Banka senkronizasyonu kimlik bilgileri eksik olduğu veya reddedildiği için {institution} günlük senkronizasyonu başlatılamadı. Bunları banka senkronizasyonu ayarlarında kontrol edin.",
@@ -214,11 +214,11 @@
   },
   "security": {
     "oauthTitle": "Yeni uygulama bağlandı: {clientName}",
-    "oauthMessage": "{clientName} uygulamasına Monize hesabınıza erişim izni verildi. Bu siz değilseniz şifrenizi hemen değiştirin: bu işlem bağlı tüm uygulamaların erişimini iptal eder.",
-    "oauthConnectedTitle": "Monize hesabınıza yeni bir uygulama bağlandı",
+    "oauthMessage": "{clientName} uygulamasına Pryvanta hesabınıza erişim izni verildi. Bu siz değilseniz şifrenizi hemen değiştirin: bu işlem bağlı tüm uygulamaların erişimini iptal eder.",
+    "oauthConnectedTitle": "Pryvanta hesabınıza yeni bir uygulama bağlandı",
     "oauthConnectedMessage": "Kendine {clientName} diyen bir uygulamaya erişim verildi ve yetkilendirmeleri {destination} adresine gidiyor. Bu siz değilseniz Ayarlar altındaki “Bağlı Uygulamalar” bölümünden iptal edin.",
     "relayTitle": "Yeni bir bağlantı yapay zekâ sohbetinize yanıt verdi",
-    "relayMessage": "Monize yapay zekâ sohbetinize daha önce yanıt vermemiş bir bağlantı az önce bir istem aldı. Bu asistanı siz bağlamadıysanız şifrenizi değiştirin."
+    "relayMessage": "Pryvanta yapay zekâ sohbetinize daha önce yanıt vermemiş bir bağlantı az önce bir istem aldı. Bu asistanı siz bağlamadıysanız şifrenizi değiştirin."
   },
   "payrollDeduction": {
     "resetTitle": "{category}: gelecek yılın üst sınırını onaylayın",
@@ -226,68 +226,68 @@
   },
   "shared": {
     "title": "Paylaşılan giderler",
-    "message": "Ortak bir grupta güncelleme var. İncelemek için Monize'ı açın."
+    "message": "Ortak bir grupta güncelleme var. İncelemek için Pryvanta'yı açın."
   },
   "native": {
     "payments": {
       "title": "Ödeme hatırlatması",
-      "body": "Bir fatura veya planlanmış ödeme ilginizi bekliyor. Ayrıntılar için Monize'i açın."
+      "body": "Bir fatura veya planlanmış ödeme ilginizi bekliyor. Ayrıntılar için Pryvanta'yı açın."
     },
     "budgets": {
       "title": "Bütçe uyarısı",
-      "body": "Bütçelerinizden biri ilginizi bekliyor. Ayrıntılar için Monize'i açın."
+      "body": "Bütçelerinizden biri ilginizi bekliyor. Ayrıntılar için Pryvanta'yı açın."
     },
     "system": {
       "title": "Sistem bildirimi",
-      "body": "Monize'in sizin için bir sistem bildirimi var. Ayrıntılar için uygulamayı açın."
+      "body": "Pryvanta'nın sizin için bir sistem bildirimi var. Ayrıntılar için uygulamayı açın."
     },
     "balances": {
       "title": "Bakiye uyarısı",
-      "body": "Bir hesap bakiyesi belirlediğiniz eşiği aştı. Ayrıntılar için Monize'i açın."
+      "body": "Bir hesap bakiyesi belirlediğiniz eşiği aştı. Ayrıntılar için Pryvanta'yı açın."
     },
     "investments": {
       "title": "Yatırım hareketi",
-      "body": "Yatırımlarınız bugün hareket etti. Ayrıntılar için Monize'i açın."
+      "body": "Yatırımlarınız bugün hareket etti. Ayrıntılar için Pryvanta'yı açın."
     },
     "strategies": {
       "title": "Strateji sinyali",
-      "body": "Stratejilerinizden biri önerisini değiştirdi. Ayrıntılar için Monize'i açın."
+      "body": "Stratejilerinizden biri önerisini değiştirdi. Ayrıntılar için Pryvanta'yı açın."
     },
     "bank_sync": {
       "title": "Banka bağlantısı",
-      "body": "Bir banka bağlantısı ilginizi bekliyor. Ayrıntılar için Monize'i açın."
+      "body": "Bir banka bağlantısı ilginizi bekliyor. Ayrıntılar için Pryvanta'yı açın."
     },
     "bank_sync_activity": {
       "title": "Banka senkronizasyonu",
-      "body": "Banka senkronizasyonunuzda yenilikler var. Ayrıntılar için Monize'i açın."
+      "body": "Banka senkronizasyonunuzda yenilikler var. Ayrıntılar için Pryvanta'yı açın."
     },
     "email_receipts": {
       "title": "E-posta makbuzları ilgilenilmesi gerekiyor",
-      "body": "Makbuz gelen kutunuzdaki bazı e-postalar bir profil veya düzeltme gerektirir. Detaylar için Monize'i açın."
+      "body": "Makbuz gelen kutunuzdaki bazı e-postalar bir profil veya düzeltme gerektirir. Detaylar için Pryvanta'yı açın."
     },
     "bonds": {
       "title": "Tahvil bildirimi",
-      "body": "Tahvillerinizden biriyle ilgili yeni bir gelişme var. Ayrıntılar için Monize uygulamasını açın."
+      "body": "Tahvillerinizden biriyle ilgili yeni bir gelişme var. Ayrıntılar için Pryvanta uygulamasını açın."
     },
     "ai_review": {
       "title": "Yapay zeka inceleme önerileri",
-      "body": "Bazı yapay zeka inceleme önerileri kararınızı bekliyor. Ayrıntılar için Monize'i açın."
+      "body": "Bazı yapay zeka inceleme önerileri kararınızı bekliyor. Ayrıntılar için Pryvanta'yı açın."
     },
     "warranties": {
       "title": "Garanti hatırlatıcısı",
-      "body": "Garantilerinizden birinin süresi yakında doluyor. Ayrıntılar için Monize'i açın."
+      "body": "Garantilerinizden birinin süresi yakında doluyor. Ayrıntılar için Pryvanta'yı açın."
     },
     "shared_expenses": {
       "title": "Paylaşılan giderler",
-      "body": "Ortak bir grupta güncelleme var. İncelemek için Monize'ı açın."
+      "body": "Ortak bir grupta güncelleme var. İncelemek için Pryvanta'yı açın."
     },
     "security": {
       "title": "Güvenlik bildirimi",
-      "body": "Monize hesabınıza kimlerin erişebildiği değişti. Ayrıntılar için Monize'i açın."
+      "body": "Pryvanta hesabınıza kimlerin erişebildiği değişti. Ayrıntılar için Pryvanta'yı açın."
     },
     "fallback": {
-      "title": "Monize",
-      "body": "Monize'da yeni bir bildiriminiz var."
+      "title": "Pryvanta",
+      "body": "Pryvanta'da yeni bir bildiriminiz var."
     }
   }
 }

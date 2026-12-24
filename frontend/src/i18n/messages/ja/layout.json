@@ -27,8 +27,8 @@
     "dismissAriaLabel": "HTTPS 警告を閉じる"
   },
   "updateBanner": {
-    "availableWithVersion": "Monize v{version} が利用可能です",
-    "availableGeneric": "Monize の新しいバージョンが利用可能です",
+    "availableWithVersion": "Pryvanta v{version} が利用可能です",
+    "availableGeneric": "Pryvanta の新しいバージョンが利用可能です",
     "runningVersion": "（現在 v{version} を実行中）",
     "releaseNotes": "リリースノート",
     "dismiss": "閉じる",
@@ -167,25 +167,25 @@
     "collapsedTitleWithContext": "{title} – {context}"
   },
   "bootSplash": {
-    "loading": "Monize を読み込んでいます",
+    "loading": "Pryvanta を読み込んでいます",
     "slowMessage": "予想より時間がかかっています。接続を確認してください。",
     "reload": "アプリを再読み込み"
   },
   "offlineFallback": {
     "title": "接続できません",
-    "message": "Monize はサーバーに到達できませんでした。接続を確認して、もう一度お試しください。",
+    "message": "Pryvanta はサーバーに到達できませんでした。接続を確認して、もう一度お試しください。",
     "retry": "再試行"
   },
   "pushBanner": {
     "enableTitle": "通知をオンにしますか？",
-    "enableBody": "Monize はこの端末で、アプリを閉じているときも請求や予算上限をお知らせできます。ブラウザが許可を求めます。",
+    "enableBody": "Pryvanta はこの端末で、アプリを閉じているときも請求や予算上限をお知らせできます。ブラウザが許可を求めます。",
     "enableButton": "オンにする",
     "enabling": "設定中…",
-    "installIosTitle": "まず Monize をホーム画面に追加してください。",
-    "installIosBody": "iPhone と iPad では、通知はインストール済みのアプリからのみ動作します。「共有」→「ホーム画面に追加」を選び、そこから Monize を開いてください。",
-    "blockedTitle": "Monize の通知はブロックされています。",
-    "blockedBody": "このページについて、ブラウザのサイト設定で許可してください。Monize から再度お尋ねすることはできません。",
-    "blockedIosBody": "iOS の「設定」→「通知」→ Monize を開いて許可してください。Monize が一覧にない場合は、ホーム画面から削除して再度追加してください。",
+    "installIosTitle": "まず Pryvanta をホーム画面に追加してください。",
+    "installIosBody": "iPhone と iPad では、通知はインストール済みのアプリからのみ動作します。「共有」→「ホーム画面に追加」を選び、そこから Pryvanta を開いてください。",
+    "blockedTitle": "Pryvanta の通知はブロックされています。",
+    "blockedBody": "このページについて、ブラウザのサイト設定で許可してください。Pryvanta から再度お尋ねすることはできません。",
+    "blockedIosBody": "iOS の「設定」→「通知」→ Pryvanta を開いて許可してください。Pryvanta が一覧にない場合は、ホーム画面から削除して再度追加してください。",
     "dismiss": "後で"
   }
 }

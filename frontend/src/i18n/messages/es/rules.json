@@ -263,7 +263,7 @@
       "splitGuideName2": "intereses",
       "loanGuide": "Usa esto para un débito bancario que paga una cuota de hipoteca o préstamo como un solo importe. En “Si”, haz coincidir el débito por su cuenta, el texto del beneficiario o la descripción. La transacción se convierte en una división: el capital se transfiere a la cuenta del préstamo y el interés va a la categoría de interés, ambos calculados para la cuota que paga. Consejo: desactiva el registro automático del pago programado del préstamo para que la cuota no se pague dos veces, y usa el panel Prueba antes de guardar.",
       "loan": {
-        "help": "El débito coincidente paga la siguiente cuota del préstamo que vence cerca de su fecha. Monize calcula el capital y el interés de esa cuota; nunca escribes un importe.",
+        "help": "El débito coincidente paga la siguiente cuota del préstamo que vence cerca de su fecha. Pryvanta calcula el capital y el interés de esa cuota; nunca escribes un importe.",
         "account": "Cuenta del préstamo",
         "accountPlaceholder": "Selecciona una hipoteca o un préstamo...",
         "noLoans": "No tienes ninguna cuenta de hipoteca o préstamo abierta para liquidar.",

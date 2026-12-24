@@ -183,7 +183,7 @@
     "sectorTab": "Sektor",
     "countryTab": "Land",
     "assetClassTab": "Anlageklasse",
-    "sectorEmpty": "Es ist keine Sektoraufteilung gespeichert. Monize füllt sie für Fonds und ETFs beim Anbieter ab.",
+    "sectorEmpty": "Es ist keine Sektoraufteilung gespeichert. Pryvanta füllt sie für Fonds und ETFs beim Anbieter ab.",
     "countryEmpty": "Es ist keine Länderaufteilung gespeichert. Du kannst sie beim Bearbeiten des Wertpapiers eintragen.",
     "assetClassEmpty": "Es ist noch keine Aufteilung nach Anlageklassen gespeichert.",
     "remainder": "{percent} nicht zugeordnet",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Diese Serie kann nur vom {from} bis zum {to} gekauft werden. Dieses Los wurde am {purchaseDate} gekauft und wird deshalb nicht bewertet.",
       "PURCHASE_AFTER_MATURITY": "Diese Serie wurde am {maturityDate} fällig. Diese Position wurde am {purchaseDate} gekauft, also am oder nach diesem Tag, und wird daher nicht bewertet."
     },
-    "marketPriceRequired": "Dieses Wertpapier enthält eine Serie, die am Markt gehandelt wird, daher ergibt sich ihr Preis nicht aus ihren Bedingungen. Monize schreibt dafür keinen Preis: Geben Sie den Preis selbst ein. Die Werte der Positionen unten werden aus den Bedingungen berechnet und sind keine Marktwerte.",
+    "marketPriceRequired": "Dieses Wertpapier enthält eine Serie, die am Markt gehandelt wird, daher ergibt sich ihr Preis nicht aus ihren Bedingungen. Pryvanta schreibt dafür keinen Preis: Geben Sie den Preis selbst ein. Die Werte der Positionen unten werden aus den Bedingungen berechnet und sind keine Marktwerte.",
     "partial": {
       "title": "Diese Bewertung ist unvollständig; lesen Sie die Zahlen als Teilwerte.",
       "terms": "Die Bedingungen der Anleihe sind unvollständig (zum Beispiel ist ein Kalender nicht installiert).",

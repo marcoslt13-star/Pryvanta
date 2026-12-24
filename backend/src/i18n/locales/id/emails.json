@@ -1,13 +1,13 @@
 {
   "test": {
-    "subject": "Surel Uji Monize",
-    "heading": "Surel Uji Monize",
+    "subject": "Surel Uji Pryvanta",
+    "heading": "Surel Uji Pryvanta",
     "greeting": "Hai {{ name }},",
-    "body": "Ini adalah surel uji dari Monize. Jika Anda menerimanya, notifikasi surel Anda berfungsi dengan benar."
+    "body": "Ini adalah surel uji dari Pryvanta. Jika Anda menerimanya, notifikasi surel Anda berfungsi dengan benar."
   },
   "billReminder": {
-    "subjectOne": "Monize: 1 tagihan yang akan datang memerlukan perhatian",
-    "subjectMany": "Monize: {{ count }} tagihan yang akan datang memerlukan perhatian",
+    "subjectOne": "Pryvanta: 1 tagihan yang akan datang memerlukan perhatian",
+    "subjectMany": "Pryvanta: {{ count }} tagihan yang akan datang memerlukan perhatian",
     "heading": "Pengingat Tagihan yang Akan Datang",
     "greeting": "Hai {{ name }},",
     "introOne": "Anda memiliki 1 tagihan yang akan datang yang memerlukan perhatian:",
@@ -25,8 +25,8 @@
     "button": "Lihat Tagihan &amp; Setoran"
   },
   "mortgageReminder": {
-    "subject": "Monize: 1 jangka waktu suku bunga hipotek segera berakhir",
-    "subjectPlural": "Monize: {{ count }} jangka waktu suku bunga hipotek segera berakhir",
+    "subject": "Pryvanta: 1 jangka waktu suku bunga hipotek segera berakhir",
+    "subjectPlural": "Pryvanta: {{ count }} jangka waktu suku bunga hipotek segera berakhir",
     "heading": "Pengingat Jangka Waktu Suku Bunga Hipotek",
     "greeting": "Hai {{ name }},",
     "introOne": "Anda memiliki 1 hipotek yang jangka waktu suku bunganya saat ini segera berakhir. Hubungi pemberi pinjaman Anda sebelum berakhir untuk mengatur suku bunga berikutnya atau perpanjangan:",
@@ -45,8 +45,8 @@
     "info": "Info"
   },
   "budgetAlertImmediate": {
-    "subject": "Monize: Peringatan - {{ title }}",
-    "subjectPlural": "Monize: {{ count }} peringatan memerlukan perhatian",
+    "subject": "Pryvanta: Peringatan - {{ title }}",
+    "subjectPlural": "Pryvanta: {{ count }} peringatan memerlukan perhatian",
     "heading": "Peringatan",
     "greeting": "Hai {{ name }},",
     "intro": "Anggaran Anda memerlukan perhatian:",
@@ -56,7 +56,7 @@
     "button": "Lihat Anggaran"
   },
   "budgetWeeklyDigest": {
-    "subject": "Monize: Ringkasan anggaran mingguan Anda",
+    "subject": "Pryvanta: Ringkasan anggaran mingguan Anda",
     "heading": "Ringkasan Anggaran Mingguan",
     "greeting": "Hai {{ name }},",
     "intro": "Berikut ringkasan anggaran mingguan Anda untuk: <strong>{{ budgets }}</strong>",
@@ -74,8 +74,8 @@
     "button": "Lihat Dasbor Anggaran"
   },
   "budgetMonthlySummary": {
-    "subject": "Monize: Ringkasan anggaran bulanan - {{ period }}",
-    "subjectPlural": "Monize: Ringkasan anggaran bulanan untuk {{ count }} anggaran",
+    "subject": "Pryvanta: Ringkasan anggaran bulanan - {{ period }}",
+    "subjectPlural": "Pryvanta: Ringkasan anggaran bulanan untuk {{ count }} anggaran",
     "heading": "Ringkasan Anggaran Bulanan",
     "greeting": "Hai {{ name }},",
     "intro": "Berikut ringkasan anggaran bulanan Anda untuk periode yang baru saja berakhir:",
@@ -89,10 +89,10 @@
     "button": "Lihat Dasbor Anggaran"
   },
   "oidcLink": {
-    "subject": "Monize: Konfirmasi Tautan Akun SSO",
+    "subject": "Pryvanta: Konfirmasi Tautan Akun SSO",
     "heading": "Tautkan Akun SSO Anda",
     "greeting": "Hai {{ name }},",
-    "intro": "Seseorang mencoba masuk melalui SSO dengan surel yang cocok dengan akun Monize Anda yang sudah ada. Untuk menautkan identitas SSO Anda ke akun ini, klik tombol di bawah ini:",
+    "intro": "Seseorang mencoba masuk melalui SSO dengan surel yang cocok dengan akun Pryvanta Anda yang sudah ada. Untuk menautkan identitas SSO Anda ke akun ini, klik tombol di bawah ini:",
     "button": "Konfirmasi Tautan Akun",
     "disclaimer": "Jika Anda tidak memulai permintaan ini, Anda dapat mengabaikan surel ini dengan aman. Tautan ini kedaluwarsa dalam 1 jam."
   },
@@ -100,11 +100,11 @@
     "subject": "Akun Terkunci Sementara",
     "heading": "Akun Terkunci Sementara",
     "greeting": "Hai {{ name }},",
-    "body1": "Akun Monize Anda telah dikunci sementara karena beberapa percobaan login yang gagal. Ini adalah langkah keamanan untuk melindungi akun Anda.",
+    "body1": "Akun Pryvanta Anda telah dikunci sementara karena beberapa percobaan login yang gagal. Ini adalah langkah keamanan untuk melindungi akun Anda.",
     "body2": "Kunci akan kedaluwarsa secara otomatis. Jika Anda tidak mencoba login, kami menyarankan untuk mengatur ulang kata sandi Anda segera."
   },
   "passwordReset": {
-    "subject": "Pengaturan Ulang Kata Sandi Monize",
+    "subject": "Pengaturan Ulang Kata Sandi Pryvanta",
     "heading": "Permintaan Pengaturan Ulang Kata Sandi",
     "greeting": "Hai {{ name }},",
     "intro": "Kami menerima permintaan untuk mengatur ulang kata sandi Anda. Klik tombol di bawah ini untuk menetapkan kata sandi baru:",
@@ -112,69 +112,69 @@
     "disclaimer": "Tautan ini akan kedaluwarsa dalam 1 jam. Jika Anda tidak meminta pengaturan ulang kata sandi, Anda dapat mengabaikan surel ini dengan aman."
   },
   "emailVerification": {
-    "subject": "Verifikasi surel Monize Anda",
+    "subject": "Verifikasi surel Pryvanta Anda",
     "heading": "Verifikasi alamat surel Anda",
     "greeting": "Hai {{ name }},",
-    "intro": "Terima kasih telah mendaftar untuk Monize. Silakan konfirmasi alamat surel Anda untuk mengaktifkan akun dan masuk:",
+    "intro": "Terima kasih telah mendaftar untuk Pryvanta. Silakan konfirmasi alamat surel Anda untuk mengaktifkan akun dan masuk:",
     "button": "Verifikasi Surel",
-    "disclaimer": "Tautan ini akan kedaluwarsa dalam 24 jam. Jika Anda tidak membuat akun Monize, Anda dapat mengabaikan surel ini dengan aman."
+    "disclaimer": "Tautan ini akan kedaluwarsa dalam 24 jam. Jika Anda tidak membuat akun Pryvanta, Anda dapat mengabaikan surel ini dengan aman."
   },
   "emailChangeConfirm": {
-    "subject": "Konfirmasi surel Monize baru Anda",
+    "subject": "Konfirmasi surel Pryvanta baru Anda",
     "heading": "Konfirmasi alamat surel baru Anda",
     "greeting": "Hai {{ name }},",
-    "intro": "Ada permintaan untuk menggunakan alamat ini untuk akun Monize. Surel Anda tidak akan berubah sampai Anda mengonfirmasinya dengan mengeklik tombol di bawah:",
+    "intro": "Ada permintaan untuk menggunakan alamat ini untuk akun Pryvanta. Surel Anda tidak akan berubah sampai Anda mengonfirmasinya dengan mengeklik tombol di bawah:",
     "button": "Konfirmasi Perubahan Surel",
     "disclaimer": "Tautan ini akan kedaluwarsa dalam 24 jam. Jika Anda tidak meminta perubahan ini, Anda dapat mengabaikan surel ini dengan aman."
   },
   "emailChangeNotice": {
-    "subject": "Permintaan perubahan surel Monize",
+    "subject": "Permintaan perubahan surel Pryvanta",
     "heading": "Perubahan surel diminta",
     "greeting": "Hai {{ name }},",
-    "body1": "Ada permintaan untuk mengubah alamat surel akun Monize Anda menjadi {{ email }}. Perubahan hanya berlaku setelah dikonfirmasi dari alamat tersebut.",
+    "body1": "Ada permintaan untuk mengubah alamat surel akun Pryvanta Anda menjadi {{ email }}. Perubahan hanya berlaku setelah dikonfirmasi dari alamat tersebut.",
     "body2": "Jika Anda tidak membuat permintaan ini, segera ubah kata sandi Anda dan periksa perangkat yang masuk ke akun Anda."
   },
   "accountInvite": {
-    "subject": "Akun Monize Anda siap",
-    "heading": "Akun Monize Anda siap",
+    "subject": "Akun Pryvanta Anda siap",
+    "heading": "Akun Pryvanta Anda siap",
     "greeting": "Hai {{ name }},",
-    "intro": "Administrator telah membuat akun Monize untuk Anda. Klik tombol di bawah ini untuk menetapkan kata sandi dan masuk:",
+    "intro": "Administrator telah membuat akun Pryvanta untuk Anda. Klik tombol di bawah ini untuk menetapkan kata sandi dan masuk:",
     "button": "Tetapkan Kata Sandi Anda",
     "disclaimer": "Tautan ini akan kedaluwarsa dalam 24 jam. Jika Anda tidak mengharapkan ini, Anda dapat mengabaikan surel ini dengan aman."
   },
   "delegateInvite": {
-    "subject": "Anda diundang ke Monize",
-    "heading": "Anda diundang ke Monize",
+    "subject": "Anda diundang ke Pryvanta",
+    "heading": "Anda diundang ke Pryvanta",
     "greeting": "Hai {{ name }},",
-    "intro": "{{ owner }} telah mengundang Anda untuk mengakses akun Monize mereka sebagai delegasi. Klik tombol di bawah ini untuk menetapkan kata sandi dan memulai:",
+    "intro": "{{ owner }} telah mengundang Anda untuk mengakses akun Pryvanta mereka sebagai delegasi. Klik tombol di bawah ini untuk menetapkan kata sandi dan memulai:",
     "button": "Tetapkan Kata Sandi Anda",
     "disclaimer": "Tautan ini akan kedaluwarsa dalam 24 jam. Jika Anda tidak mengharapkan undangan ini, Anda dapat mengabaikan surel ini dengan aman."
   },
   "emergencyAccessReminder": {
-    "subjectOne": "Monize: akun Anda tidak aktif selama 1 hari",
-    "subjectMany": "Monize: akun Anda tidak aktif selama {{ daysSinceLogin }} hari",
-    "heading": "Pengingat Akses Darurat Monize",
+    "subjectOne": "Pryvanta: akun Anda tidak aktif selama 1 hari",
+    "subjectMany": "Pryvanta: akun Anda tidak aktif selama {{ daysSinceLogin }} hari",
+    "heading": "Pengingat Akses Darurat Pryvanta",
     "greeting": "Hai {{ name }},",
     "grantPhraseToday": "hari ini",
     "grantPhraseFutureOne": "dalam 1 hari",
     "grantPhraseFutureMany": "dalam {{ count }} hari",
-    "bodyOne": "Anda tidak masuk ke Monize selama <strong>1 hari</strong>. Jika Anda tetap tidak aktif, kontak darurat yang Anda tentukan akan diberikan akses penuh ke akun Anda {{ grantPhrase }}.",
-    "bodyMany": "Anda tidak masuk ke Monize selama <strong>{{ daysSinceLogin }} hari</strong>. Jika Anda tetap tidak aktif, kontak darurat yang Anda tentukan akan diberikan akses penuh ke akun Anda {{ grantPhrase }}.",
+    "bodyOne": "Anda tidak masuk ke Pryvanta selama <strong>1 hari</strong>. Jika Anda tetap tidak aktif, kontak darurat yang Anda tentukan akan diberikan akses penuh ke akun Anda {{ grantPhrase }}.",
+    "bodyMany": "Anda tidak masuk ke Pryvanta selama <strong>{{ daysSinceLogin }} hari</strong>. Jika Anda tetap tidak aktif, kontak darurat yang Anda tentukan akan diberikan akses penuh ke akun Anda {{ grantPhrase }}.",
     "contactsLabel": "Kontak yang ditentukan:",
     "button": "Masuk sekarang",
     "footer": "Masuk mengatur ulang penghitung waktu. Jika Anda tidak lagi ingin fitur ini diaktifkan, Anda dapat menonaktifkannya dari Pengaturan → Akses Darurat."
   },
   "emergencyAccessGrant": {
-    "subject": "Anda telah diberikan akses darurat ke akun Monize {{ owner }}",
+    "subject": "Anda telah diberikan akses darurat ke akun Pryvanta {{ owner }}",
     "heading": "Akses Darurat Diberikan",
     "greeting": "Hai {{ name }},",
-    "body": "<strong>{{ owner }}</strong> sebelumnya menunjuk Anda sebagai kontak darurat di akun Monize mereka. Karena mereka tidak masuk dalam jangka waktu yang lama, Anda sekarang diberikan akses penuh untuk mengambil alih akun.",
+    "body": "<strong>{{ owner }}</strong> sebelumnya menunjuk Anda sebagai kontak darurat di akun Pryvanta mereka. Karena mereka tidak masuk dalam jangka waktu yang lama, Anda sekarang diberikan akses penuh untuk mengambil alih akun.",
     "claimIntro": "Untuk mengklaim akses, klik tautan di bawah ini dan tetapkan kata sandi baru. Anda akan masuk sebagai pemegang akun.",
     "button": "Klaim Akses Darurat",
     "expiry": "Tautan ini berlaku hingga <strong>{{ expiry }}</strong> dan hanya dapat digunakan sekali. Jika beberapa kontak menerima surel ini, yang pertama mengklaim akan mengambil alih akun."
   },
   "emergencyAccessGrantRevoked": {
-    "subject": "Monize: akses darurat diberikan saat Anda tidak ada",
+    "subject": "Pryvanta: akses darurat diberikan saat Anda tidak ada",
     "heading": "Akses Darurat Diberikan Saat Anda Tidak Ada",
     "greeting": "Hai {{ name }},",
     "body1": "Karena akun Anda tidak aktif, kontak darurat yang Anda tentukan dikirim tautan untuk mengambil alih akun Anda. Anda sekarang telah masuk kembali, jadi <strong>tautan-tautan tersebut telah dicabut</strong> dan perlindungan telah dipasang kembali.",
@@ -182,39 +182,39 @@
     "button": "Tinjau Akses Darurat"
   },
   "providerOutage": {
-    "subject": "Monize: {{ provider }} tidak merespons",
+    "subject": "Pryvanta: {{ provider }} tidak merespons",
     "heading": "Penyedia data pasar tidak tersedia",
     "greeting": "Hai {{ name }},",
-    "intro": "Monize tidak dapat menghubungi <strong>{{ provider }}</strong> sejak {{ since }} ({{ duration }}). Permintaan ke penyedia ini dihentikan sementara dan dicoba ulang dengan jeda yang makin panjang.",
+    "intro": "Pryvanta tidak dapat menghubungi <strong>{{ provider }}</strong> sejak {{ since }} ({{ duration }}). Permintaan ke penyedia ini dihentikan sementara dan dicoba ulang dengan jeda yang makin panjang.",
     "labelFailures": "Percobaan gagal",
     "labelLastError": "Kesalahan terakhir",
     "labelLastSuccess": "Respons berhasil terakhir",
     "valueNever": "belum pernah",
     "valueUnknown": "tidak diketahui",
-    "impact": "Harga, grafik, dan perbandingan indeks yang bergantung pada penyedia ini mungkin hilang atau kedaluwarsa hingga penyedia merespons kembali. Tidak ada data yang tercatat di Monize yang hilang.",
+    "impact": "Harga, grafik, dan perbandingan indeks yang bergantung pada penyedia ini mungkin hilang atau kedaluwarsa hingga penyedia merespons kembali. Tidak ada data yang tercatat di Pryvanta yang hilang.",
     "whatToCheck": "Jika penyedia sendiri berjalan normal, periksa akses jaringan keluar dan DNS server ini -- kontainer yang tidak bisa meresolusi atau menjangkau penyedia gagal dengan cara seperti ini.",
     "throttleNote": "Anda akan menerima satu email lagi saat penyedia pulih. Peringatan tentang penyedia yang sama dikirim maksimal sekali setiap {{ hours }} jam, sehingga penyedia yang tidak stabil tidak memenuhi kotak masuk Anda.",
     "durationMinutes": "{{ minutes }} mnt",
     "durationHoursMinutes": "{{ hours }} jam {{ minutes }} mnt"
   },
   "providerRecovery": {
-    "subject": "Monize: {{ provider }} merespons kembali",
+    "subject": "Pryvanta: {{ provider }} merespons kembali",
     "heading": "Penyedia data pasar merespons kembali",
     "greeting": "Hai {{ name }},",
     "intro": "<strong>{{ provider }}</strong> merespons kembali pada {{ restoredAt }}. Gangguan berlangsung {{ duration }}.",
     "backfill": "Harga dan riwayat indeks yang terlewat selama gangguan akan diambil pada penyegaran terjadwal berikutnya; tidak ada tindakan yang diperlukan."
   },
   "systemAlert": {
-    "subject": "Monize: {{ title }}",
+    "subject": "Pryvanta: {{ title }}",
     "heading": "Peringatan sistem",
     "greeting": "Hai {{ name }},",
-    "intro": "Sebuah masalah pada instalasi Monize Anda memerlukan perhatian administrator.",
+    "intro": "Sebuah masalah pada instalasi Pryvanta Anda memerlukan perhatian administrator.",
     "footer": "Peringatan ini juga ditampilkan pada lonceng notifikasi aplikasi. Peringatan hanya dibuat paling banyak satu kali per kejadian, berapa pun jumlah replika server yang mendeteksinya."
   },
   "notificationImmediate": {
-    "subject": "Anda memiliki notifikasi Monize baru",
-    "eyebrow": "Notifikasi Monize",
-    "button": "Buka di Monize",
+    "subject": "Anda memiliki notifikasi Pryvanta baru",
+    "eyebrow": "Notifikasi Pryvanta",
+    "button": "Buka di Pryvanta",
     "footer": "Anda menerima ini karena email langsung aktif untuk jenis notifikasi ini. Ubah di Pengaturan, Notifikasi."
   },
   "notificationCopy": {
@@ -275,7 +275,7 @@
       },
       "smtpFailure": {
         "title": "Pengiriman email gagal",
-        "message": "Monize tidak dapat mengirim email: {{ error }}. Notifikasi dan pengingat tidak terkirim."
+        "message": "Pryvanta tidak dapat mengirim email: {{ error }}. Notifikasi dan pengingat tidak terkirim."
       },
       "providerOutage": {
         "title": "{{ provider }} tidak merespons",
@@ -319,9 +319,9 @@
       "expiringTitleToday": "{{ institution }}: akses bank berakhir hari ini",
       "expiringTitleOneDay": "{{ institution }}: akses bank berakhir dalam 1 hari",
       "expiringTitleDays": "{{ institution }}: akses bank berakhir dalam {{ days }} hari",
-      "expiringMessage": "Persetujuan Anda agar Monize dapat membaca {{ institution }} berakhir pada {{ date }}. Perbarui koneksi di Monize agar sinkronisasi tetap berjalan.",
+      "expiringMessage": "Persetujuan Anda agar Pryvanta dapat membaca {{ institution }} berakhir pada {{ date }}. Perbarui koneksi di Pryvanta agar sinkronisasi tetap berjalan.",
       "expiredTitle": "{{ institution }}: akses bank telah berakhir",
-      "expiredMessage": "Persetujuan Anda agar Monize dapat membaca {{ institution }} telah berakhir. Perbarui koneksi di Monize untuk melanjutkan sinkronisasi.",
+      "expiredMessage": "Persetujuan Anda agar Pryvanta dapat membaca {{ institution }} telah berakhir. Perbarui koneksi di Pryvanta untuk melanjutkan sinkronisasi.",
       "failedTitle": "{{ institution }}: sinkronisasi gagal",
       "failedMessage": "Sinkronisasi harian {{ institution }} gagal untuk: {{ accounts }}. Buka pengaturan sinkronisasi bank untuk melihat penyebabnya.",
       "failedCredentialsMessage": "Sinkronisasi harian {{ institution }} tidak dapat dimulai karena kredensial sinkronisasi bank tidak ada atau ditolak. Periksa kredensial tersebut di pengaturan sinkronisasi bank.",
@@ -402,11 +402,11 @@
     },
     "security": {
       "oauthTitle": "Aplikasi baru terhubung: {{ clientName }}",
-      "oauthMessage": "Aplikasi {{ clientName }} baru saja diberi akses ke akun Monize Anda. Jika ini bukan Anda, segera ubah kata sandi Anda: tindakan itu mencabut akses semua aplikasi yang terhubung.",
-      "oauthConnectedTitle": "Aplikasi baru terhubung ke akun Monize Anda",
+      "oauthMessage": "Aplikasi {{ clientName }} baru saja diberi akses ke akun Pryvanta Anda. Jika ini bukan Anda, segera ubah kata sandi Anda: tindakan itu mencabut akses semua aplikasi yang terhubung.",
+      "oauthConnectedTitle": "Aplikasi baru terhubung ke akun Pryvanta Anda",
       "oauthConnectedMessage": "Sebuah aplikasi yang menyebut dirinya {{ clientName }} telah diberi akses, dan otorisasinya dikirim ke {{ destination }}. Jika ini bukan Anda, cabut di Pengaturan pada “Aplikasi Terhubung”.",
       "relayTitle": "Koneksi baru menjawab obrolan AI Anda",
-      "relayMessage": "Koneksi yang belum pernah menjawab obrolan AI Monize Anda baru saja mengambil sebuah prompt. Jika Anda tidak menghubungkan asisten ini, ubah kata sandi Anda."
+      "relayMessage": "Koneksi yang belum pernah menjawab obrolan AI Pryvanta Anda baru saja mengambil sebuah prompt. Jika Anda tidak menghubungkan asisten ini, ubah kata sandi Anda."
     },
     "payrollDeduction": {
       "resetTitle": "{{ category }}: konfirmasi batas maksimum tahun depan",
@@ -414,18 +414,18 @@
     },
     "shared": {
       "title": "Pengeluaran bersama",
-      "message": "Ada pembaruan di grup bersama. Buka Monize untuk meninjaunya."
+      "message": "Ada pembaruan di grup bersama. Buka Pryvanta untuk meninjaunya."
     }
   },
   "backupOffsite": {
-    "copySubject": "Cadangan Monize {{ filename }}",
-    "copyHeading": "Cadangan Monize Anda terlampir",
-    "copyIntro": "Ini adalah cadangan otomatis {{ tier }} akun Monize Anda untuk {{ date }}. Berkasnya dilampirkan pada surel ini.",
-    "copyEncrypted": "Lampiran ini dienkripsi dengan kata sandi cadangan Monize Anda. Lampiran tidak dapat dibuka tanpa kata sandi tersebut, dan Monize tidak dapat memulihkannya untuk Anda -- simpan kata sandi di tempat selain kotak surat ini.",
-    "copyRestore": "Untuk memulihkannya, buka Monize, masuk ke Pengaturan, Cadangkan &amp; Pulihkan, unggah berkas ini dan masukkan kata sandi cadangan Anda.",
+    "copySubject": "Cadangan Pryvanta {{ filename }}",
+    "copyHeading": "Cadangan Pryvanta Anda terlampir",
+    "copyIntro": "Ini adalah cadangan otomatis {{ tier }} akun Pryvanta Anda untuk {{ date }}. Berkasnya dilampirkan pada surel ini.",
+    "copyEncrypted": "Lampiran ini dienkripsi dengan kata sandi cadangan Pryvanta Anda. Lampiran tidak dapat dibuka tanpa kata sandi tersebut, dan Pryvanta tidak dapat memulihkannya untuk Anda -- simpan kata sandi di tempat selain kotak surat ini.",
+    "copyRestore": "Untuk memulihkannya, buka Pryvanta, masuk ke Pengaturan, Cadangkan &amp; Pulihkan, unggah berkas ini dan masukkan kata sandi cadangan Anda.",
     "copyVerify": "SHA-256 di atas dihitung dari byte yang dilampirkan, sehingga nanti Anda dapat memeriksa bahwa salinan yang Anda simpan sama dengan yang dikirim surel ini.",
-    "tooLargeSubject": "Cadangan Monize {{ filename }} terlalu besar untuk dikirim lewat surel",
-    "tooLargeHeading": "Cadangan Monize Anda tidak dikirim lewat surel",
+    "tooLargeSubject": "Cadangan Pryvanta {{ filename }} terlalu besar untuk dikirim lewat surel",
+    "tooLargeHeading": "Cadangan Pryvanta Anda tidak dikirim lewat surel",
     "tooLargeIntro": "Cadangan hari ini berukuran {{ size }}, melebihi {{ limit }} yang diizinkan deployment ini untuk cadangan yang dikirim lewat surel (BACKUP_EMAIL_MAX_BYTES).",
     "tooLargeNoBytes": "Tidak ada yang dilampirkan pada surel ini, dan tidak ada tautan unduhan yang diberikan -- tautan semacam itu memerlukan kredensial yang dapat membaca kembali cadangan Anda dari penyimpanan, dan fitur ini tidak memilikinya.",
     "tooLargeUnaffected": "Cadangannya sendiri ditulis seperti biasa. Salinan di server ini tidak terpengaruh, begitu pula salinan di tujuan S3 Anda jika Anda mengaktifkannya.",

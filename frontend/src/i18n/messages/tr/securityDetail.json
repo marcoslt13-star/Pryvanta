@@ -183,7 +183,7 @@
     "sectorTab": "Sektör",
     "countryTab": "Ülke",
     "assetClassTab": "Varlık sınıfı",
-    "sectorEmpty": "Sektör dağılımı kayıtlı değil. Monize bunu fonlar ve ETF'ler için sağlayıcıdan doldurur.",
+    "sectorEmpty": "Sektör dağılımı kayıtlı değil. Pryvanta bunu fonlar ve ETF'ler için sağlayıcıdan doldurur.",
     "countryEmpty": "Ülke dağılımı kayıtlı değil. Menkul kıymeti düzenlerken girebilirsin.",
     "assetClassEmpty": "Varlık sınıfı dağılımı henüz kayıtlı değil.",
     "remainder": "{percent} sınıflandırılmamış",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Bu seri yalnızca {from} ile {to} arasında satın alınabilir. Bu lot {purchaseDate} tarihinde alındığı için değerlenmez.",
       "PURCHASE_AFTER_MATURITY": "Bu seri {maturityDate} tarihinde vadesi geldi. Bu lot {purchaseDate} tarihinde, yani o gün veya sonrasında alındığı için değerlenmez."
     },
-    "marketPriceRequired": "Bu menkul kıymet piyasada işlem gören bir seri içerir, bu yüzden fiyatı şartlarından çıkmaz. Monize bunun için fiyat yazmaz: fiyatı kendiniz girin. Aşağıdaki lotların değerleri şartlardan hesaplanır ve piyasa değeri değildir.",
+    "marketPriceRequired": "Bu menkul kıymet piyasada işlem gören bir seri içerir, bu yüzden fiyatı şartlarından çıkmaz. Pryvanta bunun için fiyat yazmaz: fiyatı kendiniz girin. Aşağıdaki lotların değerleri şartlardan hesaplanır ve piyasa değeri değildir.",
     "partial": {
       "title": "Bu değerleme eksik; rakamları kısmi olarak değerlendirin.",
       "terms": "Tahvilin koşulları eksik (örneğin bir takvim yüklü değil).",

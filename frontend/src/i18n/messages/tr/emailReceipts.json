@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Posta kutusu",
-    "description": "Sipariş onayları, IMAP üzerinden ayrılmış bir posta kutusundan okunur. Monize yalnızca okur: hiçbir iletiyi değiştirmez, taşımaz veya silmez.",
+    "description": "Sipariş onayları, IMAP üzerinden ayrılmış bir posta kutusundan okunur. Pryvanta yalnızca okur: hiçbir iletiyi değiştirmez, taşımaz veya silmez.",
     "loading": "Posta kutusu yükleniyor",
     "dedicatedWarning": "Ayrılmış bir posta kutusu kullanın. Klasördeki her ileti okunur, bu yüzden içinde yalnızca sipariş onayları bulunmalıdır.",
     "encryptionUnavailable": "Bu sunucu gizli bilgileri şifreleyemiyor, bu yüzden posta kutusu parolası veya bağlantısı kaydedilemez. Yöneticiden şifrelemeyi kurmasını isteyin.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Bir hesap bağlayın",
-      "explanation": "Google ve Microsoft 365 genellikle düz bir parolayı reddeder. Bunun yerine sağlayıcıyla oturum açın: Monize posta kutusuna erişim izni verirsiniz ve parolasını burada hiç yazmazsınız.",
+      "explanation": "Google ve Microsoft 365 genellikle düz bir parolayı reddeder. Bunun yerine sağlayıcıyla oturum açın: Pryvanta posta kutusuna erişim izni verirsiniz ve parolasını burada hiç yazmazsınız.",
       "connect": {
         "google": "Google ile bağlan",
         "microsoft": "Microsoft ile bağlan"
@@ -39,11 +39,11 @@
       "disconnect": "Bağlantıyı kes",
       "disconnectDialog": {
         "title": "Posta kutusunun bağlantısı kesilsin mi?",
-        "message": "Monize, {provider} için saklanan erişimi silecek ve posta kutusunu okumayı bırakacak. Zaten saklanan e-postalar korunur."
+        "message": "Pryvanta, {provider} için saklanan erişimi silecek ve posta kutusunu okumayı bırakacak. Zaten saklanan e-postalar korunur."
       },
       "disconnected": "Posta kutusunun bağlantısı kesildi",
       "disconnectFailed": "Posta kutusunun bağlantısı kesilemedi",
-      "revokeNote": "Bağlantıyı kesmek verdiğiniz izni kaldırmaz. İzni geri çekmek için {provider} izin sayfasında Monize uygulamasını kaldırın.",
+      "revokeNote": "Bağlantıyı kesmek verdiğiniz izni kaldırmaz. İzni geri çekmek için {provider} izin sayfasında Pryvanta uygulamasını kaldırın.",
       "revokeLink": {
         "google": "Google hesap izinlerini aç",
         "microsoft": "Microsoft uygulama izinlerini aç"
@@ -80,7 +80,7 @@
       "folderLabel": "Klasör",
       "folderHelp": "Okunacak klasör. Salt okunur olarak açılır.",
       "enabledLabel": "Posta kutusunu otomatik oku",
-      "enabledHelp": "Yalnızca otomatik okumayı denetler: açıkken Monize posta kutusunu her 15 dakikada bir okur. Kapatmak posta kutusunun bağlantısını kesmez; Şimdi yokla, bu ayar açık da olsa kapalı da olsa posta kutusunu okur.",
+      "enabledHelp": "Yalnızca otomatik okumayı denetler: açıkken Pryvanta posta kutusunu her 15 dakikada bir okur. Kapatmak posta kutusunun bağlantısını kesmez; Şimdi yokla, bu ayar açık da olsa kapalı da olsa posta kutusunu okur.",
       "aiModeLabel": "Yapay zekâ modu",
       "aiModeHelp": "Yoklamanın makbuzlarda yapılandırdığınız yapay zekâ sağlayıcısını kullanıp kullanamayacağı. Yapay zekâ ile tanı ve Yapay zekâ ile ayrıştırıcı taslağı oluştur, hangi mod seçili olursa olsun asistana sohbette sorar; yapay zekâ yanıtı her zaman onayladığınız bir öneri veya taslaktır.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "İçe aktarma sonucu",
         "file": "{name}: {stored} kaydedildi, {duplicates} yinelenen, {skipped} atlandı",
         "summary": "{processed, plural, one {Bekleyen # e-posta işlendi.} other {Bekleyen # e-posta işlendi.}}",
-        "pendingLeft": "{count, plural, one {# e-posta hâlâ işlenmeyi bekliyor. Monize onu posta kutusunun bir sonraki okunuşunda işler.} other {# e-posta hâlâ işlenmeyi bekliyor. Monize bunları posta kutusunun bir sonraki okunuşunda işler.}}",
+        "pendingLeft": "{count, plural, one {# e-posta hâlâ işlenmeyi bekliyor. Pryvanta onu posta kutusunun bir sonraki okunuşunda işler.} other {# e-posta hâlâ işlenmeyi bekliyor. Pryvanta bunları posta kutusunun bir sonraki okunuşunda işler.}}",
         "processFailed": "{count, plural, one {# e-posta işlenemedi.} other {# e-posta işlenemedi.}}",
-        "processingStopped": "İçe aktarılan e-postaların işlenmesi durdu. E-postalar saklandı. Monize bunları posta kutusunun bir sonraki okunuşunda işler.",
+        "processingStopped": "İçe aktarılan e-postaların işlenmesi durdu. E-postalar saklandı. Pryvanta bunları posta kutusunun bir sonraki okunuşunda işler.",
         "truncated": "Bir içe aktarmanın sınırı olduğu için {count} ileti okunmadı. Bunları ikinci bir çalıştırmada yeniden içe aktarın.",
         "oversized": "{name}: {max} boyutundan büyük {count} ileti gönderilmedi.",
         "stopped": "İçe aktarma {total} parçadan {done} parçadan sonra durdu. Daha önce içe aktarılan e-postalar korunur. Devam etmek için aynı dosyaları yeniden içe aktarın. Daha önce içe aktarılan e-postalar iki kez kaydedilmez.",
@@ -471,7 +471,7 @@
       "delete": "Sil",
       "readHelp": "Ayrıştırıcı, eşleşen her e-postayı aşağıdaki desenlerle okur.",
       "ignoreHelp": "Bu ayrıştırıcıyla eşleşen her e-posta geldiğinde yok sayılır: hiçbir şey önermez. E-postalarıyla hiç uğraşmak istemediğiniz gönderenler için.",
-      "deleteHelp": "Bu ayrıştırıcıyla eşleşen her e-posta geldiğinde Monize'dan silinir (posta kutunuzda kalır). Silinen bir e-posta geri getirilemez.",
+      "deleteHelp": "Bu ayrıştırıcıyla eşleşen her e-posta geldiğinde Pryvanta'dan silinir (posta kutunuzda kalır). Silinen bir e-posta geri getirilemez.",
       "noReading": "Bu ayrıştırıcı hiçbir şey okumaz, bu yüzden desene, kategoriye veya eşleştirmeye ihtiyaç duymaz. Hangi e-postaları alacağına yukarıdaki gönderen alan adları ve konu kelimeleri karar verir."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Posta kutusu bağlayın",
-        "body": "Sipariş onaylarınızı alan ayrılmış bir posta kutusu kullanın. Monize onu yalnızca okur.",
+        "body": "Sipariş onaylarınızı alan ayrılmış bir posta kutusu kullanın. Pryvanta onu yalnızca okur.",
         "action": "Posta kutusu bağla"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Bir gönderici için profil oluşturun",
-        "body": "Profil, Monize'a tek bir göndericinin sipariş onaylarını nasıl okuyacağını söyler. Bir tane yazın ya da saklanan bir e-postadan taslağını hazırlayın.",
+        "body": "Profil, Pryvanta'ya tek bir göndericinin sipariş onaylarını nasıl okuyacağını söyler. Bir tane yazın ya da saklanan bir e-postadan taslağını hazırlayın.",
         "action": "Profilleri aç"
       },
       "review": {

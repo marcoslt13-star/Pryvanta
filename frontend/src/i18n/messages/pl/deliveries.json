@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Nie śledzisz jeszcze żadnych paczek",
-      "description": "Monize sam zaczyna śledzić zakup, gdy tylko pasuje do niego e-mail o wysyłce w Twojej skrzynce pocztowej. Wpisz numer zamówienia w polu Numer referencyjny transakcji, aby e-maile mogły ją odnaleźć."
+      "description": "Pryvanta sam zaczyna śledzić zakup, gdy tylko pasuje do niego e-mail o wysyłce w Twojej skrzynce pocztowej. Wpisz numer zamówienia w polu Numer referencyjny transakcji, aby e-maile mogły ją odnaleźć."
     },
     "summary": {
       "label": "Podsumowanie dostaw",

@@ -2,7 +2,7 @@
   "language": {
     "label": "Langue",
     "browserOption": "Utiliser la langue du navigateur (détectée automatiquement : {locale})",
-    "helpText": "Choisissez la langue utilisée dans toute l'interface Monize. Le formatage des nombres et des dates est contrôlé séparément ci-dessous.",
+    "helpText": "Choisissez la langue utilisée dans toute l'interface Pryvanta. Le formatage des nombres et des dates est contrôlé séparément ci-dessous.",
     "saved": "Langue mise à jour",
     "saveFailed": "Échec de l'enregistrement de la langue"
   },
@@ -145,7 +145,7 @@
     "preferredExchangesHelp": "Sélectionnez jusqu'à 3 bourses par ordre de priorité. Elles seront privilégiées lors de la recherche de titres.",
     "exchangePriorityPlaceholder": "Priorité {n}",
     "defaultQuoteProviderLabel": "Fournisseur de cotations boursières par défaut",
-    "defaultQuoteProviderHelp": "Utilisé lorsqu'un titre n'a pas de fournisseur personnalisé. En cas d'échec du fournisseur choisi, Monize essaie automatiquement l'autre.",
+    "defaultQuoteProviderHelp": "Utilisé lorsqu'un titre n'a pas de fournisseur personnalisé. En cas d'échec du fournisseur choisi, Pryvanta essaie automatiquement l'autre.",
     "msnNoIntradayNote": "Remarque : MSN Money ne fournit pas de données de cotation intrajournalières, donc les plages 1J / 1S / 1M du graphique Valeur du portefeuille dans le temps ne sont pas disponibles pour les positions suivies par MSN.",
     "msnNotConfigured": "MSN est sélectionné comme fournisseur de cotations par défaut, mais MSN_API_KEY n'est pas configuré sur le serveur. Les cotations MSN échoueront jusqu'à ce qu'un administrateur définisse la variable d'environnement et redémarre le backend.",
     "dateFormatLabel": "Format de date",
@@ -158,11 +158,11 @@
     "taxYearStartDayLabel": "Jour de début de l'année fiscale",
     "taxYearStartHelp": "Le rapport Résumé fiscal couvre une année fiscale à partir de cette date. Gardez le 1er janvier pour une année fiscale civile ; une année fiscale britannique commence le 6 avril.",
     "showCreatedAtLabel": "Afficher la date de création dans les formulaires de transaction",
-    "showCreatedAtTooltip": "Affiche la date et l'heure à laquelle une transaction a été initialement créée dans les formulaires de transaction. Ceci est distinct de la date de transaction et peut vous aider à savoir quand une entrée a été réellement ajoutée à Monize.",
+    "showCreatedAtTooltip": "Affiche la date et l'heure à laquelle une transaction a été initialement créée dans les formulaires de transaction. Ceci est distinct de la date de transaction et peut vous aider à savoir quand une entrée a été réellement ajoutée à Pryvanta.",
     "showWhatsNewLabel": "Afficher les Nouveautés après une mise à jour",
-    "showWhatsNewTooltip": "Affiche un résumé des notes de version lors de votre première connexion après la mise à jour de Monize vers une nouvelle version. Vous pouvez toujours le rouvrir en cliquant sur le numéro de version en bas de cette page ou sur l'écran de connexion.",
+    "showWhatsNewTooltip": "Affiche un résumé des notes de version lors de votre première connexion après la mise à jour de Pryvanta vers une nouvelle version. Vous pouvez toujours le rouvrir en cliquant sur le numéro de version en bas de cette page ou sur l'écran de connexion.",
     "lockReconciledLabel": "Verrouiller les transactions rapprochées",
-    "lockReconciledTooltip": "Lorsque cette option est désactivée, Monize vous avertit avant une modification qui changerait la date ou le montant d'une transaction rapprochée, puis l'autorise. Lorsqu'elle est activée, les transactions rapprochées ne peuvent plus être modifiées, supprimées, ni voir leur rapprochement annulé. Désactivez-la à nouveau pour effectuer une correction.",
+    "lockReconciledTooltip": "Lorsque cette option est désactivée, Pryvanta vous avertit avant une modification qui changerait la date ou le montant d'une transaction rapprochée, puis l'autorise. Lorsqu'elle est activée, les transactions rapprochées ne peuvent plus être modifiées, supprimées, ni voir leur rapprochement annulé. Désactivez-la à nouveau pour effectuer une correction.",
     "investmentDescriptionAsCashPayeeLabel": "Afficher la description de l'investissement comme bénéficiaire du mouvement de trésorerie",
     "investmentDescriptionAsCashPayeeTooltip": "Si cette option est activée, la ligne de trésorerie liée à une transaction d'investissement affiche la description de la transaction comme bénéficiaire (par exemple le nom du titre), et le texte généré, comme « Dividend: ABC 10.00 », passe dans la description de la ligne de trésorerie. Les transactions sans description conservent le bénéficiaire généré. Cela s'applique aux transactions enregistrées après l'activation ; les lignes de trésorerie existantes ne sont pas modifiées.",
     "timeFormatLabel": "Format d'heure",
@@ -216,7 +216,7 @@
     "uiStyleOptions": {
       "standard": {
         "name": "Standard",
-        "description": "L'apparence habituelle de Monize."
+        "description": "L'apparence habituelle de Pryvanta."
       },
       "folio": {
         "name": "Folio",
@@ -336,13 +336,13 @@
       "collapsedDevicesUnavailable": "Liste des appareils indisponible",
       "diagnostics": {
         "summary": "Diagnostic des notifications",
-        "intro": "Ce que ce navigateur et cet appareil signalent à Monize au sujet des notifications. Actualisez après avoir modifié un réglage, puis utilisez Copier pour envoyer le rapport complet.",
+        "intro": "Ce que ce navigateur et cet appareil signalent à Pryvanta au sujet des notifications. Actualisez après avoir modifié un réglage, puis utilisez Copier pour envoyer le rapport complet.",
         "refresh": "Actualiser",
         "copy": "Copier le rapport",
         "copied": "Diagnostic copié dans le presse-papiers"
       },
-      "description": "Enregistrez cet appareil pour que Monize puisse l'atteindre même quand l'application est fermée. Pour l'instant, seule la notification de test passe par ce canal ; tout le reste arrive toujours dans la cloche.",
-      "androidNotify": "Sur Android, une autorisation accordée ne suffit pas : le système peut quand même masquer les notifications. Appuyez longuement sur l'icône Monize de votre écran d'accueil, touchez Infos sur l'appli, puis Notifications, et assurez-vous qu'elles sont activées.",
+      "description": "Enregistrez cet appareil pour que Pryvanta puisse l'atteindre même quand l'application est fermée. Pour l'instant, seule la notification de test passe par ce canal ; tout le reste arrive toujours dans la cloche.",
+      "androidNotify": "Sur Android, une autorisation accordée ne suffit pas : le système peut quand même masquer les notifications. Appuyez longuement sur l'icône Pryvanta de votre écran d'accueil, touchez Infos sur l'appli, puis Notifications, et assurez-vous qu'elles sont activées.",
       "permissionHint": "Quand vous l'activez, votre navigateur demande l'autorisation d'afficher des notifications. Rien n'est envoyé avant votre accord.",
       "enableButton": "Activer sur cet appareil",
       "enablingButton": "Activation...",
@@ -359,22 +359,22 @@
       "unnamedDevice": "Appareil sans nom",
       "noLiveDevices": "Aucun appareil enregistré pour l'instant. Activez le push sur cet appareil pour envoyer un test.",
       "noDeliverableDevices": "Vous êtes déconnecté sur tous les appareils, un test ne peut donc être remis nulle part. Les notifications push reprennent sur un appareil lorsque vous vous y reconnectez.",
-      "notConfigured": "Le push du navigateur n'est pas disponible sur cette instance Monize. Un administrateur peut l'activer dans l'espace d'administration.",
-      "disabledByAdmin": "Un administrateur a désactivé le push du navigateur pour cette instance Monize.",
-      "keyUnreadable": "Monize ne peut pas lire la paire de clés push de cette instance : rien n'est distribué. Un administrateur peut rétablir le service en effectuant une rotation dans l'espace d'administration.",
-      "serverKeyMissing": "Cette instance Monize n'a pas la cle de chiffrement necessaire pour ouvrir sa paire de cles push, donc rien ne peut etre delivre. Un administrateur doit la definir dans le deploiement et redemarrer.",
-      "statusUnavailable": "Monize n'a pas pu vérifier si le push du navigateur est disponible. Rechargez la page pour réessayer.",
-      "devicesUnavailable": "Monize n'a pas pu charger vos appareils enregistrés. Le reste de cette page fonctionne toujours ; rechargez pour réessayer.",
+      "notConfigured": "Le push du navigateur n'est pas disponible sur cette instance Pryvanta. Un administrateur peut l'activer dans l'espace d'administration.",
+      "disabledByAdmin": "Un administrateur a désactivé le push du navigateur pour cette instance Pryvanta.",
+      "keyUnreadable": "Pryvanta ne peut pas lire la paire de clés push de cette instance : rien n'est distribué. Un administrateur peut rétablir le service en effectuant une rotation dans l'espace d'administration.",
+      "serverKeyMissing": "Cette instance Pryvanta n'a pas la cle de chiffrement necessaire pour ouvrir sa paire de cles push, donc rien ne peut etre delivre. Un administrateur doit la definir dans le deploiement et redemarrer.",
+      "statusUnavailable": "Pryvanta n'a pas pu vérifier si le push du navigateur est disponible. Rechargez la page pour réessayer.",
+      "devicesUnavailable": "Pryvanta n'a pas pu charger vos appareils enregistrés. Le reste de cette page fonctionne toujours ; rechargez pour réessayer.",
       "unsupported": {
         "unsupported": "Ce navigateur ne peut pas recevoir de notifications push.",
-        "denied": "Les notifications sont bloquées pour Monize dans ce navigateur. Autorisez-les dans les paramètres du site, puis rechargez cette page.",
-        "ios-browser": "Sur iPhone et iPad, les notifications push ne fonctionnent qu'une fois Monize installé sur l'écran d'accueil. Utilisez Partager, puis Sur l'écran d'accueil, et ouvrez Monize depuis là.",
+        "denied": "Les notifications sont bloquées pour Pryvanta dans ce navigateur. Autorisez-les dans les paramètres du site, puis rechargez cette page.",
+        "ios-browser": "Sur iPhone et iPad, les notifications push ne fonctionnent qu'une fois Pryvanta installé sur l'écran d'accueil. Utilisez Partager, puis Sur l'écran d'accueil, et ouvrez Pryvanta depuis là.",
         "shell": {
-          "electron": "Les notifications ne sont pas disponibles dans la fenêtre de bureau de Monize. Ouvrez Monize dans votre navigateur depuis le menu de la zone de notification (« Open in browser ») : les notifications push y continuent de fonctionner.",
-          "capacitor": "Les notifications push ne sont pas encore disponibles dans l'application Monize pour Android. Ouvrez Monize dans votre navigateur pour les recevoir."
+          "electron": "Les notifications ne sont pas disponibles dans la fenêtre de bureau de Pryvanta. Ouvrez Pryvanta dans votre navigateur depuis le menu de la zone de notification (« Open in browser ») : les notifications push y continuent de fonctionner.",
+          "capacitor": "Les notifications push ne sont pas encore disponibles dans l'application Pryvanta pour Android. Ouvrez Pryvanta dans votre navigateur pour les recevoir."
         }
       },
-      "native": "L’application de bureau Monize affiche vos notifications sur ce PC tant qu’elle est ouverte, y compris lorsque sa fenêtre est réduite dans la zone de notification : il n’y a donc rien à activer ici. Les paramètres de notification de Windows déterminent leur affichage.",
+      "native": "L’application de bureau Pryvanta affiche vos notifications sur ce PC tant qu’elle est ouverte, y compris lorsque sa fenêtre est réduite dans la zone de notification : il n’y a donc rien à activer ici. Les paramètres de notification de Windows déterminent leur affichage.",
       "disabledReason": {
         "GONE": "Plus joignable. Réactivez le push dans ce navigateur.",
         "KEY_ROTATED": "Retiré lors de la rotation de la paire de clés push de cette instance. Réactivez le push dans ce navigateur.",
@@ -383,10 +383,10 @@
       "toasts": {
         "enabled": "Notifications push activées sur cet appareil",
         "enableFailed": "Impossible d'activer les notifications push",
-        "permissionDenied": "Ce navigateur bloque les notifications de Monize. Autorisez-les dans les paramètres du site puis réessayez.",
-        "permissionDeniedIos": "Les notifications sont bloquées pour Monize. Ouvrez Réglages iOS, puis Notifications, puis Monize, pour les autoriser.",
+        "permissionDenied": "Ce navigateur bloque les notifications de Pryvanta. Autorisez-les dans les paramètres du site puis réessayez.",
+        "permissionDeniedIos": "Les notifications sont bloquées pour Pryvanta. Ouvrez Réglages iOS, puis Notifications, puis Pryvanta, pour les autoriser.",
         "permissionDismissed": "Les notifications n'ont pas été activées. Choisissez Autoriser lorsque le navigateur vous le demande.",
-        "permissionNoPrompt": "Les notifications n'ont pas été activées et aucune demande n'est apparue. Ouvrez Réglages iOS, puis Notifications, puis Monize, et autorisez-les là. Si Monize n'y figure pas, retirez-le de l'écran d'accueil, ajoutez-le à nouveau (Partager, puis Sur l'écran d'accueil) et réessayez.",
+        "permissionNoPrompt": "Les notifications n'ont pas été activées et aucune demande n'est apparue. Ouvrez Réglages iOS, puis Notifications, puis Pryvanta, et autorisez-les là. Si Pryvanta n'y figure pas, retirez-le de l'écran d'accueil, ajoutez-le à nouveau (Partager, puis Sur l'écran d'accueil) et réessayez.",
         "removed": "Appareil supprimé",
         "removeFailed": "Impossible de supprimer l'appareil",
         "testSent": "{count, plural, one {Notification de test envoyée à 1 appareil} other {Notification de test envoyée à # appareils}}",
@@ -422,7 +422,7 @@
     },
     "preferences": {
       "heading": "Comment me notifier",
-      "description": "Choisissez les types que Monize envoie par e-mail ou push, et à quelle fréquence.",
+      "description": "Choisissez les types que Pryvanta envoie par e-mail ou push, et à quelle fréquence.",
       "categoryHeader": "Notification",
       "channels": {
         "emailReport": "E-mail (rapport)",
@@ -500,7 +500,7 @@
   "about": {
     "heading": "À propos",
     "description": "Ce que cette instance exécute, et où trouver les notes de version, la licence et la politique de sécurité.",
-    "appName": "Monize",
+    "appName": "Pryvanta",
     "tagline": "Gestion de finances personnelles auto-hébergée.",
     "versionLabel": "Version",
     "versionUnknown": "Inconnue",
@@ -715,9 +715,9 @@
   },
   "connectedApps": {
     "heading": "Applications connectées",
-    "description": "Applications auxquelles vous avez autorisé l'accès à votre compte Monize depuis son écran de consentement, comme les assistants IA connectés via MCP. Chaque ligne commence par la destination des autorisations de l'application, car le nom d'une application est celui qu'elle s'est choisi. Révoquez toute application que vous ne reconnaissez pas.",
+    "description": "Applications auxquelles vous avez autorisé l'accès à votre compte Pryvanta depuis son écran de consentement, comme les assistants IA connectés via MCP. Chaque ligne commence par la destination des autorisations de l'application, car le nom d'une application est celui qu'elle s'est choisi. Révoquez toute application que vous ne reconnaissez pas.",
     "emptyTitle": "Aucune application connectée",
-    "emptyDescription": "Lorsque vous autorisez une application sur l'écran de consentement de Monize, elle apparaît ici.",
+    "emptyDescription": "Lorsque vous autorisez une application sur l'écran de consentement de Pryvanta, elle apparaît ici.",
     "loadError": "Impossible de charger les applications connectées, cette liste peut donc être incomplète.",
     "retryButton": "Réessayer",
     "callsItself": "Se nomme « {name} »",
@@ -736,7 +736,7 @@
     "revokeAriaLabel": "Révoquer {name}",
     "revokeModal": {
       "title": "Révoquer cette application ?",
-      "message": "« {name} » perd immédiatement l'accès à votre compte Monize. Pour l'utiliser à nouveau, reconnectez-la depuis l'application.",
+      "message": "« {name} » perd immédiatement l'accès à votre compte Pryvanta. Pour l'utiliser à nouveau, reconnectez-la depuis l'application.",
       "confirmLabel": "Révoquer",
       "revoking": "Révocation..."
     },
@@ -748,7 +748,7 @@
   },
   "autoBackup": {
     "heading": "Sauvegarde automatique",
-    "description": "Une seule planification pour tout le déploiement : le serveur sauvegarde les données de chaque compte vers le stockage indiqué ci-dessous. Comme Monize s'exécute dans Docker, un dossier local doit être monté dans le conteneur en tant que volume (par ex. -v /host/backups:/data/backups).",
+    "description": "Une seule planification pour tout le déploiement : le serveur sauvegarde les données de chaque compte vers le stockage indiqué ci-dessous. Comme Pryvanta s'exécute dans Docker, un dossier local doit être monté dans le conteneur en tant que volume (par ex. -v /host/backups:/data/backups).",
     "adminManagedNote": "Seuls les administrateurs peuvent modifier cette politique, et elle régit tous les comptes de ce déploiement, chacun dans son propre dossier.",
     "demoDisabledNote": "Ces commandes sont en lecture seule en mode démo.",
     "loadingText": "Chargement...",
@@ -1073,20 +1073,20 @@
     "sharedDataLabel": "Données partagées : {count}",
     "editAccessButton": "Modifier l'accès",
     "resetPasswordButton": "Réinitialiser le mot de passe",
-    "resetPasswordDisabledTitle": "Cette personne gère son propre mot de passe (elle possède son propre compte Monize ou un accès délégué ailleurs).",
+    "resetPasswordDisabledTitle": "Cette personne gère son propre mot de passe (elle possède son propre compte Pryvanta ou un accès délégué ailleurs).",
     "removeButton": "Supprimer",
     "createModal": {
       "title": "Ajouter un délégué",
       "description": "Accordez à une autre personne un accès limité à vos comptes.",
       "emailLabel": "E-mail",
       "emailPlaceholder": "E-mail du délégué",
-      "checkingEmail": "Vérification de cet e-mail auprès des comptes Monize existants…",
+      "checkingEmail": "Vérification de cet e-mail auprès des comptes Pryvanta existants…",
       "retryEmailCheck": "Vérifier à nouveau",
       "firstNameLabel": "Prénom",
       "firstNamePlaceholder": "Prénom (facultatif)",
       "lastNameLabel": "Nom",
       "lastNamePlaceholder": "Nom (facultatif)",
-      "existingAccountNotice": "Cette personne possède déjà un identifiant Monize. Elle conservera ses propres identifiants et bénéficiera simplement de l'accès partagé supplémentaire — aucun mot de passe ni invitation n'est nécessaire.",
+      "existingAccountNotice": "Cette personne possède déjà un identifiant Pryvanta. Elle conservera ses propres identifiants et bénéficiera simplement de l'accès partagé supplémentaire — aucun mot de passe ni invitation n'est nécessaire.",
       "sendInviteLabel": "Envoyer une invitation par e-mail plutôt que de définir un mot de passe",
       "passwordLabel": "Mot de passe",
       "passwordPlaceholder": "Définir un mot de passe",
@@ -1094,7 +1094,7 @@
     },
     "revokeDialog": {
       "title": "Supprimer le délégué",
-      "message": "Supprimer ce délégué ? Il perdra l'accès à votre compte. S'il n'a aucun autre accès partagé et n'a jamais revendiqué cet e-mail comme son propre compte Monize, son identifiant géré par le propriétaire sera également supprimé.",
+      "message": "Supprimer ce délégué ? Il perdra l'accès à votre compte. S'il n'a aucun autre accès partagé et n'a jamais revendiqué cet e-mail comme son propre compte Pryvanta, son identifiant géré par le propriétaire sera également supprimé.",
       "removingButton": "Suppression...",
       "removeButton": "Supprimer"
     },
@@ -1118,7 +1118,7 @@
       "revokeFailed": "Échec de la révocation du délégué",
       "resetPasswordFailed": "Échec de la réinitialisation du mot de passe",
       "copyFailed": "Impossible de copier dans le presse-papiers",
-      "lookupFailed": "Impossible de vérifier cet e-mail auprès des comptes Monize existants. L'ajout d'un délégué est suspendu jusqu'à ce que cette vérification aboutisse, afin qu'un mot de passe existant ne soit jamais écrasé par erreur."
+      "lookupFailed": "Impossible de vérifier cet e-mail auprès des comptes Pryvanta existants. L'ajout d'un délégué est suspendu jusqu'à ce que cette vérification aboutisse, afin qu'un mot de passe existant ne soit jamais écrasé par erreur."
     },
     "jointLabel": "{count, plural, one {# compte joint} other {# comptes joints}}"
   },
@@ -1168,7 +1168,7 @@
     "accounts": {
       "noAccounts": "Aucun compte à accorder.",
       "grantAll": "Tout accorder",
-      "jointRequiresFullAccount": "Les comptes joints ne peuvent être partagés qu'avec des utilisateurs disposant de leur propre compte Monize",
+      "jointRequiresFullAccount": "Les comptes joints ne peuvent être partagés qu'avec des utilisateurs disposant de leur propre compte Pryvanta",
       "grantAllLabel": "{op} tous les comptes {type}",
       "grantLabel": "Accès {op} à {account}"
     },
@@ -1220,7 +1220,7 @@
     },
     "toursCard": {
       "title": "Visites guidées",
-      "description": "Toutes les visites proposées par Monize, avec celles que vous avez déjà vues. Lancez ou refaites celle de votre choix."
+      "description": "Toutes les visites proposées par Pryvanta, avec celles que vous avez déjà vues. Lancez ou refaites celle de votre choix."
     },
     "emergencyAccessCard": {
       "title": "Accès d'urgence",
@@ -1285,7 +1285,7 @@
       "how": {
         "intro": "Lorsqu'il est activé, le chat IA n'appelle pas de LLM côté serveur. À la place :",
         "step1": "Vous exécutez un agent MCP (par ex. Claude CLI) sur votre propre machine, connecté à votre abonnement.",
-        "step2": "L'agent interroge Monize en long-polling pour les invites que vous saisissez dans le chat et y répond avec les outils Monize.",
+        "step2": "L'agent interroge Pryvanta en long-polling pour les invites que vous saisissez dans le chat et y répond avec les outils Pryvanta.",
         "step3": "Les réponses sont diffusées dans le chat. Un voyant d'état indique si votre agent est connecté.",
         "note": "Rien ne s'exécute tant que votre agent n'est pas connecté et à l'écoute. Le chat affiche les instructions de connexion."
       }
@@ -1599,7 +1599,7 @@
       "keyUnreadable": "Ce serveur ne peut pas lire la clé d'API enregistrée. Cela arrive lorsqu'une sauvegarde est restaurée sur une autre instance, ou après un changement de clé de chiffrement. Saisissez à nouveau la clé pour corriger cela.",
       "encryptionUnavailable": "Ce serveur n'a aucune clé de chiffrement configurée : une clé d'API ne peut donc pas être stockée en sécurité. Demandez à votre administration d'en configurer une.",
       "modalTitle": "Google Places",
-      "modalSubtitle": "Monize envoie à Google le nom du bénéficiaire et l'adresse dont vous disposez déjà, et n'y stocke rien.",
+      "modalSubtitle": "Pryvanta envoie à Google le nom du bénéficiaire et l'adresse dont vous disposez déjà, et n'y stocke rien.",
       "apiKeyLabel": "Clé d'API",
       "apiKeyPlaceholder": "Collez votre clé d'API Google Places",
       "apiKeyHelp": "Créez une clé dans la console Google Cloud avec l'API Places (New) activée. Laissez ce champ vide pour conserver la clé déjà enregistrée.",
@@ -1656,14 +1656,14 @@
       "syncFailed": "Impossible de synchroniser vos banques.",
       "needsPreview": "Affichez l'aperçu et importez chaque compte lié une première fois avant de tous les synchroniser.",
       "timeLabel": "Heure de la synchronisation quotidienne ({timezone})",
-      "timeHelp": "Les banques en synchronisation automatique sont synchronisées une fois par jour à cette heure. Si Monize n'est pas en cours d'exécution à ce moment-là, la synchronisation a lieu peu après son prochain démarrage.",
+      "timeHelp": "Les banques en synchronisation automatique sont synchronisées une fois par jour à cette heure. Si Pryvanta n'est pas en cours d'exécution à ce moment-là, la synchronisation a lieu peu après son prochain démarrage.",
       "timeSaved": "Heure de la synchronisation quotidienne enregistrée",
       "timeFailed": "Impossible d'enregistrer l'heure de la synchronisation quotidienne.",
       "timeLoadFailed": "Impossible de charger l'heure de la synchronisation quotidienne."
     },
     "credentials": {
       "title": "Application Enable Banking",
-      "subtitle": "Monize lit vos comptes bancaires via votre propre application Enable Banking. Enregistrez-en une dans le panneau de contrôle d'Enable Banking, puis saisissez ici son ID d'application et sa clé privée.",
+      "subtitle": "Pryvanta lit vos comptes bancaires via votre propre application Enable Banking. Enregistrez-en une dans le panneau de contrôle d'Enable Banking, puis saisissez ici son ID d'application et sa clé privée.",
       "notConfigured": "Aucune application n'est encore configurée.",
       "applicationId": "ID de l'application",
       "keyStored": "Une clé privée est enregistrée.",
@@ -1677,7 +1677,7 @@
       "redirectUrlLabel": "URL de redirection",
       "redirectUrlHelp": "Enregistrez exactement cette URL comme URL de redirection dans le panneau de contrôle d'Enable Banking. Votre banque vous y renvoie après que vous avez autorisé l'accès.",
       "redirectUrlNotPublic": "L'URL de redirection n'a pas besoin d'être accessible depuis Internet. Seul votre navigateur l'ouvre.",
-      "redirectUrlHttpWarning": "Une application « Production » n'accepte qu'une URL de redirection https. Celle-ci utilise http, elle ne fonctionne donc qu'avec une application « Sandbox ». Définissez PUBLIC_APP_URL sur l'adresse https de Monize.",
+      "redirectUrlHttpWarning": "Une application « Production » n'accepte qu'une URL de redirection https. Celle-ci utilise http, elle ne fonctionne donc qu'avec une application « Sandbox ». Définissez PUBLIC_APP_URL sur l'adresse https de Pryvanta.",
       "copy": "Copier",
       "copied": "Copié",
       "copyFailed": "Impossible de copier",
@@ -1692,33 +1692,33 @@
       "removeFailed": "Impossible de supprimer les identifiants",
       "removeConfirm": {
         "title": "Supprimer les identifiants",
-        "message": "L'ID d'application et la clé privée enregistrés sont supprimés de Monize. Vous devrez les saisir à nouveau avant de pouvoir connecter une banque ou synchroniser.",
+        "message": "L'ID d'application et la clé privée enregistrés sont supprimés de Pryvanta. Vous devrez les saisir à nouveau avant de pouvoir connecter une banque ou synchroniser.",
         "confirm": "Supprimer"
       },
       "help": {
         "show": "Afficher l'aide à la configuration",
         "hide": "Masquer l'aide à la configuration",
         "whatIsTitle": "Qu'est-ce qu'Enable Banking ?",
-        "whatIsBody": "Enable Banking est une société agréée dans l'UE comme prestataire de services d'information sur les comptes (AISP) au titre de PSD2. Elle se connecte à votre banque pour vous et donne à Monize un accès en lecture seule à vos comptes, soldes et transactions. Vous vous connectez auprès de votre propre banque. Monize et Enable Banking ne voient jamais le mot de passe de votre banque. Enable Banking fonctionne avec les banques de l'Espace économique européen.",
-        "dataFlow": "Une fois votre banque connectée, Enable Banking peut lire vos données bancaires : les données de vos comptes transitent par son service avant d'arriver dans Monize. Enable Banking indique qu'il ne conserve pas ces données. Ses conditions s'appliquent : <terms>conditions de l'API Enable Banking</terms>.",
+        "whatIsBody": "Enable Banking est une société agréée dans l'UE comme prestataire de services d'information sur les comptes (AISP) au titre de PSD2. Elle se connecte à votre banque pour vous et donne à Pryvanta un accès en lecture seule à vos comptes, soldes et transactions. Vous vous connectez auprès de votre propre banque. Pryvanta et Enable Banking ne voient jamais le mot de passe de votre banque. Enable Banking fonctionne avec les banques de l'Espace économique européen.",
+        "dataFlow": "Une fois votre banque connectée, Enable Banking peut lire vos données bancaires : les données de vos comptes transitent par son service avant d'arriver dans Pryvanta. Enable Banking indique qu'il ne conserve pas ces données. Ses conditions s'appliquent : <terms>conditions de l'API Enable Banking</terms>.",
         "whatIsFree": "Pour un usage personnel, une application gratuite en mode production restreint suffit. Elle ne lit que les comptes que vous y liez dans le panneau de contrôle.",
         "setupTitle": "Comment la configurer",
         "step1": "Créez un compte sur <link>Enable Banking</link> (sélectionnez « Get Started » et attendez l'e-mail de confirmation). Connectez-vous ensuite au panneau de contrôle et ouvrez « API applications ».",
-        "step2": "Sélectionnez « Production ». Monize ne lit vos comptes bancaires réels que par l'intermédiaire d'une application Production. Sélectionnez « Sandbox » uniquement si vous voulez d'abord essayer la connexion : il n'affiche que des données de démonstration provenant de banques de test.",
+        "step2": "Sélectionnez « Production ». Pryvanta ne lit vos comptes bancaires réels que par l'intermédiaire d'une application Production. Sélectionnez « Sandbox » uniquement si vous voulez d'abord essayer la connexion : il n'affiche que des données de démonstration provenant de banques de test.",
         "step3": "Gardez « Generate in the browser » pour la clé privée.",
         "step4": "Saisissez les valeurs ci-dessous dans le formulaire. Pour « Production », tous les champs sont obligatoires.",
         "registrationValuesTitle": "Valeurs à coller dans le formulaire",
         "registrationValuesNote": "Les libellés et les valeurs restent en anglais, car le panneau de contrôle est en anglais.",
-        "registrationTemplatesNote": "Les deux URL pointent vers les modèles de Monize. En mode restreint, Enable Banking ne les vérifie pas. Si d'autres personnes utilisent votre instance Monize, publiez plutôt vos propres pages avec votre nom.",
+        "registrationTemplatesNote": "Les deux URL pointent vers les modèles de Pryvanta. En mode restreint, Enable Banking ne les vérifie pas. Si d'autres personnes utilisent votre instance Pryvanta, publiez plutôt vos propres pages avec votre nom.",
         "emailPlaceholder": "Votre adresse e-mail",
         "copyField": "Copier {field}",
         "step5": "Sélectionnez « Register ». Votre navigateur enregistre le fichier de clé privée (.pem). Gardez ce fichier secret.",
-        "step6": "Avec « Production », la nouvelle application affiche « Inactive ». Sélectionnez « Activate by linking accounts », sélectionnez le pays, votre banque et le type d'usage (« personal » pour un compte personnel, « business » pour un compte d'entreprise), puis sélectionnez « Link ». Connectez-vous ensuite à votre banque et autorisez vos comptes. Ne sélectionnez pas « Request activation » : cela demande la disponibilité générale, dont un usage personnel n'a pas besoin. Sans comptes liés, la banque ne renvoie aucun compte. Plus tard, lorsque vous connecterez la banque dans Monize, sélectionnez le même type d'usage.",
+        "step6": "Avec « Production », la nouvelle application affiche « Inactive ». Sélectionnez « Activate by linking accounts », sélectionnez le pays, votre banque et le type d'usage (« personal » pour un compte personnel, « business » pour un compte d'entreprise), puis sélectionnez « Link ». Connectez-vous ensuite à votre banque et autorisez vos comptes. Ne sélectionnez pas « Request activation » : cela demande la disponibilité générale, dont un usage personnel n'a pas besoin. Sans comptes liés, la banque ne renvoie aucun compte. Plus tard, lorsque vous connecterez la banque dans Pryvanta, sélectionnez le même type d'usage.",
         "step7": "Saisissez l'ID de l'application figurant dans la liste des applications, puis chargez ici le fichier de clé privée.",
-        "sandboxNote": "Les transactions d'une application Sandbox sont des données de démonstration. Liez un compte bancaire Sandbox uniquement à un compte de test dans Monize, pas à un compte qui contient vos transactions réelles.",
+        "sandboxNote": "Les transactions d'une application Sandbox sont des données de démonstration. Liez un compte bancaire Sandbox uniquement à un compte de test dans Pryvanta, pas à un compte qui contient vos transactions réelles.",
         "networkTitle": "Accès réseau",
-        "networkBody": "Quand la banque vous renvoie vers Monize, votre navigateur ouvre l'URL de redirection. Les serveurs d'Enable Banking ne se connectent pas à Monize. Monize n'a donc pas besoin d'être joignable depuis internet ni depuis les adresses IP d'Enable Banking. L'URL de redirection doit s'ouvrir dans le navigateur que vous utilisez pour autoriser l'accès.",
-        "networkOutbound": "Le serveur Monize doit pouvoir se connecter à api.enablebanking.com via HTTPS (port 443)."
+        "networkBody": "Quand la banque vous renvoie vers Pryvanta, votre navigateur ouvre l'URL de redirection. Les serveurs d'Enable Banking ne se connectent pas à Pryvanta. Pryvanta n'a donc pas besoin d'être joignable depuis internet ni depuis les adresses IP d'Enable Banking. L'URL de redirection doit s'ouvrir dans le navigateur que vous utilisez pour autoriser l'accès.",
+        "networkOutbound": "Le serveur Pryvanta doit pouvoir se connecter à api.enablebanking.com via HTTPS (port 443)."
       },
       "modalSource": "Obtenez l'ID de l'application et la clé privée dans le <link>panneau de contrôle d'Enable Banking</link>."
     },
@@ -1745,19 +1745,19 @@
     },
     "connections": {
       "title": "Banques connectées",
-      "subtitle": "Chaque compte bancaire est lié à un compte Monize, et ses transactions comptabilisées y sont importées.",
+      "subtitle": "Chaque compte bancaire est lié à un compte Pryvanta, et ses transactions comptabilisées y sont importées.",
       "connect": "Connecter une banque",
       "credentialsFirst": "Configurez vos identifiants Enable Banking ci-dessus avant de connecter une banque.",
       "loadFailed": "Impossible de charger vos connexions bancaires.",
       "empty": {
         "title": "Aucune banque connectée",
-        "description": "Connectez une banque pour importer ses transactions comptabilisées dans vos comptes Monize."
+        "description": "Connectez une banque pour importer ses transactions comptabilisées dans vos comptes Pryvanta."
       }
     },
     "connect": {
       "title": "Connecter une banque",
       "subtitle": "Vous serez redirigé vers votre banque pour autoriser un accès en lecture seule.",
-      "whySecondAuthorization": "Vous autorisez de nouveau l'accès auprès de votre banque ici, même si vous avez déjà lié les mêmes comptes dans le panneau de contrôle d'Enable Banking. Le panneau de contrôle indique seulement quels comptes l'application peut lire, et son consentement expire le jour même. Cette étape donne à Monize son propre consentement pour lire les soldes et les transactions, pendant 180 jours au maximum. Lorsqu'il est sur le point d'expirer, la carte de la connexion affiche « Renouveler le consentement ».",
+      "whySecondAuthorization": "Vous autorisez de nouveau l'accès auprès de votre banque ici, même si vous avez déjà lié les mêmes comptes dans le panneau de contrôle d'Enable Banking. Le panneau de contrôle indique seulement quels comptes l'application peut lire, et son consentement expire le jour même. Cette étape donne à Pryvanta son propre consentement pour lire les soldes et les transactions, pendant 180 jours au maximum. Lorsqu'il est sur le point d'expirer, la carte de la connexion affiche « Renouveler le consentement ».",
       "countryLabel": "Pays",
       "countryPlaceholder": "Sélectionnez un pays",
       "institutionLabel": "Banque",
@@ -1773,7 +1773,7 @@
       "continue": "Continuer vers la banque",
       "continuing": "Connexion en cours...",
       "cancel": "Annuler",
-      "unsafeUrl": "L'adresse de la banque renvoyée par le serveur n'est pas une adresse https sécurisée : Monize ne l'a donc pas ouverte.",
+      "unsafeUrl": "L'adresse de la banque renvoyée par le serveur n'est pas une adresse https sécurisée : Pryvanta ne l'a donc pas ouverte.",
       "failed": "Impossible de démarrer la connexion"
     },
     "connection": {
@@ -1800,7 +1800,7 @@
       "disconnectFailed": "Impossible de déconnecter la banque",
       "disconnectConfirm": {
         "title": "Déconnecter {bank}",
-        "message": "Monize cesse de synchroniser cette banque et lui demande de mettre fin à l'accès. Les transactions déjà importées sont conservées, et reconnecter la banque ne les importe pas une seconde fois.",
+        "message": "Pryvanta cesse de synchroniser cette banque et lui demande de mettre fin à l'accès. Les transactions déjà importées sont conservées, et reconnecter la banque ne les importe pas une seconde fois.",
         "confirm": "Déconnecter"
       },
       "pendingHint": "L'autorisation auprès de la banque n'a pas été terminée. Renouvelez le consentement pour réessayer ; les comptes que vous avez liés sont conservés.",
@@ -1839,9 +1839,9 @@
     },
     "account": {
       "unnamed": "Compte bancaire sans nom",
-      "linkLabel": "Compte Monize",
+      "linkLabel": "Compte Pryvanta",
       "notLinked": "Non lié",
-      "noEligibleAccounts": "Aucun compte Monize ouvert dans cette devise n'est disponible pour la liaison.",
+      "noEligibleAccounts": "Aucun compte Pryvanta ouvert dans cette devise n'est disponible pour la liaison.",
       "linkFailed": "Impossible de lier le compte",
       "unlinked": "Compte dissocié",
       "unlinkFailed": "Impossible de dissocier le compte",
@@ -1858,11 +1858,11 @@
       "bankBalanceAsOf": "{amount} au {date}",
       "balanceNotReported": "Non communiqué par la banque",
       "balanceNotSynced": "Pas encore synchronisé",
-      "monizeBalance": "Solde Monize",
+      "monizeBalance": "Solde Pryvanta",
       "difference": "Écart",
       "differenceHelp": "Le solde de la banque est celui que la banque a communiqué à la date indiquée. Il peut inclure des transactions que la banque n'a pas encore comptabilisées, ou comptabilisées après cette date : un petit écart est donc normal entre deux synchronisations.",
-      "differenceHidden": "Le solde de la banque est en {bankCurrency} et le compte Monize en {monizeCurrency} : aucun écart n'est donc affiché.",
-      "deletedNote": "Une transaction que vous supprimez dans Monize n'est pas réimportée par une synchronisation ultérieure : une ligne supprimée reste donc supprimée.",
+      "differenceHidden": "Le solde de la banque est en {bankCurrency} et le compte Pryvanta en {monizeCurrency} : aucun écart n'est donc affiché.",
+      "deletedNote": "Une transaction que vous supprimez dans Pryvanta n'est pas réimportée par une synchronisation ultérieure : une ligne supprimée reste donc supprimée.",
       "createNew": "Créer un nouveau compte",
       "suggestedName": "{type} {number}",
       "createdLinked": "Compte créé et lié",
@@ -1875,7 +1875,7 @@
       "title": "Lier à {account}",
       "editTitle": "Date de début pour {account}",
       "syncFromLabel": "Importer les transactions à partir du",
-      "syncFromHelp": "Prérempli avec la date que Monize choisit par défaut. Videz le champ et Monize la choisira pour vous.",
+      "syncFromHelp": "Prérempli avec la date que Pryvanta choisit par défaut. Videz le champ et Pryvanta la choisira pour vous.",
       "beforeCutoff": "Les transactions comptabilisées par la banque avant cette date ne sont jamais importées.",
       "duplicateWarning": "Une date antérieure à la transaction la plus récente du compte peut créer des doublons de transactions que vous avez déjà saisies.",
       "save": "Lier le compte",
@@ -1886,7 +1886,7 @@
       "editSaved": "Date de début enregistrée",
       "saveFailed": "Impossible d'enregistrer la liaison",
       "loadingDefaults": "Lecture du compte...",
-      "defaultsFailed": "La transaction la plus récente de ce compte n'a pas pu être lue, Monize ne peut donc pas dire si cette date de début risque de créer des doublons.",
+      "defaultsFailed": "La transaction la plus récente de ce compte n'a pas pu être lue, Pryvanta ne peut donc pas dire si cette date de début risque de créer des doublons.",
       "newestTransaction": "Transaction la plus récente de ce compte : {date}",
       "emptyAccount": "{days, plural, one {Le compte est vide : l'import couvre le dernier jour} many {Le compte est vide : l'import couvre les # derniers jours} other {Le compte est vide : l'import couvre les # derniers jours}}"
     },
@@ -1913,7 +1913,7 @@
     },
     "callback": {
       "title": "Connexion à votre banque",
-      "subtitle": "Veuillez patienter pendant que Monize termine la connexion",
+      "subtitle": "Veuillez patienter pendant que Pryvanta termine la connexion",
       "success": "Banque connectée",
       "successNamed": "Connecté à {bank}",
       "bankError": "Votre banque n'a pas accordé l'accès : {message}",
@@ -1937,7 +1937,7 @@
     },
     "preview": {
       "title": "Aperçu de l'import dans {account}",
-      "description": "Rien n'est importé tant que vous n'avez pas confirmé. Voici ce que la banque déclare et ce que Monize ferait de chaque transaction.",
+      "description": "Rien n'est importé tant que vous n'avez pas confirmé. Voici ce que la banque déclare et ce que Pryvanta ferait de chaque transaction.",
       "loading": "Lecture de la banque...",
       "loadFailed": "Impossible d'afficher l'aperçu de ce compte",
       "retry": "Réessayer",
@@ -1946,14 +1946,14 @@
       "importing": "Import en cours...",
       "importFailed": "Impossible d'importer les transactions",
       "planChanged": "Les données de la banque ont changé depuis cet aperçu, donc rien n'a été importé. L'aperçu a été relu : vérifiez-le et importez de nouveau.",
-      "monizeBalance": "Solde Monize actuel",
-      "balanceAfter": "Solde Monize après l'import",
+      "monizeBalance": "Solde Pryvanta actuel",
+      "balanceAfter": "Solde Pryvanta après l'import",
       "bankBalance": "Solde de la banque",
       "bankBalanceAsOf": "{amount} au {date}",
       "bankBalanceNotReported": "Non communiqué par la banque",
       "difference": "Écart après l'import",
-      "differenceHelp": "Le solde de la banque moins le solde Monize après l'import. Zéro signifie que les deux concordent. Le solde de la banque peut inclure des transactions que la banque n'a pas encore comptabilisées ; un petit écart est donc normal.",
-      "differenceHidden": "Le solde de la banque est en {bankCurrency} et le compte Monize en {monizeCurrency} ; aucun écart n'est donc affiché.",
+      "differenceHelp": "Le solde de la banque moins le solde Pryvanta après l'import. Zéro signifie que les deux concordent. Le solde de la banque peut inclure des transactions que la banque n'a pas encore comptabilisées ; un petit écart est donc normal.",
+      "differenceHidden": "Le solde de la banque est en {bankCurrency} et le compte Pryvanta en {monizeCurrency} ; aucun écart n'est donc affiché.",
       "filterLabel": "Afficher les transactions",
       "filter": {
         "all": "Toutes",
@@ -2045,9 +2045,9 @@
       "failed": "La demande n’a pas abouti. Vérifiez l’état de la connexion avant d’utiliser un nouveau jeton.",
       "loadFailed": "Impossible de charger l’état de SimpleFIN.",
       "encryptionRequired": "Demandez à un administrateur de configurer le chiffrement avant de connecter SimpleFIN.",
-      "remove": "Retirer SimpleFIN de Monize",
+      "remove": "Retirer SimpleFIN de Pryvanta",
       "removeTitle": "Retirer l’accès à tous les établissements ?",
-      "removeBody": "Cela désactive toute synchronisation SimpleFIN dans Monize et conserve votre historique. Révoquez le jeton d’application dans Bridge pour mettre fin à l’accès distant.",
+      "removeBody": "Cela désactive toute synchronisation SimpleFIN dans Pryvanta et conserve votre historique. Révoquez le jeton d’application dans Bridge pour mettre fin à l’accès distant.",
       "replaceTitle": "Remplacer l’accès SimpleFIN ?",
       "replaceBody": "Cela remplace l’accès à tous les établissements. Les associations existantes sont conservées ; les identifiants modifiés doivent être vérifiés.",
       "quota": "{remaining} demandes restantes",

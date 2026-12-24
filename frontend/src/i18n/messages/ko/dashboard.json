@@ -97,8 +97,8 @@
       "incomeSurplusMonths": "최근 {windowMonths}개월 중 나간 돈보다 들어온 돈이 많았던 달: {surplusMonths}.",
       "incomeTopSource": "최근 12개월 동안 수입의 {topSourcePercent}는 {topSourceName}에서 들어왔습니다.",
       "activityTransactions": "장부에 있는 거래: {transactionCount}건, {firstTransactionMonth}까지 거슬러 올라갑니다.",
-      "activityPayees": "Monize에 저장해 둔 수취인: {payeeCount}명. 카테고리: {categoryCount}개.",
-      "activityScheduled": "Monize가 대신 추적하고 있는 예약 거래: {scheduledCount}건.",
+      "activityPayees": "Pryvanta에 저장해 둔 수취인: {payeeCount}명. 카테고리: {categoryCount}개.",
+      "activityScheduled": "Pryvanta가 대신 추적하고 있는 예약 거래: {scheduledCount}건.",
       "warrantiesCovered": "관리 중인 보증 중 아직 유효한 것: {warrantyCount}건.",
       "warrantiesNextExpiry": "다음에 만료되는 보증은 {nextWarrantyName}이며, {nextWarrantyMonth}입니다.",
       "spendingMonthToDateLess": "{mtdThrough}까지 이번 달 지출은 {mtdSpent}(으)로, 지난달 같은 날까지({mtdPreviousSpent})보다 {mtdDifference} 적습니다.",
@@ -113,8 +113,8 @@
       "spendingBudgetPace": "{budgetName} — 순지출: {budgetSpent} ({budgetUsedPercent}). 예산: {budgetTotal}. 이번 달의 {budgetMonthPercent} 경과.",
       "investmentsTopMoverUp": "{moverSession}에 가장 크게 움직인 종목은 {moverSymbol}(이)며, {moverPercent} 올라 보유분이 {moverValueChange} 늘었습니다.",
       "investmentsTopMoverDown": "{moverSession}에 가장 크게 움직인 종목은 {moverSymbol}(이)며, {moverPercent} 내려 보유분이 {moverValueChange} 줄었습니다.",
-      "activityAnniversary": "이번 주는 Monize에서 첫 거래를 기록한 {anniversaryFirstDate}(으)로부터 {anniversaryYears}이 되는 주입니다.",
-      "activityAccountAnniversary": "{anniversaryAccountName} 계좌는 첫 거래({anniversaryAccountSince})로부터 이번 주에 Monize에서 {anniversaryAccountYears}이 됩니다.",
+      "activityAnniversary": "이번 주는 Pryvanta에서 첫 거래를 기록한 {anniversaryFirstDate}(으)로부터 {anniversaryYears}이 되는 주입니다.",
+      "activityAccountAnniversary": "{anniversaryAccountName} 계좌는 첫 거래({anniversaryAccountSince})로부터 이번 주에 Pryvanta에서 {anniversaryAccountYears}이 됩니다.",
       "netWorthMilestone": "{milestoneMonth}에 순자산이 {milestoneAmount}을(를) 넘었습니다.",
       "activityTransactionMilestone": "최근 30일 동안 거래가 누적 {transactionMilestone}번째에 이르렀습니다.",
       "warrantiesExpiresSoon": "{expiringWarrantyName} 보증은 {expiringWarrantyDays} 뒤인 {expiringWarrantyDate}에 만료됩니다.",
@@ -222,12 +222,12 @@
         "c": "{firstTransactionMonth}부터 기록한 거래: {transactionCount}건."
       },
       "activityPayees": {
-        "b": "Monize에 저장해 둔 개수: 수취인 {payeeCount}명, 카테고리 {categoryCount}개.",
-        "c": "Monize에 있는 수취인({payeeCount}명)과 카테고리({categoryCount}개)."
+        "b": "Pryvanta에 저장해 둔 개수: 수취인 {payeeCount}명, 카테고리 {categoryCount}개.",
+        "c": "Pryvanta에 있는 수취인({payeeCount}명)과 카테고리({categoryCount}개)."
       },
       "activityScheduled": {
-        "b": "Monize가 추적하는 예약 거래는 모두 {scheduledCount}건입니다.",
-        "c": "Monize에 설정되어 예약된 거래: {scheduledCount}건."
+        "b": "Pryvanta가 추적하는 예약 거래는 모두 {scheduledCount}건입니다.",
+        "c": "Pryvanta에 설정되어 예약된 거래: {scheduledCount}건."
       },
       "warrantiesCovered": {
         "b": "관리 중인 보증 중 아직 유효한 것: {warrantyCount}건.",
@@ -286,12 +286,12 @@
         "c": "{moverSession}에 가장 크게 움직인 종목은 {moverSymbol}(이)며, {moverPercent} 내려 보유분이 {moverValueChange} 줄었습니다."
       },
       "activityAnniversary": {
-        "b": "Monize의 첫 거래는 {anniversaryFirstDate}였고, 이번 주로 {anniversaryYears}이 됩니다.",
-        "c": "Monize에서 첫 거래를 기록한 {anniversaryFirstDate}(으)로부터 이번 주에 {anniversaryYears}이 됩니다."
+        "b": "Pryvanta의 첫 거래는 {anniversaryFirstDate}였고, 이번 주로 {anniversaryYears}이 됩니다.",
+        "c": "Pryvanta에서 첫 거래를 기록한 {anniversaryFirstDate}(으)로부터 이번 주에 {anniversaryYears}이 됩니다."
       },
       "activityAccountAnniversary": {
-        "b": "{anniversaryAccountName} 계좌는 {anniversaryAccountSince}에 Monize에 처음 나타났고, 이번 주에 {anniversaryAccountYears}이 됩니다.",
-        "c": "{anniversaryAccountName} 계좌는 {anniversaryAccountSince}의 첫 거래부터 세어 이번 주에 Monize에서 {anniversaryAccountYears}이 됩니다."
+        "b": "{anniversaryAccountName} 계좌는 {anniversaryAccountSince}에 Pryvanta에 처음 나타났고, 이번 주에 {anniversaryAccountYears}이 됩니다.",
+        "c": "{anniversaryAccountName} 계좌는 {anniversaryAccountSince}의 첫 거래부터 세어 이번 주에 Pryvanta에서 {anniversaryAccountYears}이 됩니다."
       },
       "netWorthMilestone": {
         "b": "순자산은 {milestoneMonth}에 {milestoneAmount}을(를) 넘었습니다.",

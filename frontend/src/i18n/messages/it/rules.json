@@ -263,7 +263,7 @@
       "splitGuideName2": "interessi",
       "loanGuide": "Usa questa funzione per un addebito bancario che paga una rata di mutuo o prestito come un unico importo. In “Se”, fai corrispondere l'addebito per conto, testo del beneficiario o descrizione. La transazione diventa una divisione: la quota capitale viene trasferita al conto del prestito e gli interessi vanno nella categoria interessi, entrambi calcolati per la rata che paga. Suggerimento: disattiva la registrazione automatica del pagamento programmato del prestito, così la rata non viene pagata due volte, e usa il pannello Prova prima di salvare.",
       "loan": {
-        "help": "L'addebito corrispondente paga la prossima rata del prestito in scadenza vicino alla sua data. Monize calcola la quota capitale e gli interessi di quella rata; non digiti mai un importo.",
+        "help": "L'addebito corrispondente paga la prossima rata del prestito in scadenza vicino alla sua data. Pryvanta calcola la quota capitale e gli interessi di quella rata; non digiti mai un importo.",
         "account": "Conto del prestito",
         "accountPlaceholder": "Seleziona un mutuo o un prestito...",
         "noLoans": "Non hai nessun conto di mutuo o prestito aperto da saldare.",

@@ -183,7 +183,7 @@
     "sectorTab": "Sektor",
     "countryTab": "Negara",
     "assetClassTab": "Kelas aset",
-    "sectorEmpty": "Rincian sektor tidak tersimpan. Monize mengisinya dari penyedia untuk reksa dana dan ETF.",
+    "sectorEmpty": "Rincian sektor tidak tersimpan. Pryvanta mengisinya dari penyedia untuk reksa dana dan ETF.",
     "countryEmpty": "Rincian negara tidak tersimpan. Anda dapat memasukkannya saat mengubah efek.",
     "assetClassEmpty": "Rincian kelas aset belum tersimpan.",
     "remainder": "{percent} tidak terklasifikasi",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Seri ini hanya dapat dibeli dari {from} sampai {to}. Lot ini dibeli pada {purchaseDate}, sehingga tidak dinilai.",
       "PURCHASE_AFTER_MATURITY": "Seri ini jatuh tempo pada {maturityDate}. Lot ini dibeli pada {purchaseDate}, pada hari itu atau sesudahnya, sehingga tidak dinilai."
     },
-    "marketPriceRequired": "Sekuritas ini memuat seri yang diperdagangkan di pasar, sehingga harganya tidak ditentukan oleh ketentuannya. Monize tidak menulis harga untuknya: masukkan harga sendiri. Nilai lot di bawah dihitung dari ketentuan dan bukan nilai pasar.",
+    "marketPriceRequired": "Sekuritas ini memuat seri yang diperdagangkan di pasar, sehingga harganya tidak ditentukan oleh ketentuannya. Pryvanta tidak menulis harga untuknya: masukkan harga sendiri. Nilai lot di bawah dihitung dari ketentuan dan bukan nilai pasar.",
     "partial": {
       "title": "Penilaian ini belum lengkap, jadi baca angkanya sebagai angka sebagian.",
       "terms": "Ketentuan obligasi belum lengkap (misalnya kalender belum terpasang).",

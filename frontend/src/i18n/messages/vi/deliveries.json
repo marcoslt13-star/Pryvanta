@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Chưa theo dõi kiện hàng nào",
-      "description": "Monize tự động theo dõi một giao dịch mua ngay khi một email giao hàng trong hộp thư của bạn khớp với nó. Hãy ghi số đơn hàng vào Số tham chiếu của giao tác để các email có thể tìm thấy nó."
+      "description": "Pryvanta tự động theo dõi một giao dịch mua ngay khi một email giao hàng trong hộp thư của bạn khớp với nó. Hãy ghi số đơn hàng vào Số tham chiếu của giao tác để các email có thể tìm thấy nó."
     },
     "summary": {
       "label": "Tóm tắt giao hàng",

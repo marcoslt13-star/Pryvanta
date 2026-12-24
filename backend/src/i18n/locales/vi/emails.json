@@ -1,13 +1,13 @@
 {
   "test": {
-    "subject": "Email thử nghiệm từ Monize",
-    "heading": "Email thử nghiệm từ Monize",
+    "subject": "Email thử nghiệm từ Pryvanta",
+    "heading": "Email thử nghiệm từ Pryvanta",
     "greeting": "Xin chào {{ name }},",
-    "body": "Đây là email thử nghiệm từ Monize. Nếu bạn nhận được email này, thông báo qua email của bạn đang hoạt động bình thường."
+    "body": "Đây là email thử nghiệm từ Pryvanta. Nếu bạn nhận được email này, thông báo qua email của bạn đang hoạt động bình thường."
   },
   "billReminder": {
-    "subjectOne": "Monize: 1 hóa đơn sắp tới cần chú ý",
-    "subjectMany": "Monize: {{ count }} hóa đơn sắp tới cần chú ý",
+    "subjectOne": "Pryvanta: 1 hóa đơn sắp tới cần chú ý",
+    "subjectMany": "Pryvanta: {{ count }} hóa đơn sắp tới cần chú ý",
     "heading": "Nhắc nhở hóa đơn sắp tới",
     "greeting": "Xin chào {{ name }},",
     "introOne": "Bạn có 1 hóa đơn sắp tới cần chú ý:",
@@ -25,8 +25,8 @@
     "button": "Xem hóa đơn &amp; tiền gửi"
   },
   "mortgageReminder": {
-    "subject": "Monize: 1 kỳ lãi suất thế chấp sắp kết thúc",
-    "subjectPlural": "Monize: {{ count }} kỳ lãi suất thế chấp sắp kết thúc",
+    "subject": "Pryvanta: 1 kỳ lãi suất thế chấp sắp kết thúc",
+    "subjectPlural": "Pryvanta: {{ count }} kỳ lãi suất thế chấp sắp kết thúc",
     "heading": "Nhắc nhở kỳ lãi suất thế chấp",
     "greeting": "Xin chào {{ name }},",
     "introOne": "Bạn có 1 khoản thế chấp có kỳ lãi suất hiện tại sắp kết thúc. Liên hệ với người cho vay trước khi kỳ kết thúc để thỏa thuận lãi suất tiếp theo hoặc gia hạn:",
@@ -45,8 +45,8 @@
     "info": "Thông tin"
   },
   "budgetAlertImmediate": {
-    "subject": "Monize: Cảnh báo - {{ title }}",
-    "subjectPlural": "Monize: {{ count }} cảnh báo cần chú ý",
+    "subject": "Pryvanta: Cảnh báo - {{ title }}",
+    "subjectPlural": "Pryvanta: {{ count }} cảnh báo cần chú ý",
     "heading": "Cảnh báo",
     "greeting": "Xin chào {{ name }},",
     "intro": "Ngân sách của bạn cần chú ý:",
@@ -56,7 +56,7 @@
     "button": "Xem ngân sách"
   },
   "budgetWeeklyDigest": {
-    "subject": "Monize: Tóm tắt ngân sách hàng tuần của bạn",
+    "subject": "Pryvanta: Tóm tắt ngân sách hàng tuần của bạn",
     "heading": "Tóm tắt ngân sách hàng tuần",
     "greeting": "Xin chào {{ name }},",
     "intro": "Đây là tóm tắt ngân sách hàng tuần của bạn cho: <strong>{{ budgets }}</strong>",
@@ -74,8 +74,8 @@
     "button": "Xem bảng điều khiển ngân sách"
   },
   "budgetMonthlySummary": {
-    "subject": "Monize: Tóm tắt ngân sách tháng - {{ period }}",
-    "subjectPlural": "Monize: Tóm tắt ngân sách tháng cho {{ count }} ngân sách",
+    "subject": "Pryvanta: Tóm tắt ngân sách tháng - {{ period }}",
+    "subjectPlural": "Pryvanta: Tóm tắt ngân sách tháng cho {{ count }} ngân sách",
     "heading": "Tóm tắt ngân sách tháng",
     "greeting": "Xin chào {{ name }},",
     "intro": "Đây là tóm tắt ngân sách tháng của bạn cho kỳ vừa kết thúc:",
@@ -89,10 +89,10 @@
     "button": "Xem bảng điều khiển ngân sách"
   },
   "oidcLink": {
-    "subject": "Monize: Xác nhận liên kết tài khoản SSO",
+    "subject": "Pryvanta: Xác nhận liên kết tài khoản SSO",
     "heading": "Liên kết tài khoản SSO của bạn",
     "greeting": "Xin chào {{ name }},",
-    "intro": "Ai đó đã cố gắng đăng nhập qua SSO bằng email trùng với tài khoản Monize hiện có của bạn. Để liên kết danh tính SSO với tài khoản này, hãy nhấp vào nút bên dưới:",
+    "intro": "Ai đó đã cố gắng đăng nhập qua SSO bằng email trùng với tài khoản Pryvanta hiện có của bạn. Để liên kết danh tính SSO với tài khoản này, hãy nhấp vào nút bên dưới:",
     "button": "Xác nhận liên kết tài khoản",
     "disclaimer": "Nếu bạn không khởi tạo yêu cầu này, bạn có thể bỏ qua email này một cách an toàn. Liên kết sẽ hết hạn sau 1 giờ."
   },
@@ -100,11 +100,11 @@
     "subject": "Tài khoản tạm thời bị khóa",
     "heading": "Tài khoản tạm thời bị khóa",
     "greeting": "Xin chào {{ name }},",
-    "body1": "Tài khoản Monize của bạn đã tạm thời bị khóa do nhiều lần đăng nhập thất bại. Đây là biện pháp bảo mật để bảo vệ tài khoản của bạn.",
+    "body1": "Tài khoản Pryvanta của bạn đã tạm thời bị khóa do nhiều lần đăng nhập thất bại. Đây là biện pháp bảo mật để bảo vệ tài khoản của bạn.",
     "body2": "Khóa sẽ tự động hết hạn. Nếu bạn không thực hiện đăng nhập, chúng tôi khuyên bạn nên đặt lại mật khẩu ngay lập tức."
   },
   "passwordReset": {
-    "subject": "Đặt lại mật khẩu Monize",
+    "subject": "Đặt lại mật khẩu Pryvanta",
     "heading": "Yêu cầu đặt lại mật khẩu",
     "greeting": "Xin chào {{ name }},",
     "intro": "Chúng tôi đã nhận được yêu cầu đặt lại mật khẩu của bạn. Nhấp vào nút bên dưới để đặt mật khẩu mới:",
@@ -112,69 +112,69 @@
     "disclaimer": "Liên kết này sẽ hết hạn sau 1 giờ. Nếu bạn không yêu cầu đặt lại mật khẩu, bạn có thể bỏ qua email này một cách an toàn."
   },
   "emailVerification": {
-    "subject": "Xác minh email Monize của bạn",
+    "subject": "Xác minh email Pryvanta của bạn",
     "heading": "Xác minh địa chỉ email của bạn",
     "greeting": "Xin chào {{ name }},",
-    "intro": "Cảm ơn bạn đã đăng ký Monize. Vui lòng xác nhận địa chỉ email của bạn để kích hoạt tài khoản và đăng nhập:",
+    "intro": "Cảm ơn bạn đã đăng ký Pryvanta. Vui lòng xác nhận địa chỉ email của bạn để kích hoạt tài khoản và đăng nhập:",
     "button": "Xác minh email",
-    "disclaimer": "Liên kết này sẽ hết hạn sau 24 giờ. Nếu bạn không tạo tài khoản Monize, bạn có thể bỏ qua email này một cách an toàn."
+    "disclaimer": "Liên kết này sẽ hết hạn sau 24 giờ. Nếu bạn không tạo tài khoản Pryvanta, bạn có thể bỏ qua email này một cách an toàn."
   },
   "emailChangeConfirm": {
-    "subject": "Xác nhận email Monize mới của bạn",
+    "subject": "Xác nhận email Pryvanta mới của bạn",
     "heading": "Xác nhận địa chỉ email mới của bạn",
     "greeting": "Xin chào {{ name }},",
-    "intro": "Đã có yêu cầu sử dụng địa chỉ này cho một tài khoản Monize. Email của bạn sẽ không thay đổi cho đến khi bạn xác nhận bằng cách nhấp vào nút bên dưới:",
+    "intro": "Đã có yêu cầu sử dụng địa chỉ này cho một tài khoản Pryvanta. Email của bạn sẽ không thay đổi cho đến khi bạn xác nhận bằng cách nhấp vào nút bên dưới:",
     "button": "Xác nhận thay đổi email",
     "disclaimer": "Liên kết này sẽ hết hạn sau 24 giờ. Nếu bạn không yêu cầu thay đổi này, bạn có thể bỏ qua email này một cách an toàn."
   },
   "emailChangeNotice": {
-    "subject": "Đã yêu cầu thay đổi email Monize",
+    "subject": "Đã yêu cầu thay đổi email Pryvanta",
     "heading": "Đã yêu cầu thay đổi email",
     "greeting": "Xin chào {{ name }},",
-    "body1": "Đã có yêu cầu thay đổi địa chỉ email của tài khoản Monize của bạn thành {{ email }}. Thay đổi chỉ có hiệu lực sau khi được xác nhận từ địa chỉ đó.",
+    "body1": "Đã có yêu cầu thay đổi địa chỉ email của tài khoản Pryvanta của bạn thành {{ email }}. Thay đổi chỉ có hiệu lực sau khi được xác nhận từ địa chỉ đó.",
     "body2": "Nếu bạn không thực hiện yêu cầu này, hãy đổi mật khẩu ngay lập tức và kiểm tra các thiết bị đang đăng nhập vào tài khoản của bạn."
   },
   "accountInvite": {
-    "subject": "Tài khoản Monize của bạn đã sẵn sàng",
-    "heading": "Tài khoản Monize của bạn đã sẵn sàng",
+    "subject": "Tài khoản Pryvanta của bạn đã sẵn sàng",
+    "heading": "Tài khoản Pryvanta của bạn đã sẵn sàng",
     "greeting": "Xin chào {{ name }},",
-    "intro": "Quản trị viên đã tạo tài khoản Monize cho bạn. Nhấp vào nút bên dưới để đặt mật khẩu và đăng nhập:",
+    "intro": "Quản trị viên đã tạo tài khoản Pryvanta cho bạn. Nhấp vào nút bên dưới để đặt mật khẩu và đăng nhập:",
     "button": "Đặt mật khẩu của bạn",
     "disclaimer": "Liên kết này sẽ hết hạn sau 24 giờ. Nếu bạn không mong đợi điều này, bạn có thể bỏ qua email này một cách an toàn."
   },
   "delegateInvite": {
-    "subject": "Bạn đã được mời vào Monize",
-    "heading": "Bạn đã được mời vào Monize",
+    "subject": "Bạn đã được mời vào Pryvanta",
+    "heading": "Bạn đã được mời vào Pryvanta",
     "greeting": "Xin chào {{ name }},",
-    "intro": "{{ owner }} đã mời bạn truy cập vào tài khoản Monize của họ với tư cách là người được ủy quyền. Nhấp vào nút bên dưới để đặt mật khẩu và bắt đầu:",
+    "intro": "{{ owner }} đã mời bạn truy cập vào tài khoản Pryvanta của họ với tư cách là người được ủy quyền. Nhấp vào nút bên dưới để đặt mật khẩu và bắt đầu:",
     "button": "Đặt mật khẩu của bạn",
     "disclaimer": "Liên kết này sẽ hết hạn sau 24 giờ. Nếu bạn không mong đợi lời mời này, bạn có thể bỏ qua email này một cách an toàn."
   },
   "emergencyAccessReminder": {
-    "subjectOne": "Monize: tài khoản của bạn đã không hoạt động 1 ngày",
-    "subjectMany": "Monize: tài khoản của bạn đã không hoạt động {{ daysSinceLogin }} ngày",
-    "heading": "Nhắc nhở truy cập khẩn cấp Monize",
+    "subjectOne": "Pryvanta: tài khoản của bạn đã không hoạt động 1 ngày",
+    "subjectMany": "Pryvanta: tài khoản của bạn đã không hoạt động {{ daysSinceLogin }} ngày",
+    "heading": "Nhắc nhở truy cập khẩn cấp Pryvanta",
     "greeting": "Xin chào {{ name }},",
     "grantPhraseToday": "hôm nay",
     "grantPhraseFutureOne": "sau 1 ngày",
     "grantPhraseFutureMany": "sau {{ count }} ngày",
-    "bodyOne": "Bạn đã không đăng nhập vào Monize trong <strong>1 ngày</strong>. Nếu bạn vẫn không hoạt động, các liên hệ khẩn cấp được chỉ định của bạn sẽ được cấp quyền truy cập đầy đủ vào tài khoản của bạn {{ grantPhrase }}.",
-    "bodyMany": "Bạn đã không đăng nhập vào Monize trong <strong>{{ daysSinceLogin }} ngày</strong>. Nếu bạn vẫn không hoạt động, các liên hệ khẩn cấp được chỉ định của bạn sẽ được cấp quyền truy cập đầy đủ vào tài khoản của bạn {{ grantPhrase }}.",
+    "bodyOne": "Bạn đã không đăng nhập vào Pryvanta trong <strong>1 ngày</strong>. Nếu bạn vẫn không hoạt động, các liên hệ khẩn cấp được chỉ định của bạn sẽ được cấp quyền truy cập đầy đủ vào tài khoản của bạn {{ grantPhrase }}.",
+    "bodyMany": "Bạn đã không đăng nhập vào Pryvanta trong <strong>{{ daysSinceLogin }} ngày</strong>. Nếu bạn vẫn không hoạt động, các liên hệ khẩn cấp được chỉ định của bạn sẽ được cấp quyền truy cập đầy đủ vào tài khoản của bạn {{ grantPhrase }}.",
     "contactsLabel": "Các liên hệ được chỉ định:",
     "button": "Đăng nhập ngay",
     "footer": "Đăng nhập sẽ đặt lại bộ đếm thời gian. Nếu bạn không muốn tính năng này được bật nữa, bạn có thể tắt nó từ Cài đặt → Truy cập khẩn cấp."
   },
   "emergencyAccessGrant": {
-    "subject": "Bạn đã được cấp quyền truy cập khẩn cấp vào tài khoản Monize của {{ owner }}",
+    "subject": "Bạn đã được cấp quyền truy cập khẩn cấp vào tài khoản Pryvanta của {{ owner }}",
     "heading": "Đã cấp quyền truy cập khẩn cấp",
     "greeting": "Xin chào {{ name }},",
-    "body": "<strong>{{ owner }}</strong> trước đây đã chỉ định bạn là liên hệ khẩn cấp trên tài khoản Monize của họ. Vì họ đã không đăng nhập trong một thời gian dài, bạn hiện đang được cấp quyền truy cập đầy đủ để tiếp quản tài khoản.",
+    "body": "<strong>{{ owner }}</strong> trước đây đã chỉ định bạn là liên hệ khẩn cấp trên tài khoản Pryvanta của họ. Vì họ đã không đăng nhập trong một thời gian dài, bạn hiện đang được cấp quyền truy cập đầy đủ để tiếp quản tài khoản.",
     "claimIntro": "Để yêu cầu quyền truy cập, nhấp vào liên kết bên dưới và đặt mật khẩu mới. Bạn sẽ được đăng nhập với tư cách là chủ tài khoản.",
     "button": "Yêu cầu truy cập khẩn cấp",
     "expiry": "Liên kết này có giá trị đến <strong>{{ expiry }}</strong> và chỉ có thể sử dụng một lần. Nếu nhiều liên hệ nhận được email này, người đầu tiên yêu cầu sẽ tiếp quản tài khoản."
   },
   "emergencyAccessGrantRevoked": {
-    "subject": "Monize: quyền truy cập khẩn cấp đã được cấp khi bạn vắng mặt",
+    "subject": "Pryvanta: quyền truy cập khẩn cấp đã được cấp khi bạn vắng mặt",
     "heading": "Quyền truy cập khẩn cấp đã được cấp khi bạn vắng mặt",
     "greeting": "Xin chào {{ name }},",
     "body1": "Do tài khoản của bạn không hoạt động, các liên hệ khẩn cấp được chỉ định của bạn đã được gửi liên kết để tiếp quản tài khoản của bạn. Bạn hiện đã đăng nhập lại, vì vậy <strong>các liên kết đó đã bị thu hồi</strong> và biện pháp bảo vệ đã được tái kích hoạt.",
@@ -182,39 +182,39 @@
     "button": "Xem lại truy cập khẩn cấp"
   },
   "providerOutage": {
-    "subject": "Monize: {{ provider }} không phản hồi",
+    "subject": "Pryvanta: {{ provider }} không phản hồi",
     "heading": "Nhà cung cấp dữ liệu thị trường không khả dụng",
     "greeting": "Xin chào {{ name }},",
-    "intro": "Monize không thể kết nối tới <strong>{{ provider }}</strong> kể từ {{ since }} ({{ duration }}). Các yêu cầu tới nhà cung cấp này tạm dừng và sẽ được thử lại với khoảng cách ngày càng dài.",
+    "intro": "Pryvanta không thể kết nối tới <strong>{{ provider }}</strong> kể từ {{ since }} ({{ duration }}). Các yêu cầu tới nhà cung cấp này tạm dừng và sẽ được thử lại với khoảng cách ngày càng dài.",
     "labelFailures": "Số lần thất bại",
     "labelLastError": "Lỗi gần nhất",
     "labelLastSuccess": "Phản hồi thành công gần nhất",
     "valueNever": "chưa bao giờ",
     "valueUnknown": "không rõ",
-    "impact": "Giá, biểu đồ và so sánh chỉ số phụ thuộc vào nhà cung cấp này có thể bị thiếu hoặc lỗi thời cho đến khi nhà cung cấp phản hồi lại. Không có dữ liệu nào đã lưu trong Monize bị mất.",
+    "impact": "Giá, biểu đồ và so sánh chỉ số phụ thuộc vào nhà cung cấp này có thể bị thiếu hoặc lỗi thời cho đến khi nhà cung cấp phản hồi lại. Không có dữ liệu nào đã lưu trong Pryvanta bị mất.",
     "whatToCheck": "Nếu nhà cung cấp vẫn hoạt động, hãy kiểm tra quyền truy cập mạng đi ra và DNS của máy chủ này -- một container không phân giải hoặc không kết nối được tới nhà cung cấp sẽ lỗi đúng theo cách này.",
     "throttleNote": "Bạn sẽ nhận thêm một email nữa khi nhà cung cấp hoạt động lại. Cảnh báo về cùng một nhà cung cấp được gửi nhiều nhất {{ hours }} giờ một lần, để một nhà cung cấp không ổn định không làm đầy hộp thư của bạn.",
     "durationMinutes": "{{ minutes }} phút",
     "durationHoursMinutes": "{{ hours }} giờ {{ minutes }} phút"
   },
   "providerRecovery": {
-    "subject": "Monize: {{ provider }} đã phản hồi lại",
+    "subject": "Pryvanta: {{ provider }} đã phản hồi lại",
     "heading": "Nhà cung cấp dữ liệu thị trường đã phản hồi lại",
     "greeting": "Xin chào {{ name }},",
     "intro": "<strong>{{ provider }}</strong> đã phản hồi lại vào {{ restoredAt }}. Sự cố kéo dài {{ duration }}.",
     "backfill": "Giá và lịch sử chỉ số bị thiếu trong thời gian sự cố sẽ được lấy ở lần làm mới định kỳ tiếp theo; bạn không cần làm gì."
   },
   "systemAlert": {
-    "subject": "Monize: {{ title }}",
+    "subject": "Pryvanta: {{ title }}",
     "heading": "Cảnh báo hệ thống",
     "greeting": "Xin chào {{ name }},",
-    "intro": "Một sự cố trong bản cài đặt Monize của bạn cần quản trị viên xử lý.",
+    "intro": "Một sự cố trong bản cài đặt Pryvanta của bạn cần quản trị viên xử lý.",
     "footer": "Cảnh báo này cũng hiển thị ở chuông thông báo của ứng dụng. Nó chỉ được tạo tối đa một lần cho mỗi sự cố, bất kể bao nhiêu bản sao máy chủ phát hiện ra."
   },
   "notificationImmediate": {
-    "subject": "Bạn có một thông báo Monize mới",
-    "eyebrow": "Thông báo Monize",
-    "button": "Mở trong Monize",
+    "subject": "Bạn có một thông báo Pryvanta mới",
+    "eyebrow": "Thông báo Pryvanta",
+    "button": "Mở trong Pryvanta",
     "footer": "Bạn nhận được email này vì email tức thì đang bật cho loại thông báo này. Thay đổi trong Cài đặt, Thông báo."
   },
   "notificationCopy": {
@@ -275,7 +275,7 @@
       },
       "smtpFailure": {
         "title": "Gửi email đang thất bại",
-        "message": "Monize không thể gửi email: {{ error }}. Thông báo và lời nhắc không được gửi đi."
+        "message": "Pryvanta không thể gửi email: {{ error }}. Thông báo và lời nhắc không được gửi đi."
       },
       "providerOutage": {
         "title": "{{ provider }} không phản hồi",
@@ -319,9 +319,9 @@
       "expiringTitleToday": "{{ institution }}: quyền truy cập ngân hàng kết thúc hôm nay",
       "expiringTitleOneDay": "{{ institution }}: quyền truy cập ngân hàng kết thúc trong vòng 1 ngày",
       "expiringTitleDays": "{{ institution }}: quyền truy cập ngân hàng kết thúc trong vòng {{ days }} ngày",
-      "expiringMessage": "Sự đồng ý của bạn cho Monize đọc {{ institution }} sẽ kết thúc vào {{ date }}. Hãy gia hạn kết nối trong Monize để tiếp tục đồng bộ.",
+      "expiringMessage": "Sự đồng ý của bạn cho Pryvanta đọc {{ institution }} sẽ kết thúc vào {{ date }}. Hãy gia hạn kết nối trong Pryvanta để tiếp tục đồng bộ.",
       "expiredTitle": "{{ institution }}: quyền truy cập ngân hàng đã kết thúc",
-      "expiredMessage": "Sự đồng ý của bạn cho Monize đọc {{ institution }} đã kết thúc. Hãy gia hạn kết nối trong Monize để đồng bộ trở lại.",
+      "expiredMessage": "Sự đồng ý của bạn cho Pryvanta đọc {{ institution }} đã kết thúc. Hãy gia hạn kết nối trong Pryvanta để đồng bộ trở lại.",
       "failedTitle": "{{ institution }}: đồng bộ thất bại",
       "failedMessage": "Đồng bộ hằng ngày của {{ institution }} đã thất bại với: {{ accounts }}. Mở cài đặt đồng bộ ngân hàng để xem lý do.",
       "failedCredentialsMessage": "Không thể bắt đầu đồng bộ hằng ngày của {{ institution }} vì thông tin xác thực đồng bộ ngân hàng bị thiếu hoặc bị từ chối. Hãy kiểm tra chúng trong cài đặt đồng bộ ngân hàng.",
@@ -402,11 +402,11 @@
     },
     "security": {
       "oauthTitle": "Ứng dụng mới đã kết nối: {{ clientName }}",
-      "oauthMessage": "Ứng dụng {{ clientName }} vừa được cấp quyền truy cập vào tài khoản Monize của bạn. Nếu không phải bạn, hãy đổi mật khẩu ngay: thao tác này thu hồi quyền truy cập của mọi ứng dụng đã kết nối.",
-      "oauthConnectedTitle": "Ứng dụng mới đã kết nối với tài khoản Monize của bạn",
+      "oauthMessage": "Ứng dụng {{ clientName }} vừa được cấp quyền truy cập vào tài khoản Pryvanta của bạn. Nếu không phải bạn, hãy đổi mật khẩu ngay: thao tác này thu hồi quyền truy cập của mọi ứng dụng đã kết nối.",
+      "oauthConnectedTitle": "Ứng dụng mới đã kết nối với tài khoản Pryvanta của bạn",
       "oauthConnectedMessage": "Một ứng dụng tự gọi mình là {{ clientName }} đã được cấp quyền truy cập, và các ủy quyền của nó được gửi đến {{ destination }}. Nếu không phải bạn, hãy thu hồi trong Cài đặt, mục “Ứng dụng đã kết nối”.",
       "relayTitle": "Một kết nối mới đã trả lời cuộc trò chuyện AI của bạn",
-      "relayMessage": "Một kết nối chưa từng trả lời cuộc trò chuyện AI Monize của bạn vừa nhận một câu lệnh. Nếu bạn không kết nối trợ lý này, hãy đổi mật khẩu."
+      "relayMessage": "Một kết nối chưa từng trả lời cuộc trò chuyện AI Pryvanta của bạn vừa nhận một câu lệnh. Nếu bạn không kết nối trợ lý này, hãy đổi mật khẩu."
     },
     "payrollDeduction": {
       "resetTitle": "{{ category }}: xác nhận mức tối đa cho năm tới",
@@ -414,18 +414,18 @@
     },
     "shared": {
       "title": "Chi phí chung",
-      "message": "Một nhóm chung có cập nhật. Mở Monize để xem lại."
+      "message": "Một nhóm chung có cập nhật. Mở Pryvanta để xem lại."
     }
   },
   "backupOffsite": {
-    "copySubject": "Bản sao lưu Monize {{ filename }}",
-    "copyHeading": "Bản sao lưu Monize của bạn được đính kèm",
-    "copyIntro": "Đây là bản sao lưu tự động {{ tier }} của tài khoản Monize của bạn cho ngày {{ date }}. Tệp được đính kèm trong email này.",
-    "copyEncrypted": "Tệp đính kèm được mã hoá bằng mật khẩu sao lưu Monize của bạn. Không thể mở tệp nếu không có mật khẩu đó, và Monize không thể khôi phục mật khẩu giúp bạn -- hãy giữ mật khẩu ở nơi khác ngoài hộp thư này.",
-    "copyRestore": "Để khôi phục, hãy mở Monize, vào Cài đặt, Sao lưu &amp; Khôi phục, tải tệp này lên và nhập mật khẩu sao lưu của bạn.",
+    "copySubject": "Bản sao lưu Pryvanta {{ filename }}",
+    "copyHeading": "Bản sao lưu Pryvanta của bạn được đính kèm",
+    "copyIntro": "Đây là bản sao lưu tự động {{ tier }} của tài khoản Pryvanta của bạn cho ngày {{ date }}. Tệp được đính kèm trong email này.",
+    "copyEncrypted": "Tệp đính kèm được mã hoá bằng mật khẩu sao lưu Pryvanta của bạn. Không thể mở tệp nếu không có mật khẩu đó, và Pryvanta không thể khôi phục mật khẩu giúp bạn -- hãy giữ mật khẩu ở nơi khác ngoài hộp thư này.",
+    "copyRestore": "Để khôi phục, hãy mở Pryvanta, vào Cài đặt, Sao lưu &amp; Khôi phục, tải tệp này lên và nhập mật khẩu sao lưu của bạn.",
     "copyVerify": "SHA-256 ở trên là của các byte đính kèm, nên sau này bạn có thể kiểm tra bản sao mình giữ đúng là bản mà email này đã gửi.",
-    "tooLargeSubject": "Bản sao lưu Monize {{ filename }} quá lớn để gửi qua email",
-    "tooLargeHeading": "Bản sao lưu Monize của bạn chưa được gửi qua email",
+    "tooLargeSubject": "Bản sao lưu Pryvanta {{ filename }} quá lớn để gửi qua email",
+    "tooLargeHeading": "Bản sao lưu Pryvanta của bạn chưa được gửi qua email",
     "tooLargeIntro": "Bản sao lưu hôm nay là {{ size }}, vượt quá {{ limit }} mà bản triển khai này cho phép đối với bản sao lưu gửi qua email (BACKUP_EMAIL_MAX_BYTES).",
     "tooLargeNoBytes": "Không có gì được đính kèm trong email này, và cũng không có liên kết tải xuống -- một liên kết như vậy sẽ cần thông tin xác thực có thể đọc lại các bản sao lưu của bạn từ kho lưu trữ, điều mà tính năng này không có.",
     "tooLargeUnaffected": "Bản sao lưu vẫn được ghi bình thường. Bản sao trên máy chủ này không bị ảnh hưởng, và bản sao tại đích S3 của bạn cũng vậy nếu bạn đã bật.",

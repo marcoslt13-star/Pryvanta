@@ -97,8 +97,8 @@
       "incomeSurplusMonths": "最近{windowMonths}個月中，收入多於支出的月份：{surplusMonths}。",
       "incomeTopSource": "過去十二個月中，{topSourceName}帶來了您收入的{topSourcePercent}。",
       "activityTransactions": "您帳簿中的交易：{transactionCount}筆，最早可追溯到{firstTransactionMonth}。",
-      "activityPayees": "您在 Monize 中儲存的收款人：{payeeCount}位。類別：{categoryCount}個。",
-      "activityScheduled": "Monize 為您追蹤的排程交易：{scheduledCount}筆。",
+      "activityPayees": "您在 Pryvanta 中儲存的收款人：{payeeCount}位。類別：{categoryCount}個。",
+      "activityScheduled": "Pryvanta 為您追蹤的排程交易：{scheduledCount}筆。",
       "warrantiesCovered": "您追蹤的仍在保固期內的保固：{warrantyCount}份。",
       "warrantiesNextExpiry": "下一個到期的保固是{nextWarrantyName}，時間為{nextWarrantyMonth}。",
       "spendingMonthToDateLess": "截至{mtdThrough}，您本月已支出{mtdSpent}，比上月同一天（{mtdPreviousSpent}）少{mtdDifference}。",
@@ -113,8 +113,8 @@
       "spendingBudgetPace": "{budgetName} — 淨支出：{budgetSpent} ({budgetUsedPercent})。預算：{budgetTotal}。本月已過{budgetMonthPercent}。",
       "investmentsTopMoverUp": "{moverSession}波動最大的是{moverSymbol}，上漲{moverPercent}，使您的持股增加了{moverValueChange}。",
       "investmentsTopMoverDown": "{moverSession}波動最大的是{moverSymbol}，下跌{moverPercent}，使您的持股減少了{moverValueChange}。",
-      "activityAnniversary": "本週距您在 Monize 中的第一筆交易（{anniversaryFirstDate}）滿{anniversaryYears}。",
-      "activityAccountAnniversary": "您的{anniversaryAccountName}帳戶本週在 Monize 中滿{anniversaryAccountYears}：第一筆交易發生在{anniversaryAccountSince}。",
+      "activityAnniversary": "本週距您在 Pryvanta 中的第一筆交易（{anniversaryFirstDate}）滿{anniversaryYears}。",
+      "activityAccountAnniversary": "您的{anniversaryAccountName}帳戶本週在 Pryvanta 中滿{anniversaryAccountYears}：第一筆交易發生在{anniversaryAccountSince}。",
       "netWorthMilestone": "{milestoneMonth}，您的淨資產超過了{milestoneAmount}。",
       "activityTransactionMilestone": "最近30天內，您記錄了第{transactionMilestone}筆交易。",
       "warrantiesExpiresSoon": "您的{expiringWarrantyName}保固將在{expiringWarrantyDays}後的{expiringWarrantyDate}到期。",
@@ -222,12 +222,12 @@
         "c": "自{firstTransactionMonth}以來，您記錄的交易：{transactionCount}筆。"
       },
       "activityPayees": {
-        "b": "您在 Monize 中保存的數量：收款人{payeeCount}個，類別{categoryCount}個。",
-        "c": "Monize 中有您的收款人（{payeeCount}個）和類別（{categoryCount}個）。"
+        "b": "您在 Pryvanta 中保存的數量：收款人{payeeCount}個，類別{categoryCount}個。",
+        "c": "Pryvanta 中有您的收款人（{payeeCount}個）和類別（{categoryCount}個）。"
       },
       "activityScheduled": {
-        "b": "Monize 為您追蹤的排程交易共有{scheduledCount}筆。",
-        "c": "在 Monize 中設定並為您安排的交易：{scheduledCount}筆。"
+        "b": "Pryvanta 為您追蹤的排程交易共有{scheduledCount}筆。",
+        "c": "在 Pryvanta 中設定並為您安排的交易：{scheduledCount}筆。"
       },
       "warrantiesCovered": {
         "b": "您追蹤的保固中仍在保固期內的：{warrantyCount}份。",
@@ -286,12 +286,12 @@
         "c": "{moverSession}波動最大的是{moverSymbol}，下跌{moverPercent}，持股減少了{moverValueChange}。"
       },
       "activityAnniversary": {
-        "b": "您在 Monize 中的第一筆交易發生在{anniversaryFirstDate}，本週距今滿{anniversaryYears}。",
-        "c": "您在{anniversaryFirstDate}記錄了在 Monize 中的第一筆交易，本週距今滿{anniversaryYears}。"
+        "b": "您在 Pryvanta 中的第一筆交易發生在{anniversaryFirstDate}，本週距今滿{anniversaryYears}。",
+        "c": "您在{anniversaryFirstDate}記錄了在 Pryvanta 中的第一筆交易，本週距今滿{anniversaryYears}。"
       },
       "activityAccountAnniversary": {
-        "b": "您的{anniversaryAccountName}帳戶最早出現在 Monize 是{anniversaryAccountSince}，本週滿{anniversaryAccountYears}。",
-        "c": "從{anniversaryAccountSince}的第一筆交易算起，您的{anniversaryAccountName}帳戶本週在 Monize 中滿{anniversaryAccountYears}。"
+        "b": "您的{anniversaryAccountName}帳戶最早出現在 Pryvanta 是{anniversaryAccountSince}，本週滿{anniversaryAccountYears}。",
+        "c": "從{anniversaryAccountSince}的第一筆交易算起，您的{anniversaryAccountName}帳戶本週在 Pryvanta 中滿{anniversaryAccountYears}。"
       },
       "netWorthMilestone": {
         "b": "您的淨資產在{milestoneMonth}超過了{milestoneAmount}。",

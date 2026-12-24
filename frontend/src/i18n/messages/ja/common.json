@@ -17,7 +17,7 @@
     "showNextLogin": "次回ログイン時に表示",
     "close": "閉じる",
     "unavailable": "このバージョンのリリースノートはありません。",
-    "englishOnly": "以下のリリースノートは英語のみです。ガイドツアーを含む Monize 本体は言語設定に従います。"
+    "englishOnly": "以下のリリースノートは英語のみです。ガイドツアーを含む Pryvanta 本体は言語設定に従います。"
   },
   "transferPayee": "{direction, select, to {{name}への振替} other {{name}からの振替}}",
   "transferBadge": "振替",
@@ -296,7 +296,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(推定金額を含む)",
-    "explanation": "推定金額を含みます: この数値のうち {count, plural, other {# 件の金額}}は、外貨間の振替の相手側について Monize が過去の為替レートで推定したものです。その口座自身のファイルがインポートされるか金額が確定されるまで、推定のままです。一覧するには取引で is:provisional を検索してください。"
+    "explanation": "推定金額を含みます: この数値のうち {count, plural, other {# 件の金額}}は、外貨間の振替の相手側について Pryvanta が過去の為替レートで推定したものです。その口座自身のファイルがインポートされるか金額が確定されるまで、推定のままです。一覧するには取引で is:provisional を検索してください。"
   },
   "unknownAmount": {
     "marker": "—",

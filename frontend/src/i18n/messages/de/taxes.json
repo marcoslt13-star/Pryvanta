@@ -239,7 +239,7 @@
     "retry": "Erneut versuchen",
     "emptyState": {
       "title": "Noch keine Altersvorsorgepläne",
-      "body": "Ein Plan legt fest, auf welchen Konten die Beiträge einer Person eingehen, wie hoch das Limit für jedes Jahr ist und was als Beitrag zählt. Monize zeigt Ihnen dann, was in jedem Planjahr bis zur Frist des Plans eingezahlt wurde und wie viel Spielraum noch bleibt.",
+      "body": "Ein Plan legt fest, auf welchen Konten die Beiträge einer Person eingehen, wie hoch das Limit für jedes Jahr ist und was als Beitrag zählt. Pryvanta zeigt Ihnen dann, was in jedem Planjahr bis zur Frist des Plans eingezahlt wurde und wie viel Spielraum noch bleibt.",
       "createButton": "Ersten Plan erstellen"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "Die Frist und die Limitwerte von {plan} für das Planjahr {year}.",
       "deadline": "Frist",
       "deadlineHelp": "Leer lassen, um die Standardfrist des Plans zu verwenden, {date}.",
-      "weekendNote": "Die Standardfrist, {date}, fällt auf ein Wochenende. Monize kennt keine Feiertage, prüfen Sie daher das Datum, das Ihre Steuerbehörde nennt.",
+      "weekendNote": "Die Standardfrist, {date}, fällt auf ein Wochenende. Pryvanta kennt keine Feiertage, prüfen Sie daher das Datum, das Ihre Steuerbehörde nennt.",
       "useSuggestion": "Montag {date} verwenden",
       "window": "Beiträge zählen vom {start} bis zum {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Sie geben den gesamten Spielraum des Jahres ein, einschließlich dessen, was aus früheren Jahren übrig ist.",
-        "CUMULATIVE": "Sie geben nur den neuen Spielraum jedes Jahres ein, und Monize addiert, was frühere Jahre ungenutzt gelassen haben."
+        "CUMULATIVE": "Sie geben nur den neuen Spielraum jedes Jahres ein, und Pryvanta addiert, was frühere Jahre ungenutzt gelassen haben."
       },
       "add": "Weiteres Limit hinzufügen",
       "moveUp": "Limit {index} nach oben verschieben",

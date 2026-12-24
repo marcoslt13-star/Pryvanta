@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Associar os pagamentos bancários importados a este financiamento imobiliário} other {Associar os pagamentos bancários importados a este empréstimo}}",
-    "toggleHelp": "Quando uma transação bancária importada corresponde ao padrão do favorecido, o Monize a usa para quitar o pagamento agendado e a divide em principal e juros, em vez de registrar uma transação de fatura separada.",
+    "toggleHelp": "Quando uma transação bancária importada corresponde ao padrão do favorecido, a Pryvanta a usa para quitar o pagamento agendado e a divide em principal e juros, em vez de registrar uma transação de fatura separada.",
     "payeePattern": "Padrão do beneficiário",
     "payeePatternPlaceholder": "ex.: *MEU BANCO*",
     "descriptionPattern": "Padrão da descrição (opcional)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Registre as alterações de taxa nos <link>detalhes do empréstimo</link>.",
     "termLength": "Prazo de Taxa Fixa",
-    "termLengthHelp": "Quanto tempo dura sua taxa de juros ou o prazo do contrato, por exemplo uma taxa fixa de 5 anos. O Monize pode lembrar você antes do fim. Deixar em 0 anos e 0 meses para sem prazo.",
+    "termLengthHelp": "Quanto tempo dura sua taxa de juros ou o prazo do contrato, por exemplo uma taxa fixa de 5 anos. A Pryvanta pode lembrar você antes do fim. Deixar em 0 anos e 0 meses para sem prazo.",
     "amortizationPeriod": "Período de Amortização",
     "years": "Anos",
     "months": "Meses",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "Não tem certeza? Informe algumas parcelas",
       "title": "Descubra o tipo de hipoteca",
-      "intro": "Copie duas ou três parcelas consecutivas de um extrato, da mais antiga para a mais recente. O saldo é opcional: com ele e a taxa de juros, o Monize consegue saber se os juros são capitalizados duas vezes por ano.",
+      "intro": "Copie duas ou três parcelas consecutivas de um extrato, da mais antiga para a mais recente. O saldo é opcional: com ele e a taxa de juros, a Pryvanta consegue saber se os juros são capitalizados duas vezes por ano.",
       "installment": "Parcela {number}",
       "principal": "Principal",
       "interest": "Juros",

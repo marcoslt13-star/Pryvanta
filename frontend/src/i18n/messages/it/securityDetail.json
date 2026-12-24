@@ -183,7 +183,7 @@
     "sectorTab": "Settore",
     "countryTab": "Paese",
     "assetClassTab": "Classe di attivo",
-    "sectorEmpty": "Non è memorizzata alcuna composizione settoriale. Monize la compila dal fornitore per fondi ed ETF.",
+    "sectorEmpty": "Non è memorizzata alcuna composizione settoriale. Pryvanta la compila dal fornitore per fondi ed ETF.",
     "countryEmpty": "Non è memorizzata alcuna composizione per paese. Puoi inserirla modificando il titolo.",
     "assetClassEmpty": "Non è ancora memorizzata alcuna composizione per classe di attivo.",
     "remainder": "{percent} non classificato",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Questa serie può essere acquistata solo dal {from} al {to}. Questo lotto è stato acquistato il {purchaseDate}, quindi non viene valutato.",
       "PURCHASE_AFTER_MATURITY": "Questa serie è scaduta il {maturityDate}. Questo lotto è stato acquistato il {purchaseDate}, in quel giorno o dopo, quindi non viene valutato."
     },
-    "marketPriceRequired": "Questo titolo contiene una serie negoziata su un mercato, quindi il suo prezzo non dipende dalle sue condizioni. Monize non scrive alcun prezzo per essa: inserisci il prezzo da solo. I valori dei lotti qui sotto sono calcolati dalle condizioni e non sono valori di mercato.",
+    "marketPriceRequired": "Questo titolo contiene una serie negoziata su un mercato, quindi il suo prezzo non dipende dalle sue condizioni. Pryvanta non scrive alcun prezzo per essa: inserisci il prezzo da solo. I valori dei lotti qui sotto sono calcolati dalle condizioni e non sono valori di mercato.",
     "partial": {
       "title": "Questa valutazione è incompleta: leggi le cifre come parziali.",
       "terms": "Le condizioni dell'obbligazione sono incomplete (ad esempio, un calendario non è installato).",

@@ -159,7 +159,7 @@
     },
     "smtpFailure": {
       "title": "Pengiriman email gagal",
-      "message": "Monize tidak dapat mengirim email: {error}. Notifikasi dan pengingat tidak terkirim."
+      "message": "Pryvanta tidak dapat mengirim email: {error}. Notifikasi dan pengingat tidak terkirim."
     },
     "providerOutage": {
       "title": "{provider} tidak merespons",
@@ -182,9 +182,9 @@
     "expiringTitleToday": "{institution}: akses bank berakhir hari ini",
     "expiringTitleOneDay": "{institution}: akses bank berakhir dalam 1 hari",
     "expiringTitleDays": "{institution}: akses bank berakhir dalam {days} hari",
-    "expiringMessage": "Persetujuan Anda agar Monize dapat membaca {institution} berakhir pada {date}. Perbarui koneksi di Monize agar sinkronisasi tetap berjalan.",
+    "expiringMessage": "Persetujuan Anda agar Pryvanta dapat membaca {institution} berakhir pada {date}. Perbarui koneksi di Pryvanta agar sinkronisasi tetap berjalan.",
     "expiredTitle": "{institution}: akses bank telah berakhir",
-    "expiredMessage": "Persetujuan Anda agar Monize dapat membaca {institution} telah berakhir. Perbarui koneksi di Monize untuk melanjutkan sinkronisasi.",
+    "expiredMessage": "Persetujuan Anda agar Pryvanta dapat membaca {institution} telah berakhir. Perbarui koneksi di Pryvanta untuk melanjutkan sinkronisasi.",
     "failedTitle": "{institution}: sinkronisasi gagal",
     "failedMessage": "Sinkronisasi harian {institution} gagal untuk: {accounts}. Buka pengaturan sinkronisasi bank untuk melihat penyebabnya.",
     "failedCredentialsMessage": "Sinkronisasi harian {institution} tidak dapat dimulai karena kredensial sinkronisasi bank tidak ada atau ditolak. Periksa kredensial tersebut di pengaturan sinkronisasi bank.",
@@ -214,11 +214,11 @@
   },
   "security": {
     "oauthTitle": "Aplikasi baru terhubung: {clientName}",
-    "oauthMessage": "Aplikasi {clientName} baru saja diberi akses ke akun Monize Anda. Jika ini bukan Anda, segera ubah kata sandi Anda: tindakan itu mencabut akses semua aplikasi yang terhubung.",
-    "oauthConnectedTitle": "Aplikasi baru terhubung ke akun Monize Anda",
+    "oauthMessage": "Aplikasi {clientName} baru saja diberi akses ke akun Pryvanta Anda. Jika ini bukan Anda, segera ubah kata sandi Anda: tindakan itu mencabut akses semua aplikasi yang terhubung.",
+    "oauthConnectedTitle": "Aplikasi baru terhubung ke akun Pryvanta Anda",
     "oauthConnectedMessage": "Sebuah aplikasi yang menyebut dirinya {clientName} telah diberi akses, dan otorisasinya dikirim ke {destination}. Jika ini bukan Anda, cabut di Pengaturan pada “Aplikasi Terhubung”.",
     "relayTitle": "Koneksi baru menjawab obrolan AI Anda",
-    "relayMessage": "Koneksi yang belum pernah menjawab obrolan AI Monize Anda baru saja mengambil sebuah prompt. Jika Anda tidak menghubungkan asisten ini, ubah kata sandi Anda."
+    "relayMessage": "Koneksi yang belum pernah menjawab obrolan AI Pryvanta Anda baru saja mengambil sebuah prompt. Jika Anda tidak menghubungkan asisten ini, ubah kata sandi Anda."
   },
   "payrollDeduction": {
     "resetTitle": "{category}: konfirmasi batas maksimum tahun depan",
@@ -226,68 +226,68 @@
   },
   "shared": {
     "title": "Pengeluaran bersama",
-    "message": "Ada pembaruan di grup bersama. Buka Monize untuk meninjaunya."
+    "message": "Ada pembaruan di grup bersama. Buka Pryvanta untuk meninjaunya."
   },
   "native": {
     "payments": {
       "title": "Pengingat pembayaran",
-      "body": "Sebuah tagihan atau pembayaran terjadwal memerlukan perhatian Anda. Buka Monize untuk detailnya."
+      "body": "Sebuah tagihan atau pembayaran terjadwal memerlukan perhatian Anda. Buka Pryvanta untuk detailnya."
     },
     "budgets": {
       "title": "Peringatan anggaran",
-      "body": "Salah satu anggaran Anda memerlukan perhatian. Buka Monize untuk detailnya."
+      "body": "Salah satu anggaran Anda memerlukan perhatian. Buka Pryvanta untuk detailnya."
     },
     "system": {
       "title": "Pemberitahuan sistem",
-      "body": "Monize memiliki pemberitahuan sistem untuk Anda. Buka aplikasi untuk detailnya."
+      "body": "Pryvanta memiliki pemberitahuan sistem untuk Anda. Buka aplikasi untuk detailnya."
     },
     "balances": {
       "title": "Peringatan saldo",
-      "body": "Saldo sebuah akun melewati ambang batas yang Anda tetapkan. Buka Monize untuk detailnya."
+      "body": "Saldo sebuah akun melewati ambang batas yang Anda tetapkan. Buka Pryvanta untuk detailnya."
     },
     "investments": {
       "title": "Pergerakan investasi",
-      "body": "Investasi Anda bergerak hari ini. Buka Monize untuk detailnya."
+      "body": "Investasi Anda bergerak hari ini. Buka Pryvanta untuk detailnya."
     },
     "strategies": {
       "title": "Sinyal strategi",
-      "body": "Salah satu strategi Anda mengubah rekomendasinya. Buka Monize untuk detailnya."
+      "body": "Salah satu strategi Anda mengubah rekomendasinya. Buka Pryvanta untuk detailnya."
     },
     "bank_sync": {
       "title": "Koneksi bank",
-      "body": "Sebuah koneksi bank memerlukan perhatian Anda. Buka Monize untuk detailnya."
+      "body": "Sebuah koneksi bank memerlukan perhatian Anda. Buka Pryvanta untuk detailnya."
     },
     "bank_sync_activity": {
       "title": "Sinkronisasi bank",
-      "body": "Sinkronisasi bank Anda memiliki kabar. Buka Monize untuk detailnya."
+      "body": "Sinkronisasi bank Anda memiliki kabar. Buka Pryvanta untuk detailnya."
     },
     "email_receipts": {
       "title": "Tanda terima email memerlukan perhatian",
-      "body": "Beberapa email di kotak masuk tanda terima Anda memerlukan profil atau perbaikan. Buka Monize untuk detailnya."
+      "body": "Beberapa email di kotak masuk tanda terima Anda memerlukan profil atau perbaikan. Buka Pryvanta untuk detailnya."
     },
     "bonds": {
       "title": "Pemberitahuan obligasi",
-      "body": "Salah satu obligasi Anda memiliki kabar baru. Buka Monize untuk melihat detailnya."
+      "body": "Salah satu obligasi Anda memiliki kabar baru. Buka Pryvanta untuk melihat detailnya."
     },
     "ai_review": {
       "title": "Usulan tinjauan AI",
-      "body": "Beberapa usulan tinjauan AI menunggu keputusan Anda. Buka Monize untuk melihat detailnya."
+      "body": "Beberapa usulan tinjauan AI menunggu keputusan Anda. Buka Pryvanta untuk melihat detailnya."
     },
     "warranties": {
       "title": "Pengingat garansi",
-      "body": "Salah satu garansi Anda segera berakhir. Buka Monize untuk melihat detailnya."
+      "body": "Salah satu garansi Anda segera berakhir. Buka Pryvanta untuk melihat detailnya."
     },
     "shared_expenses": {
       "title": "Pengeluaran bersama",
-      "body": "Ada pembaruan di grup bersama. Buka Monize untuk meninjaunya."
+      "body": "Ada pembaruan di grup bersama. Buka Pryvanta untuk meninjaunya."
     },
     "security": {
       "title": "Pemberitahuan keamanan",
-      "body": "Ada perubahan pada siapa yang dapat mengakses akun Monize Anda. Buka Monize untuk melihat detailnya."
+      "body": "Ada perubahan pada siapa yang dapat mengakses akun Pryvanta Anda. Buka Pryvanta untuk melihat detailnya."
     },
     "fallback": {
-      "title": "Monize",
-      "body": "Anda punya notifikasi baru di Monize."
+      "title": "Pryvanta",
+      "body": "Anda punya notifikasi baru di Pryvanta."
     }
   }
 }

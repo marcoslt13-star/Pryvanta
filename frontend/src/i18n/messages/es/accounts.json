@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Asociar los pagos bancarios importados a esta hipoteca} other {Asociar los pagos bancarios importados a este préstamo}}",
-    "toggleHelp": "Cuando una transacción bancaria importada coincide con el patrón de beneficiario, Monize la usa para liquidar el pago programado y la divide en capital e intereses, en lugar de registrar una transacción de factura por separado.",
+    "toggleHelp": "Cuando una transacción bancaria importada coincide con el patrón de beneficiario, Pryvanta la usa para liquidar el pago programado y la divide en capital e intereses, en lugar de registrar una transacción de factura por separado.",
     "payeePattern": "Patrón del beneficiario",
     "payeePatternPlaceholder": "p. ej. *MI BANCO*",
     "descriptionPattern": "Patrón de la descripción (opcional)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Registra los cambios de tasa en los <link>detalles del préstamo</link>.",
     "termLength": "Plazo de tasa fija",
-    "termLengthHelp": "Cuánto dura tu tasa de interés o el plazo del contrato, por ejemplo una tasa fija a 5 años. Monize puede recordártelo antes de que termine. Deja en 0 años y 0 meses si no hay plazo.",
+    "termLengthHelp": "Cuánto dura tu tasa de interés o el plazo del contrato, por ejemplo una tasa fija a 5 años. Pryvanta puede recordártelo antes de que termine. Deja en 0 años y 0 meses si no hay plazo.",
     "amortizationPeriod": "Período de Amortización",
     "years": "Años",
     "months": "Meses",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "¿No estás seguro? Introduce algunas cuotas",
       "title": "Averigua tu tipo de hipoteca",
-      "intro": "Copia dos o tres cuotas consecutivas de un extracto, de la más antigua a la más reciente. El saldo es opcional: con él y la tasa de interés, Monize puede saber si el interés se capitaliza dos veces al año.",
+      "intro": "Copia dos o tres cuotas consecutivas de un extracto, de la más antigua a la más reciente. El saldo es opcional: con él y la tasa de interés, Pryvanta puede saber si el interés se capitaliza dos veces al año.",
       "installment": "Cuota {number}",
       "principal": "Capital",
       "interest": "Interés",

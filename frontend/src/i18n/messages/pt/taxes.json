@@ -239,7 +239,7 @@
     "retry": "Tentar novamente",
     "emptyState": {
       "title": "Ainda não há planos de reforma",
-      "body": "Um plano indica as contas em que entram as contribuições de uma pessoa, o limite de cada ano e o que conta como contribuição. O Monize mostra depois o que foi contribuído em cada ano do plano, até ao prazo próprio do plano, e quanta margem resta.",
+      "body": "Um plano indica as contas em que entram as contribuições de uma pessoa, o limite de cada ano e o que conta como contribuição. A Pryvanta mostra depois o que foi contribuído em cada ano do plano, até ao prazo próprio do plano, e quanta margem resta.",
       "createButton": "Criar o seu primeiro plano"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "O prazo e os valores dos limites de {plan} para o ano do plano {year}.",
       "deadline": "Prazo",
       "deadlineHelp": "Deixe vazio para usar o prazo predefinido do plano, {date}.",
-      "weekendNote": "O prazo predefinido, {date}, calha a um fim de semana. O Monize não conhece os feriados, por isso confirme a data indicada pela sua autoridade fiscal.",
+      "weekendNote": "O prazo predefinido, {date}, calha a um fim de semana. A Pryvanta não conhece os feriados, por isso confirme a data indicada pela sua autoridade fiscal.",
       "useSuggestion": "Usar segunda-feira, {date}",
       "window": "As contribuições contam de {start} a {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Introduz toda a margem do ano, incluindo o que sobrou de anos anteriores.",
-        "CUMULATIVE": "Introduz apenas a margem nova de cada ano, e o Monize soma o que os anos anteriores deixaram por usar."
+        "CUMULATIVE": "Introduz apenas a margem nova de cada ano, e a Pryvanta soma o que os anos anteriores deixaram por usar."
       },
       "add": "Adicionar outro limite",
       "moveUp": "Subir o limite {index}",

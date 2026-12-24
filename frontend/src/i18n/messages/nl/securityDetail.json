@@ -183,7 +183,7 @@
     "sectorTab": "Sector",
     "countryTab": "Land",
     "assetClassTab": "Beleggingscategorie",
-    "sectorEmpty": "Er is geen sectoropbouw opgeslagen. Monize vult die voor fondsen en ETF's aan via de aanbieder.",
+    "sectorEmpty": "Er is geen sectoropbouw opgeslagen. Pryvanta vult die voor fondsen en ETF's aan via de aanbieder.",
     "countryEmpty": "Er is geen landenopbouw opgeslagen. Je kunt die invoeren bij het bewerken van het effect.",
     "assetClassEmpty": "Er is nog geen opbouw naar beleggingscategorie opgeslagen.",
     "remainder": "{percent} niet ingedeeld",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "Deze serie kan alleen worden gekocht van {from} tot {to}. Deze partij is gekocht op {purchaseDate} en wordt daarom niet gewaardeerd.",
       "PURCHASE_AFTER_MATURITY": "Deze serie liep af op {maturityDate}. Deze partij is gekocht op {purchaseDate}, op of na die dag, en wordt daarom niet gewaardeerd."
     },
-    "marketPriceRequired": "Dit effect bevat een serie die op een markt wordt verhandeld, dus de prijs volgt niet uit de voorwaarden. Monize schrijft er geen prijs voor: voer de prijs zelf in. De waarden van de partijen hieronder zijn berekend uit de voorwaarden en zijn geen marktwaarden.",
+    "marketPriceRequired": "Dit effect bevat een serie die op een markt wordt verhandeld, dus de prijs volgt niet uit de voorwaarden. Pryvanta schrijft er geen prijs voor: voer de prijs zelf in. De waarden van de partijen hieronder zijn berekend uit de voorwaarden en zijn geen marktwaarden.",
     "partial": {
       "title": "Deze waardering is onvolledig; lees de bedragen als gedeeltelijk.",
       "terms": "De voorwaarden van de obligatie zijn onvolledig (bijvoorbeeld een kalender is niet geïnstalleerd).",

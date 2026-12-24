@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Todavía no se sigue ningún paquete",
-      "description": "Monize sigue una compra por sí solo en cuanto un correo de envío de tu buzón coincide con ella. Guarda el número de pedido en el número de referencia de la transacción para que los correos puedan encontrarla."
+      "description": "Pryvanta sigue una compra por sí solo en cuanto un correo de envío de tu buzón coincide con ella. Guarda el número de pedido en el número de referencia de la transacción para que los correos puedan encontrarla."
     },
     "summary": {
       "label": "Resumen de entregas",

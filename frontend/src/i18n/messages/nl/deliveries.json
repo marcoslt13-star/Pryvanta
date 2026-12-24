@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Nog geen pakketten gevolgd",
-      "description": "Monize volgt een aankoop vanzelf zodra een verzendmail in je mailbox erbij past. Zet het bestelnummer in het referentienummer van de transactie, zodat de e-mails de aankoop kunnen vinden."
+      "description": "Pryvanta volgt een aankoop vanzelf zodra een verzendmail in je mailbox erbij past. Zet het bestelnummer in het referentienummer van de transactie, zodat de e-mails de aankoop kunnen vinden."
     },
     "summary": {
       "label": "Overzicht van bezorgingen",

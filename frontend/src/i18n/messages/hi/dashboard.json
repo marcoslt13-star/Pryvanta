@@ -97,8 +97,8 @@
       "incomeSurplusMonths": "पिछले {windowMonths} महीनों में वे महीने जिनमें जाने से ज़्यादा आया: {surplusMonths}।",
       "incomeTopSource": "पिछले बारह महीनों में आपकी आय का {topSourcePercent} {topSourceName} से आया।",
       "activityTransactions": "आपके रजिस्टरों में लेन-देन: {transactionCount}, {firstTransactionMonth} तक पीछे।",
-      "activityPayees": "Monize में आपके रखे भुगतानकर्ता: {payeeCount}। श्रेणियाँ: {categoryCount}।",
-      "activityScheduled": "Monize आपके लिए जिन निर्धारित लेन-देन को ट्रैक कर रहा है: {scheduledCount}।",
+      "activityPayees": "Pryvanta में आपके रखे भुगतानकर्ता: {payeeCount}। श्रेणियाँ: {categoryCount}।",
+      "activityScheduled": "Pryvanta आपके लिए जिन निर्धारित लेन-देन को ट्रैक कर रहा है: {scheduledCount}।",
       "warrantiesCovered": "आपकी ट्रैक की गई वारंटियाँ जो अभी भी लागू हैं: {warrantyCount}।",
       "warrantiesNextExpiry": "अगली वारंटी जो खत्म होगी, वह {nextWarrantyName} है, {nextWarrantyMonth} में।",
       "spendingMonthToDateLess": "{mtdThrough} तक इस महीने आपने {mtdSpent} खर्च किए हैं, जो पिछले महीने की इसी तारीख तक ({mtdPreviousSpent}) से {mtdDifference} कम है।",
@@ -113,8 +113,8 @@
       "spendingBudgetPace": "{budgetName} — शुद्ध खर्च: {budgetSpent} ({budgetUsedPercent}). बजट: {budgetTotal}. महीने का {budgetMonthPercent} बीत चुका है.",
       "investmentsTopMoverUp": "{moverSession} को आपका सबसे ज़्यादा चलने वाला निवेश {moverSymbol} रहा, जो {moverPercent} बढ़ा और आपकी पोज़िशन में {moverValueChange} जोड़ गया।",
       "investmentsTopMoverDown": "{moverSession} को आपका सबसे ज़्यादा चलने वाला निवेश {moverSymbol} रहा, जो {moverPercent} गिरा और आपकी पोज़िशन से {moverValueChange} घटा गया।",
-      "activityAnniversary": "इस हफ़्ते Monize में आपके पहले लेन-देन ({anniversaryFirstDate}) को {anniversaryYears} पूरे हो रहे हैं।",
-      "activityAccountAnniversary": "आपके {anniversaryAccountName} खाते को इस हफ़्ते Monize में {anniversaryAccountYears} पूरे हो रहे हैं: उसका पहला लेन-देन {anniversaryAccountSince} को हुआ था।",
+      "activityAnniversary": "इस हफ़्ते Pryvanta में आपके पहले लेन-देन ({anniversaryFirstDate}) को {anniversaryYears} पूरे हो रहे हैं।",
+      "activityAccountAnniversary": "आपके {anniversaryAccountName} खाते को इस हफ़्ते Pryvanta में {anniversaryAccountYears} पूरे हो रहे हैं: उसका पहला लेन-देन {anniversaryAccountSince} को हुआ था।",
       "netWorthMilestone": "{milestoneMonth} में आपकी कुल संपत्ति {milestoneAmount} के पार चली गई।",
       "activityTransactionMilestone": "पिछले 30 दिनों में आपने लेन-देन संख्या {transactionMilestone} दर्ज किया।",
       "warrantiesExpiresSoon": "आपकी {expiringWarrantyName} वारंटी {expiringWarrantyDays} में, {expiringWarrantyDate} को खत्म हो रही है।",
@@ -222,12 +222,12 @@
         "c": "{firstTransactionMonth} से आपने जितने लेन-देन दर्ज किए: {transactionCount}।"
       },
       "activityPayees": {
-        "b": "Monize में आपके रखे गए आँकड़े: भुगतानकर्ता {payeeCount}, श्रेणियाँ {categoryCount}।",
-        "c": "Monize में आपके भुगतानकर्ता ({payeeCount}) और आपकी श्रेणियाँ ({categoryCount}) हैं।"
+        "b": "Pryvanta में आपके रखे गए आँकड़े: भुगतानकर्ता {payeeCount}, श्रेणियाँ {categoryCount}।",
+        "c": "Pryvanta में आपके भुगतानकर्ता ({payeeCount}) और आपकी श्रेणियाँ ({categoryCount}) हैं।"
       },
       "activityScheduled": {
-        "b": "Monize आपके निर्धारित लेन-देन ट्रैक करता है, कुल {scheduledCount}।",
-        "c": "Monize में सेट किए गए और आपके लिए निर्धारित लेन-देन: {scheduledCount}।"
+        "b": "Pryvanta आपके निर्धारित लेन-देन ट्रैक करता है, कुल {scheduledCount}।",
+        "c": "Pryvanta में सेट किए गए और आपके लिए निर्धारित लेन-देन: {scheduledCount}।"
       },
       "warrantiesCovered": {
         "b": "आपकी ट्रैक की गई वारंटियों में जो अभी लागू हैं: {warrantyCount}।",
@@ -286,12 +286,12 @@
         "c": "{moverSession} को आपका सबसे ज़्यादा चलने वाला निवेश {moverSymbol} रहा, {moverPercent} गिरा, आपकी पोज़िशन पर {moverValueChange} की हानि।"
       },
       "activityAnniversary": {
-        "b": "Monize में आपका पहला लेन-देन {anniversaryFirstDate} को था, और इस हफ़्ते उसे {anniversaryYears} पूरे हो रहे हैं।",
-        "c": "आपने Monize में पहला लेन-देन {anniversaryFirstDate} को दर्ज किया था; इस हफ़्ते उसे {anniversaryYears} पूरे हो रहे हैं।"
+        "b": "Pryvanta में आपका पहला लेन-देन {anniversaryFirstDate} को था, और इस हफ़्ते उसे {anniversaryYears} पूरे हो रहे हैं।",
+        "c": "आपने Pryvanta में पहला लेन-देन {anniversaryFirstDate} को दर्ज किया था; इस हफ़्ते उसे {anniversaryYears} पूरे हो रहे हैं।"
       },
       "activityAccountAnniversary": {
-        "b": "आपका {anniversaryAccountName} खाता Monize में पहली बार {anniversaryAccountSince} को दिखा, और इस हफ़्ते उसे {anniversaryAccountYears} पूरे हो रहे हैं।",
-        "c": "{anniversaryAccountSince} के पहले लेन-देन से गिनें तो आपके {anniversaryAccountName} खाते को इस हफ़्ते Monize में {anniversaryAccountYears} पूरे हो रहे हैं।"
+        "b": "आपका {anniversaryAccountName} खाता Pryvanta में पहली बार {anniversaryAccountSince} को दिखा, और इस हफ़्ते उसे {anniversaryAccountYears} पूरे हो रहे हैं।",
+        "c": "{anniversaryAccountSince} के पहले लेन-देन से गिनें तो आपके {anniversaryAccountName} खाते को इस हफ़्ते Pryvanta में {anniversaryAccountYears} पूरे हो रहे हैं।"
       },
       "netWorthMilestone": {
         "b": "आपकी कुल संपत्ति {milestoneMonth} में {milestoneAmount} के पार गई।",

@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {가져온 은행 결제를 이 주택담보대출과 대조} other {가져온 은행 결제를 이 대출과 대조}}",
-    "toggleHelp": "가져온 은행 거래가 수취인 패턴과 일치하면 Monize는 이를 예정된 결제에 충당하고, 별도의 청구 거래를 기록하는 대신 원금과 이자로 분할합니다.",
+    "toggleHelp": "가져온 은행 거래가 수취인 패턴과 일치하면 Pryvanta는 이를 예정된 결제에 충당하고, 별도의 청구 거래를 기록하는 대신 원금과 이자로 분할합니다.",
     "payeePattern": "수취인 패턴",
     "payeePatternPlaceholder": "예: *내 은행*",
     "descriptionPattern": "설명 패턴(선택 사항)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "<link>대출 상세</link>에서 금리 변경을 기록하세요.",
     "termLength": "금리 고정 기간",
-    "termLengthHelp": "금리 또는 계약 기간이 유지되는 기간입니다(예: 5년 고정 금리). 끝나기 전에 Monize가 알려 드릴 수 있습니다. 기간 없음을 원하면 0년 0개월로 두세요.",
+    "termLengthHelp": "금리 또는 계약 기간이 유지되는 기간입니다(예: 5년 고정 금리). 끝나기 전에 Pryvanta가 알려 드릴 수 있습니다. 기간 없음을 원하면 0년 0개월로 두세요.",
     "amortizationPeriod": "상환 기간",
     "years": "년",
     "months": "월",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "잘 모르시겠나요? 할부금 몇 회분을 입력하세요",
       "title": "담보대출 유형 찾기",
-      "intro": "명세서에서 연속된 할부금 2~3회분을 오래된 것부터 입력하세요. 잔액은 선택 사항입니다. 잔액과 금리가 있으면 Monize가 이자가 1년에 두 번 복리로 계산되는지 판단할 수 있습니다.",
+      "intro": "명세서에서 연속된 할부금 2~3회분을 오래된 것부터 입력하세요. 잔액은 선택 사항입니다. 잔액과 금리가 있으면 Pryvanta가 이자가 1년에 두 번 복리로 계산되는지 판단할 수 있습니다.",
       "installment": "{number}회차 할부금",
       "principal": "원금",
       "interest": "이자",

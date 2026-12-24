@@ -27,8 +27,8 @@
     "dismissAriaLabel": "HTTPS uyarısını kapat"
   },
   "updateBanner": {
-    "availableWithVersion": "Monize v{version} mevcut",
-    "availableGeneric": "Monize'nin yeni bir sürümü mevcut",
+    "availableWithVersion": "Pryvanta v{version} mevcut",
+    "availableGeneric": "Pryvanta'nın yeni bir sürümü mevcut",
     "runningVersion": "(çalışan v{version})",
     "releaseNotes": "Sürüm notları",
     "dismiss": "Kapat",
@@ -167,25 +167,25 @@
     "collapsedTitleWithContext": "{title} – {context}"
   },
   "bootSplash": {
-    "loading": "Monize yükleniyor",
+    "loading": "Pryvanta yükleniyor",
     "slowMessage": "Bu beklenenden uzun sürüyor. Bağlantınızı kontrol edin.",
     "reload": "Uygulamayı yeniden yükle"
   },
   "offlineFallback": {
     "title": "Bağlanılamıyor",
-    "message": "Monize sunucuya ulaşamadı. Bağlantınızı kontrol edip yeniden deneyin.",
+    "message": "Pryvanta sunucuya ulaşamadı. Bağlantınızı kontrol edip yeniden deneyin.",
     "retry": "Yeniden dene"
   },
   "pushBanner": {
     "enableTitle": "Bildirimler açılsın mı?",
-    "enableBody": "Monize bu cihazda faturaları ve bütçe sınırlarını, uygulama kapalıyken de hatırlatabilir. Tarayıcınız izin isteyecek.",
+    "enableBody": "Pryvanta bu cihazda faturaları ve bütçe sınırlarını, uygulama kapalıyken de hatırlatabilir. Tarayıcınız izin isteyecek.",
     "enableButton": "Aç",
     "enabling": "Açılıyor…",
-    "installIosTitle": "Önce Monize'yi ana ekrana ekleyin.",
-    "installIosBody": "iPhone ve iPad'de bildirimler yalnızca kurulu uygulamadan çalışır. Paylaş'a, sonra Ana Ekrana Ekle'ye dokunun ve Monize'yi oradan açın.",
-    "blockedTitle": "Monize için bildirimler engellenmiş.",
-    "blockedBody": "Bu sayfa için tarayıcınızın site ayarlarından izin verin. Monize kendiliğinden yeniden soramaz.",
-    "blockedIosBody": "iOS Ayarlar'ı açın, sonra Bildirimler, sonra Monize, ve orada izin verin. Monize listede yoksa ana ekrandan kaldırıp yeniden ekleyin.",
+    "installIosTitle": "Önce Pryvanta'yı ana ekrana ekleyin.",
+    "installIosBody": "iPhone ve iPad'de bildirimler yalnızca kurulu uygulamadan çalışır. Paylaş'a, sonra Ana Ekrana Ekle'ye dokunun ve Pryvanta'yı oradan açın.",
+    "blockedTitle": "Pryvanta için bildirimler engellenmiş.",
+    "blockedBody": "Bu sayfa için tarayıcınızın site ayarlarından izin verin. Pryvanta kendiliğinden yeniden soramaz.",
+    "blockedIosBody": "iOS Ayarlar'ı açın, sonra Bildirimler, sonra Pryvanta, ve orada izin verin. Pryvanta listede yoksa ana ekrandan kaldırıp yeniden ekleyin.",
     "dismiss": "Şimdi değil"
   }
 }

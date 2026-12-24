@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Nessun pacco ancora monitorato",
-      "description": "Monize monitora un acquisto da solo non appena un'email di spedizione nella tua casella di posta corrisponde. Inserisci il numero d'ordine nel numero di riferimento della transazione, così le email possono trovarla."
+      "description": "Pryvanta monitora un acquisto da solo non appena un'email di spedizione nella tua casella di posta corrisponde. Inserisci il numero d'ordine nel numero di riferimento della transazione, così le email possono trovarla."
     },
     "summary": {
       "label": "Riepilogo delle consegne",

@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "Henüz takip edilen paket yok",
-      "description": "Posta kutunuzdaki bir kargo e-postası bir satın almayla eşleştiği anda Monize o satın almayı kendiliğinden takip eder. E-postaların onu bulabilmesi için sipariş numarasını işlemin Referans Numarası alanında tutun."
+      "description": "Posta kutunuzdaki bir kargo e-postası bir satın almayla eşleştiği anda Pryvanta o satın almayı kendiliğinden takip eder. E-postaların onu bulabilmesi için sipariş numarasını işlemin Referans Numarası alanında tutun."
     },
     "summary": {
       "label": "Teslimat özeti",

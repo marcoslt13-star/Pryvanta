@@ -38,7 +38,7 @@
     "description": "Uygulamanın özelliklerini adım adım keşfedin.",
     "backLink": "Ayarlara Geri Dön",
     "pageTitle": "Rehberli turlar",
-    "pageSubtitle": "Monize'in sunduğu tüm turlar tek bir yerde. İstediğiniz zaman başlatın — bir turdan Escape ile çıkıp buradan kaldığınız yerden devam edebilirsiniz.",
+    "pageSubtitle": "Pryvanta'nın sunduğu tüm turlar tek bir yerde. İstediğiniz zaman başlatın — bir turdan Escape ile çıkıp buradan kaldığınız yerden devam edebilirsiniz.",
     "meta": "{steps} · {status}",
     "metaWithRelease": "{steps} · {release} · {status}",
     "stepCount": "{count, plural, one {# adım} other {# adım}}",
@@ -61,10 +61,10 @@
   },
   "intro": {
     "basics": {
-      "title": "Monize'a Giriş",
+      "title": "Pryvanta'ya Giriş",
       "steps": {
         "welcome": {
-          "title": "Monize'a hoş geldiniz",
+          "title": "Pryvanta'ya hoş geldiniz",
           "body": "Bu kısa tur, uygulamanın temel bölümlerini tanıtır. İstediğiniz zaman **Escape** tuşuna basarak veya **Turu bitir** seçeneğiyle çıkabilirsiniz."
         },
         "dashboard": {
@@ -105,7 +105,7 @@
         },
         "currencyField": {
           "title": "Tutar ve para birimi",
-          "body": "İşlemin tutarını burada girin. Başka bir para biriminde mi ödediniz? Tutarın yanındaki para birimini ayarlayın ve tutarı ödendiği şekilde girin — Monize bunu hesap para birimine sizin için çevirir."
+          "body": "İşlemin tutarını burada girin. Başka bir para biriminde mi ödediniz? Tutarın yanındaki para birimini ayarlayın ve tutarı ödendiği şekilde girin — Pryvanta bunu hesap para birimine sizin için çevirir."
         },
         "closeForm": {
           "title": "Devam etmek için formu kapatın",
@@ -134,22 +134,22 @@
       }
     },
     "gettingTheMost": {
-      "title": "Monize'dan en iyi şekilde yararlanın",
+      "title": "Pryvanta'dan en iyi şekilde yararlanın",
       "steps": {
         "welcome": {
-          "title": "Monize'dan en iyi şekilde yararlanın",
+          "title": "Pryvanta'dan en iyi şekilde yararlanın",
           "body": "Bu tur sizi gözden kaçması kolay ama çok zaman kazandıran özelliklere ve kısayollara götürür ve her birini denemenizi sağlar. Yazdığınız hiçbir şey, siz kaydetmedikçe kaydedilmez. Bir ipucunun daha fazla ayrıntısı varsa, bir bağlantı onun kılavuzunu veya kendi turunu açar. Bir bağlantıya gitmek bu turu bitirir; turu **Ayarlar > Rehberli Turlar** bölümünden yeniden başlatabilirsiniz."
         },
         "payeeLookup": {
           "title": "Alacaklı bilgileri sizin için doldurulsun",
-          "body": "**Alacaklı arama**, bir alacaklının web sitesini, adresini ve telefon numarasını bulur, böylece bunları siz yazmazsınız. Onu burada açarsınız: Google Places altında **Kur** seçeneğini seçin, kendi Google Places API anahtarınızı girin ve **Alacaklı aramasında Google Places kullan** seçeneğini açın. Google'ın ücretsiz katmanı **ayda 1.000 aramaya** izin verir ve Monize varsayılan olarak bu sınırda durur, böylece ücretsiz kotanın içinde kalırsınız. Aramaları bir yapay zeka sağlayıcısı da yanıtlayabilir ve e-posta adresi de bulabilir.",
+          "body": "**Alacaklı arama**, bir alacaklının web sitesini, adresini ve telefon numarasını bulur, böylece bunları siz yazmazsınız. Onu burada açarsınız: Google Places altında **Kur** seçeneğini seçin, kendi Google Places API anahtarınızı girin ve **Alacaklı aramasında Google Places kullan** seçeneğini açın. Google'ın ücretsiz katmanı **ayda 1.000 aramaya** izin verir ve Pryvanta varsayılan olarak bu sınırda durur, böylece ücretsiz kotanın içinde kalırsınız. Aramaları bir yapay zeka sağlayıcısı da yanıtlayabilir ve e-posta adresi de bulabilir.",
           "links": {
             "setup": "Google Places'i kurun"
           }
         },
         "emailReceipts": {
           "title": "Ayrıntıları makbuzlarınız yazsın",
-          "body": "Burası **E-posta Makbuzları**. Bir posta kutusu bağladığınızda Monize sipariş onayı e-postalarınızı okur, her birini ödemesini yapan işlemle eşleştirir ve her biri bir kategoriyle birlikte kalemleri önerir. **Teslimatlar** sekmesi aynı e-postaları kullanarak hâlâ yolda olanları izler. Göz atmak için sekmeleri açın.",
+          "body": "Burası **E-posta Makbuzları**. Bir posta kutusu bağladığınızda Pryvanta sipariş onayı e-postalarınızı okur, her birini ödemesini yapan işlemle eşleştirir ve her biri bir kategoriyle birlikte kalemleri önerir. **Teslimatlar** sekmesi aynı e-postaları kullanarak hâlâ yolda olanları izler. Göz atmak için sekmeleri açın.",
           "links": {
             "receiptsTour": "E-postadan makbuzlar turunu yapın",
             "deliveriesTour": "Paket teslimatları turunu yapın"
@@ -278,7 +278,7 @@
           },
           "fxFeePercent": {
             "title": "Dönüşüm ücretini belirleyin",
-            "body": "Hesabın yabancı para birimi işlem ücretini buraya yüzde olarak girin — örneğin 2,5. Monize bunu her yurt dışı alışverişin dönüştürülmüş tutarına katar, böylece ücret sizin için kaydedilir."
+            "body": "Hesabın yabancı para birimi işlem ücretini buraya yüzde olarak girin — örneğin 2,5. Pryvanta bunu her yurt dışı alışverişin dönüştürülmüş tutarına katar, böylece ücret sizin için kaydedilir."
           },
           "closeAccountForm": {
             "title": "Kaydedin ve kapatın",
@@ -302,7 +302,7 @@
           },
           "enterAmount": {
             "title": "Size yansıtılan tutarı girin",
-            "body": "Toplamı ekstrenizde göründüğü gibi tam olarak yazın. Monize işlemin tarihi için **döviz kurunu** arar, dönüştürülmüş toplamı yanında gösterir ve hesapta belirlediğiniz **yabancı para birimi işlem ücretini** ekler — alttaki açıklama ikisini de ayrıntılandırır. Bankanız farklı mı yuvarladı? Kuruşuna kadar tutması için kuru veya dönüştürülmüş toplamı düzenleyin."
+            "body": "Toplamı ekstrenizde göründüğü gibi tam olarak yazın. Pryvanta işlemin tarihi için **döviz kurunu** arar, dönüştürülmüş toplamı yanında gösterir ve hesapta belirlediğiniz **yabancı para birimi işlem ücretini** ekler — alttaki açıklama ikisini de ayrıntılandırır. Bankanız farklı mı yuvarladı? Kuruşuna kadar tutması için kuru veya dönüştürülmüş toplamı düzenleyin."
           },
           "closeTransactionForm": {
             "title": "Formu kapatın",
@@ -323,7 +323,7 @@
             "fallbackBody": "**Yabancı para birimi ücretleri** raporu, tüm hesap ve para birimlerindeki yurt dışı alışverişlerini tek yerde toplar. Şu anda ekranda değil — bir arama ya da kategori filtresi onu gizleyebilir — ama **Raporlar** içinde bulabilirsiniz."
           },
           "finish": {
-            "title": "Monize'de yabancı para birimi bu kadar",
+            "title": "Pryvanta'da yabancı para birimi bu kadar",
             "body": "Ücreti bir kez belirleyin, alışverişleri size yansıtıldığı gibi girin; ücreler kendi kendini izler. Bu turu istediğiniz zaman **Ayarlar** içindeki **Rehberli turlar** bölümünden tekrar alabilirsiniz."
           }
         }
@@ -352,7 +352,7 @@
         "steps": {
           "welcome": {
             "title": "Her menkul kıymet tek bir sayfada",
-            "body": "Menkul kıymetler eskiden üç ayrı pencereye dağılmıştı. Artık her birinin kendi sayfası var ve hepsini bir arada topluyor: neyi tuttuğunu, nasıl gittiğini ve Monize’ın onun hakkında bildiği her şeyi. İşte kısa hâli."
+            "body": "Menkul kıymetler eskiden üç ayrı pencereye dağılmıştı. Artık her birinin kendi sayfası var ve hepsini bir arada topluyor: neyi tuttuğunu, nasıl gittiğini ve Pryvanta’nın onun hakkında bildiği her şeyi. İşte kısa hâli."
           },
           "openDetail": {
             "title": "Bir menkul kıymet aç",
@@ -369,7 +369,7 @@
           },
           "keyInfo": {
             "title": "Bu araç nedir",
-            "body": "Grafiğin yanında: menkul kıymet türü, borsa, para birimi, Monize’ın kullandığı fiyat sağlayıcısı ve kaydedilen son fiyat. Altında **Dağılım** kartı bir fonun neyden oluştuğunu gösterir: sektör, ülke ve varlık sınıfı dağılımları arasında geçiş yap."
+            "body": "Grafiğin yanında: menkul kıymet türü, borsa, para birimi, Pryvanta’nın kullandığı fiyat sağlayıcısı ve kaydedilen son fiyat. Altında **Dağılım** kartı bir fonun neyden oluştuğunu gösterir: sektör, ülke ve varlık sınıfı dağılımları arasında geçiş yap."
           },
           "tabs": {
             "title": "Alttaki ayrıntı",
@@ -390,7 +390,7 @@
           },
           "findReport": {
             "title": "GEM'i Raporlar altında bulun",
-            "body": "**GEM stratejisi** raporunu buradan açın. **Yatırım** kategorisinde yer alır. Monize'de henüz hiç yatırım enstrümanınız veya kayıtlı pozisyonunuz olmasa da rapor kullanılabilir.",
+            "body": "**GEM stratejisi** raporunu buradan açın. **Yatırım** kategorisinde yer alır. Pryvanta'da henüz hiç yatırım enstrümanınız veya kayıtlı pozisyonunuz olmasa da rapor kullanılabilir.",
             "fallbackBody": "Rapor kartı şu anda görünmüyor, genellikle bir filtre yüzünden. **İleri**'yi seçin, tur GEM raporunu doğrudan açacak. Daha sonra **Raporlar** altında, **Yatırım** kategorisinde bulabilirsiniz."
           },
           "page": {
@@ -403,7 +403,7 @@
           },
           "action": {
             "title": "Bir öneri, otomatik emir değil",
-            "body": "Grafik, atanmış enstrümanları karşılaştırır. **Ne yapmalıyım?**, sinyali olası bir satış ve alım işlemine dönüştürür ve yeterli veri varsa vergi ile komisyonu tahmin eder. Monize aracı kurumunuza asla emir göndermez. Aracı kurumunuz üzerinden gerçekten işlem yaptıktan sonra kayıtları Monize'ye girin; **Yapıldı olarak işaretle**'yi ise yalnızca sinyali uyguladığınıza dair bir not olarak kullanın."
+            "body": "Grafik, atanmış enstrümanları karşılaştırır. **Ne yapmalıyım?**, sinyali olası bir satış ve alım işlemine dönüştürür ve yeterli veri varsa vergi ile komisyonu tahmin eder. Pryvanta aracı kurumunuza asla emir göndermez. Aracı kurumunuz üzerinden gerçekten işlem yaptıktan sonra kayıtları Pryvanta'ya girin; **Yapıldı olarak işaretle**'yi ise yalnızca sinyali uyguladığınıza dair bir not olarak kullanın."
           },
           "reasoning": {
             "title": "GEM bunu neden seçti?",
@@ -427,7 +427,7 @@
           },
           "addInstruments": {
             "title": "Henüz enstrüman yok mu? Buradan başlayın",
-            "body": "GEM'in bir karar verebilmesi için her rolde bir enstrüman gerekir. Bir rol boşken **Roller ve enstrümanlar** kartı, örnek ETF'ler ekleyen bir kısayol sunar. Önce **Eklenecek kotasyonlar** alanında, aracı kurumunuzun gerçekten işlem yapabildiği bölgeyi seçin: **Amerika** veya **Avrupa (UCITS)**. Ekle düğmesi, GEM yapılandırmasını kaydetmenizden önce bile enstrüman kayıtlarını Monize'de hemen oluşturur; hiçbir şey satın almaz. Yalnızca boş roller doldurulur ve listenizde zaten bulunan uygun bir enstrüman yeniden kullanılabilir. Her sembolü, borsayı ve para birimini kontrol edin. Bu örnekler bir öneri değildir. Kısayol görünmüyorsa rolleriniz zaten dolu ve onları aşağıda gözden geçirebilirsiniz.",
+            "body": "GEM'in bir karar verebilmesi için her rolde bir enstrüman gerekir. Bir rol boşken **Roller ve enstrümanlar** kartı, örnek ETF'ler ekleyen bir kısayol sunar. Önce **Eklenecek kotasyonlar** alanında, aracı kurumunuzun gerçekten işlem yapabildiği bölgeyi seçin: **Amerika** veya **Avrupa (UCITS)**. Ekle düğmesi, GEM yapılandırmasını kaydetmenizden önce bile enstrüman kayıtlarını Pryvanta'da hemen oluşturur; hiçbir şey satın almaz. Yalnızca boş roller doldurulur ve listenizde zaten bulunan uygun bir enstrüman yeniden kullanılabilir. Her sembolü, borsayı ve para birimini kontrol edin. Bu örnekler bir öneri değildir. Kısayol görünmüyorsa rolleriniz zaten dolu ve onları aşağıda gözden geçirebilirsiniz.",
             "fallbackBody": "Ayarlar formu yüklenmedi, bu yüzden tur roller kartını gösteremiyor. Hiçbir ayar değiştirilmedi. Sayfadaki yeniden dene seçeneğini kullanın ya da turu daha sonra **Ayarlar** içindeki **Rehberli turlar** bölümünden tekrar başlatın."
           },
           "roles": {
@@ -436,11 +436,11 @@
           },
           "save": {
             "title": "Kaydetmeden önce gözden geçirin",
-            "body": "Hesap listesini, her kotasyonu ve para birimlerini kontrol edin, ardından senaryoyu saklamak ve raporu mevcut fiyat geçmişinden yeniden hesaplamak için **Yapılandırmayı kaydet**'i kullanın. Sonraki adımlara gösterecek bir şey veren şey bu kayıttır. Bu yine hiçbir emir iletmez ve turu bitirmek için kaydetmeniz gerekmez. Fiyatlar eksikse ya da fazla eskiyse Monize tahmin yürütmek yerine sinyalin kullanılamadığını gösterir."
+            "body": "Hesap listesini, her kotasyonu ve para birimlerini kontrol edin, ardından senaryoyu saklamak ve raporu mevcut fiyat geçmişinden yeniden hesaplamak için **Yapılandırmayı kaydet**'i kullanın. Sonraki adımlara gösterecek bir şey veren şey bu kayıttır. Bu yine hiçbir emir iletmez ve turu bitirmek için kaydetmeniz gerekmez. Fiyatlar eksikse ya da fazla eskiyse Pryvanta tahmin yürütmek yerine sinyalin kullanılamadığını gösterir."
           },
           "finish": {
             "title": "Bir sonraki değerlendirmede tekrar gelin",
-            "body": "GEM her dönem bir karar verir ve bir sonraki değerlendirmenin tarihi raporun üst kısmında yazar. O güne kadar yapılacak bir şey yok. Gün geldiğinde sinyalin değişip değişmediğine bakın; değiştiyse işlemleri aracı kurumunuz üzerinden yapın ve Monize'ye kaydedin, böylece portföy karşılaştırması tutmaya devam eder. Bu turu istediğiniz zaman **Ayarlar** içindeki **Rehberli turlar** bölümünden yeniden başlatabilirsiniz."
+            "body": "GEM her dönem bir karar verir ve bir sonraki değerlendirmenin tarihi raporun üst kısmında yazar. O güne kadar yapılacak bir şey yok. Gün geldiğinde sinyalin değişip değişmediğine bakın; değiştiyse işlemleri aracı kurumunuz üzerinden yapın ve Pryvanta'ya kaydedin, böylece portföy karşılaştırması tutmaya devam eder. Bu turu istediğiniz zaman **Ayarlar** içindeki **Rehberli turlar** bölümünden yeniden başlatabilirsiniz."
           }
         }
       }
@@ -450,12 +450,12 @@
         "title": "Bildirimler",
         "steps": {
           "welcome": {
-            "title": "Monize artık size haber verebiliyor",
+            "title": "Pryvanta artık size haber verebiliyor",
             "body": "Vadesi gelen bir fatura, aşılan bir bütçe, koyduğunuz bir sınırı geçen bir bakiye, başarısız bir yedekleme. Bu tur, bunların nereye düştüğünü ve hangilerinin size e-postayla ya da telefonunuzda ulaşacağını nasıl seçtiğinizi gösteriyor."
           },
           "bell": {
             "title": "Zil kaydın kendisidir",
-            "body": "Monize’ın ürettiği her bildirim, başka neyi açıp kapatırsanız kapatın buraya yazılır. E-posta ve anlık bildirim, sonradan gönderilen kopyalardır; bu liste aslın kendisidir ve zilin üzerindeki sayı henüz okumadıklarınızı sayar."
+            "body": "Pryvanta’nın ürettiği her bildirim, başka neyi açıp kapatırsanız kapatın buraya yazılır. E-posta ve anlık bildirim, sonradan gönderilen kopyalardır; bu liste aslın kendisidir ve zilin üzerindeki sayı henüz okumadıklarınızı sayar."
           },
           "panel": {
             "title": "Bir bildirim neyi taşır",
@@ -475,7 +475,7 @@
           },
           "push": {
             "title": "Cihazlarınız",
-            "body": "Buradan bir tarayıcı kaydedin, Monize uygulama kapalıyken bile ona ulaşsın. Kendi iletilerini kendisi imzalar, yani araya giren bir Google ya da Apple hesabı yoktur. Her cihaz ayrı ayrı sınanabilir ve kaldırılabilir, ulaşılamaz hale gelen bir cihaz da nedenini söyler. iPhone’da bu, Monize Ana Ekran’a eklendikten sonra çalışır; yöneticiniz bu kurulumda anlık bildirimi açmadıysa burada bunu okursunuz."
+            "body": "Buradan bir tarayıcı kaydedin, Pryvanta uygulama kapalıyken bile ona ulaşsın. Kendi iletilerini kendisi imzalar, yani araya giren bir Google ya da Apple hesabı yoktur. Her cihaz ayrı ayrı sınanabilir ve kaldırılabilir, ulaşılamaz hale gelen bir cihaz da nedenini söyler. iPhone’da bu, Pryvanta Ana Ekran’a eklendikten sonra çalışır; yöneticiniz bu kurulumda anlık bildirimi açmadıysa burada bunu okursunuz."
           },
           "portfolio": {
             "title": "Yatırım değeri hareketi",
@@ -604,7 +604,7 @@
           },
           "reminders": {
             "title": "Kapsam bitmeden önce hatırlatıcılar",
-            "body": "Monize, bir garantinin süresi dolmadan 30 gün ve 7 gün önce ve dolduğu gün size hatırlatır. Hatırlatıcılar buraya gelir; birini erteleyebilir ya da garantiyi oradan açabilirsiniz. Size nasıl ulaşacaklarını **Ayarlar** içinde, **Bildirimler** bölümünde, **Garanti hatırlatıcıları** altında seçin."
+            "body": "Pryvanta, bir garantinin süresi dolmadan 30 gün ve 7 gün önce ve dolduğu gün size hatırlatır. Hatırlatıcılar buraya gelir; birini erteleyebilir ya da garantiyi oradan açabilirsiniz. Size nasıl ulaşacaklarını **Ayarlar** içinde, **Bildirimler** bölümünde, **Garanti hatırlatıcıları** altında seçin."
           }
         }
       },
@@ -613,7 +613,7 @@
         "steps": {
           "welcome": {
             "title": "Kesintileri yıllık üst sınırlarında durdurun",
-            "body": "Emeklilik veya işsizlik sigortası gibi bazı maaş kesintileri, yılın üst sınırına ulaşıldığında durur ve ertesi yıl yeniden başlar. Bir bordro kesintisi kuralı Monize’a bu üst sınırı bildirir; böylece sınıra ulaşıldığında maaş bu kesintiyi yapmayı bırakır. **Başlamadan önce planlı bir bordro faturasına ihtiyacınız var:** maaşınızın, kesintileri ayrı satırlar olarak içeren planlı bir yatırma olarak ayarlanmış hâli."
+            "body": "Emeklilik veya işsizlik sigortası gibi bazı maaş kesintileri, yılın üst sınırına ulaşıldığında durur ve ertesi yıl yeniden başlar. Bir bordro kesintisi kuralı Pryvanta’ya bu üst sınırı bildirir; böylece sınıra ulaşıldığında maaş bu kesintiyi yapmayı bırakır. **Başlamadan önce planlı bir bordro faturasına ihtiyacınız var:** maaşınızın, kesintileri ayrı satırlar olarak içeren planlı bir yatırma olarak ayarlanmış hâli."
           },
           "payrollBill": {
             "title": "Önce maaşınızı ayarlayın",
@@ -645,7 +645,7 @@
           },
           "reminders": {
             "title": "Her sıfırlamadan önce bir hatırlatma",
-            "body": "Bir kural sıfırlanmadan iki ay önce Monize burada sizden gelecek yılın üst sınırını onaylamanızı ister. Hiçbir şey yapmazsanız kural üst sınırını korur ve kendi tarihinde sıfırlanır. Hatırlatmaların size nasıl ulaşacağını **Ayarlar** içinde, **Bildirimler** bölümünde, **Faturalar ve planlananlar** altında seçin."
+            "body": "Bir kural sıfırlanmadan iki ay önce Pryvanta burada sizden gelecek yılın üst sınırını onaylamanızı ister. Hiçbir şey yapmazsanız kural üst sınırını korur ve kendi tarihinde sıfırlanır. Hatırlatmaların size nasıl ulaşacağını **Ayarlar** içinde, **Bildirimler** bölümünde, **Faturalar ve planlananlar** altında seçin."
           }
         }
       },
@@ -662,7 +662,7 @@
           },
           "newGroup": {
             "title": "Grubunuzla başlayın",
-            "body": "**Yeni grup** bölümünde gezi adını, kişileri ve hesaplaşma para birimini belirleyin. Kişilerin Monize hesabı olması gerekmez. Her alışveriş farklı üyeleri kapsayabilir."
+            "body": "**Yeni grup** bölümünde gezi adını, kişileri ve hesaplaşma para birimini belirleyin. Kişilerin Pryvanta hesabı olması gerekmez. Her alışveriş farklı üyeleri kapsayabilir."
           },
           "chooseGroup": {
             "title": "Bir grubu keşfedin",
@@ -718,7 +718,7 @@
         "steps": {
           "welcome": {
             "title": "Kullanım kılavuzu, işinizin yanında",
-            "body": "Monize kullanım kılavuzu artık uygulamanın içinde, bulunduğunuz sayfanın yanında, temanızdaki ekran görüntüleriyle açılıyor. Monize ile birlikte geldiği için çevrimdışı da çalışır. Bu tur nerede bulacağınızı gösterir."
+            "body": "Pryvanta kullanım kılavuzu artık uygulamanın içinde, bulunduğunuz sayfanın yanında, temanızdaki ekran görüntüleriyle açılıyor. Pryvanta ile birlikte geldiği için çevrimdışı da çalışır. Bu tur nerede bulacağınızı gösterir."
           },
           "pageHelp": {
             "title": "Bu sayfanın yardımını açın",
@@ -782,11 +782,11 @@
         "steps": {
           "welcome": {
             "title": "Vergi raporlama, size göre",
-            "body": "Monize'a hangi kategorilerin vergilerinize ait olduğunu, her birinin hangi form ve satıra gittiğini ve hangi hesapların vergi avantajlı olduğunu söyleyin. **Vergi Özeti** raporu vergi yılınız için hepsini toplar. Bu tur her ayarın nerede olduğunu gösterir."
+            "body": "Pryvanta'ya hangi kategorilerin vergilerinize ait olduğunu, her birinin hangi form ve satıra gittiğini ve hangi hesapların vergi avantajlı olduğunu söyleyin. **Vergi Özeti** raporu vergi yılınız için hepsini toplar. Bu tur her ayarın nerede olduğunu gösterir."
           },
           "taxFormsCard": {
             "title": "Vergi formları ve satırları",
-            "body": "**Araçlar**, **Vergiler** altında bu kart, beyan ettiğiniz vergi formlarını içerir. Monize kendi formlarıyla gelmez, bu yüzden verdiğiniz formları siz eklersiniz."
+            "body": "**Araçlar**, **Vergiler** altında bu kart, beyan ettiğiniz vergi formlarını içerir. Pryvanta kendi formlarıyla gelmez, bu yüzden verdiğiniz formları siz eklersiniz."
           },
           "formsAndLines": {
             "title": "Formlar ve satırları",
@@ -845,7 +845,7 @@
         "steps": {
           "welcome": {
             "title": "Emeklilik katkılarınızı takip edin",
-            "body": "RRSP, TFSA veya 401(k) her yıl yatırabileceğiniz tutarı sınırlar ve son tarih çoğu zaman yıl bittikten sonradır. Monize'daki bir emeklilik planı zaten kaydettiğiniz işlemleri okur ve ne kadar yatırıldığını, ne kadar hak kaldığını gösterir. Bu tur, nasıl kuracağınızı gösterir."
+            "body": "RRSP, TFSA veya 401(k) her yıl yatırabileceğiniz tutarı sınırlar ve son tarih çoğu zaman yıl bittikten sonradır. Pryvanta'daki bir emeklilik planı zaten kaydettiğiniz işlemleri okur ve ne kadar yatırıldığını, ne kadar hak kaldığını gösterir. Bu tur, nasıl kuracağınızı gösterir."
           },
           "retirementCard": {
             "title": "Emeklilik Hesapları",
@@ -869,7 +869,7 @@
           },
           "kinds": {
             "title": "Katkı türleri",
-            "body": "Monize'a hangi işlemlerin katkı olduğunu söyleyin: bir kategori, bir alıcı, plana gelen transferler veya bunların karışımı. Örneğin işvereninizin katkılarını kendi katkılarınızdan ayırmak için ikinci bir tür ekleyin. **Vergi Uygulaması**, türü **Vergi Özeti**'ndeki bir satıra yerleştirir."
+            "body": "Pryvanta'ya hangi işlemlerin katkı olduğunu söyleyin: bir kategori, bir alıcı, plana gelen transferler veya bunların karışımı. Örneğin işvereninizin katkılarını kendi katkılarınızdan ayırmak için ikinci bir tür ekleyin. **Vergi Uygulaması**, türü **Vergi Özeti**'ndeki bir satıra yerleştirir."
           },
           "closePlan": {
             "title": "Kaydet veya iptal et",
@@ -894,7 +894,7 @@
         "steps": {
           "welcome": {
             "title": "Paketlerinizi takip edin",
-            "body": "Monize, satın aldığınız şeylerin nerede olduğunu gösterebilir. **E-posta Makbuzları** posta kutunuza gelen \"siparişiniz kargoya verildi\" veya \"teslim edildi\" gibi kargo e-postalarını okur, her birini ait olduğu satın alımla eşleştirir ve paketi kapınıza kadar takip eder. Bir teslimat asla para taşımaz ve işlemi değiştirmez. Bu tur her şeyin nerede olduğunu gösterir."
+            "body": "Pryvanta, satın aldığınız şeylerin nerede olduğunu gösterebilir. **E-posta Makbuzları** posta kutunuza gelen \"siparişiniz kargoya verildi\" veya \"teslim edildi\" gibi kargo e-postalarını okur, her birini ait olduğu satın alımla eşleştirir ve paketi kapınıza kadar takip eder. Bir teslimat asla para taşımaz ve işlemi değiştirmez. Bu tur her şeyin nerede olduğunu gösterir."
           },
           "dashboardWidget": {
             "title": "Panoda teslimatlar",
@@ -902,12 +902,12 @@
           },
           "tab": {
             "title": "Teslimatlar sekmesi",
-            "body": "Takip edilen her paket **Araçlar**, **E-posta Makbuzları** altındaki **Teslimatlar** sekmesindedir. Monize bir e-postanın satın alımını zaten bildiği bir takip numarasıyla, işleme bağlı makbuzla, işlemin **Ref #** alanındaki sipariş numarasıyla veya alacaklıda kayıtlı mağaza web sitesiyle bulur."
+            "body": "Takip edilen her paket **Araçlar**, **E-posta Makbuzları** altındaki **Teslimatlar** sekmesindedir. Pryvanta bir e-postanın satın alımını zaten bildiği bir takip numarasıyla, işleme bağlı makbuzla, işlemin **Ref #** alanındaki sipariş numarasıyla veya alacaklıda kayıtlı mağaza web sitesiyle bulur."
           },
           "summary": {
             "title": "Paketleriniz nerede",
             "body": "Kutucuklar kargoya verilmeyi bekleyen, yolda olan, dağıtımda olan ve son 30 günde teslim edilen paketleri sayar. **İlgi gerektiriyor**, yakın zamanda güncellenmeyen paketleri ve hiçbir şeyle eşleşmeyen e-postaları toplar. Altlarında bir halka grafik yoldaki paketleri duruma göre gösterir, bir grafik de teslim edilen paketlerinizin her durumda ne kadar kaldığını gösterir.",
-            "fallbackBody": "Henüz hiçbir şey takip edilmiyor. Monize bir kargo e-postasını bir satın alımla eşleştirdiğinde, buradaki kutucuklar kargoya verilmeyi bekleyen, yolda olan, dağıtımda olan ve yakın zamanda teslim edilen paketlerinizi sayar; **İlgi gerektiriyor** da yakın zamanda güncellenmeyenleri ve hiçbir şeyle eşleşmeyen e-postaları sayar. Altlarında bir halka grafik yoldaki paketleri duruma göre gösterir, bir grafik de her durumun ne kadar sürdüğünü gösterir."
+            "fallbackBody": "Henüz hiçbir şey takip edilmiyor. Pryvanta bir kargo e-postasını bir satın alımla eşleştirdiğinde, buradaki kutucuklar kargoya verilmeyi bekleyen, yolda olan, dağıtımda olan ve yakın zamanda teslim edilen paketlerinizi sayar; **İlgi gerektiriyor** da yakın zamanda güncellenmeyenleri ve hiçbir şeyle eşleşmeyen e-postaları sayar. Altlarında bir halka grafik yoldaki paketleri duruma göre gösterir, bir grafik de her durumun ne kadar sürdüğünü gösterir."
           },
           "packages": {
             "title": "Paketleriniz",
@@ -915,7 +915,7 @@
           },
           "unmatched": {
             "title": "Eşleşmeyen e-postalar",
-            "body": "Monize’nin bir durum okuduğu ama hiçbir satın alımla eşleştiremediği teslimat e-postası burada bekler. Ait olduğu satın alımı seçip **Bağla**’ya tıklayın ya da e-posta sizinle ilgili değilse **Yoksay**’a tıklayın."
+            "body": "Pryvanta’nın bir durum okuduğu ama hiçbir satın alımla eşleştiremediği teslimat e-postası burada bekler. Ait olduğu satın alımı seçip **Bağla**’ya tıklayın ya da e-posta sizinle ilgili değilse **Yoksay**’a tıklayın."
           },
           "newTransaction": {
             "title": "Anahtar sipariş numarası",
@@ -923,7 +923,7 @@
           },
           "referenceNumber": {
             "title": "Referans Numarası",
-            "body": "Mağazanın sipariş numarasını **Referans Numarası** (**Ref #**) alanına yazın. Bir kargo e-postası bu numarayı andığında Monize paketi bu satın alıma bağlar. En az dört karakter olmalıdır. Makbuz okuyucu yapabildiğinde alanı doldurur ve etiketin yanındaki **?** her zaman açıklar."
+            "body": "Mağazanın sipariş numarasını **Referans Numarası** (**Ref #**) alanına yazın. Bir kargo e-postası bu numarayı andığında Pryvanta paketi bu satın alıma bağlar. En az dört karakter olmalıdır. Makbuz okuyucu yapabildiğinde alanı doldurur ve etiketin yanındaki **?** her zaman açıklar."
           },
           "closeForm": {
             "title": "Formu kapatın",
@@ -931,7 +931,7 @@
           },
           "done": {
             "title": "Hazırsınız",
-            "body": "Henüz yapmadıysanız posta kutunuzu **E-posta Makbuzları** altında bağlayın ve sipariş numaralarını **Ref #** alanında tutun. Kargo e-postaları geldikçe gerisini Monize halleder. Kılavuz, eşleştirmenin nasıl çalıştığını, birden çok paketli siparişleri ve daha fazlasını anlatır."
+            "body": "Henüz yapmadıysanız posta kutunuzu **E-posta Makbuzları** altında bağlayın ve sipariş numaralarını **Ref #** alanında tutun. Kargo e-postaları geldikçe gerisini Pryvanta halleder. Kılavuz, eşleştirmenin nasıl çalıştığını, birden çok paketli siparişleri ve daha fazlasını anlatır."
           }
         }
       }
@@ -943,11 +943,11 @@
       "steps": {
         "welcome": {
           "title": "Makbuzlar neden e-postadan okunur",
-          "body": "Banka işlemi ne kadar ve ne zaman ödediğinizi gösterir. Ne satın aldığınızı göstermez. Bunu sipariş onayı e-postası gösterir. Monize bu e-postaları okur, her birinin ödediği işlemi bulur ve bir açıklama, bir alıcı ve her satır için bir kategori içeren kalem kalem bir bölünme önerir. Her öneriyi, bir işlemi değiştirmeden önce siz onaylarsınız."
+          "body": "Banka işlemi ne kadar ve ne zaman ödediğinizi gösterir. Ne satın aldığınızı göstermez. Bunu sipariş onayı e-postası gösterir. Pryvanta bu e-postaları okur, her birinin ödediği işlemi bulur ve bir açıklama, bir alıcı ve her satır için bir kategori içeren kalem kalem bir bölünme önerir. Her öneriyi, bir işlemi değiştirmeden önce siz onaylarsınız."
         },
         "aiRequired": {
           "title": "Pratikte bir yapay zekâ sağlayıcısı gerekir",
-          "body": "Monize bir e-postayı **profil** ile okur: tek bir gönderen alan adı, örneğin bir mağaza için bir desen kümesi. Profili elle yazabilirsiniz, ancak her desen o mağazanın e-postalarındaki satırlarla birebir eşleşmelidir, bu yüzden pratikte onu bir yapay zekâ yazar. Yapay zekâ profili birkaç örnek e-postadan yalnızca bir kez yazar. Siz onayladıktan sonra profil, o mağazadan gelen her yeni e-postayı yapay zekâ olmadan okur."
+          "body": "Pryvanta bir e-postayı **profil** ile okur: tek bir gönderen alan adı, örneğin bir mağaza için bir desen kümesi. Profili elle yazabilirsiniz, ancak her desen o mağazanın e-postalarındaki satırlarla birebir eşleşmelidir, bu yüzden pratikte onu bir yapay zekâ yazar. Yapay zekâ profili birkaç örnek e-postadan yalnızca bir kez yazar. Siz onayladıktan sonra profil, o mağazadan gelen her yeni e-postayı yapay zekâ olmadan okur."
         },
         "aiProviders": {
           "title": "Önce bir yapay zekâ sağlayıcısı ayarlayın",
@@ -955,7 +955,7 @@
         },
         "tabs": {
           "title": "Kullanım sırasına göre dört sekme",
-          "body": "**Genel bakış** Monize'nin neleri okuduğunu gösterir. **Posta kutusu** sekmesinde yalnızca sipariş onayları içeren bir posta kutusu bağlayın. Monize onu yalnızca okur: hiçbir iletiyi taşımaz, işaretlemez veya silmez. **Profiller** her mağaza için bir profil içerir. **E-postalar** her e-postayı ve durumunu listeler."
+          "body": "**Genel bakış** Pryvanta'nın neleri okuduğunu gösterir. **Posta kutusu** sekmesinde yalnızca sipariş onayları içeren bir posta kutusu bağlayın. Pryvanta onu yalnızca okur: hiçbir iletiyi taşımaz, işaretlemez veya silmez. **Profiller** her mağaza için bir profil içerir. **E-postalar** her e-postayı ve durumunu listeler."
         },
         "uncovered": {
           "title": "Profili olmayan mağazalar",
@@ -964,8 +964,8 @@
         },
         "profiles": {
           "title": "Profilleriniz",
-          "body": "Her satır, onaylı veya taslak bir profildir. **Yeni profili elle oluştur** elle yazılan bir profilin düzenleyicisini açar. Yapay zekânın taslağındaki küçük bir ayrıntıyı düzeltmek için kullanın. Bir profili onayladığınızda Monize, alan adındaki e-postaları hemen okur.",
-          "fallbackBody": "Henüz profiliniz yok. Kabul ettiğiniz her profil burada bir satır olarak görünür, örneğin **Shop Example**, alan adı **shop.example**, durum **Onaylandı**. **Yeni profili elle oluştur** elle yazılan bir profilin düzenleyicisini açar. Yalnızca yapay zekânın taslağındaki küçük bir ayrıntıyı düzeltmek için kullanın. Bir profili onayladığınızda Monize, alan adındaki e-postaları hemen okur."
+          "body": "Her satır, onaylı veya taslak bir profildir. **Yeni profili elle oluştur** elle yazılan bir profilin düzenleyicisini açar. Yapay zekânın taslağındaki küçük bir ayrıntıyı düzeltmek için kullanın. Bir profili onayladığınızda Pryvanta, alan adındaki e-postaları hemen okur.",
+          "fallbackBody": "Henüz profiliniz yok. Kabul ettiğiniz her profil burada bir satır olarak görünür, örneğin **Shop Example**, alan adı **shop.example**, durum **Onaylandı**. **Yeni profili elle oluştur** elle yazılan bir profilin düzenleyicisini açar. Yalnızca yapay zekânın taslağındaki küçük bir ayrıntıyı düzeltmek için kullanın. Bir profili onayladığınızda Pryvanta, alan adındaki e-postaları hemen okur."
         },
         "reviews": {
           "title": "Önerileri onaylayın",
@@ -980,7 +980,7 @@
       "steps": {
         "welcome": {
           "title": "Sildiklerinizin kaydı",
-          "body": "Monize sildiğiniz her işlemin kaydını tutar. Kayıt salt okunurdur. Neyin silindiğini, ne zaman, kimin ve nasıl sildiğini gösterir."
+          "body": "Pryvanta sildiğiniz her işlemin kaydını tutar. Kayıt salt okunurdur. Neyin silindiğini, ne zaman, kimin ve nasıl sildiğini gösterir."
         },
         "link": {
           "title": "Kaydı açın",
@@ -1035,7 +1035,7 @@
         },
         "done": {
           "title": "Her yerden Hızlı Ekle",
-          "body": "Komut paletine tutar içeren bir satır yazıp **Hızlı Ekle**'yi de seçebilirsiniz. Monize İşlemler sayfasını açar ve Hızlı Ekle satırınızı okur."
+          "body": "Komut paletine tutar içeren bir satır yazıp **Hızlı Ekle**'yi de seçebilirsiniz. Pryvanta İşlemler sayfasını açar ve Hızlı Ekle satırınızı okur."
         }
       }
     }

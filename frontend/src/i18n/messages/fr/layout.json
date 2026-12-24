@@ -27,8 +27,8 @@
     "dismissAriaLabel": "Fermer l'avertissement HTTPS"
   },
   "updateBanner": {
-    "availableWithVersion": "Monize v{version} est disponible",
-    "availableGeneric": "Une nouvelle version de Monize est disponible",
+    "availableWithVersion": "Pryvanta v{version} est disponible",
+    "availableGeneric": "Une nouvelle version de Pryvanta est disponible",
     "runningVersion": "(version v{version} en cours)",
     "releaseNotes": "Notes de version",
     "dismiss": "Fermer",
@@ -167,25 +167,25 @@
     "collapsedTitleWithContext": "{title} – {context}"
   },
   "bootSplash": {
-    "loading": "Chargement de Monize",
+    "loading": "Chargement de Pryvanta",
     "slowMessage": "Cela prend plus de temps que prévu. Vérifiez votre connexion.",
     "reload": "Recharger l'application"
   },
   "offlineFallback": {
     "title": "Connexion impossible",
-    "message": "Monize n'a pas pu joindre le serveur. Vérifiez votre connexion et réessayez.",
+    "message": "Pryvanta n'a pas pu joindre le serveur. Vérifiez votre connexion et réessayez.",
     "retry": "Réessayer"
   },
   "pushBanner": {
     "enableTitle": "Activer les notifications ?",
-    "enableBody": "Monize peut vous rappeler vos factures et vos limites de budget sur cet appareil, même quand l'application est fermée. Votre navigateur vous demandera l'autorisation.",
+    "enableBody": "Pryvanta peut vous rappeler vos factures et vos limites de budget sur cet appareil, même quand l'application est fermée. Votre navigateur vous demandera l'autorisation.",
     "enableButton": "Activer",
     "enabling": "Activation…",
-    "installIosTitle": "Ajoutez d'abord Monize à l'écran d'accueil.",
-    "installIosBody": "Sur iPhone et iPad, les notifications ne fonctionnent que depuis l'application installée. Touchez Partager, puis Sur l'écran d'accueil, et ouvrez Monize depuis là.",
-    "blockedTitle": "Les notifications sont bloquées pour Monize.",
-    "blockedBody": "Autorisez-les dans les paramètres de site de votre navigateur pour cette page. Monize ne peut pas redemander de lui-même.",
-    "blockedIosBody": "Ouvrez Réglages iOS, puis Notifications, puis Monize, et autorisez-les là. Si Monize n'y figure pas, retirez-le de l'écran d'accueil et ajoutez-le à nouveau.",
+    "installIosTitle": "Ajoutez d'abord Pryvanta à l'écran d'accueil.",
+    "installIosBody": "Sur iPhone et iPad, les notifications ne fonctionnent que depuis l'application installée. Touchez Partager, puis Sur l'écran d'accueil, et ouvrez Pryvanta depuis là.",
+    "blockedTitle": "Les notifications sont bloquées pour Pryvanta.",
+    "blockedBody": "Autorisez-les dans les paramètres de site de votre navigateur pour cette page. Pryvanta ne peut pas redemander de lui-même.",
+    "blockedIosBody": "Ouvrez Réglages iOS, puis Notifications, puis Pryvanta, et autorisez-les là. Si Pryvanta n'y figure pas, retirez-le de l'écran d'accueil et ajoutez-le à nouveau.",
     "dismiss": "Pas maintenant"
   }
 }

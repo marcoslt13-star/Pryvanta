@@ -1,7 +1,7 @@
 {
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {将导入的银行付款与此房贷匹配} other {将导入的银行付款与此贷款匹配}}",
-    "toggleHelp": "当导入的银行交易与收款人模式匹配时，Monize 会用它结清计划付款，并将其拆分为本金和利息，而不是记录单独的账单交易。",
+    "toggleHelp": "当导入的银行交易与收款人模式匹配时，Pryvanta 会用它结清计划付款，并将其拆分为本金和利息，而不是记录单独的账单交易。",
     "payeePattern": "收款人模式",
     "payeePatternPlaceholder": "例如 *我的银行*",
     "descriptionPattern": "描述模式（可选）",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "在<link>贷款详情</link>中记录利率变更。",
     "termLength": "固定利率期限",
-    "termLengthHelp": "利率或合同期限的持续时间，例如 5 年固定利率。Monize 可以在到期前提醒您。年和月均填 0 表示无固定期限。",
+    "termLengthHelp": "利率或合同期限的持续时间，例如 5 年固定利率。Pryvanta 可以在到期前提醒您。年和月均填 0 表示无固定期限。",
     "amortizationPeriod": "摊销期",
     "years": "年",
     "months": "月",
@@ -411,7 +411,7 @@
     "detect": {
       "toggle": "不确定？输入几期还款",
       "title": "查找您的抵押贷款类型",
-      "intro": "从对账单中复制连续两到三期还款，从最早的一期开始。余额为可选项：有了余额和利率，Monize 就能判断利息是否每年复利两次。",
+      "intro": "从对账单中复制连续两到三期还款，从最早的一期开始。余额为可选项：有了余额和利率，Pryvanta 就能判断利息是否每年复利两次。",
       "installment": "第 {number} 期",
       "principal": "本金",
       "interest": "利息",

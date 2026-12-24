@@ -17,7 +17,7 @@
     "showNextLogin": "Mostrar en el próximo inicio de sesión",
     "close": "Cerrar",
     "unavailable": "Las notas de esta versión no están disponibles.",
-    "englishOnly": "Las notas de esta versión solo están en inglés. Monize, incluidas las visitas guiadas, sigue tu configuración de idioma."
+    "englishOnly": "Las notas de esta versión solo están en inglés. Pryvanta, incluidas las visitas guiadas, sigue tu configuración de idioma."
   },
   "transferPayee": "{direction, select, to {Transferencia a {name}} other {Transferencia desde {name}}}",
   "transferBadge": "Transferencia",
@@ -296,7 +296,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(incluye importes estimados)",
-    "explanation": "Incluye importes estimados: {count, plural, one {# importe de esta cifra es una estimación} other {# importes de esta cifra son estimaciones}} que Monize hizo al tipo de cambio histórico para el otro lado de una transferencia entre divisas. Cada uno sigue siendo una estimación hasta que se importe el archivo propio de esa cuenta o se confirme el importe. Busca is:provisional en las transacciones para verlos."
+    "explanation": "Incluye importes estimados: {count, plural, one {# importe de esta cifra es una estimación} other {# importes de esta cifra son estimaciones}} que Pryvanta hizo al tipo de cambio histórico para el otro lado de una transferencia entre divisas. Cada uno sigue siendo una estimación hasta que se importe el archivo propio de esa cuenta o se confirme el importe. Busca is:provisional en las transacciones para verlos."
   },
   "unknownAmount": {
     "marker": "—",

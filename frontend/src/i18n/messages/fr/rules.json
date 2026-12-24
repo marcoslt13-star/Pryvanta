@@ -263,7 +263,7 @@
       "splitGuideName2": "interets",
       "loanGuide": "Utilisez ceci pour un prélèvement bancaire qui paie une échéance de prêt hypothécaire ou de prêt comme un seul montant. Dans « Si », faites correspondre le prélèvement par son compte, le texte du bénéficiaire ou la description. La transaction devient un fractionnement : le capital est viré vers le compte du prêt et les intérêts vont dans la catégorie d'intérêts, tous deux calculés pour l'échéance qu'il paie. Conseil : désactivez l'enregistrement automatique du paiement programmé du prêt pour que l'échéance ne soit pas payée deux fois, et utilisez le panneau Test avant d'enregistrer.",
       "loan": {
-        "help": "Le prélèvement correspondant paie la prochaine échéance du prêt due près de sa date. Monize calcule le capital et les intérêts de cette échéance ; vous ne saisissez jamais de montant.",
+        "help": "Le prélèvement correspondant paie la prochaine échéance du prêt due près de sa date. Pryvanta calcule le capital et les intérêts de cette échéance ; vous ne saisissez jamais de montant.",
         "account": "Compte du prêt",
         "accountPlaceholder": "Sélectionnez un prêt hypothécaire ou un prêt...",
         "noLoans": "Vous n'avez aucun compte de prêt hypothécaire ou de prêt ouvert à régler.",

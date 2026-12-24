@@ -2,7 +2,7 @@
   "language": {
     "label": "Dil",
     "browserOption": "Tarayıcı yerel ayarını kullan (otomatik algılama: {locale})",
-    "helpText": "Monize arayüzünde kullanılan dili seçin. Sayı ve tarih biçimlendirmesi aşağıda ayrıca kontrol edilir.",
+    "helpText": "Pryvanta arayüzünde kullanılan dili seçin. Sayı ve tarih biçimlendirmesi aşağıda ayrıca kontrol edilir.",
     "saved": "Dil güncellendi",
     "saveFailed": "Dil kaydedilemedi"
   },
@@ -145,7 +145,7 @@
     "preferredExchangesHelp": "Öncelik sırasına göre en fazla 3 borsa seçin. Menkul kıymet ararken bunlar tercih edilecektir.",
     "exchangePriorityPlaceholder": "Öncelik {n}",
     "defaultQuoteProviderLabel": "Varsayılan Hisse Fiyat Teklifi Sağlayıcısı",
-    "defaultQuoteProviderHelp": "Menkul kıymetin sağlayıcı geçersiz kılması olmadığında kullanılır. Seçilen sağlayıcı başarısız olursa Monize otomatik olarak diğerini dener.",
+    "defaultQuoteProviderHelp": "Menkul kıymetin sağlayıcı geçersiz kılması olmadığında kullanılır. Seçilen sağlayıcı başarısız olursa Pryvanta otomatik olarak diğerini dener.",
     "msnNoIntradayNote": "Not: MSN Money gün içi fiyat teklifi verileri sağlamamaktadır; bu nedenle MSN tarafından takip edilen varlıklar için Zaman İçinde Portföy Değeri grafiğindeki 1G / 1H / 1A aralıkları kullanılamaz.",
     "msnNotConfigured": "Varsayılan fiyat teklifi sağlayıcısı olarak MSN seçildi, ancak sunucuda MSN_API_KEY yapılandırılmamış. Bir yönetici ortam değişkenini ayarlayıp arka ucu yeniden başlatana kadar MSN fiyat teklifleri başarısız olacak.",
     "dateFormatLabel": "Tarih Biçimi",
@@ -158,11 +158,11 @@
     "taxYearStartDayLabel": "Vergi yılı başlangıç günü",
     "taxYearStartHelp": "Vergi Özeti raporu, bu tarihten itibaren bir vergi yılını kapsar. Takvim yılı için 1 Ocak'ı koruyun; Birleşik Krallık vergi yılı 6 Nisan'da başlar.",
     "showCreatedAtLabel": "İşlem formlarında Oluşturma Tarihini Göster",
-    "showCreatedAtTooltip": "İşlem formlarında bir işlemin ilk oluşturulduğu tarih ve saati görüntüler. Bu, işlem tarihinden ayrıdır ve bir kaydın Monize'ye gerçekte ne zaman eklendiğini anlamanıza yardımcı olabilir.",
+    "showCreatedAtTooltip": "İşlem formlarında bir işlemin ilk oluşturulduğu tarih ve saati görüntüler. Bu, işlem tarihinden ayrıdır ve bir kaydın Pryvanta'ya gerçekte ne zaman eklendiğini anlamanıza yardımcı olabilir.",
     "showWhatsNewLabel": "Yükseltmeden sonra Yenilikler'i göster",
-    "showWhatsNewTooltip": "Monize yeni bir sürüme güncellendikten sonra ilk oturum açtığınızda sürüm notlarının bir özetini gösterir. Bu sayfanın altındaki veya oturum açma ekranındaki sürüm numarasına tıklayarak istediğiniz zaman yeniden açabilirsiniz.",
+    "showWhatsNewTooltip": "Pryvanta yeni bir sürüme güncellendikten sonra ilk oturum açtığınızda sürüm notlarının bir özetini gösterir. Bu sayfanın altındaki veya oturum açma ekranındaki sürüm numarasına tıklayarak istediğiniz zaman yeniden açabilirsiniz.",
     "lockReconciledLabel": "Mutabık kılınan işlemleri kilitle",
-    "lockReconciledTooltip": "Bu kapalıyken Monize, mutabık kılınmış bir işlemin tarihini veya tutarını değiştirecek bir düzenlemeden önce sizi uyarır ve ardından izin verir. Açıkken mutabık kılınmış işlemler hiç düzenlenemez, silinemez ve mutabakatları geri alınamaz. Bir düzeltme yapmak için tekrar kapatın.",
+    "lockReconciledTooltip": "Bu kapalıyken Pryvanta, mutabık kılınmış bir işlemin tarihini veya tutarını değiştirecek bir düzenlemeden önce sizi uyarır ve ardından izin verir. Açıkken mutabık kılınmış işlemler hiç düzenlenemez, silinemez ve mutabakatları geri alınamaz. Bir düzeltme yapmak için tekrar kapatın.",
     "investmentDescriptionAsCashPayeeLabel": "Yatırım açıklamasını nakit satırının alıcısı olarak göster",
     "investmentDescriptionAsCashPayeeTooltip": "Açıkken, bir yatırım işleminin bağlı nakit satırı işlemin açıklamasını alıcı olarak gösterir (örneğin menkul kıymetin adı) ve \"Dividend: ABC 10.00\" gibi oluşturulan metin nakit satırının açıklamasına taşınır. Açıklaması olmayan işlemler oluşturulan alıcıyı korur. Bu, seçeneği açtıktan sonra kaydettiğiniz işlemler için geçerlidir; mevcut nakit satırları değiştirilmez.",
     "timeFormatLabel": "Saat Biçimi",
@@ -216,7 +216,7 @@
     "uiStyleOptions": {
       "standard": {
         "name": "Standart",
-        "description": "Tanıdık Monize görünümü."
+        "description": "Tanıdık Pryvanta görünümü."
       },
       "folio": {
         "name": "Folyo",
@@ -336,13 +336,13 @@
       "collapsedDevicesUnavailable": "Cihaz listesi kullanılamıyor",
       "diagnostics": {
         "summary": "Bildirim tanılaması",
-        "intro": "Bu tarayıcının ve cihazın bildirimler hakkında Monize'a bildirdikleri. Bir ayarı değiştirdikten sonra yenileyin, ardından tam raporu göndermek için Kopyala'yı kullanın.",
+        "intro": "Bu tarayıcının ve cihazın bildirimler hakkında Pryvanta'ya bildirdikleri. Bir ayarı değiştirdikten sonra yenileyin, ardından tam raporu göndermek için Kopyala'yı kullanın.",
         "refresh": "Yenile",
         "copy": "Raporu kopyala",
         "copied": "Tanılama panoya kopyalandı"
       },
-      "description": "Bu cihazı kaydedin, böylece uygulama kapalıyken de Monize ona ulaşabilir. Şimdilik bu yolla yalnızca test bildirimi teslim ediliyor; diğer her şey yine zil simgesine geliyor.",
-      "androidNotify": "Android'de izin vermeniz yetmez: sistem bildirimleri yine de gizleyebilir. Ana ekrandaki Monize simgesini basılı tutun, Uygulama bilgileri'ne, ardından Bildirimler'e dokunun ve açık olduklarından emin olun.",
+      "description": "Bu cihazı kaydedin, böylece uygulama kapalıyken de Pryvanta ona ulaşabilir. Şimdilik bu yolla yalnızca test bildirimi teslim ediliyor; diğer her şey yine zil simgesine geliyor.",
+      "androidNotify": "Android'de izin vermeniz yetmez: sistem bildirimleri yine de gizleyebilir. Ana ekrandaki Pryvanta simgesini basılı tutun, Uygulama bilgileri'ne, ardından Bildirimler'e dokunun ve açık olduklarından emin olun.",
       "permissionHint": "Bunu açtığınızda tarayıcınız bildirim gösterme izni ister. İzin verilene kadar hiçbir şey gönderilmez.",
       "enableButton": "Bu cihazda etkinleştir",
       "enablingButton": "Etkinleştiriliyor...",
@@ -359,22 +359,22 @@
       "unnamedDevice": "Adsız cihaz",
       "noLiveDevices": "Henüz kayıtlı cihaz yok. Test göndermek için bu cihazda anlık bildirimleri açın.",
       "noDeliverableDevices": "Tüm cihazlarda oturum kapatıldı, bu yüzden test bildirimi gönderilecek bir yer yok. Bir cihazda yeniden oturum açtığınızda anlık bildirimler orada devam eder.",
-      "notConfigured": "Bu Monize örneğinde tarayıcı anlık bildirimi kullanılamıyor. Bir yönetici Admin bölümünden etkinleştirebilir.",
-      "disabledByAdmin": "Bir yönetici bu Monize örneği için tarayıcı anlık bildirimini kapattı.",
-      "keyUnreadable": "Monize bu örneğin anlık bildirim anahtar çiftini okuyamıyor; bu yüzden hiçbir şey teslim edilmiyor. Bir yönetici Admin bölümünde anahtar çiftini değiştirerek kurtarabilir.",
-      "serverKeyMissing": "Bu Monize örneğinde push anahtar çiftini açmak için gereken şifreleme anahtarı yok, bu yüzden hiçbir şey iletilemiyor. Bir yöneticinin bunu dağıtımda ayarlayıp yeniden başlatması gerekiyor.",
-      "statusUnavailable": "Monize, tarayıcı anlık bildiriminin kullanılabilir olup olmadığını kontrol edemedi. Yeniden denemek için sayfayı yenileyin.",
-      "devicesUnavailable": "Monize kayıtlı cihazlarınızı yükleyemedi. Bu sayfadaki diğer her şey çalışıyor; yeniden denemek için sayfayı yenileyin.",
+      "notConfigured": "Bu Pryvanta örneğinde tarayıcı anlık bildirimi kullanılamıyor. Bir yönetici Admin bölümünden etkinleştirebilir.",
+      "disabledByAdmin": "Bir yönetici bu Pryvanta örneği için tarayıcı anlık bildirimini kapattı.",
+      "keyUnreadable": "Pryvanta bu örneğin anlık bildirim anahtar çiftini okuyamıyor; bu yüzden hiçbir şey teslim edilmiyor. Bir yönetici Admin bölümünde anahtar çiftini değiştirerek kurtarabilir.",
+      "serverKeyMissing": "Bu Pryvanta örneğinde push anahtar çiftini açmak için gereken şifreleme anahtarı yok, bu yüzden hiçbir şey iletilemiyor. Bir yöneticinin bunu dağıtımda ayarlayıp yeniden başlatması gerekiyor.",
+      "statusUnavailable": "Pryvanta, tarayıcı anlık bildiriminin kullanılabilir olup olmadığını kontrol edemedi. Yeniden denemek için sayfayı yenileyin.",
+      "devicesUnavailable": "Pryvanta kayıtlı cihazlarınızı yükleyemedi. Bu sayfadaki diğer her şey çalışıyor; yeniden denemek için sayfayı yenileyin.",
       "unsupported": {
         "unsupported": "Bu tarayıcı anlık bildirim alamaz.",
-        "denied": "Bu tarayıcıda Monize bildirimleri engellenmiş. Tarayıcının site ayarlarından izin verin ve bu sayfayı yenileyin.",
-        "ios-browser": "iPhone ve iPad'de anlık bildirimler yalnızca Monize Ana Ekrana eklendikten sonra çalışır. Paylaş, ardından Ana Ekrana Ekle'yi kullanın ve Monize'ı oradan açın.",
+        "denied": "Bu tarayıcıda Pryvanta bildirimleri engellenmiş. Tarayıcının site ayarlarından izin verin ve bu sayfayı yenileyin.",
+        "ios-browser": "iPhone ve iPad'de anlık bildirimler yalnızca Pryvanta Ana Ekrana eklendikten sonra çalışır. Paylaş, ardından Ana Ekrana Ekle'yi kullanın ve Pryvanta'yı oradan açın.",
         "shell": {
-          "electron": "Bildirimler Monize masaüstü penceresinde kullanılamaz. Monize'ı tepsi menüsünden (\"Open in browser\") tarayıcıda açın; anlık bildirimler orada çalışmaya devam eder.",
-          "capacitor": "Anlık bildirimler Monize Android uygulamasında henüz kullanılamıyor. Bunları almak için Monize'ı tarayıcıda açın."
+          "electron": "Bildirimler Pryvanta masaüstü penceresinde kullanılamaz. Pryvanta'yı tepsi menüsünden (\"Open in browser\") tarayıcıda açın; anlık bildirimler orada çalışmaya devam eder.",
+          "capacitor": "Anlık bildirimler Pryvanta Android uygulamasında henüz kullanılamıyor. Bunları almak için Pryvanta'yı tarayıcıda açın."
         }
       },
-      "native": "Monize masaüstü uygulaması, çalıştığı sürece, penceresi tepsiye kapatılmış olsa bile bildirimlerinizi bu bilgisayarda gösterir; bu nedenle burada etkinleştirilecek bir şey yoktur. Nasıl görüneceklerine Windows bildirim ayarları karar verir.",
+      "native": "Pryvanta masaüstü uygulaması, çalıştığı sürece, penceresi tepsiye kapatılmış olsa bile bildirimlerinizi bu bilgisayarda gösterir; bu nedenle burada etkinleştirilecek bir şey yoktur. Nasıl görüneceklerine Windows bildirim ayarları karar verir.",
       "disabledReason": {
         "GONE": "Artık erişilebilir değil. O tarayıcıda anlık bildirimleri yeniden açın.",
         "KEY_ROTATED": "Bu örnek anlık bildirim anahtar çiftini değiştirdiğinde devre dışı bırakıldı. O tarayıcıda anlık bildirimleri yeniden açın.",
@@ -383,10 +383,10 @@
       "toasts": {
         "enabled": "Bu cihazda anlık bildirimler etkinleştirildi",
         "enableFailed": "Anlık bildirimler etkinleştirilemedi",
-        "permissionDenied": "Bu tarayıcı Monize bildirimlerini engelliyor. Site ayarlarından izin verip yeniden deneyin.",
-        "permissionDeniedIos": "Monize için bildirimler engellenmiş. İzin vermek için iOS Ayarlar'ı, sonra Bildirimler'i, sonra Monize'yi açın.",
+        "permissionDenied": "Bu tarayıcı Pryvanta bildirimlerini engelliyor. Site ayarlarından izin verip yeniden deneyin.",
+        "permissionDeniedIos": "Pryvanta için bildirimler engellenmiş. İzin vermek için iOS Ayarlar'ı, sonra Bildirimler'i, sonra Pryvanta'yı açın.",
         "permissionDismissed": "Bildirimler etkinleştirilmedi. Tarayıcı sorduğunda İzin Ver'i seçin.",
-        "permissionNoPrompt": "Bildirimler açılmadı ve hiçbir istek görünmedi. iOS Ayarlar'ı açın, sonra Bildirimler, sonra Monize, ve orada izin verin. Monize listede yoksa ana ekrandan kaldırın, yeniden ekleyin (Paylaş, sonra Ana Ekrana Ekle) ve bir daha deneyin.",
+        "permissionNoPrompt": "Bildirimler açılmadı ve hiçbir istek görünmedi. iOS Ayarlar'ı açın, sonra Bildirimler, sonra Pryvanta, ve orada izin verin. Pryvanta listede yoksa ana ekrandan kaldırın, yeniden ekleyin (Paylaş, sonra Ana Ekrana Ekle) ve bir daha deneyin.",
         "removed": "Cihaz kaldırıldı",
         "removeFailed": "Cihaz kaldırılamadı",
         "testSent": "{count, plural, one {Test bildirimi 1 cihaza gönderildi} other {Test bildirimi # cihaza gönderildi}}",
@@ -422,7 +422,7 @@
     },
     "preferences": {
       "heading": "Beni nasıl bilgilendirelim",
-      "description": "Monize'ın e-posta veya push ile hangi türleri, ne sıklıkta göndereceğini seçin.",
+      "description": "Pryvanta'nın e-posta veya push ile hangi türleri, ne sıklıkta göndereceğini seçin.",
       "categoryHeader": "Bildirim",
       "channels": {
         "emailReport": "E-posta (rapor)",
@@ -500,7 +500,7 @@
   "about": {
     "heading": "Hakkında",
     "description": "Bu örneğin hangi sürümü çalıştırdığı ve sürüm notlarını, lisansı ve güvenlik politikasını nerede bulacağınız.",
-    "appName": "Monize",
+    "appName": "Pryvanta",
     "tagline": "Kendi sunucunuzda barındırılan kişisel finans yönetimi.",
     "versionLabel": "Sürüm",
     "versionUnknown": "Bilinmiyor",
@@ -715,9 +715,9 @@
   },
   "connectedApps": {
     "heading": "Bağlı Uygulamalar",
-    "description": "Onay ekranından Monize hesabınıza girmesine izin verdiğiniz uygulamalar; örneğin MCP üzerinden bağlanan yapay zekâ asistanları. Bir uygulamanın adı kendi seçtiği addır, bu yüzden her satır uygulamanın yetkilendirmelerinin nereye gittiğiyle başlar. Tanımadığınız her uygulamayı iptal edin.",
+    "description": "Onay ekranından Pryvanta hesabınıza girmesine izin verdiğiniz uygulamalar; örneğin MCP üzerinden bağlanan yapay zekâ asistanları. Bir uygulamanın adı kendi seçtiği addır, bu yüzden her satır uygulamanın yetkilendirmelerinin nereye gittiğiyle başlar. Tanımadığınız her uygulamayı iptal edin.",
     "emptyTitle": "Bağlı uygulama yok",
-    "emptyDescription": "Monize'ın onay ekranında bir uygulamaya izin verdiğinizde burada görünür.",
+    "emptyDescription": "Pryvanta'nın onay ekranında bir uygulamaya izin verdiğinizde burada görünür.",
     "loadError": "Bağlı uygulamalar yüklenemedi, bu nedenle bu liste eksik olabilir.",
     "retryButton": "Tekrar dene",
     "callsItself": "Kendine “{name}” diyor",
@@ -736,7 +736,7 @@
     "revokeAriaLabel": "{name} uygulamasını iptal et",
     "revokeModal": {
       "title": "Bu uygulama iptal edilsin mi?",
-      "message": "“{name}” Monize hesabınıza erişimi hemen kaybeder. Tekrar kullanmak için uygulamadan yeniden bağlayın.",
+      "message": "“{name}” Pryvanta hesabınıza erişimi hemen kaybeder. Tekrar kullanmak için uygulamadan yeniden bağlayın.",
       "confirmLabel": "İptal Et",
       "revoking": "İptal ediliyor..."
     },
@@ -748,7 +748,7 @@
   },
   "autoBackup": {
     "heading": "Otomatik Yedekleme",
-    "description": "Tüm kurulum için tek bir zamanlama: sunucu her hesabın verisini aşağıdaki depolamaya yedekler. Monize Docker'da çalıştığı için yerel bir klasörün kapsayıcıya birim olarak bağlanması gerekir (ör. -v /host/backups:/data/backups).",
+    "description": "Tüm kurulum için tek bir zamanlama: sunucu her hesabın verisini aşağıdaki depolamaya yedekler. Pryvanta Docker'da çalıştığı için yerel bir klasörün kapsayıcıya birim olarak bağlanması gerekir (ör. -v /host/backups:/data/backups).",
     "adminManagedNote": "Bu ilkeyi yalnızca yöneticiler değiştirebilir ve ilke bu kurulumdaki her hesap için geçerlidir; her biri kendi klasörüne yedeklenir.",
     "demoDisabledNote": "Bu denetimler demo modunda salt okunurdur.",
     "loadingText": "Yükleniyor...",
@@ -1073,20 +1073,20 @@
     "sharedDataLabel": "Paylaşılan veri: {count}",
     "editAccessButton": "Erişimi düzenle",
     "resetPasswordButton": "Şifreyi sıfırla",
-    "resetPasswordDisabledTitle": "Bu kişi kendi şifresini yönetiyor (kendi Monize hesabı var veya başka bir yerde temsilci erişimi var).",
+    "resetPasswordDisabledTitle": "Bu kişi kendi şifresini yönetiyor (kendi Pryvanta hesabı var veya başka bir yerde temsilci erişimi var).",
     "removeButton": "Kaldır",
     "createModal": {
       "title": "Temsilci ekle",
       "description": "Başka bir kişiye hesaplarınıza kapsamlı erişim verin.",
       "emailLabel": "E-posta",
       "emailPlaceholder": "Temsilci e-postası",
-      "checkingEmail": "Bu e-posta mevcut Monize hesaplarıyla karşılaştırılıyor…",
+      "checkingEmail": "Bu e-posta mevcut Pryvanta hesaplarıyla karşılaştırılıyor…",
       "retryEmailCheck": "Yeniden denetle",
       "firstNameLabel": "Ad",
       "firstNamePlaceholder": "Ad (isteğe bağlı)",
       "lastNameLabel": "Soyad",
       "lastNamePlaceholder": "Soyad (isteğe bağlı)",
-      "existingAccountNotice": "Bu kişinin zaten bir Monize girişi var. Kendi kimlik bilgilerini koruyacak ve yalnızca ek paylaşılan erişim verilecek — şifre veya davet gerekmez.",
+      "existingAccountNotice": "Bu kişinin zaten bir Pryvanta girişi var. Kendi kimlik bilgilerini koruyacak ve yalnızca ek paylaşılan erişim verilecek — şifre veya davet gerekmez.",
       "sendInviteLabel": "Şifre ayarlamak yerine e-posta daveti gönder",
       "passwordLabel": "Şifre",
       "passwordPlaceholder": "Şifre belirle",
@@ -1094,7 +1094,7 @@
     },
     "revokeDialog": {
       "title": "Temsilciyi kaldır",
-      "message": "Bu temsilciyi kaldır? Hesabınıza erişimini kaybeder. Başka paylaşılan erişimi yoksa ve bu e-postayı kendi Monize hesabı olarak talep etmediyse, sahibi tarafından yönetilen girişi de kaldırılır.",
+      "message": "Bu temsilciyi kaldır? Hesabınıza erişimini kaybeder. Başka paylaşılan erişimi yoksa ve bu e-postayı kendi Pryvanta hesabı olarak talep etmediyse, sahibi tarafından yönetilen girişi de kaldırılır.",
       "removingButton": "Kaldırılıyor...",
       "removeButton": "Kaldır"
     },
@@ -1118,7 +1118,7 @@
       "revokeFailed": "Temsilci iptal edilemedi",
       "resetPasswordFailed": "Şifre sıfırlanamadı",
       "copyFailed": "Panoya kopyalanamadı",
-      "lookupFailed": "Bu e-posta mevcut Monize hesaplarıyla karşılaştırılamadı. Mevcut bir parolanın yanlışlıkla üzerine yazılmaması için, bu denetim başarılı olana kadar temsilci ekleme duraklatıldı."
+      "lookupFailed": "Bu e-posta mevcut Pryvanta hesaplarıyla karşılaştırılamadı. Mevcut bir parolanın yanlışlıkla üzerine yazılmaması için, bu denetim başarılı olana kadar temsilci ekleme duraklatıldı."
     },
     "jointLabel": "{count, plural, other {# ortak hesap}}"
   },
@@ -1168,7 +1168,7 @@
     "accounts": {
       "noAccounts": "Verilecek hesap yok.",
       "grantAll": "Tümüne ver",
-      "jointRequiresFullAccount": "Ortak hesaplar yalnızca kendi Monize hesabı olan kullanıcılarla paylaşılabilir",
+      "jointRequiresFullAccount": "Ortak hesaplar yalnızca kendi Pryvanta hesabı olan kullanıcılarla paylaşılabilir",
       "grantAllLabel": "Tüm {type} hesapları için {op}",
       "grantLabel": "{account} için {op} erişimi"
     },
@@ -1220,7 +1220,7 @@
     },
     "toursCard": {
       "title": "Rehberli Turlar",
-      "description": "Monize'in sunduğu tüm turlar ve hangilerini gördüğünüz. İstediğinizi başlatın ya da tekrar alın."
+      "description": "Pryvanta'nın sunduğu tüm turlar ve hangilerini gördüğünüz. İstediğinizi başlatın ya da tekrar alın."
     },
     "emergencyAccessCard": {
       "title": "Acil Durum Erişimi",
@@ -1285,7 +1285,7 @@
       "how": {
         "intro": "Etkinleştirildiğinde, yapay zeka sohbeti sunucu tarafı bir LLM çağırmaz. Bunun yerine:",
         "step1": "Aboneliğinizde oturum açmış bir MCP aracını (ör. Claude CLI) kendi makinenizde çalıştırırsınız.",
-        "step2": "Aracı, sohbete yazdığınız istemler için Monize'e long-polling yapar ve bunları Monize araçlarıyla yanıtlar.",
+        "step2": "Aracı, sohbete yazdığınız istemler için Pryvanta'ya long-polling yapar ve bunları Pryvanta araçlarıyla yanıtlar.",
         "step3": "Yanıtlar sohbete geri akışla gelir. Bir durum noktası, aracınızın bağlı olup olmadığını gösterir.",
         "note": "Aracınız bağlanıp dinlemeye başlayana kadar hiçbir şey çalışmaz. Sohbet, bağlantı talimatlarını gösterir."
       }
@@ -1599,7 +1599,7 @@
       "keyUnreadable": "Bu sunucu kayıtlı API anahtarını okuyamıyor. Bu, bir yedek başka bir örneğe geri yüklendiğinde ya da şifreleme anahtarı değiştiğinde olur. Düzeltmek için anahtarı yeniden girin.",
       "encryptionUnavailable": "Bu sunucuda şifreleme anahtarı yapılandırılmamış, bu yüzden bir API anahtarı güvenle saklanamaz. Yöneticinizden bir tane ayarlamasını isteyin.",
       "modalTitle": "Google Places",
-      "modalSubtitle": "Monize, alacaklının adını ve halihazırdaki adresi Google'a gönderir ve orada hiçbir şey saklamaz.",
+      "modalSubtitle": "Pryvanta, alacaklının adını ve halihazırdaki adresi Google'a gönderir ve orada hiçbir şey saklamaz.",
       "apiKeyLabel": "API anahtarı",
       "apiKeyPlaceholder": "Google Places API anahtarınızı yapıştırın",
       "apiKeyHelp": "Google Cloud konsolunda Places API (New) etkinleştirilmiş bir anahtar oluşturun. Kayıtlı anahtarı korumak için boş bırakın.",
@@ -1656,14 +1656,14 @@
       "syncFailed": "Bankalarınız senkronize edilemedi.",
       "needsPreview": "Tümünü senkronize etmeden önce bağlı her hesabı bir kez önizleyip içe aktarın.",
       "timeLabel": "Günlük senkronizasyon saati ({timezone})",
-      "timeHelp": "Otomatik senkronizasyonu açık bankalar günde bir kez bu saatte senkronize edilir. O sırada Monize çalışmıyorsa senkronizasyon, bir sonraki başlatmadan kısa süre sonra yapılır.",
+      "timeHelp": "Otomatik senkronizasyonu açık bankalar günde bir kez bu saatte senkronize edilir. O sırada Pryvanta çalışmıyorsa senkronizasyon, bir sonraki başlatmadan kısa süre sonra yapılır.",
       "timeSaved": "Günlük senkronizasyon saati kaydedildi",
       "timeFailed": "Günlük senkronizasyon saati kaydedilemedi.",
       "timeLoadFailed": "Günlük senkronizasyon saati yüklenemedi."
     },
     "credentials": {
       "title": "Enable Banking uygulaması",
-      "subtitle": "Monize, banka hesaplarınızı kendi Enable Banking uygulamanız üzerinden okur. Enable Banking kontrol panelinde bir uygulama kaydedin, ardından uygulama kimliğini ve özel anahtarını buraya girin.",
+      "subtitle": "Pryvanta, banka hesaplarınızı kendi Enable Banking uygulamanız üzerinden okur. Enable Banking kontrol panelinde bir uygulama kaydedin, ardından uygulama kimliğini ve özel anahtarını buraya girin.",
       "notConfigured": "Henüz bir uygulama kurulmadı.",
       "applicationId": "Uygulama kimliği",
       "keyStored": "Bir özel anahtar kayıtlı.",
@@ -1677,7 +1677,7 @@
       "redirectUrlLabel": "Yönlendirme URL'si",
       "redirectUrlHelp": "Bu URL'yi tam olarak Enable Banking kontrol panelinde yönlendirme URL'si olarak kaydedin. Erişimi onayladıktan sonra bankanız sizi bu adrese geri gönderir.",
       "redirectUrlNotPublic": "Yönlendirme URL'sinin internetten erişilebilir olması gerekmez. Onu yalnızca tarayıcınız açar.",
-      "redirectUrlHttpWarning": "“Production” uygulaması yalnızca https yönlendirme URL'sini kabul eder. Bu URL http kullanır, bu yüzden yalnızca “Sandbox” uygulamasıyla çalışır. PUBLIC_APP_URL değerini Monize'in https adresine ayarlayın.",
+      "redirectUrlHttpWarning": "“Production” uygulaması yalnızca https yönlendirme URL'sini kabul eder. Bu URL http kullanır, bu yüzden yalnızca “Sandbox” uygulamasıyla çalışır. PUBLIC_APP_URL değerini Pryvanta'nın https adresine ayarlayın.",
       "copy": "Kopyala",
       "copied": "Kopyalandı",
       "copyFailed": "Kopyalanamadı",
@@ -1692,33 +1692,33 @@
       "removeFailed": "Kimlik bilgileri kaldırılamadı",
       "removeConfirm": {
         "title": "Kimlik bilgilerini kaldır",
-        "message": "Kayıtlı uygulama kimliği ve özel anahtar Monize'den silinir. Bir banka bağlamadan veya senkronize etmeden önce bunları yeniden girmeniz gerekir.",
+        "message": "Kayıtlı uygulama kimliği ve özel anahtar Pryvanta'dan silinir. Bir banka bağlamadan veya senkronize etmeden önce bunları yeniden girmeniz gerekir.",
         "confirm": "Kaldır"
       },
       "help": {
         "show": "Kurulum yardımını göster",
         "hide": "Kurulum yardımını gizle",
         "whatIsTitle": "Enable Banking nedir?",
-        "whatIsBody": "Enable Banking, AB'de PSD2 kapsamında hesap bilgisi hizmet sağlayıcısı (AISP) olarak lisanslı bir şirkettir. Sizin adınıza bankanıza bağlanır ve Monize'ye hesaplarınıza, bakiyelerinize ve işlemlerinize salt okunur erişim verir. Kendi bankanızda oturum açarsınız. Monize ve Enable Banking banka parolanızı hiçbir zaman görmez. Enable Banking, Avrupa Ekonomik Alanı'ndaki bankalarla çalışır.",
-        "dataFlow": "Bankanızı bağladıktan sonra Enable Banking banka verilerinizi okuyabilir: hesap verileriniz Monize'ye giderken onun hizmetinden geçer. Enable Banking bu verileri saklamadığını belirtir. Koşulları geçerlidir: <terms>Enable Banking API koşulları</terms>.",
+        "whatIsBody": "Enable Banking, AB'de PSD2 kapsamında hesap bilgisi hizmet sağlayıcısı (AISP) olarak lisanslı bir şirkettir. Sizin adınıza bankanıza bağlanır ve Pryvanta'ya hesaplarınıza, bakiyelerinize ve işlemlerinize salt okunur erişim verir. Kendi bankanızda oturum açarsınız. Pryvanta ve Enable Banking banka parolanızı hiçbir zaman görmez. Enable Banking, Avrupa Ekonomik Alanı'ndaki bankalarla çalışır.",
+        "dataFlow": "Bankanızı bağladıktan sonra Enable Banking banka verilerinizi okuyabilir: hesap verileriniz Pryvanta'ya giderken onun hizmetinden geçer. Enable Banking bu verileri saklamadığını belirtir. Koşulları geçerlidir: <terms>Enable Banking API koşulları</terms>.",
         "whatIsFree": "Kişisel kullanım için kısıtlı üretim modunda ücretsiz bir uygulama yeterlidir. Yalnızca kontrol panelinde ona bağladığınız hesapları okur.",
         "setupTitle": "Nasıl kurulur",
         "step1": "<link>Enable Banking</link> sitesinde bir hesap oluşturun (“Get Started” seçeneğini seçin ve onay e-postasını bekleyin). Ardından kontrol paneline giriş yapın ve “API applications” sekmesini açın.",
-        "step2": "“Production” seçeneğini seçin. Monize gerçek banka hesaplarınızı yalnızca Production uygulaması üzerinden okur. “Sandbox” seçeneğini yalnızca bağlantıyı önce denemek istiyorsanız seçin: yalnızca test bankalarının demo verilerini gösterir.",
+        "step2": "“Production” seçeneğini seçin. Pryvanta gerçek banka hesaplarınızı yalnızca Production uygulaması üzerinden okur. “Sandbox” seçeneğini yalnızca bağlantıyı önce denemek istiyorsanız seçin: yalnızca test bankalarının demo verilerini gösterir.",
         "step3": "Özel anahtar için “Generate in the browser” seçeneğini olduğu gibi bırakın.",
         "step4": "Aşağıdaki değerleri forma girin. “Production” için her alan zorunludur.",
         "registrationValuesTitle": "Forma yapıştırılacak değerler",
         "registrationValuesNote": "Kontrol paneli İngilizce olduğu için etiketler ve değerler İngilizce kalır.",
-        "registrationTemplatesNote": "İki URL, Monize şablonlarını gösterir. Kısıtlı modda Enable Banking bunları denetlemez. Monize örneğinizi başkaları da kullanıyorsa, bunun yerine kendi adınızla kendi sayfalarınızı yayımlayın.",
+        "registrationTemplatesNote": "İki URL, Pryvanta şablonlarını gösterir. Kısıtlı modda Enable Banking bunları denetlemez. Pryvanta örneğinizi başkaları da kullanıyorsa, bunun yerine kendi adınızla kendi sayfalarınızı yayımlayın.",
         "emailPlaceholder": "E-posta adresiniz",
         "copyField": "{field} alanını kopyala",
         "step5": "“Register” seçeneğini seçin. Tarayıcınız özel anahtar dosyasını (.pem) kaydeder. Bu dosyayı gizli tutun.",
-        "step6": "“Production” için yeni uygulama “Inactive” gösterir. “Activate by linking accounts” seçeneğini seçin; ülkeyi, bankanızı ve kullanım türünü (kişisel hesap için “personal”, şirket hesabı için “business”) seçin ve “Link” seçeneğini seçin. Ardından bankanızda oturum açın ve hesaplarınızı yetkilendirin. “Request activation” seçeneğini seçmeyin: genel kullanılabilirlik ister, kişisel kullanımın buna ihtiyacı yoktur. Bağlı hesap olmadan banka hiç hesap döndürmez. Daha sonra Monize'de bankayı bağladığınızda aynı kullanım türünü seçin.",
+        "step6": "“Production” için yeni uygulama “Inactive” gösterir. “Activate by linking accounts” seçeneğini seçin; ülkeyi, bankanızı ve kullanım türünü (kişisel hesap için “personal”, şirket hesabı için “business”) seçin ve “Link” seçeneğini seçin. Ardından bankanızda oturum açın ve hesaplarınızı yetkilendirin. “Request activation” seçeneğini seçmeyin: genel kullanılabilirlik ister, kişisel kullanımın buna ihtiyacı yoktur. Bağlı hesap olmadan banka hiç hesap döndürmez. Daha sonra Pryvanta'da bankayı bağladığınızda aynı kullanım türünü seçin.",
         "step7": "Uygulama listesindeki uygulama kimliğini girin ve özel anahtar dosyasını buraya yükleyin.",
-        "sandboxNote": "Sandbox uygulamasındaki işlemler demo verisidir. Bir Sandbox banka hesabını yalnızca Monize'daki bir test hesabına bağlayın, gerçek işlemlerinizi içeren bir hesaba bağlamayın.",
+        "sandboxNote": "Sandbox uygulamasındaki işlemler demo verisidir. Bir Sandbox banka hesabını yalnızca Pryvanta'daki bir test hesabına bağlayın, gerçek işlemlerinizi içeren bir hesaba bağlamayın.",
         "networkTitle": "Ağ erişimi",
-        "networkBody": "Banka sizi geri gönderdiğinde tarayıcınız yönlendirme URL'sini açar. Enable Banking sunucuları Monize'ye bağlanmaz. Bu yüzden Monize'nin internetten veya Enable Banking IP adreslerinden erişilebilir olması gerekmez. Yönlendirme URL'si, erişimi onaylamak için kullandığınız tarayıcıda açılmalıdır.",
-        "networkOutbound": "Monize sunucusu, HTTPS (bağlantı noktası 443) üzerinden api.enablebanking.com adresine bağlanabilmelidir."
+        "networkBody": "Banka sizi geri gönderdiğinde tarayıcınız yönlendirme URL'sini açar. Enable Banking sunucuları Pryvanta'ya bağlanmaz. Bu yüzden Pryvanta'nın internetten veya Enable Banking IP adreslerinden erişilebilir olması gerekmez. Yönlendirme URL'si, erişimi onaylamak için kullandığınız tarayıcıda açılmalıdır.",
+        "networkOutbound": "Pryvanta sunucusu, HTTPS (bağlantı noktası 443) üzerinden api.enablebanking.com adresine bağlanabilmelidir."
       },
       "modalSource": "Uygulama kimliğini ve özel anahtarı <link>Enable Banking kontrol panelinden</link> alın."
     },
@@ -1745,19 +1745,19 @@
     },
     "connections": {
       "title": "Bağlı bankalar",
-      "subtitle": "Her banka hesabı bir Monize hesabına bağlanır ve hesaba işlenmiş işlemleri o hesaba aktarılır.",
+      "subtitle": "Her banka hesabı bir Pryvanta hesabına bağlanır ve hesaba işlenmiş işlemleri o hesaba aktarılır.",
       "connect": "Banka bağla",
       "credentialsFirst": "Bir banka bağlamadan önce yukarıda Enable Banking kimlik bilgilerinizi ayarlayın.",
       "loadFailed": "Banka bağlantılarınız yüklenemedi.",
       "empty": {
         "title": "Bağlı banka yok",
-        "description": "Hesaba işlenmiş işlemlerini Monize hesaplarınıza aktarmak için bir banka bağlayın."
+        "description": "Hesaba işlenmiş işlemlerini Pryvanta hesaplarınıza aktarmak için bir banka bağlayın."
       }
     },
     "connect": {
       "title": "Banka bağla",
       "subtitle": "Salt okunur erişimi onaylamak için bankanıza yönlendirileceksiniz.",
-      "whySecondAuthorization": "Aynı hesapları Enable Banking kontrol panelinde daha önce bağlamış olsanız bile burada bankanızda yeniden yetkilendirme yaparsınız. Kontrol paneli yalnızca uygulamanın hangi hesapları okuyabileceğini listeler ve onun onayı aynı gün sona erer. Bu adım Monize'ye bakiyeleri ve işlemleri okumak için 180 güne kadar geçerli kendi onayını verir. Onay sona ermek üzereyken bağlantı kartında “Onayı yenile” görünür.",
+      "whySecondAuthorization": "Aynı hesapları Enable Banking kontrol panelinde daha önce bağlamış olsanız bile burada bankanızda yeniden yetkilendirme yaparsınız. Kontrol paneli yalnızca uygulamanın hangi hesapları okuyabileceğini listeler ve onun onayı aynı gün sona erer. Bu adım Pryvanta'ya bakiyeleri ve işlemleri okumak için 180 güne kadar geçerli kendi onayını verir. Onay sona ermek üzereyken bağlantı kartında “Onayı yenile” görünür.",
       "countryLabel": "Ülke",
       "countryPlaceholder": "Bir ülke seçin",
       "institutionLabel": "Banka",
@@ -1773,7 +1773,7 @@
       "continue": "Bankaya devam et",
       "continuing": "Bağlanıyor...",
       "cancel": "İptal",
-      "unsafeUrl": "Sunucunun döndürdüğü banka adresi güvenli bir https adresi olmadığından Monize onu açmadı.",
+      "unsafeUrl": "Sunucunun döndürdüğü banka adresi güvenli bir https adresi olmadığından Pryvanta onu açmadı.",
       "failed": "Bağlantı başlatılamadı"
     },
     "connection": {
@@ -1800,7 +1800,7 @@
       "disconnectFailed": "Banka bağlantısı kesilemedi",
       "disconnectConfirm": {
         "title": "{bank} bağlantısını kes",
-        "message": "Monize bu bankayı senkronize etmeyi bırakır ve bankadan erişimi sonlandırmasını ister. Önceden içe aktarılan işlemler kalır ve bankayı yeniden bağlamak onları ikinci kez içe aktarmaz.",
+        "message": "Pryvanta bu bankayı senkronize etmeyi bırakır ve bankadan erişimi sonlandırmasını ister. Önceden içe aktarılan işlemler kalır ve bankayı yeniden bağlamak onları ikinci kez içe aktarmaz.",
         "confirm": "Bağlantıyı kes"
       },
       "pendingHint": "Bankadaki yetkilendirme tamamlanmadı. Yeniden denemek için onayı yenileyin; bağladığınız hesaplar korunur.",
@@ -1839,9 +1839,9 @@
     },
     "account": {
       "unnamed": "Adsız banka hesabı",
-      "linkLabel": "Monize hesabı",
+      "linkLabel": "Pryvanta hesabı",
       "notLinked": "Bağlı değil",
-      "noEligibleAccounts": "Bağlanabilecek, bu para biriminde açık bir Monize hesabı yok.",
+      "noEligibleAccounts": "Bağlanabilecek, bu para biriminde açık bir Pryvanta hesabı yok.",
       "linkFailed": "Hesap bağlanamadı",
       "unlinked": "Hesap bağlantısı kaldırıldı",
       "unlinkFailed": "Hesap bağlantısı kaldırılamadı",
@@ -1858,11 +1858,11 @@
       "bankBalanceAsOf": "{date} itibarıyla {amount}",
       "balanceNotReported": "Banka tarafından bildirilmedi",
       "balanceNotSynced": "Henüz senkronize edilmedi",
-      "monizeBalance": "Monize bakiyesi",
+      "monizeBalance": "Pryvanta bakiyesi",
       "difference": "Fark",
       "differenceHelp": "Banka bakiyesi, bankanın gösterilen tarihte bildirdiği tutardır. Bankanın henüz hesaba işlemediği veya o tarihten sonra işlediği işlemleri içerebilir, bu nedenle senkronizasyonlar arasında küçük bir fark normaldir.",
-      "differenceHidden": "Banka bakiyesi {bankCurrency}, Monize hesabı ise {monizeCurrency} cinsinden olduğundan fark gösterilmiyor.",
-      "deletedNote": "Monize'de sildiğiniz bir işlem sonraki bir senkronizasyonda yeniden içe aktarılmaz, yani silinen satır silinmiş kalır.",
+      "differenceHidden": "Banka bakiyesi {bankCurrency}, Pryvanta hesabı ise {monizeCurrency} cinsinden olduğundan fark gösterilmiyor.",
+      "deletedNote": "Pryvanta'da sildiğiniz bir işlem sonraki bir senkronizasyonda yeniden içe aktarılmaz, yani silinen satır silinmiş kalır.",
       "createNew": "Yeni hesap oluştur",
       "suggestedName": "{type} {number}",
       "createdLinked": "Hesap oluşturuldu ve bağlandı",
@@ -1875,7 +1875,7 @@
       "title": "{account} hesabına bağla",
       "editTitle": "{account} için başlangıç tarihi",
       "syncFromLabel": "İşlemleri şu tarihten itibaren içe aktar",
-      "syncFromHelp": "Monize'un varsayılan olarak seçtiği tarihle dolduruldu. Alanı boşaltırsanız Monize tarihi sizin için seçer.",
+      "syncFromHelp": "Pryvanta'nın varsayılan olarak seçtiği tarihle dolduruldu. Alanı boşaltırsanız Pryvanta tarihi sizin için seçer.",
       "beforeCutoff": "Bankanın bu tarihten önce hesaba işlediği işlemler hiçbir zaman içe aktarılmaz.",
       "duplicateWarning": "Hesaptaki en yeni işlemden önceki bir tarih, zaten girdiğiniz işlemlerin kopyalarını oluşturabilir.",
       "save": "Hesabı bağla",
@@ -1886,7 +1886,7 @@
       "editSaved": "Başlangıç tarihi kaydedildi",
       "saveFailed": "Bağlantı kaydedilemedi",
       "loadingDefaults": "Hesap okunuyor...",
-      "defaultsFailed": "Bu hesaptaki en yeni işlem okunamadı; bu nedenle Monize bu başlangıç tarihinin kopyalar oluşturup oluşturmayacağını söyleyemez.",
+      "defaultsFailed": "Bu hesaptaki en yeni işlem okunamadı; bu nedenle Pryvanta bu başlangıç tarihinin kopyalar oluşturup oluşturmayacağını söyleyemez.",
       "newestTransaction": "Bu hesaptaki en yeni işlem: {date}",
       "emptyAccount": "{days, plural, one {Hesap boş: içe aktarma son günü kapsıyor} other {Hesap boş: içe aktarma son # günü kapsıyor}}"
     },
@@ -1913,7 +1913,7 @@
     },
     "callback": {
       "title": "Bankanız bağlanıyor",
-      "subtitle": "Monize bağlantıyı tamamlarken lütfen bekleyin",
+      "subtitle": "Pryvanta bağlantıyı tamamlarken lütfen bekleyin",
       "success": "Banka bağlandı",
       "successNamed": "{bank} bankasına bağlandı",
       "bankError": "Bankanız erişim vermedi: {message}",
@@ -1937,7 +1937,7 @@
     },
     "preview": {
       "title": "{account} hesabına içe aktarma önizlemesi",
-      "description": "Onaylayana kadar hiçbir şey içe aktarılmaz. Bu, bankanın bildirdiği ve Monize'un her işlemle yapacağı şeydir.",
+      "description": "Onaylayana kadar hiçbir şey içe aktarılmaz. Bu, bankanın bildirdiği ve Pryvanta'nın her işlemle yapacağı şeydir.",
       "loading": "Banka okunuyor...",
       "loadFailed": "Bu hesap için önizleme yapılamadı",
       "retry": "Tekrar dene",
@@ -1946,14 +1946,14 @@
       "importing": "İçe aktarılıyor...",
       "importFailed": "İşlemler içe aktarılamadı",
       "planChanged": "Bankanın verileri bu önizlemeden sonra değişti, bu yüzden hiçbir şey içe aktarılmadı. Önizleme yeniden okundu: kontrol edip bir kez daha içe aktarın.",
-      "monizeBalance": "Şu anki Monize bakiyesi",
-      "balanceAfter": "İçe aktarmadan sonraki Monize bakiyesi",
+      "monizeBalance": "Şu anki Pryvanta bakiyesi",
+      "balanceAfter": "İçe aktarmadan sonraki Pryvanta bakiyesi",
       "bankBalance": "Banka bakiyesi",
       "bankBalanceAsOf": "{date} itibarıyla {amount}",
       "bankBalanceNotReported": "Banka tarafından bildirilmedi",
       "difference": "İçe aktarmadan sonraki fark",
-      "differenceHelp": "Banka bakiyesinden içe aktarmadan sonraki Monize bakiyesinin çıkarılmış hâli. Sıfır, ikisinin uyuştuğu anlamına gelir. Banka bakiyesi, bankanın henüz hesaba işlemediği işlemleri içerebilir; bu yüzden küçük bir fark normaldir.",
-      "differenceHidden": "Banka bakiyesi {bankCurrency} cinsinden, Monize hesabı ise {monizeCurrency} cinsinden; bu yüzden fark gösterilmiyor.",
+      "differenceHelp": "Banka bakiyesinden içe aktarmadan sonraki Pryvanta bakiyesinin çıkarılmış hâli. Sıfır, ikisinin uyuştuğu anlamına gelir. Banka bakiyesi, bankanın henüz hesaba işlemediği işlemleri içerebilir; bu yüzden küçük bir fark normaldir.",
+      "differenceHidden": "Banka bakiyesi {bankCurrency} cinsinden, Pryvanta hesabı ise {monizeCurrency} cinsinden; bu yüzden fark gösterilmiyor.",
       "filterLabel": "İşlemleri göster",
       "filter": {
         "all": "Tümü",
@@ -2045,9 +2045,9 @@
       "failed": "İstek tamamlanamadı. Yeni bir belirteç kullanmadan önce bağlantı durumunu kontrol edin.",
       "loadFailed": "SimpleFIN durumu yüklenemedi.",
       "encryptionRequired": "SimpleFIN'i bağlamadan önce yöneticiden şifrelemeyi yapılandırmasını isteyin.",
-      "remove": "SimpleFIN'i Monize'dan kaldır",
+      "remove": "SimpleFIN'i Pryvanta'dan kaldır",
       "removeTitle": "Tüm kurumların erişimi kaldırılsın mı?",
-      "removeBody": "Bu işlem Monize'daki tüm SimpleFIN eşitlemesini devre dışı bırakır ve geçmişi korur. Uzaktan erişimi sonlandırmak için Bridge'deki uygulama belirtecini iptal edin.",
+      "removeBody": "Bu işlem Pryvanta'daki tüm SimpleFIN eşitlemesini devre dışı bırakır ve geçmişi korur. Uzaktan erişimi sonlandırmak için Bridge'deki uygulama belirtecini iptal edin.",
       "replaceTitle": "SimpleFIN erişimi değiştirilsin mi?",
       "replaceBody": "Bu işlem tüm kurumların erişimini değiştirir. Mevcut hesap eşleştirmeleri korunur; değişen kimlikler incelenmelidir.",
       "quota": "{remaining} istek kaldı",

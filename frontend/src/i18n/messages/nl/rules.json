@@ -263,7 +263,7 @@
       "splitGuideName2": "rente",
       "loanGuide": "Gebruik dit voor een bankafschrijving die een hypotheek- of leningtermijn in één bedrag betaalt. Match de afschrijving in “Als” op rekening, begunstigdetekst of omschrijving. De transactie wordt een splitsing: de aflossing wordt overgeboekt naar de leningrekening en de rente gaat naar de rentecategorie, beide geprijsd voor de termijn die ze betalen. Tip: schakel automatisch boeken uit voor de geplande betaling van de lening zodat de termijn niet dubbel wordt betaald, en gebruik het paneel Test voordat je opslaat.",
       "loan": {
-        "help": "De gematchte afschrijving betaalt de volgende termijn van de lening die rond die datum vervalt. Monize berekent de aflossing en rente voor die termijn; je typt nooit een bedrag.",
+        "help": "De gematchte afschrijving betaalt de volgende termijn van de lening die rond die datum vervalt. Pryvanta berekent de aflossing en rente voor die termijn; je typt nooit een bedrag.",
         "account": "Leningrekening",
         "accountPlaceholder": "Selecteer een hypotheek of lening...",
         "noLoans": "Je hebt geen openstaande hypotheek- of leningrekening om af te lossen.",

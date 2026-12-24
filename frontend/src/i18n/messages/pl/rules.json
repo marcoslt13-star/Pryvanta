@@ -263,7 +263,7 @@
       "splitGuideName2": "odsetki",
       "loanGuide": "Użyj tego dla obciążenia bankowego, które płaci ratę kredytu hipotecznego lub kredytu jako jedną kwotę. W „Jeśli” dopasuj obciążenie po koncie, tekście odbiorcy lub opisie. Transakcja staje się podziałem: kapitał jest przelewany na konto kredytu, a odsetki trafiają do kategorii odsetek, oba wyliczone dla raty, którą płacą. Wskazówka: wyłącz automatyczne księgowanie zaplanowanej płatności kredytu, aby rata nie została zapłacona dwa razy, i użyj panelu Test przed zapisaniem.",
       "loan": {
-        "help": "Dopasowane obciążenie płaci najbliższą ratę kredytu z terminem w okolicy tej daty. Monize wylicza kapitał i odsetki tej raty; nigdy nie wpisujesz kwoty.",
+        "help": "Dopasowane obciążenie płaci najbliższą ratę kredytu z terminem w okolicy tej daty. Pryvanta wylicza kapitał i odsetki tej raty; nigdy nie wpisujesz kwoty.",
         "account": "Konto kredytu",
         "accountPlaceholder": "Wybierz kredyt hipoteczny lub kredyt...",
         "noLoans": "Nie masz otwartego konta kredytu hipotecznego lub kredytu do rozliczenia.",

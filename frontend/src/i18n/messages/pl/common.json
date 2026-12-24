@@ -17,7 +17,7 @@
     "showNextLogin": "Pokaż przy następnym logowaniu",
     "close": "Zamknij",
     "unavailable": "Informacje o wydaniu tej wersji są niedostępne.",
-    "englishOnly": "Informacje o wydaniu poniżej są dostępne tylko w języku angielskim. Sam Monize, w tym przewodniki, używa wybranego przez Ciebie języka."
+    "englishOnly": "Informacje o wydaniu poniżej są dostępne tylko w języku angielskim. Sam Pryvanta, w tym przewodniki, używa wybranego przez Ciebie języka."
   },
   "transferPayee": "{direction, select, to {Przelew do {name}} other {Przelew z {name}}}",
   "transferBadge": "Przelew",
@@ -296,7 +296,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(zawiera kwoty szacunkowe)",
-    "explanation": "Zawiera kwoty szacunkowe: {count, plural, one {# kwota w tej wartości jest szacunkiem} few {# kwoty w tej wartości są szacunkami} many {# kwot w tej wartości to szacunki} other {# kwoty w tej wartości są szacunkami}} wykonanymi przez Monize po historycznym kursie dla drugiej strony przelewu między walutami. Każda pozostaje szacunkiem, dopóki nie zostanie zaimportowany własny plik tego konta lub kwota nie zostanie potwierdzona. Wyszukaj is:provisional w transakcjach, aby je wyświetlić."
+    "explanation": "Zawiera kwoty szacunkowe: {count, plural, one {# kwota w tej wartości jest szacunkiem} few {# kwoty w tej wartości są szacunkami} many {# kwot w tej wartości to szacunki} other {# kwoty w tej wartości są szacunkami}} wykonanymi przez Pryvanta po historycznym kursie dla drugiej strony przelewu między walutami. Każda pozostaje szacunkiem, dopóki nie zostanie zaimportowany własny plik tego konta lub kwota nie zostanie potwierdzona. Wyszukaj is:provisional w transakcjach, aby je wyświetlić."
   },
   "unknownAmount": {
     "marker": "—",

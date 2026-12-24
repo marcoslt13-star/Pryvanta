@@ -183,7 +183,7 @@
     "sectorTab": "섹터",
     "countryTab": "국가",
     "assetClassTab": "자산군",
-    "sectorEmpty": "섹터 구성이 저장되어 있지 않습니다. Monize는 펀드와 ETF에 대해 제공처에서 채워 넣습니다.",
+    "sectorEmpty": "섹터 구성이 저장되어 있지 않습니다. Pryvanta는 펀드와 ETF에 대해 제공처에서 채워 넣습니다.",
     "countryEmpty": "국가 구성이 저장되어 있지 않습니다. 종목을 편집할 때 입력할 수 있습니다.",
     "assetClassEmpty": "자산군 구성이 아직 저장되어 있지 않습니다.",
     "remainder": "{percent} 미분류",
@@ -467,7 +467,7 @@
       "PURCHASE_OUTSIDE_SALE_WINDOW": "이 시리즈는 {from}부터 {to}까지만 매수할 수 있습니다. 이 로트는 {purchaseDate}에 매수되어 평가되지 않습니다.",
       "PURCHASE_AFTER_MATURITY": "이 시리즈는 {maturityDate}에 만기가 되었습니다. 이 로트는 {purchaseDate}, 즉 그날 또는 그 이후에 매수되었으므로 평가되지 않습니다."
     },
-    "marketPriceRequired": "이 증권에는 시장에서 거래되는 시리즈가 있어 가격이 조건으로 정해지지 않습니다. Monize는 이 시리즈의 가격을 기록하지 않으므로 가격을 직접 입력하세요. 아래 로트의 가치는 조건으로 계산한 값이며 시장 가치가 아닙니다.",
+    "marketPriceRequired": "이 증권에는 시장에서 거래되는 시리즈가 있어 가격이 조건으로 정해지지 않습니다. Pryvanta는 이 시리즈의 가격을 기록하지 않으므로 가격을 직접 입력하세요. 아래 로트의 가치는 조건으로 계산한 값이며 시장 가치가 아닙니다.",
     "partial": {
       "title": "이 평가는 불완전하므로 수치를 일부 값으로 보세요.",
       "terms": "채권 조건이 불완전합니다(예: 달력이 설치되지 않음).",

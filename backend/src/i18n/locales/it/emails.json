@@ -1,13 +1,13 @@
 {
   "test": {
-    "subject": "Monize Email di prova",
-    "heading": "Monize Email di prova",
+    "subject": "Pryvanta Email di prova",
+    "heading": "Pryvanta Email di prova",
     "greeting": "Ciao {{ name }},",
-    "body": "Questa è un'email di prova da Monize. Se l'hai ricevuta, le notifiche email funzionano correttamente."
+    "body": "Questa è un'email di prova da Pryvanta. Se l'hai ricevuta, le notifiche email funzionano correttamente."
   },
   "billReminder": {
-    "subjectOne": "Monize: 1 fattura imminente richiede attenzione",
-    "subjectMany": "Monize: {{ count }} fatture imminenti richiedono attenzione",
+    "subjectOne": "Pryvanta: 1 fattura imminente richiede attenzione",
+    "subjectMany": "Pryvanta: {{ count }} fatture imminenti richiedono attenzione",
     "heading": "Promemoria fatture imminenti",
     "greeting": "Ciao {{ name }},",
     "introOne": "Hai 1 fattura imminente che richiede attenzione:",
@@ -25,8 +25,8 @@
     "button": "Visualizza fatture &amp; versamenti"
   },
   "mortgageReminder": {
-    "subject": "Monize: 1 periodo di tasso del mutuo in scadenza",
-    "subjectPlural": "Monize: {{ count }} periodi di tasso del mutuo in scadenza",
+    "subject": "Pryvanta: 1 periodo di tasso del mutuo in scadenza",
+    "subjectPlural": "Pryvanta: {{ count }} periodi di tasso del mutuo in scadenza",
     "heading": "Promemoria scadenza periodo di tasso del mutuo",
     "greeting": "Ciao {{ name }},",
     "introOne": "Hai 1 mutuo il cui periodo di tasso attuale scade a breve. Contatta il tuo istituto di credito prima della scadenza per concordare il prossimo tasso o il rinnovo:",
@@ -45,8 +45,8 @@
     "info": "Info"
   },
   "budgetAlertImmediate": {
-    "subject": "Monize: Avviso - {{ title }}",
-    "subjectPlural": "Monize: {{ count }} avvisi richiedono attenzione",
+    "subject": "Pryvanta: Avviso - {{ title }}",
+    "subjectPlural": "Pryvanta: {{ count }} avvisi richiedono attenzione",
     "heading": "Avviso",
     "greeting": "Ciao {{ name }},",
     "intro": "Il tuo budget richiede attenzione:",
@@ -56,7 +56,7 @@
     "button": "Visualizza budget"
   },
   "budgetWeeklyDigest": {
-    "subject": "Monize: Il tuo riepilogo budget settimanale",
+    "subject": "Pryvanta: Il tuo riepilogo budget settimanale",
     "heading": "Riepilogo budget settimanale",
     "greeting": "Ciao {{ name }},",
     "intro": "Ecco il tuo riepilogo budget settimanale per: <strong>{{ budgets }}</strong>",
@@ -74,8 +74,8 @@
     "button": "Visualizza pannello budget"
   },
   "budgetMonthlySummary": {
-    "subject": "Monize: Riepilogo budget mensile - {{ period }}",
-    "subjectPlural": "Monize: Riepilogo budget mensile per {{ count }} budget",
+    "subject": "Pryvanta: Riepilogo budget mensile - {{ period }}",
+    "subjectPlural": "Pryvanta: Riepilogo budget mensile per {{ count }} budget",
     "heading": "Riepilogo budget mensile",
     "greeting": "Ciao {{ name }},",
     "intro": "Ecco il tuo riepilogo budget mensile per il periodo appena concluso:",
@@ -89,10 +89,10 @@
     "button": "Visualizza pannello budget"
   },
   "oidcLink": {
-    "subject": "Monize: Conferma collegamento account SSO",
+    "subject": "Pryvanta: Conferma collegamento account SSO",
     "heading": "Collega il tuo account SSO",
     "greeting": "Ciao {{ name }},",
-    "intro": "Qualcuno ha tentato di accedere tramite SSO con un'email che corrisponde al tuo account Monize esistente. Per collegare la tua identità SSO a questo account, clicca il pulsante qui sotto:",
+    "intro": "Qualcuno ha tentato di accedere tramite SSO con un'email che corrisponde al tuo account Pryvanta esistente. Per collegare la tua identità SSO a questo account, clicca il pulsante qui sotto:",
     "button": "Conferma collegamento account",
     "disclaimer": "Se non hai avviato questa richiesta, puoi ignorare tranquillamente questa email. Il link scade in 1 ora."
   },
@@ -100,11 +100,11 @@
     "subject": "Account temporaneamente bloccato",
     "heading": "Account temporaneamente bloccato",
     "greeting": "Ciao {{ name }},",
-    "body1": "Il tuo account Monize è stato temporaneamente bloccato a causa di molteplici tentativi di accesso falliti. Si tratta di una misura di sicurezza per proteggere il tuo account.",
+    "body1": "Il tuo account Pryvanta è stato temporaneamente bloccato a causa di molteplici tentativi di accesso falliti. Si tratta di una misura di sicurezza per proteggere il tuo account.",
     "body2": "Il blocco scadrà automaticamente. Se non hai tentato di accedere, ti consigliamo di reimpostare immediatamente la password."
   },
   "passwordReset": {
-    "subject": "Reimpostazione password Monize",
+    "subject": "Reimpostazione password Pryvanta",
     "heading": "Richiesta di reimpostazione password",
     "greeting": "Ciao {{ name }},",
     "intro": "Abbiamo ricevuto una richiesta di reimpostazione della tua password. Clicca il pulsante qui sotto per impostare una nuova password:",
@@ -112,69 +112,69 @@
     "disclaimer": "Questo link scadrà in 1 ora. Se non hai richiesto la reimpostazione della password, puoi ignorare tranquillamente questa email."
   },
   "emailVerification": {
-    "subject": "Verifica il tuo indirizzo email Monize",
+    "subject": "Verifica il tuo indirizzo email Pryvanta",
     "heading": "Verifica il tuo indirizzo email",
     "greeting": "Ciao {{ name }},",
-    "intro": "Grazie per esserti registrato a Monize. Conferma il tuo indirizzo email per attivare il tuo account e accedere:",
+    "intro": "Grazie per esserti registrato a Pryvanta. Conferma il tuo indirizzo email per attivare il tuo account e accedere:",
     "button": "Verifica email",
-    "disclaimer": "Questo link scadrà tra 24 ore. Se non hai creato un account Monize, puoi ignorare tranquillamente questa email."
+    "disclaimer": "Questo link scadrà tra 24 ore. Se non hai creato un account Pryvanta, puoi ignorare tranquillamente questa email."
   },
   "emailChangeConfirm": {
-    "subject": "Conferma il tuo nuovo indirizzo email Monize",
+    "subject": "Conferma il tuo nuovo indirizzo email Pryvanta",
     "heading": "Conferma il tuo nuovo indirizzo email",
     "greeting": "Ciao {{ name }},",
-    "intro": "È stato richiesto di usare questo indirizzo per un account Monize. Il tuo indirizzo email non cambierà finché non lo confermerai facendo clic sul pulsante qui sotto:",
+    "intro": "È stato richiesto di usare questo indirizzo per un account Pryvanta. Il tuo indirizzo email non cambierà finché non lo confermerai facendo clic sul pulsante qui sotto:",
     "button": "Conferma modifica email",
     "disclaimer": "Questo link scadrà tra 24 ore. Se non hai richiesto questa modifica, puoi ignorare tranquillamente questa email."
   },
   "emailChangeNotice": {
-    "subject": "Richiesta di modifica dell'email Monize",
+    "subject": "Richiesta di modifica dell'email Pryvanta",
     "heading": "Modifica dell'email richiesta",
     "greeting": "Ciao {{ name }},",
-    "body1": "È stato richiesto di modificare l'indirizzo email del tuo account Monize in {{ email }}. La modifica avrà effetto solo dopo essere stata confermata da quell'indirizzo.",
+    "body1": "È stato richiesto di modificare l'indirizzo email del tuo account Pryvanta in {{ email }}. La modifica avrà effetto solo dopo essere stata confermata da quell'indirizzo.",
     "body2": "Se non hai effettuato tu questa richiesta, cambia subito la password e controlla i dispositivi connessi al tuo account."
   },
   "accountInvite": {
-    "subject": "Il tuo account Monize è pronto",
-    "heading": "Il tuo account Monize è pronto",
+    "subject": "Il tuo account Pryvanta è pronto",
+    "heading": "Il tuo account Pryvanta è pronto",
     "greeting": "Ciao {{ name }},",
-    "intro": "Un amministratore ha creato un account Monize per te. Clicca il pulsante qui sotto per impostare la password e accedere:",
+    "intro": "Un amministratore ha creato un account Pryvanta per te. Clicca il pulsante qui sotto per impostare la password e accedere:",
     "button": "Imposta la tua password",
     "disclaimer": "Questo link scadrà in 24 ore. Se non ti aspettavi questa email, puoi ignorarla tranquillamente."
   },
   "delegateInvite": {
-    "subject": "Sei stato invitato su Monize",
-    "heading": "Sei stato invitato su Monize",
+    "subject": "Sei stato invitato su Pryvanta",
+    "heading": "Sei stato invitato su Pryvanta",
     "greeting": "Ciao {{ name }},",
-    "intro": "{{ owner }} ti ha invitato ad accedere al suo account Monize come delegato. Clicca il pulsante qui sotto per impostare la password e iniziare:",
+    "intro": "{{ owner }} ti ha invitato ad accedere al suo account Pryvanta come delegato. Clicca il pulsante qui sotto per impostare la password e iniziare:",
     "button": "Imposta la tua password",
     "disclaimer": "Questo link scadrà in 24 ore. Se non ti aspettavi questo invito, puoi ignorare tranquillamente questa email."
   },
   "emergencyAccessReminder": {
-    "subjectOne": "Monize: il tuo account è inattivo da 1 giorno",
-    "subjectMany": "Monize: il tuo account è inattivo da {{ daysSinceLogin }} giorni",
-    "heading": "Promemoria accesso di emergenza Monize",
+    "subjectOne": "Pryvanta: il tuo account è inattivo da 1 giorno",
+    "subjectMany": "Pryvanta: il tuo account è inattivo da {{ daysSinceLogin }} giorni",
+    "heading": "Promemoria accesso di emergenza Pryvanta",
     "greeting": "Ciao {{ name }},",
     "grantPhraseToday": "oggi",
     "grantPhraseFutureOne": "tra 1 giorno",
     "grantPhraseFutureMany": "tra {{ count }} giorni",
-    "bodyOne": "Non hai effettuato l'accesso a Monize da <strong>1 giorno</strong>. Se rimani inattivo, i tuoi contatti di emergenza designati riceveranno accesso completo al tuo account {{ grantPhrase }}.",
-    "bodyMany": "Non hai effettuato l'accesso a Monize da <strong>{{ daysSinceLogin }} giorni</strong>. Se rimani inattivo, i tuoi contatti di emergenza designati riceveranno accesso completo al tuo account {{ grantPhrase }}.",
+    "bodyOne": "Non hai effettuato l'accesso a Pryvanta da <strong>1 giorno</strong>. Se rimani inattivo, i tuoi contatti di emergenza designati riceveranno accesso completo al tuo account {{ grantPhrase }}.",
+    "bodyMany": "Non hai effettuato l'accesso a Pryvanta da <strong>{{ daysSinceLogin }} giorni</strong>. Se rimani inattivo, i tuoi contatti di emergenza designati riceveranno accesso completo al tuo account {{ grantPhrase }}.",
     "contactsLabel": "Contatti designati:",
     "button": "Accedi ora",
     "footer": "L'accesso reimposta il timer. Se non vuoi più questa funzione attiva, puoi disabilitarla da Impostazioni → Accesso di emergenza."
   },
   "emergencyAccessGrant": {
-    "subject": "Ti è stato concesso l'accesso di emergenza all'account Monize di {{ owner }}",
+    "subject": "Ti è stato concesso l'accesso di emergenza all'account Pryvanta di {{ owner }}",
     "heading": "Accesso di emergenza concesso",
     "greeting": "Ciao {{ name }},",
-    "body": "<strong>{{ owner }}</strong> ti aveva designato in precedenza come contatto di emergenza sul proprio account Monize. Poiché non ha effettuato l'accesso per un periodo prolungato, ti viene ora concesso accesso completo per rilevare l'account.",
+    "body": "<strong>{{ owner }}</strong> ti aveva designato in precedenza come contatto di emergenza sul proprio account Pryvanta. Poiché non ha effettuato l'accesso per un periodo prolungato, ti viene ora concesso accesso completo per rilevare l'account.",
     "claimIntro": "Per richiedere l'accesso, clicca il link qui sotto e imposta una nuova password. Verrai autenticato come titolare dell'account.",
     "button": "Richiedi accesso di emergenza",
     "expiry": "Questo link è valido fino al <strong>{{ expiry }}</strong> e può essere utilizzato una sola volta. Se più contatti hanno ricevuto questa email, il primo a richiederlo prenderà il controllo dell'account."
   },
   "emergencyAccessGrantRevoked": {
-    "subject": "Monize: l'accesso di emergenza è stato concesso durante la tua assenza",
+    "subject": "Pryvanta: l'accesso di emergenza è stato concesso durante la tua assenza",
     "heading": "L'accesso di emergenza è stato concesso durante la tua assenza",
     "greeting": "Ciao {{ name }},",
     "body1": "Poiché il tuo account era inattivo, ai tuoi contatti di emergenza designati sono stati inviati link per rilevare il tuo account. Hai ora effettuato nuovamente l'accesso, quindi <strong>quei link sono stati revocati</strong> e la protezione è stata riattivata.",
@@ -182,39 +182,39 @@
     "button": "Rivedi accesso di emergenza"
   },
   "providerOutage": {
-    "subject": "Monize: {{ provider }} non risponde",
+    "subject": "Pryvanta: {{ provider }} non risponde",
     "heading": "Fornitore di dati di mercato non disponibile",
     "greeting": "Ciao {{ name }},",
-    "intro": "Monize non riesce a raggiungere <strong>{{ provider }}</strong> dal {{ since }} ({{ duration }}). Le richieste al fornitore sono sospese per ora e vengono ritentate a intervalli crescenti.",
+    "intro": "Pryvanta non riesce a raggiungere <strong>{{ provider }}</strong> dal {{ since }} ({{ duration }}). Le richieste al fornitore sono sospese per ora e vengono ritentate a intervalli crescenti.",
     "labelFailures": "Tentativi falliti",
     "labelLastError": "Ultimo errore",
     "labelLastSuccess": "Ultima risposta riuscita",
     "valueNever": "mai",
     "valueUnknown": "sconosciuto",
-    "impact": "Prezzi, grafici e confronti tra indici che dipendono da questo fornitore possono mancare o non essere aggiornati finché non risponde di nuovo. Nulla di quanto registrato in Monize è andato perduto.",
+    "impact": "Prezzi, grafici e confronti tra indici che dipendono da questo fornitore possono mancare o non essere aggiornati finché non risponde di nuovo. Nulla di quanto registrato in Pryvanta è andato perduto.",
     "whatToCheck": "Se il fornitore è attivo, controlla l'accesso di rete in uscita e il DNS di questo server: un container che non riesce a risolvere o raggiungere il fornitore si guasta esattamente così.",
     "throttleNote": "Riceverai un'altra e-mail quando tornerà disponibile. Gli avvisi sullo stesso fornitore vengono inviati al massimo una volta ogni {{ hours }} ore, così un fornitore instabile non può riempire la tua casella di posta.",
     "durationMinutes": "{{ minutes }} min",
     "durationHoursMinutes": "{{ hours }} h {{ minutes }} min"
   },
   "providerRecovery": {
-    "subject": "Monize: {{ provider }} risponde di nuovo",
+    "subject": "Pryvanta: {{ provider }} risponde di nuovo",
     "heading": "Il fornitore di dati di mercato risponde di nuovo",
     "greeting": "Ciao {{ name }},",
     "intro": "<strong>{{ provider }}</strong> ha risposto di nuovo alle {{ restoredAt }}. L'interruzione è durata {{ duration }}.",
     "backfill": "Prezzi e storico degli indici mancanti durante l'interruzione vengono recuperati al prossimo aggiornamento pianificato; non è necessario alcun intervento."
   },
   "systemAlert": {
-    "subject": "Monize: {{ title }}",
+    "subject": "Pryvanta: {{ title }}",
     "heading": "Avviso di sistema",
     "greeting": "Ciao {{ name }},",
-    "intro": "Un problema nella tua installazione di Monize richiede l'attenzione di un amministratore.",
+    "intro": "Un problema nella tua installazione di Pryvanta richiede l'attenzione di un amministratore.",
     "footer": "Questo avviso è mostrato anche nella campanella delle notifiche dell'app. Viene generato al massimo una volta per evento, indipendentemente da quante repliche del server lo abbiano rilevato."
   },
   "notificationImmediate": {
-    "subject": "Hai una nuova notifica Monize",
-    "eyebrow": "Notifica Monize",
-    "button": "Apri in Monize",
+    "subject": "Hai una nuova notifica Pryvanta",
+    "eyebrow": "Notifica Pryvanta",
+    "button": "Apri in Pryvanta",
     "footer": "Ricevi questa email perché l'invio immediato è attivo per questo tipo di notifica. Modificalo in Impostazioni, Notifiche."
   },
   "notificationCopy": {
@@ -275,7 +275,7 @@
       },
       "smtpFailure": {
         "title": "L'invio delle email non funziona",
-        "message": "Monize non è riuscito a inviare email: {{ error }}. Notifiche e promemoria non vengono recapitati."
+        "message": "Pryvanta non è riuscito a inviare email: {{ error }}. Notifiche e promemoria non vengono recapitati."
       },
       "providerOutage": {
         "title": "{{ provider }} non risponde",
@@ -319,9 +319,9 @@
       "expiringTitleToday": "{{ institution }}: l'accesso bancario termina oggi",
       "expiringTitleOneDay": "{{ institution }}: l'accesso bancario termina entro 1 giorno",
       "expiringTitleDays": "{{ institution }}: l'accesso bancario termina entro {{ days }} giorni",
-      "expiringMessage": "Il tuo consenso a Monize per leggere {{ institution }} termina il {{ date }}. Rinnova il collegamento in Monize per continuare a sincronizzare.",
+      "expiringMessage": "Il tuo consenso a Pryvanta per leggere {{ institution }} termina il {{ date }}. Rinnova il collegamento in Pryvanta per continuare a sincronizzare.",
       "expiredTitle": "{{ institution }}: l'accesso bancario è terminato",
-      "expiredMessage": "Il tuo consenso a Monize per leggere {{ institution }} è terminato. Rinnova il collegamento in Monize per riprendere la sincronizzazione.",
+      "expiredMessage": "Il tuo consenso a Pryvanta per leggere {{ institution }} è terminato. Rinnova il collegamento in Pryvanta per riprendere la sincronizzazione.",
       "failedTitle": "{{ institution }}: sincronizzazione non riuscita",
       "failedMessage": "La sincronizzazione giornaliera di {{ institution }} non è riuscita per: {{ accounts }}. Apri le impostazioni della sincronizzazione bancaria per vedere il motivo.",
       "failedCredentialsMessage": "La sincronizzazione giornaliera di {{ institution }} non ha potuto avviarsi perché le credenziali della sincronizzazione bancaria mancano o sono state rifiutate. Controllale nelle impostazioni della sincronizzazione bancaria.",
@@ -402,11 +402,11 @@
     },
     "security": {
       "oauthTitle": "Nuova app connessa: {{ clientName }}",
-      "oauthMessage": "All'applicazione {{ clientName }} è stato appena concesso l'accesso al tuo account Monize. Se non sei stato tu, cambia subito la password: in questo modo viene revocato l'accesso di tutte le applicazioni connesse.",
-      "oauthConnectedTitle": "Nuova app connessa al tuo account Monize",
+      "oauthMessage": "All'applicazione {{ clientName }} è stato appena concesso l'accesso al tuo account Pryvanta. Se non sei stato tu, cambia subito la password: in questo modo viene revocato l'accesso di tutte le applicazioni connesse.",
+      "oauthConnectedTitle": "Nuova app connessa al tuo account Pryvanta",
       "oauthConnectedMessage": "A un'applicazione che si definisce {{ clientName }} è stato concesso l'accesso e le sue autorizzazioni vengono inviate a {{ destination }}. Se non sei stato tu, revocala in Impostazioni, sotto «App connesse».",
       "relayTitle": "Una nuova connessione ha risposto alla tua chat IA",
-      "relayMessage": "Una connessione che non aveva mai risposto alla tua chat IA di Monize ha appena prelevato un prompt. Se non hai connesso tu questo assistente, cambia la password."
+      "relayMessage": "Una connessione che non aveva mai risposto alla tua chat IA di Pryvanta ha appena prelevato un prompt. Se non hai connesso tu questo assistente, cambia la password."
     },
     "payrollDeduction": {
       "resetTitle": "{{ category }}: conferma il massimo del prossimo anno",
@@ -414,18 +414,18 @@
     },
     "shared": {
       "title": "Spese condivise",
-      "message": "Ci sono novità in un gruppo condiviso. Apri Monize per consultarle."
+      "message": "Ci sono novità in un gruppo condiviso. Apri Pryvanta per consultarle."
     }
   },
   "backupOffsite": {
-    "copySubject": "Backup Monize {{ filename }}",
-    "copyHeading": "Il tuo backup Monize è in allegato",
-    "copyIntro": "Questo è il backup automatico {{ tier }} del tuo account Monize del {{ date }}. Il file è allegato a questa email.",
-    "copyEncrypted": "L'allegato è cifrato con la tua password di backup Monize. Senza quella password non può essere aperto e Monize non può recuperarla per te -- conserva la password in un posto diverso da questa casella di posta.",
-    "copyRestore": "Per ripristinarlo, apri Monize, vai su Impostazioni, Backup e ripristino, carica questo file e inserisci la tua password di backup.",
+    "copySubject": "Backup Pryvanta {{ filename }}",
+    "copyHeading": "Il tuo backup Pryvanta è in allegato",
+    "copyIntro": "Questo è il backup automatico {{ tier }} del tuo account Pryvanta del {{ date }}. Il file è allegato a questa email.",
+    "copyEncrypted": "L'allegato è cifrato con la tua password di backup Pryvanta. Senza quella password non può essere aperto e Pryvanta non può recuperarla per te -- conserva la password in un posto diverso da questa casella di posta.",
+    "copyRestore": "Per ripristinarlo, apri Pryvanta, vai su Impostazioni, Backup e ripristino, carica questo file e inserisci la tua password di backup.",
     "copyVerify": "Lo SHA-256 qui sopra si riferisce ai byte allegati, così in seguito puoi verificare che la copia che hai conservato sia quella consegnata da questa email.",
-    "tooLargeSubject": "Il backup Monize {{ filename }} era troppo grande per essere inviato via email",
-    "tooLargeHeading": "Il tuo backup Monize non è stato inviato via email",
+    "tooLargeSubject": "Il backup Pryvanta {{ filename }} era troppo grande per essere inviato via email",
+    "tooLargeHeading": "Il tuo backup Pryvanta non è stato inviato via email",
     "tooLargeIntro": "Il backup di oggi è di {{ size }}, oltre i {{ limit }} che questa installazione consente per un backup inviato via email (BACKUP_EMAIL_MAX_BYTES).",
     "tooLargeNoBytes": "A questa email non è stato allegato nulla e non viene offerto alcun link di download -- un link richiederebbe una credenziale in grado di rileggere i tuoi backup dall'archivio, che questa funzione non possiede.",
     "tooLargeUnaffected": "Il backup in sé è stato scritto normalmente. La copia su questo server non è interessata, così come quella sulla tua destinazione S3 se ne hai abilitata una.",

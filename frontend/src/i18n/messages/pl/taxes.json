@@ -239,7 +239,7 @@
     "retry": "Spróbuj ponownie",
     "emptyState": {
       "title": "Brak planów emerytalnych",
-      "body": "Plan wskazuje konta, na które trafiają wpłaty danej osoby, limit na każdy rok i to, co liczy się jako wpłata. Monize pokazuje wtedy, ile wpłacono w każdym roku planu, do terminu właściwego dla planu, i ile zapasu zostało.",
+      "body": "Plan wskazuje konta, na które trafiają wpłaty danej osoby, limit na każdy rok i to, co liczy się jako wpłata. Pryvanta pokazuje wtedy, ile wpłacono w każdym roku planu, do terminu właściwego dla planu, i ile zapasu zostało.",
       "createButton": "Utwórz pierwszy plan"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "Termin i kwoty limitów planu {plan} dla roku planu {year}.",
       "deadline": "Termin",
       "deadlineHelp": "Zostaw puste, aby użyć domyślnego terminu planu, {date}.",
-      "weekendNote": "Domyślny termin, {date}, wypada w weekend. Monize nie zna dni świątecznych, więc sprawdź datę podaną przez urząd skarbowy.",
+      "weekendNote": "Domyślny termin, {date}, wypada w weekend. Pryvanta nie zna dni świątecznych, więc sprawdź datę podaną przez urząd skarbowy.",
       "useSuggestion": "Użyj poniedziałku {date}",
       "window": "Wpłaty liczą się od {start} do {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Wprowadzasz cały zapas roku, razem z tym, co zostało z lat wcześniejszych.",
-        "CUMULATIVE": "Wprowadzasz tylko nowy zapas każdego roku, a Monize dolicza to, czego nie wykorzystały lata wcześniejsze."
+        "CUMULATIVE": "Wprowadzasz tylko nowy zapas każdego roku, a Pryvanta dolicza to, czego nie wykorzystały lata wcześniejsze."
       },
       "add": "Dodaj kolejny limit",
       "moveUp": "Przesuń limit {index} w górę",

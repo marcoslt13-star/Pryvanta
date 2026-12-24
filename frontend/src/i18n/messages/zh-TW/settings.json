@@ -2,7 +2,7 @@
   "language": {
     "label": "語言",
     "browserOption": "使用瀏覽器語言設定（自動偵測為 {locale}）",
-    "helpText": "選擇 Monize 介面使用的語言。數字和日期格式在下方單獨設定。",
+    "helpText": "選擇 Pryvanta 介面使用的語言。數字和日期格式在下方單獨設定。",
     "saved": "語言已更新",
     "saveFailed": "儲存語言失敗"
   },
@@ -145,7 +145,7 @@
     "preferredExchangesHelp": "按優先順序選擇最多 3 個交易所。查找證券時將優先使用這些交易所。",
     "exchangePriorityPlaceholder": "優先順序 {n}",
     "defaultQuoteProviderLabel": "預設股票報價提供者",
-    "defaultQuoteProviderHelp": "當證券無提供者覆寫時使用。若所選提供者失敗，Monize 將自動嘗試其他提供者。",
+    "defaultQuoteProviderHelp": "當證券無提供者覆寫時使用。若所選提供者失敗，Pryvanta 將自動嘗試其他提供者。",
     "msnNoIntradayNote": "注意：MSN Money 不提供盤中報價資料，因此使用 MSN 追蹤的持倉在投資組合價值歷史圖表上無法使用 1 日 / 1 週 / 1 月範圍。",
     "msnNotConfigured": "MSN 已被選為預設報價提供者，但伺服器上未設定 MSN_API_KEY。在管理員設定環境變數並重啟後端之前，MSN 報價將無法使用。",
     "dateFormatLabel": "日期格式",
@@ -158,11 +158,11 @@
     "taxYearStartDayLabel": "稅務年度開始日",
     "taxYearStartHelp": "稅務摘要報表涵蓋從此日期起的一個稅務年度。曆年制的稅務年度請保持 1 月 1 日；英國的稅務年度從 4 月 6 日開始。",
     "showCreatedAtLabel": "在交易表單中顯示建立日期",
-    "showCreatedAtTooltip": "在交易表單中顯示交易最初建立的日期和時間。此時間獨立於交易日期，可幫助您了解記錄實際新增至 Monize 的時間。",
+    "showCreatedAtTooltip": "在交易表單中顯示交易最初建立的日期和時間。此時間獨立於交易日期，可幫助您了解記錄實際新增至 Pryvanta 的時間。",
     "showWhatsNewLabel": "升級後顯示更新內容",
-    "showWhatsNewTooltip": "在 Monize 更新到新版本後，您首次登入時顯示版本說明摘要。您隨時可以透過點按本頁面底部或登入畫面上的版本號碼重新開啟它。",
+    "showWhatsNewTooltip": "在 Pryvanta 更新到新版本後，您首次登入時顯示版本說明摘要。您隨時可以透過點按本頁面底部或登入畫面上的版本號碼重新開啟它。",
     "lockReconciledLabel": "鎖定已對帳交易",
-    "lockReconciledTooltip": "關閉時，如果某項修改會變更已對帳交易的日期或金額，Monize 會先提醒您，然後仍允許修改。開啟時，已對帳交易完全無法編輯、刪除或取消對帳。要更正請再次關閉。",
+    "lockReconciledTooltip": "關閉時，如果某項修改會變更已對帳交易的日期或金額，Pryvanta 會先提醒您，然後仍允許修改。開啟時，已對帳交易完全無法編輯、刪除或取消對帳。要更正請再次關閉。",
     "investmentDescriptionAsCashPayeeLabel": "將投資說明顯示為現金紀錄的收款方",
     "investmentDescriptionAsCashPayeeTooltip": "開啟後，投資交易連結的現金紀錄會將交易說明（例如證券名稱）顯示為收款方，而「Dividend: ABC 10.00」之類的自動產生文字會移到現金紀錄的說明中。沒有說明的交易仍使用自動產生的收款方。僅適用於開啟後儲存的交易；既有的現金紀錄不會變更。",
     "timeFormatLabel": "時間格式",
@@ -216,7 +216,7 @@
     "uiStyleOptions": {
       "standard": {
         "name": "標準",
-        "description": "熟悉的 Monize 外觀。"
+        "description": "熟悉的 Pryvanta 外觀。"
       },
       "folio": {
         "name": "對開本",
@@ -336,13 +336,13 @@
       "collapsedDevicesUnavailable": "裝置清單無法使用",
       "diagnostics": {
         "summary": "通知診斷",
-        "intro": "此瀏覽器與裝置向 Monize 回報的通知相關資訊。變更設定後請重新整理，再用「複製報告」傳送完整報告。",
+        "intro": "此瀏覽器與裝置向 Pryvanta 回報的通知相關資訊。變更設定後請重新整理，再用「複製報告」傳送完整報告。",
         "refresh": "重新整理",
         "copy": "複製報告",
         "copied": "已將診斷複製到剪貼簿"
       },
-      "description": "註冊此裝置，Monize 就能在應用程式關閉時也送達通知。目前透過這條通道送達的只有測試通知，其餘仍會出現在鈴鐺裡。",
-      "androidNotify": "在 Android 上，只授予權限還不夠：系統仍可能隱藏通知。長按主畫面上的 Monize 圖示，點按「應用程式資訊」，然後「通知」，並確認已開啟。",
+      "description": "註冊此裝置，Pryvanta 就能在應用程式關閉時也送達通知。目前透過這條通道送達的只有測試通知，其餘仍會出現在鈴鐺裡。",
+      "androidNotify": "在 Android 上，只授予權限還不夠：系統仍可能隱藏通知。長按主畫面上的 Pryvanta 圖示，點按「應用程式資訊」，然後「通知」，並確認已開啟。",
       "permissionHint": "開啟後，瀏覽器會請求顯示通知的權限。在你允許之前不會傳送任何內容。",
       "enableButton": "在此裝置啟用",
       "enablingButton": "啟用中...",
@@ -359,22 +359,22 @@
       "unnamedDevice": "未命名裝置",
       "noLiveDevices": "尚未註冊任何裝置。請先在此裝置啟用推播再傳送測試。",
       "noDeliverableDevices": "所有裝置皆已登出，因此測試無處可送。在某台裝置上重新登入後，該裝置的推播通知將恢復。",
-      "notConfigured": "此 Monize 執行個體未提供瀏覽器推播。管理員可在 Admin 區域啟用。",
-      "disabledByAdmin": "管理員已為此 Monize 執行個體關閉瀏覽器推播。",
-      "keyUnreadable": "Monize 無法讀取此執行個體的推播金鑰組，因此無法傳送任何通知。管理員可於 Admin 區域輪替金鑰組以恢復。",
-      "serverKeyMissing": "此 Monize 實例缺少開啟推播金鑰組所需的加密金鑰，因此無法遞送任何內容。需要管理員在部署中設定該金鑰並重新啟動。",
-      "statusUnavailable": "Monize 無法確認瀏覽器推播是否可用。請重新載入頁面後再試。",
-      "devicesUnavailable": "Monize 無法載入你已註冊的裝置。本頁其他功能仍可使用；請重新載入後再試。",
+      "notConfigured": "此 Pryvanta 執行個體未提供瀏覽器推播。管理員可在 Admin 區域啟用。",
+      "disabledByAdmin": "管理員已為此 Pryvanta 執行個體關閉瀏覽器推播。",
+      "keyUnreadable": "Pryvanta 無法讀取此執行個體的推播金鑰組，因此無法傳送任何通知。管理員可於 Admin 區域輪替金鑰組以恢復。",
+      "serverKeyMissing": "此 Pryvanta 實例缺少開啟推播金鑰組所需的加密金鑰，因此無法遞送任何內容。需要管理員在部署中設定該金鑰並重新啟動。",
+      "statusUnavailable": "Pryvanta 無法確認瀏覽器推播是否可用。請重新載入頁面後再試。",
+      "devicesUnavailable": "Pryvanta 無法載入你已註冊的裝置。本頁其他功能仍可使用；請重新載入後再試。",
       "unsupported": {
         "unsupported": "此瀏覽器無法接收推播通知。",
-        "denied": "此瀏覽器已封鎖 Monize 的通知。請在瀏覽器的網站設定中允許，然後重新載入本頁。",
-        "ios-browser": "在 iPhone 與 iPad 上，必須先將 Monize 加入主畫面，推播通知才會運作。請使用「分享」，接著選擇「加入主畫面」，並從那裡開啟 Monize。",
+        "denied": "此瀏覽器已封鎖 Pryvanta 的通知。請在瀏覽器的網站設定中允許，然後重新載入本頁。",
+        "ios-browser": "在 iPhone 與 iPad 上，必須先將 Pryvanta 加入主畫面，推播通知才會運作。請使用「分享」，接著選擇「加入主畫面」，並從那裡開啟 Pryvanta。",
         "shell": {
-          "electron": "Monize 桌面視窗中無法使用通知。請從系統匣選單(\"Open in browser\")在瀏覽器中開啟 Monize,推播通知在瀏覽器中仍可正常使用。",
-          "capacitor": "Monize Android 應用程式目前尚不支援推播通知。請在瀏覽器中開啟 Monize 以接收通知。"
+          "electron": "Pryvanta 桌面視窗中無法使用通知。請從系統匣選單(\"Open in browser\")在瀏覽器中開啟 Pryvanta,推播通知在瀏覽器中仍可正常使用。",
+          "capacitor": "Pryvanta Android 應用程式目前尚不支援推播通知。請在瀏覽器中開啟 Pryvanta 以接收通知。"
         }
       },
-      "native": "Monize 桌面應用程式在執行時會在這台電腦上顯示您的通知，即使視窗已關閉到系統匣也一樣，因此這裡不需要啟用任何項目。通知的顯示方式由 Windows 的通知設定決定。",
+      "native": "Pryvanta 桌面應用程式在執行時會在這台電腦上顯示您的通知，即使視窗已關閉到系統匣也一樣，因此這裡不需要啟用任何項目。通知的顯示方式由 Windows 的通知設定決定。",
       "disabledReason": {
         "GONE": "已無法送達。請在該瀏覽器重新啟用推播。",
         "KEY_ROTATED": "此執行個體輪替推播金鑰組時已停用。請在該瀏覽器重新啟用推播。",
@@ -383,10 +383,10 @@
       "toasts": {
         "enabled": "已在此裝置啟用推播通知",
         "enableFailed": "無法啟用推播通知",
-        "permissionDenied": "此瀏覽器正在封鎖 Monize 的通知。請在網站設定中允許後再試。",
-        "permissionDeniedIos": "Monize 的通知已被封鎖。請開啟 iOS「設定」，然後「通知」，再選擇 Monize 以允許。",
+        "permissionDenied": "此瀏覽器正在封鎖 Pryvanta 的通知。請在網站設定中允許後再試。",
+        "permissionDeniedIos": "Pryvanta 的通知已被封鎖。請開啟 iOS「設定」，然後「通知」，再選擇 Pryvanta 以允許。",
         "permissionDismissed": "未啟用通知。瀏覽器詢問時請選擇「允許」。",
-        "permissionNoPrompt": "通知未開啟，也沒有出現任何請求。請開啟 iOS「設定」，然後「通知」，再選擇 Monize 並允許。如果清單中沒有 Monize，請從主畫面移除後重新加入（「分享」，然後「加入主畫面」），再試一次。",
+        "permissionNoPrompt": "通知未開啟，也沒有出現任何請求。請開啟 iOS「設定」，然後「通知」，再選擇 Pryvanta 並允許。如果清單中沒有 Pryvanta，請從主畫面移除後重新加入（「分享」，然後「加入主畫面」），再試一次。",
         "removed": "已移除裝置",
         "removeFailed": "無法移除裝置",
         "testSent": "{count, plural, other {測試通知已傳送至 # 台裝置}}",
@@ -422,7 +422,7 @@
     },
     "preferences": {
       "heading": "如何通知我",
-      "description": "選擇 Monize 透過電子郵件或推播傳送哪些類型，以及傳送頻率。",
+      "description": "選擇 Pryvanta 透過電子郵件或推播傳送哪些類型，以及傳送頻率。",
       "categoryHeader": "通知",
       "channels": {
         "emailReport": "郵件（報告）",
@@ -500,7 +500,7 @@
   "about": {
     "heading": "關於",
     "description": "此執行個體正在執行的版本，以及版本說明、授權條款和安全性原則的位置。",
-    "appName": "Monize",
+    "appName": "Pryvanta",
     "tagline": "自行架設的個人財務管理。",
     "versionLabel": "版本",
     "versionUnknown": "未知",
@@ -715,9 +715,9 @@
   },
   "connectedApps": {
     "heading": "已連線的應用程式",
-    "description": "您透過授權頁面允許存取 Monize 帳戶的應用程式，例如透過 MCP 連線的 AI 助理。應用程式的名稱由其自行決定，因此每一行都以該應用程式的授權傳送目標開頭。請撤銷任何您不認識的應用程式。",
+    "description": "您透過授權頁面允許存取 Pryvanta 帳戶的應用程式，例如透過 MCP 連線的 AI 助理。應用程式的名稱由其自行決定，因此每一行都以該應用程式的授權傳送目標開頭。請撤銷任何您不認識的應用程式。",
     "emptyTitle": "沒有已連線的應用程式",
-    "emptyDescription": "當您在 Monize 的授權頁面允許某個應用程式後，它會顯示在這裡。",
+    "emptyDescription": "當您在 Pryvanta 的授權頁面允許某個應用程式後，它會顯示在這裡。",
     "loadError": "無法載入已連線的應用程式，因此此清單可能不完整。",
     "retryButton": "重試",
     "callsItself": "自稱「{name}」",
@@ -736,7 +736,7 @@
     "revokeAriaLabel": "撤銷 {name}",
     "revokeModal": {
       "title": "撤銷此應用程式？",
-      "message": "「{name}」將立即失去對您 Monize 帳戶的存取權限。若要再次使用，請從該應用程式重新連線。",
+      "message": "「{name}」將立即失去對您 Pryvanta 帳戶的存取權限。若要再次使用，請從該應用程式重新連線。",
       "confirmLabel": "撤銷",
       "revoking": "正在撤銷..."
     },
@@ -748,7 +748,7 @@
   },
   "autoBackup": {
     "heading": "自動備份",
-    "description": "整個部署共用一份排程：伺服器會把每個帳戶的資料備份到下方的儲存區。由於 Monize 執行於 Docker，必須把本機資料夾以磁碟區方式掛載進容器（例如 -v /host/backups:/data/backups）。",
+    "description": "整個部署共用一份排程：伺服器會把每個帳戶的資料備份到下方的儲存區。由於 Pryvanta 執行於 Docker，必須把本機資料夾以磁碟區方式掛載進容器（例如 -v /host/backups:/data/backups）。",
     "adminManagedNote": "只有管理員可以變更此原則，它適用於本部署中的每個帳戶，各自寫入獨立的資料夾。",
     "demoDisabledNote": "在示範模式下，這些控制項為唯讀。",
     "loadingText": "載入中...",
@@ -1073,20 +1073,20 @@
     "sharedDataLabel": "共用資料：{count}",
     "editAccessButton": "編輯存取",
     "resetPasswordButton": "重置密碼",
-    "resetPasswordDisabledTitle": "此人自行管理密碼（他們有自己的 Monize 帳戶或其他地方的委派存取）。",
+    "resetPasswordDisabledTitle": "此人自行管理密碼（他們有自己的 Pryvanta 帳戶或其他地方的委派存取）。",
     "removeButton": "移除",
     "createModal": {
       "title": "新增委派人",
       "description": "授予另一個人對您的科目的範圍存取。",
       "emailLabel": "電子郵件",
       "emailPlaceholder": "委派人電子郵件",
-      "checkingEmail": "正在將此電子郵件與現有 Monize 帳戶進行核對……",
+      "checkingEmail": "正在將此電子郵件與現有 Pryvanta 帳戶進行核對……",
       "retryEmailCheck": "重新檢查",
       "firstNameLabel": "名字",
       "firstNamePlaceholder": "名字（選填）",
       "lastNameLabel": "姓氏",
       "lastNamePlaceholder": "姓氏（選填）",
-      "existingAccountNotice": "此人已有 Monize 登入帳戶。他們將保留自己的憑證，並直接獲得額外的共用存取 — 無需設定密碼或發送邀請。",
+      "existingAccountNotice": "此人已有 Pryvanta 登入帳戶。他們將保留自己的憑證，並直接獲得額外的共用存取 — 無需設定密碼或發送邀請。",
       "sendInviteLabel": "發送電子郵件邀請而非設定密碼",
       "passwordLabel": "密碼",
       "passwordPlaceholder": "設定密碼",
@@ -1094,7 +1094,7 @@
     },
     "revokeDialog": {
       "title": "移除委派人",
-      "message": "移除此委派人？他們將失去對您帳戶的存取。如果他們沒有其他共用存取且從未以自己的 Monize 帳戶認領此電子郵件，其擁有者管理的登入也將被移除。",
+      "message": "移除此委派人？他們將失去對您帳戶的存取。如果他們沒有其他共用存取且從未以自己的 Pryvanta 帳戶認領此電子郵件，其擁有者管理的登入也將被移除。",
       "removingButton": "移除中...",
       "removeButton": "移除"
     },
@@ -1118,7 +1118,7 @@
       "revokeFailed": "撤銷委派人失敗",
       "resetPasswordFailed": "重置密碼失敗",
       "copyFailed": "無法複製至剪貼簿",
-      "lookupFailed": "無法將此電子郵件與現有 Monize 帳戶進行核對。在該核對成功之前，新增委派人已暫停，以免誤覆寫現有密碼。"
+      "lookupFailed": "無法將此電子郵件與現有 Pryvanta 帳戶進行核對。在該核對成功之前，新增委派人已暫停，以免誤覆寫現有密碼。"
     },
     "jointLabel": "{count, plural, other {# 個聯名帳戶}}"
   },
@@ -1168,7 +1168,7 @@
     "accounts": {
       "noAccounts": "無可授予的科目。",
       "grantAll": "授予全部",
-      "jointRequiresFullAccount": "聯名帳戶只能與擁有自己 Monize 帳戶的使用者共享",
+      "jointRequiresFullAccount": "聯名帳戶只能與擁有自己 Pryvanta 帳戶的使用者共享",
       "grantAllLabel": "{op}所有{type}科目",
       "grantLabel": "對 {account} 的{op}存取權"
     },
@@ -1220,7 +1220,7 @@
     },
     "toursCard": {
       "title": "導覽引導",
-      "description": "Monize 提供的所有導覽，以及你已經看過的部分。可以開始或重新查看其中任一個。"
+      "description": "Pryvanta 提供的所有導覽，以及你已經看過的部分。可以開始或重新查看其中任一個。"
     },
     "emergencyAccessCard": {
       "title": "緊急存取",
@@ -1285,7 +1285,7 @@
       "how": {
         "intro": "啟用後，AI 聊天不會呼叫伺服器端 LLM。而是：",
         "step1": "您在自己的電腦上執行一個 MCP 代理程式（例如 Claude CLI），並登入您的訂閱。",
-        "step2": "代理程式會對 Monize 進行長輪詢以取得您在聊天中輸入的提示，並使用 Monize 工具回答它們。",
+        "step2": "代理程式會對 Pryvanta 進行長輪詢以取得您在聊天中輸入的提示，並使用 Pryvanta 工具回答它們。",
         "step3": "回答會串流回聊天。狀態點顯示您的代理程式是否已連線。",
         "note": "在您的代理程式連線並接聽之前，不會執行任何內容。聊天會顯示連線指示。"
       }
@@ -1599,7 +1599,7 @@
       "keyUnreadable": "本伺服器無法讀取已儲存的 API 金鑰。將備份還原到其他執行個體，或加密金鑰變更後會發生這種情況。請重新輸入金鑰以修正。",
       "encryptionUnavailable": "本伺服器未設定加密金鑰，因此無法安全儲存 API 金鑰。請請管理員設定一組。",
       "modalTitle": "Google Places",
-      "modalSubtitle": "Monize 會將收款人名稱與你已有的地址傳送給 Google，且不會在 Google 儲存任何內容。",
+      "modalSubtitle": "Pryvanta 會將收款人名稱與你已有的地址傳送給 Google，且不會在 Google 儲存任何內容。",
       "apiKeyLabel": "API 金鑰",
       "apiKeyPlaceholder": "貼上你的 Google Places API 金鑰",
       "apiKeyHelp": "在 Google Cloud 主控台建立金鑰並啟用 Places API (New)。留空則保留已儲存的金鑰。",
@@ -1656,14 +1656,14 @@
       "syncFailed": "無法同步您的銀行。",
       "needsPreview": "同步全部之前，請先預覽並匯入每個已連結帳戶一次。",
       "timeLabel": "每日同步時間 ({timezone})",
-      "timeHelp": "已開啟自動同步的銀行每天在此時間同步一次。如果屆時 Monize 未執行，將在下次啟動後不久同步。",
+      "timeHelp": "已開啟自動同步的銀行每天在此時間同步一次。如果屆時 Pryvanta 未執行，將在下次啟動後不久同步。",
       "timeSaved": "每日同步時間已儲存",
       "timeFailed": "無法儲存每日同步時間。",
       "timeLoadFailed": "無法載入每日同步時間。"
     },
     "credentials": {
       "title": "Enable Banking 應用程式",
-      "subtitle": "Monize 透過您自己的 Enable Banking 應用程式讀取您的銀行帳戶。請在 Enable Banking 控制面板中註冊一個應用程式，然後在此輸入其應用程式 ID 和私密金鑰。",
+      "subtitle": "Pryvanta 透過您自己的 Enable Banking 應用程式讀取您的銀行帳戶。請在 Enable Banking 控制面板中註冊一個應用程式，然後在此輸入其應用程式 ID 和私密金鑰。",
       "notConfigured": "尚未設定應用程式。",
       "applicationId": "應用程式 ID",
       "keyStored": "已儲存私密金鑰。",
@@ -1677,7 +1677,7 @@
       "redirectUrlLabel": "重新導向 URL",
       "redirectUrlHelp": "請將此 URL 原樣註冊為 Enable Banking 控制面板中的重新導向 URL。您授權存取後，銀行會將您送回此 URL。",
       "redirectUrlNotPublic": "重新導向 URL 不需要能從網際網路存取。只有您的瀏覽器會開啟它。",
-      "redirectUrlHttpWarning": "「Production」應用程式只接受 https 重新導向 URL。此 URL 使用 http，因此只能用於「Sandbox」應用程式。請將 PUBLIC_APP_URL 設定為 Monize 的 https 位址。",
+      "redirectUrlHttpWarning": "「Production」應用程式只接受 https 重新導向 URL。此 URL 使用 http，因此只能用於「Sandbox」應用程式。請將 PUBLIC_APP_URL 設定為 Pryvanta 的 https 位址。",
       "copy": "複製",
       "copied": "已複製",
       "copyFailed": "無法複製",
@@ -1692,33 +1692,33 @@
       "removeFailed": "無法移除憑證",
       "removeConfirm": {
         "title": "移除憑證",
-        "message": "已儲存的應用程式 ID 和私密金鑰將從 Monize 中刪除。在連接銀行或同步之前，您需要重新輸入它們。",
+        "message": "已儲存的應用程式 ID 和私密金鑰將從 Pryvanta 中刪除。在連接銀行或同步之前，您需要重新輸入它們。",
         "confirm": "移除"
       },
       "help": {
         "show": "顯示設定說明",
         "hide": "隱藏設定說明",
         "whatIsTitle": "什麼是 Enable Banking？",
-        "whatIsBody": "Enable Banking 是一家依 PSD2 在歐盟取得科目資訊服務提供者 (AISP) 許可的公司。它代您連接銀行，並讓 Monize 以唯讀方式存取您的科目、餘額和交易。您在自己的銀行登入。Monize 和 Enable Banking 不會看到您的銀行密碼。Enable Banking 支援歐洲經濟區的銀行。",
-        "dataFlow": "連接銀行後，Enable Banking 可以讀取您的銀行資料：您的帳戶資料在傳送到 Monize 的途中會經過其服務。Enable Banking 聲明不會儲存這些資料。其條款適用：<terms>Enable Banking API 條款</terms>。",
+        "whatIsBody": "Enable Banking 是一家依 PSD2 在歐盟取得科目資訊服務提供者 (AISP) 許可的公司。它代您連接銀行，並讓 Pryvanta 以唯讀方式存取您的科目、餘額和交易。您在自己的銀行登入。Pryvanta 和 Enable Banking 不會看到您的銀行密碼。Enable Banking 支援歐洲經濟區的銀行。",
+        "dataFlow": "連接銀行後，Enable Banking 可以讀取您的銀行資料：您的帳戶資料在傳送到 Pryvanta 的途中會經過其服務。Enable Banking 聲明不會儲存這些資料。其條款適用：<terms>Enable Banking API 條款</terms>。",
         "whatIsFree": "個人使用時，處於受限生產模式的免費應用程式就夠了。它只讀取您在控制面板中關聯到它的科目。",
         "setupTitle": "設定方法",
         "step1": "在 <link>Enable Banking</link> 建立帳號（選擇「Get Started」並等待確認郵件）。然後登入控制面板並開啟「API applications」。",
-        "step2": "選擇「Production」。Monize 只能透過 Production 應用程式讀取您真實的銀行帳戶。僅在想先試用連線時才選擇「Sandbox」：它只會顯示測試銀行的示範資料。",
+        "step2": "選擇「Production」。Pryvanta 只能透過 Production 應用程式讀取您真實的銀行帳戶。僅在想先試用連線時才選擇「Sandbox」：它只會顯示測試銀行的示範資料。",
         "step3": "私密金鑰請保持選擇「Generate in the browser」。",
         "step4": "在表單中輸入下方的值。對於「Production」，每個欄位都是必填。",
         "registrationValuesTitle": "要貼到表單中的值",
         "registrationValuesNote": "由於控制面板是英文的，標籤和值維持英文。",
-        "registrationTemplatesNote": "這兩個 URL 指向 Monize 的範本。在受限模式下，Enable Banking 不會檢查它們。如果其他人也使用您的 Monize 執行個體，請改為發布附有您姓名的自有頁面。",
+        "registrationTemplatesNote": "這兩個 URL 指向 Pryvanta 的範本。在受限模式下，Enable Banking 不會檢查它們。如果其他人也使用您的 Pryvanta 執行個體，請改為發布附有您姓名的自有頁面。",
         "emailPlaceholder": "您的電子郵件地址",
         "copyField": "複製 {field}",
         "step5": "選擇「Register」。瀏覽器會儲存私密金鑰檔案 (.pem)。請妥善保密此檔案。",
-        "step6": "對於「Production」，新建的應用程式會顯示「Inactive」。選擇「Activate by linking accounts」，再選擇國家、您的銀行和使用類型（個人帳戶選「personal」，公司帳戶選「business」），然後選擇「Link」。接著登入您的銀行並授權您的帳戶。不要選擇「Request activation」：它申請的是正式全面開放，個人使用並不需要。若沒有關聯帳戶，銀行不會回傳任何帳戶。之後在 Monize 中連接銀行時，請選擇相同的使用類型。",
+        "step6": "對於「Production」，新建的應用程式會顯示「Inactive」。選擇「Activate by linking accounts」，再選擇國家、您的銀行和使用類型（個人帳戶選「personal」，公司帳戶選「business」），然後選擇「Link」。接著登入您的銀行並授權您的帳戶。不要選擇「Request activation」：它申請的是正式全面開放，個人使用並不需要。若沒有關聯帳戶，銀行不會回傳任何帳戶。之後在 Pryvanta 中連接銀行時，請選擇相同的使用類型。",
         "step7": "輸入應用程式清單中的應用程式 ID，並在此載入私密金鑰檔案。",
-        "sandboxNote": "Sandbox 應用程式中的交易是示範資料。請僅將 Sandbox 銀行帳戶關聯到 Monize 中的測試科目，不要關聯到包含您真實交易的科目。",
+        "sandboxNote": "Sandbox 應用程式中的交易是示範資料。請僅將 Sandbox 銀行帳戶關聯到 Pryvanta 中的測試科目，不要關聯到包含您真實交易的科目。",
         "networkTitle": "網路存取",
-        "networkBody": "銀行將您送回時，您的瀏覽器會開啟重新導向 URL。Enable Banking 的伺服器不會連線到 Monize。因此 Monize 不需要能從網際網路或 Enable Banking 的 IP 位址存取。重新導向 URL 必須能在您用於授權存取的瀏覽器中開啟。",
-        "networkOutbound": "Monize 伺服器必須能透過 HTTPS (連接埠 443) 連線到 api.enablebanking.com。"
+        "networkBody": "銀行將您送回時，您的瀏覽器會開啟重新導向 URL。Enable Banking 的伺服器不會連線到 Pryvanta。因此 Pryvanta 不需要能從網際網路或 Enable Banking 的 IP 位址存取。重新導向 URL 必須能在您用於授權存取的瀏覽器中開啟。",
+        "networkOutbound": "Pryvanta 伺服器必須能透過 HTTPS (連接埠 443) 連線到 api.enablebanking.com。"
       },
       "modalSource": "請從 <link>Enable Banking 控制面板</link>取得應用程式 ID 和私密金鑰。"
     },
@@ -1745,19 +1745,19 @@
     },
     "connections": {
       "title": "已連接的銀行",
-      "subtitle": "每個銀行帳戶會關聯到一個 Monize 科目，其已入帳的交易會匯入該科目。",
+      "subtitle": "每個銀行帳戶會關聯到一個 Pryvanta 科目，其已入帳的交易會匯入該科目。",
       "connect": "連接銀行",
       "credentialsFirst": "連接銀行之前，請先在上方設定您的 Enable Banking 憑證。",
       "loadFailed": "無法載入您的銀行連線。",
       "empty": {
         "title": "尚未連接銀行",
-        "description": "連接銀行，將其已入帳的交易匯入您的 Monize 科目。"
+        "description": "連接銀行，將其已入帳的交易匯入您的 Pryvanta 科目。"
       }
     },
     "connect": {
       "title": "連接銀行",
       "subtitle": "您將被轉到銀行頁面，授權唯讀存取。",
-      "whySecondAuthorization": "即使您已在 Enable Banking 控制面板中連結相同的帳戶，這裡仍需在銀行再次授權。控制面板只列出應用程式可以讀取哪些帳戶，其授權當天即結束。此步驟讓 Monize 取得自己的授權，可讀取餘額和交易，最長 180 天。授權即將結束時，連線卡片會顯示「續期授權」。",
+      "whySecondAuthorization": "即使您已在 Enable Banking 控制面板中連結相同的帳戶，這裡仍需在銀行再次授權。控制面板只列出應用程式可以讀取哪些帳戶，其授權當天即結束。此步驟讓 Pryvanta 取得自己的授權，可讀取餘額和交易，最長 180 天。授權即將結束時，連線卡片會顯示「續期授權」。",
       "countryLabel": "國家或地區",
       "countryPlaceholder": "選擇國家或地區",
       "institutionLabel": "銀行",
@@ -1773,7 +1773,7 @@
       "continue": "繼續前往銀行",
       "continuing": "連接中...",
       "cancel": "取消",
-      "unsafeUrl": "伺服器傳回的銀行網址不是安全的 https 網址，因此 Monize 未開啟它。",
+      "unsafeUrl": "伺服器傳回的銀行網址不是安全的 https 網址，因此 Pryvanta 未開啟它。",
       "failed": "無法開始連線"
     },
     "connection": {
@@ -1800,7 +1800,7 @@
       "disconnectFailed": "無法中斷銀行連線",
       "disconnectConfirm": {
         "title": "中斷 {bank} 的連線",
-        "message": "Monize 將停止同步此銀行，並請求銀行終止存取。已匯入的交易會保留，重新連接該銀行也不會再次匯入它們。",
+        "message": "Pryvanta 將停止同步此銀行，並請求銀行終止存取。已匯入的交易會保留，重新連接該銀行也不會再次匯入它們。",
         "confirm": "中斷連線"
       },
       "pendingHint": "銀行端的授權未完成。請續期授權以重試；已關聯的科目會保留。",
@@ -1839,9 +1839,9 @@
     },
     "account": {
       "unnamed": "未命名的銀行帳戶",
-      "linkLabel": "Monize 科目",
+      "linkLabel": "Pryvanta 科目",
       "notLinked": "未關聯",
-      "noEligibleAccounts": "沒有可供關聯的、使用此貨幣的未關閉 Monize 科目。",
+      "noEligibleAccounts": "沒有可供關聯的、使用此貨幣的未關閉 Pryvanta 科目。",
       "linkFailed": "無法關聯科目",
       "unlinked": "已取消關聯科目",
       "unlinkFailed": "無法取消關聯科目",
@@ -1858,11 +1858,11 @@
       "bankBalanceAsOf": "截至 {date} 為 {amount}",
       "balanceNotReported": "銀行未回報",
       "balanceNotSynced": "尚未同步",
-      "monizeBalance": "Monize 餘額",
+      "monizeBalance": "Pryvanta 餘額",
       "difference": "差額",
       "differenceHelp": "銀行餘額是銀行在所示日期回報的餘額。它可能包含銀行尚未入帳的交易，或在該日期之後入帳的交易，因此兩次同步之間出現小額差額是正常的。",
-      "differenceHidden": "銀行餘額的貨幣為 {bankCurrency}，而 Monize 科目的貨幣為 {monizeCurrency}，因此不顯示差額。",
-      "deletedNote": "您在 Monize 中刪除的交易不會在之後的同步中再次匯入，因此已刪除的列會保持刪除狀態。",
+      "differenceHidden": "銀行餘額的貨幣為 {bankCurrency}，而 Pryvanta 科目的貨幣為 {monizeCurrency}，因此不顯示差額。",
+      "deletedNote": "您在 Pryvanta 中刪除的交易不會在之後的同步中再次匯入，因此已刪除的列會保持刪除狀態。",
       "createNew": "新增科目",
       "suggestedName": "{type} {number}",
       "createdLinked": "科目已建立並關聯",
@@ -1875,7 +1875,7 @@
       "title": "關聯到 {account}",
       "editTitle": "{account} 的開始日期",
       "syncFromLabel": "匯入交易的起始日期",
-      "syncFromHelp": "已填入 Monize 預設選擇的日期。清空此欄位，Monize 會為您選擇。",
+      "syncFromHelp": "已填入 Pryvanta 預設選擇的日期。清空此欄位，Pryvanta 會為您選擇。",
       "beforeCutoff": "銀行在此日期之前入帳的交易永遠不會被匯入。",
       "duplicateWarning": "早於科目中最新交易的日期，可能會與您已輸入的交易產生重複。",
       "save": "關聯科目",
@@ -1886,7 +1886,7 @@
       "editSaved": "開始日期已儲存",
       "saveFailed": "無法儲存關聯",
       "loadingDefaults": "正在讀取科目...",
-      "defaultsFailed": "無法讀取此科目中最新的一筆交易，因此 Monize 無法判斷此開始日期是否會產生重複。",
+      "defaultsFailed": "無法讀取此科目中最新的一筆交易，因此 Pryvanta 無法判斷此開始日期是否會產生重複。",
       "newestTransaction": "此科目中最新的交易：{date}",
       "emptyAccount": "{days, plural, other {科目為空：匯入涵蓋最近 # 天}}"
     },
@@ -1913,7 +1913,7 @@
     },
     "callback": {
       "title": "正在連接您的銀行",
-      "subtitle": "請稍候，Monize 正在完成連線",
+      "subtitle": "請稍候，Pryvanta 正在完成連線",
       "success": "銀行已連接",
       "successNamed": "已連接到 {bank}",
       "bankError": "您的銀行未授予存取權限：{message}",
@@ -1937,7 +1937,7 @@
     },
     "preview": {
       "title": "匯入到 {account} 的預覽",
-      "description": "在您確認之前不會匯入任何內容。這裡是銀行回報的內容，以及 Monize 將對每筆交易執行的操作。",
+      "description": "在您確認之前不會匯入任何內容。這裡是銀行回報的內容，以及 Pryvanta 將對每筆交易執行的操作。",
       "loading": "正在讀取銀行...",
       "loadFailed": "無法預覽此科目",
       "retry": "重試",
@@ -1946,14 +1946,14 @@
       "importing": "正在匯入...",
       "importFailed": "無法匯入交易",
       "planChanged": "自此預覽以來銀行的資料已變更，因此沒有匯入任何內容。預覽已重新讀取：請檢查後再次匯入。",
-      "monizeBalance": "Monize 目前餘額",
-      "balanceAfter": "匯入後的 Monize 餘額",
+      "monizeBalance": "Pryvanta 目前餘額",
+      "balanceAfter": "匯入後的 Pryvanta 餘額",
       "bankBalance": "銀行餘額",
       "bankBalanceAsOf": "截至 {date} 為 {amount}",
       "bankBalanceNotReported": "銀行未回報",
       "difference": "匯入後的差額",
-      "differenceHelp": "銀行餘額減去匯入後的 Monize 餘額。零表示兩者一致。銀行餘額可能包含銀行尚未入帳的交易，因此小額差異是正常的。",
-      "differenceHidden": "銀行餘額以 {bankCurrency} 計，而 Monize 科目以 {monizeCurrency} 計，因此不顯示差額。",
+      "differenceHelp": "銀行餘額減去匯入後的 Pryvanta 餘額。零表示兩者一致。銀行餘額可能包含銀行尚未入帳的交易，因此小額差異是正常的。",
+      "differenceHidden": "銀行餘額以 {bankCurrency} 計，而 Pryvanta 科目以 {monizeCurrency} 計，因此不顯示差額。",
       "filterLabel": "顯示交易",
       "filter": {
         "all": "全部",
@@ -2045,9 +2045,9 @@
       "failed": "無法完成要求。使用新權杖前請檢查連線狀態。",
       "loadFailed": "無法載入 SimpleFIN 狀態。",
       "encryptionRequired": "連接 SimpleFIN 前，請管理員設定加密。",
-      "remove": "從 Monize 移除 SimpleFIN",
+      "remove": "從 Pryvanta 移除 SimpleFIN",
       "removeTitle": "移除所有機構的存取權限？",
-      "removeBody": "這會停用 Monize 中的所有 SimpleFIN 同步，並保留歷程記錄。請在 Bridge 中撤銷應用程式權杖以終止遠端存取。",
+      "removeBody": "這會停用 Pryvanta 中的所有 SimpleFIN 同步，並保留歷程記錄。請在 Bridge 中撤銷應用程式權杖以終止遠端存取。",
       "replaceTitle": "取代 SimpleFIN 存取權限？",
       "replaceBody": "這會取代所有機構的存取權限。現有帳戶對應會保留，變更的識別資訊需要檢查。",
       "quota": "剩餘 {remaining} 次要求",

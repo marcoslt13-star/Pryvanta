@@ -27,8 +27,8 @@
     "dismissAriaLabel": "關閉 HTTPS 警告"
   },
   "updateBanner": {
-    "availableWithVersion": "Monize v{version} 已可更新",
-    "availableGeneric": "Monize 新版本已可更新",
+    "availableWithVersion": "Pryvanta v{version} 已可更新",
+    "availableGeneric": "Pryvanta 新版本已可更新",
     "runningVersion": "（目前版本 v{version}）",
     "releaseNotes": "版本說明",
     "dismiss": "關閉",
@@ -167,25 +167,25 @@
     "collapsedTitleWithContext": "{title} – {context}"
   },
   "bootSplash": {
-    "loading": "正在載入 Monize",
+    "loading": "正在載入 Pryvanta",
     "slowMessage": "載入時間比預期長。請檢查您的網路連線。",
     "reload": "重新載入應用程式"
   },
   "offlineFallback": {
     "title": "無法連線",
-    "message": "Monize 無法連線至伺服器。請檢查您的網路連線後再試一次。",
+    "message": "Pryvanta 無法連線至伺服器。請檢查您的網路連線後再試一次。",
     "retry": "再試一次"
   },
   "pushBanner": {
     "enableTitle": "要開啟通知嗎？",
-    "enableBody": "即使應用程式已關閉，Monize 也能在此裝置上提醒你帳單與預算上限。瀏覽器會請求你的許可。",
+    "enableBody": "即使應用程式已關閉，Pryvanta 也能在此裝置上提醒你帳單與預算上限。瀏覽器會請求你的許可。",
     "enableButton": "開啟",
     "enabling": "正在開啟…",
-    "installIosTitle": "請先將 Monize 加入主畫面。",
-    "installIosBody": "在 iPhone 與 iPad 上，通知只能從已安裝的應用程式使用。點一下「分享」，然後「加入主畫面」，再從那裡開啟 Monize。",
-    "blockedTitle": "Monize 的通知已被封鎖。",
-    "blockedBody": "請在瀏覽器的本頁網站設定中允許通知。Monize 無法自行再次詢問。",
-    "blockedIosBody": "開啟 iOS「設定」，然後「通知」，再選擇 Monize 並允許。如果清單中沒有 Monize，請從主畫面移除後重新加入。",
+    "installIosTitle": "請先將 Pryvanta 加入主畫面。",
+    "installIosBody": "在 iPhone 與 iPad 上，通知只能從已安裝的應用程式使用。點一下「分享」，然後「加入主畫面」，再從那裡開啟 Pryvanta。",
+    "blockedTitle": "Pryvanta 的通知已被封鎖。",
+    "blockedBody": "請在瀏覽器的本頁網站設定中允許通知。Pryvanta 無法自行再次詢問。",
+    "blockedIosBody": "開啟 iOS「設定」，然後「通知」，再選擇 Pryvanta 並允許。如果清單中沒有 Pryvanta，請從主畫面移除後重新加入。",
     "dismiss": "稍後"
   }
 }

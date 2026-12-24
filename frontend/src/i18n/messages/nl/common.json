@@ -17,7 +17,7 @@
     "showNextLogin": "Weergeven bij volgende aanmelding",
     "close": "Sluiten",
     "unavailable": "Er zijn geen release-opmerkingen beschikbaar voor deze versie.",
-    "englishOnly": "De release-opmerkingen hieronder zijn alleen in het Engels. Monize zelf, inclusief de rondleidingen, volgt je taalinstelling."
+    "englishOnly": "De release-opmerkingen hieronder zijn alleen in het Engels. Pryvanta zelf, inclusief de rondleidingen, volgt je taalinstelling."
   },
   "transferPayee": "{direction, select, to {Overboeking naar {name}} other {Overboeking van {name}}}",
   "transferBadge": "Overboeking",
@@ -296,7 +296,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "(bevat geschatte bedragen)",
-    "explanation": "Bevat geschatte bedragen: {count, plural, one {# bedrag in dit cijfer is een schatting} other {# bedragen in dit cijfer zijn schattingen}} die Monize tegen de historische wisselkoers maakte voor de andere kant van een overboeking tussen valuta. Elk blijft een schatting tot het eigen bestand van die rekening is geïmporteerd of het bedrag is bevestigd. Zoek in de transacties op is:provisional om ze te tonen."
+    "explanation": "Bevat geschatte bedragen: {count, plural, one {# bedrag in dit cijfer is een schatting} other {# bedragen in dit cijfer zijn schattingen}} die Pryvanta tegen de historische wisselkoers maakte voor de andere kant van een overboeking tussen valuta. Elk blijft een schatting tot het eigen bestand van die rekening is geïmporteerd of het bedrag is bevestigd. Zoek in de transacties op is:provisional om ze te tonen."
   },
   "unknownAmount": {
     "marker": "—",

@@ -2,7 +2,7 @@
   "language": {
     "label": "言語",
     "browserOption": "ブラウザのロケールを使用（自動検出: {locale}）",
-    "helpText": "Monizeインターフェース全体で使用する言語を選択してください。数値と日付のフォーマットは以下で別途設定できます。",
+    "helpText": "Pryvantaインターフェース全体で使用する言語を選択してください。数値と日付のフォーマットは以下で別途設定できます。",
     "saved": "言語を更新しました",
     "saveFailed": "言語の保存に失敗しました"
   },
@@ -145,7 +145,7 @@
     "preferredExchangesHelp": "優先順位を付けて最大3つの取引所を選択してください。証券を検索する際に優先されます。",
     "exchangePriorityPlaceholder": "優先度{n}",
     "defaultQuoteProviderLabel": "デフォルト株価プロバイダー",
-    "defaultQuoteProviderHelp": "証券にプロバイダーの上書きがない場合に使用されます。選択したプロバイダーが失敗すると、Monizeは自動的に他のプロバイダーを試みます。",
+    "defaultQuoteProviderHelp": "証券にプロバイダーの上書きがない場合に使用されます。選択したプロバイダーが失敗すると、Pryvantaは自動的に他のプロバイダーを試みます。",
     "msnNoIntradayNote": "注意: MSN Moneyはイントラデイの株価データを提供していないため、MSNで追跡している保有銘柄のポートフォリオ価値推移チャートの1D/1W/1M範囲は利用できません。",
     "msnNotConfigured": "MSNがデフォルトの株価プロバイダーとして選択されていますが、MSN_API_KEYがサーバーに設定されていません。管理者が環境変数を設定してバックエンドを再起動するまでMSNの株価取得は失敗します。",
     "dateFormatLabel": "日付形式",
@@ -158,11 +158,11 @@
     "taxYearStartDayLabel": "課税年度の開始日（日）",
     "taxYearStartHelp": "税務サマリーレポートは、この日付から始まる1課税年度を対象にします。暦年の課税年度なら1月1日のままにしてください。英国の課税年度は4月6日に始まります。",
     "showCreatedAtLabel": "取引フォームに作成日を表示",
-    "showCreatedAtTooltip": "取引フォームに取引が最初に作成された日時を表示します。これは取引日とは別のもので、Monizeにエントリが実際に追加されたタイミングを確認するのに役立ちます。",
+    "showCreatedAtTooltip": "取引フォームに取引が最初に作成された日時を表示します。これは取引日とは別のもので、Pryvantaにエントリが実際に追加されたタイミングを確認するのに役立ちます。",
     "showWhatsNewLabel": "アップグレード後に新着情報を表示",
-    "showWhatsNewTooltip": "Monizeが新しいバージョンに更新された後、初めてログインしたときにリリースノートの概要を表示します。このページ下部またはログイン画面のバージョン番号をクリックすると、いつでも再度開くことができます。",
+    "showWhatsNewTooltip": "Pryvantaが新しいバージョンに更新された後、初めてログインしたときにリリースノートの概要を表示します。このページ下部またはログイン画面のバージョン番号をクリックすると、いつでも再度開くことができます。",
     "lockReconciledLabel": "照合済み取引をロックする",
-    "lockReconciledTooltip": "オフの間は、照合済み取引の日付や金額が変わる編集の前に Monize が警告し、そのうえで変更を許可します。オンの間は、照合済み取引を編集も削除も照合解除もできません。修正するには再びオフにしてください。",
+    "lockReconciledTooltip": "オフの間は、照合済み取引の日付や金額が変わる編集の前に Pryvanta が警告し、そのうえで変更を許可します。オンの間は、照合済み取引を編集も削除も照合解除もできません。修正するには再びオフにしてください。",
     "investmentDescriptionAsCashPayeeLabel": "投資の説明を現金明細の支払先として表示する",
     "investmentDescriptionAsCashPayeeTooltip": "オンにすると、投資取引に紐づく現金明細は、取引の説明（たとえば銘柄名）を支払先として表示し、「Dividend: ABC 10.00」のような自動生成テキストは現金明細の説明に移ります。説明のない取引では自動生成の支払先がそのまま使われます。オンにした後に保存した取引に適用され、既存の現金明細は変更されません。",
     "timeFormatLabel": "時刻形式",
@@ -216,7 +216,7 @@
     "uiStyleOptions": {
       "standard": {
         "name": "標準",
-        "description": "おなじみのMonizeの外観。"
+        "description": "おなじみのPryvantaの外観。"
       },
       "folio": {
         "name": "フォリオ",
@@ -336,13 +336,13 @@
       "collapsedDevicesUnavailable": "端末一覧を取得できません",
       "diagnostics": {
         "summary": "通知診断",
-        "intro": "このブラウザーとデバイスが通知について Monize に報告している内容です。設定を変更したら更新し、「レポートをコピー」で全文を送ってください。",
+        "intro": "このブラウザーとデバイスが通知について Pryvanta に報告している内容です。設定を変更したら更新し、「レポートをコピー」で全文を送ってください。",
         "refresh": "更新",
         "copy": "レポートをコピー",
         "copied": "診断をクリップボードにコピーしました"
       },
-      "description": "この端末を登録すると、アプリを閉じていても Monize から通知を届けられます。今のところこの経路で届くのはテスト通知だけで、それ以外はこれまでどおりベルに届きます。",
-      "androidNotify": "Android では、許可を与えただけでは不十分で、システムが通知を非表示にすることがあります。ホーム画面の Monize アイコンを長押しし、アプリ情報、通知の順にタップして、オンになっていることを確認してください。",
+      "description": "この端末を登録すると、アプリを閉じていても Pryvanta から通知を届けられます。今のところこの経路で届くのはテスト通知だけで、それ以外はこれまでどおりベルに届きます。",
+      "androidNotify": "Android では、許可を与えただけでは不十分で、システムが通知を非表示にすることがあります。ホーム画面の Pryvanta アイコンを長押しし、アプリ情報、通知の順にタップして、オンになっていることを確認してください。",
       "permissionHint": "オンにすると、ブラウザが通知を表示する許可を求めます。許可するまで何も送信されません。",
       "enableButton": "この端末で有効にする",
       "enablingButton": "有効化中...",
@@ -359,22 +359,22 @@
       "unnamedDevice": "名前のない端末",
       "noLiveDevices": "まだ端末が登録されていません。テストを送信するには、この端末でプッシュを有効にしてください。",
       "noDeliverableDevices": "すべての端末でサインアウトしているため、テストを送信できる先がありません。端末で再度サインインすると、その端末でプッシュ通知が再開されます。",
-      "notConfigured": "この Monize インスタンスではブラウザープッシュを利用できません。管理者が Admin エリアで有効にできます。",
-      "disabledByAdmin": "管理者がこの Monize インスタンスのブラウザープッシュを無効にしています。",
-      "keyUnreadable": "Monize はこのインスタンスのプッシュ鍵ペアを読み取れないため、何も配信されません。管理者が Admin エリアで鍵ペアを更新すれば回復します。",
-      "serverKeyMissing": "この Monize インスタンスには、プッシュ鍵ペアを開くための暗号鍵がないため、何も配信できません。管理者がデプロイに設定して再起動する必要があります。",
+      "notConfigured": "この Pryvanta インスタンスではブラウザープッシュを利用できません。管理者が Admin エリアで有効にできます。",
+      "disabledByAdmin": "管理者がこの Pryvanta インスタンスのブラウザープッシュを無効にしています。",
+      "keyUnreadable": "Pryvanta はこのインスタンスのプッシュ鍵ペアを読み取れないため、何も配信されません。管理者が Admin エリアで鍵ペアを更新すれば回復します。",
+      "serverKeyMissing": "この Pryvanta インスタンスには、プッシュ鍵ペアを開くための暗号鍵がないため、何も配信できません。管理者がデプロイに設定して再起動する必要があります。",
       "statusUnavailable": "ブラウザープッシュが利用できるかどうかを確認できませんでした。ページを再読み込みしてやり直してください。",
       "devicesUnavailable": "登録済みの端末を読み込めませんでした。このページのそれ以外は通常どおり使えます。再読み込みしてやり直してください。",
       "unsupported": {
         "unsupported": "このブラウザーはプッシュ通知を受信できません。",
-        "denied": "このブラウザーで Monize の通知がブロックされています。ブラウザーのサイト設定で許可し、このページを再読み込みしてください。",
-        "ios-browser": "iPhone と iPad では、Monize をホーム画面に追加した後でのみプッシュ通知が機能します。共有メニューから「ホーム画面に追加」を選び、そこから Monize を開いてください。",
+        "denied": "このブラウザーで Pryvanta の通知がブロックされています。ブラウザーのサイト設定で許可し、このページを再読み込みしてください。",
+        "ios-browser": "iPhone と iPad では、Pryvanta をホーム画面に追加した後でのみプッシュ通知が機能します。共有メニューから「ホーム画面に追加」を選び、そこから Pryvanta を開いてください。",
         "shell": {
-          "electron": "Monize のデスクトップウィンドウでは通知を利用できません。トレイメニューの「Open in browser」から Monize をブラウザーで開くと、そちらではプッシュ通知を引き続き利用できます。",
-          "capacitor": "Monize の Android アプリでは、プッシュ通知はまだ利用できません。受け取るには、ブラウザーで Monize を開いてください。"
+          "electron": "Pryvanta のデスクトップウィンドウでは通知を利用できません。トレイメニューの「Open in browser」から Pryvanta をブラウザーで開くと、そちらではプッシュ通知を引き続き利用できます。",
+          "capacitor": "Pryvanta の Android アプリでは、プッシュ通知はまだ利用できません。受け取るには、ブラウザーで Pryvanta を開いてください。"
         }
       },
-      "native": "Monize デスクトップアプリは、実行中であればウィンドウをトレイに閉じていても、この PC に通知を表示します。そのため、ここで有効にする必要はありません。表示方法は Windows の通知設定で決まります。",
+      "native": "Pryvanta デスクトップアプリは、実行中であればウィンドウをトレイに閉じていても、この PC に通知を表示します。そのため、ここで有効にする必要はありません。表示方法は Windows の通知設定で決まります。",
       "disabledReason": {
         "GONE": "到達できなくなりました。その端末でプッシュを再度有効にしてください。",
         "KEY_ROTATED": "このインスタンスがプッシュ鍵ペアを更新した際に停止されました。その端末でプッシュを再度有効にしてください。",
@@ -383,10 +383,10 @@
       "toasts": {
         "enabled": "この端末でプッシュ通知を有効にしました",
         "enableFailed": "プッシュ通知を有効にできませんでした",
-        "permissionDenied": "このブラウザーが Monize の通知をブロックしています。サイト設定で許可してからやり直してください。",
-        "permissionDeniedIos": "Monize の通知はブロックされています。iOS の「設定」→「通知」→ Monize を開いて許可してください。",
+        "permissionDenied": "このブラウザーが Pryvanta の通知をブロックしています。サイト設定で許可してからやり直してください。",
+        "permissionDeniedIos": "Pryvanta の通知はブロックされています。iOS の「設定」→「通知」→ Pryvanta を開いて許可してください。",
         "permissionDismissed": "通知は有効になりませんでした。ブラウザーの確認で「許可」を選んでください。",
-        "permissionNoPrompt": "通知はオンになりませんでした。確認ダイアログも表示されていません。iOS の「設定」→「通知」→ Monize を開いて許可してください。Monize が一覧にない場合は、ホーム画面から削除し、もう一度追加して（「共有」→「ホーム画面に追加」）、再度お試しください。",
+        "permissionNoPrompt": "通知はオンになりませんでした。確認ダイアログも表示されていません。iOS の「設定」→「通知」→ Pryvanta を開いて許可してください。Pryvanta が一覧にない場合は、ホーム画面から削除し、もう一度追加して（「共有」→「ホーム画面に追加」）、再度お試しください。",
         "removed": "端末を削除しました",
         "removeFailed": "端末を削除できませんでした",
         "testSent": "{count, plural, other {# 台の端末にテスト通知を送信しました}}",
@@ -422,7 +422,7 @@
     },
     "preferences": {
       "heading": "通知方法",
-      "description": "Monize がメールまたはプッシュで送る種類と、その頻度を選びます。",
+      "description": "Pryvanta がメールまたはプッシュで送る種類と、その頻度を選びます。",
       "categoryHeader": "通知",
       "channels": {
         "emailReport": "メール（レポート）",
@@ -500,7 +500,7 @@
   "about": {
     "heading": "このアプリについて",
     "description": "このインスタンスで動作しているバージョンと、リリースノート・ライセンス・セキュリティポリシーの場所です。",
-    "appName": "Monize",
+    "appName": "Pryvanta",
     "tagline": "セルフホスト型の個人資産管理。",
     "versionLabel": "バージョン",
     "versionUnknown": "不明",
@@ -715,9 +715,9 @@
   },
   "connectedApps": {
     "heading": "接続済みアプリ",
-    "description": "同意画面から Monize アカウントへのアクセスを許可したアプリです。MCP 経由で接続された AI アシスタントなどが含まれます。アプリの名前は本人が自称しているだけなので、各行の先頭にはそのアプリの認可の送信先を表示しています。心当たりのないアプリは取り消してください。",
+    "description": "同意画面から Pryvanta アカウントへのアクセスを許可したアプリです。MCP 経由で接続された AI アシスタントなどが含まれます。アプリの名前は本人が自称しているだけなので、各行の先頭にはそのアプリの認可の送信先を表示しています。心当たりのないアプリは取り消してください。",
     "emptyTitle": "接続済みのアプリはありません",
-    "emptyDescription": "Monize の同意画面でアプリを許可すると、ここに表示されます。",
+    "emptyDescription": "Pryvanta の同意画面でアプリを許可すると、ここに表示されます。",
     "loadError": "接続済みアプリを読み込めなかったため、この一覧は不完全な可能性があります。",
     "retryButton": "再試行",
     "callsItself": "「{name}」と名乗っています",
@@ -736,7 +736,7 @@
     "revokeAriaLabel": "{name} を取り消す",
     "revokeModal": {
       "title": "このアプリを取り消しますか？",
-      "message": "「{name}」は Monize アカウントへのアクセスをすぐに失います。再び使うには、アプリから接続し直してください。",
+      "message": "「{name}」は Pryvanta アカウントへのアクセスをすぐに失います。再び使うには、アプリから接続し直してください。",
       "confirmLabel": "取り消し",
       "revoking": "取り消し中..."
     },
@@ -748,7 +748,7 @@
   },
   "autoBackup": {
     "heading": "自動バックアップ",
-    "description": "デプロイ全体で 1 つのスケジュールです。サーバーはすべてのアカウントのデータを下記のストレージにバックアップします。Monize は Docker で動作するため、ローカルフォルダーをボリュームとしてコンテナーにマウントする必要があります (例: -v /host/backups:/data/backups)。",
+    "description": "デプロイ全体で 1 つのスケジュールです。サーバーはすべてのアカウントのデータを下記のストレージにバックアップします。Pryvanta は Docker で動作するため、ローカルフォルダーをボリュームとしてコンテナーにマウントする必要があります (例: -v /host/backups:/data/backups)。",
     "adminManagedNote": "このポリシーを変更できるのは管理者のみで、このデプロイのすべてのアカウントに適用されます。各アカウントはそれぞれ専用のフォルダーに保存されます。",
     "demoDisabledNote": "デモモードではこれらのコントロールは読み取り専用です。",
     "loadingText": "読み込み中...",
@@ -1073,20 +1073,20 @@
     "sharedDataLabel": "共有データ: {count}",
     "editAccessButton": "アクセスを編集",
     "resetPasswordButton": "パスワードをリセット",
-    "resetPasswordDisabledTitle": "この人は自分のパスワードを管理しています（独自のMonizeアカウントを持っているか、他の場所で委任アクセスを持っています）。",
+    "resetPasswordDisabledTitle": "この人は自分のパスワードを管理しています（独自のPryvantaアカウントを持っているか、他の場所で委任アクセスを持っています）。",
     "removeButton": "削除",
     "createModal": {
       "title": "デリゲートを追加",
       "description": "別のユーザーにアカウントへのスコープ付きアクセスを付与します。",
       "emailLabel": "メールアドレス",
       "emailPlaceholder": "デリゲートのメールアドレス",
-      "checkingEmail": "このメールアドレスを既存のMonizeアカウントと照合しています…",
+      "checkingEmail": "このメールアドレスを既存のPryvantaアカウントと照合しています…",
       "retryEmailCheck": "再確認する",
       "firstNameLabel": "名",
       "firstNamePlaceholder": "名（任意）",
       "lastNameLabel": "姓",
       "lastNamePlaceholder": "姓（任意）",
-      "existingAccountNotice": "この人はすでにMonizeのログインを持っています。自分の認証情報を保持したまま、追加の共有アクセスが付与されます — パスワードや招待は不要です。",
+      "existingAccountNotice": "この人はすでにPryvantaのログインを持っています。自分の認証情報を保持したまま、追加の共有アクセスが付与されます — パスワードや招待は不要です。",
       "sendInviteLabel": "パスワードを設定する代わりにメール招待を送信",
       "passwordLabel": "パスワード",
       "passwordPlaceholder": "パスワードを設定",
@@ -1094,7 +1094,7 @@
     },
     "revokeDialog": {
       "title": "デリゲートを削除",
-      "message": "このデリゲートを削除しますか？あなたのアカウントへのアクセスが失われます。他の共有アクセスがなく、このメールアドレスを自分のMonizeアカウントとして申請したことがない場合、オーナー管理のログインも削除されます。",
+      "message": "このデリゲートを削除しますか？あなたのアカウントへのアクセスが失われます。他の共有アクセスがなく、このメールアドレスを自分のPryvantaアカウントとして申請したことがない場合、オーナー管理のログインも削除されます。",
       "removingButton": "削除中...",
       "removeButton": "削除"
     },
@@ -1118,7 +1118,7 @@
       "revokeFailed": "デリゲートの取り消しに失敗しました",
       "resetPasswordFailed": "パスワードのリセットに失敗しました",
       "copyFailed": "クリップボードにコピーできませんでした",
-      "lookupFailed": "このメールアドレスを既存のMonizeアカウントと照合できませんでした。既存のパスワードを誤って上書きしないよう、照合が成功するまでデリゲートの追加を停止しています。"
+      "lookupFailed": "このメールアドレスを既存のPryvantaアカウントと照合できませんでした。既存のパスワードを誤って上書きしないよう、照合が成功するまでデリゲートの追加を停止しています。"
     },
     "jointLabel": "{count, plural, other {# 件の共同口座}}"
   },
@@ -1168,7 +1168,7 @@
     "accounts": {
       "noAccounts": "付与する口座がありません。",
       "grantAll": "すべて付与",
-      "jointRequiresFullAccount": "共同口座は、自分のMonizeアカウントを持つユーザーとのみ共有できます",
+      "jointRequiresFullAccount": "共同口座は、自分のPryvantaアカウントを持つユーザーとのみ共有できます",
       "grantAllLabel": "すべての{type}口座に{op}",
       "grantLabel": "{account} への{op}アクセス"
     },
@@ -1220,7 +1220,7 @@
     },
     "toursCard": {
       "title": "ガイド付きツアー",
-      "description": "Monize のツアーの一覧と、すでに見たかどうかがわかります。どれでも開始したり、もう一度見たりできます。"
+      "description": "Pryvanta のツアーの一覧と、すでに見たかどうかがわかります。どれでも開始したり、もう一度見たりできます。"
     },
     "emergencyAccessCard": {
       "title": "緊急アクセス",
@@ -1285,7 +1285,7 @@
       "how": {
         "intro": "有効にすると、AI チャットはサーバー側の LLM を呼び出しません。代わりに:",
         "step1": "あなたのサブスクリプションにサインインした MCP エージェント（例: Claude CLI）を自分のマシンで実行します。",
-        "step2": "エージェントはチャットに入力したプロンプトを Monize にロングポーリングし、Monize ツールを使って応答します。",
+        "step2": "エージェントはチャットに入力したプロンプトを Pryvanta にロングポーリングし、Pryvanta ツールを使って応答します。",
         "step3": "応答はチャットにストリーミングされます。ステータスドットでエージェントが接続されているかを表示します。",
         "note": "エージェントが接続して待機するまで何も実行されません。チャットに接続手順が表示されます。"
       }
@@ -1599,7 +1599,7 @@
       "keyUnreadable": "保存された API キーをこのサーバーが読み取れません。バックアップを別のインスタンスに復元した場合や、暗号化キーが変更された場合に起こります。キーを入力し直してください。",
       "encryptionUnavailable": "このサーバーには暗号化キーが設定されていないため、API キーを安全に保存できません。管理者に設定を依頼してください。",
       "modalTitle": "Google Places",
-      "modalSubtitle": "Monize は支払先の名前と、すでに登録済みの住所を Google に送信します。Google 側には何も保存しません。",
+      "modalSubtitle": "Pryvanta は支払先の名前と、すでに登録済みの住所を Google に送信します。Google 側には何も保存しません。",
       "apiKeyLabel": "API キー",
       "apiKeyPlaceholder": "Google Places の API キーを貼り付け",
       "apiKeyHelp": "Google Cloud コンソールで Places API (New) を有効にしたキーを作成してください。保存済みのキーをそのまま使う場合は空欄のままにします。",
@@ -1656,14 +1656,14 @@
       "syncFailed": "銀行を同期できませんでした。",
       "needsPreview": "すべてを同期する前に、リンクした各口座を一度プレビューしてインポートしてください。",
       "timeLabel": "毎日の同期時刻 ({timezone})",
-      "timeHelp": "自動同期が有効な銀行は、1 日 1 回この時刻に同期されます。その時刻に Monize が起動していない場合は、次回の起動後まもなく同期されます。",
+      "timeHelp": "自動同期が有効な銀行は、1 日 1 回この時刻に同期されます。その時刻に Pryvanta が起動していない場合は、次回の起動後まもなく同期されます。",
       "timeSaved": "毎日の同期時刻を保存しました",
       "timeFailed": "毎日の同期時刻を保存できませんでした。",
       "timeLoadFailed": "毎日の同期時刻を読み込めませんでした。"
     },
     "credentials": {
       "title": "Enable Banking アプリケーション",
-      "subtitle": "Monize は、お客様ご自身の Enable Banking アプリケーションを通じて銀行口座を読み取ります。Enable Banking のコントロールパネルでアプリケーションを登録し、そのアプリケーション ID と秘密鍵をここに入力してください。",
+      "subtitle": "Pryvanta は、お客様ご自身の Enable Banking アプリケーションを通じて銀行口座を読み取ります。Enable Banking のコントロールパネルでアプリケーションを登録し、そのアプリケーション ID と秘密鍵をここに入力してください。",
       "notConfigured": "アプリケーションはまだ設定されていません。",
       "applicationId": "アプリケーション ID",
       "keyStored": "秘密鍵が保存されています。",
@@ -1677,7 +1677,7 @@
       "redirectUrlLabel": "リダイレクト URL",
       "redirectUrlHelp": "この URL をそのまま、Enable Banking のコントロールパネルにリダイレクト URL として登録してください。アクセスを承認すると、銀行からこの URL に戻ります。",
       "redirectUrlNotPublic": "リダイレクト URL はインターネットから到達できる必要はありません。開くのはご自身のブラウザーだけです。",
-      "redirectUrlHttpWarning": "「Production」アプリケーションが受け付けるのは https のリダイレクト URL のみです。この URL は http を使用しているため、「Sandbox」アプリケーションでのみ動作します。PUBLIC_APP_URL を Monize の https アドレスに設定してください。",
+      "redirectUrlHttpWarning": "「Production」アプリケーションが受け付けるのは https のリダイレクト URL のみです。この URL は http を使用しているため、「Sandbox」アプリケーションでのみ動作します。PUBLIC_APP_URL を Pryvanta の https アドレスに設定してください。",
       "copy": "コピー",
       "copied": "コピーしました",
       "copyFailed": "コピーできませんでした",
@@ -1692,33 +1692,33 @@
       "removeFailed": "認証情報を削除できませんでした",
       "removeConfirm": {
         "title": "認証情報を削除",
-        "message": "保存されているアプリケーション ID と秘密鍵が Monize から削除されます。銀行に接続したり同期したりするには、あらためて入力する必要があります。",
+        "message": "保存されているアプリケーション ID と秘密鍵が Pryvanta から削除されます。銀行に接続したり同期したりするには、あらためて入力する必要があります。",
         "confirm": "削除"
       },
       "help": {
         "show": "セットアップのヘルプを表示",
         "hide": "セットアップのヘルプを非表示",
         "whatIsTitle": "Enable Banking とは？",
-        "whatIsBody": "Enable Banking は、PSD2 に基づき EU で口座情報サービス提供者 (AISP) として認可を受けた企業です。お客様に代わって銀行に接続し、Monize に口座、残高、取引への読み取り専用のアクセスを提供します。サインインはお客様ご自身の銀行で行います。Monize と Enable Banking が銀行のパスワードを見ることはありません。Enable Banking は欧州経済領域の銀行に対応しています。",
-        "dataFlow": "銀行を接続すると、Enable Banking はお客様の銀行データを読み取ることができます。口座データは、Monize に届く途中で Enable Banking のサービスを通過します。Enable Banking は、このデータを保存しないとしています。同社の規約が適用されます：<terms>Enable Banking API 利用規約</terms>。",
+        "whatIsBody": "Enable Banking は、PSD2 に基づき EU で口座情報サービス提供者 (AISP) として認可を受けた企業です。お客様に代わって銀行に接続し、Pryvanta に口座、残高、取引への読み取り専用のアクセスを提供します。サインインはお客様ご自身の銀行で行います。Pryvanta と Enable Banking が銀行のパスワードを見ることはありません。Enable Banking は欧州経済領域の銀行に対応しています。",
+        "dataFlow": "銀行を接続すると、Enable Banking はお客様の銀行データを読み取ることができます。口座データは、Pryvanta に届く途中で Enable Banking のサービスを通過します。Enable Banking は、このデータを保存しないとしています。同社の規約が適用されます：<terms>Enable Banking API 利用規約</terms>。",
         "whatIsFree": "個人で利用する場合は、制限付き本番モードの無料アプリケーションで十分です。コントロールパネルでリンクした口座だけを読み取ります。",
         "setupTitle": "セットアップの手順",
         "step1": "<link>Enable Banking</link> でアカウントを作成します (「Get Started」を選択し、確認メールが届くまで待ちます)。その後、コントロールパネルにサインインし、「API applications」を開きます。",
-        "step2": "「Production」を選択します。Monize は、Production アプリケーションを通してのみ実際の銀行口座を読み取ります。先に接続を試したい場合にのみ「Sandbox」を選択します。Sandbox にはテスト用の銀行のデモデータしか表示されません。",
+        "step2": "「Production」を選択します。Pryvanta は、Production アプリケーションを通してのみ実際の銀行口座を読み取ります。先に接続を試したい場合にのみ「Sandbox」を選択します。Sandbox にはテスト用の銀行のデモデータしか表示されません。",
         "step3": "秘密鍵には「Generate in the browser」を選択したままにします。",
         "step4": "下の値をフォームに入力します。「Production」の場合は、すべての項目が必須です。",
         "registrationValuesTitle": "フォームに貼り付ける値",
         "registrationValuesNote": "コントロールパネルが英語のため、ラベルと値は英語のままです。",
-        "registrationTemplatesNote": "2つの URL は Monize のテンプレートを指しています。制限付きモードでは、Enable Banking はこれらを確認しません。ほかの人も Monize のインスタンスを使う場合は、代わりにご自身の名前で独自のページを公開してください。",
+        "registrationTemplatesNote": "2つの URL は Pryvanta のテンプレートを指しています。制限付きモードでは、Enable Banking はこれらを確認しません。ほかの人も Pryvanta のインスタンスを使う場合は、代わりにご自身の名前で独自のページを公開してください。",
         "emailPlaceholder": "あなたのメールアドレス",
         "copyField": "{field} をコピー",
         "step5": "「Register」を選択します。ブラウザーが秘密鍵ファイル (.pem) を保存します。このファイルは他人に見せないでください。",
-        "step6": "「Production」の場合、新しいアプリケーションには「Inactive」と表示されます。「Activate by linking accounts」を選択し、国、ご利用の銀行、利用タイプ（個人口座は「personal」、法人口座は「business」）を選択して、「Link」を選択します。続いて銀行にサインインし、口座を承認します。「Request activation」は選択しないでください。これは一般提供を申請するもので、個人で使用する場合は必要ありません。口座をリンクしないと、銀行は口座を返しません。後で Monize で銀行を接続するときは、同じ利用タイプを選択します。",
+        "step6": "「Production」の場合、新しいアプリケーションには「Inactive」と表示されます。「Activate by linking accounts」を選択し、国、ご利用の銀行、利用タイプ（個人口座は「personal」、法人口座は「business」）を選択して、「Link」を選択します。続いて銀行にサインインし、口座を承認します。「Request activation」は選択しないでください。これは一般提供を申請するもので、個人で使用する場合は必要ありません。口座をリンクしないと、銀行は口座を返しません。後で Pryvanta で銀行を接続するときは、同じ利用タイプを選択します。",
         "step7": "アプリケーション一覧にあるアプリケーション ID を入力し、秘密鍵ファイルをここに読み込みます。",
-        "sandboxNote": "Sandbox アプリケーションの取引はデモデータです。Sandbox の銀行口座は、Monize のテスト用口座にのみリンクし、実際の取引が入っている口座にはリンクしないでください。",
+        "sandboxNote": "Sandbox アプリケーションの取引はデモデータです。Sandbox の銀行口座は、Pryvanta のテスト用口座にのみリンクし、実際の取引が入っている口座にはリンクしないでください。",
         "networkTitle": "ネットワークアクセス",
-        "networkBody": "銀行からの戻り時には、お使いのブラウザがリダイレクト URL を開きます。Enable Banking のサーバーが Monize に接続することはありません。そのため、Monize にインターネットや Enable Banking の IP アドレスから到達できる必要はありません。リダイレクト URL は、アクセスの承認に使用するブラウザで開ける必要があります。",
-        "networkOutbound": "Monize サーバーは、HTTPS (ポート 443) で api.enablebanking.com に接続できる必要があります。"
+        "networkBody": "銀行からの戻り時には、お使いのブラウザがリダイレクト URL を開きます。Enable Banking のサーバーが Pryvanta に接続することはありません。そのため、Pryvanta にインターネットや Enable Banking の IP アドレスから到達できる必要はありません。リダイレクト URL は、アクセスの承認に使用するブラウザで開ける必要があります。",
+        "networkOutbound": "Pryvanta サーバーは、HTTPS (ポート 443) で api.enablebanking.com に接続できる必要があります。"
       },
       "modalSource": "アプリケーション ID と秘密鍵は、<link>Enable Banking のコントロールパネル</link>で取得してください。"
     },
@@ -1745,19 +1745,19 @@
     },
     "connections": {
       "title": "接続済みの銀行",
-      "subtitle": "各銀行口座は Monize の 1 つの口座にリンクされ、計上済みの取引がその口座にインポートされます。",
+      "subtitle": "各銀行口座は Pryvanta の 1 つの口座にリンクされ、計上済みの取引がその口座にインポートされます。",
       "connect": "銀行に接続",
       "credentialsFirst": "銀行に接続する前に、上で Enable Banking の認証情報を設定してください。",
       "loadFailed": "銀行の接続を読み込めませんでした。",
       "empty": {
         "title": "接続済みの銀行はありません",
-        "description": "銀行に接続すると、計上済みの取引を Monize の口座にインポートできます。"
+        "description": "銀行に接続すると、計上済みの取引を Pryvanta の口座にインポートできます。"
       }
     },
     "connect": {
       "title": "銀行に接続",
       "subtitle": "読み取り専用のアクセスを承認するため、銀行のサイトに移動します。",
-      "whySecondAuthorization": "Enable Banking のコントロールパネルで同じ口座をすでにリンクしている場合でも、ここで銀行での認可をもう一度行います。コントロールパネルは、アプリケーションが読み取れる口座を一覧にするだけで、その同意は当日中に終了します。この手順で、Monize は残高と取引を読み取るための独自の同意を、最長 180 日間得ます。終了が近づくと、接続カードに「同意を更新」と表示されます。",
+      "whySecondAuthorization": "Enable Banking のコントロールパネルで同じ口座をすでにリンクしている場合でも、ここで銀行での認可をもう一度行います。コントロールパネルは、アプリケーションが読み取れる口座を一覧にするだけで、その同意は当日中に終了します。この手順で、Pryvanta は残高と取引を読み取るための独自の同意を、最長 180 日間得ます。終了が近づくと、接続カードに「同意を更新」と表示されます。",
       "countryLabel": "国",
       "countryPlaceholder": "国を選択",
       "institutionLabel": "銀行",
@@ -1773,7 +1773,7 @@
       "continue": "銀行に進む",
       "continuing": "接続中...",
       "cancel": "キャンセル",
-      "unsafeUrl": "サーバーから返された銀行のアドレスは安全な https アドレスではないため、Monize は開きませんでした。",
+      "unsafeUrl": "サーバーから返された銀行のアドレスは安全な https アドレスではないため、Pryvanta は開きませんでした。",
       "failed": "接続を開始できませんでした"
     },
     "connection": {
@@ -1800,7 +1800,7 @@
       "disconnectFailed": "銀行の接続を解除できませんでした",
       "disconnectConfirm": {
         "title": "{bank} の接続を解除",
-        "message": "Monize はこの銀行の同期を停止し、銀行にアクセスの終了を依頼します。すでにインポートした取引はそのまま残り、銀行に再接続しても二重にインポートされることはありません。",
+        "message": "Pryvanta はこの銀行の同期を停止し、銀行にアクセスの終了を依頼します。すでにインポートした取引はそのまま残り、銀行に再接続しても二重にインポートされることはありません。",
         "confirm": "接続を解除"
       },
       "pendingHint": "銀行での承認が完了しませんでした。同意を更新してやり直してください。リンク済みの口座はそのまま残ります。",
@@ -1839,9 +1839,9 @@
     },
     "account": {
       "unnamed": "名称未設定の銀行口座",
-      "linkLabel": "Monize の口座",
+      "linkLabel": "Pryvanta の口座",
       "notLinked": "未リンク",
-      "noEligibleAccounts": "リンクできる、この通貨の有効な Monize 口座がありません。",
+      "noEligibleAccounts": "リンクできる、この通貨の有効な Pryvanta 口座がありません。",
       "linkFailed": "口座をリンクできませんでした",
       "unlinked": "口座のリンクを解除しました",
       "unlinkFailed": "口座のリンクを解除できませんでした",
@@ -1858,11 +1858,11 @@
       "bankBalanceAsOf": "{amount} ({date} 時点)",
       "balanceNotReported": "銀行から報告されていません",
       "balanceNotSynced": "未同期",
-      "monizeBalance": "Monize の残高",
+      "monizeBalance": "Pryvanta の残高",
       "difference": "差額",
       "differenceHelp": "銀行の残高は、表示されている日付に銀行が報告した残高です。銀行がまだ計上していない取引や、その日付より後に計上された取引が含まれる場合があるため、同期の合間に少額の差が出るのは正常です。",
-      "differenceHidden": "銀行の残高は {bankCurrency}、Monize の口座は {monizeCurrency} のため、差額は表示されません。",
-      "deletedNote": "Monize で削除した取引は、その後の同期で再びインポートされることはなく、削除した行は削除されたままになります。",
+      "differenceHidden": "銀行の残高は {bankCurrency}、Pryvanta の口座は {monizeCurrency} のため、差額は表示されません。",
+      "deletedNote": "Pryvanta で削除した取引は、その後の同期で再びインポートされることはなく、削除した行は削除されたままになります。",
       "createNew": "新しい口座を作成",
       "suggestedName": "{type} {number}",
       "createdLinked": "口座を作成してリンクしました",
@@ -1875,7 +1875,7 @@
       "title": "{account} にリンク",
       "editTitle": "{account} の開始日",
       "syncFromLabel": "取引のインポート開始日",
-      "syncFromHelp": "Monize が既定で選ぶ日付が入力されています。欄を空にすると、Monize が自動で選びます。",
+      "syncFromHelp": "Pryvanta が既定で選ぶ日付が入力されています。欄を空にすると、Pryvanta が自動で選びます。",
       "beforeCutoff": "この日付より前に銀行が計上した取引はインポートされません。",
       "duplicateWarning": "口座内の最新の取引より前の日付を指定すると、すでに入力済みの取引が重複してインポートされる可能性があります。",
       "save": "口座をリンク",
@@ -1886,7 +1886,7 @@
       "editSaved": "開始日を保存しました",
       "saveFailed": "リンクを保存できませんでした",
       "loadingDefaults": "口座を読み取り中...",
-      "defaultsFailed": "この口座の最新の取引を読み取れなかったため、この開始日で重複が発生するかどうかを Monize は判断できません。",
+      "defaultsFailed": "この口座の最新の取引を読み取れなかったため、この開始日で重複が発生するかどうかを Pryvanta は判断できません。",
       "newestTransaction": "この口座の最新の取引: {date}",
       "emptyAccount": "{days, plural, other {口座は空です: インポートは直近 # 日間が対象です}}"
     },
@@ -1913,7 +1913,7 @@
     },
     "callback": {
       "title": "銀行に接続しています",
-      "subtitle": "Monize が接続を完了するまでお待ちください",
+      "subtitle": "Pryvanta が接続を完了するまでお待ちください",
       "success": "銀行に接続しました",
       "successNamed": "{bank} に接続しました",
       "bankError": "銀行がアクセスを許可しませんでした: {message}",
@@ -1937,7 +1937,7 @@
     },
     "preview": {
       "title": "{account} へのインポートのプレビュー",
-      "description": "確認するまで何もインポートされません。銀行が報告した内容と、Monize が各取引に対して行う処理を示します。",
+      "description": "確認するまで何もインポートされません。銀行が報告した内容と、Pryvanta が各取引に対して行う処理を示します。",
       "loading": "銀行を読み取り中...",
       "loadFailed": "この口座をプレビューできませんでした",
       "retry": "再試行",
@@ -1946,14 +1946,14 @@
       "importing": "インポート中...",
       "importFailed": "取引をインポートできませんでした",
       "planChanged": "このプレビューの後に銀行のデータが変わったため、何もインポートされませんでした。プレビューを読み込み直しました。内容を確認して、もう一度インポートしてください。",
-      "monizeBalance": "現在の Monize の残高",
-      "balanceAfter": "インポート後の Monize の残高",
+      "monizeBalance": "現在の Pryvanta の残高",
+      "balanceAfter": "インポート後の Pryvanta の残高",
       "bankBalance": "銀行の残高",
       "bankBalanceAsOf": "{date} 時点で {amount}",
       "bankBalanceNotReported": "銀行から報告されていません",
       "difference": "インポート後の差額",
-      "differenceHelp": "銀行の残高からインポート後の Monize の残高を引いた額です。ゼロなら両者は一致しています。銀行の残高には銀行がまだ計上していない取引が含まれることがあるため、少額の差は正常です。",
-      "differenceHidden": "銀行の残高は {bankCurrency}、Monize の口座は {monizeCurrency} のため、差額は表示されません。",
+      "differenceHelp": "銀行の残高からインポート後の Pryvanta の残高を引いた額です。ゼロなら両者は一致しています。銀行の残高には銀行がまだ計上していない取引が含まれることがあるため、少額の差は正常です。",
+      "differenceHidden": "銀行の残高は {bankCurrency}、Pryvanta の口座は {monizeCurrency} のため、差額は表示されません。",
       "filterLabel": "取引を表示",
       "filter": {
         "all": "すべて",
@@ -2045,9 +2045,9 @@
       "failed": "リクエストを完了できませんでした。新しいトークンを使う前に接続状態を確認してください。",
       "loadFailed": "SimpleFIN の状態を読み込めませんでした。",
       "encryptionRequired": "SimpleFIN に接続する前に、管理者に暗号化の設定を依頼してください。",
-      "remove": "Monize から SimpleFIN を削除",
+      "remove": "Pryvanta から SimpleFIN を削除",
       "removeTitle": "すべての金融機関へのアクセスを削除しますか？",
-      "removeBody": "Monize の SimpleFIN 同期をすべて無効にし、履歴は保持します。リモートアクセスを終了するには、Bridge でアプリトークンを取り消してください。",
+      "removeBody": "Pryvanta の SimpleFIN 同期をすべて無効にし、履歴は保持します。リモートアクセスを終了するには、Bridge でアプリトークンを取り消してください。",
       "replaceTitle": "SimpleFIN アクセスを置き換えますか？",
       "replaceBody": "すべての金融機関へのアクセスを置き換えます。既存の口座の対応付けは保持されます。識別情報の変更は確認が必要です。",
       "quota": "残り {remaining} リクエスト",

@@ -97,8 +97,8 @@
       "incomeSurplusMonths": "Các tháng trong {windowMonths} tháng qua có tiền vào nhiều hơn tiền ra: {surplusMonths}.",
       "incomeTopSource": "{topSourceName} đem lại {topSourcePercent} thu nhập của bạn trong mười hai tháng qua.",
       "activityTransactions": "Giao dịch trong sổ của bạn: {transactionCount}, tính từ {firstTransactionMonth}.",
-      "activityPayees": "Người nhận thanh toán bạn lưu trong Monize: {payeeCount}. Danh mục: {categoryCount}.",
-      "activityScheduled": "Giao dịch định kỳ mà Monize đang theo dõi cho bạn: {scheduledCount}.",
+      "activityPayees": "Người nhận thanh toán bạn lưu trong Pryvanta: {payeeCount}. Danh mục: {categoryCount}.",
+      "activityScheduled": "Giao dịch định kỳ mà Pryvanta đang theo dõi cho bạn: {scheduledCount}.",
       "warrantiesCovered": "Các bảo hành bạn theo dõi và vẫn còn hiệu lực: {warrantyCount}.",
       "warrantiesNextExpiry": "Bảo hành tiếp theo hết hạn là {nextWarrantyName}, vào {nextWarrantyMonth}.",
       "spendingMonthToDateLess": "Tính đến {mtdThrough}, bạn đã chi {mtdSpent} trong tháng này, ít hơn {mtdDifference} so với cùng ngày tháng trước ({mtdPreviousSpent}).",
@@ -113,8 +113,8 @@
       "spendingBudgetPace": "{budgetName} — Chi tiêu ròng: {budgetSpent} ({budgetUsedPercent}). Ngân sách: {budgetTotal}. {budgetMonthPercent} thời gian của tháng đã trôi qua.",
       "investmentsTopMoverUp": "Mã biến động mạnh nhất của bạn vào {moverSession} là {moverSymbol}, tăng {moverPercent}, thêm {moverValueChange} vào vị thế của bạn.",
       "investmentsTopMoverDown": "Mã biến động mạnh nhất của bạn vào {moverSession} là {moverSymbol}, giảm {moverPercent}, làm vị thế của bạn mất {moverValueChange}.",
-      "activityAnniversary": "Tuần này tròn {anniversaryYears} kể từ giao dịch đầu tiên của bạn trong Monize, vào {anniversaryFirstDate}.",
-      "activityAccountAnniversary": "Tuần này tài khoản {anniversaryAccountName} của bạn tròn {anniversaryAccountYears} trong Monize: giao dịch đầu tiên là vào {anniversaryAccountSince}.",
+      "activityAnniversary": "Tuần này tròn {anniversaryYears} kể từ giao dịch đầu tiên của bạn trong Pryvanta, vào {anniversaryFirstDate}.",
+      "activityAccountAnniversary": "Tuần này tài khoản {anniversaryAccountName} của bạn tròn {anniversaryAccountYears} trong Pryvanta: giao dịch đầu tiên là vào {anniversaryAccountSince}.",
       "netWorthMilestone": "Vào {milestoneMonth}, giá trị ròng của bạn đã vượt {milestoneAmount}.",
       "activityTransactionMilestone": "Trong 30 ngày qua, bạn đã ghi giao dịch thứ {transactionMilestone}.",
       "warrantiesExpiresSoon": "Bảo hành {expiringWarrantyName} của bạn hết hạn sau {expiringWarrantyDays}, vào {expiringWarrantyDate}.",
@@ -222,12 +222,12 @@
         "c": "Kể từ {firstTransactionMonth}, giao dịch bạn đã ghi: {transactionCount}."
       },
       "activityPayees": {
-        "b": "Số lượng bạn lưu trong Monize: người nhận thanh toán {payeeCount}, danh mục {categoryCount}.",
-        "c": "Monize lưu người nhận thanh toán của bạn ({payeeCount}) và danh mục của bạn ({categoryCount})."
+        "b": "Số lượng bạn lưu trong Pryvanta: người nhận thanh toán {payeeCount}, danh mục {categoryCount}.",
+        "c": "Pryvanta lưu người nhận thanh toán của bạn ({payeeCount}) và danh mục của bạn ({categoryCount})."
       },
       "activityScheduled": {
-        "b": "Monize theo dõi giao dịch định kỳ của bạn, tổng cộng {scheduledCount}.",
-        "c": "Giao dịch được thiết lập trong Monize và lên lịch cho bạn: {scheduledCount}."
+        "b": "Pryvanta theo dõi giao dịch định kỳ của bạn, tổng cộng {scheduledCount}.",
+        "c": "Giao dịch được thiết lập trong Pryvanta và lên lịch cho bạn: {scheduledCount}."
       },
       "warrantiesCovered": {
         "b": "Các bảo hành bạn theo dõi vẫn còn hiệu lực: {warrantyCount}.",
@@ -286,12 +286,12 @@
         "c": "Vào {moverSession}, mã biến động mạnh nhất của bạn là {moverSymbol}, giảm {moverPercent}, lỗ {moverValueChange} trên vị thế của bạn."
       },
       "activityAnniversary": {
-        "b": "Giao dịch đầu tiên của bạn trong Monize là vào {anniversaryFirstDate}, và tuần này tròn {anniversaryYears} kể từ đó.",
-        "c": "Tuần này tròn {anniversaryYears} kể từ khi bạn ghi giao dịch đầu tiên trong Monize, vào {anniversaryFirstDate}."
+        "b": "Giao dịch đầu tiên của bạn trong Pryvanta là vào {anniversaryFirstDate}, và tuần này tròn {anniversaryYears} kể từ đó.",
+        "c": "Tuần này tròn {anniversaryYears} kể từ khi bạn ghi giao dịch đầu tiên trong Pryvanta, vào {anniversaryFirstDate}."
       },
       "activityAccountAnniversary": {
-        "b": "Tài khoản {anniversaryAccountName} của bạn xuất hiện lần đầu trong Monize vào {anniversaryAccountSince}, và tuần này tròn {anniversaryAccountYears}.",
-        "c": "Tuần này tài khoản {anniversaryAccountName} của bạn tròn {anniversaryAccountYears} trong Monize, tính từ giao dịch đầu tiên vào {anniversaryAccountSince}."
+        "b": "Tài khoản {anniversaryAccountName} của bạn xuất hiện lần đầu trong Pryvanta vào {anniversaryAccountSince}, và tuần này tròn {anniversaryAccountYears}.",
+        "c": "Tuần này tài khoản {anniversaryAccountName} của bạn tròn {anniversaryAccountYears} trong Pryvanta, tính từ giao dịch đầu tiên vào {anniversaryAccountSince}."
       },
       "netWorthMilestone": {
         "b": "Giá trị ròng của bạn đã vượt {milestoneAmount} vào {milestoneMonth}.",

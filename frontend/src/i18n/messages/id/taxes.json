@@ -239,7 +239,7 @@
     "retry": "Coba lagi",
     "emptyState": {
       "title": "Belum ada rencana pensiun",
-      "body": "Rencana menentukan rekening tempat kontribusi masuk, batas untuk tiap tahun, dan transaksi yang dihitung sebagai kontribusi. Monize lalu menampilkan jumlah yang sudah dikontribusikan di tiap tahun rencana, hingga tenggat milik rencana itu sendiri, serta ruang kontribusi yang tersisa.",
+      "body": "Rencana menentukan rekening tempat kontribusi masuk, batas untuk tiap tahun, dan transaksi yang dihitung sebagai kontribusi. Pryvanta lalu menampilkan jumlah yang sudah dikontribusikan di tiap tahun rencana, hingga tenggat milik rencana itu sendiri, serta ruang kontribusi yang tersisa.",
       "createButton": "Buat Rencana Pertama Anda"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "Tenggat dan angka batas {plan} untuk tahun rencana {year}.",
       "deadline": "Tenggat",
       "deadlineHelp": "Kosongkan untuk memakai bawaan rencana, yaitu {date}.",
-      "weekendNote": "Tenggat bawaan, {date}, jatuh pada akhir pekan. Monize tidak mengetahui hari libur nasional, jadi periksa tanggal yang ditetapkan otoritas pajak Anda.",
+      "weekendNote": "Tenggat bawaan, {date}, jatuh pada akhir pekan. Pryvanta tidak mengetahui hari libur nasional, jadi periksa tanggal yang ditetapkan otoritas pajak Anda.",
       "useSuggestion": "Pakai hari Senin {date}",
       "window": "Kontribusi dihitung dari {start} sampai {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "Anda memasukkan seluruh ruang yang dimiliki tahun itu, termasuk sisa dari tahun-tahun sebelumnya.",
-        "CUMULATIVE": "Anda hanya memasukkan ruang baru tiap tahun, dan Monize menambahkan sisa yang tidak terpakai dari tahun-tahun sebelumnya."
+        "CUMULATIVE": "Anda hanya memasukkan ruang baru tiap tahun, dan Pryvanta menambahkan sisa yang tidak terpakai dari tahun-tahun sebelumnya."
       },
       "add": "Tambah Batas Lain",
       "moveUp": "Naikkan batas {index}",

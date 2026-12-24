@@ -159,7 +159,7 @@
     },
     "smtpFailure": {
       "title": "郵件傳送失敗",
-      "message": "Monize 無法傳送郵件：{error}。通知與提醒未能送達。"
+      "message": "Pryvanta 無法傳送郵件：{error}。通知與提醒未能送達。"
     },
     "providerOutage": {
       "title": "{provider} 沒有回應",
@@ -182,9 +182,9 @@
     "expiringTitleToday": "{institution}：銀行存取權限今天到期",
     "expiringTitleOneDay": "{institution}：銀行存取權限將在 1 天內到期",
     "expiringTitleDays": "{institution}：銀行存取權限將在 {days} 天內到期",
-    "expiringMessage": "您授權 Monize 讀取 {institution} 的有效期至 {date} 結束。請在 Monize 中續期連線以繼續同步。",
+    "expiringMessage": "您授權 Pryvanta 讀取 {institution} 的有效期至 {date} 結束。請在 Pryvanta 中續期連線以繼續同步。",
     "expiredTitle": "{institution}：銀行存取權限已到期",
-    "expiredMessage": "您授權 Monize 讀取 {institution} 的有效期已結束。請在 Monize 中續期連線以恢復同步。",
+    "expiredMessage": "您授權 Pryvanta 讀取 {institution} 的有效期已結束。請在 Pryvanta 中續期連線以恢復同步。",
     "failedTitle": "{institution}：同步失敗",
     "failedMessage": "{institution} 的每日同步在以下科目失敗：{accounts}。請開啟銀行同步設定查看原因。",
     "failedCredentialsMessage": "由於銀行同步憑證遺失或被拒絕，{institution} 的每日同步無法啟動。請在銀行同步設定中檢查憑證。",
@@ -214,11 +214,11 @@
   },
   "security": {
     "oauthTitle": "新應用程式已連線：{clientName}",
-    "oauthMessage": "應用程式 {clientName} 剛剛獲得存取您 Monize 帳戶的權限。如果不是您本人操作，請立即變更密碼：這會撤銷所有已連線應用程式的存取權限。",
-    "oauthConnectedTitle": "有新的應用程式連線到您的 Monize 帳戶",
+    "oauthMessage": "應用程式 {clientName} 剛剛獲得存取您 Pryvanta 帳戶的權限。如果不是您本人操作，請立即變更密碼：這會撤銷所有已連線應用程式的存取權限。",
+    "oauthConnectedTitle": "有新的應用程式連線到您的 Pryvanta 帳戶",
     "oauthConnectedMessage": "一個自稱 {clientName} 的應用程式已獲得存取權限，其授權將傳送到 {destination}。如果不是您本人操作，請在設定的「已連線的應用程式」中撤銷。",
     "relayTitle": "新連線已回應您的 AI 聊天",
-    "relayMessage": "一個先前從未回應過您 Monize AI 聊天的連線剛剛取得了一則提示。如果您沒有連線此助理，請變更密碼。"
+    "relayMessage": "一個先前從未回應過您 Pryvanta AI 聊天的連線剛剛取得了一則提示。如果您沒有連線此助理，請變更密碼。"
   },
   "payrollDeduction": {
     "resetTitle": "{category}：請確認明年的上限",
@@ -226,68 +226,68 @@
   },
   "shared": {
     "title": "共同支出",
-    "message": "共享群組有更新。開啟 Monize 查看。"
+    "message": "共享群組有更新。開啟 Pryvanta 查看。"
   },
   "native": {
     "payments": {
       "title": "付款提醒",
-      "body": "有一筆帳單或排定付款需要您留意。開啟 Monize 查看詳細資訊。"
+      "body": "有一筆帳單或排定付款需要您留意。開啟 Pryvanta 查看詳細資訊。"
     },
     "budgets": {
       "title": "預算提醒",
-      "body": "您的某個預算需要留意。開啟 Monize 查看詳細資訊。"
+      "body": "您的某個預算需要留意。開啟 Pryvanta 查看詳細資訊。"
     },
     "system": {
       "title": "系統通知",
-      "body": "Monize 有一則系統通知給您。開啟應用程式查看詳細資訊。"
+      "body": "Pryvanta 有一則系統通知給您。開啟應用程式查看詳細資訊。"
     },
     "balances": {
       "title": "餘額提醒",
-      "body": "某個帳戶餘額超過了您設定的閾值。開啟 Monize 查看詳細資訊。"
+      "body": "某個帳戶餘額超過了您設定的閾值。開啟 Pryvanta 查看詳細資訊。"
     },
     "investments": {
       "title": "投資變動",
-      "body": "您的投資今天發生了變動。開啟 Monize 查看詳細資訊。"
+      "body": "您的投資今天發生了變動。開啟 Pryvanta 查看詳細資訊。"
     },
     "strategies": {
       "title": "策略訊號",
-      "body": "您的某個策略變更了建議。開啟 Monize 查看詳細資訊。"
+      "body": "您的某個策略變更了建議。開啟 Pryvanta 查看詳細資訊。"
     },
     "bank_sync": {
       "title": "銀行連線",
-      "body": "有銀行連線需要您留意。開啟 Monize 查看詳細資訊。"
+      "body": "有銀行連線需要您留意。開啟 Pryvanta 查看詳細資訊。"
     },
     "bank_sync_activity": {
       "title": "銀行同步",
-      "body": "您的銀行同步有新消息。開啟 Monize 查看詳細資訊。"
+      "body": "您的銀行同步有新消息。開啟 Pryvanta 查看詳細資訊。"
     },
     "email_receipts": {
       "title": "電子郵件收據需要關注",
-      "body": "您的收據收件箱中的一些電子郵件需要個人檔案或修正。打開 Monize 以瞭解詳情。"
+      "body": "您的收據收件箱中的一些電子郵件需要個人檔案或修正。打開 Pryvanta 以瞭解詳情。"
     },
     "bonds": {
       "title": "債券通知",
-      "body": "您的某檔債券有新消息。開啟 Monize 查看詳細資料。"
+      "body": "您的某檔債券有新消息。開啟 Pryvanta 查看詳細資料。"
     },
     "ai_review": {
       "title": "AI 審核提案",
-      "body": "部分 AI 審核提案正在等待您的決定。開啟 Monize 查看詳細資料。"
+      "body": "部分 AI 審核提案正在等待您的決定。開啟 Pryvanta 查看詳細資料。"
     },
     "warranties": {
       "title": "保固提醒",
-      "body": "您有一項保固即將到期。開啟 Monize 查看詳細資料。"
+      "body": "您有一項保固即將到期。開啟 Pryvanta 查看詳細資料。"
     },
     "shared_expenses": {
       "title": "共同支出",
-      "body": "共享群組有更新。開啟 Monize 查看。"
+      "body": "共享群組有更新。開啟 Pryvanta 查看。"
     },
     "security": {
       "title": "安全通知",
-      "body": "有權存取您 Monize 帳戶的人員發生了變化。開啟 Monize 查看詳細資料。"
+      "body": "有權存取您 Pryvanta 帳戶的人員發生了變化。開啟 Pryvanta 查看詳細資料。"
     },
     "fallback": {
-      "title": "Monize",
-      "body": "您在 Monize 中有一則新通知。"
+      "title": "Pryvanta",
+      "body": "您在 Pryvanta 中有一則新通知。"
     }
   }
 }

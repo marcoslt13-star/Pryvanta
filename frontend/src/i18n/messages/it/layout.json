@@ -27,8 +27,8 @@
     "dismissAriaLabel": "Chiudi avviso HTTPS"
   },
   "updateBanner": {
-    "availableWithVersion": "Monize v{version} è disponibile",
-    "availableGeneric": "È disponibile una nuova versione di Monize",
+    "availableWithVersion": "Pryvanta v{version} è disponibile",
+    "availableGeneric": "È disponibile una nuova versione di Pryvanta",
     "runningVersion": "(versione attuale v{version})",
     "releaseNotes": "Note di rilascio",
     "dismiss": "Chiudi",
@@ -167,25 +167,25 @@
     "collapsedTitleWithContext": "{title} – {context}"
   },
   "bootSplash": {
-    "loading": "Caricamento di Monize",
+    "loading": "Caricamento di Pryvanta",
     "slowMessage": "Sta impiegando più tempo del previsto. Verifica la connessione.",
     "reload": "Ricarica l'app"
   },
   "offlineFallback": {
     "title": "Impossibile connettersi",
-    "message": "Monize non è riuscito a raggiungere il server. Verifica la connessione e riprova.",
+    "message": "Pryvanta non è riuscito a raggiungere il server. Verifica la connessione e riprova.",
     "retry": "Riprova"
   },
   "pushBanner": {
     "enableTitle": "Attivare le notifiche?",
-    "enableBody": "Monize può ricordarti bollette e limiti di budget su questo dispositivo, anche con l'app chiusa. Il browser ti chiederà l'autorizzazione.",
+    "enableBody": "Pryvanta può ricordarti bollette e limiti di budget su questo dispositivo, anche con l'app chiusa. Il browser ti chiederà l'autorizzazione.",
     "enableButton": "Attiva",
     "enabling": "Attivazione…",
-    "installIosTitle": "Aggiungi prima Monize alla schermata Home.",
-    "installIosBody": "Su iPhone e iPad le notifiche funzionano solo dall'app installata. Tocca Condividi, poi Aggiungi a Home, e apri Monize da lì.",
-    "blockedTitle": "Le notifiche sono bloccate per Monize.",
-    "blockedBody": "Consentile nelle impostazioni del sito del browser per questa pagina. Monize non può chiedere di nuovo da solo.",
-    "blockedIosBody": "Apri Impostazioni iOS, poi Notifiche, poi Monize, e consentile lì. Se Monize non è in elenco, rimuovilo dalla schermata Home e aggiungilo di nuovo.",
+    "installIosTitle": "Aggiungi prima Pryvanta alla schermata Home.",
+    "installIosBody": "Su iPhone e iPad le notifiche funzionano solo dall'app installata. Tocca Condividi, poi Aggiungi a Home, e apri Pryvanta da lì.",
+    "blockedTitle": "Le notifiche sono bloccate per Pryvanta.",
+    "blockedBody": "Consentile nelle impostazioni del sito del browser per questa pagina. Pryvanta non può chiedere di nuovo da solo.",
+    "blockedIosBody": "Apri Impostazioni iOS, poi Notifiche, poi Pryvanta, e consentile lì. Se Pryvanta non è in elenco, rimuovilo dalla schermata Home e aggiungilo di nuovo.",
     "dismiss": "Non ora"
   }
 }

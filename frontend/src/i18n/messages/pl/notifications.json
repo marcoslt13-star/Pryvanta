@@ -159,7 +159,7 @@
     },
     "smtpFailure": {
       "title": "Wysyłanie e-maili nie działa",
-      "message": "Monize nie mógł wysłać e-maila: {error}. Powiadomienia i przypomnienia nie są dostarczane."
+      "message": "Pryvanta nie mógł wysłać e-maila: {error}. Powiadomienia i przypomnienia nie są dostarczane."
     },
     "providerOutage": {
       "title": "{provider} nie odpowiada",
@@ -182,9 +182,9 @@
     "expiringTitleToday": "{institution}: dostęp do banku kończy się dzisiaj",
     "expiringTitleOneDay": "{institution}: dostęp do banku kończy się w ciągu 1 dnia",
     "expiringTitleDays": "{institution}: dostęp do banku kończy się w ciągu {days} dni",
-    "expiringMessage": "Twoja zgoda na odczyt {institution} przez Monize kończy się w dniu {date}. Odnów połączenie w Monize, aby dalej synchronizować.",
+    "expiringMessage": "Twoja zgoda na odczyt {institution} przez Pryvanta kończy się w dniu {date}. Odnów połączenie w Pryvanta, aby dalej synchronizować.",
     "expiredTitle": "{institution}: dostęp do banku wygasł",
-    "expiredMessage": "Twoja zgoda na odczyt {institution} przez Monize wygasła. Odnów połączenie w Monize, aby wznowić synchronizację.",
+    "expiredMessage": "Twoja zgoda na odczyt {institution} przez Pryvanta wygasła. Odnów połączenie w Pryvanta, aby wznowić synchronizację.",
     "failedTitle": "{institution}: synchronizacja nie powiodła się",
     "failedMessage": "Codzienna synchronizacja {institution} nie powiodła się dla: {accounts}. Otwórz ustawienia synchronizacji bankowej, aby zobaczyć przyczynę.",
     "failedCredentialsMessage": "Codzienna synchronizacja {institution} nie mogła się rozpocząć, ponieważ brakuje danych uwierzytelniających synchronizacji bankowej lub zostały odrzucone. Sprawdź je w ustawieniach synchronizacji bankowej.",
@@ -214,11 +214,11 @@
   },
   "security": {
     "oauthTitle": "Połączono nową aplikację: {clientName}",
-    "oauthMessage": "Aplikacja {clientName} właśnie otrzymała dostęp do Twojego konta Monize. Jeśli to nie Ty, zmień teraz hasło: unieważni to dostęp wszystkich połączonych aplikacji.",
-    "oauthConnectedTitle": "Nowa aplikacja połączona z Twoim kontem Monize",
+    "oauthMessage": "Aplikacja {clientName} właśnie otrzymała dostęp do Twojego konta Pryvanta. Jeśli to nie Ty, zmień teraz hasło: unieważni to dostęp wszystkich połączonych aplikacji.",
+    "oauthConnectedTitle": "Nowa aplikacja połączona z Twoim kontem Pryvanta",
     "oauthConnectedMessage": "Aplikacja nazywająca siebie {clientName} otrzymała dostęp, a jej autoryzacje trafiają na adres {destination}. Jeśli to nie Ty, odwołaj ją w Ustawieniach w sekcji „Połączone aplikacje”.",
     "relayTitle": "Nowe połączenie odpowiedziało w Twoim czacie AI",
-    "relayMessage": "Połączenie, które wcześniej nie odpowiadało w Twoim czacie AI Monize, właśnie pobrało zapytanie. Jeśli ten asystent nie został połączony przez Ciebie, zmień hasło."
+    "relayMessage": "Połączenie, które wcześniej nie odpowiadało w Twoim czacie AI Pryvanta, właśnie pobrało zapytanie. Jeśli ten asystent nie został połączony przez Ciebie, zmień hasło."
   },
   "payrollDeduction": {
     "resetTitle": "{category}: potwierdź maksimum na przyszły rok",
@@ -226,68 +226,68 @@
   },
   "shared": {
     "title": "Rozliczenia",
-    "message": "W grupie rozliczeń są zmiany. Otwórz Monize, aby je sprawdzić."
+    "message": "W grupie rozliczeń są zmiany. Otwórz Pryvanta, aby je sprawdzić."
   },
   "native": {
     "payments": {
       "title": "Przypomnienie o płatności",
-      "body": "Rachunek lub zaplanowana płatność wymaga Twojej uwagi. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Rachunek lub zaplanowana płatność wymaga Twojej uwagi. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "budgets": {
       "title": "Alert budżetowy",
-      "body": "Jeden z Twoich budżetów wymaga uwagi. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Jeden z Twoich budżetów wymaga uwagi. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "system": {
       "title": "Komunikat systemowy",
-      "body": "Monize ma dla Ciebie komunikat systemowy. Otwórz aplikację, aby zobaczyć szczegóły."
+      "body": "Pryvanta ma dla Ciebie komunikat systemowy. Otwórz aplikację, aby zobaczyć szczegóły."
     },
     "balances": {
       "title": "Alert salda",
-      "body": "Saldo konta przekroczyło ustawiony przez Ciebie próg. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Saldo konta przekroczyło ustawiony przez Ciebie próg. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "investments": {
       "title": "Ruch inwestycji",
-      "body": "Twoje inwestycje zmieniły się dzisiaj. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Twoje inwestycje zmieniły się dzisiaj. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "strategies": {
       "title": "Sygnał strategii",
-      "body": "Jedna z Twoich strategii zmieniła swoją rekomendację. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Jedna z Twoich strategii zmieniła swoją rekomendację. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "bank_sync": {
       "title": "Połączenie bankowe",
-      "body": "Połączenie bankowe wymaga uwagi. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Połączenie bankowe wymaga uwagi. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "bank_sync_activity": {
       "title": "Synchronizacja bankowa",
-      "body": "Synchronizacja bankowa ma nowe informacje. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Synchronizacja bankowa ma nowe informacje. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "email_receipts": {
       "title": "Potwierdzenia e-maili wymagają uwagi",
-      "body": "Kilka wiadomości e-mail w skrzynce potwierdzeń wymaga profilu lub poprawy. Otwórz Monize, aby uzyskać szczegóły."
+      "body": "Kilka wiadomości e-mail w skrzynce potwierdzeń wymaga profilu lub poprawy. Otwórz Pryvanta, aby uzyskać szczegóły."
     },
     "bonds": {
       "title": "Powiadomienie o obligacjach",
-      "body": "Co najmniej jedna z Twoich obligacji ma nowe informacje. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Co najmniej jedna z Twoich obligacji ma nowe informacje. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "ai_review": {
       "title": "Propozycje przeglądu AI",
-      "body": "Część propozycji przeglądu AI czeka na Twoją decyzję. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Część propozycji przeglądu AI czeka na Twoją decyzję. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "warranties": {
       "title": "Przypomnienie o gwarancji",
-      "body": "Jedna z Twoich gwarancji wkrótce wygaśnie. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Jedna z Twoich gwarancji wkrótce wygaśnie. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "shared_expenses": {
       "title": "Rozliczenia",
-      "body": "W grupie rozliczeń są zmiany. Otwórz Monize, aby je sprawdzić."
+      "body": "W grupie rozliczeń są zmiany. Otwórz Pryvanta, aby je sprawdzić."
     },
     "security": {
       "title": "Powiadomienie o bezpieczeństwie",
-      "body": "Zmieniło się coś w tym, kto ma dostęp do Twojego konta Monize. Otwórz Monize, aby zobaczyć szczegóły."
+      "body": "Zmieniło się coś w tym, kto ma dostęp do Twojego konta Pryvanta. Otwórz Pryvanta, aby zobaczyć szczegóły."
     },
     "fallback": {
-      "title": "Monize",
-      "body": "Masz nowe powiadomienie w Monize."
+      "title": "Pryvanta",
+      "body": "Masz nowe powiadomienie w Pryvanta."
     }
   }
 }

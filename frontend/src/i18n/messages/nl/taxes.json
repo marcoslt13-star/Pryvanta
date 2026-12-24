@@ -239,7 +239,7 @@
     "retry": "Opnieuw proberen",
     "emptyState": {
       "title": "Nog geen pensioenplannen",
-      "body": "Een plan geeft aan op welke rekeningen de bijdragen van een persoon binnenkomen, wat de limiet voor elk jaar is en wat als bijdrage telt. Monize toont dan wat er in elk planjaar is bijgedragen, tot de eigen deadline van het plan, en hoeveel ruimte er nog is.",
+      "body": "Een plan geeft aan op welke rekeningen de bijdragen van een persoon binnenkomen, wat de limiet voor elk jaar is en wat als bijdrage telt. Pryvanta toont dan wat er in elk planjaar is bijgedragen, tot de eigen deadline van het plan, en hoeveel ruimte er nog is.",
       "createButton": "Maak uw eerste plan"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "De deadline en de limietbedragen van {plan} voor planjaar {year}.",
       "deadline": "Deadline",
       "deadlineHelp": "Laat leeg om de standaarddeadline van het plan te gebruiken, {date}.",
-      "weekendNote": "De standaarddeadline, {date}, valt in een weekend. Monize kent geen feestdagen, dus controleer de datum die uw belastingdienst opgeeft.",
+      "weekendNote": "De standaarddeadline, {date}, valt in een weekend. Pryvanta kent geen feestdagen, dus controleer de datum die uw belastingdienst opgeeft.",
       "useSuggestion": "Maandag {date} gebruiken",
       "window": "Bijdragen tellen van {start} tot {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "U voert alle ruimte van het jaar in, inclusief wat van eerdere jaren over is.",
-        "CUMULATIVE": "U voert alleen de nieuwe ruimte van elk jaar in, en Monize telt op wat eerdere jaren ongebruikt hebben gelaten."
+        "CUMULATIVE": "U voert alleen de nieuwe ruimte van elk jaar in, en Pryvanta telt op wat eerdere jaren ongebruikt hebben gelaten."
       },
       "add": "Nog een limiet toevoegen",
       "moveUp": "Limiet {index} omhoog verplaatsen",

@@ -10,7 +10,7 @@
   },
   "mailbox": {
     "heading": "Skrzynka pocztowa",
-    "description": "Potwierdzenia zamówień są odczytywane przez IMAP z osobnej skrzynki pocztowej. Monize tylko ją odczytuje: nigdy nie zmienia, nie przenosi ani nie usuwa żadnej wiadomości.",
+    "description": "Potwierdzenia zamówień są odczytywane przez IMAP z osobnej skrzynki pocztowej. Pryvanta tylko ją odczytuje: nigdy nie zmienia, nie przenosi ani nie usuwa żadnej wiadomości.",
     "loading": "Wczytywanie skrzynki pocztowej",
     "dedicatedWarning": "Użyj osobnej skrzynki pocztowej. Odczytywana jest każda wiadomość w folderze, więc powinny w nim być wyłącznie potwierdzenia zamówień.",
     "encryptionUnavailable": "Ten serwer nie potrafi szyfrować sekretów, więc hasło ani połączenie ze skrzynką nie mogą zostać zapisane. Poproś administratora o skonfigurowanie szyfrowania.",
@@ -21,7 +21,7 @@
     },
     "oauth": {
       "heading": "Połącz konto",
-      "explanation": "Google i Microsoft 365 zwykle odrzucają zwykłe hasło. Zaloguj się zamiast tego u dostawcy: dajesz Monize dostęp do skrzynki i nigdy nie wpisujesz tu jej hasła.",
+      "explanation": "Google i Microsoft 365 zwykle odrzucają zwykłe hasło. Zaloguj się zamiast tego u dostawcy: dajesz Pryvanta dostęp do skrzynki i nigdy nie wpisujesz tu jej hasła.",
       "connect": {
         "google": "Połącz z Google",
         "microsoft": "Połącz z Microsoft"
@@ -39,11 +39,11 @@
       "disconnect": "Rozłącz",
       "disconnectDialog": {
         "title": "Rozłączyć skrzynkę pocztową?",
-        "message": "Monize usunie zapisany dostęp do {provider} i przestanie odczytywać skrzynkę. Zapisane już wiadomości zostaną zachowane."
+        "message": "Pryvanta usunie zapisany dostęp do {provider} i przestanie odczytywać skrzynkę. Zapisane już wiadomości zostaną zachowane."
       },
       "disconnected": "Skrzynka pocztowa rozłączona",
       "disconnectFailed": "Nie udało się rozłączyć skrzynki pocztowej",
-      "revokeNote": "Rozłączenie nie cofa udzielonego uprawnienia. Aby je wycofać, usuń Monize na stronie uprawnień {provider}.",
+      "revokeNote": "Rozłączenie nie cofa udzielonego uprawnienia. Aby je wycofać, usuń Pryvanta na stronie uprawnień {provider}.",
       "revokeLink": {
         "google": "Otwórz uprawnienia konta Google",
         "microsoft": "Otwórz uprawnienia aplikacji Microsoft"
@@ -80,7 +80,7 @@
       "folderLabel": "Folder",
       "folderHelp": "Folder do odczytu. Jest otwierany tylko do odczytu.",
       "enabledLabel": "Odczytuj skrzynkę automatycznie",
-      "enabledHelp": "Steruje tylko automatycznym odczytem: gdy włączone, Monize sprawdza skrzynkę co 15 minut. Wyłączenie nie rozłącza skrzynki, a Sprawdź teraz sprawdza ją niezależnie od tego, czy ta opcja jest włączona.",
+      "enabledHelp": "Steruje tylko automatycznym odczytem: gdy włączone, Pryvanta sprawdza skrzynkę co 15 minut. Wyłączenie nie rozłącza skrzynki, a Sprawdź teraz sprawdza ją niezależnie od tego, czy ta opcja jest włączona.",
       "aiModeLabel": "Tryb AI",
       "aiModeHelp": "Czy sprawdzanie skrzynki może używać skonfigurowanego przez Ciebie dostawcy AI przy paragonach. Rozpoznaj z AI i Przygotuj parser z AI proszą asystenta w czacie o pomoc w każdym trybie, a odpowiedź AI to zawsze propozycja lub szkic, który akceptujesz Ty.",
       "aiModes": {
@@ -136,9 +136,9 @@
         "heading": "Wynik importu",
         "file": "{name}: zapisano {stored}, duplikaty {duplicates}, pominięto {skipped}",
         "summary": "{processed, plural, one {Przetworzono # oczekującą wiadomość.} few {Przetworzono # oczekujące wiadomości.} many {Przetworzono # oczekujących wiadomości.} other {Przetworzono # oczekującej wiadomości.}}",
-        "pendingLeft": "{count, plural, one {# wiadomość nadal czeka na przetworzenie. Monize przetworzy ją przy następnym odczycie skrzynki.} few {# wiadomości nadal czekają na przetworzenie. Monize przetworzy je przy następnym odczycie skrzynki.} many {# wiadomości nadal czeka na przetworzenie. Monize przetworzy je przy następnym odczycie skrzynki.} other {# wiadomości nadal czeka na przetworzenie. Monize przetworzy je przy następnym odczycie skrzynki.}}",
+        "pendingLeft": "{count, plural, one {# wiadomość nadal czeka na przetworzenie. Pryvanta przetworzy ją przy następnym odczycie skrzynki.} few {# wiadomości nadal czekają na przetworzenie. Pryvanta przetworzy je przy następnym odczycie skrzynki.} many {# wiadomości nadal czeka na przetworzenie. Pryvanta przetworzy je przy następnym odczycie skrzynki.} other {# wiadomości nadal czeka na przetworzenie. Pryvanta przetworzy je przy następnym odczycie skrzynki.}}",
         "processFailed": "{count, plural, one {Nie udało się przetworzyć # wiadomości.} few {Nie udało się przetworzyć # wiadomości.} many {Nie udało się przetworzyć # wiadomości.} other {Nie udało się przetworzyć # wiadomości.}}",
-        "processingStopped": "Przetwarzanie zaimportowanych wiadomości zostało zatrzymane. Wiadomości zostały zachowane. Monize przetworzy je przy następnym odczycie skrzynki.",
+        "processingStopped": "Przetwarzanie zaimportowanych wiadomości zostało zatrzymane. Wiadomości zostały zachowane. Pryvanta przetworzy je przy następnym odczycie skrzynki.",
         "truncated": "Nie odczytano wiadomości: {count}, ponieważ jeden import ma limit. Importuj je ponownie w drugim przebiegu.",
         "oversized": "{name}: nie wysłano wiadomości większych niż {max}: {count}.",
         "stopped": "Import zatrzymał się po {done} z {total} części. Zaimportowane już e-maile zostają zachowane. Aby kontynuować, zaimportuj te same pliki jeszcze raz. E-maile zaimportowane wcześniej nie są zapisywane drugi raz.",
@@ -471,7 +471,7 @@
       "delete": "Usuwaj",
       "readHelp": "Parser odczytuje każdą pasującą wiadomość za pomocą wzorców poniżej.",
       "ignoreHelp": "Każda wiadomość pasująca do tego parsera jest ignorowana po nadejściu: niczego nie proponuje. Dla nadawców, których poczty nigdy nie chcesz obsługiwać.",
-      "deleteHelp": "Każda wiadomość pasująca do tego parsera jest usuwana z Monize po nadejściu (zostaje w Twojej skrzynce). Usuniętej wiadomości nie można przywrócić.",
+      "deleteHelp": "Każda wiadomość pasująca do tego parsera jest usuwana z Pryvanta po nadejściu (zostaje w Twojej skrzynce). Usuniętej wiadomości nie można przywrócić.",
       "noReading": "Ten parser niczego nie odczytuje, więc nie potrzebuje wzorców, kategorii ani dopasowania. O tym, które wiadomości przejmuje, decydują domeny nadawców i słowa z tematu powyżej."
     },
     "preview": {
@@ -1357,7 +1357,7 @@
     "steps": {
       "mailbox": {
         "title": "Połącz skrzynkę pocztową",
-        "body": "Użyj dedykowanej skrzynki, na którą trafiają potwierdzenia zamówień. Monize tylko ją czyta.",
+        "body": "Użyj dedykowanej skrzynki, na którą trafiają potwierdzenia zamówień. Pryvanta tylko ją czyta.",
         "action": "Połącz skrzynkę pocztową"
       },
       "emails": {
@@ -1367,7 +1367,7 @@
       },
       "profile": {
         "title": "Utwórz profil dla nadawcy",
-        "body": "Profil mówi Monize, jak odczytywać potwierdzenia zamówień jednego nadawcy. Napisz go albo przygotuj szkic na podstawie zapisanej wiadomości.",
+        "body": "Profil mówi Pryvanta, jak odczytywać potwierdzenia zamówień jednego nadawcy. Napisz go albo przygotuj szkic na podstawie zapisanej wiadomości.",
         "action": "Otwórz profile"
       },
       "review": {
