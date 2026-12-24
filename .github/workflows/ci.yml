@@ -835,8 +835,10 @@ jobs:
         run: uv tool install zizmor
       - name: Run zizmor
         run: zizmor --format sarif .github/workflows/ > zizmor.sarif || true
+      # Code scanning is not available to this repository while it is private
+      # (it needs GitHub Advanced Security), so the upload would fail the job.
       - name: Upload SARIF
-        if: always()
+        if: always() && !github.event.repository.private
         uses: github/codeql-action/upload-sarif@fb0994ef1c058010acf1efccff928b0a83b1ed54 # v4.32.6
         with:
           sarif_file: zizmor.sarif
