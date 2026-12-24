@@ -49,7 +49,7 @@ export class McpRelayTools {
         title: "Wait for the next chat prompt",
         annotations: READ_ONLY,
         description:
-          "Long-poll for the next prompt typed in the Pryvanta web chat. " +
+          "Long-poll for the next Pryvanta web chat prompt. " +
           "{ hasPrompt: false }: call again. With stop: true the user went " +
           "inactive: exit, they will reconnect you. With heldElsewhere: true " +
           "another connection of this account serves the chat: stop and " +
