@@ -1,6 +1,6 @@
 # Shared Access (Delegated Users)
 
-Shared Access lets you grant another person scoped access to your Monize accounts -- ideal for spouses, family members, accountants, or bookkeepers who need to view (and optionally update) parts of your financial data without sharing your password.
+Shared Access lets you grant another person scoped access to your Pryvanta accounts -- ideal for spouses, family members, accountants, or bookkeepers who need to view (and optionally update) parts of your financial data without sharing your password.
 
 There are two ways an account can be shared, and they are chosen per account, per person:
 
@@ -16,7 +16,7 @@ Each delegate has their own login. Shared Access is not available in demo mode.
 ---
 
 > [!NOTE]
-> **Monize for Windows:** Shared Access works, but everyone signs in on the PC running Monize, in its window or in a browser on that PC, because nothing else can reach it.
+> **Pryvanta for Windows:** Shared Access works, but everyone signs in on the PC running Pryvanta, in its window or in a browser on that PC, because nothing else can reach it.
 
 ## Concepts
 
@@ -26,7 +26,7 @@ Each delegate has their own login. Shared Access is not available in demo mode.
 | **Delegate** | A separate user who has been granted access to one or more of the owner's accounts |
 | **Grantee** | A delegate viewed from the perspective of a specific joint account -- the person the account is shared *with* |
 | **Delegate-only user** | A user account that was created by an owner via Shared Access and has never registered or claimed their own data |
-| **Full account** | A delegate who is a Monize user in their own right: they own accounts, share their own data with someone, or are an administrator. Only full accounts can be given joint access. |
+| **Full account** | A delegate who is a Pryvanta user in their own right: they own accounts, share their own data with someone, or are an administrator. Only full accounts can be given joint access. |
 | **Acting as** | The session state when a delegate is currently viewing an owner's data |
 | **Joint account** | An account the owner has flagged as joint for a particular delegate, making it appear natively in that delegate's own data |
 
@@ -52,23 +52,23 @@ The page lists everyone you have shared with. Each row shows the person's email 
 
 ![The Add delegate dialog for a new email address, with the name fields, the email invite switch and the password field](images/shared-access-add.png)
 
-Monize checks the address against existing Monize logins a moment after you stop typing ("Checking this email against existing Monize accounts..."). From there, one of three paths applies:
+Pryvanta checks the address against existing Pryvanta logins a moment after you stop typing ("Checking this email against existing Pryvanta accounts..."). From there, one of three paths applies:
 
 | Scenario | What you do | Result |
 |----------|-------------|--------|
-| **Email already has a Monize login** | Click **Add delegate** | The existing user gains access using their current login. No password or invite step, and their credentials are never touched. |
+| **Email already has a Pryvanta login** | Click **Add delegate** | The existing user gains access using their current login. No password or invite step, and their credentials are never touched. |
 | **New email, you set the password** | Optionally enter a **First name** and **Last name**, then a **Password** | A new user is created with that password. Share it with the delegate out-of-band; they can change it after signing in. |
 | **New email, send an email invite** | Optionally enter the names, then turn on **Send an email invite instead of setting a password** | A new user is created with no password. An invite email is sent containing a one-time link valid for 24 hours; the delegate sets their own password. |
 
-![The Add delegate dialog for an address that already has a Monize login: the person keeps their own credentials](images/shared-access-add-existing.png)
+![The Add delegate dialog for an address that already has a Pryvanta login: the person keeps their own credentials](images/shared-access-add-existing.png)
 
 > [!NOTE]
-> The password must meet Monize's standard requirements: at least 12 characters, with an uppercase letter, a lowercase letter, a number and a special character. Passwords are also checked against the [Have I Been Pwned](https://haveibeenpwned.com/) breach database. The email invite needs outbound email; on a server without it, set a password instead.
+> The password must meet Pryvanta's standard requirements: at least 12 characters, with an uppercase letter, a lowercase letter, a number and a special character. Passwords are also checked against the [Have I Been Pwned](https://haveibeenpwned.com/) breach database. The email invite needs outbound email; on a server without it, set a password instead.
 
 If the address check itself fails (for example, the server could not be reached), the dialog says so and pauses adding the delegate until a **Check again** succeeds. That way an existing person's password can never be overwritten by mistake.
 
 > [!IMPORTANT]
-> **Joint access and account type.** A delegate you create here with a password or invite is an *owner-managed* identity. Joint sharing is offered only for delegates who are full Monize accounts of their own, so if you intend to share an account jointly with your spouse, have them register (or add them by their existing email) rather than creating a credential for them.
+> **Joint access and account type.** A delegate you create here with a password or invite is an *owner-managed* identity. Joint sharing is offered only for delegates who are full Pryvanta accounts of their own, so if you intend to share an account jointly with your spouse, have them register (or add them by their existing email) rather than creating a credential for them.
 
 After the delegate is added, they appear in the list with zero accounts granted. The next step is to configure permissions.
 
@@ -102,7 +102,7 @@ Each account row has five toggles:
 
 Accounts are grouped by type (Chequing, Savings, Credit Card, etc.), and each group has a **Grant all** row whose toggles switch a column on or off for every account in the group -- turning on Create, Edit, Delete or Joint there turns on Read as well. This lets you scope access broadly, for example sharing all chequing accounts with your spouse while keeping investment accounts private.
 
-**Joint is disabled for delegates who are not full Monize accounts.** Hovering the toggle explains why: *"Joint accounts can only be shared with users who have their own Monize account"*.
+**Joint is disabled for delegates who are not full Pryvanta accounts.** Hovering the toggle explains why: *"Joint accounts can only be shared with users who have their own Pryvanta account"*.
 
 > [!NOTE]
 > **You can only share what you own.** Accounts that somebody else shared with you do not appear in this tab at all, so a joint account can never be re-shared onward -- only its owner can share it.
@@ -288,7 +288,7 @@ When the delegate is acting as you, their navigation is filtered to what they ca
 - Transactions involving an account the delegate cannot read display the inaccessible side as **Hidden account** in transfers
 - The delegate can mark accounts as favourites independently of your own favourites -- their dashboard ordering does not affect yours
 
-If a delegate has no Monize data of their own and only one person shares with them, they go straight into that person's data after signing in.
+If a delegate has no Pryvanta data of their own and only one person shares with them, they go straight into that person's data after signing in.
 
 ---
 
@@ -326,7 +326,7 @@ A reset also signs the delegate out everywhere, removes their trusted devices an
 
 The **Reset password** button is greyed out (hover it for the reason) for delegates who:
 
-- Have registered their own Monize account (they own their credentials -- you cannot overwrite them)
+- Have registered their own Pryvanta account (they own their credentials -- you cannot overwrite them)
 - Own financial accounts of their own
 - Are also delegates for a different owner
 - Have the admin role
@@ -335,7 +335,7 @@ The **Reset password** button is greyed out (hover it for the reason) for delega
 In any of these cases, the delegate must use the standard **Forgot Password** flow on the login page.
 
 > [!NOTE]
-> Because joint sharing requires a full Monize account, a delegate you share jointly with always manages their own password.
+> Because joint sharing requires a full Pryvanta account, a delegate you share jointly with always manages their own password.
 
 ---
 

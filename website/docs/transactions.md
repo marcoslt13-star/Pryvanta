@@ -1,6 +1,6 @@
 # Transactions
 
-Transactions are the core of your financial data in Monize. This page covers creating, searching, filtering, and managing transactions.
+Transactions are the core of your financial data in Pryvanta. This page covers creating, searching, filtering, and managing transactions.
 
 ---
 
@@ -61,7 +61,7 @@ In either mode, **Split** opens the split lines in a window of their own: **OK**
 | **Status** | No | Unreconciled, Cleared, Reconciled, or Void |
 | **Attachments** | No | Receipts, invoices, and other files (see [Attachments](#attachments)) |
 
-The Payee and Category lists show each payee's logo and each category's icon, and the one you pick keeps its mark in the field. Every account list in Monize, and the account, payee and category filters, are marked the same way.
+The Payee and Category lists show each payee's logo and each category's icon, and the one you pick keeps its mark in the field. Every account list in Pryvanta, and the account, payee and category filters, are marked the same way.
 
 Picking a payee fills in its default category, if you have not chosen one yet. A payee without a default category fills in the category of its most recent transaction instead (transfers, split and void transactions are passed over); this applies to new transactions only, and you can change the category before saving. When the Amount is an expense or income, its sign follows the category you choose, unless that category has automatic sign turned off.
 
@@ -123,7 +123,7 @@ The number of entries shown in the popover is configurable from **3** to **20** 
 
 ### Foreign-Currency Transactions
 
-When you were charged in a currency other than the account's, click the currency button beside the Amount field and pick the **Entry currency**. Type the amount exactly as it appears on your statement: Monize fetches the exchange rate for the transaction's date and shows the converted total in the account's currency, with the rate it used. If the account has a foreign currency conversion fee set, the fee is included and named. Where no rate is found, enter the converted amount yourself.
+When you were charged in a currency other than the account's, click the currency button beside the Amount field and pick the **Entry currency**. Type the amount exactly as it appears on your statement: Pryvanta fetches the exchange rate for the transaction's date and shows the converted total in the account's currency, with the rate it used. If the account has a foreign currency conversion fee set, the fee is included and named. Where no rate is found, enter the converted amount yourself.
 
 The register can show such a transaction in the account's currency or the original one.
 
@@ -135,7 +135,7 @@ Every transaction can carry files -- receipts, invoices, statements. In the form
 - **Scan document** takes a photo with your phone's camera (or picks one on a desktop), finds the page in it, and lets you straighten it, drag its corners, and choose a colour, greyscale, or black-and-white finish before attaching it. The original photo is kept beside the clean copy
 - On a new transaction the files are uploaded when you save it
 
-Click an attachment to preview it inside Monize, in a window as tall as your screen. Images and PDFs both offer **Fit to screen** or **Actual size**. A PDF is shown page by page: **Fit to screen** shows each whole page in the window, and **Actual size** shows it at its printed size, scrolling sideways when a page is wider than the window. **Download** is at the bottom.
+Click an attachment to preview it inside Pryvanta, in a window as tall as your screen. Images and PDFs both offer **Fit to screen** or **Actual size**. A PDF is shown page by page: **Fit to screen** shows each whole page in the window, and **Actual size** shows it at its printed size, scrolling sideways when a page is wider than the window. **Download** is at the bottom.
 
 ![A hotel bill paid in euros, with its invoice attached](images/transaction-attachments.png)
 
@@ -145,7 +145,7 @@ The register has an **Attachments** column with the count, and the **Attachments
 
 ## Quick Add
 
-Quick Add is a one-line way to record a transaction. You type a sentence such as `84.37 loblaws groceries`, Monize reads it into the fields of a transaction, and you save it as shown or change any part of it first. Nothing leaves your Monize server while it reads the line.
+Quick Add is a one-line way to record a transaction. You type a sentence such as `84.37 loblaws groceries`, Pryvanta reads it into the fields of a transaction, and you save it as shown or change any part of it first. Nothing leaves your Pryvanta server while it reads the line.
 
 A short guided tour, started from **Settings > Guided Tours**, has you try Quick Add on a line of your own and shows where to choose what the **+** button opens on a phone.
 
@@ -153,7 +153,7 @@ A short guided tour, started from **Settings > Guided Tours**, has you try Quick
 
 - On a wide screen, click **Quick Add** beside **+ New Transaction** on the Transactions page.
 - On a phone, tap the **+** button while the Transactions page is showing. See [Mobile Navigation](settings-and-security.md#mobile-navigation) to make the **+** open the New Transaction form instead.
-- From any page, open the command palette and type a line that has an amount in it. A **Quick add** row appears, such as "Quick add: $84.37 Loblaws". Choose it and Monize goes to the Transactions page with Quick Add open on your line.
+- From any page, open the command palette and type a line that has an amount in it. A **Quick add** row appears, such as "Quick add: $84.37 Loblaws". Choose it and Pryvanta goes to the Transactions page with Quick Add open on your line.
 
 Quick Add guesses the account from the payee: if most of your recent transactions with that payee were on one account (say, `43.55 lcbo` when you usually pay the LCBO with your Visa), Quick Add suggests that account even when you are viewing the Transactions page filtered to another one. The filtered account is then listed first when you click the chip, followed by the payee's other recent accounts. A payee you have not used yet, or a line with no payee, starts with the filtered account, or with the account you last entered a transaction in when the page is not filtered to one.
 
@@ -171,20 +171,20 @@ Type the amount and as much of the rest as you like, in any order that reads nat
 
 A date can be a word such as **yesterday** or **today**, a weekday (the most recent one, counting today), or a day and month such as `3 nov`. Anything you type that is not an amount, a date, an account or a payee is kept as the description.
 
-Quick Add works in the language you chose for Monize, and English words are always understood as well. On a phone you can tap the microphone on your keyboard and dictate the line; Quick Add reads whatever the keyboard types.
+Quick Add works in the language you chose for Pryvanta, and English words are always understood as well. On a phone you can tap the microphone on your keyboard and dictate the line; Quick Add reads whatever the keyboard types.
 
 ### Reading the Chips
 
-Under **Read As**, each part of the entry is shown as a chip: the type (**Payment**, **Deposit** or **Transfer**), the amount, the date, the account (and the destination account for a transfer), the payee, the category, and the description when there is one. The look of a chip tells you how sure Monize is:
+Under **Read As**, each part of the entry is shown as a chip: the type (**Payment**, **Deposit** or **Transfer**), the amount, the date, the account (and the destination account for a transfer), the payee, the category, and the description when there is one. The look of a chip tells you how sure Pryvanta is:
 
 | Chip | Look | Meaning |
 |------|------|---------|
 | **Typed** | Solid | You typed it, or you set it yourself. |
-| **Guessed** | Outlined, with an amber dot | Monize worked it out from your history, such as a category or an account from the payee's recent transactions. |
-| **Assumed** | Dashed grey border | You did not type it, so Monize used a default, such as today's date or the account you used last. |
-| **Needs you** | Amber border with a badge: **Missing**, **2 matches** (or however many) or **New** | Monize cannot choose for you. Pick one before you save. |
+| **Guessed** | Outlined, with an amber dot | Pryvanta worked it out from your history, such as a category or an account from the payee's recent transactions. |
+| **Assumed** | Dashed grey border | You did not type it, so Pryvanta used a default, such as today's date or the account you used last. |
+| **Needs you** | Amber border with a badge: **Missing**, **2 matches** (or however many) or **New** | Pryvanta cannot choose for you. Pick one before you save. |
 
-Click any chip to change it. The control that opens is the one the New Transaction form uses for that field, and the other matches are listed first. A chip you change becomes **Typed** and **the change sticks**: Monize keeps it as you carry on typing and does not guess it again.
+Click any chip to change it. The control that opens is the one the New Transaction form uses for that field, and the other matches are listed first. A chip you change becomes **Typed** and **the change sticks**: Pryvanta keeps it as you carry on typing and does not guess it again.
 
 The line under the chips shows the account's balance now and what it will be after saving. When the entry is dated in the future it says the balance moves on that date.
 
@@ -212,7 +212,7 @@ If the entry is only partly read, **Full Form** also carries your typed line ove
 
 ### Payees and Learning from Your History
 
-If you type a payee Monize has not seen, its chip is marked **New** and the payee is created when you save, the same as in [Quick Payee Creation](#quick-payee-creation). Quick Add learns from what you have already entered: the category and the account come from that payee's recent transactions, so typing `84.37 loblaws` is enough once you have paid Loblaws before. A payee's [abbreviation](categories-and-payees.md#payee-abbreviations) works too: with `hd` set on Home Depot, `84.37 hd` is enough.
+If you type a payee Pryvanta has not seen, its chip is marked **New** and the payee is created when you save, the same as in [Quick Payee Creation](#quick-payee-creation). Quick Add learns from what you have already entered: the category and the account come from that payee's recent transactions, so typing `84.37 loblaws` is enough once you have paid Loblaws before. A payee's [abbreviation](categories-and-payees.md#payee-abbreviations) works too: with `hd` set on Home Depot, `84.37 hd` is enough.
 
 It works the other way round too. If you type a category but no payee, such as `44.55 groceries`, Quick Add suggests the payee you most recently used for that category, marked as a guess. If that is not the one, click the payee chip: the payees you have recently used for Groceries are listed first.
 
@@ -344,7 +344,7 @@ While a category, transfer or tag filter, or a search, shows only some lines of 
 
 ### Search Syntax
 
-Several words find the transactions that contain all of them, anywhere in the payee, description, reference, category, tags, or transfer account. A word that reads as an amount in your number format also matches that exact amount, and one that reads as a date in your date format (ISO `YYYY-MM-DD` is always accepted) matches that date. A line under the box shows how Monize read your search, and the **?** button lists the syntax; choose an example to put it in the box.
+Several words find the transactions that contain all of them, anywhere in the payee, description, reference, category, tags, or transfer account. A word that reads as an amount in your number format also matches that exact amount, and one that reads as a date in your date format (ISO `YYYY-MM-DD` is always accepted) matches that date. A line under the box shows how Pryvanta read your search, and the **?** button lists the syntax; choose an example to put it in the box.
 
 ![A search with the line showing how it was read](images/transactions-search.png)
 
@@ -438,7 +438,7 @@ A split transaction distributes a single payment across multiple categories. For
 2. Enter the **Total Amount**; its **+/-** button flips the sign, as on a regular transaction
 3. In **Split Details**, give each row a type (**Category**, **Transfer** to another account, or **Investment**), its category or account, an amount, an optional memo, and optional [tags](tags.md)
 4. Click **Add Split** for more rows; a split needs at least two
-5. The split amounts must total the transaction amount. The footer shows what remains; **Distribute Evenly** and **Distribute Proportionally** spread the remainder for you, and a row's button adds the remainder to that row. If you save while an amount is still unassigned, Monize asks what to do with it: go back to the split rows (the default), change the transaction amount to what the rows add up to, or spread the unassigned amount across the rows in proportion to their amounts. A split is never saved with part of its amount unassigned. **Cancel** leaves everything as you entered it. Changing the transaction amount is not offered while the amount is entered in another currency (change it in that currency instead) or while the rows add up to zero; spreading is not offered while a row is an investment or a transfer to an account in another currency, since those rows' amounts are tied to the trade or to what arrives. The dialog says which applies
+5. The split amounts must total the transaction amount. The footer shows what remains; **Distribute Evenly** and **Distribute Proportionally** spread the remainder for you, and a row's button adds the remainder to that row. If you save while an amount is still unassigned, Pryvanta asks what to do with it: go back to the split rows (the default), change the transaction amount to what the rows add up to, or spread the unassigned amount across the rows in proportion to their amounts. A split is never saved with part of its amount unassigned. **Cancel** leaves everything as you entered it. Changing the transaction amount is not offered while the amount is entered in another currency (change it in that currency instead) or while the rows add up to zero; spreading is not offered while a row is an investment or a transfer to an account in another currency, since those rows' amounts are tied to the trade or to what arrives. The dialog says which applies
 6. Click **Create Transaction**
 
 ![The split editor](images/split-transaction.png)
@@ -467,7 +467,7 @@ Transfers move money between your accounts (e.g., from chequing to savings).
 
 ![The transfer form](images/transaction-transfer-form.png)
 
-Monize creates two linked transactions -- one in each account. The source account shows a withdrawal and the destination shows a deposit. Editing or deleting either side changes both.
+Pryvanta creates two linked transactions -- one in each account. The source account shows a withdrawal and the destination shows a deposit. Editing or deleting either side changes both.
 
 You can also turn an existing transaction into a transfer, or a transfer back into a transaction, by switching its mode in the edit form and clicking **Convert to Transfer** (or **Convert to Transaction**).
 
@@ -489,7 +489,7 @@ If the source and destination accounts are in different currencies, the form ask
 Click on any transaction in the list to open it in the **Edit Transaction** form. Modify any field and click **Update Transaction**.
 
 > [!NOTE]
-> Monize **warns you before you edit or delete a reconciled transaction**, so a carefully balanced statement does not drift by accident. You can still proceed after confirming, unless **Lock reconciled transactions** is turned on in [Settings -> Preferences](settings-and-security.md#preferences).
+> Pryvanta **warns you before you edit or delete a reconciled transaction**, so a carefully balanced statement does not drift by accident. You can still proceed after confirming, unless **Lock reconciled transactions** is turned on in [Settings -> Preferences](settings-and-security.md#preferences).
 
 ### Voiding
 
@@ -499,7 +499,7 @@ Set a transaction's status to **Void** to cancel it while keeping the record. A 
 
 Click the **Delete** bin on the row to permanently remove a transaction. The account balance is adjusted accordingly. You can undo a deletion right away (see [Undo and Redo](#undo-and-redo)), except for one side of a transfer and a split with a transfer or investment line: undo cannot restore the other account's side, so edit the side that is still there or enter the transaction again. Deleting a whole transfer from either side cannot be undone either.
 
-The message that confirms the delete links to [Deleted Transactions](#deleted-transactions), the record Monize keeps of every transaction you delete.
+The message that confirms the delete links to [Deleted Transactions](#deleted-transactions), the record Pryvanta keeps of every transaction you delete.
 
 > [!CAUTION]
 > If the transaction is part of a linked transfer, deleting it also deletes the linked transaction in the other account.
@@ -623,7 +623,7 @@ The original transaction is not modified in either case. For more on scheduled t
 
 ## Undo and Redo
 
-Monize tracks your recent actions and lets you undo and redo them using keyboard shortcuts:
+Pryvanta tracks your recent actions and lets you undo and redo them using keyboard shortcuts:
 
 | Shortcut | Action |
 |----------|--------|
@@ -642,7 +642,7 @@ Undo is refused after you edit a transfer, change its status (void, cleared or r
 
 ## Deleted Transactions
 
-Monize keeps a record of every transaction you delete. Open it from **Deleted Transactions** at the bottom of the **Action History** panel (the clock icon in the header), or from the link in the message that confirms a delete. The page is read-only: it shows what was deleted, and you cannot restore a transaction from it. A short guided tour of this page can be started from **Settings > Guided Tours**.
+Pryvanta keeps a record of every transaction you delete. Open it from **Deleted Transactions** at the bottom of the **Action History** panel (the clock icon in the header), or from the link in the message that confirms a delete. The page is read-only: it shows what was deleted, and you cannot restore a transaction from it. A short guided tour of this page can be started from **Settings > Guided Tours**.
 
 Each row shows the transaction date, account, payee, category and amount (in the transaction's own currency), when it was deleted, who deleted it and how. A split transaction shows **Split** in the category column. Use the filters to narrow the list by account, by the dates it was deleted, or by payee, category or description. The category search matches the category of the row itself, not the categories of the lines of a split.
 

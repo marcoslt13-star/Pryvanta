@@ -1,6 +1,6 @@
 # monize-site
 
-The marketing / "what is Monize" site and the user documentation at `/docs`. No framework, no
+The marketing / "what is Pryvanta" site and the user documentation at `/docs`. No framework, no
 build step on Cloudflare, no dependencies. The marketing page is three files: `index.html`,
 `assets/css/styles.css`, `assets/js/app.js`. The documentation is described in
 [Documentation](#documentation-docs) below.
@@ -137,7 +137,7 @@ assignment, `insertAdjacentHTML`, `document.write`, `Math.random`, or a
 has no build step, no framework escaping and no CSP behind it, so the DOM-builder
 shape is the whole defence - and Bearer fails the pipeline on the alternative.
 
-Brand colour is `--brand` in `styles.css` (teal `#4fa091`, taken from the app logo).
+Brand colour is `--brand` in `styles.css` (teal `#4fa091`).
 
 ## Layout on a phone
 
@@ -267,7 +267,7 @@ shows it, and a feature's page shows its main screen and its main dialog; a chan
 a pictured screen looks retakes its pictures in the same PR. A setting that is one switch, or text
 the page already says, needs no picture. Whole-screen pictures are the 1600x1000 desktop viewport.
 
-**Running them** needs a Monize instance holding the demo data, with rate limits raised, demo
+**Running them** needs a Pryvanta instance holding the demo data, with rate limits raised, demo
 mode off (it renames the sign-in button and adds a banner) and no plain-HTTP warning. The e2e
 stack does all of that, built from the working tree so the pictures show the branch:
 

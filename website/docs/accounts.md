@@ -1,12 +1,12 @@
 # Accounts
 
-Monize supports a wide variety of account types to represent your complete financial picture. This page covers creating, managing, and organizing your accounts.
+Pryvanta supports a wide variety of account types to represent your complete financial picture. This page covers creating, managing, and organizing your accounts.
 
 ---
 
 ## Account Types
 
-Monize supports 11 account types:
+Pryvanta supports 11 account types:
 
 | Account Type | Description | Typical Use |
 |-------------|-------------|-------------|
@@ -26,7 +26,7 @@ Monize supports 11 account types:
 
 **Credit Card** accounts include a credit limit and optional statement dates (the payment due day and the settlement day of the billing cycle). The available credit is the credit limit minus the current balance.
 
-**Loan and Mortgage** accounts are debt accounts with a dedicated payment setup, so Monize can split each payment into principal and interest, show an amortization schedule, and project your payoff. Mortgages add a mortgage type, a rate-fixed term, and an amortization period. See [Loan and Mortgage Setup](#loan-and-mortgage-setup).
+**Loan and Mortgage** accounts are debt accounts with a dedicated payment setup, so Pryvanta can split each payment into principal and interest, show an amortization schedule, and project your payoff. Mortgages add a mortgage type, a rate-fixed term, and an amortization period. See [Loan and Mortgage Setup](#loan-and-mortgage-setup).
 
 **Line of Credit** accounts are revolving debt accounts with an optional credit limit and interest rate; their [detail page](#line-of-credit) shows a revolving-balance view.
 
@@ -64,7 +64,7 @@ Monize supports 11 account types:
 | **Icon** | Beside **Account Type**. An icon to mark the account with, chosen from the same picker as a [category's icon](categories-and-payees.md), or **No icon**. When set, it replaces the institution's logo wherever the account appears: the account list, its detail page, the transactions page, the dashboard's favourite accounts and every account picker |
 | **Credit Limit** | For every type except assets, loans, mortgages, and crypto wallets |
 | **Interest Rate %** | For every type except assets and crypto wallets; **required** for loans and mortgages |
-| **Foreign Currency Conversion Fee** | The percentage your bank adds to purchases in another currency, so Monize can show what foreign transactions really cost you |
+| **Foreign Currency Conversion Fee** | The percentage your bank adds to purchases in another currency, so Pryvanta can show what foreign transactions really cost you |
 | **Statement Dates** | Credit cards only: the **Due Date** and **Settlement Date** (day of the month) |
 | **Description** | Any additional notes about the account |
 | **Favourite** | Show the account on the Dashboard (the star button) |
@@ -85,7 +85,7 @@ When you edit an existing account, the form also offers **Balance alerts**: **No
 
 ## Loan and Mortgage Setup
 
-Selecting the **Loan** or **Mortgage** account type on the [account form](#creating-an-account) reveals a dedicated payment setup panel so Monize can track your amortization, split each payment into principal and interest, and project your payoff. Saving it creates the scheduled payment in [Bills & Deposits](bills-and-deposits.md).
+Selecting the **Loan** or **Mortgage** account type on the [account form](#creating-an-account) reveals a dedicated payment setup panel so Pryvanta can track your amortization, split each payment into principal and interest, and project your payoff. Saving it creates the scheduled payment in [Bills & Deposits](bills-and-deposits.md).
 
 ### Loan Payment Setup
 
@@ -108,7 +108,7 @@ As you fill in the loan amount, interest rate, payment, frequency, and first pay
 | Field | Description |
 |-------|-------------|
 | **Mortgage Type** | **Annuity (Level Payment)** -- the total payment is the same every period, including most variable-rate mortgages; **Canadian Fixed Rate** -- interest compounds twice a year; **Linear (Constant Principal)** -- the principal part is the same every period and the total falls; **Interest Only** -- you pay only interest and the balance is repaid at the end |
-| **Rate-Fixed Term** | How long the interest rate or contract term runs, entered as years plus months; Monize can remind you before it ends |
+| **Rate-Fixed Term** | How long the interest rate or contract term runs, entered as years plus months; Pryvanta can remind you before it ends |
 | **Amortization Period** | The full amortization, entered as years plus months |
 | **Payment Frequency** | Monthly, Semi-Monthly (15th and month end), Bi-Weekly, Accelerated Bi-Weekly, Weekly, or Accelerated Weekly. The accelerated frequencies are for annuity mortgages only |
 | **First Payment Date**, **Payment From Account**, **Interest Category** | Same as for loans |
@@ -116,7 +116,7 @@ As you fill in the loan amount, interest rate, payment, frequency, and first pay
 
 ![The New Account form for a mortgage, with its Mortgage Details](images/account-form-mortgage.png)
 
-Not sure which type you have? Click **Not sure? Enter a few installments**, copy two or three consecutive installments from a statement, and click **Suggest a Type**; Monize explains its suggestion, and **Use This Type** applies it.
+Not sure which type you have? Click **Not sure? Enter a few installments**, copy two or three consecutive installments from a statement, and click **Suggest a Type**; Pryvanta explains its suggestion, and **Use This Type** applies it.
 
 The **Amortization Preview** shows the calculated payment amount, the **effective rate**, the first payment's principal and interest split, the total number of payments, total interest, and the estimated payoff date. A linear or interest-only mortgage has no fixed payment, so each installment is worked out on its due date from the balance and the rate.
 
@@ -139,7 +139,7 @@ Each fee becomes its own line of the scheduled mortgage payment, and the payment
 
 ### Payment Matching
 
-If your bank posts one undivided debit for each mortgage or loan installment, turn on **Match imported bank payments** and enter a **Payee pattern** (with a `*` wildcard, for example `*MY BANK*`) and an optional **Description pattern**. When an imported or synced bank row matches, Monize splits it into principal and interest, books it as the installment, and marks the scheduled payment as paid, instead of you ending up with a duplicate. On a mortgage with [fees](#mortgage-fees), each fee becomes its own line of the split at the amount it charges for that installment, and the rest of the debit is divided into principal and interest. Turning this on turns off auto-posting on the linked bill, because the bank's own row is what gets matched.
+If your bank posts one undivided debit for each mortgage or loan installment, turn on **Match imported bank payments** and enter a **Payee pattern** (with a `*` wildcard, for example `*MY BANK*`) and an optional **Description pattern**. When an imported or synced bank row matches, Pryvanta splits it into principal and interest, books it as the installment, and marks the scheduled payment as paid, instead of you ending up with a duplicate. On a mortgage with [fees](#mortgage-fees), each fee becomes its own line of the split at the amount it charges for that installment, and the rest of the debit is divided into principal and interest. Turning this on turns off auto-posting on the linked bill, because the bank's own row is what gets matched.
 
 ### Guided Payment Setup
 
@@ -156,7 +156,7 @@ If you are not sure how to record loan payments in the first place, a collapsibl
 
 ### Overpayment Recognition
 
-So that extra principal payments are scored correctly in the schedule, simulator, and Past Impact analysis, the mortgage form's **Overpayment recognition** settings tell Monize how you record them. An overpayment is recognized as **100% principal** when it matches any one of:
+So that extra principal payments are scored correctly in the schedule, simulator, and Past Impact analysis, the mortgage form's **Overpayment recognition** settings tell Pryvanta how you record them. An overpayment is recognized as **100% principal** when it matches any one of:
 
 - An **Overpayment category**
 - An **Overpayment payee**
@@ -166,11 +166,11 @@ Any single match is enough -- you do not have to use all three. A loan's detail 
 
 ### Interest Booking Mode
 
-Banks book interest in different ways, and Monize reads all of them. The **Interest Recording** setting tells Monize how to find the interest portion of each payment:
+Banks book interest in different ways, and Pryvanta reads all of them. The **Interest Recording** setting tells Pryvanta how to find the interest portion of each payment:
 
 | Mode | Use when |
 |------|----------|
-| **Automatic (recommended)** | Let Monize detect the style (the default) |
+| **Automatic (recommended)** | Let Pryvanta detect the style (the default) |
 | **Split leg of the payment** | Each payment is a split transaction with a principal line and an interest line |
 | **Separate expense (principal is a transfer)** | Interest is booked as its own standalone expense transaction, apart from the principal transfer |
 
@@ -309,7 +309,7 @@ Documents are visible only to the account's owner. A delegate or a member of a j
 
 The **Statements** card keeps the statements you have reconciled, one per account and statement date. Its table shows the **Period**, **Statement date**, **Balance** and **Files** of each. A period runs from the day after the previous statement's date to its own date; the first statement shows **Through** its date. A statement recorded without a balance shows **No balance recorded**.
 
-- **Add statement** asks for the **Statement date** and an optional **Statement balance**. If a statement with that date already exists, Monize opens it instead of adding a second, and saves the balance you entered to it.
+- **Add statement** asks for the **Statement date** and an optional **Statement balance**. If a statement with that date already exists, Pryvanta opens it instead of adding a second, and saves the balance you entered to it.
 - Expand a row to see its files and add more. A statement holds up to 10 files.
 - Use the row's edit and delete actions to change a statement or remove it. Deleting a statement permanently deletes its files too.
 
@@ -366,7 +366,7 @@ Because a line of credit revolves rather than amortizing to a fixed payoff, its 
 
 A **Crypto Wallet** account records a cryptocurrency wallet the way a chequing account records a bank account: a register of transactions in the coin, transfers to and from your other accounts, scheduled transactions, reconciliation, and a balance that counts toward your net worth.
 
-Each wallet account holds **one coin**, the account's currency, just as a bank account holds one currency. That is what lets the balance be converted, totalled, and reported like any other account's. A hardware or exchange wallet that holds several coins is several accounts in Monize, one per coin, for example *Ledger BTC* and *Ledger ETH*.
+Each wallet account holds **one coin**, the account's currency, just as a bank account holds one currency. That is what lets the balance be converted, totalled, and reported like any other account's. A hardware or exchange wallet that holds several coins is several accounts in Pryvanta, one per coin, for example *Ledger BTC* and *Ledger ETH*.
 
 ### Before You Start
 
@@ -403,7 +403,7 @@ Buying coin with money from your bank is a [transfer](transactions.md#transfers-
 
 1. In the transaction form, click **Transfer**, choose your bank account as the **From Account** and the wallet as the **To Account**
 2. Enter the **Transfer Amount** you paid, in the bank account's currency (for example `1,700.00` CAD)
-3. Enter the coin that arrived in **Amount Received** (for example `0.01249993` BTC). Monize fills it in from the exchange rate; change it to what actually reached the wallet
+3. Enter the coin that arrived in **Amount Received** (for example `0.01249993` BTC). Pryvanta fills it in from the exchange rate; change it to what actually reached the wallet
 4. Click **Create Transfer**
 
 Both amounts are recorded, so the rate you really paid is kept with the transaction (see [Cross-Currency Transfers](transactions.md#cross-currency-transfers)). Selling coin is the same transfer the other way, from the wallet to the bank account, with the money that arrived as the **Amount Received**.
@@ -445,7 +445,7 @@ Click **Edit** on any account in the list, or **Edit Account** on its detail pag
 
 ### Closing Accounts
 
-When an account is no longer active (e.g., you closed a bank account), you can close it in Monize:
+When an account is no longer active (e.g., you closed a bank account), you can close it in Pryvanta:
 
 1. Click **Close** on the account in the list
 2. Confirm in the **Close Account** dialog
@@ -461,20 +461,20 @@ Closed accounts are hidden from transaction dropdowns and from the account list'
 
 ### Deleting Accounts
 
-Monize refuses to delete an account that anything else still uses. The message gives a count for each kind of item, with a link to where you can see them: transactions, investment transactions, holdings, bills and deposits, budget lines, bank sync links, shared-expense integrations, GEM strategies, linked loan accounts, rules, custom reports, investment reports, email receipt profiles, Monte Carlo scenarios and budgets. The scheduled-transaction check covers a bill or deposit paid from the account, a transfer into it, an investment funded from it, and a split line (or a changed upcoming occurrence's split line) that transfers into it. If an account has transactions, you must either delete the transactions first or close the account instead. If a bill or deposit uses it, delete that schedule or change it to another account first, or close the account instead. A loan or mortgage's own scheduled payment is the exception: it is deleted together with the account. Deleting an investment account deletes both of its ledgers.
+Pryvanta refuses to delete an account that anything else still uses. The message gives a count for each kind of item, with a link to where you can see them: transactions, investment transactions, holdings, bills and deposits, budget lines, bank sync links, shared-expense integrations, GEM strategies, linked loan accounts, rules, custom reports, investment reports, email receipt profiles, Monte Carlo scenarios and budgets. The scheduled-transaction check covers a bill or deposit paid from the account, a transfer into it, an investment funded from it, and a split line (or a changed upcoming occurrence's split line) that transfers into it. If an account has transactions, you must either delete the transactions first or close the account instead. If a bill or deposit uses it, delete that schedule or change it to another account first, or close the account instead. A loan or mortgage's own scheduled payment is the exception: it is deleted together with the account. Deleting an investment account deletes both of its ledgers.
 
 ---
 
 ## Account Reconciliation
 
-Reconciliation helps you verify that your Monize records match your bank statement.
+Reconciliation helps you verify that your Pryvanta records match your bank statement.
 
 ![Reconciling an account against a statement](images/account-reconciliation.png)
 
 ### How to Reconcile
 
 1. Click **Reconcile** on the account in the list (or on its detail page)
-2. In **Start Reconciliation**, enter the **Statement Date** and **Statement Ending Balance** from your bank, then click **Start Reconciliation**. Below the balance, Monize shows the previous statement's ending balance (the newest statement recorded before this date), so you can check it against the opening balance printed on the new statement. A previous statement recorded without a balance says so
+2. In **Start Reconciliation**, enter the **Statement Date** and **Statement Ending Balance** from your bank, then click **Start Reconciliation**. Below the balance, Pryvanta shows the previous statement's ending balance (the newest statement recorded before this date), so you can check it against the opening balance printed on the new statement. A previous statement recorded without a balance says so
 3. The **Unreconciled Transactions** up to the statement date are listed. Tick each one that appears on your statement (**Select All** and **Select None** help); transactions already cleared start ticked
 4. Watch the summary: **Statement Balance** (with the previous statement's ending balance under it), **Reconciled Balance**, the **Selected** total, and the **Difference**
 5. When the difference is zero, click **Finish Reconciliation**. The ticked transactions become **Reconciled**
@@ -483,12 +483,12 @@ While reconciling you can sort by any column, **Group by money in and out** with
 
 Once you have chosen the account and a **Statement Date**, a **Statement files** panel appears on every step. Use **Add statement files** to keep the statement's PDF or scans with the account at any point; adding a file records the statement for that date. Finishing the reconciliation records it too, with the **Statement Ending Balance**. The last step has **View this account's statements**, which opens the account's [Statements](#statements) card.
 
-When you finish reconciling a credit card or line of credit, Monize offers to update the next instance of its scheduled payment to the reconciled balance (**Update Next Payment**), or to create one (**Create Scheduled Payment**).
+When you finish reconciling a credit card or line of credit, Pryvanta offers to update the next instance of its scheduled payment to the reconciled balance (**Update Next Payment**), or to create one (**Create Scheduled Payment**).
 
 Accounts with transactions waiting too long to be reconciled show a reconciliation badge in the header, linking straight to that account's reconciliation.
 
 > [!TIP]
-> To protect reconciled statements from accidental changes, turn on **Lock reconciled transactions** in [Settings -> Preferences](settings-and-security.md#preferences). Without it, Monize warns before an edit that would change a reconciled transaction's date or amount.
+> To protect reconciled statements from accidental changes, turn on **Lock reconciled transactions** in [Settings -> Preferences](settings-and-security.md#preferences). Without it, Pryvanta warns before an edit that would change a reconciled transaction's date or amount.
 
 ### Transaction Status
 
@@ -512,7 +512,7 @@ Mark accounts as favourites to have them displayed on the Dashboard:
 
 ## Investment Account Pairs
 
-When you create an **Investment** account with **Create as Cash + Brokerage pair (recommended)** turned on, Monize creates two linked ledgers:
+When you create an **Investment** account with **Create as Cash + Brokerage pair (recommended)** turned on, Pryvanta creates two linked ledgers:
 
 1. **Brokerage** -- Holds your securities (stocks, ETFs, mutual funds, bonds, etc.)
 2. **Cash** -- Tracks the cash balance within the brokerage, and is where transfers in and out land
@@ -522,7 +522,7 @@ The pair appears as **one account** in the account list, pickers, reports, and o
 Clicking an investment account in the list opens its [detail page](#investments-brokerage); its **View Transactions** opens the [Investments](investments.md) page filtered to that account.
 
 > [!IMPORTANT]
-> **For Microsoft Money users:** In Microsoft Money, investment accounts contain both securities and cash in a single account. In Monize, these are split into two linked ledgers. When importing, the QIF parser handles this automatically -- the "Investment" export maps to the brokerage ledger and the "Regular" export maps to the cash ledger.
+> **For Microsoft Money users:** In Microsoft Money, investment accounts contain both securities and cash in a single account. In Pryvanta, these are split into two linked ledgers. When importing, the QIF parser handles this automatically -- the "Investment" export maps to the brokerage ledger and the "Regular" export maps to the cash ledger.
 
 ---
 

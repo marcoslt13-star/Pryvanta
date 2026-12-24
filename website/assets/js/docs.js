@@ -1,4 +1,4 @@
-/* Monize documentation pages -- theme switch, page-list drawer, on-this-page
+/* Pryvanta documentation pages -- theme switch, page-list drawer, on-this-page
    highlighting, search, copy buttons and the screenshot viewer.
 
    Same rules as app.js, and the same scan (frontend/src/test/website-dom-safety.test.ts)

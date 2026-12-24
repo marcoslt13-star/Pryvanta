@@ -1,6 +1,6 @@
 # Emergency Access
 
-Emergency Access lets you designate one or more trusted contacts who will automatically receive a magic link to take over your Monize account if you do not sign in for an extended period. It is intended for incapacitation, hospitalization, or worst-case scenarios where a partner, family member, or executor needs to access your financial records on your behalf.
+Emergency Access lets you designate one or more trusted contacts who will automatically receive a magic link to take over your Pryvanta account if you do not sign in for an extended period. It is intended for incapacitation, hospitalization, or worst-case scenarios where a partner, family member, or executor needs to access your financial records on your behalf.
 
 The feature is fully automated. Once configured, a daily background check watches for inactivity and, when the threshold is reached, emails each designated contact a single-use link that lets them set a new password on your account. You are reminded by email before the grant happens, giving you a chance to sign in and reset the countdown.
 
@@ -11,7 +11,7 @@ The feature is fully automated. Once configured, a daily background check watche
 | Step | What happens |
 |------|--------------|
 | 1. You enable the feature | You add one or more trusted contacts and pick two thresholds: when reminders start and when access is granted |
-| 2. You stop using Monize | The server tracks the time of your last authenticated activity |
+| 2. You stop using Pryvanta | The server tracks the time of your last authenticated activity |
 | 3. Reminder window is reached | Once per day, you receive an email warning that emergency access is approaching |
 | 4. Grant window is reached | Each contact receives a single-use magic link by email; you receive no further reminders |
 | 5. A contact claims the link | They set a new password, all existing sessions are revoked, and they are signed in as you |
@@ -27,7 +27,7 @@ If you come back before anyone claims a link, the next daily check voids the lin
 ## Prerequisites
 
 > [!NOTE]
-> **Monize for Windows:** Emergency Access is not available. The app cannot send email, and a contact could not reach Monize on your PC anyway. [Backups and Disaster Recovery](windows.md#backups-and-disaster-recovery) suggests what to leave for someone you trust instead.
+> **Pryvanta for Windows:** Emergency Access is not available. The app cannot send email, and a contact could not reach Pryvanta on your PC anyway. [Backups and Disaster Recovery](windows.md#backups-and-disaster-recovery) suggests what to leave for someone you trust instead.
 
 Emergency Access depends on two things your administrator configures on the server:
 
@@ -83,7 +83,7 @@ Both are whole days, and the reminder threshold must be strictly less than the g
 
 ### What counts as "activity"
 
-Any authenticated request to the Monize server resets the clock -- opening the dashboard, viewing a report, recording a transaction, or an integration using one of your API tokens. You do not need to sign in fresh; an open session that quietly refreshes counts as activity.
+Any authenticated request to the Pryvanta server resets the clock -- opening the dashboard, viewing a report, recording a transaction, or an integration using one of your API tokens. You do not need to sign in fresh; an open session that quietly refreshes counts as activity.
 
 The **Status** card shows **Last access** (with how long ago it was), **Last reminder sent**, and **Grant status** (*not yet granted*, or the date access was granted). If you have not been active since this feature was deployed, the server falls back to your last sign-in time.
 
@@ -113,13 +113,13 @@ You can **Remove** a contact from the list. Removing a contact also invalidates 
 You can write an optional message of up to 4,000 characters that will be included in the grant email and shown to the contact on the claim page once they have claimed the account. Typical contents:
 
 - Where to find paper records, safe-deposit-box keys, or password managers
-- Account numbers for institutions that are not in Monize
+- Account numbers for institutions that are not in Pryvanta
 - Funeral wishes or instructions for executors
 - A note explaining why they are receiving the email
 
 ### Adding or editing the message
 
-The message is **encrypted at rest** with a server-held key, and reading or writing it requires re-verifying your identity. This protects the message from someone who has hijacked an already-open Monize session.
+The message is **encrypted at rest** with a server-held key, and reading or writing it requires re-verifying your identity. This protects the message from someone who has hijacked an already-open Pryvanta session.
 
 1. In the **Message to your contacts** card, click **Add message** (first time) or **Edit message**
 2. Confirm it is you in the **Confirm it's you** dialog:
@@ -145,13 +145,13 @@ While locked, the message card shows whether a message is set, its character cou
 
 ## Reminder Emails
 
-Once you cross the reminder threshold, Monize sends you a reminder email from its daily check, which runs at 9:00 AM server time. The email tells you:
+Once you cross the reminder threshold, Pryvanta sends you a reminder email from its daily check, which runs at 9:00 AM server time. The email tells you:
 
 - How many days you have been inactive
 - How many days remain until access is granted
 - Which contacts will be notified
 
-At most one reminder is sent per day. Using Monize again resets the counter and stops the reminders.
+At most one reminder is sent per day. Using Pryvanta again resets the counter and stops the reminders.
 
 If outbound email or `ENCRYPTION_KEY` is not configured on the server, no reminders are sent and no access is granted. The Emergency Access page displays a warning when this is the case.
 
@@ -162,7 +162,7 @@ If outbound email or `ENCRYPTION_KEY` is not configured on the server, no remind
 When the grant threshold is reached:
 
 1. A single-use claim link is generated for each contact
-2. Each contact receives an email titled "You have been granted emergency access to *[Your Name]*'s Monize account"
+2. Each contact receives an email titled "You have been granted emergency access to *[Your Name]*'s Pryvanta account"
 3. The link is valid for **30 days**
 4. The page displays a red banner the next time you sign in: *"Emergency access already granted"*, with the date it happened
 
@@ -178,7 +178,7 @@ If you have received an emergency access email, follow these steps to take over 
 
 1. Open the link in the email. It looks like `https://your-monize-server/emergency-access/claim?token=...`
 2. The page greets you by name. It does not repeat the account holder's name or their message until the claim succeeds: the email already shows both, and the link alone does not prove who opened it
-3. Enter a **New Password** (it must meet Monize's standard requirements and must not appear in the [Have I Been Pwned](https://haveibeenpwned.com/) breach database)
+3. Enter a **New Password** (it must meet Pryvanta's standard requirements and must not appear in the [Have I Been Pwned](https://haveibeenpwned.com/) breach database)
 4. Enter it again in **Confirm Password** and click **Claim emergency access**
 
 ![The emergency access claim page showing the greeting and the new password fields](images/emergency-access-claim.png)
@@ -253,7 +253,7 @@ To remove the message or contacts permanently, edit them individually.
 ## Limitations
 
 - **Email delivery is critical.** If you change your email provider or your contact changes theirs, the grant email may bounce silently. Keep the contact list current.
-- **The clock is server-side.** An open Monize tab that quietly refreshes its session counts as activity -- close the tab if you genuinely want the timer to advance.
+- **The clock is server-side.** An open Pryvanta tab that quietly refreshes its session counts as activity -- close the tab if you genuinely want the timer to advance.
 - **The first claim wins.** If you have multiple contacts, they cannot share access through this feature -- the first to claim takes over the account, and the others are locked out. Use [Shared Access](shared-access.md) if you want multiple people to have ongoing access.
 - **Two-factor authentication is disabled on claim.** The new account holder can re-enable it from Settings, but there is a brief window where the account has only password protection.
 - **Single sign-on accounts become password accounts on claim.** Because the claim sets a password, the account signs in with that password from then on. If the contact wants to keep using SSO afterward, an administrator would need to re-link the account.

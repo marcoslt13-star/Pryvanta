@@ -12,7 +12,7 @@ policies on tables it owns.
 
 ## What RLS does here
 
-Monize enforces multi-tenancy in application code: every service filters by `userId` derived from the JWT. RLS adds a **second wall inside PostgreSQL** so that, even if a query forgets its `WHERE user_id` clause, the database returns only the current user's rows. It is defense in depth, not a replacement for the app-level filtering.
+Pryvanta enforces multi-tenancy in application code: every service filters by `userId` derived from the JWT. RLS adds a **second wall inside PostgreSQL** so that, even if a query forgets its `WHERE user_id` clause, the database returns only the current user's rows. It is defense in depth, not a replacement for the app-level filtering.
 
 The mechanism: every database operation runs inside a transaction (opened by the `withScopedDb()` helper) whose first statements set **transaction-local** variables (`app.current_user_id` = the effective user, `app.real_user_id` = the authenticated identity -- they differ only when a delegate acts for an owner; via `set_config(..., true)` = `SET LOCAL` semantics); table policies compare each row's owner against them. Postgres reverts the variables at COMMIT/ROLLBACK, so they can never leak onto a pooled connection. A nested `withScopedDb` call joins the ambient transaction (the active EntityManager is carried in its own AsyncLocalStorage scope) rather than opening a second connection. Privileged work (migrations, admin, cron jobs, seeders, pre-identity auth) runs either as the owner role (which bypasses RLS) or with an explicit transaction-local `app.bypass_rls = 'on'` marker.
 

@@ -1,6 +1,6 @@
 # Budgets
 
-Monize includes a full-featured budget planner that analyzes your spending history to suggest realistic budgets, tracks spending in real time with velocity projections, supports rollover per category, groups categories into flexible spending pools, and alerts you before you overspend.
+Pryvanta includes a full-featured budget planner that analyzes your spending history to suggest realistic budgets, tracks spending in real time with velocity projections, supports rollover per category, groups categories into flexible spending pools, and alerts you before you overspend.
 
 ---
 
@@ -16,7 +16,7 @@ The budget system integrates with your transactions, scheduled bills, and catego
 
 ## Creating a Budget
 
-Monize includes a **Budget Wizard** that analyzes your historical spending to suggest realistic targets -- no manual data entry required. If you would rather enter every amount yourself, for example by copying the figures of a budget you already keep, you can skip the analysis (see [Starting without the analysis](#starting-without-the-analysis)). The wizard walks you through four steps, shown along the top as **Analyze**, **Categories**, **Configure**, and **Review**. Use **Back** at any step to return to the previous one.
+Pryvanta includes a **Budget Wizard** that analyzes your historical spending to suggest realistic targets -- no manual data entry required. If you would rather enter every amount yourself, for example by copying the figures of a budget you already keep, you can skip the analysis (see [Starting without the analysis](#starting-without-the-analysis)). The wizard walks you through four steps, shown along the top as **Analyze**, **Categories**, **Configure**, and **Review**. Use **Back** at any step to return to the previous one.
 
 ### Step 1: Analyze Spending
 
@@ -128,7 +128,7 @@ Four cards at the top provide an at-a-glance overview:
 
 Purchases add to **Spent** and refunds in the same expense category reduce it. For a budget of 100, a purchase of 100 and a refund of 150 show **Spent −50** and **Remaining 150**. An ordinary income line likewise shows negative income if reversals exceed receipts. Open periods use these signed figures, and closing a period records them. Previously closed periods keep their saved figures.
 
-If a transaction is in a currency with no exchange rate to the budget currency, Monize cannot work out the figures that depend on it. **Spent**, **Remaining**, **Savings**, the percentage, the health score, the safe daily spend and the category lines that include it show an unknown marker instead of a number. Point at the marker to see the missing currency pair. The dashboard widget lists those categories apart and does not rank them. On an income-linked budget the same applies when the income has no rate: **Total Budget** and the percentage lines are unknown, because they are a share of that income. Add the rate on the Currencies page to see the figures again.
+If a transaction is in a currency with no exchange rate to the budget currency, Pryvanta cannot work out the figures that depend on it. **Spent**, **Remaining**, **Savings**, the percentage, the health score, the safe daily spend and the category lines that include it show an unknown marker instead of a number. Point at the marker to see the missing currency pair. The dashboard widget lists those categories apart and does not rank them. On an income-linked budget the same applies when the income has no rate: **Total Budget** and the percentage lines are unknown, because they are a share of that income. Add the rate on the Currencies page to see the figures again.
 
 ### Health Score
 
@@ -264,7 +264,7 @@ Nothing is saved: click **Reset** to put every slider back, or leave the page. T
 
 ## Budget Strategies
 
-Monize supports five budget strategies, each suited to a different financial style:
+Pryvanta supports five budget strategies, each suited to a different financial style:
 
 | Strategy | Description |
 |----------|-------------|
@@ -386,7 +386,7 @@ Set a **Base Monthly Income** to establish the baseline. The wizard suggests it 
 
 ## Alerts
 
-Monize checks every active budget once a day and raises alerts before you overspend. Alerts appear under the notifications bell in the header, and the most serious ones can also be emailed to you.
+Pryvanta checks every active budget once a day and raises alerts before you overspend. Alerts appear under the notifications bell in the header, and the most serious ones can also be emailed to you.
 
 ### Alert Types
 
@@ -410,7 +410,7 @@ The bell icon (**Notifications**) in the top navigation bar shows the number of 
 
 ![The notifications panel, opened from the bell in the header](images/budget-alert-badge.png)
 
-The panel lists budget alerts alongside Monize's other notifications:
+The panel lists budget alerts alongside Pryvanta's other notifications:
 - **Severity filters** -- chips for **Critical**, **Warning**, **Good News**, and **Info** (red, yellow, green, and blue badges), plus **Financial** and **System** to narrow the list
 - **Alert title and message** -- What happened and the details
 - **Unread indicator** -- A dot on unread alerts
@@ -445,7 +445,7 @@ The **Budgets** row of the "How to notify me" grid in the same section controls 
 
 ## Period Management
 
-Budgets are divided into periods (monthly for a monthly budget). Shortly after midnight on the 1st of each month, Monize automatically:
+Budgets are divided into periods (monthly for a monthly budget). Shortly after midnight on the 1st of each month, Pryvanta automatically:
 
 1. **Closes** the current period
 2. Records the actual spending for each category
@@ -472,7 +472,7 @@ Each line of the budget is a row, under **Income** and **Expenses**, with one am
 Tick one or more lines to work on several months at once:
 
 - **Set Amount** sets one amount for the selected lines in every month of a **From** / **To** range.
-- **Copy Actuals** plans each month of the range at what actually happened in it, for the selected lines. **Actuals from** chooses **This year** (to bring past months in line with what was spent) or **The same months last year** (a starting point for a new year). A month that has not finished yet (the current month included), or whose actual is unknown because an exchange rate is missing, is left as it was, and Monize says how many were.
+- **Copy Actuals** plans each month of the range at what actually happened in it, for the selected lines. **Actuals from** chooses **This year** (to bring past months in line with what was spent) or **The same months last year** (a starting point for a new year). A month that has not finished yet (the current month included), or whose actual is unknown because an exchange rate is missing, is left as it was, and Pryvanta says how many were.
 
 ![The Annual Plan of a Fixed monthly budget](images/budget-annual-plan.png)
 
@@ -545,7 +545,7 @@ Below the settings, **Category Allocations** lists the budget's **Income** and *
 | **Warning at (%)** / **Critical at (%)** | This category's own alert thresholds |
 | **Notes (optional)** | Your own notes about the category budget |
 
-Click **Save** to keep the changes, or **Remove from budget** to take the category out of the budget. Removing a category also deletes its history in past budget periods (your transactions are not affected), so Monize asks you to confirm.
+Click **Save** to keep the changes, or **Remove from budget** to take the category out of the budget. Removing a category also deletes its history in past budget periods (your transactions are not affected), so Pryvanta asks you to confirm.
 
 ![A category's budget settings](images/budget-category-edit.png)
 

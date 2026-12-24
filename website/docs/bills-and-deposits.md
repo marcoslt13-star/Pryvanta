@@ -44,11 +44,11 @@ The summary at the top counts your **Active Bills** and **Active Deposits**, the
 | **Active** | No | Turn off to pause the schedule without deleting it |
 | **Auto-post on due date** | No | Whether to create the transaction automatically on the due date (see [Auto-Posting](#auto-posting)) |
 | **Tags** | No | One or more [tags](tags.md) applied when the transaction is posted |
-| **Payment Website** | No | The website where you pay the bill, beside **Tags**. Type a full address or just the domain (`billpay.example.com`); Monize adds `https://` when you leave it out. The **Post Transaction** dialog links to it |
+| **Payment Website** | No | The website where you pay the bill, beside **Tags**. Type a full address or just the domain (`billpay.example.com`); Pryvanta adds `https://` when you leave it out. The **Post Transaction** dialog links to it |
 
 ### Estimated Amounts
 
-For a bill whose amount changes from month to month, such as heating or electricity, turn on **Estimate** beside the **Amount**. Monize then works out each occurrence's amount from the last 24 months of payments to the schedule's **Payee** in its **Category**, in any of your accounts:
+For a bill whose amount changes from month to month, such as heating or electricity, turn on **Estimate** beside the **Amount**. Pryvanta then works out each occurrence's amount from the last 24 months of payments to the schedule's **Payee** in its **Category**, in any of your accounts:
 
 - The starting point is the average of your payments over the last 12 months, so one unusually large or small payment does not swing the estimate. When your payments show a seasonal pattern or a steady trend (below), the starting point is the average of your three most recent payments instead, shaped by that pattern.
 - When two years of payments show the same pattern by month, both years, each month is shaped by that pattern: a bill that costs more in winter is forecast to cost more in winter. A bill that costs the same every month, or one whose price simply changed, is not treated as seasonal.
@@ -76,7 +76,7 @@ The note under the **Transfer Amount**, and the **Estimated** label's tooltip in
 
 ### Split Scheduled Transactions
 
-Like regular transactions, scheduled transactions support splits across multiple categories. Choose **Split** at the top of the form (or click **Split Transaction**) to add multiple category/amount rows; the rows must add up to the **Total Amount**. If you save, or post an occurrence with **Post Transaction**, while part of the amount is still unassigned, Monize asks what to do with it, as it does for [a split transaction](transactions.md#split-transactions): go back to the rows (the default), change the amount to what the rows add up to, or spread the unassigned amount across the rows in proportion to their amounts. A split is never saved with part of its amount unassigned. **Cancel Split** returns to a single category.
+Like regular transactions, scheduled transactions support splits across multiple categories. Choose **Split** at the top of the form (or click **Split Transaction**) to add multiple category/amount rows; the rows must add up to the **Total Amount**. If you save, or post an occurrence with **Post Transaction**, while part of the amount is still unassigned, Pryvanta asks what to do with it, as it does for [a split transaction](transactions.md#split-transactions): go back to the rows (the default), change the amount to what the rows add up to, or spread the unassigned amount across the rows in proportion to their amounts. A split is never saved with part of its amount unassigned. **Cancel Split** returns to a single category.
 
 A **Transfer** row whose account is in another currency is converted at the exchange rate for the date the occurrence is posted. To record what your bank actually credited instead, enter the **Amount Received** when you post the occurrence or in **Edit Occurrence** (see [Posting a Transaction](#posting-a-transaction)); the schedule itself keeps one amount per row.
 
@@ -129,7 +129,7 @@ Use **Repeat every** to space the pattern out: every 1 to 12 weeks, months or ye
 - If two days land on the same date, the transaction posts once.
 - 29 February falls on 28 February in years without one.
 
-Every occurrence of a custom schedule can be edited, skipped, moved or posted like any other bill (see [Overriding Individual Occurrences](#overriding-individual-occurrences)). If you change the pattern and some occurrences you edited no longer fall on it, Monize warns you before you save and deletes those edited occurrences when you do.
+Every occurrence of a custom schedule can be edited, skipped, moved or posted like any other bill (see [Overriding Individual Occurrences](#overriding-individual-occurrences)). If you change the pattern and some occurrences you edited no longer fall on it, Pryvanta warns you before you save and deletes those edited occurrences when you do.
 
 > [!NOTE]
 > Custom is not available for loan or mortgage payment schedules, or for payroll schedules with deduction limits. Choose a fixed frequency for those.
@@ -153,9 +153,9 @@ Below the forecast, the list shows all scheduled transactions with:
 
 ![The list of scheduled transactions](images/bills-list.png)
 
-Hover over, tab to, or tap a **Split** badge to see the lines the next occurrence will post, one per row, each with its category (or the account a transfer line goes to), its amount and its memo. When you have changed the next occurrence in **Edit Occurrence**, these are that occurrence's own lines, and if you changed it to a single category the tooltip says so. For a loan or mortgage payment, Monize works out the principal and interest of that payment when you first open the tooltip, shows them with the payment they add up to, and names what is missing when it cannot (for example an interest rate for that date). An investment line in another currency says it is converted at the posting date's rate, since its amount is only known when it posts.
+Hover over, tab to, or tap a **Split** badge to see the lines the next occurrence will post, one per row, each with its category (or the account a transfer line goes to), its amount and its memo. When you have changed the next occurrence in **Edit Occurrence**, these are that occurrence's own lines, and if you changed it to a single category the tooltip says so. For a loan or mortgage payment, Pryvanta works out the principal and interest of that payment when you first open the tooltip, shows them with the payment they add up to, and names what is missing when it cannot (for example an interest rate for that date). An investment line in another currency says it is converted at the posting date's rate, since its amount is only known when it posts.
 
-The list opens with the soonest next occurrence first. Click any column heading to sort by that column, and click it again to reverse the order; on a phone, the **Sort by** chips above the list do the same. **Amount** compares every schedule in your default currency, so a bill in another currency sorts by what it is worth to you, and a schedule whose amount cannot be worked out (no exchange rate for its currency) sorts last. A schedule that has never been paid sorts last under **Last Paid**, whichever way you sort. Monize remembers your sort in this browser, and **Export** writes the rows in the order shown.
+The list opens with the soonest next occurrence first. Click any column heading to sort by that column, and click it again to reverse the order; on a phone, the **Sort by** chips above the list do the same. **Amount** compares every schedule in your default currency, so a bill in another currency sorts by what it is worth to you, and a schedule whose amount cannot be worked out (no exchange rate for its currency) sorts last. A schedule that has never been paid sorts last under **Last Paid**, whichever way you sort. Pryvanta remembers your sort in this browser, and **Export** writes the rows in the order shown.
 
 **Delete** removes the schedule's own split lines, changed occurrences and payroll deduction rules with it. If a loan account uses the schedule as its payment schedule, deleting it unlinks it from the loan.
 
@@ -193,11 +193,11 @@ Posted one by mistake? **Undo** it (**Ctrl+Z**, or **Action History** in the hea
 
 ## Auto-Posting
 
-When **Auto-post on due date** is turned on for a scheduled transaction, Monize automatically creates the transaction on its due date without any manual intervention.
+When **Auto-post on due date** is turned on for a scheduled transaction, Pryvanta automatically creates the transaction on its due date without any manual intervention.
 
 ### How It Works
 
-1. Every hour, Monize checks for active scheduled transactions whose next occurrence is due today or overdue in your timezone and set to post automatically, by the schedule or by that occurrence's own **Auto-post on due date** in **Edit Occurrence**
+1. Every hour, Pryvanta checks for active scheduled transactions whose next occurrence is due today or overdue in your timezone and set to post automatically, by the schedule or by that occurrence's own **Auto-post on due date** in **Edit Occurrence**
 2. Each due occurrence is created in the designated account, with any changes you made to that occurrence
 3. The next due date is calculated based on the frequency
 4. When the end date or the number of occurrences is reached, the schedule ends
@@ -226,14 +226,14 @@ You can modify or skip individual occurrences of a scheduled transaction without
 2. In **Select Occurrence Date**, choose which upcoming occurrence to change (occurrences you already changed are marked **Modified**)
 3. In the **Edit Occurrence** dialog, change the **Occurrence Date**, **Amount**, **Category**, or **Description** for this occurrence only
 4. To split just this occurrence across multiple categories, turn on **Split this occurrence** and add category/amount rows (independent of whether the underlying schedule is split)
-5. Turn **Auto-post on due date** on to have Monize post just this occurrence automatically on its date, or off to post it yourself when the schedule otherwise posts automatically. For an [estimated](#estimated-amounts) bill the switch stays off until you enter this occurrence's own amount. When the next occurrence's choice differs from the bill's, the list's **Auto-Post** column shows **Next on** or **Next off**, and the dashboard's upcoming bills and the Upcoming Bills report mark that occurrence **Manual** or not by its own choice
+5. Turn **Auto-post on due date** on to have Pryvanta post just this occurrence automatically on its date, or off to post it yourself when the schedule otherwise posts automatically. For an [estimated](#estimated-amounts) bill the switch stays off until you enter this occurrence's own amount. When the next occurrence's choice differs from the bill's, the list's **Auto-Post** column shows **Next on** or **Next off**, and the dashboard's upcoming bills and the Upcoming Bills report mark that occurrence **Manual** or not by its own choice
 6. Click **Save Override** (or **Update Override** for one you changed before)
 
 ![The Edit Occurrence dialog](images/bills-edit-occurrence.png)
 
 A split's **Transfer** row to an account in another currency shows an **Amount Received** here too, filled in from the current exchange rate as a guide. Type it yourself when you already know what that occurrence will credit: an amount you typed is saved, used when the occurrence is posted, by you or automatically, and counted in the receiving account's balance forecast. An amount you left as it was filled in is not saved, so the transfer is still converted at the exchange rate for the day it posts. If you later move the bill or the row to an account in a different currency, the saved amount no longer applies and the transfer is converted at the exchange rate again.
 
-The override only affects that single occurrence. All other future occurrences follow the original schedule. **Reset to Default** removes the override. When you later edit a schedule that has overrides, Monize asks whether to **Keep Modifications** or **Delete All Modifications**.
+The override only affects that single occurrence. All other future occurrences follow the original schedule. **Reset to Default** removes the override. When you later edit a schedule that has overrides, Pryvanta asks whether to **Keep Modifications** or **Delete All Modifications**.
 
 ### Skipping an Occurrence
 
@@ -259,7 +259,7 @@ The **Cash Flow Forecast** at the top of the page projects your account balances
 
 An occurrence that fell due and was neither posted nor skipped counts on the first day of the forecast. If an exchange rate is missing for one of the currencies involved, the forecast says so rather than showing a total that leaves it out. Likewise, if an estimated bill's amount cannot be worked out yet, the forecast names the bill and why, until you enter that occurrence's amount or record a payment.
 
-A split that has a transfer line (for example a mortgage payment with interest on a category line and the principal as a transfer to the loan) moves money into the receiving account too. The forecast of that account counts the line as money arriving, and the **Total of Accounts** line moves only by the category lines. For a loan or mortgage, each payment after the next one credits the loan with the principal Monize works out for that payment from the balance the earlier payments leave, the same figure the payment will post, so the loan's forecast runs the whole period and stops once the loan is paid off. The forecast cannot state some credits in advance, and then says so instead of drawing a line: a line into an account in another currency (the amount that lands is set when the payment posts, so adding an exchange rate does not help), and a loan payment whose principal cannot be worked out, which the forecast names with what is missing (for example an interest rate for that date in the loan's rate history). If the loan payments could not be loaded, the forecast says so and offers **Try again**. The account's own balance forecast names the loan account when the principal of a payment is not stated.
+A split that has a transfer line (for example a mortgage payment with interest on a category line and the principal as a transfer to the loan) moves money into the receiving account too. The forecast of that account counts the line as money arriving, and the **Total of Accounts** line moves only by the category lines. For a loan or mortgage, each payment after the next one credits the loan with the principal Pryvanta works out for that payment from the balance the earlier payments leave, the same figure the payment will post, so the loan's forecast runs the whole period and stops once the loan is paid off. The forecast cannot state some credits in advance, and then says so instead of drawing a line: a line into an account in another currency (the amount that lands is set when the payment posts, so adding an exchange rate does not help), and a loan payment whose principal cannot be worked out, which the forecast names with what is missing (for example an interest rate for that date in the loan's rate history). If the loan payments could not be loaded, the forecast says so and offers **Try again**. The account's own balance forecast names the loan account when the principal of a payment is not stated.
 
 This helps you:
 - Anticipate when account balances will be low
@@ -276,7 +276,7 @@ For loan and mortgage accounts, scheduled transactions track the regular payment
 
 ### Setting Up Loan Payments
 
-The easiest way is to let Monize create the schedule: fill in the payment details when you [create the loan or mortgage](accounts.md#loan-and-mortgage-setup), or use **Set Up Recurring Payments** on an existing one. The schedule it creates splits each payment into a principal transfer to the loan account and an interest line booked to the loan's interest category, priced from the balance and the rate in effect on each due date. The calendar, the Upcoming Bills widget, and **Edit Occurrence** each show that occurrence's own payment and split.
+The easiest way is to let Pryvanta create the schedule: fill in the payment details when you [create the loan or mortgage](accounts.md#loan-and-mortgage-setup), or use **Set Up Recurring Payments** on an existing one. The schedule it creates splits each payment into a principal transfer to the loan account and an interest line booked to the loan's interest category, priced from the balance and the rate in effect on each due date. The calendar, the Upcoming Bills widget, and **Edit Occurrence** each show that occurrence's own payment and split.
 
 To set one up by hand, create a **Split** schedule from your bank account with a **Transfer** line to the loan account for the principal and a **Category** line for the interest.
 
@@ -306,4 +306,4 @@ A credit card's detail page can also schedule a monthly payment with **Make a Pa
 
 ## Email Reminders
 
-Monize reminds you of scheduled transactions as they come due, in the notification bell and, when you turn them on under [Notifications](settings-and-security.md#notifications), by email or push. A schedule's **Remind Days Before** sets how early. Reminder emails are colour-coded to help you quickly distinguish between expenses and income at a glance.
+Pryvanta reminds you of scheduled transactions as they come due, in the notification bell and, when you turn them on under [Notifications](settings-and-security.md#notifications), by email or push. A schedule's **Remind Days Before** sets how early. Reminder emails are colour-coded to help you quickly distinguish between expenses and income at a glance.

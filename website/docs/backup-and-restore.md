@@ -1,8 +1,8 @@
 # Backup and Restore
 
-Monize includes a full backup and restore system to protect your financial data. You can download a backup on demand, restore from any backup file, take and restore the automatic backups the server keeps for you, and send copies of those off the server. An administrator sets the schedule and retention of the automatic backups for the whole deployment.
+Pryvanta includes a full backup and restore system to protect your financial data. You can download a backup on demand, restore from any backup file, take and restore the automatic backups the server keeps for you, and send copies of those off the server. An administrator sets the schedule and retention of the automatic backups for the whole deployment.
 
-**Backups are encrypted by default.** If you sign in with an email and password, every backup Monize writes is encrypted with that password -- there is nothing to switch on, and nothing extra to remember. That also means a backup file is only as recoverable as the password it was written under, so read [Passwords, Keys, and What You Must Not Lose](#passwords-keys-and-what-you-must-not-lose) before you rely on these files.
+**Backups are encrypted by default.** If you sign in with an email and password, every backup Pryvanta writes is encrypted with that password -- there is nothing to switch on, and nothing extra to remember. That also means a backup file is only as recoverable as the password it was written under, so read [Passwords, Keys, and What You Must Not Lose](#passwords-keys-and-what-you-must-not-lose) before you rely on these files.
 
 Everything for your own backups is in **Settings > Backup & Restore**: open **Settings** (the gear icon with your name in the top-right corner) and choose **Backup & Restore** in the settings menu.
 
@@ -23,7 +23,7 @@ You can download a full backup of your data at any time.
 ![The Encrypt Backup dialog that asks for the password before a backup is downloaded](images/backup-encryption-download.png)
 
 > [!WARNING]
-> The file is encrypted with exactly what you type in that dialog. Monize does not check it against your login password, so a typo produces a file that only the mistyped password opens. Type carefully, or use a password manager.
+> The file is encrypted with exactly what you type in that dialog. Pryvanta does not check it against your login password, so a typo produces a file that only the mistyped password opens. Type carefully, or use a password manager.
 
 If your backups are not encrypted (an SSO account that has set no backup password), there is no dialog and the file is named `monize-backup-YYYY-MM-DD.json.gz` instead.
 
@@ -68,13 +68,13 @@ After a successful restore, a **Restore Complete** dialog lists the number of re
 
 A restore is all-or-nothing:
 
-1. **Checks first.** The file is decrypted, decompressed and validated, your password is checked, and attachment files are prepared, before anything is deleted. A file that is too large for this server, damaged, or written by a newer version of Monize than this one, and a server whose database is missing an update, are refused at this point, with a message saying why and leaving your data untouched.
+1. **Checks first.** The file is decrypted, decompressed and validated, your password is checked, and attachment files are prepared, before anything is deleted. A file that is too large for this server, damaged, or written by a newer version of Pryvanta than this one, and a server whose database is missing an update, are refused at this point, with a message saying why and leaving your data untouched.
 2. **Replace.** In one database transaction, all of your existing data is removed and the backup's data is inserted in dependency order, with links between records (parent categories, linked accounts, transfers and so on) reconnected at the end.
 3. **Commit.** If any step fails, the entire transaction is rolled back and no data is changed.
 
 A large backup can take several minutes to restore. Once the file is checked and your password confirmed, the restore runs on the server and the page shows **Restore in progress** until it finishes, then the **Restore Complete** dialog or the reason it failed. You can leave the page: the restore keeps running, and the page shows it again when you come back. Only one restore runs at a time; starting a second one while the first is running is refused.
 
-If the connection drops while the backup is uploading or being checked (for example because a proxy in front of Monize closes long requests), Monize shows **Lost connection, checking status...** and asks the server whether the restore started. If it did, the page follows it to the end; if it did not, your data was not replaced and you can try again. A restore cut short by a server restart is rolled back, and Monize says so a few minutes later. A new restore can start once the server has released the interrupted one, about 15 minutes after the restart; until then the message says how long to wait.
+If the connection drops while the backup is uploading or being checked (for example because a proxy in front of Pryvanta closes long requests), Pryvanta shows **Lost connection, checking status...** and asks the server whether the restore started. If it did, the page follows it to the end; if it did not, your data was not replaced and you can try again. A restore cut short by a server restart is rolled back, and Pryvanta says so a few minutes later. A new restore can start once the server has released the interrupted one, about 15 minutes after the restart; until then the message says how long to wait.
 
 The largest backup a server accepts for restore depends on how much memory the server has; an administrator can adjust the limits. A file over the limit is refused before anything changes.
 
@@ -84,7 +84,7 @@ The largest backup a server accepts for restore depends on how much memory the s
 
 Encrypted backups protect your data from anyone who gets hold of the file. The
 same property is what makes them unrecoverable if you lose what opens them, and
-**Monize has no master override** -- the server genuinely cannot read a backup
+**Pryvanta has no master override** -- the server genuinely cannot read a backup
 without the password it was written under.
 
 There are two separate secrets, they do different jobs, and losing them has
@@ -115,7 +115,7 @@ written** -- not your current one.
 ### 2. `ENCRYPTION_KEY` (whoever runs the server)
 
 > [!NOTE]
-> **Monize for Windows:** the key is created on first start and kept encrypted for your Windows account, and backups are always encrypted. The tray menu's **Export recovery key...** gives you a copy; see [The Recovery Key](windows.md#the-recovery-key).
+> **Pryvanta for Windows:** the key is created on first start and kept encrypted for your Windows account, and backups are always encrypted. The tray menu's **Export recovery key...** gives you a copy; see [The Recovery Key](windows.md#the-recovery-key).
 
 `ENCRYPTION_KEY` is a server setting, not something you type. It encrypts what
 the *database* holds: your AI provider API keys, your Google Places API key for
@@ -124,7 +124,7 @@ messages, mailbox, bank sync and off-site storage credentials, the instance's
 browser-push key pair, and the server's copy of each user's backup key -- which
 is what lets scheduled backups run encrypted without prompting you every night.
 
-**If it is not set, your automatic backups are not encrypted.** Monize still
+**If it is not set, your automatic backups are not encrypted.** Pryvanta still
 starts -- and says so loudly in its startup log every time, including that a
 future release will refuse to start without it -- but until an administrator
 sets it, there is nowhere to keep the backup key those backups would be
@@ -158,7 +158,7 @@ having it does not rescue a backup whose password you have forgotten.
 > name still works and still takes precedence, so an existing deployment needs no
 > changes. If you never set it, your automatic backups were -- and still are --
 > being written **unencrypted**: set `ENCRYPTION_KEY` (`openssl rand -hex 32`),
-> restart, and sign in once so Monize can make your backup key. Backups written
+> restart, and sign in once so Pryvanta can make your backup key. Backups written
 > from then on will be `.mzbe`.
 
 ---
@@ -167,7 +167,7 @@ having it does not rescue a backup whose password you have forgotten.
 
 An unencrypted backup is a gzip-compressed JSON file -- anyone who obtains it (intercepted in transit, copied from a cloud-sync folder, recovered from an old drive) can read every transaction, payee, and account name, and the API keys of your AI providers. Encryption wraps the backup in a password-protected envelope so the contents stay confidential even if the file leaks.
 
-Both manual downloads and scheduled [automatic backups](#automatic-backups) are encrypted whenever Monize has a usable backup key for your account, which for a password account is all the time.
+Both manual downloads and scheduled [automatic backups](#automatic-backups) are encrypted whenever Pryvanta has a usable backup key for your account, which for a password account is all the time.
 
 ### Why Encrypt Backups
 
@@ -185,7 +185,7 @@ If you sign in with an email and password (the default), your backups are
 encrypted with that password automatically. There is no separate password to
 invent, and nothing to switch on.
 
-**Monize never stores your password.** At the only moments it sees it -- when
+**Pryvanta never stores your password.** At the only moments it sees it -- when
 you register, sign in, or change it -- it creates a random backup key and keeps
 two copies of it: one locked with your password, which goes into the header of
 every automatic backup so your password opens the file, and one locked with the
@@ -198,7 +198,7 @@ written after the change.
 | What you see | What it means |
 |---|---|
 | **Enabled** -- "Backups are encrypted with your login password." | Nothing to do. |
-| **Not enabled**, with an **Enable with My Login Password** button | Monize has no backup key for you yet -- usually because you have stayed signed in since before this feature existed. Click the button and confirm your login password in the **Enable Encrypted Backups** dialog; backups from then on are encrypted. Signing out and back in does the same thing. |
+| **Not enabled**, with an **Enable with My Login Password** button | Pryvanta has no backup key for you yet -- usually because you have stayed signed in since before this feature existed. Click the button and confirm your login password in the **Enable Encrypted Backups** dialog; backups from then on are encrypted. Signing out and back in does the same thing. |
 | "This server is not configured to encrypt backups, so they are written unencrypted." | The server has no `ENCRYPTION_KEY`, so **your automatic backups are being written unencrypted**. That is a deployment setting an administrator has to fix -- see [ENCRYPTION_KEY](#2-encryption_key-whoever-runs-the-server). |
 
 There is no **Disable** button for a password account: your backup key is
@@ -222,16 +222,16 @@ To change it later, click **Change Backup Password** and repeat the process. The
 
 ### Downloading an Encrypted Backup
 
-See [Manual Backup](#manual-backup): with encryption on, **Download Backup** first asks for the password in the **Encrypt Backup** dialog. The `.mzbe` extension (Monize Backup Encrypted) distinguishes encrypted backups from the unencrypted `.json.gz` format. The password is sent over HTTPS in a request header and is never written to access logs.
+See [Manual Backup](#manual-backup): with encryption on, **Download Backup** first asks for the password in the **Encrypt Backup** dialog. The `.mzbe` extension (Pryvanta Backup Encrypted) distinguishes encrypted backups from the unencrypted `.json.gz` format. The password is sent over HTTPS in a request header and is never written to access logs.
 
 ### Restoring an Encrypted Backup
 
 The restore form accepts both unencrypted (`.json`, `.json.gz`, `.gz`) and encrypted (`.mzbe`) files, and recognises an encrypted file as soon as you pick it: the form then shows *"This backup is encrypted. Enter the backup password it was created with:"* above the account password.
 
-Monize tries, in order, the backup password you entered, your account password, and the backup key it holds for you (which opens your automatic backups). If none of them opens the file -- typically because it was created when you had a *different* password -- you are asked to enter the password it was created with in the **Backup password** field and try again. This handles cases where you have changed your password since the backup, or are restoring a very old backup onto a fresh install.
+Pryvanta tries, in order, the backup password you entered, your account password, and the backup key it holds for you (which opens your automatic backups). If none of them opens the file -- typically because it was created when you had a *different* password -- you are asked to enter the password it was created with in the **Backup password** field and try again. This handles cases where you have changed your password since the backup, or are restoring a very old backup onto a fresh install.
 
 > [!WARNING]
-> **If you have lost the password,** an encrypted backup cannot be recovered. Monize has no master override -- by design, the server cannot decrypt the file without the password. Always keep a copy of your backup password in a password manager.
+> **If you have lost the password,** an encrypted backup cannot be recovered. Pryvanta has no master override -- by design, the server cannot decrypt the file without the password. Always keep a copy of your backup password in a password manager.
 
 ### Changing or Disabling the Backup Password
 
@@ -247,13 +247,13 @@ Monize tries, in order, the backup password you entered, your account password, 
 | **Integrity** | Every part of the file is authenticated, so a wrong password, truncation, bit-flips or a swapped header are all detected and the restore fails safely |
 | **Automatic backups** | Encrypted with your random backup key; the key, locked with your password, travels in the file's header |
 
-An encrypted backup starts with the four ASCII characters `MZBE`, which is how Monize (and you) can tell one apart from a plain gzip file.
+An encrypted backup starts with the four ASCII characters `MZBE`, which is how Pryvanta (and you) can tell one apart from a plain gzip file.
 
 ---
 
 ## Automatic Backups
 
-Monize can automatically back up every account's data on a schedule, writing a compressed (and, normally, encrypted) backup file per account to the server's backup storage.
+Pryvanta can automatically back up every account's data on a schedule, writing a compressed (and, normally, encrypted) backup file per account to the server's backup storage.
 
 Automatic backup is a deployment concern, so it is configured by an administrator on **Admin > Backups**, and the schedule and retention set there apply to **every active account** on the deployment. Everyone else has nothing to set up: they can download or restore the files kept for them (see [Automatic Backups Kept for You](#automatic-backups-kept-for-you)) and choose [off-site copies](#off-site-copies) of their own.
 
@@ -291,7 +291,7 @@ If the configured storage cannot be written to, the page says *"This deployment 
 > The folder must be writable by the backend process. In Docker deployments, you must map a host directory to the container path using a volume mount.
 
 > [!NOTE]
-> **Monize for Windows:** backups can only go into the `backups` folder inside the data folder (`%LOCALAPPDATA%\Monize\backups` unless you moved it), on the same disk as the database, and there is no server S3 storage. Keep a copy elsewhere: an off-site S3 copy below, your own backup tool, or the [full backup script](windows.md#full-backup-script).
+> **Pryvanta for Windows:** backups can only go into the `backups` folder inside the data folder (`%LOCALAPPDATA%\Monize\backups` unless you moved it), on the same disk as the database, and there is no server S3 storage. Keep a copy elsewhere: an off-site S3 copy below, your own backup tool, or the [full backup script](windows.md#full-backup-script).
 
 ### Frequency and Timing
 
@@ -306,7 +306,7 @@ Set the **Backup Time** to control when backups run (24-hour format, e.g., `02:0
 
 ### Retention Policy
 
-Monize uses a three-tier retention system to balance storage usage with backup history:
+Pryvanta uses a three-tier retention system to balance storage usage with backup history:
 
 | Tier | Default | Range | Description |
 |------|---------|-------|-------------|
@@ -377,13 +377,13 @@ The list is absent on a server that runs no automatic backups. It stays while a 
 A backup that lives only on the server is lost with the server. Under **Off-site destinations** inside the Automatic Backups list, you can have an encrypted copy of each complete automatic backup sent elsewhere -- three copies, two kinds of storage, one of them off the machine:
 
 - **S3 storage** -- set **Copy Destination** to **Off**, **This server's bucket** (when the administrator has configured one) or **My own bucket**. For your own bucket, enter the **Bucket**, **Region**, an optional **Key prefix**, an **Endpoint** for an S3-compatible service such as MinIO, R2 or B2 (with **Use path-style addressing** where it needs it), and an **Access key ID** and **Secret access key**. The keys are stored encrypted and never shown again; **Remove Stored Credentials** forgets them.
-- **Email** (not on [Monize for Windows](windows.md#what-the-windows-app-cannot-do), which cannot send email) -- turn on **Email me a copy of each completed automatic backup** and enter the address in **Send copies to**. A backup larger than the server's email size limit is not attached; you receive a notice naming the file instead.
+- **Email** (not on [Pryvanta for Windows](windows.md#what-the-windows-app-cannot-do), which cannot send email) -- turn on **Email me a copy of each completed automatic backup** and enter the address in **Send copies to**. A backup larger than the server's email size limit is not attached; you receive a notice naming the file instead.
 
 Click **Save Destinations** to keep the settings.
 
 ![The Off-site destinations form, with the S3 storage and Email options](images/backup-offsite-destinations.png)
 
-Only an **encrypted** backup ever leaves the server: an unencrypted one is skipped and an administrator is alerted. A copy sent to a bucket is only ever added, never overwritten or deleted by Monize, so ageing old copies out is up to the bucket's own lifecycle rules. Each backup in the list shows a small icon per destination with the copy's state (for example **Copied**, **Sending**, **Failed** or **Skipped: not encrypted**); a failed copy is retried automatically.
+Only an **encrypted** backup ever leaves the server: an unencrypted one is skipped and an administrator is alerted. A copy sent to a bucket is only ever added, never overwritten or deleted by Pryvanta, so ageing old copies out is up to the bucket's own lifecycle rules. Each backup in the list shows a small icon per destination with the copy's state (for example **Copied**, **Sending**, **Failed** or **Skipped: not encrypted**); a failed copy is retried automatically.
 
 ---
 
@@ -416,7 +416,7 @@ A backup includes all of your own data:
 
 API keys are stored encrypted with the server's `ENCRYPTION_KEY`, which cannot travel with the file, so a backup carries them decrypted and the restoring server encrypts them again under its own key. That is one more reason to keep backups encrypted.
 
-**Not included:** your login itself (password, two-factor secrets, trusted devices, sessions and personal access tokens), the people you [share with](shared-access.md) and your [emergency access](emergency-access.md) settings, connected mailboxes and the emails received from them, bank sync connections, the shared market exchange rates (after a restore, Monize fetches the rate history your restored accounts need in the background; see [Currency Management](currency-management.md)), the undo history, and caches Monize can rebuild. After restoring on a new server, sign in with your existing credentials and set those up again.
+**Not included:** your login itself (password, two-factor secrets, trusted devices, sessions and personal access tokens), the people you [share with](shared-access.md) and your [emergency access](emergency-access.md) settings, connected mailboxes and the emails received from them, bank sync connections, the shared market exchange rates (after a restore, Pryvanta fetches the rate history your restored accounts need in the background; see [Currency Management](currency-management.md)), the undo history, and caches Pryvanta can rebuild. After restoring on a new server, sign in with your existing credentials and set those up again.
 
 ---
 
@@ -445,7 +445,7 @@ The dialog lets you shape the file:
 | **Amount multiplier** | The hidden factor, any non-integer greater than 1. **Regenerate** picks a new one. Never share it. |
 | **Encryption password** | Pre-filled with a random password (at least 8 characters). The file is always encrypted. Share this password with the investigator through a separate channel, not alongside the file. |
 
-Click **Preview** to see a before-and-after sample of what the de-identification does to your rows, then **Generate**. Monize asks you to confirm you saved the password (**I saved it -- generate**), because it is not stored anywhere and cannot be recovered later.
+Click **Preview** to see a before-and-after sample of what the de-identification does to your rows, then **Generate**. Pryvanta asks you to confirm you saved the password (**I saved it -- generate**), because it is not stored anywhere and cannot be recovered later.
 
 ![The support backup preview, comparing sample rows before and after de-identification](images/backup-support-preview.png)
 
@@ -474,16 +474,16 @@ Inside the encryption (or directly, for an unencrypted backup), a backup is a gz
 - **exportedAt** -- ISO 8601 timestamp of when the backup was created
 - Each table is represented as an array of row objects; attachment files travel base64-encoded with a size and SHA-256 checksum that are verified when the backup is written and again when it is restored
 
-A backup restores onto the same or a newer version of Monize. A backup taken under one attachment storage (database, local disk or S3) restores under another.
+A backup restores onto the same or a newer version of Pryvanta. A backup taken under one attachment storage (database, local disk or S3) restores under another.
 
 ---
 
 ## Docker Volume Configuration
 
 > [!NOTE]
-> **Monize for Windows:** there is nothing to configure here; see [Backups and Disaster Recovery](windows.md#backups-and-disaster-recovery) for what to back up and how.
+> **Pryvanta for Windows:** there is nothing to configure here; see [Backups and Disaster Recovery](windows.md#backups-and-disaster-recovery) for what to back up and how.
 
-When running Monize in Docker, the backend container runs with a read-only filesystem for security, so automatic backups need a host directory mapped into the container. The supplied `docker-compose` files already do this: `BACKUP_HOST_DIR` (default `./monize/backups`) is mapped to `BACKUP_CONTAINER_DIR` (default `/data/backups`) inside the backend container:
+When running Pryvanta in Docker, the backend container runs with a read-only filesystem for security, so automatic backups need a host directory mapped into the container. The supplied `docker-compose` files already do this: `BACKUP_HOST_DIR` (default `./monize/backups`) is mapped to `BACKUP_CONTAINER_DIR` (default `/data/backups`) inside the backend container:
 
 ```yaml
 services:
@@ -515,14 +515,14 @@ Backup and restore operations include several security measures:
 | **Size limits** | Restore uploads are limited to what the server's memory can safely process; larger files are refused before anything changes |
 | **Confined folders** | Automatic backup folders must sit inside the directories the server allows, and paths are checked so they cannot lead outside them |
 | **Transaction safety** | Restore runs in one database transaction with full rollback on error |
-| **Off-site copies** | Only encrypted backups are sent off the server, and copies in a bucket are never overwritten or deleted by Monize |
+| **Off-site copies** | Only encrypted backups are sent off the server, and copies in a bucket are never overwritten or deleted by Pryvanta |
 | **Demo restrictions** | Downloads, restores, off-site destinations and the automatic backup policy are disabled in demo mode, with a note on the page saying why |
 
 ---
 
 ## Tips and Best Practices
 
-- **Download a backup before major changes** -- Before bulk-deleting data, re-importing, or updating Monize, download a manual backup first
+- **Download a backup before major changes** -- Before bulk-deleting data, re-importing, or updating Pryvanta, download a manual backup first
 - **Test your backups** -- Periodically verify that a backup can be restored successfully by restoring on a test instance
 - **Use auto-backup with retention** -- Administrators should enable automatic backups on **Admin > Backups** with the default retention settings (7 daily, 4 weekly, 6 monthly) for comprehensive coverage without excessive storage use
 - **Send a copy off the server** -- Turn on an [off-site destination](#off-site-copies) so losing the server's disk does not mean losing every backup

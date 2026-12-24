@@ -1,6 +1,6 @@
 # Settings and Security
 
-Monize provides comprehensive security features and configurable user preferences.
+Pryvanta provides comprehensive security features and configurable user preferences.
 
 ---
 
@@ -29,7 +29,7 @@ Click **Settings** (the gear icon with your first name, in the top-right corner)
 | **Documents** | Every file you have uploaded, with where it is stored and what it is attached to (see [Documents](#documents)) |
 | **Backup & Restore** | Your own manual export and restore (see [Backup and Restore](backup-and-restore.md)). Scheduled backups are configured by an administrator on [Admin > Backups](#automatic-backups-admin) |
 | **Help & Support** | Documentation links and the support backup (see [Help and Support](#help-and-support)) |
-| **Guided Tours** | Every walkthrough Monize offers (see [Guided Tours](#guided-tours)) |
+| **Guided Tours** | Every walkthrough Pryvanta offers (see [Guided Tours](#guided-tours)) |
 | **About** | Version, update status, release notes, licence (see [About](#about)) |
 | **Danger Zone** | Delete data or delete your account (see [Danger Zone](#danger-zone)) |
 
@@ -43,7 +43,7 @@ The **Profile** section holds your **First Name**, **Last Name** and **Email**. 
 
 ![The Profile section](images/settings-profile.png)
 
-Changing your email address asks for your **Current Password** as well. When the server can send email, the change does not take effect straight away: Monize sends a confirmation link to the new address (and a notice to the old one), and the section shows *"A confirmation link was sent to ... Your email address changes once you follow it."* Follow the link, then sign in again with the new address. A newer request replaces a pending one, so only the latest link works. On a server without email, the change applies as soon as you save.
+Changing your email address asks for your **Current Password** as well. When the server can send email, the change does not take effect straight away: Pryvanta sends a confirmation link to the new address (and a notice to the old one), and the section shows *"A confirmation link was sent to ... Your email address changes once you follow it."* Follow the link, then sign in again with the new address. A newer request replaces a pending one, so only the latest link works. On a server without email, the change applies as soon as you save.
 
 ### Preferences
 
@@ -55,7 +55,7 @@ Preferences are grouped into seven blocks. **They save as you change them** -- t
 
 | Setting | Description |
 |---------|-------------|
-| **Language** | The display language for the Monize interface (see [Language](#language)) |
+| **Language** | The display language for the Pryvanta interface (see [Language](#language)) |
 | **Default Currency** | Primary currency for reporting and dashboard totals |
 
 #### Appearance
@@ -75,14 +75,14 @@ Preferences are grouped into seven blocks. **They save as you change them** -- t
 | **Timezone** | Preferred timezone, used for backups and for dating downloaded files. **Use browser timezone** follows the device. |
 | **Week starts on** | First day of the week for calendars and weekly views |
 | **Tax year starts on** | The month and day your tax year begins, used by the [Tax Summary](reports.md#tax-summary) report. Keep 1 January for a calendar tax year; a UK tax year starts on 6 April. The day list offers only the days the chosen month has; 29 February counts as 28 February in a year without one |
-| **Show Create Date in transaction forms** | Displays the date and time a transaction was originally created. This is separate from the transaction date and helps you tell when an entry was actually added to Monize. |
+| **Show Create Date in transaction forms** | Displays the date and time a transaction was originally created. This is separate from the transaction date and helps you tell when an entry was actually added to Pryvanta. |
 | **Time Format** | 24-hour (14:30) or 12-hour (2:30 PM) |
 
 #### Investments
 
 | Setting | Description |
 |---------|-------------|
-| **Default Stock Quote Provider** | Yahoo Finance or MSN Money, used when a security has no provider override. If the chosen provider fails, Monize automatically tries the other. MSN does not provide intraday data, so the 1D / 1W / 1M ranges on the Portfolio Value Over Time chart are unavailable for MSN-tracked holdings, and MSN requires `MSN_API_KEY` to be configured on the server (the setting warns you when it is missing). |
+| **Default Stock Quote Provider** | Yahoo Finance or MSN Money, used when a security has no provider override. If the chosen provider fails, Pryvanta automatically tries the other. MSN does not provide intraday data, so the 1D / 1W / 1M ranges on the Portfolio Value Over Time chart are unavailable for MSN-tracked holdings, and MSN requires `MSN_API_KEY` to be configured on the server (the setting warns you when it is missing). |
 | **Preferred Exchanges** | Up to 3 stock exchanges in priority order for security lookups (see [below](#preferred-exchanges)) |
 
 #### Transactions
@@ -90,7 +90,7 @@ Preferences are grouped into seven blocks. **They save as you change them** -- t
 | Setting | Description |
 |---------|-------------|
 | **Recent transactions in quick-fill** | Number of entries shown in the history button popover next to the Payee field on transaction forms (3, 5, 10, 15, or 20; default 5). See [Quick Fill from Recent Transactions](transactions.md#quick-fill-from-recent-transactions). |
-| **Lock reconciled transactions** | While off, Monize warns you before an edit that would change a reconciled transaction's date or amount, then lets it through. While on, reconciled transactions cannot be edited, deleted or unreconciled at all -- turn it off again to make a correction. |
+| **Lock reconciled transactions** | While off, Pryvanta warns you before an edit that would change a reconciled transaction's date or amount, then lets it through. While on, reconciled transactions cannot be edited, deleted or unreconciled at all -- turn it off again to make a correction. |
 
 #### Default Views
 
@@ -118,18 +118,18 @@ The tabs on the bar at the bottom of a phone or tablet. Choose up to three (**Ta
 | Setting | Description |
 |---------|-------------|
 | **Map provider for addresses** | Which map service opens when you click an address in a desktop browser: Automatic (OpenStreetMap), Apple Maps, Bing Maps, Google Maps, OpenStreetMap, or Waze. Phones and tablets always open their own map app whatever you choose here. |
-| **Show What's New after an upgrade** | Shows a summary of the release notes the first time you sign in after Monize updates to a new version. You can always reopen it from the version number in the [About](#about) section or on the login screen. |
+| **Show What's New after an upgrade** | Shows a summary of the release notes the first time you sign in after Pryvanta updates to a new version. You can always reopen it from the version number in the [About](#about) section or on the login screen. |
 
 > **Email notifications moved.** The email on/off switch, the weekly budget digest and the per-notification delivery matrix now live in their own [Notifications](#notifications) section rather than under Preferences.
 
 ### Language
 
-Monize is built for multiple languages. Choose your preferred display language from the **Language** picker under **Language & Region**, and the interface -- menus, labels, buttons, messages, and email notifications -- is shown in that language.
+Pryvanta is built for multiple languages. Choose your preferred display language from the **Language** picker under **Language & Region**, and the interface -- menus, labels, buttons, messages, and email notifications -- is shown in that language.
 
 #### How It Works
 
 - **Pick once, applied everywhere** -- Your language is saved to your account preferences, so it follows you across devices and browser sessions when you sign in.
-- **Automatic detection** -- Before you set a preference, Monize detects a suitable language from your browser's settings. If your browser's language is not available, it falls back to the default language.
+- **Automatic detection** -- Before you set a preference, Pryvanta detects a suitable language from your browser's settings. If your browser's language is not available, it falls back to the default language.
 - **Locale-aware formatting** -- Your language drives how dates, numbers, currency amounts, and percentages are formatted throughout the app, so they read naturally for your region. (Date and number formats can also be overridden independently -- see **Date Format** and **Number Format** above.)
 - **Right-to-left support** -- The layout adapts automatically for right-to-left languages.
 - **Email notifications** -- All transactional emails -- password reset, email verification, delegation invites, admin notifications, and bill reminders -- are sent in the recipient's stored language.
@@ -149,7 +149,7 @@ Appearance is three independent settings.
 
 | Style | |
 |-------|---|
-| **Standard** | The familiar Monize look |
+| **Standard** | The familiar Pryvanta look |
 | **Folio** | A ledger book: serif headings and figures, the dashboard set out as a statement under ruled headings, the register with Payment and Deposit columns grouped by day and banded on every other row, and the transaction form drawn as a ruled slip |
 | **Pebble** | Colour blocks: bold headings, a dark net-worth block beside a "next up" card for the coming bill, rounded panels and pill buttons, and a register that shows the selected transaction in a side panel |
 | **MS Money** | After Microsoft Money: Tahoma type, a sky-blue header with Back and Forward buttons and tabs, a strip under the tabs listing the Tools pages when you are on one, a **Common tasks** pane down the left (the page's own "new" actions, Record or pay bills on Transactions, Find anything, Balance an account, Import a statement, then **Related reports**, the built-in reports that read what the page shows, **Related settings**, the pages and settings that set it up (Payees, Categories, Tags, Institutions and Bank Sync beside Transactions; Securities, Currencies and Institutions beside Investments), and help for the page), panels with title bars, bevelled buttons, and gridded tables. The register is laid out as Money's was: **Num**, **Date**, **Payee**, **C** (status), **Payment**, **Deposit** and **Balance**, with the row actions last. In place of the density button it offers **Top Line Only**, one line per transaction with just the payee, and **All Details**, which writes the category under the payee and the memo, tags and attachments under that. A register of several accounts starts with an **Account** column. Its columns are fixed, as Money's were: there is no Columns menu, and columns you hid in another style are shown, and hidden again when you go back to it. A **Transaction Form** button beside them chooses how a transaction is entered: on Money's entry line in the register, or in Money's form beside it (see [Entering Transactions in the MS Money Style](transactions.md#entering-transactions-in-the-ms-money-style)). On a phone the register is the standard one, with its usual **Normal**, **Compact** and **Dense** choice. **Reports** lists its reports in a panel per section, and a report's summary is printed as a Money statement. The strip and the task pane appear on wide screens; on narrower ones MS Money keeps the menus every style has |
@@ -172,7 +172,7 @@ Each style offers the colour themes made for it. Standard offers all of them; Fo
 
 | Palette | |
 |---------|---|
-| **Default** | Monize's standard palette |
+| **Default** | Pryvanta's standard palette |
 | **Latte**, **Burgundy**, **Forest**, **Nord**, **Midnight** | Warm and cool alternatives |
 | **Greenback**, **Newspaper** | Parchment paper with a deep green accent (called MS Money in earlier releases), and a high-legibility print-like palette |
 | **Solarized**, **Gruvbox**, **Dracula**, **Tokyo Night**, **Rosé Pine** | Well-known developer palettes |
@@ -180,7 +180,7 @@ Each style offers the colour themes made for it. Standard offers all of them; Fo
 | **Studio** | Off-white and ink colour blocks with a lime accent; the companion of the Pebble style |
 | **MS Money** | Sky-blue chrome, pale blue paper and navy links, turning to deep navy with periwinkle links at night; the companion of the MS Money style |
 | **High contrast** | Maximum separation between foreground and background for low-vision use |
-| **Colour-blind safe** | Tinted so that the red/green pairs Monize uses for gains and losses remain distinguishable |
+| **Colour-blind safe** | Tinted so that the red/green pairs Pryvanta uses for gains and losses remain distinguishable |
 
 ### Preferred Exchanges
 
@@ -194,11 +194,11 @@ For example, if you primarily invest on the London Stock Exchange and the Toront
 - Priority 1 has the highest preference, followed by Priority 2 and Priority 3
 - Results from preferred exchanges are boosted above all other results
 - An exact symbol match on a preferred exchange always wins
-- If no preferred exchanges are set, Monize uses its default exchange ranking (major US exchanges first)
+- If no preferred exchanges are set, Pryvanta uses its default exchange ranking (major US exchanges first)
 
 #### Where It Applies
 
-Preferred exchanges are used whenever Monize looks up a security from Yahoo Finance:
+Preferred exchanges are used whenever Pryvanta looks up a security from Yahoo Finance:
 
 - **Securities page** -- When adding or editing a security and using the Lookup button
 - **Import wizard** -- When mapping securities during a QIF, OFX, or CSV import (both individual lookups and the "Lookup All" bulk operation)
@@ -212,7 +212,7 @@ Without preferred exchanges, searching for "Barclays" might return `BCS` (NYSE) 
 
 ## Notifications
 
-The **Notifications** section decides what Monize tells you about and how it reaches you. It has five parts: email, the per-notification delivery matrix, the investment movement alert, browser push devices, and a diagnostics report for when push is not working.
+The **Notifications** section decides what Pryvanta tells you about and how it reaches you. It has five parts: email, the per-notification delivery matrix, the investment movement alert, browser push devices, and a diagnostics report for when push is not working.
 
 Every notification is always written to the bell in the header, whatever you choose here; these settings decide which ones *also* reach you by email or push.
 
@@ -232,15 +232,15 @@ Critical budget alerts (over budget, income shortfall) are sent immediately rega
 > Email is only available when an administrator has configured SMTP on the server. Without it the section reads *"Email notifications are not available. SMTP has not been configured by the administrator."*
 
 > [!NOTE]
-> **Monize for Windows:** email is never available: the Windows app has no SMTP settings. Notifications reach you in the app and as Windows notifications instead.
+> **Pryvanta for Windows:** email is never available: the Windows app has no SMTP settings. Notifications reach you in the app and as Windows notifications instead.
 
 ### Security Notices
 
-Monize tells you when somebody new can reach your account. You get a notice when a new application is granted access through the OAuth consent page, and when a connection answers your AI chat for the first time. Each notice reaches the bell, and by default also reaches you by immediate email and browser push. You can change this in the **Security** row of the delivery matrix. The notice about a new application leads with where that application's authorizations go, because its name is whatever it chose to call itself. If it is not from you, revoke the application in [Connected Apps](#connected-apps). If a notice suggests someone knows your password, change it: that revokes the access of every connected application and every API token.
+Pryvanta tells you when somebody new can reach your account. You get a notice when a new application is granted access through the OAuth consent page, and when a connection answers your AI chat for the first time. Each notice reaches the bell, and by default also reaches you by immediate email and browser push. You can change this in the **Security** row of the delivery matrix. The notice about a new application leads with where that application's authorizations go, because its name is whatever it chose to call itself. If it is not from you, revoke the application in [Connected Apps](#connected-apps). If a notice suggests someone knows your password, change it: that revokes the access of every connected application and every API token.
 
 ### Browser Push
 
-Monize can deliver notifications to a phone or desktop even when the app is closed, using Web Push. No Firebase, Google Play or Apple Developer account is involved -- the instance generates and holds its own key pair.
+Pryvanta can deliver notifications to a phone or desktop even when the app is closed, using Web Push. No Firebase, Google Play or Apple Developer account is involved -- the instance generates and holds its own key pair.
 
 #### Registering a Device
 
@@ -248,7 +248,7 @@ Monize can deliver notifications to a phone or desktop even when the app is clos
 2. Click **Enable on this device**. Your browser asks for permission to show notifications; nothing is sent until you allow it.
 3. Click **Send test notification** to confirm delivery. The result is shown per device under **Last test, per device**.
 
-Monize also offers this from a *"Turn on notifications?"* banner under the header; **Not now** hides it on that device.
+Pryvanta also offers this from a *"Turn on notifications?"* banner under the header; **Not now** hides it on that device.
 
 Each registered device is listed with the transport that delivers it (Web push or UnifiedPush), the address it registered from, when it was registered, when it was last active, its browser, and its last delivery. **Remove** revokes a device immediately.
 
@@ -258,14 +258,14 @@ Signing out does not turn push off for that browser: the device is held, receive
 
 | Platform | What to know |
 |----------|--------------|
-| **iPhone / iPad** | Push works only once Monize is installed to the Home Screen. Use **Share > Add to Home Screen** and open Monize from there. If no permission prompt appears, allow notifications in iOS **Settings > Notifications > Monize**. |
-| **Android** | A granted browser permission is not always enough -- the system can still hide notifications. Press and hold the Monize icon on your home screen, tap **App info**, then **Notifications**, and make sure they are turned on. |
+| **iPhone / iPad** | Push works only once Pryvanta is installed to the Home Screen. Use **Share > Add to Home Screen** and open Pryvanta from there. If no permission prompt appears, allow notifications in iOS **Settings > Notifications > Pryvanta**. |
+| **Android** | A granted browser permission is not always enough -- the system can still hide notifications. Press and hold the Pryvanta icon on your home screen, tap **App info**, then **Notifications**, and make sure they are turned on. |
 | **Brave** | Brave blocks the push service by default. Open Brave **Settings > Privacy and security**, turn on *"Use Google services for push messaging"*, restart the browser and try again. |
-| **Blocked in the browser** | If notifications are blocked for Monize, allow them in the browser's site settings and reload the page. |
+| **Blocked in the browser** | If notifications are blocked for Pryvanta, allow them in the browser's site settings and reload the page. |
 
 #### Retired Devices
 
-A device can stop being reachable on its own. Monize says which of the three happened, and the repair is the same in each case -- turn push on again in that browser:
+A device can stop being reachable on its own. Pryvanta says which of the three happened, and the repair is the same in each case -- turn push on again in that browser:
 
 | Reason | Meaning |
 |--------|---------|
@@ -280,13 +280,13 @@ A device can stop being reachable on its own. Monize says which of the three hap
 The same encrypted push can be delivered to a self-hosted UnifiedPush distributor -- **ntfy**, **NextPush** and similar -- instead of Google's or Apple's infrastructure. It shares the instance's push key pair and its on/off switch.
 
 > [!NOTE]
-> **Monize for Windows:** phones cannot reach the Windows app, so neither UnifiedPush nor browser push on a phone can be set up. Browser push works in a browser on the same PC, opened from the tray menu's **Open in browser**.
+> **Pryvanta for Windows:** phones cannot reach the Windows app, so neither UnifiedPush nor browser push on a phone can be set up. Browser push works in a browser on the same PC, opened from the tray menu's **Open in browser**.
 
 To use it, register an endpoint in your UnifiedPush distributor app, then turn on the **UnifiedPush** column for the notification categories you want in the matrix below. Devices delivered this way are labelled **UnifiedPush** in the device list.
 
 ### Notification Diagnostics
 
-Under **Notification diagnostics** Monize shows what your browser and device report about notification support -- permission state, service worker registration, transport, and platform quirks. **Refresh** re-reads it after you change a setting, and **Copy report** puts the whole thing on the clipboard to paste into a bug report.
+Under **Notification diagnostics** Pryvanta shows what your browser and device report about notification support -- permission state, service worker registration, transport, and platform quirks. **Refresh** re-reads it after you change a setting, and **Copy report** puts the whole thing on the clipboard to paste into a bug report.
 
 ### How to Notify Me
 
@@ -334,7 +334,7 @@ Every cell and cooldown saves as you change it.
 
 ## Payee Lookup
 
-Monize can fill in a payee's **website, address, email and phone number** for you. The **Payee Lookup** section decides where those details come from and whether the lookup runs by itself. Looking a payee up is described on the [Categories and Payees](categories-and-payees.md#payee-lookup) page.
+Pryvanta can fill in a payee's **website, address, email and phone number** for you. The **Payee Lookup** section decides where those details come from and whether the lookup runs by itself. Looking a payee up is described on the [Categories and Payees](categories-and-payees.md#payee-lookup) page.
 
 ![The Payee Lookup section](images/settings-payee-lookup.png)
 
@@ -355,33 +355,33 @@ With every source switched off the toggle is shown off and disabled: nothing cou
 
 ### Setting up Google Places
 
-Google Places answers a payee lookup from Google's business directory. You supply an API key from your own Google Cloud project; Monize sends the payee's name (and the address you already have) and stores nothing with Google.
+Google Places answers a payee lookup from Google's business directory. You supply an API key from your own Google Cloud project; Pryvanta sends the payee's name (and the address you already have) and stores nothing with Google.
 
 #### 1. Create the key in Google Cloud
 
 1. Sign in to the [Google Cloud console](https://console.cloud.google.com/) and create or select a project. Google requires a **billing account** on the project even to use the free monthly allowance.
-2. Enable **Places API (New)** for the project. This is *not* the legacy "Places API" -- Monize calls the new `places:searchText` endpoint, and a project with only the legacy API enabled returns no results.
+2. Enable **Places API (New)** for the project. This is *not* the legacy "Places API" -- Pryvanta calls the new `places:searchText` endpoint, and a project with only the legacy API enabled returns no results.
 3. Go to **APIs & Services > Credentials > Create credentials > API key** and copy the key.
 
 #### 2. Restrict the key -- by IP, not by referrer
 
-This is the step that is easiest to get wrong. **Monize calls Google from the server, not from your browser.**
+This is the step that is easiest to get wrong. **Pryvanta calls Google from the server, not from your browser.**
 
 - **Application restriction: IP addresses.** List your deployment's outbound (egress) IP addresses. This is the restriction that actually constrains a server-side key.
 - **API restriction:** limit the key to **Places API (New)**.
 
-An **HTTP referrer restriction is the wrong choice here.** A referrer restriction only protects a key that is *public* -- shipped inside browser JavaScript, where the browser sets the `Referer` header and page script cannot forge it. This key lives encrypted in Monize's database and never reaches a browser, so anything holding it can send any referrer it likes; the restriction filters nobody.
+An **HTTP referrer restriction is the wrong choice here.** A referrer restriction only protects a key that is *public* -- shipped inside browser JavaScript, where the browser sets the `Referer` header and page script cannot forge it. This key lives encrypted in Pryvanta's database and never reaches a browser, so anything holding it can send any referrer it likes; the restriction filters nobody.
 
-If your deployment has **no stable egress IP** (a home server on a dynamic address, a cluster with variable egress), a referrer restriction is still workable as a weak filter: Monize sends the origin of `PUBLIC_APP_URL` as the `Referer` header, so add exactly that origin to the allowed referrers. Note that a pattern like `*.example.com/*` does **not** match a bare `example.com`.
+If your deployment has **no stable egress IP** (a home server on a dynamic address, a cluster with variable egress), a referrer restriction is still workable as a weak filter: Pryvanta sends the origin of `PUBLIC_APP_URL` as the `Referer` header, so add exactly that origin to the allowed referrers. Note that a pattern like `*.example.com/*` does **not** match a bare `example.com`.
 
-> Google reports a referrer mismatch as `Requests from referer <empty> are blocked`. If the Test button returns that, the allowed referrer does not match the origin Monize sends.
+> Google reports a referrer mismatch as `Requests from referer <empty> are blocked`. If the Test button returns that, the allowed referrer does not match the origin Pryvanta sends.
 
-#### 3. Enter the key in Monize
+#### 3. Enter the key in Pryvanta
 
 1. Navigate to **Settings > Payee Lookup**
 2. On the **Google Places** row, click **Set up**
 3. Paste the key into **API key**
-4. Click **Test**. Monize runs a real search (for "coffee shop") against Google with that key and reports *"Google accepted the key"* or the error Google returned. A refused test costs nothing against your monthly limit.
+4. Click **Test**. Pryvanta runs a real search (for "coffee shop") against Google with that key and reports *"Google accepted the key"* or the error Google returned. A refused test costs nothing against your monthly limit.
 5. Click **Save**, then turn on **Use Google Places for payee lookups**
 
 ![The Google Places dialog, with the API key and the monthly limit](images/payee-lookup-google-places.png)
@@ -394,7 +394,7 @@ Once saved, the key is never shown again -- the field displays a mask, and leavi
 
 That number is deliberate. A payee lookup asks Google for `websiteUri` and `internationalPhoneNumber`, which puts every call in Google's **Text Search Enterprise SKU**, whose free allowance is **1,000 requests per calendar month**. The widely quoted 10,000 belongs to the Essentials SKU, which returns neither a website nor a phone number and so cannot answer this lookup at all.
 
-- The count resets on Google's calendar month -- the first of the month, midnight **US Pacific** time -- so Monize's counter and Google's allowance roll over together
+- The count resets on Google's calendar month -- the first of the month, midnight **US Pacific** time -- so Pryvanta's counter and Google's allowance roll over together
 - Your usage is shown on the Google Places row as *"Used this month: N of 1000"*
 - Once the limit is spent, lookups **fall back to your AI provider** if you have one switched on; with no fallback, lookups are unavailable until the month rolls over
 - You can raise the limit (1 to 1,000,000) or switch it off entirely, but past the free allowance Google bills you
@@ -405,7 +405,7 @@ That number is deliberate. A payee lookup asks Google for `websiteUri` and `inte
 |---------|---------------|
 | *"The stored API key cannot be read by this server."* | The key is stored but cannot be decrypted -- typically after a backup is restored onto a different instance, or after `ENCRYPTION_KEY` changed. Enter the key again to fix it. |
 | *"This server has no encryption key configured, so an API key cannot be stored securely."* | The deployment has no `ENCRYPTION_KEY`. Ask your administrator to set one; a key cannot be saved until then. |
-| Test fails with a referrer or IP error | See [step 2](#2-restrict-the-key----by-ip-not-by-referrer) -- the key's application restriction does not match how Monize calls Google. |
+| Test fails with a referrer or IP error | See [step 2](#2-restrict-the-key----by-ip-not-by-referrer) -- the key's application restriction does not match how Pryvanta calls Google. |
 | Test succeeds but no results | The project likely has the legacy **Places API** enabled instead of **Places API (New)**. |
 
 ### Server-Wide Google Places Key
@@ -425,7 +425,7 @@ Leave `GOOGLE_PLACES_API_KEY` unset and each user configures their own key and t
 
 ## Documents
 
-**Settings > Documents** lists every file you have uploaded to Monize, wherever it is attached: receipts on transactions, a warranty's receipt, manual and photos, an account's documents, the files of an account statement, and documents on a shared expense or shared group.
+**Settings > Documents** lists every file you have uploaded to Pryvanta, wherever it is attached: receipts on transactions, a warranty's receipt, manual and photos, an account's documents, the files of an account statement, and documents on a shared expense or shared group.
 
 ![The Documents page: the summary cards and breakdowns above the list of files](images/settings-documents.png)
 
@@ -448,10 +448,10 @@ The **Path** column says where each file is stored. Only an administrator sees t
 | Storage | What an administrator sees |
 |---------|----------------------------|
 | Database (the default) | *Stored in the database*. The file has no path of its own. |
-| Local folder | The file's path on the host, labelled **Host path**, under the folder named by `ATTACHMENT_HOST_DIR` (shown as written, so a relative folder such as `./monize/attachments` is relative to the folder holding your docker-compose file). If that variable does not reach the backend, the path is labelled **Container path**: the path inside the Monize container, under `ATTACHMENT_CONTAINER_DIR`. |
+| Local folder | The file's path on the host, labelled **Host path**, under the folder named by `ATTACHMENT_HOST_DIR` (shown as written, so a relative folder such as `./monize/attachments` is relative to the folder holding your docker-compose file). If that variable does not reach the backend, the path is labelled **Container path**: the path inside the Pryvanta container, under `ATTACHMENT_CONTAINER_DIR`. |
 | S3 object storage | The object's address, `s3://bucket/key`. |
 
-Files written by Monize versions that kept every file directly in the attachments folder are still found there, not in the two-level subfolders the path shows.
+Files written by Pryvanta versions that kept every file directly in the attachments folder are still found there, not in the two-level subfolders the path shows.
 
 ### Actions
 
@@ -466,7 +466,7 @@ Each row's actions sit at its right-hand end. At the Compact and Dense row sizes
 
 ## Bank Sync
 
-**Settings > Bank Sync** imports the booked transactions of your bank accounts straight from the bank, so you do not have to download and import statement files. Each bank account is linked to one Monize account, and its transactions arrive there with your import [rules](importing-transactions.md#rules) applied. Access is read-only: Monize can never move money.
+**Settings > Bank Sync** imports the booked transactions of your bank accounts straight from the bank, so you do not have to download and import statement files. Each bank account is linked to one Pryvanta account, and its transactions arrive there with your import [rules](importing-transactions.md#rules) applied. Access is read-only: Pryvanta can never move money.
 
 Two data providers are offered in the **Data provider** picker:
 
@@ -481,37 +481,37 @@ Nothing is configured on the server for either one: each person brings their own
 
 ### Setting Up Enable Banking
 
-Enable Banking is a company licensed in the EU as an account information service provider. You sign in at your own bank; neither Monize nor Enable Banking ever sees your bank password. For personal use, a free application in *restricted production* mode is enough.
+Enable Banking is a company licensed in the EU as an account information service provider. You sign in at your own bank; neither Pryvanta nor Enable Banking ever sees your bank password. For personal use, a free application in *restricted production* mode is enough.
 
 The page walks you through it under **Show setup help**, with every value to paste into Enable Banking's form shown beside a **Copy** button:
 
 1. Create an account at Enable Banking, sign in to its control panel and open **API applications**
 2. Choose **Production** (a **Sandbox** application only shows demo data from test banks) and keep **Generate in the browser** for the private key
-3. Paste the values Monize shows -- the application name, the **Redirect URL**, a description, your email, and privacy and terms URLs -- and click **Register**. Your browser saves the private key file (`.pem`); keep it secret.
+3. Paste the values Pryvanta shows -- the application name, the **Redirect URL**, a description, your email, and privacy and terms URLs -- and click **Register**. Your browser saves the private key file (`.pem`); keep it secret.
 4. Click **Activate by linking accounts**, choose your country, bank and usage type, and authorize the accounts at your bank
-5. Back in Monize, click **Set up credentials**, enter the **Application ID** and load the private key (**Load key file**, or paste the PEM), then **Save**
-6. Click **Test connection**. Monize reports that the application works, or that the redirect URL is not registered for it.
+5. Back in Pryvanta, click **Set up credentials**, enter the **Application ID** and load the private key (**Load key file**, or paste the PEM), then **Save**
+6. Click **Test connection**. Pryvanta reports that the application works, or that the redirect URL is not registered for it.
 
 ![The Enable Banking credentials dialog](images/bank-sync-credentials-dialog.png)
 
 > [!NOTE]
-> **Monize for Windows:** Enable Banking production applications do not work, because the Windows app's address is `http://127.0.0.1`. Use [SimpleFIN](#simplefin) instead.
+> **Pryvanta for Windows:** Enable Banking production applications do not work, because the Windows app's address is `http://127.0.0.1`. Use [SimpleFIN](#simplefin) instead.
 
-The redirect URL does not have to be reachable from the internet -- only your browser opens it -- but the Monize server must be able to reach `api.enablebanking.com` over HTTPS. A Production application accepts only an `https` redirect URL, so `PUBLIC_APP_URL` must be an https address.
+The redirect URL does not have to be reachable from the internet -- only your browser opens it -- but the Pryvanta server must be able to reach `api.enablebanking.com` over HTTPS. A Production application accepts only an `https` redirect URL, so `PUBLIC_APP_URL` must be an https address.
 
 ### Connecting a Bank
 
 1. Click **Connect a bank**
 2. Choose the **Country**, search for your **Bank**, and pick the **Account holder** type (Personal or Business, the same as in the control panel). The dialog shows how long this bank allows access before it must be renewed, and for some banks a note on how that bank's data behaves.
-3. Click **Continue to bank** and authorize read-only access at your bank. You come back to Monize when it is done.
-4. Each bank account the bank reports is listed under **Bank accounts**. Monize links an account automatically when its account number matches one of yours; **Match by account number** tries again later. Otherwise pick the Monize account under **Monize account**, or **Create a new account**, which opens the account form already filled in.
+3. Click **Continue to bank** and authorize read-only access at your bank. You come back to Pryvanta when it is done.
+4. Each bank account the bank reports is listed under **Bank accounts**. Pryvanta links an account automatically when its account number matches one of yours; **Match by account number** tries again later. Otherwise pick the Pryvanta account under **Pryvanta account**, or **Create a new account**, which opens the account form already filled in.
 5. When you link an account, choose the date to **Import transactions from**. Transactions the bank booked before that date are never imported; a date earlier than the newest transaction in the account may duplicate entries you already made.
 
-If the bank calls an account a card but the Monize account is not a credit card (or the other way round), Monize warns you before linking.
+If the bank calls an account a card but the Pryvanta account is not a credit card (or the other way round), Pryvanta warns you before linking.
 
 ### Previewing and Syncing
 
-The first import of a newly linked account is always confirmed from a **Preview**: every row the bank reports, with what Monize would do with it -- **New**, **Already imported**, **Refused** (with the reason, such as no date or another currency), **Pending**, or **Before the start date** -- and the payee and category after your rules. Expand a row to see which rules match it and the bank's operation type. Untick a row to skip it this time, or add it to the **Exceptions** so it is never imported. The preview also compares the bank's balance with the Monize balance after the import. Nothing is written until you click **Import**.
+The first import of a newly linked account is always confirmed from a **Preview**: every row the bank reports, with what Pryvanta would do with it -- **New**, **Already imported**, **Refused** (with the reason, such as no date or another currency), **Pending**, or **Before the start date** -- and the payee and category after your rules. Expand a row to see which rules match it and the bank's operation type. Untick a row to skip it this time, or add it to the **Exceptions** so it is never imported. The preview also compares the bank's balance with the Pryvanta balance after the import. Nothing is written until you click **Import**.
 
 After that, **Sync now** on an account, or **Sync all** for the connection, fetches new rows. Each connection can also:
 
@@ -519,7 +519,7 @@ After that, **Sync now** on an account, or **Sync all** for the connection, fetc
 - **Notify after the daily sync** -- after every sync, only when transactions were imported, or never (see the **Bank sync results** category under [Notifications](#how-to-notify-me))
 - **Tag transactions with the bank's operation type**, such as *Card payment* or *Incoming transfer*, so rules and reports can use it
 
-A row arrives once: a transaction you delete in Monize is not imported again by a later sync.
+A row arrives once: a transaction you delete in Pryvanta is not imported again by a later sync.
 
 #### Every Bank at Once
 
@@ -528,7 +528,7 @@ Once a bank account is linked, an **All banks** card at the top of the page work
 - **Sync all banks** fetches new rows for every linked account. With SimpleFIN this shares one download between your banks, so it uses fewer of the day's requests than **Sync all** on each card.
 - **Daily sync time** is when banks with **Sync automatically once a day** turned on are synced, on the clock of the time zone it names. Pick a time your computer is usually on.
 
-If Monize is not running at that time -- Monize for Windows on a PC that is switched off or asleep -- the daily sync runs shortly after Monize next starts or wakes. However many days were missed, it runs once, and it skips accounts you already synced yourself since then.
+If Pryvanta is not running at that time -- Pryvanta for Windows on a PC that is switched off or asleep -- the daily sync runs shortly after Pryvanta next starts or wakes. However many days were missed, it runs once, and it skips accounts you already synced yourself since then.
 
 #### Possible Duplicates
 
@@ -547,19 +547,19 @@ A **Reconciled** transaction can only be kept or imported beside, and a transfer
 
 ### Consent and Disconnecting
 
-Open Banking access expires after the period the bank allows, which the connect dialog states. The connection shows **Access valid until** and **Expires soon**, and Monize notifies you 30, 14, 7, 3, 2, 1 and 0 days before it ends and once after (the **Bank connections** notification category). **Renew consent** sends you back to the bank; the accounts you linked are kept.
+Open Banking access expires after the period the bank allows, which the connect dialog states. The connection shows **Access valid until** and **Expires soon**, and Pryvanta notifies you 30, 14, 7, 3, 2, 1 and 0 days before it ends and once after (the **Bank connections** notification category). **Renew consent** sends you back to the bank; the accounts you linked are kept.
 
-**Disconnect** stops syncing that bank and asks it to end the access. Transactions already imported stay, and connecting the same bank again does not import them a second time. **Remove credentials** deletes your Enable Banking application ID and key from Monize.
+**Disconnect** stops syncing that bank and asks it to end the access. Transactions already imported stay, and connecting the same bank again does not import them a second time. **Remove credentials** deletes your Enable Banking application ID and key from Pryvanta.
 
 ### SimpleFIN
 
-Choose **SimpleFIN** in the **Data provider** picker, connect your banks in SimpleFIN Bridge (**Open SimpleFIN Bridge**), then paste the one-time **Setup token** and click **Connect SimpleFIN**. The card shows how many requests remain and when the next one is available. **Refresh accounts** reads the account list again, **Stop syncing** pauses one institution (**Resume syncing** reconnects it), and **Remove SimpleFIN from Monize** stops all SimpleFIN syncing while keeping your history; revoke the app token in Bridge to end remote access as well.
+Choose **SimpleFIN** in the **Data provider** picker, connect your banks in SimpleFIN Bridge (**Open SimpleFIN Bridge**), then paste the one-time **Setup token** and click **Connect SimpleFIN**. The card shows how many requests remain and when the next one is available. **Refresh accounts** reads the account list again, **Stop syncing** pauses one institution (**Resume syncing** reconnects it), and **Remove SimpleFIN from Pryvanta** stops all SimpleFIN syncing while keeping your history; revoke the app token in Bridge to end remote access as well.
 
 ![The SimpleFIN card on the Bank Sync page](images/bank-sync-simplefin.png)
 
-SimpleFIN allows about 24 requests a day and disables access for apps that ask more often, so Monize does not download the same data twice for one decision. A **Preview**, and the **Import** that confirms it, use what Monize downloaded from SimpleFIN in the last 24 hours when it covers the account's dates; the preview says when that was. Reviewing the possible duplicates a sync held, or previewing several newly linked accounts one after another, therefore spends no further requests. When the preview shows an earlier download, **Download again** asks SimpleFIN for fresh data (one request). **Sync now**, **Sync all** and the daily sync always download fresh data, including when **Sync now** opens the preview of a newly linked account. The downloads are kept encrypted on your server, never in a backup, and are deleted after 24 hours or when you remove SimpleFIN.
+SimpleFIN allows about 24 requests a day and disables access for apps that ask more often, so Pryvanta does not download the same data twice for one decision. A **Preview**, and the **Import** that confirms it, use what Pryvanta downloaded from SimpleFIN in the last 24 hours when it covers the account's dates; the preview says when that was. Reviewing the possible duplicates a sync held, or previewing several newly linked accounts one after another, therefore spends no further requests. When the preview shows an earlier download, **Download again** asks SimpleFIN for fresh data (one request). **Sync now**, **Sync all** and the daily sync always download fresh data, including when **Sync now** opens the preview of a newly linked account. The downloads are kept encrypted on your server, never in a backup, and are deleted after 24 hours or when you remove SimpleFIN.
 
-When a request limit stops a preview or a sync, the message says which one: Monize's own limit of 24 SimpleFIN requests in any 24 hours, or SimpleFIN refusing because too many were made. It says when the next request can be made, and quotes SimpleFIN's own error text when SimpleFIN sent one.
+When a request limit stops a preview or a sync, the message says which one: Pryvanta's own limit of 24 SimpleFIN requests in any 24 hours, or SimpleFIN refusing because too many were made. It says when the next request can be made, and quotes SimpleFIN's own error text when SimpleFIN sent one.
 
 > Bank sync is disabled in demo mode. An administrator can set `BANK_SYNC_LOG_RAW=true` to log the raw data the bank sends while diagnosing a problem; the log then contains bank data, so turn it off afterwards.
 
@@ -599,7 +599,7 @@ When two-factor authentication is enabled, the "Remember Me" preference is prese
 
 ## Two-Factor Authentication (2FA)
 
-Monize supports Time-based One-Time Password (TOTP) authentication for an additional layer of security. It lives in **Settings > Security**.
+Pryvanta supports Time-based One-Time Password (TOTP) authentication for an additional layer of security. It lives in **Settings > Security**.
 
 ![The Security section before two-factor authentication is turned on](images/settings-security.png)
 
@@ -632,14 +632,14 @@ After enabling 2FA:
 
 ### Backup Codes
 
-When you enable 2FA, Monize generates **12 single-use backup codes**. These are your fallback if you lose access to your authenticator app.
+When you enable 2FA, Pryvanta generates **12 single-use backup codes**. These are your fallback if you lose access to your authenticator app.
 
 ![The backup codes shown once after 2FA is enabled](images/2fa-backup-codes.png)
 
 - Each code is two groups of four hexadecimal characters (for example `a1b2-c3d4`)
 - Codes are displayed **only once** at generation time -- **Copy codes** or **Download** them and keep them somewhere safe
 - Each code can only be used once; after use, it is permanently removed
-- During 2FA verification, click **Use a backup code instead** to enter one. After signing in with a backup code Monize reminds you to replace a lost authenticator with **Reset 2FA**.
+- During 2FA verification, click **Use a backup code instead** to enter one. After signing in with a backup code Pryvanta reminds you to replace a lost authenticator with **Reset 2FA**.
 - To regenerate backup codes, navigate to **Settings > Security > Backup Codes** and click **Regenerate codes**. You must enter a current 6-digit code to confirm, and regenerating invalidates every existing code.
 
 > **Security Note:** Backup codes are hashed with bcrypt before being stored in the database. The plain-text codes are never stored on the server.
@@ -660,13 +660,13 @@ If you have lost both your authenticator and your backup codes, an administrator
 
 ### Required 2FA
 
-An administrator can make two-factor authentication mandatory for the whole deployment (not on [Monize for Windows](windows.md#what-the-windows-app-cannot-do), which has no server settings):
+An administrator can make two-factor authentication mandatory for the whole deployment (not on [Pryvanta for Windows](windows.md#what-the-windows-app-cannot-do), which has no server settings):
 
 ```bash
 FORCE_2FA=true
 ```
 
-With this set, a new account must set up 2FA before using Monize, the Security section shows **Required by administrator**, and 2FA cannot be disabled (it can still be reset). For OIDC logins the requirement is pushed up to the identity provider: a sign-in is rejected unless the provider actually asserts that multi-factor authentication happened (via the `amr`/`acr` claims), because app-level 2FA does not apply to an SSO account.
+With this set, a new account must set up 2FA before using Pryvanta, the Security section shows **Required by administrator**, and 2FA cannot be disabled (it can still be reset). For OIDC logins the requirement is pushed up to the identity provider: a sign-in is rejected unless the provider actually asserts that multi-factor authentication happened (via the `amr`/`acr` claims), because app-level 2FA does not apply to an SSO account.
 
 The sign-in screens show a screenshot of the app, labelled **Sample data**, beside the form on wide screens. To hide the whole panel, for example on a shared instance, set `AUTH_BRAND_PANEL=false`; the sign-in screens then show the form alone, in one column.
 
@@ -706,11 +706,11 @@ A password must be at least 12 characters and contain an uppercase letter, a low
 
 Password changes immediately revoke all existing refresh tokens, logging you out of all other sessions.
 
-When an administrator has given you a temporary password, Monize asks you to change it (**Change Your Password**) before you can continue.
+When an administrator has given you a temporary password, Pryvanta asks you to change it (**Change Your Password**) before you can continue.
 
 ### Password Breach Checking
 
-Monize checks new passwords against the [Have I Been Pwned](https://haveibeenpwned.com/) database to prevent you from using passwords that have appeared in known data breaches.
+Pryvanta checks new passwords against the [Have I Been Pwned](https://haveibeenpwned.com/) database to prevent you from using passwords that have appeared in known data breaches.
 
 - Checked during **registration** and **password reset**
 - Uses the HIBP k-anonymity API -- only the first 5 characters of the password hash are sent, so your full password is never transmitted
@@ -720,7 +720,7 @@ Monize checks new passwords against the [Have I Been Pwned](https://haveibeenpwn
 ### Forgot Password
 
 > [!NOTE]
-> **Monize for Windows:** password reset by email is not available, because the app cannot send email. An administrator can set a new password for another user under **Admin > User Management**; keep your own password in a password manager.
+> **Pryvanta for Windows:** password reset by email is not available, because the app cannot send email. An administrator can set a new password for another user under **Admin > User Management**; keep your own password in a password manager.
 
 1. On the login page, click **Forgot your password?**
 2. Enter your email address and click **Send reset link**
@@ -733,7 +733,7 @@ Monize checks new passwords against the [Have I Been Pwned](https://haveibeenpwn
 
 ## Account Lockout
 
-Monize protects against brute-force login attacks with automatic account lockout.
+Pryvanta protects against brute-force login attacks with automatic account lockout.
 
 | Setting | Value |
 |---------|-------|
@@ -771,9 +771,9 @@ Anyone who knows your email address can cause a lockout by entering wrong passwo
 ## Single Sign-On (OIDC)
 
 > [!NOTE]
-> **Monize for Windows:** single sign-on is not available, because it is configured with server settings. Use a password with two-factor authentication.
+> **Pryvanta for Windows:** single sign-on is not available, because it is configured with server settings. Use a password with two-factor authentication.
 
-Monize supports OpenID Connect (OIDC) for single sign-on integration with identity providers.
+Pryvanta supports OpenID Connect (OIDC) for single sign-on integration with identity providers.
 
 ### Supported Providers
 
@@ -812,7 +812,7 @@ An administrator can turn an SSO account back into a local one with **Unlink SSO
 
 ## Personal Access Tokens (PATs)
 
-Personal Access Tokens provide API access for external integrations: MCP clients, and your own scripts calling the Monize REST API. Tokens are managed in **Settings > API Access**.
+Personal Access Tokens provide API access for external integrations: MCP clients, and your own scripts calling the Pryvanta REST API. Tokens are managed in **Settings > API Access**.
 
 ![The API Access section, with the MCP server URL](images/settings-api-access.png)
 
@@ -832,7 +832,7 @@ Scopes are enforced by the server on every request: a token without the **Write*
 1. Navigate to **Settings > API Access**
 2. Click **Create Token**
 3. Give it a **Token Name** (for example, *Claude Desktop*), choose at least one scope, and pick an **Expiration**: **30 days**, **90 days** (the default), **1 year**, or **No expiration** (a deliberate choice, since the token then works until you revoke it)
-4. Click **Create Token**. Because a token can reach your account without signing in, Monize first asks you to confirm it is you -- with your password, your authenticator code, or a fresh sign-in at your identity provider.
+4. Click **Create Token**. Because a token can reach your account without signing in, Pryvanta first asks you to confirm it is you -- with your password, your authenticator code, or a fresh sign-in at your identity provider.
 5. Copy the token from the **Token Created** dialog -- it is not shown again
 
 ![The Create API Token dialog](images/settings-api-token-dialog.png)
@@ -870,26 +870,26 @@ For MCP integration details, see [AI > MCP Server](ai.md#mcp-server).
 
 ## Connected Apps
 
-**Settings > Connected Apps** lists every application you have allowed into your account on Monize's consent screen, such as Claude Desktop or another MCP client added as a connector. Applications register themselves with Monize, so their names are not checked. Each line therefore starts with the address the application's authorizations are sent to, and then the name it calls itself.
+**Settings > Connected Apps** lists every application you have allowed into your account on Pryvanta's consent screen, such as Claude Desktop or another MCP client added as a connector. Applications register themselves with Pryvanta, so their names are not checked. Each line therefore starts with the address the application's authorizations are sent to, and then the name it calls itself.
 
 ![The Connected Apps section, listing one app with its address, name, scopes and Revoke button](images/settings-connected-apps.png)
 
 Each app shows:
 
-- **Address:** where the application receives its authorizations, for example `https://claude.ai`, or `http://127.0.0.1:...` for an application on your own computer. *Registration expired* means the application has been idle long enough that Monize forgot its registration; it registers again the next time it connects.
+- **Address:** where the application receives its authorizations, for example `https://claude.ai`, or `http://127.0.0.1:...` for an application on your own computer. *Registration expired* means the application has been idle long enough that Pryvanta forgot its registration; it registers again the next time it connects.
 - **Calls itself:** the name the application gave when it registered.
 - **Scopes:** **Read**, **Write**, or both.
 - When you connected it, when it was last used, and when its access ends unless you allow it again.
 
 Click **Revoke** and confirm to end an application's access right away. Its tokens stop working immediately, and to use it again you connect it again from the application. Revoking one app leaves the others, your API tokens and your password alone.
 
-> **Not sure about an app?** If you do not recognize the address, revoke it. A link that opens Monize's consent screen when you did not start connecting an application yourself is a phishing attempt, whatever name it shows.
+> **Not sure about an app?** If you do not recognize the address, revoke it. A link that opens Pryvanta's consent screen when you did not start connecting an application yourself is a phishing attempt, whatever name it shows.
 
 ---
 
 ## Guided Tours
 
-Monize ships short in-app walkthroughs of its features. **Settings > Guided Tours** lists every tour in one place, grouped by area (Getting started, Transactions, Investments, Reports, Settings): how many steps it has, which release added it, and whether you have taken it, left it early, or not seen it yet.
+Pryvanta ships short in-app walkthroughs of its features. **Settings > Guided Tours** lists every tour in one place, grouped by area (Getting started, Transactions, Investments, Reports, Settings): how many steps it has, which release added it, and whether you have taken it, left it early, or not seen it yet.
 
 ![The Guided tours page](images/settings-guided-tours.png)
 
@@ -900,7 +900,7 @@ Monize ships short in-app walkthroughs of its features. **Settings > Guided Tour
 
 Tours are also offered from the dashboard, from the Getting Started flow, and from the What's New notes after an upgrade.
 
-Under Getting started, **Getting the most out of Monize** follows the introduction. It takes you to features that are easy to miss and lets you try each one where it lives: the **Payee Lookup** section of Settings, where Google Places is switched on (with its 1,000 free lookups a month); the **Email Receipts** page and its tabs; the abbreviation fields of a new payee and a new category; the **Date** field of a new transaction, where you type a date such as *Apr 5* and try the date-field keys, quick fill and the amount calculator; **Quick Add**, where you type a line such as *12.50 coffee yesterday*; the **Rules** page; the recent changes behind the header's clock, with **Undo** and **Redo**; and the command palette, opened from the header's search or with **Ctrl+K**. Nothing you type is saved unless you save it, and the tour moves on once you close each form or dialog. Without an account the transaction form cannot open, so its tips are shown as cards instead, and Quick Add is left out. The tour ends here, beside **Guided Tours**. A tip with more to it carries a link that opens its guide section in the help panel, or starts that feature's own tour; following a link ends this tour, and you can take it again from this page.
+Under Getting started, **Getting the most out of Pryvanta** follows the introduction. It takes you to features that are easy to miss and lets you try each one where it lives: the **Payee Lookup** section of Settings, where Google Places is switched on (with its 1,000 free lookups a month); the **Email Receipts** page and its tabs; the abbreviation fields of a new payee and a new category; the **Date** field of a new transaction, where you type a date such as *Apr 5* and try the date-field keys, quick fill and the amount calculator; **Quick Add**, where you type a line such as *12.50 coffee yesterday*; the **Rules** page; the recent changes behind the header's clock, with **Undo** and **Redo**; and the command palette, opened from the header's search or with **Ctrl+K**. Nothing you type is saved unless you save it, and the tour moves on once you close each form or dialog. Without an account the transaction form cannot open, so its tips are shown as cards instead, and Quick Add is left out. The tour ends here, beside **Guided Tours**. A tip with more to it carries a link that opens its guide section in the help panel, or starts that feature's own tour; following a link ends this tour, and you can take it again from this page.
 
 ---
 
@@ -942,7 +942,7 @@ Options before generating:
 | **Limit to specific accounts** | Leave everything unchecked to include every account. Picking a subset also pulls in the accounts and payees they reference. |
 | **Date range** | Optional. Opening balances are adjusted so the trimmed file still reconciles. |
 | **Amount multiplier** | Any non-integer greater than 1. **Regenerate** picks a new one. |
-| **Encryption password** | Filled in for you; **Regenerate** picks a new one, or type your own of at least 8 characters. Monize asks you to confirm you saved it before generating -- it is stored nowhere and cannot be recovered. |
+| **Encryption password** | Filled in for you; **Regenerate** picks a new one, or type your own of at least 8 characters. Pryvanta asks you to confirm you saved it before generating -- it is stored nowhere and cannot be recovered. |
 
 **Preview** shows a before/after sample of the masking so you can see exactly what a maintainer would receive.
 
@@ -960,11 +960,11 @@ Options before generating:
 
 | Item | Description |
 |------|-------------|
-| **Version** and **API version** | The web app's and the backend's versions. Click the version to read its release notes. If the two differ, Monize warns you -- it usually means an upgrade only partly rolled out and the lagging service needs a restart or redeploy. |
+| **Version** and **API version** | The web app's and the backend's versions. Click the version to read its release notes. If the two differ, Pryvanta warns you -- it usually means an upgrade only partly rolled out and the lagging service needs a restart or redeploy. |
 | **Updates** | Whether a newer release exists, with a link to it. Controlled by `UPDATE_CHECK_ENABLED` on the server. |
 | **What's new** | This version's release notes, read without leaving the app |
 | **All releases** | Every release and its notes on GitHub |
-| **Licence** | Monize is free software under the GNU AGPL v3 |
+| **Licence** | Pryvanta is free software under the GNU AGPL v3 |
 | **Security policy** | How to report a vulnerability privately |
 | **Copy diagnostics** | Copies version, browser and locale details to paste into a bug report |
 
@@ -972,7 +972,7 @@ Options before generating:
 
 ## Backend Connectivity
 
-If the Monize backend becomes unavailable (e.g., during a server restart or network issue), the frontend automatically detects the outage and displays a notification banner.
+If the Pryvanta backend becomes unavailable (e.g., during a server restart or network issue), the frontend automatically detects the outage and displays a notification banner.
 
 ### How It Works
 
@@ -987,7 +987,7 @@ This prevents false logouts during temporary backend outages -- instead of being
 
 ## Security Architecture
 
-Monize implements comprehensive security measures:
+Pryvanta implements comprehensive security measures:
 
 ### Authentication
 
@@ -1033,7 +1033,7 @@ Monize implements comprehensive security measures:
 
 #### Plain HTTP Deployments
 
-If you are running Monize over plain HTTP without a reverse proxy such as Traefik, set the `DISABLE_HTTPS_HEADERS` environment variable to `true`:
+If you are running Pryvanta over plain HTTP without a reverse proxy such as Traefik, set the `DISABLE_HTTPS_HEADERS` environment variable to `true`:
 
 ```bash
 DISABLE_HTTPS_HEADERS=true
@@ -1050,9 +1050,9 @@ It also disables the `Secure` flag on authentication cookies so they work over p
 ### Encryption Key
 
 > [!NOTE]
-> **Monize for Windows:** the key is created on first start and kept encrypted for your Windows account; you never set it. Save a copy with **Export recovery key...** in the tray menu ([The Recovery Key](windows.md#the-recovery-key)).
+> **Pryvanta for Windows:** the key is created on first start and kept encrypted for your Windows account; you never set it. Save a copy with **Export recovery key...** in the tray menu ([The Recovery Key](windows.md#the-recovery-key)).
 
-Everything Monize stores encrypted at rest -- AI provider API keys, Google Places API keys, bank sync and mailbox credentials, emergency-access credentials, the instance push key pair, and the key that automatic backups are encrypted with -- is protected by a single deployment secret:
+Everything Pryvanta stores encrypted at rest -- AI provider API keys, Google Places API keys, bank sync and mailbox credentials, emergency-access credentials, the instance push key pair, and the key that automatic backups are encrypted with -- is protected by a single deployment secret:
 
 ```bash
 ENCRYPTION_KEY=  # minimum 32 characters; generate with: openssl rand -hex 32
@@ -1068,7 +1068,7 @@ This is **strongly recommended and will be required in a future release**. Today
 
 ## Shared Access (Delegated Users)
 
-Monize lets you grant another person scoped access to your accounts without sharing your password. Delegates have their own login and see only the accounts, sections, and shared data you have explicitly granted. While viewing your data, a delegate sees an always-visible "Viewing: [Your Name]" banner with a context switcher.
+Pryvanta lets you grant another person scoped access to your accounts without sharing your password. Delegates have their own login and see only the accounts, sections, and shared data you have explicitly granted. While viewing your data, a delegate sees an always-visible "Viewing: [Your Name]" banner with a context switcher.
 
 Navigate to **Settings > Shared Access** to invite a delegate, configure per-account and section permissions, reset a delegate's password, or remove access.
 
@@ -1227,7 +1227,7 @@ If a user already exists as a [delegate](shared-access.md) (someone who was gran
 
 ### Instance Notification Settings
 
-Navigate to **Admin > Notification Settings** to configure the delivery channels this Monize instance offers and the push identity behind them. Devices, test notifications and per-notification preferences belong to each account and are managed in Settings -- an administrator configures the instance and never sends to, or sees, another person's notifications.
+Navigate to **Admin > Notification Settings** to configure the delivery channels this Pryvanta instance offers and the push identity behind them. Devices, test notifications and per-notification preferences belong to each account and are managed in Settings -- an administrator configures the instance and never sends to, or sees, another person's notifications.
 
 ![The admin Notifications page with the delivery channels and the Web Push identity](images/admin-notifications.png)
 
@@ -1238,7 +1238,7 @@ Each channel shows whether it is **On**, **Off** or **Unavailable**.
 | Channel | Notes |
 |---------|-------|
 | **In-app notifications** | The bell in the header. Always on and cannot be switched off: it is where a notification lives even when every other channel fails. |
-| **Browser push** | Notifications delivered to a phone or desktop even when Monize is closed. Needs no Firebase, Google Play or Apple Developer account. Turn it on or off for the whole instance with **Enable browser push for this instance**. |
+| **Browser push** | Notifications delivered to a phone or desktop even when Pryvanta is closed. Needs no Firebase, Google Play or Apple Developer account. Turn it on or off for the whole instance with **Enable browser push for this instance**. |
 | **Email** | Bill reminders, budget digests and system alerts. Unavailable until the SMTP environment variables are set. |
 | **ntfy and UnifiedPush** | The same encrypted push, delivered to a self-hosted UnifiedPush distributor instead of a browser vendor's service. It shares the instance's push key pair and switch, so it is unavailable while browser push is off. |
 
@@ -1250,7 +1250,7 @@ The page shows the instance's push **Key fingerprint**, when it was **Generated*
 
 | Message | What to do |
 |---------|-----------|
-| *"This instance has no push key pair. Set `ENCRYPTION_KEY` and restart."* | Monize generates the pair itself on the next start once the key is present |
+| *"This instance has no push key pair. Set `ENCRYPTION_KEY` and restart."* | Pryvanta generates the pair itself on the next start once the key is present |
 | *"This instance cannot decrypt its stored push key pair."* | Usually `ENCRYPTION_KEY` changed under a live database, or a backup was restored onto a different instance. Rotate the key pair to recover; every device registers again. |
 | *"This instance has no `ENCRYPTION_KEY`, so it cannot open the push key pair it stored."* | Rotating will not help. Set `ENCRYPTION_KEY` in the deployment and restart, and push works again with the existing devices. |
 

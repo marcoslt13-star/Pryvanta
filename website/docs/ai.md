@@ -1,5 +1,5 @@
 # AI
-Monize includes an AI assistant that can answer natural language questions about your finances, generate insights about your spending habits, and integrate with external AI clients via the Model Context Protocol (MCP). You bring your own API key -- Monize supports Anthropic Claude, OpenAI, Ollama (local or Ollama Cloud), and any OpenAI-compatible provider -- or your own AI subscription through the [MCP Relay](#mcp-relay).
+Pryvanta includes an AI assistant that can answer natural language questions about your finances, generate insights about your spending habits, and integrate with external AI clients via the Model Context Protocol (MCP). You bring your own API key -- Pryvanta supports Anthropic Claude, OpenAI, Ollama (local or Ollama Cloud), and any OpenAI-compatible provider -- or your own AI subscription through the [MCP Relay](#mcp-relay).
 
 ---
 
@@ -43,7 +43,7 @@ How much work the central provider may do to answer one question is set with `AI
 
 ![The Add AI Provider form](images/ai-provider-form.png)
 
-You can configure multiple providers (up to 10 by default; `AI_MAX_PROVIDERS_PER_USER` changes it) and assign priority levels: a lower number is a higher priority. Monize will fall back to the next provider if the primary one is unavailable.
+You can configure multiple providers (up to 10 by default; `AI_MAX_PROVIDERS_PER_USER` changes it) and assign priority levels: a lower number is a higher priority. Pryvanta will fall back to the next provider if the primary one is unavailable.
 
 Each provider card shows its status (**Active** or **Inactive**), priority, model, a masked key and any cost rates, with **Disable** / **Enable**, **Edit** and **Delete**. Deleting a provider removes its saved API key with it. When `ENCRYPTION_KEY` is not configured on the server, cloud providers cannot be added, because their API keys could not be stored securely; Ollama still works.
 
@@ -92,7 +92,7 @@ Under **Query limits (optional)** you decide how much work this provider may do 
 
 **AI trivia**, under the floating chat bubble in **AI Settings**, fills the dashboard's [Trivia widget](dashboard.md#trivia) with facts about your money and your records: net worth, investments, spending, income, your registers and warranties. About eight facts are shown each day and the list changes every morning. Add the widget from the dashboard's **Customize** gear, with **Add Widget**, then click **Done**. The setting is on by default, with or without an AI provider. Turn it off and the widget says so, nothing is built for it each day, and no AI provider is asked about it.
 
-With a provider, the model words the day's facts. It is sent the amounts, dates and counts of those facts, never account, security, category, payee or warranty names, and the sentences it wrote the day before so that it does not repeat them. It may join two facts of one topic into one sentence. A provider reached through the MCP relay is never used. Without a provider, Monize words the facts itself.
+With a provider, the model words the day's facts. It is sent the amounts, dates and counts of those facts, never account, security, category, payee or warranty names, and the sentences it wrote the day before so that it does not repeat them. It may join two facts of one topic into one sentence. A provider reached through the MCP relay is never used. Without a provider, Pryvanta words the facts itself.
 
 ---
 
@@ -120,7 +120,7 @@ The conversation is saved in your browser, so it is still there when you come ba
 - "What's my income breakdown by category?"
 - "How do I undo a split?"
 
-Questions about using Monize itself (how to do something, where a setting is, what a figure means) are answered from this guide. The assistant searches it, answers from the sections it finds, and links each one it used, so you can read the steps for yourself. If no section of the guide covers the question, it says so rather than guessing.
+Questions about using Pryvanta itself (how to do something, where a setting is, what a figure means) are answered from this guide. The assistant searches it, answers from the sections it finds, and links each one it used, so you can read the steps for yourself. If no section of the guide covers the question, it says so rather than guessing.
 
 The assistant has access to the following financial tools:
 
@@ -137,7 +137,7 @@ The assistant has access to the following financial tools:
 | **Warranties** | Your [warranties](warranties.md) and when they expire |
 | **Calculate** | Arithmetic over supplied values, including converting an amount between currencies at the rate on a date |
 | **Render Chart** | Draws a chart in the chat |
-| **Search Help** | Searches this guide for how Monize works, and links the sections it found |
+| **Search Help** | Searches this guide for how Pryvanta works, and links the sections it found |
 
 ### Suggested Queries
 
@@ -178,7 +178,7 @@ A card also says what your rules would do to a new transaction, warns when a cha
 
 ### Attachments
 
-You can attach files to a chat message with the **Add attachment** button, or by dropping them on the chat. Supported types are images (PNG, JPEG, GIF, WebP), PDF, CSV, and plain text -- up to **5 files per message**, each up to **5 MB** and **20 MB** in total. PDFs are text-extracted so the assistant can read their contents. On a phone, a file shared to an installed Monize can be sent straight to the assistant.
+You can attach files to a chat message with the **Add attachment** button, or by dropping them on the chat. Supported types are images (PNG, JPEG, GIF, WebP), PDF, CSV, and plain text -- up to **5 files per message**, each up to **5 MB** and **20 MB** in total. PDFs are text-extracted so the assistant can read their contents. On a phone, a file shared to an installed Pryvanta can be sent straight to the assistant.
 
 ### Moving the Chat Panel
 
@@ -190,7 +190,7 @@ On desktop, the floating chat panel can be moved by its header: drag it, nudge i
 
 ## Financial Insights
 
-Monize's AI automatically analyzes your financial data daily and generates actionable insights. Insights appear on the **AI > Insights** page (**Spending Insights**) and highlight patterns, anomalies, and opportunities you might otherwise miss.
+Pryvanta's AI automatically analyzes your financial data daily and generates actionable insights. Insights appear on the **AI > Insights** page (**Spending Insights**) and highlight patterns, anomalies, and opportunities you might otherwise miss.
 
 Spending totals and recurring charges exclude changes in the value of physical assets. If a split contains a purchase and an appraisal, the purchase still counts.
 
@@ -225,7 +225,7 @@ Click **Dismiss** on any insight card to remove it. Dismissed insights will not 
 
 ## Forecast
 
-Monize can project your finances forward using AI. The forecast analyzes your historical income and spending -- at least 2 months of transaction history is required -- and produces a month-by-month projection for up to 12 months ahead.
+Pryvanta can project your finances forward using AI. The forecast analyzes your historical income and spending -- at least 2 months of transaction history is required -- and produces a month-by-month projection for up to 12 months ahead.
 
 Historical income, spending, and cash flow exclude entries in configured asset valuation categories.
 
@@ -240,11 +240,11 @@ Like insights, forecast prose is written in your chosen language. In [MCP Relay]
 
 ### What is MCP?
 
-The Model Context Protocol (MCP) allows external AI clients -- such as Claude Desktop -- to connect to Monize and access your financial data directly. This means you can ask Claude Desktop questions about your finances without opening Monize in a browser.
+The Model Context Protocol (MCP) allows external AI clients -- such as Claude Desktop -- to connect to Pryvanta and access your financial data directly. This means you can ask Claude Desktop questions about your finances without opening Pryvanta in a browser.
 
 ### Choosing an Authentication Method
 
-Monize supports two ways to authenticate an MCP client. Pick based on whether your Monize instance is reachable from the public internet.
+Pryvanta supports two ways to authenticate an MCP client. Pick based on whether your Pryvanta instance is reachable from the public internet.
 
 | Method | Best for | Requires public HTTPS URL? | Setup effort |
 |--------|----------|----------------------------|--------------|
@@ -252,53 +252,53 @@ Monize supports two ways to authenticate an MCP client. Pick based on whether yo
 | **Personal Access Token + local bridge** | Self-hosted / LAN-only / VPN-only | No | Manual config file |
 
 > [!IMPORTANT]
-> Claude Desktop's built-in **Add Connector** flow only works when your Monize instance is exposed on the public internet behind HTTPS. The connector handshake requires Claude Desktop to reach your Monize URL directly, and self-signed certificates or non-routable hostnames (e.g., `http://localhost:3001`, `http://192.168.x.x`, or `*.local` mDNS names) are rejected. If your instance is private, use the [Personal Access Token + Local Bridge](#option-2-personal-access-token--local-bridge) method instead.
+> Claude Desktop's built-in **Add Connector** flow only works when your Pryvanta instance is exposed on the public internet behind HTTPS. The connector handshake requires Claude Desktop to reach your Pryvanta URL directly, and self-signed certificates or non-routable hostnames (e.g., `http://localhost:3001`, `http://192.168.x.x`, or `*.local` mDNS names) are rejected. If your instance is private, use the [Personal Access Token + Local Bridge](#option-2-personal-access-token--local-bridge) method instead.
 
 > [!NOTE]
-> **Monize for Windows:** only the [Personal Access Token + Local Bridge](#option-2-personal-access-token--local-bridge) method works, and only from an AI client on the same PC, because Monize is reachable at `http://127.0.0.1` alone. Use the address the tray menu's **Open in browser** opens as your Monize URL.
+> **Pryvanta for Windows:** only the [Personal Access Token + Local Bridge](#option-2-personal-access-token--local-bridge) method works, and only from an AI client on the same PC, because Pryvanta is reachable at `http://127.0.0.1` alone. Use the address the tray menu's **Open in browser** opens as your Pryvanta URL.
 
 ### Option 1: OAuth (Claude Desktop "Add Connector")
 
-This is the easiest method when your Monize instance is publicly reachable. Tokens are issued through a browser-based consent flow and managed automatically by Claude Desktop -- you never copy or paste a token, and revocation is per-app rather than per-token.
+This is the easiest method when your Pryvanta instance is publicly reachable. Tokens are issued through a browser-based consent flow and managed automatically by Claude Desktop -- you never copy or paste a token, and revocation is per-app rather than per-token.
 
 **What you'll need:**
 
-- Monize running behind a public HTTPS URL (e.g., `https://monize.example.com`).
+- Pryvanta running behind a public HTTPS URL (e.g., `https://monize.example.com`).
 - The `PUBLIC_APP_URL` environment variable on the backend set to that same URL. The OAuth issuer, MCP resource URL, and consent redirects are all derived from `PUBLIC_APP_URL`, so it must match exactly what Claude Desktop will see in the browser.
-- Claude Desktop signed in to your Monize account in a browser tab on the same machine. The consent flow piggybacks on your existing web session.
+- Claude Desktop signed in to your Pryvanta account in a browser tab on the same machine. The consent flow piggybacks on your existing web session.
 
 **Steps:**
 
 1. In Claude Desktop, open **Settings > Connectors**.
 2. Click **Add custom connector** (or **Add Connector**).
-3. Enter your Monize URL: `https://monize.example.com` (no trailing path -- the connector resolves the MCP and OAuth metadata endpoints automatically via `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`).
-4. Claude Desktop opens your browser to Monize's consent screen. Its heading names where the authorization will be sent (for example, *claude.ai wants access to your Monize account*), and the line below it gives the name the application chose for itself. Anyone can register an application under any name, so check the address, not the name.
+3. Enter your Pryvanta URL: `https://monize.example.com` (no trailing path -- the connector resolves the MCP and OAuth metadata endpoints automatically via `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`).
+4. Claude Desktop opens your browser to Pryvanta's consent screen. Its heading names where the authorization will be sent (for example, *claude.ai wants access to your Pryvanta account*), and the line below it gives the name the application chose for itself. Anyone can register an application under any name, so check the address, not the name.
 5. Review the requested scopes (`monize:read`, `monize:write`) and click **Allow access**.
 6. The browser redirects back to Claude Desktop, which stores the access + refresh tokens internally.
 
 After consent, Claude Desktop automatically refreshes tokens (default access-token lifetime is 1 hour, refresh-token lifetime is 14 days). You can revoke access from either side:
 
 - **From Claude Desktop:** remove the connector in **Settings > Connectors**.
-- **From Monize:** click **Revoke** beside the app in **Settings > Connected Apps** (see [Connected Apps](settings-and-security.md#connected-apps)). It stops working immediately. Changing your password, or an admin disabling the account or resetting its password in **Admin > User Management**, revokes every app at once.
+- **From Pryvanta:** click **Revoke** beside the app in **Settings > Connected Apps** (see [Connected Apps](settings-and-security.md#connected-apps)). It stops working immediately. Changing your password, or an admin disabling the account or resetting its password in **Admin > User Management**, revokes every app at once.
 
 **Security notes:**
 
 - All grants are PKCE-protected (S256). The OAuth flow rejects the legacy implicit and password grant types entirely.
-- Applications register themselves, so Monize cannot vouch for an application's name. Registration refuses a name that claims to be Monize or hides characters that change how it reads, and an application may only receive authorizations over `https`, or over plain `http` on the same computer (`localhost`, `127.0.0.1`).
-- Tokens are audience-bound to your Monize MCP URL. A token issued for `https://monize.example.com/api/v1/mcp` cannot be replayed against a different Monize instance.
+- Applications register themselves, so Pryvanta cannot vouch for an application's name. Registration refuses a name that claims to be Pryvanta or hides characters that change how it reads, and an application may only receive authorizations over `https`, or over plain `http` on the same computer (`localhost`, `127.0.0.1`).
+- Tokens are audience-bound to your Pryvanta MCP URL. A token issued for `https://monize.example.com/api/v1/mcp` cannot be replayed against a different Pryvanta instance.
 - Disabling a user in **Admin > User Management** immediately invalidates every existing OAuth access token, refresh token, and grant for that user, in addition to refresh tokens and PATs.
 
 ### Option 2: Personal Access Token + Local Bridge
 
-Use this method when your Monize instance is private (LAN-only, behind a VPN, accessed via Tailscale/Cloudflare Tunnel, etc.) and Claude Desktop's connector flow can't reach it.
+Use this method when your Pryvanta instance is private (LAN-only, behind a VPN, accessed via Tailscale/Cloudflare Tunnel, etc.) and Claude Desktop's connector flow can't reach it.
 
-This method works because Claude Desktop spawns a local subprocess (the "bridge") on your machine, and that subprocess connects to your private Monize URL using whatever network access your machine has. Nothing has to be publicly exposed.
+This method works because Claude Desktop spawns a local subprocess (the "bridge") on your machine, and that subprocess connects to your private Pryvanta URL using whatever network access your machine has. Nothing has to be publicly exposed.
 
 **Step 1: Generate a Personal Access Token**
 
-1. In Monize, navigate to **Settings > API Access**.
+1. In Pryvanta, navigate to **Settings > API Access**.
 2. Click **Create Token**.
-3. Give the token a name (e.g., `Claude Desktop`), select scopes (**Read**, **Write**) and an expiration (90 days by default), and click **Create Token**. Monize asks you to confirm it is you first.
+3. Give the token a name (e.g., `Claude Desktop`), select scopes (**Read**, **Write**) and an expiration (90 days by default), and click **Create Token**. Pryvanta asks you to confirm it is you first.
 4. Copy the token -- it begins with `pat_` and is shown only once.
 
 ![The Create API Token dialog](images/settings-api-token-dialog.png)
@@ -334,11 +334,11 @@ Add the following entry under `mcpServers`. The `mcp-remote` package (from `@mod
 }
 ```
 
-Replace `https://monize.lan/api/v1/mcp` with your Monize URL (LAN, VPN, tunnel -- whatever your machine can reach) and `pat_your_token_here` with the token you generated.
+Replace `https://monize.lan/api/v1/mcp` with your Pryvanta URL (LAN, VPN, tunnel -- whatever your machine can reach) and `pat_your_token_here` with the token you generated.
 
 **Step 3: Restart Claude Desktop**
 
-Fully quit and relaunch Claude Desktop. The Monize tools should appear in the tool picker once the bridge connects.
+Fully quit and relaunch Claude Desktop. The Pryvanta tools should appear in the tool picker once the bridge connects.
 
 **Notes for self-hosted users:**
 
@@ -350,7 +350,7 @@ Fully quit and relaunch Claude Desktop. The Monize tools should appear in the to
 
 External AI clients can use the following tools through MCP. Read tools require the `read` scope; write tools require the `write` scope and are additionally gated by an approval step and the [daily write limit](#privacy-and-security).
 
-The approval step is a confirmation dialog that Monize asks your MCP client to show. If the client cannot show it, or nobody answers it, the client can still create or edit one item at a time, with your client's own approval prompt as the only check. Deletions, and changes to several items at once, are refused in that case: make them in the Monize web chat or in Monize itself, or use a client that shows the dialog. If you do not answer a dialog in time, a deletion or a change to several items is not made, and you can ask again.
+The approval step is a confirmation dialog that Pryvanta asks your MCP client to show. If the client cannot show it, or nobody answers it, the client can still create or edit one item at a time, with your client's own approval prompt as the only check. Deletions, and changes to several items at once, are refused in that case: make them in the Pryvanta web chat or in Pryvanta itself, or use a client that shows the dialog. If you do not answer a dialog in time, a deletion or a change to several items is not made, and you can ask again.
 
 | Tool | Description | Scope |
 |------|-------------|-------|
@@ -412,7 +412,7 @@ Pre-built prompt templates are available for common analysis tasks:
 
 ### What is MCP Relay?
 
-MCP Relay -- "bring your own assistant" -- lets the in-app AI chat run on **your own MCP agent and subscription** instead of a server-side API key. The [MCP Server](#mcp-server) lets an external client *pull* your Monize data; the relay flips that direction: the Monize web chat *pushes* each prompt out to your agent (Claude CLI, Codex, or any MCP client), the agent answers it using the Monize tools, and the answer streams back into the browser chat.
+MCP Relay -- "bring your own assistant" -- lets the in-app AI chat run on **your own MCP agent and subscription** instead of a server-side API key. The [MCP Server](#mcp-server) lets an external client *pull* your Pryvanta data; the relay flips that direction: the Pryvanta web chat *pushes* each prompt out to your agent (Claude CLI, Codex, or any MCP client), the agent answers it using the Pryvanta tools, and the answer streams back into the browser chat.
 
 Use it when:
 
@@ -421,15 +421,15 @@ Use it when:
 - You want the answer computed on your own machine with your own model choice.
 
 > [!NOTE]
-> In relay mode **no LLM API key lives on the server**. Monize only routes the prompt text and your agent's answer; your subscription does the thinking. The agent reaches your data through the same authenticated MCP tools as any other MCP client.
+> In relay mode **no LLM API key lives on the server**. Pryvanta only routes the prompt text and your agent's answer; your subscription does the thinking. The agent reaches your data through the same authenticated MCP tools as any other MCP client.
 
 ### How It Works
 
 The relay is a broker between two long-lived connections -- the browser waiting for an answer and your agent waiting for work:
 
-1. You type a prompt in the Monize web chat. The browser opens a streaming request and the prompt is queued for your user.
+1. You type a prompt in the Pryvanta web chat. The browser opens a streaming request and the prompt is queued for your user.
 2. Your agent, sitting in a poll loop, calls the `get_next_prompt` tool. It claims the queued prompt (with prior conversation history for context).
-3. The agent does the work using the normal Monize MCP tools (`list_accounts`, `list_transactions`, etc.), calling `report_progress` with short status lines as it goes.
+3. The agent does the work using the normal Pryvanta MCP tools (`list_accounts`, `list_transactions`, etc.), calling `report_progress` with short status lines as it goes.
 4. Live tool activity and progress narration stream back into the web chat -- the same "Looking up ..." chips and running text the native AI Assistant shows.
 5. The agent calls `post_response` with the final answer, which is delivered to the waiting browser and persisted as the assistant's chat message.
 6. The agent loops back to `get_next_prompt` and waits for the next one.
@@ -438,9 +438,9 @@ Three relay control tools drive this loop:
 
 | Tool | Direction | Purpose |
 |------|-----------|---------|
-| `get_next_prompt` | Monize -> agent | Long-poll for the next chat prompt. Returns `{ hasPrompt: false }` if none arrives in the poll window -- call it again immediately to keep listening. Returns `{ hasPrompt: false, heldElsewhere: true }` if another connection of your account is serving the chat -- stop polling and exit; the other connection keeps the chat. |
-| `report_progress` | agent -> Monize | Stream a one-line status update shown live in the chat while you work. Optional but recommended. |
-| `post_response` | agent -> Monize | Deliver the final answer for a claimed prompt back to the browser. |
+| `get_next_prompt` | Pryvanta -> agent | Long-poll for the next chat prompt. Returns `{ hasPrompt: false }` if none arrives in the poll window -- call it again immediately to keep listening. Returns `{ hasPrompt: false, heldElsewhere: true }` if another connection of your account is serving the chat -- stop polling and exit; the other connection keeps the chat. |
+| `report_progress` | agent -> Pryvanta | Stream a one-line status update shown live in the chat while you work. Optional but recommended. |
+| `post_response` | agent -> Pryvanta | Deliver the final answer for a claimed prompt back to the browser. |
 
 **Timeouts:** a prompt waits up to **5 minutes** for an agent to pick it up. Once your agent has claimed it, the browser keeps waiting as long as the agent shows signs of life (polls, progress, tool calls), giving up after **3 minutes** of silence or **20 minutes** in all. Each `get_next_prompt` long-poll parks for about 25 seconds, then returns empty so the agent polls again. If your agent isn't connected and listening when you send a prompt, the chat reports that your assistant did not respond.
 
@@ -462,7 +462,7 @@ With Claude CLI:
 claude mcp add --transport http monize https://monize.example.com/api/v1/mcp --header "Authorization: Bearer <your-token>"
 ```
 
-Restart Claude with auto-approval so it doesn't prompt for every Monize tool call:
+Restart Claude with auto-approval so it doesn't prompt for every Pryvanta tool call:
 
 ```bash
 claude --allowedTools "mcp__monize__*"
@@ -479,10 +479,10 @@ default_tools_approval_mode = "auto"
 
 Replace `https://monize.example.com/api/v1/mcp` with your own instance URL.
 
-**Step 4 -- Start the agent loop.** Give the agent this instruction so it listens for prompts from Monize:
+**Step 4 -- Start the agent loop.** Give the agent this instruction so it listens for prompts from Pryvanta:
 
 ```
-Loop forever: call get_next_prompt; if hasPrompt is false, call it again; otherwise handle the request with the Monize tools and call post_response with the answer; then repeat.
+Loop forever: call get_next_prompt; if hasPrompt is false, call it again; otherwise handle the request with the Pryvanta tools and call post_response with the answer; then repeat.
 ```
 
 Once the loop is running, the chat's connection indicator turns to **MCP Agent listening** and anything you type in the web chat is answered by your agent.
@@ -502,7 +502,7 @@ The chat shows a tunnel status so you know whether your agent is reachable:
 | **MCP Agent offline** | No agent has polled recently. Start your agent loop. |
 | **MCP Agent listening** | An agent is connected and idle, ready for prompts (blinking green). |
 | **MCP Agent working** | Your agent is currently handling a prompt. |
-| **Disconnected after inactivity** | No prompt arrived for 10 minutes, so Monize told the agent to stop its loop. Start the loop again to continue. |
+| **Disconnected after inactivity** | No prompt arrived for 10 minutes, so Pryvanta told the agent to stop its loop. Start the loop again to continue. |
 
 If you send a prompt while offline, it queues briefly and then times out with a message to make sure your MCP agent is connected and listening.
 
@@ -527,7 +527,7 @@ The relay is the exception: it generally runs on a fixed-cost monthly subscripti
 
 ## Privacy and Security
 
-Monize takes several measures to protect your financial data when using AI features:
+Pryvanta takes several measures to protect your financial data when using AI features:
 
 | Measure | Description |
 |---------|-------------|
