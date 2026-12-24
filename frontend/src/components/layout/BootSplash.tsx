@@ -9,9 +9,14 @@ const SLOW_REVEAL_SECONDS = 12;
 // The logo springs in, then breathes with a halo in the palette's accent.
 const LOGO_IN_SECONDS = 0.7;
 const BOOT_GLOW_FALLBACK = '#3b82f6';
-// The path of public/icons/monize-logo-transparent.svg; BootSplash.test.tsx holds them equal.
+// The arc of public/icons/monize-logo-transparent.svg; BootSplash.test.tsx holds them equal.
 const BOOT_LOGO_PATH =
-  'M180,746.03C180,745.5,241.08,587.75,240.54,587.21C239.76,586.42,160.35,605,156.97,605C154.45,605,250.9108,306.5358,251.3208,308.1458C257.7723,308.0924,329.0739,495.3686,330.7139,498.1686C331.3839,499.3086,291.0173,536.7598,291.0173,537.5398C291.0173,539.1498,378.91,633,380.5,633C382.09,633,470.9533,539.4752,470.9533,537.8652C470.9533,537.0852,430.6059,498.0059,430.6059,498.0059L510.6498,307.8204C510.6498,307.8204,604.8835,600.3288,605.9135,604.8788C606.5535,607.7288,520.13,586.54,519.42,587.24C519.18,587.49,579.95,747,579.95,747L751.16,747C751.16,747,521.39,11,520.97,11C520.6086,11,381.9709,379.8984,381.8161,380.3213C379.7961,385.8813,239.62,9.64,239.62,9.64L9.79,747C9.79,747,180,746.65,180,746.03z';
+  'M412,262 L712,262 C812,262 880,340 880,440 C880,548 804,628 705,649 L705,579 C762,562 800,508 800,442 C800,386 756,340 694,340 L506,340 C464,340 440,300 412,262 Z';
+const BOOT_LOGO_BARS = [
+  'M429,660 L498,608 L498,835 L429,835 Z',
+  'M489,587 L589,513 L589,835 L522,835 L522,587 Z',
+  'M581,492 L680,408 L680,835 L614,835 L614,492 Z',
+];
 
 export interface BootSplashStrings {
   loading: string;
@@ -139,12 +144,25 @@ html[data-theme='highcontrast'] #${BOOT_SPLASH_ID} .boot-splash-mark::before { d
             are already on screen. */}
         <svg
           className="boot-splash-logo"
-          viewBox="-600 -600 1000 1000"
+          viewBox="266 168.5 760 760"
           aria-hidden="true"
         >
-          <g transform="translate(-481.057, -489.3737)">
-            <path fill="#4fa091" d={BOOT_LOGO_PATH} />
-          </g>
+          <defs>
+            <linearGradient id="pryvanta-silver" gradientUnits="userSpaceOnUse" x1="560" y1="262" x2="820" y2="650">
+              <stop offset="0" stopColor="#F7F8F9" />
+              <stop offset="1" stopColor="#CDD1D6" />
+            </linearGradient>
+            <linearGradient id="pryvanta-teal" gradientUnits="userSpaceOnUse" x1="0" y1="408" x2="0" y2="835">
+              <stop offset="0" stopColor="#8FD9D8" />
+              <stop offset="0.5" stopColor="#3599AE" />
+              <stop offset="1" stopColor="#06385F" />
+            </linearGradient>
+          </defs>
+          <rect x="266" y="168.5" width="760" height="760" rx="168" fill="#0B1830" />
+          <path fill="url(#pryvanta-silver)" d={BOOT_LOGO_PATH} />
+          {BOOT_LOGO_BARS.map((bar) => (
+            <path key={bar} fill="url(#pryvanta-teal)" d={bar} />
+          ))}
         </svg>
       </div>
       <div className="boot-splash-spinner" aria-hidden="true" />

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monize-static-v3';
+const CACHE_NAME = 'monize-static-v4';
 
 // Synthetic cache key for the localized offline-fallback strings. Populated
 // by OfflineFallbackSync (a postMessage handshake from the app), read by
