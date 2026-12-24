@@ -58,11 +58,12 @@ function SearchIconTrigger() {
 /**
  * Folio and Pebble draw the "search or jump to" label only where the header
  * row has room for it: below md the right-hand controls already fill the row,
- * and from xl to 2xl the nav links compete for it (the same band where the
- * user's name is hidden in `AppHeader`). Elsewhere the label collapses to a
+ * and from xl in the compact header (`useHeaderFit`), where the nav links
+ * compete for it. Elsewhere the label collapses to a
  * screen-reader-only name and the button is the magnifying glass alone.
  */
-const PALETTE_LABEL_CLASS = 'whitespace-nowrap max-md:sr-only xl:max-2xl:sr-only';
+const PALETTE_LABEL_CLASS =
+  'whitespace-nowrap max-md:sr-only xl:group-not-data-[roomy]/header:sr-only';
 
 function PaletteTrigger({ variant }: { variant: 'folio' | 'pebble' }) {
   const t = useTranslations('navigation');
@@ -76,7 +77,7 @@ function PaletteTrigger({ variant }: { variant: 'folio' | 'pebble' }) {
       aria-keyshortcuts="Control+K Meta+K"
       className={
         pebble
-          ? 'ui-search-trigger flex h-11 items-center gap-6 rounded-full bg-white pr-1.5 pl-4 text-sm text-gray-500 transition-colors hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 motion-reduce:transition-none max-2xl:pr-4 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100'
+          ? 'ui-search-trigger flex h-11 items-center gap-6 rounded-full bg-white pr-1.5 pl-4 text-sm text-gray-500 transition-colors hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 motion-reduce:transition-none max-xl:pr-4 xl:group-not-data-[roomy]/header:pr-4 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-100'
           : 'ui-search-trigger flex h-10 items-center gap-6 rounded-(--ui-radius-control) border border-gray-200 bg-white px-3 text-sm text-gray-500 transition-colors hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 motion-reduce:transition-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:border-gray-500'
       }
     >
@@ -88,8 +89,8 @@ function PaletteTrigger({ variant }: { variant: 'folio' | 'pebble' }) {
         aria-hidden="true"
         className={
           pebble
-            ? 'hidden rounded-full bg-gray-50 px-2.5 py-1.5 text-xs font-semibold text-gray-900 2xl:inline dark:bg-gray-900 dark:text-gray-100'
-            : 'hidden rounded-[3px] border border-gray-300 px-1.5 font-mono text-xs 2xl:inline dark:border-gray-600'
+            ? 'hidden rounded-full bg-gray-50 px-2.5 py-1.5 text-xs font-semibold text-gray-900 xl:inline xl:group-not-data-[roomy]/header:hidden dark:bg-gray-900 dark:text-gray-100'
+            : 'hidden rounded-[3px] border border-gray-300 px-1.5 font-mono text-xs xl:inline xl:group-not-data-[roomy]/header:hidden dark:border-gray-600'
         }
       >
         {tHelp('shortcuts.paletteKeys')}
@@ -129,7 +130,7 @@ function NameButton({ name, active, onOpen, anchor }: HeaderUserSlotProps) {
       title={t('settings')}
       className="ui-nav-link flex h-10 items-center px-2 text-sm text-gray-900 max-sm:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-100"
     >
-      {name}
+      <span className="xl:max-w-32 xl:truncate xl:group-not-data-[roomy]/header:max-w-14">{name}</span>
     </button>
   );
 }
@@ -169,7 +170,7 @@ function HistoryButtons() {
   const t = useTranslations('navigation');
   const router = useRouter();
   return (
-    <div className="ui-money-history hidden items-center gap-0.5 xl:ml-3 xl:flex">
+    <div className="ui-money-history hidden items-center gap-0.5 xl:ml-3 xl:flex xl:group-not-data-[roomy]/header:ml-0">
       <button
         type="button"
         onClick={() => router.back()}
