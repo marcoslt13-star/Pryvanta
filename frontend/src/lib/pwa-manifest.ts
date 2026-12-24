@@ -33,7 +33,8 @@ type ShareTargetManifest = MetadataRoute.Manifest & {
 // the default light palette is served, matching the pre-cookie behaviour.
 export function buildManifest(
   theme: ResolvedTheme | null,
-  colorTheme: ColorTheme | null = null,
+  colorTheme: ColorTheme | null,
+  description: string,
 ): ShareTargetManifest {
   const page = bootPageColor(colorTheme, theme);
   return {
@@ -42,7 +43,7 @@ export function buildManifest(
     id: '/',
     name: 'Pryvanta - Personal Finance Manager',
     short_name: 'Pryvanta',
-    description: 'Track your finances, manage budgets, and monitor investments',
+    description,
     start_url: '/',
     display: 'standalone',
     background_color: page,

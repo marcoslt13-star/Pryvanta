@@ -9,40 +9,43 @@ import {
 } from './share-target';
 import { ACCEPTED_ATTACHMENT_TYPES } from '@/types/attachment';
 
+const DESCRIPTION = 'Localized description';
+
 describe('buildManifest', () => {
   it('serves the default light splash palette for a light resolved theme', () => {
-    const manifest = buildManifest('light');
+    const manifest = buildManifest('light', null, DESCRIPTION);
     expect(manifest.background_color).toBe(THEME_SWATCHES.default.light.page);
     expect(manifest.theme_color).toBe(THEME_SWATCHES.default.light.page);
   });
 
   it('serves the default dark splash palette for a dark resolved theme', () => {
-    const manifest = buildManifest('dark');
+    const manifest = buildManifest('dark', null, DESCRIPTION);
     expect(manifest.background_color).toBe(THEME_SWATCHES.default.dark.page);
     expect(manifest.theme_color).toBe(THEME_SWATCHES.default.dark.page);
   });
 
   it('follows the active colour palette', () => {
-    const nordDark = buildManifest('dark', 'nord');
+    const nordDark = buildManifest('dark', 'nord', DESCRIPTION);
     expect(nordDark.background_color).toBe(THEME_SWATCHES.nord.dark.page);
 
-    const latteLight = buildManifest('light', 'latte');
+    const latteLight = buildManifest('light', 'latte', DESCRIPTION);
     expect(latteLight.background_color).toBe(THEME_SWATCHES.latte.light.page);
   });
 
   it('falls back to the default light palette when no cookies exist', () => {
-    const manifest = buildManifest(null, null);
+    const manifest = buildManifest(null, null, DESCRIPTION);
     expect(manifest.background_color).toBe(THEME_SWATCHES.default.light.page);
     expect(manifest.theme_color).toBe(THEME_SWATCHES.default.light.page);
   });
 
   it('keeps the identity fields and icon set stable across themes', () => {
-    const light = buildManifest('light');
-    const dark = buildManifest('dark', 'midnight');
+    const light = buildManifest('light', null, DESCRIPTION);
+    const dark = buildManifest('dark', 'midnight', DESCRIPTION);
 
     expect(light.id).toBe('/');
     expect(light.name).toBe('Pryvanta - Personal Finance Manager');
     expect(light.short_name).toBe('Pryvanta');
+    expect(light.description).toBe(DESCRIPTION);
     expect(light.start_url).toBe('/');
     expect(light.display).toBe('standalone');
     expect(light.icons).toHaveLength(4);
@@ -61,7 +64,7 @@ describe('buildManifest', () => {
 
 describe('buildManifest share_target', () => {
   it('declares the file share target the worker answers', () => {
-    const manifest = buildManifest('light');
+    const manifest = buildManifest('light', null, DESCRIPTION);
 
     expect(manifest.share_target).toMatchObject({
       action: SHARE_TARGET_PATH,
@@ -78,7 +81,7 @@ describe('buildManifest share_target', () => {
   // it in the manifest is how a share sheet ends up offering a type the upload
   // then refuses, or hiding one it would have taken.
   it('accepts exactly the derived list, MIME types and extensions alike', () => {
-    const accept = buildManifest('light').share_target.params.files[0].accept;
+    const accept = buildManifest('light', null, DESCRIPTION).share_target.params.files[0].accept;
 
     expect(accept).toEqual([...SHARE_TARGET_ACCEPT]);
     for (const mime of ACCEPTED_ATTACHMENT_TYPES) {
@@ -92,7 +95,7 @@ describe('buildManifest share_target', () => {
   // Section 3.4 of the plan: declaring these would put Monize in the share
   // sheet for every piece of text on the device, with nowhere to put it.
   it('declares no text, title or url parameters', () => {
-    const params = buildManifest('light').share_target.params as Record<
+    const params = buildManifest('light', null, DESCRIPTION).share_target.params as Record<
       string,
       unknown
     >;
@@ -101,8 +104,8 @@ describe('buildManifest share_target', () => {
   });
 
   it('is the same on every theme, since the OS caches whichever it fetched', () => {
-    expect(buildManifest('dark', 'midnight').share_target).toEqual(
-      buildManifest('light').share_target,
+    expect(buildManifest('dark', 'midnight', DESCRIPTION).share_target).toEqual(
+      buildManifest('light', null, DESCRIPTION).share_target,
     );
   });
 });
