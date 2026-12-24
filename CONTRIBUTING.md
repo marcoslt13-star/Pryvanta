@@ -1,10 +1,10 @@
-# Contributing to Monize
+# Contributing to Pryvanta
 
-Thanks for your interest in improving Monize! This project is built almost entirely with AI assistance, and contributions are welcome. To keep the codebase reviewable and the maintainer's workload sane, we follow a **propose-first** workflow. Please read this document before opening a pull request.
+Thanks for your interest in improving Pryvanta! This project is built almost entirely with AI assistance, and contributions are welcome. To keep the codebase reviewable and the maintainer's workload sane, we follow a **propose-first** workflow. Please read this document before opening a pull request.
 
 ## Why a propose-first workflow?
 
-Monize has run into a recurring set of problems with unsolicited, AI-generated contributions:
+Pryvanta has run into a recurring set of problems with unsolicited, AI-generated contributions:
 
 - Large multi-concern PRs are difficult and risky to review.
 - AI-generated code varies in quality and often ignores project conventions.
@@ -63,4 +63,4 @@ docker compose -f docker-compose.dev.yml up
 
 Pre-commit hooks (husky + lint-staged) run automatically on commit. See the `CLAUDE.md` files for layer-specific commands and structure.
 
-Thanks for helping make Monize better!
+Thanks for helping make Pryvanta better!

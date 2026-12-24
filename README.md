@@ -1,8 +1,11 @@
 <p align="center">
-  <img src="frontend/public/icons/monize-logo.svg" alt="Monize" width="128" height="128" />
+  <img src="frontend/public/icons/monize-logo.svg" alt="Pryvanta" width="128" height="128" />
 </p>
 
-# Monize
+# Pryvanta
+
+Pryvanta is a fork of [Monize](https://github.com/kenlasko/monize) by [kenlasko](https://github.com/kenlasko). Text written in the first person below is the original author's.
+
 > [!CAUTION] 
 > This project is 100% written by AI. I've done practically zero manual changes. I am not a programmer by trade, but have dabbled in various languages over the years. This gives me high-level awareness on coding practices, but **I AM NOT SKILLED IN THE LANGUAGES USED IN THIS PRODUCT**. I have spent months prompting Claude Code for features, updates, fixes and tweaks. I have taken steps to ensure this is secure as it can be, given the constraints. I've performed numerous security audits (both AI-prompted and 3rd party) and have implemented best-practice security measures as much as I can (including 2FA and OIDC support). Every build must pass NPM audits and security scans before publishing. However, I can't personally guarantee the security of this code. **YOU HAVE BEEN WARNED**. 
 
@@ -39,7 +42,7 @@ Pick a UI style in **Settings -> Preferences** and the whole app changes shape, 
 
 <table>
 <tr>
-<td width="25%" align="center"><a href="docs/images/readme/dashboard.png"><img src="docs/images/readme/dashboard.png" alt="Dashboard in the Standard UI style"/></a><br/><sub><b>Standard</b>: the familiar Monize look</sub></td>
+<td width="25%" align="center"><a href="docs/images/readme/dashboard.png"><img src="docs/images/readme/dashboard.png" alt="Dashboard in the Standard UI style"/></a><br/><sub><b>Standard</b>: the familiar Pryvanta look</sub></td>
 <td width="25%" align="center"><a href="website/docs/images/ui-style-folio.png"><img src="website/docs/images/ui-style-folio.png" alt="Dashboard in the Folio UI style, set out like a financial statement"/></a><br/><sub><b>Folio</b>: a ledger book, with serif figures and ruled tables</sub></td>
 <td width="25%" align="center"><a href="website/docs/images/ui-style-pebble.png"><img src="website/docs/images/ui-style-pebble.png" alt="Dashboard in the Pebble UI style, built from blocks of colour"/></a><br/><sub><b>Pebble</b>: bold type, colour blocks and pill-shaped controls</sub></td>
 <td width="25%" align="center"><a href="website/docs/images/ui-style-money.png"><img src="website/docs/images/ui-style-money.png" alt="Dashboard in the MS Money UI style, in its light MS Money palette, with the Common tasks pane"/></a><br/><sub><b>MS Money</b> (light): tabbed navigation and a Common tasks pane, like Microsoft Money</sub></td>
@@ -88,13 +91,13 @@ Highlights of the recent releases. Every version has full notes in [`docs/releas
 |---------|------------|
 | 1.24 | Retirement plans (RRSP, TFSA, 401(k)) tracked against yearly limits, with scheduled contributions projected and plan rows on the Tax Summary. Stock options: traded calls and puts, and employee grants with vesting and exercise, imported from Money. Delivery tracking from shipping emails. Account documents and reconciliation statements. A month-by-month budget plan and an annual Budget vs Actual table. Pivot tables and tag patterns in custom reports. MS Money, a UI style after Microsoft Money. Dashboard widgets you can add more than once. Restores that are faster and survive a proxy timeout |
 | 1.23 | Tax reporting: category groups, budget marks, tax forms and lines (a category on several lines, optionally only when tagged), tax-advantaged accounts and a rebuilt Tax Summary. KMyMoney files sync on re-upload. Microsoft Money 2000 import, and every Money investment activity as its own action (short sales, options, medium-term gains). Add Shares with a cost basis. Payee abbreviations and an "all payees except" filter. Accounts grouped by institution |
-| 1.22 | Monize for Windows, the first official release. Folio and Pebble UI styles. Quick Add one-line transaction entry. Bucket budgets and transfers counted as budget income. Transfer categories. Duplicate detection on bank sync and import, and KMyMoney import. Deleted Transactions record. A page for each currency, with exchange rates before 1999. Prices refresh during market hours |
+| 1.22 | Pryvanta for Windows, the first official release. Folio and Pebble UI styles. Quick Add one-line transaction entry. Bucket budgets and transfers counted as budget income. Transfer categories. Duplicate detection on bank sync and import, and KMyMoney import. Deleted Transactions record. A page for each currency, with exchange rates before 1999. Prices refresh during market hours |
 | 1.21 | Crypto wallet accounts and cryptocurrencies with eight decimal places. The user guide in a side panel inside the app, searchable with `?`. A redesigned dashboard you arrange in place, with a net worth hero. Command palette (Ctrl/Cmd+K) and a mobile tab bar. Bills with a Custom frequency, estimated amounts and mortgage fees. Prices from a web page, US Treasury securities, time-weighted returns and market index comparison. Reports convert past amounts at the exchange rate of their own date |
 | 1.20 | Warranties (Tools > Warranties) with reminders and claims. Shared Expenses for trips and households. Payroll Deductions with yearly caps (Tools > Taxes). SimpleFIN bank sync. Convert a transaction into a transfer and back. Return of Capital. Microsoft Money 97-99 import. The user guide moved to [monize.net/docs](https://www.monize.net/docs/). A UI consistency pass and security and financial-math audits |
 | 1.19 | Government bonds valued from their terms of issue, starting with Polish retail treasury bonds. Email receipts read brokerage trade confirmations and join buy-now-pay-later purchases to their repayments. Advanced transaction search. Hideable table columns and account-wide default views. Cash Flow Forecast dashboard widget, with overdue bills counted. OFX re-imports skip rows already imported. Exchange rates from the ECB via Frankfurter |
 | 1.18 | Bank sync through Open Banking (Enable Banking). Email receipts: order confirmations read from a mailbox and matched to transactions. Mortgage types: annuity, Canadian fixed, linear and interest-only. A bank debit settles a loan installment directly. Rules can split a row or convert it to a transfer. Cash Flow Sankey report |
 | 1.17 | Calendar view for transactions and investments, with day notes. Transaction rules (Tools > Rules) and an AI review inbox. Sort the register by any column. London Stock Exchange and Deutsche Börse price sources. Automatic backups copied off the machine (S3 and email). Several backend replicas with `CLUSTER_MODE=multi` |
-| 1.16 | Notifications: a type-by-channel matrix, browser push with no third party, UnifiedPush, balance thresholds. Scan paper documents into attachments and preview them in the app. Share files into Monize. Phone layout: tables become cards, swipe between views. Payee address, phone and email, with optional lookup. Numbers in your own convention |
+| 1.16 | Notifications: a type-by-channel matrix, browser push with no third party, UnifiedPush, balance thresholds. Scan paper documents into attachments and preview them in the app. Share files into Pryvanta. Phone layout: tables become cards, swipe between views. Payee address, phone and email, with optional lookup. Numbers in your own convention |
 | 1.15 | An investment account is shown as one account. Brokerage CSV import. Compare securities against the market. Account Balances at any date. Category detail page. Cash flow forecast over several accounts. Partial dates and remembered row density |
 | 1.14 | Microsoft Money full-file import (`.mny`). Joint accounts and transfers between two people. Security and payee detail pages. Your own asset-class allocation. GEM strategy report. Automatic backups for each user |
 | 1.13 | Foreign-currency transactions and a fee breakdown. Transaction attachments. Guided tours and the What's New digest. Fixed-payment loan plans. Default categories that match your country |
@@ -111,7 +114,7 @@ Highlights of the recent releases. Every version has full notes in [`docs/releas
 - Support for multiple currencies per account
 - Track balances, credit limits, and interest rates
 - Exclude an account from net worth
-- Credit card statement dates: configurable due date and settlement date (billing cycle closing date). After you reconcile a card, Monize offers to schedule the payment
+- Credit card statement dates: configurable due date and settlement date (billing cycle closing date). After you reconcile a card, Pryvanta offers to schedule the payment
 - Favourite accounts on dashboard with credit card date indicators
 - Account reconciliation: edit, sort and group while you reconcile, an optional lock on reconciled transactions, and highlighted overdue unreconciled transactions. The statement ending balance is pre-filled, and the Accounts page shows when each account was last reconciled and how many rows are unreconciled
 - Export an account to CSV or QIF
@@ -141,17 +144,17 @@ Highlights of the recent releases. Every version has full notes in [`docs/releas
 - Multi-currency transactions with automatic exchange rate tracking
 - Import from CSV (including brokerage exports), OFX/QFX, and QIF (Quicken, including Quicken for Mac .qmtf transfer files, and Microsoft Money) with smart column auto-matching and categories nested to any depth. Drag files onto the Import page; OFX re-imports skip rows already imported, and a CSV row with a date or amount that can't be read is listed with its line number instead of being dropped
 - Microsoft Money full-file import (Money 97 and later): read a `.mny` file directly -- accounts, transfers, splits, investments, price history, exchange rates and scheduled bills -- and reconcile every balance against the file afterwards ([guide](docs/import-ms-money.md))
-- KMyMoney full-file import: read a `.kmy` or `.xml` file directly -- accounts, the full category tree, transfers, splits, investments, price history, exchange rates and schedules -- and reconcile every balance and holding against figures computed from the file afterwards. Upload the file again and Monize syncs it: new transactions are added, changes you have not touched in Monize are applied, and the rest are listed once ([guide](website/docs/importing-from-kmymoney.md))
+- KMyMoney full-file import: read a `.kmy` or `.xml` file directly -- accounts, the full category tree, transfers, splits, investments, price history, exchange rates and schedules -- and reconcile every balance and holding against figures computed from the file afterwards. Upload the file again and Pryvanta syncs it: new transactions are added, changes you have not touched in Pryvanta are applied, and the rest are listed once ([guide](website/docs/importing-from-kmymoney.md))
 - Quicken full-file import: import all accounts, categories, and tags from a single QIF export
 - Bank sync (Settings -> Bank sync): import booked transactions from your bank through Open Banking (Enable Banking) or SimpleFIN Bridge, with a preview before the first import, your `import` rules applied, and a daily or on-demand sync
-- Email receipts (Settings -> Email receipts): Monize reads order confirmations from a dedicated mailbox (Google, Microsoft 365 or IMAP), matches each one to the transaction that paid for it, and proposes a description, a payee and a split by line item for your approval. Built-in parsers for Amazon, Allegro, PayU and Google Play, a parser editor, and parsers drafted by AI. Brokerage trade confirmations become buys, sells, dividends and reinvestments, and buy-now-pay-later purchases are split into their items when the repayment arrives
+- Email receipts (Settings -> Email receipts): Pryvanta reads order confirmations from a dedicated mailbox (Google, Microsoft 365 or IMAP), matches each one to the transaction that paid for it, and proposes a description, a payee and a split by line item for your approval. Built-in parsers for Amazon, Allegro, PayU and Google Play, a parser editor, and parsers drafted by AI. Brokerage trade confirmations become buys, sells, dividends and reinvestments, and buy-now-pay-later purchases are split into their items when the repayment arrives
 - Warranties (Tools > Warranties): what you bought, when its warranty ends (or that it never does), the receipt, manual and photos, serial and model numbers, and the claims you made. Add one from a transaction in the register, get a reminder 30 and 7 days before it ends and on the day, see what is expiring on a dashboard widget, and import or export the Warracker CSV format
-- Shared Expenses (Tools > Shared Expenses): split the costs of a trip, a shared flat or a club with other people, in any currency, and see the fewest repayments that settle the group. Nobody needs a Monize account, and nothing touches your own balances or reports
+- Shared Expenses (Tools > Shared Expenses): split the costs of a trip, a shared flat or a club with other people, in any currency, and see the fewest repayments that settle the group. Nobody needs a Pryvanta account, and nothing touches your own balances or reports
 - Taxes (Tools > Taxes): tax forms and lines, with each category on as many lines as it needs (optionally only for transactions with a given tag), tax-advantaged accounts so only contributions count as deductions, and a Tax Summary by treatment, form and line with drill-down, receipt coverage and your own tax year start
 - Payroll Deductions (Tools > Taxes): a yearly maximum on a deduction line of your paycheque (a pension or employment-insurance contribution, for example). Each paycheque is capped to the room left, the cash flow forecast shows the capped amounts ahead of time, and a report covers every year
 - Retirement Accounts (Tools > Taxes): contributions to an RRSP, TFSA, 401(k) or other plan against each year's limit, counted from the transactions you already record and up to the plan's own deadline, such as 1 March of the next year
 - Data reset: wipe financial data and re-import without losing your user account or settings
-- Share into the app: with Monize installed as a PWA (Android and desktop Chromium), share a receipt photo, a PDF or a statement export (CSV, OFX, QFX, QIF) to it from another app and land on a review screen that offers to attach it to a new transaction, open the import wizard or send it to the AI Assistant. Nothing is imported or attached until you choose it, and shared files are kept on the device for an hour
+- Share into the app: with Pryvanta installed as a PWA (Android and desktop Chromium), share a receipt photo, a PDF or a statement export (CSV, OFX, QFX, QIF) to it from another app and land on a review screen that offers to attach it to a new transaction, open the import wizard or send it to the AI Assistant. Nothing is imported or attached until you choose it, and shared files are kept on the device for an hour
 
 ### Transaction Rules and Tags
 - Transaction rules (Tools > Rules): when a transaction is created or imported and it matches your conditions (account, payee, category, text, amount, day of month, tags and more), add or remove tags, set the category, payee or description, or queue it for an AI review. A visual editor, a test on existing transactions before you save, a run on existing transactions with undo, and a history of every change a rule made
@@ -183,7 +186,7 @@ Highlights of the recent releases. Every version has full notes in [`docs/releas
 - A page for each loan and mortgage: a loan schedule with the real interest of each payment, interest-rate history (rate changes are detected from your payments), and overpayments recognised the way your bank applies them
 - Past Impact: what the overpayments you made have already saved
 - Overpayment simulator: shorten the term or lower the installment, saved scenarios, a goal seek (work backwards from a payoff date), a fixed monthly payment plan and a chart that compares scenarios. Exports to CSV, PNG and PDF
-- Mortgage types: Annuity (Level Payment), Canadian Fixed Rate, Linear (Constant Principal) and Interest Only. Monize can suggest the type from two or three installments on a statement, or from the installments you already posted. A rate-fixed term for every mortgage
+- Mortgage types: Annuity (Level Payment), Canadian Fixed Rate, Linear (Constant Principal) and Interest Only. Pryvanta can suggest the type from two or three installments on a statement, or from the installments you already posted. A rate-fixed term for every mortgage
 - Settlement from bank debits: an imported monthly debit is split into principal and interest, booked against the loan, and marks the scheduled installment as paid, so no duplicate transaction is created
 - Mortgage fees: insurance, taxes or other fees on a mortgage payment, as a fixed amount or a percentage of the balance, each with its own category and its own line on the scheduled payment
 - All payment frequencies, and Canadian semi-annual compounding
@@ -294,19 +297,19 @@ Highlights of the recent releases. Every version has full notes in [`docs/releas
 - Emergency access: if your account is untouched for a set period (14 days by default), your trusted contacts receive a one-time link, after daily reminder emails to you. You can leave them an encrypted private message. Needs email on the server
 
 ### Mobile and Guided Help
-- Install Monize as a PWA on a phone or a desktop
+- Install Pryvanta as a PWA on a phone or a desktop
 - A layout built for the phone: nearly forty tables become cards, the register and the reports catalogue fit the width, and donut charts show their total in the centre
 - A horizontal swipe moves between views; on the register it turns the page
 - A bottom tab bar on phones and tablets, with three tabs you choose, a **+** button that adds whatever the page is about, and **More**
 - Sorting chips on the register, and a full-screen notification panel
-- Scan receipts with the camera, and share files from other apps into Monize
+- Scan receipts with the camera, and share files from other apps into Pryvanta
 - A command palette (Ctrl/Cmd+K) that searches accounts, payees, categories, bills, securities, reports, pages, settings, transactions and the guide in one box
 - The [user guide](https://www.monize.net/docs/) inside the app: a side panel from the **?** on each page, screenshots in your current theme, offline, and **Learn more** links on tooltips, empty screens and error messages that open the exact section
 - Guided tours of the main features, and a What's New digest after each update
 
 ### Self-Hosting and Operations
 - Docker Compose files for development, production, demo and several replicas, and a Helm chart for Kubernetes
-- A Windows installer for a single PC, with its own PostgreSQL, tray icon and automatic updates: no Docker needed ([Monize for Windows](https://www.monize.net/docs/windows)). In beta now ([latest beta](https://github.com/kenlasko/monize/releases)); the first official release is 1.22.0
+- A Windows installer for a single PC, with its own PostgreSQL, tray icon and automatic updates: no Docker needed ([Pryvanta for Windows](https://www.monize.net/docs/windows)). In beta now ([latest beta](https://github.com/kenlasko/monize/releases)); the first official release is 1.22.0
 - Several backend replicas with `CLUSTER_MODE=multi`, with PostgreSQL only and no Redis
 - Attachment storage in the database, on disk or in S3 (`ATTACHMENT_STORAGE_PROVIDER`); existing attachments are copied across when you switch
 - The automatic backup store on disk or in S3 (`BACKUP_STORAGE_PROVIDER`)
@@ -568,7 +571,7 @@ cp .env.example .env
    - `JWT_SECRET` - generate with `openssl rand -base64 32`
    - `ENCRYPTION_KEY` - generate with `openssl rand -hex 32`
    - `PUBLIC_APP_URL` - your public frontend URL
-   - `DISABLE_HTTPS_HEADERS=true` - required whenever Monize is reached over
+   - `DISABLE_HTTPS_HEADERS=true` - required whenever Pryvanta is reached over
      plain `http://`, as in the `http://localhost:3001` address below (see
      [Plain HTTP](#plain-http))
    - OIDC settings (optional) for SSO authentication
@@ -587,7 +590,7 @@ docker compose -f docker-compose.dev.yml up -d
 
 ### Plain HTTP
 
-`DISABLE_HTTPS_HEADERS` is required whenever Monize is reached over plain
+`DISABLE_HTTPS_HEADERS` is required whenever Pryvanta is reached over plain
 `http://`, including the default `http://localhost:3001`. It defaults to `true`
 in `docker-compose.dev.yml` but to `false` in `docker-compose.prod.yml` and
 `docker-compose.ha.yml`, so for those stacks add it to `.env`:
@@ -596,13 +599,13 @@ in `docker-compose.dev.yml` but to `false` in `docker-compose.prod.yml` and
 DISABLE_HTTPS_HEADERS=true
 ```
 
-Without it, Monize sends HSTS and COOP headers and `Secure` cookies that only
+Without it, Pryvanta sends HSTS and COOP headers and `Secure` cookies that only
 work over HTTPS: the app shows an "HTTPS Required" banner, and when it is reached
 by anything other than `localhost` the browser will not keep the sign-in
-cookies, so signing in fails. Remove the setting once Monize is served over
+cookies, so signing in fails. Remove the setting once Pryvanta is served over
 HTTPS.
 
-Running Monize behind a reverse proxy that serves HTTPS, such as
+Running Pryvanta behind a reverse proxy that serves HTTPS, such as
 [Traefik](https://traefik.io/traefik/), is recommended, but setting one up is
 outside the scope of this documentation.
 
@@ -714,7 +717,7 @@ npm run dev
 | `AI_QUERY_MAX_OUTPUT_TOKENS` | Tokens per model response, thinking included, for the assistant, insights, forecast and trivia; centrally managed provider only. Unset, Ollama has no limit | `4096` |
 | `JWT_EXPIRATION` | JWT token expiration time | `15m` |
 | `REMEMBER_ME_DAYS` | Duration for "Remember Me" sessions (days) | `30` |
-| `DISABLE_HTTPS_HEADERS` | Disable HSTS and COOP headers and the `Secure` cookie flag. Required (`true`) when Monize is reached over plain HTTP (see [Plain HTTP](#plain-http)) | `false` |
+| `DISABLE_HTTPS_HEADERS` | Disable HSTS and COOP headers and the `Secure` cookie flag. Required (`true`) when Pryvanta is reached over plain HTTP (see [Plain HTTP](#plain-http)) | `false` |
 | `DEMO_MODE` | Enable demo mode with sample data | `false` |
 | `BACKUP_CONTAINER_DIR` | Container folder automatic backups are written to (each user gets a `<ab>/<cd>/<user-id>/` folder underneath it) | `/data/backups` |
 | `BACKUP_HOST_DIR` | Host folder mapped to `BACKUP_CONTAINER_DIR` by docker-compose | `./monize/backups` |
@@ -770,7 +773,7 @@ For one Windows 10/11 x64 PC there is an installer with everything inside:
 the frontend, the backend and PostgreSQL 18 run as one app with a tray icon,
 installed for the current Windows account without administrator rights.
 
-- **Status:** in beta. The first official release of Monize for Windows
+- **Status:** in beta. The first official release of Pryvanta for Windows
   will be **1.22.0**; releases before it, including 1.21.0, have no Windows
   installer.
 - **Download:** until 1.22.0, get the latest beta,
@@ -883,7 +886,7 @@ certificate by [SignPath Foundation](https://signpath.org).
   committer has reviewed.
 - **Approvers:** [kenlasko](https://github.com/kenlasko). Every request to sign
   with the SignPath Foundation certificate waits for an approver.
-- **Privacy:** [PRIVACY.md](PRIVACY.md) lists every service Monize contacts,
+- **Privacy:** [PRIVACY.md](PRIVACY.md) lists every service Pryvanta contacts,
   when, and what it sends.
 
 ## License

@@ -1,11 +1,11 @@
 # Importing from Microsoft Money
 
-Monize reads Microsoft Money `.mny` files directly. Not a QIF export of one --
+Pryvanta reads Microsoft Money `.mny` files directly. Not a QIF export of one --
 the file itself, with its accounts, transactions, transfers, splits, securities,
 price history, exchange rates and scheduled bills intact.
 
 There is nothing to install. Money does not need to be on the machine, and the
-file never leaves your Monize server.
+file never leaves your Pryvanta server.
 
 ## Before you start
 
@@ -14,12 +14,12 @@ file describes, and if an account of the same name already exists it adds
 transactions to it rather than working out which ones you already have. On a
 profile that already has data you will get duplicates.
 
-If you have been trying Monize out and want to start over from Money, the review
+If you have been trying Pryvanta out and want to start over from Money, the review
 step offers **Start fresh**, which runs the same Delete My Data operation as
 Settings → Danger Zone before the import begins. It asks you to type a
 confirmation word and re-enter your password, and it cannot be undone.
 
-**Work from a copy.** Monize never writes to the file, but a spare copy of three
+**Work from a copy.** Pryvanta never writes to the file, but a spare copy of three
 decades of finances costs nothing.
 
 **Money 97, 98 and 99 files import directly**, with no conversion step,
@@ -28,7 +28,7 @@ versions keep the same way: the pending next occurrence becomes the bill's next
 due date, not a transaction. A scheduled payment Money recorded with no account to
 pay from (Money 99 can leave a scheduled loan payment that way) cannot become a
 bill and is listed as skipped. An investment account's "Other income" and "Other expenses" arrive as ordinary
-categorized transactions in its cash account, because Monize has no investment
+categorized transactions in its cash account, because Pryvanta has no investment
 action for either, and employee stock option grants, vesting and expiry are not
 imported. A CD, which Money 99 buys by amount, arrives as units worth 1 each.
 Money 99 keeps only the latest exchange rate for each currency, so a trade of a
@@ -42,7 +42,7 @@ and import the resulting `.mny`.
 
 ## Importing
 
-1. Go to **Import** and choose your `.mny` file. Monize reads it on the server
+1. Go to **Import** and choose your `.mny` file. Pryvanta reads it on the server
    and shows a preview -- nothing is written yet.
 
 2. **If the file asks for a password**, type it. Every Money file is encrypted,
@@ -64,7 +64,7 @@ and import the resulting `.mny`.
      before rather than after.
    - **Scheduled bills** appear as a checkbox list. Money keeps one row per
      occurrence, so a long history holds thousands of them for a handful of real
-     bills; Monize detects the live series and pre-ticks those. An unticked bill
+     bills; Pryvanta detects the live series and pre-ticks those. An unticked bill
      is simply not created.
    - **Notes about this file** collects anything ambiguous -- securities sharing
      a symbol, an action code Money did not document, a repeat interval with no
@@ -75,7 +75,7 @@ and import the resulting `.mny`.
    phase is running.
 
 5. **Check the verification report.** Every account is listed with the balance
-   computed from your Money file, the balance it ended up with in Monize, and
+   computed from your Money file, the balance it ended up with in Pryvanta, and
    the difference. Investment accounts additionally compare share counts against
    Money's own open tax lots. A green run says every account reconciles; anything
    that does not is listed with the delta so you can look at it directly. The
@@ -89,13 +89,13 @@ and import the resulting `.mny`.
 | Only import categories that are used | on | Money seeds a full category tree whether you use it or not |
 | Import closed accounts | on | Closed accounts keep their history and are created closed |
 | Import price history | on | Money's own record of what each security was worth, day by day |
-| Import exchange rates | on | Historical rates, used only for dates Monize has no rate for |
-| Start fresh | off | Removes your existing Monize data before importing. Typed confirmation and password required |
+| Import exchange rates | on | Historical rates, used only for dates Pryvanta has no rate for |
+| Start fresh | off | Removes your existing Pryvanta data before importing. Typed confirmation and password required |
 
 ## What is imported
 
 - **Accounts** of every type, with opening balances, currencies, and closed and
-  favourite flags. A Money investment account becomes Monize's linked cash and
+  favourite flags. A Money investment account becomes Pryvanta's linked cash and
   brokerage pair, matching how Money itself stores them. Money's watch accounts
   ("Investments to Watch", "Anlagefavoriten" in German Money 2000) are created
   excluded from net worth, and start unticked when they hold nothing, since they track
@@ -125,27 +125,27 @@ and import the resulting `.mny`.
   its cash row before, has nowhere to go: the row imports without it, with every
   amount unchanged, and the review and the report list it
   (`investmentCategoryNotHeld`). So does an income category that turns out to
-  be an Expense category in Monize after the import merges it into one you
+  be an Expense category in Pryvanta after the import merges it into one you
   already had. A distribution Money records without an amount stores the gross
   less its commission, the net that arrived.
 - **Price history and exchange rates**, both additive -- importing twice, or
   importing on top of prices a quote provider already fetched, converges rather
-  than duplicating. Exchange rates are shared by everyone on your Monize server,
-  so a rate from your file only fills a date Monize has no rate for; it never
+  than duplicating. Exchange rates are shared by everyone on your Pryvanta server,
+  so a rate from your file only fills a date Pryvanta has no rate for; it never
   replaces one already stored, and the import reports how many it added.
 - **Scheduled bills** you ticked, created active and set not to post
   automatically, so nothing lands in your accounts without you.
 - **Classifications**, as tags. Money's two user-named classifications
   ("Classification 1" and "2", which you may have called *Properties* or
-  *Projects*) become Monize tags named `Classification:Item`, for example
+  *Projects*) become Pryvanta tags named `Classification:Item`, for example
   `Properties:20 Spring Apartment`, so they group under the classification in
   the tag picker and reports. Every transaction, split leg and scheduled bill
-  that carried the item in Money carries the tag in Monize. Only items a
+  that carried the item in Money carries the tag in Pryvanta. Only items a
   transaction actually uses are created; the review step shows how many of the
   file's items that is.
 - **Category settings** (plan: `docs/specs/category-tax-groups.md`
   section 10). Each category brings the fields of Money's category dialog:
-  - **Group.** Money's category group (`CAT.lConcept`) becomes a Monize
+  - **Group.** Money's category group (`CAT.lConcept`) becomes a Pryvanta
     category group, one per group in use, named in your language. A group with
     the same name that you already have is reused.
   - **Mark as.** Necessary, Discretionary, Regular income and Irregular income
@@ -159,7 +159,7 @@ and import the resulting `.mny`.
     forms and lines, written from the public IRS and CRA forms, not Microsoft's
     wording. A tax line stays when Include on Tax Reports is off, as in Money.
   - **Other editions.** A file from another edition (the German one, for
-    example) carries tax line numbers Monize cannot read safely, because the
+    example) carries tax line numbers Pryvanta cannot read safely, because the
     same number means something else per edition. Those lines import neutrally
     as "Line 574" and so on on one form, "Microsoft Money tax lines", for you to
     rename; the review lists them (`neutralTaxLine`).
@@ -184,15 +184,15 @@ and import the resulting `.mny`.
 
 ## What is not imported (v1)
 
-- **Budgets.** Money's budget tables have no clean equivalent in Monize's.
+- **Budgets.** Money's budget tables have no clean equivalent in Pryvanta's.
 - **Savings goals.** No equivalent entity.
 - **Attachments** embedded in the file.
 - **Categories deeper than two levels** are flattened into `Parent:Child` names;
-  Monize's category tree is two levels deep.
+  Pryvanta's category tree is two levels deep.
 
 ## Known limitations
 
-**No merge, no de-duplication.** Version 1 targets a fresh profile. Monize
+**No merge, no de-duplication.** Version 1 targets a fresh profile. Pryvanta
 refuses to import a file whose exact bytes it already imported into your account,
 and names the earlier import; to import it again, start over and choose to replace
 your existing data. A different export of the same Money file (saved again, so its
@@ -205,7 +205,7 @@ are in your account and does not offer to try again: importing the same file aga
 would duplicate them.
 
 **Securities quoted in another currency than their account.** Money records a
-trade in the account's currency. Monize stores the trade's price and total in the
+trade in the account's currency. Pryvanta stores the trade's price and total in the
 security's own currency, converted with the exchange rate your file holds for that
 date, and keeps the cash movement in the account's currency. If your file has no
 rate for that pair within 45 days before the trade, the trade is imported
@@ -213,7 +213,7 @@ unconverted and the report lists it, so you can add the rate and correct the pri
 
 **Foreign-currency cost basis.** Money stores a foreign holding's cost basis
 converted to your base currency at the historical rate, not in the security's own
-currency. Monize imports what the file says; a holding bought in a currency other
+currency. Pryvanta imports what the file says; a holding bought in a currency other
 than your base one can therefore show a cost basis that differs from what you
 paid in the original currency. The verification report flags these, and the share
 counts themselves are unaffected.
@@ -224,7 +224,7 @@ available to this project, so their handling is inferred. Any transaction mapped
 through one carries a note in the report rather than being silently accepted.
 
 **Securities sharing a symbol.** Money allows two funds with the same ticker.
-Monize's symbols are unique per user, so the second gets a suffix (`VOO-2`) and a
+Pryvanta's symbols are unique per user, so the second gets a suffix (`VOO-2`) and a
 note in the report -- never collapsed into the first. A security with no symbol
 gets a generated placeholder and is excluded from automatic price updates.
 
@@ -235,7 +235,7 @@ data as it was and the uploaded file is kept for one more attempt.
 
 | What you see | What it means |
 |---|---|
-| "That file was written by a version of Microsoft Money that Monize cannot read" | Open it in the free Money Plus Sunset edition, save it, and import the result |
+| "That file was written by a version of Microsoft Money that Pryvanta cannot read" | Open it in the free Money Plus Sunset edition, save it, and import the result |
 | "That file is not a Microsoft Money file" | Wrong file, or the upload was corrupted |
 | "That Money file looks incomplete" | The upload was cut short -- try again |
 | "Its contents could not be read" | The file decrypted but its internals are damaged. Open it in Money and save a fresh copy |
@@ -260,7 +260,7 @@ Two self-hosting failures look like the app is broken and are configuration:
 ## Accuracy, and how to check it
 
 The verification report is the point. Balances are computed from the Money file
-by the same rule Monize computes its own, and share counts are compared against
+by the same rule Pryvanta computes its own, and share counts are compared against
 Money's open tax lots -- so a discrepancy shows up as a number rather than as a
 suspicion. If an account does not reconcile, the report names it and says by how
 much.
