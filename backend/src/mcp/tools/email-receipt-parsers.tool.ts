@@ -21,7 +21,7 @@ import { CREATE } from "../mcp-annotations";
 import { uuidString } from "./schema-fragments";
 
 const SAVED =
-  "Draft saved. It reads no email until the user approves it in Monize (Settings, Email receipts); tell them so. Do not say it was applied.";
+  "Draft saved. It reads no email until the user approves it in Pryvanta (Settings, Email receipts); tell them so. Do not say it was applied.";
 
 /**
  * Write a receipt parser from stored order emails (email-receipts design

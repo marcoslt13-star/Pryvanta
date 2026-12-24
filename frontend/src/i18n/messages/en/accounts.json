@@ -5,7 +5,7 @@
   },
   "paymentMatching": {
     "toggleLabel": "{kind, select, mortgage {Match imported bank payments to this mortgage} other {Match imported bank payments to this loan}}",
-    "toggleHelp": "When an imported bank transaction matches the payee pattern, Monize settles the scheduled payment with it and splits it into principal and interest, instead of posting a separate bill transaction.",
+    "toggleHelp": "When an imported bank transaction matches the payee pattern, Pryvanta settles the scheduled payment with it and splits it into principal and interest, instead of posting a separate bill transaction.",
     "payeePattern": "Payee pattern",
     "payeePatternPlaceholder": "e.g. *MY BANK*",
     "descriptionPattern": "Description pattern (optional)",
@@ -342,7 +342,7 @@
     },
     "rateChangesLoanDetailsLink": "Record rate changes in <link>Loan Details</link>.",
     "termLength": "Rate-Fixed Term",
-    "termLengthHelp": "How long your interest rate or contract term runs, for example a 5-year fixed rate. Monize can remind you before it ends. Leave at 0 years and 0 months for no term.",
+    "termLengthHelp": "How long your interest rate or contract term runs, for example a 5-year fixed rate. Pryvanta can remind you before it ends. Leave at 0 years and 0 months for no term.",
     "amortizationPeriod": "Amortization Period",
     "years": "Years",
     "months": "Months",
@@ -415,7 +415,7 @@
     "detect": {
       "toggle": "Not sure? Enter a few installments",
       "title": "Find your mortgage type",
-      "intro": "Copy two or three consecutive installments from a statement, oldest first. The balance is optional: with it and the interest rate, Monize can tell whether interest compounds twice a year.",
+      "intro": "Copy two or three consecutive installments from a statement, oldest first. The balance is optional: with it and the interest rate, Pryvanta can tell whether interest compounds twice a year.",
       "installment": "Installment {number}",
       "principal": "Principal",
       "interest": "Interest",

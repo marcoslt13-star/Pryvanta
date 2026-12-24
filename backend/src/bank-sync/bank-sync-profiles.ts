@@ -506,7 +506,7 @@ function validateNoteText(
       fail(
         origin,
         `${path}.${locale}`,
-        "is not a language Monize is translated into (the pseudo-locale is not one)",
+        "is not a language Pryvanta is translated into (the pseudo-locale is not one)",
       );
     }
   }

@@ -650,7 +650,7 @@ export class TwoFactorService {
     const secret = otplib.generateSecret();
     const otpauthUrl = otplib.generateURI({
       secret,
-      issuer: "Monize",
+      issuer: "Pryvanta",
       label: user.email || userId,
     });
     const qrCodeDataUrl = await QRCode.toDataURL(otpauthUrl);

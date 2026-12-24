@@ -97,8 +97,8 @@
       "incomeSurplusMonths": "[XX-Months of the last {windowMonths} in which more came in than went out: {surplusMonths}.-XX]",
       "incomeTopSource": "[XX-{topSourceName} brought in {topSourcePercent} of your income over the last twelve months.-XX]",
       "activityTransactions": "[XX-Transactions in your registers: {transactionCount}, going back to {firstTransactionMonth}.-XX]",
-      "activityPayees": "[XX-Payees you keep in Monize: {payeeCount}. Categories: {categoryCount}.-XX]",
-      "activityScheduled": "[XX-Scheduled transactions Monize is tracking for you: {scheduledCount}.-XX]",
+      "activityPayees": "[XX-Payees you keep in Pryvanta: {payeeCount}. Categories: {categoryCount}.-XX]",
+      "activityScheduled": "[XX-Scheduled transactions Pryvanta is tracking for you: {scheduledCount}.-XX]",
       "warrantiesCovered": "[XX-Warranties you track that are still in cover: {warrantyCount}.-XX]",
       "warrantiesNextExpiry": "[XX-The next warranty to run out is {nextWarrantyName}, in {nextWarrantyMonth}.-XX]",
       "spendingMonthToDateLess": "[XX-Through {mtdThrough}, you have spent {mtdSpent} this month, {mtdDifference} less than by the same day last month ({mtdPreviousSpent}).-XX]",
@@ -113,8 +113,8 @@
       "spendingBudgetPace": "[XX-{budgetName} — Net spending: {budgetSpent} ({budgetUsedPercent}). Budget: {budgetTotal}. {budgetMonthPercent} of the month has elapsed.-XX]",
       "investmentsTopMoverUp": "[XX-Your top mover on {moverSession} was {moverSymbol}, up {moverPercent}, which added {moverValueChange} to your position.-XX]",
       "investmentsTopMoverDown": "[XX-Your top mover on {moverSession} was {moverSymbol}, down {moverPercent}, which took {moverValueChange} off your position.-XX]",
-      "activityAnniversary": "[XX-This week marks {anniversaryYears} since your first transaction in Monize, on {anniversaryFirstDate}.-XX]",
-      "activityAccountAnniversary": "[XX-Your {anniversaryAccountName} account turns {anniversaryAccountYears} in Monize this week: its first transaction was on {anniversaryAccountSince}.-XX]",
+      "activityAnniversary": "[XX-This week marks {anniversaryYears} since your first transaction in Pryvanta, on {anniversaryFirstDate}.-XX]",
+      "activityAccountAnniversary": "[XX-Your {anniversaryAccountName} account turns {anniversaryAccountYears} in Pryvanta this week: its first transaction was on {anniversaryAccountSince}.-XX]",
       "netWorthMilestone": "[XX-In {milestoneMonth}, your net worth passed {milestoneAmount}.-XX]",
       "activityTransactionMilestone": "[XX-In the last 30 days you recorded transaction number {transactionMilestone}.-XX]",
       "warrantiesExpiresSoon": "[XX-Your {expiringWarrantyName} warranty runs out in {expiringWarrantyDays}, on {expiringWarrantyDate}.-XX]",
@@ -222,12 +222,12 @@
         "c": "[XX-Since {firstTransactionMonth}, you have recorded this many transactions: {transactionCount}.-XX]"
       },
       "activityPayees": {
-        "b": "[XX-In Monize you keep these counts: payees {payeeCount}, categories {categoryCount}.-XX]",
-        "c": "[XX-Monize holds your payees ({payeeCount}) and your categories ({categoryCount}).-XX]"
+        "b": "[XX-In Pryvanta you keep these counts: payees {payeeCount}, categories {categoryCount}.-XX]",
+        "c": "[XX-Pryvanta holds your payees ({payeeCount}) and your categories ({categoryCount}).-XX]"
       },
       "activityScheduled": {
-        "b": "[XX-Monize tracks your scheduled transactions, {scheduledCount} in all.-XX]",
-        "c": "[XX-Set up in Monize and scheduled for you: {scheduledCount}.-XX]"
+        "b": "[XX-Pryvanta tracks your scheduled transactions, {scheduledCount} in all.-XX]",
+        "c": "[XX-Set up in Pryvanta and scheduled for you: {scheduledCount}.-XX]"
       },
       "warrantiesCovered": {
         "b": "[XX-Still in cover, among the warranties you track: {warrantyCount}.-XX]",
@@ -286,12 +286,12 @@
         "c": "[XX-On {moverSession}, your top mover was {moverSymbol}, down {moverPercent}, a loss of {moverValueChange} on your position.-XX]"
       },
       "activityAnniversary": {
-        "b": "[XX-Your first transaction in Monize was on {anniversaryFirstDate}, and this week marks {anniversaryYears} since.-XX]",
-        "c": "[XX-It is {anniversaryYears} this week since you recorded your first transaction in Monize, on {anniversaryFirstDate}.-XX]"
+        "b": "[XX-Your first transaction in Pryvanta was on {anniversaryFirstDate}, and this week marks {anniversaryYears} since.-XX]",
+        "c": "[XX-It is {anniversaryYears} this week since you recorded your first transaction in Pryvanta, on {anniversaryFirstDate}.-XX]"
       },
       "activityAccountAnniversary": {
-        "b": "[XX-Your {anniversaryAccountName} account first appears in Monize on {anniversaryAccountSince}, and this week it turns {anniversaryAccountYears}.-XX]",
-        "c": "[XX-This week your {anniversaryAccountName} account reaches {anniversaryAccountYears} in Monize, counting from its first transaction on {anniversaryAccountSince}.-XX]"
+        "b": "[XX-Your {anniversaryAccountName} account first appears in Pryvanta on {anniversaryAccountSince}, and this week it turns {anniversaryAccountYears}.-XX]",
+        "c": "[XX-This week your {anniversaryAccountName} account reaches {anniversaryAccountYears} in Pryvanta, counting from its first transaction on {anniversaryAccountSince}.-XX]"
       },
       "netWorthMilestone": {
         "b": "[XX-Your net worth passed {milestoneAmount} in {milestoneMonth}.-XX]",

@@ -239,7 +239,7 @@
     "retry": "Try again",
     "emptyState": {
       "title": "No retirement plans yet",
-      "body": "A plan names the accounts a person's contributions arrive in, the limit for each year and what counts as a contribution. Monize then shows what has been contributed in each plan year, up to the plan's own deadline, and what room is left.",
+      "body": "A plan names the accounts a person's contributions arrive in, the limit for each year and what counts as a contribution. Pryvanta then shows what has been contributed in each plan year, up to the plan's own deadline, and what room is left.",
       "createButton": "Create Your First Plan"
     },
     "toasts": {
@@ -343,7 +343,7 @@
       "intro": "The deadline and the limit figures of {plan} for plan year {year}.",
       "deadline": "Deadline",
       "deadlineHelp": "Leave it empty to use the plan's default, {date}.",
-      "weekendNote": "The default deadline, {date}, falls on a weekend. Monize does not know public holidays, so check the date your tax authority gives.",
+      "weekendNote": "The default deadline, {date}, falls on a weekend. Pryvanta does not know public holidays, so check the date your tax authority gives.",
       "useSuggestion": "Use Monday {date}",
       "window": "Contributions count from {start} to {end}.",
       "amount": "{limit} ({currency})",
@@ -451,7 +451,7 @@
       },
       "roomModeHelp": {
         "TOTAL": "You enter all the room the year has, including anything left from earlier years.",
-        "CUMULATIVE": "You enter only each year's new room, and Monize adds what earlier years left unused."
+        "CUMULATIVE": "You enter only each year's new room, and Pryvanta adds what earlier years left unused."
       },
       "add": "Add Another Limit",
       "moveUp": "Move limit {index} up",

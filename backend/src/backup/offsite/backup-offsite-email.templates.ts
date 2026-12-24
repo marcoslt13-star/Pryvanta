@@ -96,13 +96,13 @@ export function backupOffsiteCopyTemplate(
   const dateLabel = escapeHtml(data.dateLabel);
   const subject = t(
     "emails.backupOffsite.copySubject",
-    `Monize backup ${data.filename}`,
+    `Pryvanta backup ${data.filename}`,
     { filename: data.filename },
   );
   const html = `
     <div style="${FRAME}">
-      <h2 style="color: #1f2937;">${t("emails.backupOffsite.copyHeading", "Your Monize backup is attached")}</h2>
-      <p style="color: #374151;">${t("emails.backupOffsite.copyIntro", `This is the automatic ${tier} backup of your Monize account for ${dateLabel}. The file is attached to this email.`, { tier, date: dateLabel })}</p>
+      <h2 style="color: #1f2937;">${t("emails.backupOffsite.copyHeading", "Your Pryvanta backup is attached")}</h2>
+      <p style="color: #374151;">${t("emails.backupOffsite.copyIntro", `This is the automatic ${tier} backup of your Pryvanta account for ${dateLabel}. The file is attached to this email.`, { tier, date: dateLabel })}</p>
       <table style="width: 100%; border-collapse: collapse; margin: 16px 0; border: 1px solid #e5e7eb; border-radius: 8px;">
         <tbody>
           ${factRow(t("emails.backupOffsite.labelFile", "File"), `<code>${filename}</code>`)}
@@ -111,10 +111,10 @@ export function backupOffsiteCopyTemplate(
           ${factRow(t("emails.backupOffsite.labelDigest", "SHA-256"), `<code style="word-break: break-all;">${digest}</code>`)}
         </tbody>
       </table>
-      <p style="color: #374151;">${t("emails.backupOffsite.copyEncrypted", "The attachment is encrypted with your Monize backup password. It cannot be opened without that password, and Monize cannot recover it for you -- keep the password somewhere other than this mailbox.")}</p>
-      <p style="color: #374151;">${t("emails.backupOffsite.copyRestore", "To restore it, open Monize, go to Settings, Backup &amp; Restore, upload this file and enter your backup password.")}</p>
+      <p style="color: #374151;">${t("emails.backupOffsite.copyEncrypted", "The attachment is encrypted with your Pryvanta backup password. It cannot be opened without that password, and Pryvanta cannot recover it for you -- keep the password somewhere other than this mailbox.")}</p>
+      <p style="color: #374151;">${t("emails.backupOffsite.copyRestore", "To restore it, open Pryvanta, go to Settings, Backup &amp; Restore, upload this file and enter your backup password.")}</p>
       <p style="color: #6b7280; font-size: 14px;">${t("emails.backupOffsite.copyVerify", "The SHA-256 above is of the attached bytes, so you can check later that the copy you kept is the one this email delivered.")}</p>
-      <p style="color: #6b7280; font-size: 14px; margin-top: 24px;">-- Monize</p>
+      <p style="color: #6b7280; font-size: 14px; margin-top: 24px;">-- Pryvanta</p>
     </div>
   `;
   return { subject, html };
@@ -148,12 +148,12 @@ export function backupOffsiteTooLargeTemplate(
   const digest = escapeHtml(data.digest);
   const subject = t(
     "emails.backupOffsite.tooLargeSubject",
-    `Monize backup ${data.filename} was too large to email`,
+    `Pryvanta backup ${data.filename} was too large to email`,
     { filename: data.filename },
   );
   const html = `
     <div style="${FRAME}">
-      <h2 style="color: #b45309;">${t("emails.backupOffsite.tooLargeHeading", "Your Monize backup was not emailed")}</h2>
+      <h2 style="color: #b45309;">${t("emails.backupOffsite.tooLargeHeading", "Your Pryvanta backup was not emailed")}</h2>
       <p style="color: #374151;">${t("emails.backupOffsite.tooLargeIntro", `Today's backup is ${size}, which is over the ${limit} this deployment allows for an emailed backup (BACKUP_EMAIL_MAX_BYTES).`, { size, limit })}</p>
       <table style="width: 100%; border-collapse: collapse; margin: 16px 0; border: 1px solid #e5e7eb; border-radius: 8px;">
         <tbody>
@@ -166,7 +166,7 @@ export function backupOffsiteTooLargeTemplate(
       <p style="color: #374151;">${t("emails.backupOffsite.tooLargeNoBytes", "Nothing was attached to this email, and no download link is offered -- a link would need a credential that could read your backups back out of storage, which this feature does not hold.")}</p>
       <p style="color: #374151;">${t("emails.backupOffsite.tooLargeUnaffected", "The backup itself was written normally. The copy on this server is unaffected, and so is the copy on your S3 destination if you have one enabled.")}</p>
       <p style="color: #374151;">${t("emails.backupOffsite.tooLargeWhatToDo", "To keep an off-machine copy of a backup this size, download it from Settings, Backup &amp; Restore, enable the S3 destination, or ask your administrator to raise the email limit.")}</p>
-      <p style="color: #6b7280; font-size: 14px; margin-top: 24px;">-- Monize</p>
+      <p style="color: #6b7280; font-size: 14px; margin-top: 24px;">-- Pryvanta</p>
     </div>
   `;
   return { subject, html };

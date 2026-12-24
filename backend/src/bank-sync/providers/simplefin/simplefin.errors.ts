@@ -138,7 +138,7 @@ export function simplefinBudgetRefusal(
     fitted(
       tr(
         "errors.bankSync.simplefinDailyLimitReached",
-        `Nothing was downloaded: this read needs ${needed} SimpleFIN requests and only ${reservation.remaining} of the ${SIMPLEFIN_DAILY_REQUEST_LIMIT} that Monize allows itself in any 24 hours are left.`,
+        `Nothing was downloaded: this read needs ${needed} SimpleFIN requests and only ${reservation.remaining} of the ${SIMPLEFIN_DAILY_REQUEST_LIMIT} that Pryvanta allows itself in any 24 hours are left.`,
         {
           needed: String(needed),
           remaining: String(reservation.remaining),
@@ -164,7 +164,7 @@ export function simplefinReadTooLarge(needed: number): BankSyncProviderError {
     "rate_limited",
     tr(
       "errors.bankSync.simplefinReadTooLarge",
-      `Nothing was downloaded: this read needs ${needed} SimpleFIN requests, more than the ${SIMPLEFIN_DAILY_REQUEST_LIMIT} that Monize allows itself in any 24 hours. Set a later cut-off date for this bank account.`,
+      `Nothing was downloaded: this read needs ${needed} SimpleFIN requests, more than the ${SIMPLEFIN_DAILY_REQUEST_LIMIT} that Pryvanta allows itself in any 24 hours. Set a later cut-off date for this bank account.`,
       {
         needed: String(needed),
         limit: String(SIMPLEFIN_DAILY_REQUEST_LIMIT),

@@ -59,9 +59,9 @@ describe('KmySyncPanel', () => {
     render(<KmySyncPanel sync={sync()} variant="preview" />);
 
     expect(
-      screen.getByRole('heading', { name: 'Transactions kept as they are in Monize' }),
+      screen.getByRole('heading', { name: 'Transactions kept as they are in Pryvanta' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Edited in Monize')).toBeInTheDocument();
+    expect(screen.getByText('Edited in Pryvanta')).toBeInTheDocument();
     expect(screen.getByText(/-125\.40|125\.40/)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Transactions deleted in KMyMoney' }),
@@ -150,7 +150,7 @@ describe('KmySyncPanel', () => {
         variant="result"
       />,
     );
-    expect(screen.getByText(/Savings: .* in KMyMoney, .* in Monize/)).toBeInTheDocument();
+    expect(screen.getByText(/Savings: .* in KMyMoney, .* in Pryvanta/)).toBeInTheDocument();
     expect(screen.getByText(/Rent: next due/)).toBeInTheDocument();
   });
 });

@@ -35,10 +35,11 @@ describe("backupOffsiteCopyTemplate", () => {
     const { subject, html } = backupOffsiteCopyTemplate(englishEmailT, data);
 
     expect(subject).toContain("monize-backup-daily-2026-09-14.mzbe");
-    expect(html).toContain("Your Monize backup is attached");
+    expect(html).toContain("Your Pryvanta backup is attached");
+    expect(html).not.toContain("Monize");
     expect(html).toContain("the automatic daily backup");
     expect(html).toContain("2026-09-14");
-    expect(html).toContain("encrypted with your Monize backup password");
+    expect(html).toContain("encrypted with your Pryvanta backup password");
     expect(html).toContain("cannot be opened without that password");
     expect(html).toContain("Settings, Backup &amp; Restore");
   });
@@ -110,7 +111,7 @@ describe("backupOffsiteCopyTemplate", () => {
     // Nothing is composed from a hardcoded English literal: a catalogue that
     // answered every key leaves no English prose in the body.
     const translated = backupOffsiteCopyTemplate(keyEchoT, data);
-    expect(translated.html).not.toContain("Your Monize backup is attached");
+    expect(translated.html).not.toContain("Your Pryvanta backup is attached");
     expect(translated.subject).toBe("[emails.backupOffsite.copySubject]");
   });
 });
@@ -132,7 +133,8 @@ describe("backupOffsiteTooLargeTemplate", () => {
 
     expect(subject).toContain("was too large to email");
     expect(subject).toContain("monize-backup-daily-2026-09-14.mzbe");
-    expect(html).toContain("Your Monize backup was not emailed");
+    expect(html).toContain("Your Pryvanta backup was not emailed");
+    expect(html).not.toContain("Monize");
     expect(html).toContain("31.0 MiB");
     expect(html).toContain("20.0 MiB");
     expect(html).toContain("BACKUP_EMAIL_MAX_BYTES");
@@ -175,6 +177,8 @@ describe("backupOffsiteTooLargeTemplate", () => {
       ]),
     );
     const translated = backupOffsiteTooLargeTemplate(keyEchoT, data);
-    expect(translated.html).not.toContain("Your Monize backup was not emailed");
+    expect(translated.html).not.toContain(
+      "Your Pryvanta backup was not emailed",
+    );
   });
 });

@@ -1358,13 +1358,13 @@ describe('SecurityBondCard: indexation, scenarios and the interest chart (spec 1
     it('says the price is the person\'s own when a held series trades, and says nothing otherwise', async () => {
       get.mockResolvedValue(response({ marketPriceRequired: true }));
       await mount();
-      expect(screen.getByText('Monize writes no price for it', { exact: false })).toBeInTheDocument();
+      expect(screen.getByText('Pryvanta writes no price for it', { exact: false })).toBeInTheDocument();
     });
 
     it('does not ask for a price when the flag is false or absent', async () => {
       get.mockResolvedValue(response({ marketPriceRequired: false }));
       await mount();
-      expect(screen.queryByText('Monize writes no price for it', { exact: false })).not.toBeInTheDocument();
+      expect(screen.queryByText('Pryvanta writes no price for it', { exact: false })).not.toBeInTheDocument();
     });
 
     it('shows a partial-data notice naming the cause when valuationComplete is false', async () => {

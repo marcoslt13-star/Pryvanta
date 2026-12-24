@@ -1911,7 +1911,7 @@ describe('BillsPage', () => {
 
       expect(mockExportToCsv).toHaveBeenCalledTimes(1);
       const [filename, headers, rows] = mockExportToCsv.mock.calls[0];
-      expect(filename).toMatch(/^Monize_Bills_\d{4}-\d{2}-\d{2}_\d{6}\.csv$/);
+      expect(filename).toMatch(/^Pryvanta_Bills_\d{4}-\d{2}-\d{2}_\d{6}\.csv$/);
       expect(headers[0]).toBe('Name');
       expect(rows.map((r: unknown[]) => r[0])).toEqual(['Salary']);
     });

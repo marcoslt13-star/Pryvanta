@@ -163,7 +163,7 @@
     },
     "smtpFailure": {
       "title": "[XX-Email delivery is failing-XX]",
-      "message": "[XX-Monize could not send email: {error}. Notifications and reminders are not being delivered.-XX]"
+      "message": "[XX-Pryvanta could not send email: {error}. Notifications and reminders are not being delivered.-XX]"
     },
     "providerOutage": {
       "title": "[XX-{provider} is not responding-XX]",
@@ -186,9 +186,9 @@
     "expiringTitleToday": "[XX-{institution}: bank access ends today-XX]",
     "expiringTitleOneDay": "[XX-{institution}: bank access ends within 1 day-XX]",
     "expiringTitleDays": "[XX-{institution}: bank access ends within {days} days-XX]",
-    "expiringMessage": "[XX-Your consent for Monize to read {institution} ends on {date}. Renew the connection in Monize to keep syncing.-XX]",
+    "expiringMessage": "[XX-Your consent for Pryvanta to read {institution} ends on {date}. Renew the connection in Pryvanta to keep syncing.-XX]",
     "expiredTitle": "[XX-{institution}: bank access has ended-XX]",
-    "expiredMessage": "[XX-Your consent for Monize to read {institution} has ended. Renew the connection in Monize to resume syncing.-XX]",
+    "expiredMessage": "[XX-Your consent for Pryvanta to read {institution} has ended. Renew the connection in Pryvanta to resume syncing.-XX]",
     "failedTitle": "[XX-{institution}: sync failed-XX]",
     "failedMessage": "[XX-The daily sync of {institution} failed for: {accounts}. Open bank sync settings to see why.-XX]",
     "failedCredentialsMessage": "[XX-The daily sync of {institution} could not start because the bank sync credentials are missing or were rejected. Check them in bank sync settings.-XX]",
@@ -214,11 +214,11 @@
   },
   "security": {
     "oauthTitle": "[XX-New app connected: {clientName}-XX]",
-    "oauthMessage": "[XX-The application {clientName} was just granted access to your Monize account. If this wasn't you, change your password now: that revokes every connected application's access.-XX]",
-    "oauthConnectedTitle": "[XX-New app connected to your Monize account-XX]",
+    "oauthMessage": "[XX-The application {clientName} was just granted access to your Pryvanta account. If this wasn't you, change your password now: that revokes every connected application's access.-XX]",
+    "oauthConnectedTitle": "[XX-New app connected to your Pryvanta account-XX]",
     "oauthConnectedMessage": "[XX-An application calling itself {clientName} was granted access, and its authorizations go to {destination}. If this wasn't you, revoke it in Settings under Connected Apps.-XX]",
     "relayTitle": "[XX-A new connection answered your AI chat-XX]",
-    "relayMessage": "[XX-A connection that has not answered your Monize AI chat before just picked up a prompt. If you did not connect this assistant, change your password.-XX]"
+    "relayMessage": "[XX-A connection that has not answered your Pryvanta AI chat before just picked up a prompt. If you did not connect this assistant, change your password.-XX]"
   },
   "payrollDeduction": {
     "resetTitle": "[XX-{category}: confirm next year's maximum-XX]",
@@ -226,68 +226,68 @@
   },
   "shared": {
     "title": "[XX-Shared expenses-XX]",
-    "message": "[XX-A shared group has an update. Open Monize to review it.-XX]"
+    "message": "[XX-A shared group has an update. Open Pryvanta to review it.-XX]"
   },
   "native": {
     "payments": {
       "title": "[XX-Payment reminder-XX]",
-      "body": "[XX-A bill or scheduled payment needs your attention. Open Monize for the details.-XX]"
+      "body": "[XX-A bill or scheduled payment needs your attention. Open Pryvanta for the details.-XX]"
     },
     "budgets": {
       "title": "[XX-Budget alert-XX]",
-      "body": "[XX-One of your budgets needs your attention. Open Monize for the details.-XX]"
+      "body": "[XX-One of your budgets needs your attention. Open Pryvanta for the details.-XX]"
     },
     "system": {
       "title": "[XX-System notice-XX]",
-      "body": "[XX-Monize has a system notice for you. Open the app for the details.-XX]"
+      "body": "[XX-Pryvanta has a system notice for you. Open the app for the details.-XX]"
     },
     "balances": {
       "title": "[XX-Balance alert-XX]",
-      "body": "[XX-An account balance crossed a threshold you set. Open Monize for the details.-XX]"
+      "body": "[XX-An account balance crossed a threshold you set. Open Pryvanta for the details.-XX]"
     },
     "investments": {
       "title": "[XX-Investment movement-XX]",
-      "body": "[XX-Your investments moved today. Open Monize for the details.-XX]"
+      "body": "[XX-Your investments moved today. Open Pryvanta for the details.-XX]"
     },
     "strategies": {
       "title": "[XX-Strategy signal-XX]",
-      "body": "[XX-One of your strategies changed its recommendation. Open Monize for the details.-XX]"
+      "body": "[XX-One of your strategies changed its recommendation. Open Pryvanta for the details.-XX]"
     },
     "bank_sync": {
       "title": "[XX-Bank connection-XX]",
-      "body": "[XX-A bank connection needs your attention. Open Monize for the details.-XX]"
+      "body": "[XX-A bank connection needs your attention. Open Pryvanta for the details.-XX]"
     },
     "bank_sync_activity": {
       "title": "[XX-Bank sync-XX]",
-      "body": "[XX-Your bank sync has news. Open Monize for the details.-XX]"
+      "body": "[XX-Your bank sync has news. Open Pryvanta for the details.-XX]"
     },
     "email_receipts": {
       "title": "[XX-Email receipts need attention-XX]",
-      "body": "[XX-Some emails in your receipts inbox need a profile or a fix. Open Monize for the details.-XX]"
+      "body": "[XX-Some emails in your receipts inbox need a profile or a fix. Open Pryvanta for the details.-XX]"
     },
     "bonds": {
       "title": "[XX-Bond notice-XX]",
-      "body": "[XX-One of your bonds has news. Open Monize for the details.-XX]"
+      "body": "[XX-One of your bonds has news. Open Pryvanta for the details.-XX]"
     },
     "ai_review": {
       "title": "[XX-AI review proposals-XX]",
-      "body": "[XX-Some AI review proposals wait for your decision. Open Monize for the details.-XX]"
+      "body": "[XX-Some AI review proposals wait for your decision. Open Pryvanta for the details.-XX]"
     },
     "warranties": {
       "title": "[XX-Warranty reminder-XX]",
-      "body": "[XX-One of your warranties expires soon. Open Monize for the details.-XX]"
+      "body": "[XX-One of your warranties expires soon. Open Pryvanta for the details.-XX]"
     },
     "shared_expenses": {
       "title": "[XX-Shared expenses-XX]",
-      "body": "[XX-A shared group has an update. Open Monize to review it.-XX]"
+      "body": "[XX-A shared group has an update. Open Pryvanta to review it.-XX]"
     },
     "security": {
       "title": "[XX-Security notice-XX]",
-      "body": "[XX-Something changed in who can access your Monize account. Open Monize for the details.-XX]"
+      "body": "[XX-Something changed in who can access your Pryvanta account. Open Pryvanta for the details.-XX]"
     },
     "fallback": {
-      "title": "[XX-Monize-XX]",
-      "body": "[XX-You have a new notification in Monize.-XX]"
+      "title": "[XX-Pryvanta-XX]",
+      "body": "[XX-You have a new notification in Pryvanta.-XX]"
     }
   }
 }

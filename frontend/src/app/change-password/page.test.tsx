@@ -204,7 +204,7 @@ describe('ChangePasswordPage', () => {
     await act(async () => {
       render(<ChangePasswordPage />);
     });
-    expect(screen.getByAltText('Monize')).toBeInTheDocument();
+    expect(screen.getByAltText('Pryvanta')).toBeInTheDocument();
   });
 
   it('redirects to dashboard if user does not need to change password', () => {

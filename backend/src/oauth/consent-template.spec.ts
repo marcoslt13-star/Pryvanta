@@ -19,7 +19,7 @@ describe("renderConsentPage", () => {
   it("renders the requested scopes as a read-only list", () => {
     const html = render();
 
-    expect(html).toContain("claude.ai wants access to your Monize account");
+    expect(html).toContain("claude.ai wants access to your Pryvanta account");
     expect(html).toContain("Claude Desktop");
     expect(html).toContain("user@example.com");
     // Human-readable scope labels are shown...
@@ -68,14 +68,14 @@ describe("renderConsentPage", () => {
       });
 
       expect(heading(html)).toBe(
-        "attacker-example.test wants access to your Monize account",
+        "attacker-example.test wants access to your Pryvanta account",
       );
       expect(heading(html)).not.toContain("Google");
       expect(html).toContain(
-        "It calls itself &quot;Google SignIn&quot;. Monize has not checked that name.",
+        "It calls itself &quot;Google SignIn&quot;. Pryvanta has not checked that name.",
       );
       expect(html).toContain(
-        "<title>Allow access to your Monize account?</title>",
+        "<title>Allow access to your Pryvanta account?</title>",
       );
       expect(html).not.toMatch(/<title>[^<]*Google/);
     });
@@ -84,7 +84,7 @@ describe("renderConsentPage", () => {
       const html = render({ redirectUri: "https://client.test:8443/cb" });
 
       expect(heading(html)).toBe(
-        "client.test:8443 wants access to your Monize account",
+        "client.test:8443 wants access to your Pryvanta account",
       );
     });
 
@@ -95,7 +95,7 @@ describe("renderConsentPage", () => {
         "http://[::1]:9000/cb",
       ]) {
         expect(heading(render({ redirectUri }))).toBe(
-          "An application on this device wants access to your Monize account",
+          "An application on this device wants access to your Pryvanta account",
         );
       }
     });
@@ -104,13 +104,13 @@ describe("renderConsentPage", () => {
       const html = render({ redirectUri: "vscode://publisher.ext/cb" });
 
       expect(heading(html)).toBe(
-        "An app that opens vscode:// links wants access to your Monize account",
+        "An app that opens vscode:// links wants access to your Pryvanta account",
       );
     });
 
     it("calls an unparseable destination unidentified", () => {
       expect(heading(render({ redirectUri: null }))).toBe(
-        "An unidentified application wants access to your Monize account",
+        "An unidentified application wants access to your Pryvanta account",
       );
     });
 
@@ -174,7 +174,7 @@ describe("renderConsentPage", () => {
     it("says the application is self-registered and unverified", () => {
       const html = render();
 
-      expect(html).toContain("registered itself with this Monize server");
+      expect(html).toContain("registered itself with this Pryvanta server");
       expect(html).toContain("has not verified who operates it");
       expect(html).toContain(
         "Only allow access if you started this connection yourself",

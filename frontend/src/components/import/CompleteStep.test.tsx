@@ -669,7 +669,7 @@ describe('CompleteStep', () => {
         importResult={{ ...defaultProps.importResult!, neutralTaxLines: 1 }}
       />,
     );
-    expect(screen.getByText(/1 category has a tax schedule that Monize does not recognize/)).toBeInTheDocument();
+    expect(screen.getByText(/1 category has a tax schedule that Pryvanta does not recognize/)).toBeInTheDocument();
     single.unmount();
     render(
       <CompleteStep
@@ -684,7 +684,7 @@ describe('CompleteStep', () => {
         }}
       />,
     );
-    expect(screen.getByText(/3 categories have tax schedules that Monize does not recognize/)).toBeInTheDocument();
+    expect(screen.getByText(/3 categories have tax schedules that Pryvanta does not recognize/)).toBeInTheDocument();
   });
 
   it('says how many stock option events had an amount it did not move, and nothing when none did', () => {

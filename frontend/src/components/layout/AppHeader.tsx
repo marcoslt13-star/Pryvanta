@@ -324,13 +324,13 @@ export function AppHeader() {
             >
               <Image
                 src="/icons/monize-logo-transparent.svg"
-                alt="Monize"
+                alt="Pryvanta"
                 width={32}
                 height={32}
                 className="ui-wordmark-logo rounded"
                 priority
               />
-              <span className="hidden xl:inline">Monize</span>
+              <span className="hidden xl:inline">Pryvanta</span>
             </button>
             {renderForStyle(uiStyle, HEADER_HISTORY_VARIANTS, {})}
             {(!isDelegateView ||

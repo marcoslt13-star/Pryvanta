@@ -361,7 +361,7 @@ describe('useNotificationCopy: security notifications', () => {
         destination: 'https://attacker-example.test',
       }),
     );
-    expect(copy.title).toBe('New app connected to your Monize account');
+    expect(copy.title).toBe('New app connected to your Pryvanta account');
     expect(copy.title).not.toContain('Google');
     expect(copy.message).toContain('calling itself Google SignIn');
     expect(copy.message).toContain('go to https://attacker-example.test');

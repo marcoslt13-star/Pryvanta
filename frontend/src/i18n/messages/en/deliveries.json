@@ -81,7 +81,7 @@
     },
     "empty": {
       "title": "No packages tracked yet",
-      "description": "Monize tracks a purchase on its own once a shipping email in your mailbox matches it. Keep the order number in the transaction's Ref # so the emails can find it."
+      "description": "Pryvanta tracks a purchase on its own once a shipping email in your mailbox matches it. Keep the order number in the transaction's Ref # so the emails can find it."
     },
     "summary": {
       "label": "Delivery summary",

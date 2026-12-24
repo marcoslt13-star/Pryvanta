@@ -218,7 +218,7 @@ describe('BankSyncPreviewModal', () => {
     it('does not read the bank twice when React runs the effect twice (a read takes the account\'s lease)', async () => {
       await loaded({ strict: true });
       expect(mockPreviewAccount).toHaveBeenCalledTimes(1);
-      expect(await screen.findByText('Monize balance now')).toBeInTheDocument();
+      expect(await screen.findByText('Pryvanta balance now')).toBeInTheDocument();
     });
 
     it('says nothing is imported until the person confirms', async () => {
@@ -236,7 +236,7 @@ describe('BankSyncPreviewModal', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
       });
       expect(mockPreviewAccount).toHaveBeenCalledTimes(2);
-      expect(await screen.findByText('Monize balance now')).toBeInTheDocument();
+      expect(await screen.findByText('Pryvanta balance now')).toBeInTheDocument();
       expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
 
@@ -298,7 +298,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('says nothing about a download for a provider read live', async () => {
       await loaded();
-      expect(await screen.findByText('Monize balance now')).toBeInTheDocument();
+      expect(await screen.findByText('Pryvanta balance now')).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Download again' })).not.toBeInTheDocument();
     });
 
@@ -306,7 +306,7 @@ describe('BankSyncPreviewModal', () => {
       mockPreviewAccount.mockRejectedValueOnce(
         axiosFailure(
           429,
-          'Nothing was downloaded: this read needs 1 SimpleFIN requests and only 0 of the 24 that Monize allows itself in any 24 hours are left. The next request can be made at Dec 19, 2026, 8:00 AM.',
+          'Nothing was downloaded: this read needs 1 SimpleFIN requests and only 0 of the 24 that Pryvanta allows itself in any 24 hours are left. The next request can be made at Dec 19, 2026, 8:00 AM.',
         ),
       );
       await loaded();
@@ -321,7 +321,7 @@ describe('BankSyncPreviewModal', () => {
     it('shows the Monize balance now and after the import, and the bank balance with its date', async () => {
       await loaded();
       expect(await screen.findByText('PLN 1000.00')).toBeInTheDocument();
-      expect(screen.getByText('Monize balance after the import')).toBeInTheDocument();
+      expect(screen.getByText('Pryvanta balance after the import')).toBeInTheDocument();
       expect(screen.getByText('PLN 2150.12')).toBeInTheDocument();
       expect(screen.getByText('PLN 2200.12 as of on 2026-09-29')).toBeInTheDocument();
     });
@@ -357,7 +357,7 @@ describe('BankSyncPreviewModal', () => {
       expect(await screen.findByText('EUR 10.00')).toBeInTheDocument();
       expect(screen.queryByText('Difference after the import')).not.toBeInTheDocument();
       expect(
-        screen.getByText(/The bank balance is in EUR and the Monize account is in PLN/),
+        screen.getByText(/The bank balance is in EUR and the Pryvanta account is in PLN/),
       ).toBeInTheDocument();
     });
   });
@@ -365,7 +365,7 @@ describe('BankSyncPreviewModal', () => {
   describe('the rows and the filter tabs', () => {
     it('counts every tab and opens on the new rows', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(tab('All (6)')).toBeInTheDocument();
       expect(tab('New (2)')).toHaveAttribute('aria-pressed', 'true');
       expect(tab('Already imported (1)')).toBeInTheDocument();
@@ -383,14 +383,14 @@ describe('BankSyncPreviewModal', () => {
         }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(tab('All (1)')).toHaveAttribute('aria-pressed', 'true');
       expect(bodyRows()).toHaveLength(1);
     });
 
     it('shows one outcome\'s rows per tab, and all of them under All', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
 
       fireEvent.click(tab('All (6)'));
       expect(bodyRows()).toHaveLength(6);
@@ -406,7 +406,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('shows the date, payee, category, description and signed amount of a new row', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const first = bodyRows()[0];
       expect(within(first).getByText('on 2026-09-10')).toBeInTheDocument();
       expect(within(first).getByText('Biedronka')).toBeInTheDocument();
@@ -421,7 +421,7 @@ describe('BankSyncPreviewModal', () => {
         preview({ rows: [row({ description: 'Order https://shop.example/o/42 paid' })] }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const link = within(bodyRows()[0]).getByRole('link', { name: 'https://shop.example/o/42' });
       expect(link).toHaveAttribute('href', 'https://shop.example/o/42');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -429,7 +429,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('names the outcome of each row with a badge', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('All (6)'));
       const rows = bodyRows();
       // Each status is drawn twice (one for the phone, one from `sm`), so ask by row.
@@ -442,7 +442,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('shows a refused row in the currency the bank sent it in, never the account\'s', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('Refused (1)'));
       expect(within(bodyRows()[0]).getByText('EUR -5.00')).toBeInTheDocument();
     });
@@ -455,7 +455,7 @@ describe('BankSyncPreviewModal', () => {
         }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(within(bodyRows()[0]).getAllByText('Refused').length).toBeGreaterThan(0);
     });
 
@@ -467,7 +467,7 @@ describe('BankSyncPreviewModal', () => {
         }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(within(bodyRows()[0]).getByText('Unknown')).toBeInTheDocument();
       expect(within(bodyRows()[0]).queryByText(/0\.00/)).not.toBeInTheDocument();
     });
@@ -479,7 +479,7 @@ describe('BankSyncPreviewModal', () => {
         }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const only = bodyRows()[0];
       expect(within(only).getByText('No date')).toBeInTheDocument();
       expect(within(only).getByText('No payee')).toBeInTheDocument();
@@ -488,7 +488,7 @@ describe('BankSyncPreviewModal', () => {
     it('shows the tags the import rules would add', async () => {
       mockPreviewAccount.mockResolvedValue(preview({ rows: [row({ tagNames: ['Weekly', 'Food'] })] }));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(within(bodyRows()[0]).getByText('Weekly')).toBeInTheDocument();
     });
 
@@ -511,7 +511,7 @@ describe('BankSyncPreviewModal', () => {
   describe('the layout', () => {
     it('opens in the widest modal and fills a phone', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const dialog = screen.getByRole('dialog');
       expect(dialog.className).toContain('max-w-6xl');
       expect(dialog.className).toContain('max-sm:h-dvh');
@@ -519,7 +519,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('is a fixed-height column: the rows are the one scroll area and the footer is pinned', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const dialog = screen.getByRole('dialog');
       // The panel neither scrolls nor guesses a height from the viewport.
       expect(dialog.className).toContain('h-[min(90vh,56rem)]');
@@ -547,7 +547,7 @@ describe('BankSyncPreviewModal', () => {
       expect(scroller.className).toContain('flex-1');
       expect(scroller.className).toContain('overflow-y-auto');
       // The summary and the tabs keep their own height above the rows.
-      const summary = screen.getByText('Monize balance now').closest('dl') as HTMLElement;
+      const summary = screen.getByText('Pryvanta balance now').closest('dl') as HTMLElement;
       expect(summary.parentElement!.className).toContain('shrink-0');
       expect(summary.parentElement!.contains(screen.getByRole('group', { name: 'Show transactions' }))).toBe(true);
     });
@@ -555,7 +555,7 @@ describe('BankSyncPreviewModal', () => {
     it('scrolls the cards, not the dialog, on a phone', async () => {
       setPhoneViewport(true);
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const dialog = screen.getByRole('dialog');
       expect(dialog.className).toContain('max-sm:h-dvh');
       const list = within(rowsPanel()).getByRole('list');
@@ -566,15 +566,15 @@ describe('BankSyncPreviewModal', () => {
 
     it('lays the summary out in two columns from sm', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
-      const summary = screen.getByText('Monize balance now').closest('dl') as HTMLElement;
+      await screen.findByText('Pryvanta balance now');
+      const summary = screen.getByText('Pryvanta balance now').closest('dl') as HTMLElement;
       expect(summary.className).toContain('grid-cols-1');
       expect(summary.className).toContain('sm:grid-cols-2');
     });
 
     it('draws six fixed-width columns, with the category hidden below lg', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const panel = rowsPanel();
       const headers = within(panel).getAllByRole('columnheader');
       expect(headers.map((h) => h.textContent)).toEqual([
@@ -599,7 +599,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('keeps the header row in place while the rows scroll, and scrolls only vertically', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const panel = rowsPanel();
       for (const header of within(panel).getAllByRole('columnheader')) {
         expect(header.className).toContain('sticky');
@@ -612,7 +612,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('prints the amount right-aligned, on one line, coloured by its sign', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const [spent, received] = bodyRows();
       const spentCell = within(spent).getByText('PLN -50.00').closest('td') as HTMLElement;
       expect(spentCell.className).toContain('text-right');
@@ -630,7 +630,7 @@ describe('BankSyncPreviewModal', () => {
         }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const unknown = within(bodyRows()[0]).getByText('Unknown');
       expect(unknown.className).not.toMatch(/text-(red|green)-/);
     });
@@ -651,7 +651,7 @@ describe('BankSyncPreviewModal', () => {
         }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const only = bodyRows()[0];
       const payee = within(only).getByText(longPayee);
       expect(payee).toHaveAttribute('title', longPayee);
@@ -667,7 +667,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('puts the description beneath the payee in muted small text', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const payeeCell = within(bodyRows()[0]).getByText('Biedronka').closest('td') as HTMLElement;
       const description = within(payeeCell).getByText('Groceries').closest('[title]') as HTMLElement;
       expect(description.className).toContain('text-xs');
@@ -676,7 +676,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('filters with a wrapping segmented control, not tabs', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       // One list filtered by outcome: the segmented control with counts.
       expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
       const group = screen.getByRole('group', { name: 'Show transactions' });
@@ -690,7 +690,7 @@ describe('BankSyncPreviewModal', () => {
 
       it('draws a card per row and no table', async () => {
         await loaded();
-        await screen.findByText('Monize balance now');
+        await screen.findByText('Pryvanta balance now');
         const panel = rowsPanel();
         expect(within(panel).queryByRole('table')).not.toBeInTheDocument();
         expect(within(panel).queryAllByRole('columnheader')).toHaveLength(0);
@@ -699,7 +699,7 @@ describe('BankSyncPreviewModal', () => {
 
       it('shows the date and amount, then the payee, description and outcome', async () => {
         await loaded();
-        await screen.findByText('Monize balance now');
+        await screen.findByText('Pryvanta balance now');
         const [first, second] = within(rowsPanel()).getAllByRole('listitem');
         expect(within(first).getByText('on 2026-09-10')).toBeInTheDocument();
         const amount = within(first).getByText('PLN -50.00');
@@ -717,7 +717,7 @@ describe('BankSyncPreviewModal', () => {
 
       it('follows the tabs and names a refused row in the currency the bank sent it in', async () => {
         await loaded();
-        await screen.findByText('Monize balance now');
+        await screen.findByText('Pryvanta balance now');
         fireEvent.click(tab('Refused (1)'));
         const [card] = within(rowsPanel()).getAllByRole('listitem');
         expect(within(card).getByText('EUR -5.00')).toBeInTheDocument();
@@ -732,7 +732,7 @@ describe('BankSyncPreviewModal', () => {
           }),
         );
         await loaded();
-        await screen.findByText('Monize balance now');
+        await screen.findByText('Pryvanta balance now');
         const card = within(rowsPanel()).getAllByRole('listitem')[0];
         expect(within(card).getByText('Unknown')).toBeInTheDocument();
         expect(within(card).getByText('Weekly')).toBeInTheDocument();
@@ -868,7 +868,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('closes without importing', async () => {
       const { onClose } = await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await act(async () => {
         fireEvent.click(screen.getAllByRole('button', { name: 'Close' }).at(-1) as HTMLElement);
       });
@@ -898,7 +898,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('starts with every new row checked, and says what the import would do', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       for (const payee of ['Alpha', 'Beta', 'Gamma']) expect(rowBox(payee)).toBeChecked();
       expect(headerBox()).toBeChecked();
       expect(screen.getByText('Import 3, skip 0, add 0 to exceptions')).toBeInTheDocument();
@@ -907,7 +907,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('gives only the new rows a checkbox', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('All (4)'));
       // Three rows' boxes and the header's; the already imported row has none.
       expect(within(rowsPanel()).getAllByRole('checkbox')).toHaveLength(4);
@@ -915,7 +915,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('unchecking a row leaves it out of the count and offers skip now or add to exceptions, skip first', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(screen.queryByRole('radio')).not.toBeInTheDocument();
 
       fireEvent.click(rowBox('Beta'));
@@ -930,7 +930,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('adding an unchecked row to the exceptions moves it from skip to exceptions in the summary, and checking it again clears the choice', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(rowBox('Beta'));
       fireEvent.click(screen.getByRole('radio', { name: 'Add to exceptions' }));
       expect(screen.getByText('Import 2, skip 0, add 1 to exceptions')).toBeInTheDocument();
@@ -946,7 +946,7 @@ describe('BankSyncPreviewModal', () => {
     it('sends the fingerprint with both lists: the checked rows to import and the excepted ones to exclude', async () => {
       mockSyncAccount.mockResolvedValue(result({ imported: 1 }));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(rowBox('Alpha')); // skipped for now
       fireEvent.click(rowBox('Gamma'));
       fireEvent.click(
@@ -966,7 +966,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('the header box selects none, then all, of the new rows in the list', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
 
       fireEvent.click(headerBox());
       for (const payee of ['Alpha', 'Beta', 'Gamma']) expect(rowBox(payee)).not.toBeChecked();
@@ -981,7 +981,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('shows the header box as indeterminate when only some rows are checked, and ticking it checks the rest', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(headerBox().indeterminate).toBe(false);
 
       fireEvent.click(rowBox('Beta'));
@@ -997,7 +997,7 @@ describe('BankSyncPreviewModal', () => {
     it('confirms with nothing chosen: an empty selection is sent, so nothing is imported and nothing is excepted', async () => {
       mockSyncAccount.mockResolvedValue(result({ imported: 0 }));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(headerBox());
 
       await act(async () => {
@@ -1009,7 +1009,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('has no header box on a tab with nothing to choose', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('Already imported (1)'));
       expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     });
@@ -1018,7 +1018,7 @@ describe('BankSyncPreviewModal', () => {
       let resolve!: (value: BankSyncResult) => void;
       mockSyncAccount.mockReturnValue(new Promise<BankSyncResult>((r) => (resolve = r)));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(rowBox('Beta'));
       await act(async () => {
         fireEvent.click(screen.getByRole('button', { name: 'Import 2 transactions' }));
@@ -1034,7 +1034,7 @@ describe('BankSyncPreviewModal', () => {
     it('keeps the choices about rows the bank still lists as new when the preview is read again after a 409', async () => {
       mockSyncAccount.mockRejectedValue(axiosFailure(409, 'changed'));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(rowBox('Beta'));
       mockPreviewAccount.mockResolvedValue(
         preview({
@@ -1061,7 +1061,7 @@ describe('BankSyncPreviewModal', () => {
     it('forgets the choice about a row that is no longer new', async () => {
       mockSyncAccount.mockRejectedValue(axiosFailure(409, 'changed'));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(rowBox('Beta'));
       mockPreviewAccount.mockResolvedValue(
         preview({
@@ -1081,7 +1081,7 @@ describe('BankSyncPreviewModal', () => {
 
       it('puts a checkbox on each new card, a select-all above them and the choice under an unchecked one', async () => {
         await loaded();
-        await screen.findByText('Monize balance now');
+        await screen.findByText('Pryvanta balance now');
         const panel = rowsPanel();
         expect(within(panel).queryByRole('table')).not.toBeInTheDocument();
         expect(within(panel).getAllByRole('listitem')).toHaveLength(3);
@@ -1120,7 +1120,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('is a tab of its own, counted apart from the rows already imported', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(tab('Exceptions (2)')).toBeInTheDocument();
       expect(tab('Already imported (1)')).toBeInTheDocument();
       fireEvent.click(tab('Exceptions (2)'));
@@ -1135,7 +1135,7 @@ describe('BankSyncPreviewModal', () => {
 
     it('shows an exception in the All tab as one, with no box to remove it there', async () => {
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('All (4)'));
       expect(within(rowsPanel()).getByText('Mistake')).toBeInTheDocument();
       expect(screen.queryByRole('checkbox', { name: 'Remove Mistake from the exceptions' })).not.toBeInTheDocument();
@@ -1150,7 +1150,7 @@ describe('BankSyncPreviewModal', () => {
     it('removes the picked exceptions, says how many, and reads the preview again', async () => {
       mockRemoveExceptions.mockResolvedValue({ removed: 1 });
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('Exceptions (2)'));
       expect(removeButton('Remove from exceptions')).toBeDisabled();
 
@@ -1183,7 +1183,7 @@ describe('BankSyncPreviewModal', () => {
     it('lets several be picked at once, and the header box picks all of the tab', async () => {
       mockRemoveExceptions.mockResolvedValue({ removed: 2 });
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('Exceptions (2)'));
       const header = screen.getByRole('checkbox', {
         name: 'Select all exceptions in this list',
@@ -1208,7 +1208,7 @@ describe('BankSyncPreviewModal', () => {
     it('says when nothing was removed, and still reads the preview again', async () => {
       mockRemoveExceptions.mockResolvedValue({ removed: 0 });
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('Exceptions (2)'));
       fireEvent.click(exceptionBox('Mistake'));
       await act(async () => {
@@ -1223,7 +1223,7 @@ describe('BankSyncPreviewModal', () => {
     it('keeps the exceptions on screen and says why when removing fails', async () => {
       mockRemoveExceptions.mockRejectedValue(axiosFailure(404, 'Bank account not found'));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('Exceptions (2)'));
       fireEvent.click(exceptionBox('Mistake'));
       await act(async () => {
@@ -1237,7 +1237,7 @@ describe('BankSyncPreviewModal', () => {
     it('falls back to its own words when the failure carries none', async () => {
       mockRemoveExceptions.mockRejectedValue(axiosFailure(500, ''));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('Exceptions (2)'));
       fireEvent.click(exceptionBox('Mistake'));
       await act(async () => {
@@ -1249,7 +1249,7 @@ describe('BankSyncPreviewModal', () => {
     it('is empty without exceptions: no remove button', async () => {
       mockPreviewAccount.mockResolvedValue(preview());
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('Exceptions (0)'));
       expect(screen.getByText('No transactions in this list.')).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Remove .* from exceptions/ })).not.toBeInTheDocument();
@@ -1259,7 +1259,7 @@ describe('BankSyncPreviewModal', () => {
       setPhoneViewport(true);
       mockRemoveExceptions.mockResolvedValue({ removed: 1 });
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('Exceptions (2)'));
       expect(within(rowsPanel()).getAllByRole('listitem')).toHaveLength(2);
       fireEvent.click(exceptionBox('Duplicate charge'));
@@ -1299,7 +1299,7 @@ describe('BankSyncPreviewModal', () => {
     it('shows the mapped name, with how it was found beside it for an alias', async () => {
       withPayee(payee({}));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       const only = bodyRows()[0];
       expect(within(only).getByText('Biedronka S.A.')).toBeInTheDocument();
       expect(
@@ -1312,7 +1312,7 @@ describe('BankSyncPreviewModal', () => {
     it('says a payee is new, or set by a rule', async () => {
       withPayee(payee({ via: 'new', aliasPattern: null, payeeId: null, name: 'BIEDRONKA 4711' }));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(
         within(bodyRows()[0]).getByRole('button', {
           name: 'From the bank: BIEDRONKA 4711. Maps to: BIEDRONKA 4711 (new payee)',
@@ -1323,7 +1323,7 @@ describe('BankSyncPreviewModal', () => {
     it('says a payee was set by a rule, and when a rule clears it', async () => {
       withPayee(payee({ via: 'rule', aliasPattern: null }));
       const first = await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(
         within(bodyRows()[0]).getByRole('button', {
           name: 'From the bank: BIEDRONKA 4711. Maps to: Biedronka S.A. (set by a rule)',
@@ -1333,7 +1333,7 @@ describe('BankSyncPreviewModal', () => {
 
       withPayee(payee({ via: 'rule', name: null, aliasPattern: null, payeeId: null }), { payeeName: null });
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(
         within(bodyRows()[0]).getByRole('button', {
           name: 'From the bank: BIEDRONKA 4711. Maps to: no payee (set by a rule)',
@@ -1344,14 +1344,14 @@ describe('BankSyncPreviewModal', () => {
     it('does not explain a payee that is the bank\'s own text', async () => {
       withPayee(payee({ via: 'name', original: 'Biedronka S.A.', name: 'Biedronka S.A.' }));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(within(bodyRows()[0]).queryByRole('button', { name: /From the bank/ })).not.toBeInTheDocument();
     });
 
     it('does not explain a row with no payee at all', async () => {
       withPayee(payee({ via: 'none', name: null, original: null, aliasPattern: null, payeeId: null }));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(within(bodyRows()[0]).queryByRole('button', { name: /From the bank/ })).not.toBeInTheDocument();
     });
 
@@ -1359,7 +1359,7 @@ describe('BankSyncPreviewModal', () => {
       setPhoneViewport(true);
       withPayee(payee({}));
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       expect(
         within(within(rowsPanel()).getAllByRole('listitem')[0]).getByRole('button', {
           name: /From the bank: BIEDRONKA 4711\. Maps to: Biedronka S\.A\. \(alias/,
@@ -1473,7 +1473,7 @@ describe('BankSyncPreviewModal', () => {
     it('opens and closes from a button that says whether it is open, and points at the details only while they are in the page', async () => {
       withDetailed();
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
 
       const button = toggle('Show details of Biedronka S.A.');
       expect(button).toHaveAttribute('aria-expanded', 'false');
@@ -1495,7 +1495,7 @@ describe('BankSyncPreviewModal', () => {
     it('lists each rule by name, linked to the rule, with what it changed in words and what it skipped', async () => {
       withDetailed();
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
 
       const link = screen.getByRole('link', { name: 'Open the rule Food rule in a new tab' });
@@ -1518,7 +1518,7 @@ describe('BankSyncPreviewModal', () => {
     it('has one rules section, titled Import rules, and not a second list of the matched rules', async () => {
       withDetailed();
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
       expect(screen.getAllByText('Import rules')).toHaveLength(1);
       expect(screen.getAllByRole('link', { name: 'Open the rule Food rule in a new tab' })).toHaveLength(1);
@@ -1536,7 +1536,7 @@ describe('BankSyncPreviewModal', () => {
         rules: [{ ...explanation.rules[0], matched: false, effects: { ...explanation.rules[0].effects, matched: false } }],
       });
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
       expect(screen.getByText('No import rule matched this transaction.')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Show rules that did not match (1)' })).toBeInTheDocument();
@@ -1551,7 +1551,7 @@ describe('BankSyncPreviewModal', () => {
       );
       mockExplainRow.mockResolvedValue({ ...explanation, rules: [] });
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
       expect(screen.getByText('You have no import rules, so there was nothing to test.')).toBeInTheDocument();
     });
@@ -1564,7 +1564,7 @@ describe('BankSyncPreviewModal', () => {
         }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
       expect(screen.queryByText('Import rules')).not.toBeInTheDocument();
       expect(mockExplainRow).not.toHaveBeenCalled();
@@ -1575,7 +1575,7 @@ describe('BankSyncPreviewModal', () => {
     it('explains how the payee was found and links to its aliases when the payee exists', async () => {
       withDetailed();
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
 
       expect(screen.getByText("The bank's text: BIEDRONKA 4711")).toBeInTheDocument();
@@ -1601,7 +1601,7 @@ describe('BankSyncPreviewModal', () => {
         }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
       expect(screen.getByText('No payee has this name yet, so Brand new would be created.')).toBeInTheDocument();
       expect(screen.queryByRole('link', { name: /aliases/ })).not.toBeInTheDocument();
@@ -1610,7 +1610,7 @@ describe('BankSyncPreviewModal', () => {
     it('shows the operation type tag, or says there is none', async () => {
       withDetailed();
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
       expect(screen.getByText("Tag from the bank's operation type: Card payment")).toBeInTheDocument();
     });
@@ -1623,7 +1623,7 @@ describe('BankSyncPreviewModal', () => {
         }),
       );
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
       expect(screen.getByText('No operation type tag for this transaction.')).toBeInTheDocument();
     });
@@ -1631,7 +1631,7 @@ describe('BankSyncPreviewModal', () => {
     it('does not offer details for a row that is not new', async () => {
       withDetailed([row({ outcome: 'duplicate', externalKey: 'ref:d', payeeText: 'Done', payeeName: null })]);
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       fireEvent.click(tab('All (2)'));
       expect(screen.getAllByRole('button', { name: /details of/ })).toHaveLength(1);
     });
@@ -1640,7 +1640,7 @@ describe('BankSyncPreviewModal', () => {
       setPhoneViewport(true);
       withDetailed();
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand();
       const card = within(rowsPanel()).getAllByRole('listitem')[0];
       expect(within(card).getByRole('link', { name: 'Open the rule Food rule in a new tab' })).toBeInTheDocument();
@@ -1652,7 +1652,7 @@ describe('BankSyncPreviewModal', () => {
         row({ externalKey: 'ref:y', payeeText: 'Other', payeeName: 'Other', payee: null, rules: [], ruleInput: { ...RULE_INPUT, payeeText: 'Other' } }),
       ]);
       await loaded();
-      await screen.findByText('Monize balance now');
+      await screen.findByText('Pryvanta balance now');
       await expand('Show details of Biedronka S.A.');
       expect(screen.getAllByText('Import rules')).toHaveLength(1);
       expect(toggle('Show details of Other')).toHaveAttribute('aria-expanded', 'false');
@@ -1662,7 +1662,7 @@ describe('BankSyncPreviewModal', () => {
       it('asks for nothing until a row is expanded, then loads its rule test at once', async () => {
         withDetailed();
         await loaded();
-        await screen.findByText('Monize balance now');
+        await screen.findByText('Pryvanta balance now');
         expect(mockExplainRow).not.toHaveBeenCalled();
 
         await expand('Show details of Biedronka S.A.');
@@ -1677,7 +1677,7 @@ describe('BankSyncPreviewModal', () => {
       it('keeps the answer while the preview is open: collapsing and expanding a row asks nothing more', async () => {
         withDetailed();
         await loaded();
-        await screen.findByText('Monize balance now');
+        await screen.findByText('Pryvanta balance now');
         await expand('Show details of Biedronka S.A.');
         await act(async () => {
           fireEvent.click(toggle('Hide details of Biedronka S.A.'));
@@ -1691,7 +1691,7 @@ describe('BankSyncPreviewModal', () => {
         withDetailed();
         mockExplainRow.mockRejectedValueOnce(new Error('network')).mockResolvedValue(explanation);
         await loaded();
-        await screen.findByText('Monize balance now');
+        await screen.findByText('Pryvanta balance now');
         await expand('Show details of Biedronka S.A.');
         expect(screen.getByRole('alert')).toHaveTextContent('The rule test result could not be loaded.');
         // The rest of the details is still there.

@@ -2061,7 +2061,7 @@ describe("AuthService", () => {
       expect(otplib.generateURI).toHaveBeenCalledWith(
         expect.objectContaining({
           secret: "TESTSECRET",
-          issuer: "Monize",
+          issuer: "Pryvanta",
           label: mockUser.email,
         }),
       );

@@ -74,7 +74,7 @@ describe('useShellNotificationBridge', () => {
           id: 'n-1',
           createdAt: ROW.createdAt,
           title: 'Payment reminder',
-          body: 'A bill or scheduled payment needs your attention. Open Monize for the details.',
+          body: 'A bill or scheduled payment needs your attention. Open Pryvanta for the details.',
           target: '/bills',
         },
       ],

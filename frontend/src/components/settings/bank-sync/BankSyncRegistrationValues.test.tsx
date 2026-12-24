@@ -38,7 +38,7 @@ const LABELS = [
 const VALUES = [
   'Production',
   'Generate in the browser (using SubtleCrypto) and export private key',
-  'Monize',
+  'Pryvanta',
   REDIRECT,
   ENABLE_BANKING_REGISTRATION.description,
   EMAIL,
@@ -86,7 +86,7 @@ describe('BankSyncRegistrationValues', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'The two URLs point to the Monize templates. In restricted mode Enable Banking does not check them. If other people use your Monize instance, publish your own pages with your name instead.',
+        'The two URLs point to the Pryvanta templates. In restricted mode Enable Banking does not check them. If other people use your Pryvanta instance, publish your own pages with your name instead.',
       ),
     ).toBeInTheDocument();
   });
@@ -108,7 +108,7 @@ describe('BankSyncRegistrationValues', () => {
   });
 
   it.each([
-    [2, 'Monize'],
+    [2, 'Pryvanta'],
     [3, REDIRECT],
     [4, ENABLE_BANKING_REGISTRATION.description],
     [5, EMAIL],

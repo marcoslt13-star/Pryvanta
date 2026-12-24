@@ -154,7 +154,7 @@ describe('PushDevicesPanel', () => {
       expect(
         screen.queryByRole('button', { name: /enable on this device/i }),
       ).toBeNull();
-      expect(screen.queryByText(/not available in the Monize desktop window/i)).toBeNull();
+      expect(screen.queryByText(/not available in the Pryvanta desktop window/i)).toBeNull();
     });
 
     it('says the same where push is off on the server', async () => {
@@ -175,7 +175,7 @@ describe('PushDevicesPanel', () => {
       render(<PushDevicesPanel />);
 
       expect(
-        await screen.findByText(/not available in the Monize desktop window/i),
+        await screen.findByText(/not available in the Pryvanta desktop window/i),
       ).toHaveTextContent(/Open in browser/);
       expect(
         screen.queryByRole('button', { name: /enable on this device/i }),
@@ -189,7 +189,7 @@ describe('PushDevicesPanel', () => {
       render(<PushDevicesPanel />);
 
       expect(
-        await screen.findByText(/not available in the Monize Android app yet/i),
+        await screen.findByText(/not available in the Pryvanta Android app yet/i),
       ).toBeInTheDocument();
       expect(
         screen.queryByRole('button', { name: /enable on this device/i }),
@@ -709,7 +709,7 @@ describe('PushDevicesPanel', () => {
         configured: false,
         keyUnreadable: false,
       },
-      /not available on this Monize instance/i,
+      /not available on this Pryvanta instance/i,
     ],
     [
       'the key pair cannot be read',
@@ -809,7 +809,7 @@ describe('PushDevicesPanel', () => {
     render(<PushDevicesPanel />);
 
     expect(
-      await screen.findByText(/Notifications are blocked for Monize/i),
+      await screen.findByText(/Notifications are blocked for Pryvanta/i),
     ).toBeInTheDocument();
 
     mockGetPushSupport.mockReturnValue({ supported: true });
@@ -826,7 +826,7 @@ describe('PushDevicesPanel', () => {
     mockGetPushSupport.mockReturnValue({ supported: false, reason: 'denied' });
 
     render(<PushDevicesPanel />);
-    await screen.findByText(/Notifications are blocked for Monize/i);
+    await screen.findByText(/Notifications are blocked for Pryvanta/i);
 
     const readsWhileVisible = mockGetPushSupport.mock.calls.length;
     const visibility = vi
@@ -871,7 +871,7 @@ describe('PushDevicesPanel', () => {
     render(<PushDevicesPanel />);
 
     expect(
-      await screen.findByText(/blocked for Monize in this browser/i),
+      await screen.findByText(/blocked for Pryvanta in this browser/i),
     ).toBeInTheDocument();
   });
 
@@ -891,7 +891,7 @@ describe('PushDevicesPanel', () => {
   });
 
   it.each([
-    ['denied', /blocking notifications for Monize/i],
+    ['denied', /blocking notifications for Pryvanta/i],
     ['dismissed', /Choose Allow when the browser asks/i],
   ])('reports a %s permission in its own words', async (reason, expected) => {
     mockEnable.mockRejectedValue(

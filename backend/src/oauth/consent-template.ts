@@ -80,21 +80,24 @@ export function renderConsentPage(params: ConsentParams): string {
   const selfNamed = escapeHtml(
     tr(
       "common.oauthConsent.selfNamed",
-      `It calls itself "${shownName}". Monize has not checked that name.`,
+      `It calls itself "${shownName}". Pryvanta has not checked that name.`,
       { name: shownName },
     ),
   );
   const pageTitle = escapeHtml(
-    tr("common.oauthConsent.pageTitle", "Allow access to your Monize account?"),
+    tr(
+      "common.oauthConsent.pageTitle",
+      "Allow access to your Pryvanta account?",
+    ),
   );
   const destination = describeRedirectTarget(redirectUri);
   const destinationBlock = destination
     ? `<div class="destination">
-      <p>${escapeHtml(tr("common.oauthConsent.destinationLabel", "If you allow access, Monize will send the authorization to:"))}</p>
+      <p>${escapeHtml(tr("common.oauthConsent.destinationLabel", "If you allow access, Pryvanta will send the authorization to:"))}</p>
       <p class="origin">${escapeHtml(destination)}</p>
     </div>`
     : `<div class="destination warning">
-      <p>${escapeHtml(tr("common.oauthConsent.destinationUnknown", "Monize could not determine where this authorization would be sent. Do not allow access."))}</p>
+      <p>${escapeHtml(tr("common.oauthConsent.destinationUnknown", "Pryvanta could not determine where this authorization would be sent. Do not allow access."))}</p>
     </div>`;
 
   const clientUriHost = hostOf(clientUri);
@@ -120,7 +123,7 @@ export function renderConsentPage(params: ConsentParams): string {
   const unverifiedNotice = escapeHtml(
     tr(
       "common.oauthConsent.unverifiedNotice",
-      "This application registered itself with this Monize server, and Monize has not verified who operates it; its name is whatever it chose to call itself. Only allow access if you started this connection yourself from that application and the address above belongs to it.",
+      "This application registered itself with this Pryvanta server, and Pryvanta has not verified who operates it; its name is whatever it chose to call itself. Only allow access if you started this connection yourself from that application and the address above belongs to it.",
     ),
   );
 
@@ -147,7 +150,7 @@ export function renderConsentPage(params: ConsentParams): string {
     --warn-border: #f59e0b;
     --warn-text: #78350f;
   }
-  /* Track the OS-level theme. The wider Monize app supports an explicit
+  /* Track the OS-level theme. The wider Pryvanta app supports an explicit
      three-way (light / dark / system) preference, but the consent page
      is a one-screen flyway that loads with no client-side state — there
      is nowhere to retrieve the user's selection from, and the page never
@@ -259,7 +262,7 @@ export function renderConsentPage(params: ConsentParams): string {
 </head>
 <body>
   <main class="card">
-    <div class="brand">Monize</div>
+    <div class="brand">Pryvanta</div>
     <h1>${heading}</h1>
     <p class="subtitle">${selfNamed}</p>
     ${destinationBlock}
@@ -286,24 +289,24 @@ function requesterHeading(requester: ConsentRequester | null): string {
     case "web":
       return tr(
         "common.oauthConsent.headingWeb",
-        `${requester.host} wants access to your Monize account`,
+        `${requester.host} wants access to your Pryvanta account`,
         { host: requester.host },
       );
     case "device":
       return tr(
         "common.oauthConsent.headingDevice",
-        "An application on this device wants access to your Monize account",
+        "An application on this device wants access to your Pryvanta account",
       );
     case "app":
       return tr(
         "common.oauthConsent.headingApp",
-        `An app that opens ${requester.scheme} links wants access to your Monize account`,
+        `An app that opens ${requester.scheme} links wants access to your Pryvanta account`,
         { scheme: requester.scheme },
       );
     default:
       return tr(
         "common.oauthConsent.headingUnknown",
-        "An unidentified application wants access to your Monize account",
+        "An unidentified application wants access to your Pryvanta account",
       );
   }
 }

@@ -97,7 +97,7 @@ describe('TourHost', () => {
     await start(CENTERED);
 
     await waitFor(() =>
-      expect(screen.getByText('Welcome to Monize')).toBeInTheDocument(),
+      expect(screen.getByText('Welcome to Pryvanta')).toBeInTheDocument(),
     );
 
     await act(async () => {
@@ -126,7 +126,7 @@ describe('TourHost', () => {
     await mountHost();
     await start(WITH_DOCS);
     await waitFor(() =>
-      expect(screen.getByText('Welcome to Monize')).toBeInTheDocument(),
+      expect(screen.getByText('Welcome to Pryvanta')).toBeInTheDocument(),
     );
     await act(async () => {
       fireEvent.click(screen.getByText('Next'));
@@ -290,7 +290,7 @@ describe('TourHost', () => {
       await mountHost();
       await start(CENTERED);
       await waitFor(() =>
-        expect(screen.getByText('Welcome to Monize')).toBeInTheDocument(),
+        expect(screen.getByText('Welcome to Pryvanta')).toBeInTheDocument(),
       );
       expect(screen.queryByRole('list')).toBeNull();
     });
@@ -300,7 +300,7 @@ describe('TourHost', () => {
     await mountHost();
     await start(CENTERED);
     await waitFor(() =>
-      expect(screen.getByText('Welcome to Monize')).toBeInTheDocument(),
+      expect(screen.getByText('Welcome to Pryvanta')).toBeInTheDocument(),
     );
 
     await act(async () => {
@@ -410,7 +410,7 @@ describe('TourHost', () => {
     await mountHost();
     await start(tour);
     await waitFor(() =>
-      expect(screen.getByText('Welcome to Monize')).toBeInTheDocument(),
+      expect(screen.getByText('Welcome to Pryvanta')).toBeInTheDocument(),
     );
 
     // No dimming overlay at all: the page behind stays fully visible/usable.
@@ -447,7 +447,7 @@ describe('TourHost', () => {
       await mountHost();
       await start(GATED);
       await waitFor(() =>
-        expect(screen.getByText('Welcome to Monize')).toBeInTheDocument(),
+        expect(screen.getByText('Welcome to Pryvanta')).toBeInTheDocument(),
       );
 
       await act(async () => {
@@ -470,7 +470,7 @@ describe('TourHost', () => {
       await mountHost();
       await start(GATED);
       await waitFor(() =>
-        expect(screen.getByText('Welcome to Monize')).toBeInTheDocument(),
+        expect(screen.getByText('Welcome to Pryvanta')).toBeInTheDocument(),
       );
 
       await act(async () => {
@@ -498,7 +498,7 @@ describe('TourHost', () => {
           ),
         });
         await waitFor(() =>
-          expect(screen.getByText('Welcome to Monize')).toBeInTheDocument(),
+          expect(screen.getByText('Welcome to Pryvanta')).toBeInTheDocument(),
         );
         await act(async () => {
           fireEvent.click(screen.getByText('Next'));
@@ -531,7 +531,7 @@ describe('TourHost', () => {
     await start(tour);
 
     await waitFor(() =>
-      expect(screen.getByText('Welcome to Monize')).toBeInTheDocument(),
+      expect(screen.getByText('Welcome to Pryvanta')).toBeInTheDocument(),
     );
     // No navigation for the route-agnostic step; the tour is not dismissed.
     expect(routerPush).not.toHaveBeenCalled();
@@ -824,7 +824,7 @@ describe('TourHost', () => {
     });
     await waitFor(() =>
       expect(
-        screen.getByText("That's foreign currency in Monize"),
+        screen.getByText("That's foreign currency in Pryvanta"),
       ).toBeInTheDocument(),
     );
   });

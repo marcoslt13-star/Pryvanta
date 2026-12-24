@@ -1084,7 +1084,7 @@ describe('NotificationList', () => {
         }),
       );
       expect(screen.getByText('Alpha Bank: bank access has ended')).toBeInTheDocument();
-      expect(screen.getByText(/has ended\. Renew the connection in Monize to resume syncing/)).toBeInTheDocument();
+      expect(screen.getByText(/has ended\. Renew the connection in Pryvanta to resume syncing/)).toBeInTheDocument();
     });
 
     it('lists the failed accounts by label, in the reader\'s language', () => {

@@ -1,7 +1,7 @@
 /** English fallbacks for notification email copy; kept in parity with the catalog by tests. */
 export const NOTIFICATION_EMAIL_MESSAGES = {
   "shared.title": "Shared expenses",
-  "shared.message": "A shared group has an update. Open Monize to review it.",
+  "shared.message": "A shared group has an update. Open Pryvanta to review it.",
   "priceMovement.title": "Price change alert: {{ symbol }} ({{ percent }}%)",
   "priceMovement.message":
     "{{ symbol }}: {{ percent }}% compared with the previous available session.",
@@ -33,10 +33,10 @@ export const NOTIFICATION_EMAIL_MESSAGES = {
   "bankSync.expiringTitleDays":
     "{{ institution }}: bank access ends within {{ days }} days",
   "bankSync.expiringMessage":
-    "Your consent for Monize to read {{ institution }} ends on {{ date }}. Renew the connection in Monize to keep syncing.",
+    "Your consent for Pryvanta to read {{ institution }} ends on {{ date }}. Renew the connection in Pryvanta to keep syncing.",
   "bankSync.expiredTitle": "{{ institution }}: bank access has ended",
   "bankSync.expiredMessage":
-    "Your consent for Monize to read {{ institution }} has ended. Renew the connection in Monize to resume syncing.",
+    "Your consent for Pryvanta to read {{ institution }} has ended. Renew the connection in Pryvanta to resume syncing.",
   "bankSync.failedTitle": "{{ institution }}: sync failed",
   "bankSync.failedMessage":
     "The daily sync of {{ institution }} failed for: {{ accounts }}. Open bank sync settings to see why.",
@@ -70,13 +70,13 @@ export const NOTIFICATION_EMAIL_MESSAGES = {
     "The warranty for {{ name }} expires today, {{ date }}. Open to review its documents or record a claim.",
   "security.oauthTitle": "New app connected: {{ clientName }}",
   "security.oauthMessage":
-    "The application {{ clientName }} was just granted access to your Monize account. If this wasn't you, change your password now: that revokes every connected application's access.",
-  "security.oauthConnectedTitle": "New app connected to your Monize account",
+    "The application {{ clientName }} was just granted access to your Pryvanta account. If this wasn't you, change your password now: that revokes every connected application's access.",
+  "security.oauthConnectedTitle": "New app connected to your Pryvanta account",
   "security.oauthConnectedMessage":
     "An application calling itself {{ clientName }} was granted access, and its authorizations go to {{ destination }}. If this wasn't you, revoke it in Settings under Connected Apps.",
   "security.relayTitle": "A new connection answered your AI chat",
   "security.relayMessage":
-    "A connection that has not answered your Monize AI chat before just picked up a prompt. If you did not connect this assistant, change your password.",
+    "A connection that has not answered your Pryvanta AI chat before just picked up a prompt. If you did not connect this assistant, change your password.",
   "payrollDeduction.resetTitle": "{{ category }}: confirm next year's maximum",
   "payrollDeduction.resetMessage":
     "The {{ category }} deduction on {{ bill }} resets on {{ date }}. Update the yearly maximum if it changes; otherwise {{ amount }} applies again.",
@@ -110,7 +110,7 @@ export const NOTIFICATION_EMAIL_MESSAGES = {
     "JWT_SECRET is a published placeholder or too predictable, so session tokens can be forged. Generate a strong one (openssl rand -base64 32). Changing it stops authenticator codes from working and forgets trusted devices: users sign in with a backup code and set up 2FA again, and you reset 2FA in User Management for anyone without one. See docs/backend/modules-and-runtime.md (Changing JWT_SECRET) first.",
   "system.smtpFailure.title": "Email delivery is failing",
   "system.smtpFailure.message":
-    "Monize could not send email: {{ error }}. Notifications and reminders are not being delivered.",
+    "Pryvanta could not send email: {{ error }}. Notifications and reminders are not being delivered.",
   "system.providerOutage.title": "{{ provider }} is not responding",
   "system.providerOutage.message":
     "Market data from {{ provider }} is unavailable. Prices and index data may be out of date until it answers again.",

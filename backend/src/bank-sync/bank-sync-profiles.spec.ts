@@ -523,14 +523,14 @@ describe("validateBankSyncProfile", () => {
         /notes\[0\]\.text: must be an object/,
       ],
       [
-        "a language Monize is not translated into",
+        "a language Pryvanta is not translated into",
         (r) => (r.notes = [note("gluedFields", "info", { en: "a", tlh: "b" })]),
-        /notes\[0\]\.text\.tlh: is not a language Monize is translated into/,
+        /notes\[0\]\.text\.tlh: is not a language Pryvanta is translated into/,
       ],
       [
         "the pseudo-locale",
         (r) => (r.notes = [note("gluedFields", "info", { en: "a", xx: "b" })]),
-        /notes\[0\]\.text\.xx: is not a language Monize is translated into/,
+        /notes\[0\]\.text\.xx: is not a language Pryvanta is translated into/,
       ],
       [
         "a language that is an inherited property",

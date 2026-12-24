@@ -120,7 +120,7 @@ test.describe("a KMyMoney file with a name too long for Monize", () => {
       buffer: sampleWithSepaPayee(),
     });
     const heading = page.getByRole("heading", {
-      name: /too long for Monize$/,
+      name: /too long for Pryvanta$/,
     });
     await expect(heading).toBeVisible({ timeout: PARSE_TIMEOUT });
     await waitForReady(page);

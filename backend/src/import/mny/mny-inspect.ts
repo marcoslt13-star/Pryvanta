@@ -158,7 +158,7 @@ export function signSummary(tables: MnyTables, db: MnyDatabase): string[] {
     `  zero:            ${count((amount) => amount === 0)}`,
     `  transfer sides:  ${transferRows.length} (${transferPositive} positive)`,
     "",
-    "  Monize reads the direction from this sign alone. All-positive means the",
+    "  Pryvanta reads the direction from this sign alone. All-positive means the",
     "  direction is carried by some other column -- these are the ones TRN has:",
     ...(trn
       ? chunkColumns(trn.columnNames).map((line) => `    ${line}`)

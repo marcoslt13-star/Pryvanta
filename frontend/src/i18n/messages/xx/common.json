@@ -17,7 +17,7 @@
     "showNextLogin": "[XX-Show at next login-XX]",
     "close": "[XX-Close-XX]",
     "unavailable": "[XX-Release notes for this version aren't available.-XX]",
-    "englishOnly": "[XX-The release notes below are in English only. Monize itself, including the guided tours, follows your language setting.-XX]"
+    "englishOnly": "[XX-The release notes below are in English only. Pryvanta itself, including the guided tours, follows your language setting.-XX]"
   },
   "transferPayee": "[XX-{direction, select, to {Transfer to {name}} other {Transfer from {name}}}-XX]",
   "transferBadge": "[XX-Transfer-XX]",
@@ -296,7 +296,7 @@
   },
   "provisionalTotal": {
     "srSuffix": "[XX-(includes estimated amounts)-XX]",
-    "explanation": "[XX-Includes estimated amounts: {count, plural, one {# amount in this figure is an estimate} other {# amounts in this figure are estimates}} Monize made at the historical exchange rate for the other side of a cross-currency transfer. Each stays an estimate until that account's own file is imported or the amount is confirmed. Search transactions for is:provisional to list them.-XX]"
+    "explanation": "[XX-Includes estimated amounts: {count, plural, one {# amount in this figure is an estimate} other {# amounts in this figure are estimates}} Pryvanta made at the historical exchange rate for the other side of a cross-currency transfer. Each stays an estimate until that account's own file is imported or the amount is confirmed. Search transactions for is:provisional to list them.-XX]"
   },
   "unknownAmount": {
     "marker": "[XX-—-XX]",

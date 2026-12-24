@@ -109,7 +109,7 @@ export class ConfirmMismatchError extends Error {
 export class ConfirmRequiredError extends Error {
   constructor() {
     super(
-      "Not changed: deleting, or changing several items at once, needs a confirmation dialog, and this MCP client did not show one. Ask the user to make this change in the Monize web chat or in Monize itself, or to use an MCP client that shows confirmation dialogs.",
+      "Not changed: deleting, or changing several items at once, needs a confirmation dialog, and this MCP client did not show one. Ask the user to make this change in the Pryvanta web chat or in Pryvanta itself, or to use an MCP client that shows confirmation dialogs.",
     );
     this.name = "ConfirmRequiredError";
   }
@@ -124,7 +124,7 @@ export class ConfirmRequiredError extends Error {
 export class ConfirmNotAnsweredError extends Error {
   constructor() {
     super(
-      "Not changed: the confirmation was not answered in time. Ask the user to make the change again and to answer the confirmation dialog when it appears. If no dialog appears, make the change in the Monize web chat or in Monize itself.",
+      "Not changed: the confirmation was not answered in time. Ask the user to make the change again and to answer the confirmation dialog when it appears. If no dialog appears, make the change in the Pryvanta web chat or in Pryvanta itself.",
     );
     this.name = "ConfirmNotAnsweredError";
   }

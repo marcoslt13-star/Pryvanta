@@ -117,13 +117,13 @@ export function MobileNavDrawer({
           >
             <Image
               src="/icons/monize-logo-transparent.svg"
-              alt="Monize"
+              alt="Pryvanta"
               width={28}
               height={28}
               className="rounded"
               priority
             />
-            <span>Monize</span>
+            <span>Pryvanta</span>
           </button>
           <button
             onClick={onClose}

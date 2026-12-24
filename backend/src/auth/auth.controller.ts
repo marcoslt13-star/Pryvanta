@@ -376,7 +376,7 @@ export class AuthController {
     try {
       await this.emailService.sendMail(
         email,
-        t("emails.emailVerification.subject", "Verify your Monize email"),
+        t("emails.emailVerification.subject", "Verify your Pryvanta email"),
         html,
       );
     } catch (error) {
@@ -1013,7 +1013,7 @@ export class AuthController {
       );
       await this.emailService.sendMail(
         result.user.email!,
-        t("emails.passwordReset.subject", "Monize Password Reset"),
+        t("emails.passwordReset.subject", "Pryvanta Password Reset"),
         html,
       );
     } catch (error) {

@@ -45,7 +45,7 @@ describe("SecurityNoticeService", () => {
       destination: "https://attacker-example.test",
     });
     const input = notify.mock.calls[0][1];
-    expect(input.title).toBe("New app connected to your Monize account");
+    expect(input.title).toBe("New app connected to your Pryvanta account");
     expect(input.title).not.toContain("Google");
     expect(input.message).toContain("calling itself Google SignIn");
     expect(input.message).toContain("go to https://attacker-example.test");

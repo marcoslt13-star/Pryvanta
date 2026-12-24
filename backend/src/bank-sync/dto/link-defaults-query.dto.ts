@@ -9,7 +9,7 @@ import { IsUUID } from "class-validator";
 export class LinkDefaultsQueryDto {
   @ApiProperty({
     format: "uuid",
-    description: "The Monize account the bank account would be linked to.",
+    description: "The Pryvanta account the bank account would be linked to.",
   })
   @IsUUID()
   accountId: string;

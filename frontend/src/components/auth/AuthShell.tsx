@@ -85,7 +85,7 @@ export function AuthShell({
           <div className="ui-auth-head text-center">
             <Image
               src="/icons/monize-logo-transparent.svg"
-              alt="Monize"
+              alt="Pryvanta"
               width={88}
               height={88}
               className="ui-auth-logo mx-auto"
@@ -93,7 +93,7 @@ export function AuthShell({
             />
             {/* The Folio and Pebble title page prints the name as type. */}
             <p aria-hidden="true" className="ui-auth-wordmark hidden">
-              Monize
+              Pryvanta
             </p>
             {title && (
               <h2 className="ui-auth-title mt-4 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100">

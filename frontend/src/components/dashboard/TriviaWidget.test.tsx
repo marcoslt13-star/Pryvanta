@@ -209,7 +209,7 @@ describe('TriviaWidget', () => {
     });
     render(<TriviaWidget isLoading={false} />);
     expect(sentence()).toHaveTextContent(
-      'This week marks 3 years since your first transaction in Monize, on November 17, 2023.',
+      'This week marks 3 years since your first transaction in Pryvanta, on November 17, 2023.',
     );
   });
 

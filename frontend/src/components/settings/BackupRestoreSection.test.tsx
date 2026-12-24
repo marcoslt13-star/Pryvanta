@@ -331,7 +331,7 @@ describe('BackupRestoreSection', () => {
       expect(toast.success).toHaveBeenCalledWith('Backup downloaded successfully');
     });
 
-    expect(capturedDownload).toBe(`monize-backup-${getLocalDateString()}.json.gz`);
+    expect(capturedDownload).toBe(`pryvanta-backup-${getLocalDateString()}.json.gz`);
     expect(capturedDownload).not.toContain('2099-12-31');
 
     isoSpy.mockRestore();
@@ -377,7 +377,7 @@ describe('BackupRestoreSection', () => {
       expect(toast.success).toHaveBeenCalledWith('Backup downloaded successfully');
     });
 
-    expect(capturedDownload).toBe('monize-backup-2026-07-18.json.gz');
+    expect(capturedDownload).toBe('pryvanta-backup-2026-07-18.json.gz');
 
     vi.useRealTimers();
   });

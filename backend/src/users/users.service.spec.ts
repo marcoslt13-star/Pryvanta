@@ -546,7 +546,7 @@ describe("UsersService", () => {
         expect(emailService.sendMail).toHaveBeenCalledTimes(2);
         const [to, subject, html] = emailService.sendMail.mock.calls[1];
         expect(to).toBe("test@example.com");
-        expect(subject).toBe("Monize email change requested");
+        expect(subject).toBe("Pryvanta email change requested");
         expect(html).toContain("new.person@example.com");
         expect(html).not.toContain("confirm-email-change");
       });
