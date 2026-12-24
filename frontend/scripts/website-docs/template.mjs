@@ -112,7 +112,7 @@ function header() {
       'a',
       { className: 'brand', href: '/' },
       h('img', { className: 'logo', src: '/assets/img/monize-logo.svg', alt: '', width: 30, height: 30 }),
-      h('span', null, 'Monize'),
+      h('span', null, 'Pryvanta'),
     ),
     h('a', { className: 'dlabel', href: '/docs/' }, 'Docs'),
     h(
@@ -159,7 +159,7 @@ function footer() {
       h(
         'div',
         { className: 'wrap' },
-        h('span', null, 'Monize is released under the AGPL-3.0 licence.'),
+        h('span', null, 'Pryvanta, based on Monize, is released under the AGPL-3.0 licence.'),
         h(
           'span',
           null,
@@ -217,7 +217,7 @@ function footer() {
 /** One complete HTML document for a page. */
 export function renderShell({ page, nav, group, summary, prev, next }) {
   const isLanding = page.slug === 'index';
-  const title = isLanding ? 'Monize documentation' : `${page.title} - Monize documentation`;
+  const title = isLanding ? 'Pryvanta documentation' : `${page.title} - Pryvanta documentation`;
   const url = `${SITE}${pageUrl(page.slug)}`;
   const toc = page.toc.filter((t) => t.depth === 2 || t.depth === 3);
 
@@ -256,7 +256,7 @@ export function renderShell({ page, nav, group, summary, prev, next }) {
       h('link', { rel: 'canonical', href: url }),
       h('link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/monize-logo.svg' }),
       h('meta', { property: 'og:type', content: 'article' }),
-      h('meta', { property: 'og:site_name', content: 'Monize' }),
+      h('meta', { property: 'og:site_name', content: 'Pryvanta' }),
       h('meta', { property: 'og:title', content: title }),
       h('meta', { property: 'og:description', content: summary }),
       h('meta', { property: 'og:url', content: url }),
