@@ -1342,6 +1342,9 @@ jobs:
         run: npm ci
       - name: Build the frontend
         working-directory: frontend
+        # The type check runs out of the default ~2 GB heap on Windows.
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npm run build
 
       - name: Install desktop dependencies
