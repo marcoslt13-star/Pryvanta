@@ -22,8 +22,8 @@ import {
  * schema.sql arrive at the same constraints.
  */
 describe("email receipts schema (schema.sql and migrations)", () => {
-  const SCRATCH_DB = "monize_email_receipts_schema_test";
-  const SCRATCH_OLD_DB = "monize_email_receipts_upgrade_test";
+  const SCRATCH_DB = "pryvanta_email_receipts_schema_test";
+  const SCRATCH_OLD_DB = "pryvanta_email_receipts_upgrade_test";
   const ROOT = path.join(__dirname, "../../..");
   const SCHEMA = path.join(ROOT, "database/schema.sql");
   const MIGRATIONS = path.join(ROOT, "database/migrations");

@@ -6,7 +6,7 @@ Paths beginning with `src/`, `test/` or `scripts/`, and layer configuration file
 
 ## The parallel config cannot see `test/`, and `npm test` serializes the two suites
 
-`test/integration/*` rebuilds the schema of the one shared `monize_test`
+`test/integration/*` rebuilds the schema of the one shared `pryvanta_test`
 database (`synchronize` + `dropSchema`), so two Jest workers running any two of
 those suites race each other -- `pg_type_typname_nsp_index` conflicts, or a
 "connection terminated" reported by whichever spec was innocent. The root Jest
@@ -17,10 +17,31 @@ specs are owned by `test/jest-integration.json`, which finds
 `npm test` runs `test:unit` then `test:integration` (through
 `backend/scripts/test-chain.mjs`) so the default command runs everything without ever
 running the two in parallel. That makes `npm test` require a reachable
-PostgreSQL (`pretest:integration` creates `monize_test` if it is missing);
+PostgreSQL (`pretest:integration` creates the test database if it is missing);
 `npm run test:unit` is the offline path.
 `src/common/jest-config.guard.spec.ts` fails if any of those facts stops being
 true.
+
+**The database-backed suites accept only a test server.** They drop schemas and
+reset role passwords, so `test/helpers/db-target-guard.js` decides where they may
+run, for both the integration and the E2E config:
+
+- `DATABASE_HOST`, `_PORT`, `_NAME`, `_USER`, `_PASSWORD` and `_APP_USER` must
+  all be set: loopback, `pryvanta_test` as role and database,
+  `pryvanta_test_app` as app role, port 5433 locally and in CI, never the development port;
+- the server must carry the mark `pryvanta:disposable-test-server` (the comment
+  on its `postgres` database, written by the CI workflow and by
+  `scripts/local-env.sh test-db`), have been initialised by `pryvanta_test` and
+  hold no database outside `*_test`, `*_test_schema_ref` and `postgres`;
+- every `pg` connection a suite opens is checked again against that destination,
+  so a hardcoded option or a changed variable cannot redirect it.
+
+The mark is not a secret: whoever can run SQL as a superuser on a server can
+write it. It stops mistakes and wrong configuration, not intent.
+
+A server initialised by another role (the `monize_user` of
+`docker-compose.dev.yml` included) is refused. A process a suite spawns is not
+covered by the per-connection check; it inherits the verified environment.
 
 **`npm test` takes no Jest arguments, and says so rather than ignoring them.**
 npm appends `npm test -- <args>` to the *end* of the script, so in a chained
@@ -81,19 +102,19 @@ lease test in `security-price.service.spec.ts`, 2026-12-01). Mock `fetch` by
 assigning `global.fetch` or `jest.spyOn(global, "fetch")`; a spec that calls the
 refusing `fetch` on purpose clears the record with `takeUnmockedFetchCalls()`.
 
-## `test/*.e2e-spec.ts` is not a gate, and three of the five suites are broken
+## `test/*.e2e-spec.ts` is not a gate, and all five suites are broken
 
 CI runs `test:unit` and `test:integration` (filtered to `test/integration/*.spec.ts`). Nothing runs `test:e2e`, and separate rot accumulated behind a since-fixed compile error (`npm run typecheck` now closes the compile half in CI):
 
 | Suite | State | Why |
 |---|---|---|
-| `test/payee-detail.e2e-spec.ts` | passes (9 tests) | fine; this is the spec that caught the raw-select transformer class of bug |
-| `test/category-detail.e2e-spec.ts` | passes (9 tests) | fine; same shape as the payee one |
+| `test/payee-detail.e2e-spec.ts` | fails (9 tests) | its test module provides neither `I18nService` nor `CLUSTER_MODE`, which `DelegationService` and `SystemAlertMonitorService` now need |
+| `test/category-detail.e2e-spec.ts` | fails (9 tests) | its test module provides neither `I18nService` nor `CLUSTER_MODE`, which `DelegationService` and `SystemAlertMonitorService` now need |
 | `test/payees.e2e-spec.ts` | fails | calls services directly, so no request scope; never converted for RLS (`withScopedDb` throws without ambient context) |
 | `test/auth.e2e-spec.ts` | fails | `AuthController` gained a `TokenService` dependency its test module does not provide |
 | `test/transactions.e2e-spec.ts` | fails | `DelegateTransferMaskInterceptor` gained a `CrossOwnerAccessService` dependency its test module does not provide |
 
-Repair them or delete them -- what they must not stay is present, cited, and dead. Do not add `test:e2e` to CI until the three are fixed; it will be red.
+Repair them or delete them -- what they must not stay is present, cited, and dead. Do not add `test:e2e` to CI until all five are fixed; it will be red.
 
 ## An integration suite that wants RLS enforced needs two connections
 

@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from "fs";
+import { mkdtempSync, rmSync, writeFileSync, realpathSync } from "fs";
 import { promises as fs } from "fs";
 import { tmpdir } from "os";
 import { join, posix, win32 } from "path";
@@ -11,6 +11,10 @@ import {
   validateBackupFolderPath,
 } from "./local-backup-storage.target";
 import { BackupStoreLocation } from "./backup-storage.interface";
+
+// macOS reaches its temp folder through a symlink, and these paths are compared
+// after resolution, so start from the resolved one.
+const TEMP_ROOT = realpathSync(tmpdir());
 
 /**
  * The `local` storage target's own contract: the parts of it the service suite
@@ -43,7 +47,7 @@ describe("LocalBackupStorageTarget", () => {
     }) as never;
 
   beforeEach(async () => {
-    root = mkdtempSync(join(tmpdir(), "monize-local-target-"));
+    root = mkdtempSync(join(TEMP_ROOT, "monize-local-target-"));
     target = new LocalBackupStorageTarget(config(root));
     location = await target.resolveLocation(USER_ID, null, { create: true });
   });
@@ -59,7 +63,7 @@ describe("LocalBackupStorageTarget", () => {
     });
 
     it("creates nothing on the read path", async () => {
-      const other = mkdtempSync(join(tmpdir(), "monize-local-target-read-"));
+      const other = mkdtempSync(join(TEMP_ROOT, "monize-local-target-read-"));
       try {
         const readOnly = new LocalBackupStorageTarget(config(other));
         const read = await readOnly.resolveLocation(USER_ID, null, {
