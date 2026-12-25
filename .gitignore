@@ -96,3 +96,6 @@ credentials/
 # Standalone Chromium push integration artifacts
 e2e/playwright-push-report/
 e2e/test-results-push/
+
+# Local development data (attachments, backups) written by the native backend
+.local-data/

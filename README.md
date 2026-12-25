@@ -535,6 +535,7 @@ monize/
 ├── e2e/                       # End-to-end tests, and the README screenshot capture (readme/)
 ├── helm/                      # Helm charts for Kubernetes
 ├── docker-compose.dev.yml     # Development environment
+├── docker-compose.local.yml   # PostgreSQL only, for native development (docs/local-development.md)
 ├── docker-compose.prod.yml    # Production environment
 ├── docker-compose.demo.yml    # Demo environment
 ├── docker-compose.e2e.yml     # End-to-end test environment

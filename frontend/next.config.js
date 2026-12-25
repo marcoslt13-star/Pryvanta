@@ -21,6 +21,9 @@ const PROXY_BODY_LIMIT_MB = 11;
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // `next dev` otherwise writes its own frontend/AGENTS.md; the repository keeps
+  // its agent instructions in the root AGENTS.md and the CLAUDE.md indexes.
+  agentRules: false,
   experimental: {
     proxyClientMaxBodySize: `${PROXY_BODY_LIMIT_MB}mb`,
     // Turbopack's on-disk dev cache makes a restarted dev server fast, but it
