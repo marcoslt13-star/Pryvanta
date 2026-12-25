@@ -24,6 +24,8 @@
     "node_modules/(?!(@scure|@otplib|otplib|@noble|openid-client|oauth4webapi|jose|uuid|mdb-reader|@nestjs|he|htmlparser2|domhandler|domutils|dom-serializer|domelementtype|entities|web-push|https-proxy-agent|agent-base|proxy-agent-negotiate)/)"
   ],
   "testEnvironment": "node",
+  "globalSetup": "<rootDir>/test/helpers/verify-test-server.js",
+  "setupFiles": ["<rootDir>/test/helpers/assert-test-database.js"],
   "testTimeout": 30000,
   "maxWorkers": 1,
   "testSequencer": "<rootDir>/test/sharding/sequencer.cjs"

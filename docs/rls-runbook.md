@@ -20,7 +20,7 @@ The mechanism: every database operation runs inside a transaction (opened by the
 
 | Role | Privilege | Used by | Subject to RLS? |
 |------|-----------|---------|-----------------|
-| Owner (`POSTGRES_USER` -- name is operator-chosen; `monize_user` in `.env.example`, `monize_test` in CI) | Schema owner. Superuser on the compose Postgres image; **non-superuser without `CREATEROLE`** on the CNPG/k8s deployment | `db-init`, `db-migrate`, seed scripts | No (owner bypass -- from table ownership, not superuser-ness; holds in both environments because db-init/db-migrate created every table and `FORCE` is never used) |
+| Owner (`POSTGRES_USER` -- name is operator-chosen; `monize_user` in `.env.example`, `pryvanta_test` in CI) | Schema owner. Superuser on the compose Postgres image; **non-superuser without `CREATEROLE`** on the CNPG/k8s deployment | `db-init`, `db-migrate`, seed scripts | No (owner bypass -- from table ownership, not superuser-ness; holds in both environments because db-init/db-migrate created every table and `FORCE` is never used) |
 | `monize_app` | LOGIN, non-superuser, non-owner, no `BYPASSRLS`, table DML grants only | The long-running API process (`main`) | **Yes** |
 
 The split is **by process**: startup scripts connect as the owner; the API runtime connects as `monize_app`. This is what makes RLS effective — the runtime role cannot bypass policies. No SQL anywhere hardcodes the owner-role name (grants use `ALTER DEFAULT PRIVILEGES` without `FOR ROLE`, which binds to the current role).

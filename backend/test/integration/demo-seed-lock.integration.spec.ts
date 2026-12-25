@@ -34,10 +34,10 @@ describe("demo seed lifecycle lock (real PostgreSQL)", () => {
   const connection = () =>
     new Client({
       host: process.env.DATABASE_HOST || "localhost",
-      port: parseInt(process.env.DATABASE_PORT || "5432", 10),
-      user: process.env.DATABASE_USER || "monize_user",
-      password: process.env.DATABASE_PASSWORD || "monize_password",
-      database: process.env.DATABASE_NAME || "monize_test",
+      port: parseInt(process.env.DATABASE_PORT || "5433", 10),
+      user: process.env.DATABASE_USER || "pryvanta_test",
+      password: process.env.DATABASE_PASSWORD || "pryvanta_test_password",
+      database: process.env.DATABASE_NAME || "pryvanta_test",
     });
 
   const holders = async (): Promise<number> => {

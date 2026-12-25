@@ -225,11 +225,13 @@ jobs:
         # anonymous Docker Hub pull from a shared runner IP is rate-limited.
         image: mirror.gcr.io/library/postgres:18-alpine@sha256:b6972e1115a4ff8eba5d7f7d19184926d1e16d7d1136ae1e1a7ebf286da0f015
         env:
-          POSTGRES_DB: monize_test
-          POSTGRES_USER: monize_test
-          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: pryvanta_test
+          POSTGRES_USER: pryvanta_test
+          POSTGRES_PASSWORD: pryvanta_test_password
         ports:
-          - 5432:5432
+          # 5433, not the default: the suites accept no other port, so a
+          # development server on 5432 is never a candidate.
+          - 5433:5432
         # The data directory in memory: the database is thrown away with the
         # job, so durability buys nothing here. With fsync off as well (the
         # step below), a local run of the email-receipts pipeline spec went
@@ -247,10 +249,11 @@ jobs:
         working-directory: backend
     env:
       DATABASE_HOST: localhost
-      DATABASE_PORT: 5432
-      DATABASE_NAME: monize_test
-      DATABASE_USER: monize_test
-      DATABASE_PASSWORD: test_password
+      DATABASE_PORT: 5433
+      DATABASE_NAME: pryvanta_test
+      DATABASE_USER: pryvanta_test
+      DATABASE_PASSWORD: pryvanta_test_password
+      DATABASE_APP_USER: pryvanta_test_app
       JWT_SECRET: test-jwt-secret-for-ci-minimum-32-characters-long
       # CLUSTER_MODE is deliberately NOT set job-wide. Setting it here would put
       # every integration spec into multi, which is not the mode this suite is
@@ -273,16 +276,19 @@ jobs:
       - run: npm ci
       # Throwaway database: skip the flushes. All three are reloadable without a
       # restart; the service has no `command:` to pass them as flags.
-      - name: Tune postgres for a throwaway database
+      # The mark is how the suites know this server is disposable; they refuse
+      # one without it (backend/test/helpers/db-target-guard.js).
+      - name: Mark and tune the throwaway postgres
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
         run: |
-          docker exec "$PG_CONTAINER" psql -U monize_test -d monize_test -v ON_ERROR_STOP=1 \
+          docker exec "$PG_CONTAINER" psql -U pryvanta_test -d pryvanta_test -v ON_ERROR_STOP=1 \
+            -c "COMMENT ON DATABASE postgres IS 'pryvanta:disposable-test-server'" \
             -c "ALTER SYSTEM SET fsync = off" \
             -c "ALTER SYSTEM SET synchronous_commit = off" \
             -c "ALTER SYSTEM SET full_page_writes = off" \
             -c "SELECT pg_reload_conf()"
-          docker exec "$PG_CONTAINER" psql -U monize_test -d monize_test -tAc "SHOW fsync" | grep -qx off
+          docker exec "$PG_CONTAINER" psql -U pryvanta_test -d pryvanta_test -tAc "SHOW fsync" | grep -qx off
       - name: Restore the Jest transform cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

@@ -46,7 +46,7 @@ import { ReplicaCensusService } from "@/common/cluster/replica-census.service";
  * of copying the env-var defaults, so a config change lives in one place.
  *
  * **`dropSchema` means suites using this cannot run concurrently.** Every suite
- * drops and rebuilds the schema of the one shared `monize_test` database, so a
+ * drops and rebuilds the schema of the one shared `pryvanta_test` database, so a
  * second worker starting up pulls the tables out from under a running suite --
  * which surfaces as "connection terminated" from an unrelated spec rather than
  * as anything resembling its cause. `test/jest-e2e.json` therefore pins
@@ -56,10 +56,10 @@ import { ReplicaCensusService } from "@/common/cluster/replica-census.service";
 export const INTEGRATION_TYPEORM_OPTIONS: TypeOrmModuleOptions = {
   type: "postgres",
   host: process.env.DATABASE_HOST || "localhost",
-  port: parseInt(process.env.DATABASE_PORT || "5432"),
-  username: process.env.DATABASE_USER || "monize_user",
-  password: process.env.DATABASE_PASSWORD || "monize_password",
-  database: process.env.DATABASE_NAME || "monize_test",
+  port: parseInt(process.env.DATABASE_PORT || "5433"),
+  username: process.env.DATABASE_USER || "pryvanta_test",
+  password: process.env.DATABASE_PASSWORD || "pryvanta_test_password",
+  database: process.env.DATABASE_NAME || "pryvanta_test",
   entities: [__dirname + "/../../src/**/*.entity{.ts,.js}"],
   synchronize: true,
   dropSchema: true,

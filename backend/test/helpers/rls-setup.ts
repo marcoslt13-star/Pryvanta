@@ -32,10 +32,10 @@ const SCHEMA_SQL = path.join(__dirname, "../../../database/schema.sql");
 
 /**
  * Password for the test-only runtime role. Not a secret: the role exists in the
- * throwaway `monize_test` database so specs can `SET LOCAL ROLE` to a non-owner
+ * throwaway `pryvanta_test` database so specs can `SET LOCAL ROLE` to a non-owner
  * and observe policies actually filtering (the owner bypasses RLS).
  */
-export const TEST_APP_ROLE_PASSWORD = "monize_test_app_password";
+export const TEST_APP_ROLE_PASSWORD = "pryvanta_test_app_password";
 
 /** Role name the harness provisions, matching the app's default. */
 export const TEST_APP_ROLE = process.env.DATABASE_APP_USER || DEFAULT_APP_USER;

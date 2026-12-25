@@ -92,9 +92,15 @@ Integration tests start the test database and run only against it:
 scripts/local-env.sh test-integration
 ```
 
-Pass a pattern to narrow the run. Do not use `npm run test:integration` here: it
-creates and targets a database on the development port unless every
-`DATABASE_*` variable is set by hand, and the suites drop the schema.
+The E2E config needs the same server: start and mark it with
+`scripts/local-env.sh test-db`, then set the variables the script sets.
+
+Pass a pattern to narrow the run. A bare `npm run test:integration` is refused
+unless every `DATABASE_*` variable names the test server.
+
+The database-backed suites verify the server before touching it and refuse the
+development one however they are started. The rules are in
+`docs/backend/testing.md`.
 
 ## Starting over
 

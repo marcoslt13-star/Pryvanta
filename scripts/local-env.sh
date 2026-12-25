@@ -143,11 +143,20 @@ test_unit() {
   TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)" TZ=UTC npm run test:unit -- "$@"
 }
 
+# Start the disposable test server and mark it as one. The container name is
+# fixed, so the mark cannot land on the development server.
+test_db() {
+  compose --profile test up -d --wait postgres-test
+  docker exec pryvanta-postgres-test psql -U pryvanta_test -d pryvanta_test -q \
+    -v ON_ERROR_STOP=1 \
+    -c "COMMENT ON DATABASE postgres IS 'pryvanta:disposable-test-server'"
+}
+
 # The connection is pinned here, after nothing is sourced, so a variable in the
 # caller's shell cannot point a schema-dropping suite at another database.
 test_integration() {
   use_node
-  compose --profile test up -d --wait postgres-test
+  test_db
   cd "$ROOT/backend"
   env -u DATABASE_APP_PASSWORD -u RLS_MODE \
     TZ=UTC \
@@ -168,7 +177,8 @@ command="${1:-}"
 [ "$#" -gt 0 ] && shift
 case "$command" in
   setup | install | up | down | migrate | backend | frontend | status) "$command" ;;
+  test-db) test_db ;;
   test-unit) test_unit "$@" ;;
   test-integration) test_integration "$@" ;;
-  *) die "usage: scripts/local-env.sh setup|install|up|down|migrate|backend|frontend|status|test-unit|test-integration [pattern]" ;;
+  *) die "usage: scripts/local-env.sh setup|install|up|down|migrate|backend|frontend|status|test-db|test-unit|test-integration [pattern]" ;;
 esac

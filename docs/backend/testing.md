@@ -6,7 +6,7 @@ Paths beginning with `src/`, `test/` or `scripts/`, and layer configuration file
 
 ## The parallel config cannot see `test/`, and `npm test` serializes the two suites
 
-`test/integration/*` rebuilds the schema of the one shared `monize_test`
+`test/integration/*` rebuilds the schema of the one shared `pryvanta_test`
 database (`synchronize` + `dropSchema`), so two Jest workers running any two of
 those suites race each other -- `pg_type_typname_nsp_index` conflicts, or a
 "connection terminated" reported by whichever spec was innocent. The root Jest
@@ -17,10 +17,31 @@ specs are owned by `test/jest-integration.json`, which finds
 `npm test` runs `test:unit` then `test:integration` (through
 `backend/scripts/test-chain.mjs`) so the default command runs everything without ever
 running the two in parallel. That makes `npm test` require a reachable
-PostgreSQL (`pretest:integration` creates `monize_test` if it is missing);
+PostgreSQL (`pretest:integration` creates the test database if it is missing);
 `npm run test:unit` is the offline path.
 `src/common/jest-config.guard.spec.ts` fails if any of those facts stops being
 true.
+
+**The database-backed suites accept only a test server.** They drop schemas and
+reset role passwords, so `test/helpers/db-target-guard.js` decides where they may
+run, for both the integration and the E2E config:
+
+- `DATABASE_HOST`, `_PORT`, `_NAME`, `_USER`, `_PASSWORD` and `_APP_USER` must
+  all be set: loopback, `pryvanta_test` as role and database,
+  `pryvanta_test_app` as app role, port 5433 locally and in CI, never the development port;
+- the server must carry the mark `pryvanta:disposable-test-server` (the comment
+  on its `postgres` database, written by the CI workflow and by
+  `scripts/local-env.sh test-db`), have been initialised by `pryvanta_test` and
+  hold no database outside `*_test`, `*_test_schema_ref` and `postgres`;
+- every `pg` connection a suite opens is checked again against that destination,
+  so a hardcoded option or a changed variable cannot redirect it.
+
+The mark is not a secret: whoever can run SQL as a superuser on a server can
+write it. It stops mistakes and wrong configuration, not intent.
+
+A server initialised by another role (the `monize_user` of
+`docker-compose.dev.yml` included) is refused. A process a suite spawns is not
+covered by the per-connection check; it inherits the verified environment.
 
 **`npm test` takes no Jest arguments, and says so rather than ignoring them.**
 npm appends `npm test -- <args>` to the *end* of the script, so in a chained
