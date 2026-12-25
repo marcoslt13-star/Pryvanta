@@ -490,7 +490,7 @@
     "docs": {
       "label": "文档",
       "description": "浏览用户指南。",
-      "openOnline": "在 monize.net 上打开"
+      "openOnline": "在 GitHub 上打开"
     },
     "supportBackup": {
       "label": "创建支持备份",
@@ -523,7 +523,7 @@
     },
     "license": {
       "label": "许可证",
-      "description": "Monize 是遵循 GNU AGPL v3 的自由软件。"
+      "description": "Pryvanta 是基于 GNU AGPL v3 的自由软件，源自 kenlasko 开发的 Monize。"
     },
     "securityPolicy": {
       "label": "安全政策",

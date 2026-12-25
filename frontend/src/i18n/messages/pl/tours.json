@@ -730,7 +730,7 @@
           },
           "panelControls": {
             "title": "Sterowanie panelem",
-            "body": "Przechodź po otwartych stronach przyciskami **Wstecz** i **Dalej**, **Przeszukuj** przewodnik, **Przypnij** panel, aby pozostał otwarty na innych stronach, albo otwórz stronę na monize.net. Kliknij **Zamknij** (**X**), aby kontynuować."
+            "body": "Przechodź po otwartych stronach przyciskami **Wstecz** i **Dalej**, **Przeszukuj** przewodnik, **Przypnij** panel, aby pozostał otwarty na innych stronach, albo otwórz stronę na GitHub. Kliknij **Zamknij** (**X**), aby kontynuować."
           },
           "helpMenu": {
             "title": "Menu Pomoc",

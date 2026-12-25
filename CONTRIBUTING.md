@@ -15,7 +15,7 @@ The steps below exist to head off those problems before any code is written.
 
 ## The workflow
 
-1. **Propose first.** Open a [Discussion](https://github.com/kenlasko/monize/discussions) describing the idea before writing code. Explain the problem, the proposed change, and roughly which modules it touches.
+1. **Propose first.** Open a [Discussion](https://github.com/marcoslt13-star/Pryvanta/discussions) describing the idea before writing code. Explain the problem, the proposed change, and roughly which modules it touches.
 2. **Agree on the approach.** The maintainer signs off on scope, boundaries, affected modules, expected size, conventions, and testing strategy.
 3. **Get ownership assigned.** The maintainer designates who builds it and when, so two people don't work the same shared area simultaneously.
 4. **Then implement.** Open a PR scoped *exactly* to what was agreed, and link the approving discussion in the PR description. The maintainer marks the approving discussion or issue with the `approved-to-build` label; `.github/workflows/pr-checklist.yml` fails a PR to `main` whose linked items carry no such label or whose template checklist has an unticked box (PRs by maintainers and direct pushes to `main` pass automatically).

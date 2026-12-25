@@ -61,7 +61,7 @@ const FALLBACK_CURRENCY_SET: ReadonlySet<string> = new Set(
 );
 
 /** Names the deployment to the instance operator; the project asks for nothing more. */
-const USER_AGENT = "Monize (+https://github.com/kenlasko/monize)";
+const USER_AGENT = "Pryvanta (+https://github.com/marcoslt13-star/Pryvanta)";
 
 /**
  * The base URL the adapter calls, from `FX_FRANKFURTER_V2_BASE_URL`: the

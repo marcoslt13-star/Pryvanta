@@ -28,7 +28,7 @@
     "title": "Trợ giúp",
     "back": "Quay lại",
     "forward": "Tiến tới",
-    "openOnline": "Mở trên monize.net",
+    "openOnline": "Mở trên GitHub",
     "pin": "Ghim bảng trợ giúp để bảng luôn mở khi bạn chuyển giữa các trang",
     "unpin": "Bỏ ghim bảng trợ giúp",
     "expand": "Mở rộng bảng trợ giúp",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "Không thể tải trợ giúp",
-      "body": "Hướng dẫn chưa được tải. Hãy thử lại hoặc đọc trang này trên monize.net.",
+      "body": "Hướng dẫn chưa được tải. Hãy thử lại hoặc đọc trang này trên GitHub.",
       "retry": "Thử lại"
     },
     "search": "Tìm kiếm trong hướng dẫn",
@@ -52,7 +52,7 @@
       "prompt": "Trang này có hướng dẫn tham quan."
     },
     "version": "Hướng dẫn cho Pryvanta {version}",
-    "latestOnline": "Hướng dẫn mới nhất có trên monize.net"
+    "latestOnline": "Hướng dẫn mới nhất có trên GitHub"
   },
   "search": {
     "title": "Tìm kiếm trong hướng dẫn",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Ảnh chụp màn hình",
-    "viewScreenshot": "Xem ảnh chụp màn hình trên monize.net",
+    "viewScreenshot": "Xem ảnh chụp màn hình trên GitHub",
     "callout": {
       "note": "Ghi chú",
       "tip": "Mẹo",

@@ -88,8 +88,8 @@ ARG BUILD_DATE
 ARG VERSION
 LABEL org.opencontainers.image.title="Monize Backend" \
       org.opencontainers.image.description="Backend for Monize, a self-hosted personal finance app" \
-      org.opencontainers.image.source="https://github.com/kenlasko/monize" \
-      org.opencontainers.image.url="https://github.com/kenlasko/monize" \
+      org.opencontainers.image.source="https://github.com/marcoslt13-star/Pryvanta" \
+      org.opencontainers.image.url="https://github.com/marcoslt13-star/Pryvanta" \
       org.opencontainers.image.authors="ken.lasko@gmail.com" \
       org.opencontainers.image.vendor="Ken Lasko" \
       org.opencontainers.image.revision="${GIT_SHA}" \

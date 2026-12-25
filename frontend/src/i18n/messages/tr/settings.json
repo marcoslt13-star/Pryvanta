@@ -490,7 +490,7 @@
     "docs": {
       "label": "Belgeler",
       "description": "Kullanım kılavuzuna göz atın.",
-      "openOnline": "monize.net adresinde aç"
+      "openOnline": "GitHub adresinde aç"
     },
     "supportBackup": {
       "label": "Destek yedeği oluştur",
@@ -523,7 +523,7 @@
     },
     "license": {
       "label": "Lisans",
-      "description": "Monize, GNU AGPL v3 kapsamında özgür yazılımdır."
+      "description": "Pryvanta, GNU AGPL v3 kapsamında özgür bir yazılımdır ve kenlasko tarafından geliştirilen Monize tabanlıdır."
     },
     "securityPolicy": {
       "label": "Güvenlik politikası",

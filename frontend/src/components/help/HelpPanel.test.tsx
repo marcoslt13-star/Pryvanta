@@ -48,7 +48,7 @@ function pageOf(slug: string, extra: Partial<HelpPage> = {}): HelpPage {
       { depth: 2, id: 'alerts', heading: 'Alerts' },
       { depth: 2, id: 'rollover', heading: 'Rollover' },
     ],
-    onlineUrl: `https://www.monize.net/docs/${slug}`,
+    onlineUrl: `https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/${slug}.md`,
     images: {},
     ...extra,
   };
@@ -101,9 +101,9 @@ describe('HelpPanel: content', () => {
     expect(alert).toHaveTextContent('Help could not be loaded');
     expect(screen.queryByText('Body of budgets.')).not.toBeInTheDocument();
     // The way out is still the website.
-    expect(within(alert).getByRole('link', { name: 'Open on monize.net' })).toHaveAttribute(
+    expect(within(alert).getByRole('link', { name: 'Open on GitHub' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/budgets',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md',
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
@@ -117,9 +117,9 @@ describe('HelpPanel: content', () => {
     useHelpStore.setState(useHelpStore.getInitialState(), true);
     store().openAt({ page: 'budgets', section: 'alerts' });
     await renderPanel();
-    expect(screen.getByRole('link', { name: 'Open on monize.net' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Open on GitHub' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/budgets#alerts',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md#alerts',
     );
   });
 
@@ -137,7 +137,7 @@ describe('HelpPanel: footer and the mapped tour', () => {
   it('shows the manifest version and the monize.net pointer', async () => {
     await renderPanel();
     expect(
-      await screen.findByText('Guide for Pryvanta 1.21.0 · The latest guide is on monize.net'),
+      await screen.findByText('Guide for Pryvanta 1.21.0 · The latest guide is on GitHub'),
     ).toBeInTheDocument();
   });
 

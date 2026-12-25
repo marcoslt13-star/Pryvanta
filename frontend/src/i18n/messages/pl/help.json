@@ -28,7 +28,7 @@
     "title": "Pomoc",
     "back": "Wstecz",
     "forward": "Dalej",
-    "openOnline": "Otwórz na monize.net",
+    "openOnline": "Otwórz na GitHub",
     "pin": "Przypnij panel pomocy, aby pozostał otwarty podczas przechodzenia między stronami",
     "unpin": "Odepnij panel pomocy",
     "expand": "Powiększ panel pomocy",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "Nie udało się wczytać pomocy",
-      "body": "Przewodnik nie został wczytany. Spróbuj ponownie lub przeczytaj tę stronę na monize.net.",
+      "body": "Przewodnik nie został wczytany. Spróbuj ponownie lub przeczytaj tę stronę na GitHub.",
       "retry": "Spróbuj ponownie"
     },
     "search": "Przeszukaj przewodnik",
@@ -52,7 +52,7 @@
       "prompt": "Ta strona ma wycieczkę z przewodnikiem."
     },
     "version": "Przewodnik dla Pryvanta {version}",
-    "latestOnline": "Najnowszy przewodnik jest na monize.net"
+    "latestOnline": "Najnowszy przewodnik jest na GitHub"
   },
   "search": {
     "title": "Przeszukaj przewodnik",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Zrzut ekranu",
-    "viewScreenshot": "Zobacz zrzut ekranu na monize.net",
+    "viewScreenshot": "Zobacz zrzut ekranu na GitHub",
     "callout": {
       "note": "Uwaga",
       "tip": "Wskazówka",

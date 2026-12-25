@@ -25,10 +25,10 @@ describe("psuContextOf", () => {
 
   it("names the product when the browser sent no user agent", () => {
     expect(psuContextOf(request("203.0.113.4"), undefined)?.userAgent).toBe(
-      "Monize",
+      "Pryvanta",
     );
     expect(psuContextOf(request("203.0.113.4"), "   ")?.userAgent).toBe(
-      "Monize",
+      "Pryvanta",
     );
   });
 

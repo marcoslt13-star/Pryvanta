@@ -1,5 +1,6 @@
 /** The public documentation site; the backend's counterpart of the frontend's `DOCS_BASE_URL`. */
-export const HELP_ONLINE_BASE_URL = "https://www.monize.net/docs";
+export const HELP_ONLINE_BASE_URL =
+  "https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs";
 
 /** The landing page's slug (`website/docs/index.md`); it is not listed in `nav.json`. */
 export const HELP_INDEX_SLUG = "index";

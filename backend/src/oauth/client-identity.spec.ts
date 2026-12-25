@@ -1,7 +1,7 @@
 import {
   CLIENT_NAME_MAX,
   boundCodePoints,
-  claimsToBeMonize,
+  claimsToBeThisApp,
   clientNameProblem,
   displayClientName,
   isLoopbackRedirect,
@@ -73,9 +73,11 @@ describe("client identity rules (GHSA-vmgq-326p-fprx)", () => {
       "m o n i z e",
       "MONIZE-sync",
       "Ｍｏｎｉｚｅ",
-    ])("refuses a name presenting itself as Monize: %s", (name) => {
-      expect(claimsToBeMonize(name)).toBe(true);
-      expect(clientNameProblem(name)).toMatch(/Monize/);
+      "Pryvanta",
+      "PRY VANTA Support",
+    ])("refuses a name presenting itself as this application: %s", (name) => {
+      expect(claimsToBeThisApp(name)).toBe(true);
+      expect(clientNameProblem(name)).toMatch(/Pryvanta/);
     });
   });
 

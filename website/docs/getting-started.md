@@ -24,7 +24,7 @@ Before installing Pryvanta, ensure you have:
 1. Clone the repository (or download `docker-compose.prod.yml` and `.env.example` from it):
 
 ```bash
-git clone https://github.com/kenlasko/monize.git
+git clone https://github.com/marcoslt13-star/Pryvanta.git
 cd monize
 ```
 
@@ -140,14 +140,14 @@ Helm charts are provided in the `helm/` directory for Kubernetes deployments. Re
 
 ### On Windows (Installer)
 
-Download `Monize-Setup-<version>.exe` from the [latest release](https://github.com/kenlasko/monize/releases/latest) and run it. Everything Pryvanta needs is inside, including its database, and it installs for your Windows account without administrator rights. It runs on that PC only. [Pryvanta for Windows](windows.md) covers installing, updates, backups and the features a single-PC installation cannot offer.
+Download `Pryvanta-Setup-<version>.exe` from the [latest release](https://github.com/marcoslt13-star/Pryvanta/releases/latest) and run it. Everything Pryvanta needs is inside, including its database, and it installs for your Windows account without administrator rights. It runs on that PC only. [Pryvanta for Windows](windows.md) covers installing, updates, backups and the features a single-PC installation cannot offer.
 
 ---
 
 ## Updating Docker Images
 
 Pryvanta publishes prebuilt images to the GitHub Container Registry
-(`ghcr.io/kenlasko/monize-backend` and `ghcr.io/kenlasko/monize-frontend`). To
+(`ghcr.io/marcoslt13-star/pryvanta-backend` and `ghcr.io/marcoslt13-star/pryvanta-frontend`). To
 update, pull the new images and recreate the containers:
 
 ```bash
@@ -308,7 +308,7 @@ The panel's header has these controls:
 | Control | What it does |
 |---------|--------------|
 | **Back** and **Forward** | Step through the guide pages you have opened in the panel, like a browser |
-| **Open on monize.net** | Opens the same page and section on the website, in a new tab |
+| **Open on GitHub** | Opens the same page and section on the website, in a new tab |
 | **Pin** | Keeps the panel open while you move to other pages of Pryvanta, so you can follow a guide while you work. An unpinned panel closes when you go to another page |
 | **Search** | Opens the search dialog described below |
 | **Expand** | Fills the window for easier reading; the same button shrinks it back |
@@ -342,7 +342,7 @@ Type a bare **?** anywhere you are not already typing into a field to search onl
 A few things to know:
 
 - **The guide comes with your Pryvanta.** The panel shows the guide for the version you are running, screenshots included, so it works without an internet connection. Each screenshot matches the light or dark theme Pryvanta is in, and switches when you change the theme. Under each one, **View screenshot on monize.net** opens the same picture on this website.
-- **Ctrl-click, Cmd-click or middle-click the ? icon** to open the page on monize.net in a new tab instead of in the panel. If the guide cannot be loaded, the icon does that for a plain click too.
+- **Ctrl-click, Cmd-click or middle-click the ? icon** to open the page on GitHub in a new tab instead of in the panel. If the guide cannot be loaded, the icon does that for a plain click too.
 - **The guide is in English**, whatever language Pryvanta is set to. In another language the panel says so at the top; the buttons and labels around it are translated.
 - **Settings > Help & Support** has a **Documentation** entry that opens the panel at the start of the guide.
 

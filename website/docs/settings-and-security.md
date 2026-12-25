@@ -961,7 +961,7 @@ Options before generating:
 | Item | Description |
 |------|-------------|
 | **Version** and **API version** | The web app's and the backend's versions. Click the version to read its release notes. If the two differ, Pryvanta warns you -- it usually means an upgrade only partly rolled out and the lagging service needs a restart or redeploy. |
-| **Updates** | Whether a newer release exists, with a link to it. Controlled by `UPDATE_CHECK_ENABLED` on the server. |
+| **Updates** | Whether a newer release exists, with a link to it. Pryvanta has no release source yet, so no check is made. |
 | **What's new** | This version's release notes, read without leaving the app |
 | **All releases** | Every release and its notes on GitHub |
 | **Licence** | Pryvanta is free software under the GNU AGPL v3 |

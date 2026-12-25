@@ -228,7 +228,7 @@ describe('investment transaction form: exercise and assignment', () => {
     await renderNew();
     await startExercise('TSTK271217C', 'EXERCISE');
     const link = within(screen.getByTestId('exercise-summary')).getByRole('link', { name: 'Learn more' });
-    expect(link).toHaveAttribute('href', 'https://www.monize.net/docs/investments#expiry-exercise-and-assignment');
+    expect(link).toHaveAttribute('href', 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/investments.md#expiry-exercise-and-assignment');
   });
 
   it('summarizes an assignment of a written put as a purchase, the premium coming off the basis', async () => {

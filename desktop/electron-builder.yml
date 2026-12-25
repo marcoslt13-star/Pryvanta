@@ -5,7 +5,7 @@
 # Also the AppUserModelID the shell sets at run time: src/shell/app-id.ts holds
 # the same string and src/shell/app-id.spec.ts fails when the two differ.
 appId: com.monize.desktop
-productName: Monize
+productName: Pryvanta
 copyright: Copyright (C) Monize contributors. Licensed under AGPL-3.0-only.
 
 # electron-builder writes the description into the installer's (and the
@@ -15,7 +15,7 @@ copyright: Copyright (C) Monize contributors. Licensed under AGPL-3.0-only.
 # the shortcuts and in "Installed apps"; build/installer.nsh redefines it there.
 # src/packaging.spec.ts holds this value.
 extraMetadata:
-  description: Monize Setup
+  description: Pryvanta Setup
 
 directories:
   output: release
@@ -72,11 +72,15 @@ forceCodeSigning: false
 compression: normal
 
 protocols:
-  - name: Monize
+  - name: Pryvanta
     schemes:
       - monize
 
 win:
+  # The file names keep the old one: Monize.exe, and with it the install folder
+  # (electron-builder takes both from here), so an existing installation is
+  # updated in place and finds its data.
+  executableName: Monize
   target:
     - target: nsis
       arch:
@@ -94,9 +98,9 @@ nsis:
   packElevateHelper: false
   allowToChangeInstallationDirectory: true
   include: build/installer.nsh
-  artifactName: Monize-Setup-${version}.${ext}
-  uninstallDisplayName: Monize
-  shortcutName: Monize
+  artifactName: Pryvanta-Setup-${version}.${ext}
+  uninstallDisplayName: Pryvanta
+  shortcutName: Pryvanta
   createDesktopShortcut: true
   createStartMenuShortcut: true
   runAfterFinish: true
@@ -113,5 +117,5 @@ nsis:
 # release job (task C2).
 publish:
   provider: github
-  owner: kenlasko
-  repo: monize
+  owner: marcoslt13-star
+  repo: Pryvanta

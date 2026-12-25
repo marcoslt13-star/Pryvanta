@@ -19,7 +19,7 @@ export function prefetchHelp(): void {
     .then(
       (manifest) => useHelpStore.getState().setGuideAvailable(manifest.available),
       () => {
-        // Unknown stays unknown: the control keeps its link to monize.net.
+        // Unknown stays unknown: the control keeps its link to GitHub.
       },
     );
 }
@@ -44,13 +44,13 @@ function isPlainLeftClick(event: MouseEvent<HTMLAnchorElement>): boolean {
 
 /**
  * The click handler of a help control that is an anchor to the same page on
- * monize.net (`docsUrl(link)`, `target="_blank"`).
+ * GitHub (`docsUrl(link)`, `target="_blank"`).
  *
  * The choice is made synchronously, inside the click, because a popup blocker
  * only lets a new tab open while the click's user activation is alive and an
  * `await` ends it. When the guide is known to be bundled, the click is taken
  * over and the panel opens at once (the panel loads the page itself and offers
- * "Open on monize.net" if that fails). In every other case -- the manifest has
+ * "Open on GitHub" if that fails). In every other case -- the manifest has
  * not arrived, said the guide is not bundled, or could not be read -- the event
  * is left alone and the browser follows the anchor natively, which no blocker
  * stops. A modified click (new tab, copy link, middle button) is always the

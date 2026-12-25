@@ -186,7 +186,7 @@ describe('PayrollDeductionsPage', () => {
     expect(screen.getByText('No deduction rules yet')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/taxes#creating-deduction-rules',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/taxes.md#creating-deduction-rules',
     );
     expect(screen.queryByRole('button', { name: /year-to-date/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Create Your First Rule' }));

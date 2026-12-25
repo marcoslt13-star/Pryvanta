@@ -10,6 +10,12 @@ import { withSystemContext } from "@/common/db/with-context";
 import { INTEGRATION_TYPEORM_OPTIONS } from "../helpers/integration-setup";
 import { applyRlsPolicies } from "../helpers/rls-setup";
 
+// The check itself, as it behaves once a release source exists; the shipped
+// value, null, is covered by src/updates/update-source.spec.ts.
+jest.mock("@/updates/update-source", () => ({
+  UPDATE_SOURCE_URL: "https://updates.example.test/releases/latest",
+}));
+
 /**
  * "GitHub is called once per twelve hours per deployment" is a property of the
  * conditional upsert, so it is tested against one.

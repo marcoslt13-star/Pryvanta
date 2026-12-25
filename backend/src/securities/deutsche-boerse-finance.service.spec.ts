@@ -125,7 +125,7 @@ class FakeSocket implements WebSocketLike {
         () =>
           this.emit("message", {
             data: JSON.stringify({
-              requestId: "monize-auth",
+              requestId: "pryvanta-auth",
               dataAuthentication: { validUntil: "2026-01-01T00:00:00Z" },
             }),
           }),
@@ -138,7 +138,7 @@ class FakeSocket implements WebSocketLike {
         for (const frame of this.frames) {
           this.emit("message", {
             data: JSON.stringify({
-              requestId: "monize-ts",
+              requestId: "pryvanta-ts",
               dataTimeseries: frame,
             }),
           });

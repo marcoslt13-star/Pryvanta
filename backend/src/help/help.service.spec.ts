@@ -190,7 +190,8 @@ describe("HelpService", () => {
         group: "Getting started",
         markdown: FIRST_PAGE,
         toc: expect.any(Array),
-        onlineUrl: "https://www.monize.net/docs/first-page",
+        onlineUrl:
+          "https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/first-page.md",
         images: expect.any(Object),
       });
     });
@@ -210,7 +211,8 @@ describe("HelpService", () => {
         slug: "index",
         title: "Landing",
         group: "",
-        onlineUrl: "https://www.monize.net/docs/",
+        onlineUrl:
+          "https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md",
       });
       expect(page?.toc).toEqual([{ depth: 2, id: "intro", heading: "Intro" }]);
     });
@@ -522,7 +524,7 @@ describe("HelpService", () => {
       }));
     }
 
-    it("answers each matched section's own text with its monize.net link", () => {
+    it("answers each matched section's own text with its online guide link", () => {
       writeBundle();
 
       expect(service.getLlmHelp("alpha")).toEqual({
@@ -533,7 +535,7 @@ describe("HelpService", () => {
           {
             pageTitle: "First Page",
             heading: "Alpha",
-            url: "https://www.monize.net/docs/first-page#alpha",
+            url: "https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/first-page.md#alpha",
             text: "A.",
           },
         ],
@@ -549,9 +551,9 @@ describe("HelpService", () => {
 
       expect(urls).toEqual(
         expect.arrayContaining([
-          "https://www.monize.net/docs/",
-          "https://www.monize.net/docs/first-page",
-          "https://www.monize.net/docs/second-page",
+          "https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md",
+          "https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/first-page.md",
+          "https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/second-page.md",
         ]),
       );
     });
@@ -607,7 +609,9 @@ describe("HelpService", () => {
 
       expect(
         service.getLlmHelp("ledger", { limit: 1 }).sections.map((s) => s.url),
-      ).toEqual(["https://www.monize.net/docs/first-page#ledger-steps"]);
+      ).toEqual([
+        "https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/first-page.md#ledger-steps",
+      ]);
     });
 
     it("sends a question in another script back for an English search", () => {

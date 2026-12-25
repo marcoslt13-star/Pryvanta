@@ -1,5 +1,8 @@
 /** The project's GitHub repository, used for help links and issue references. */
-export const GITHUB_REPO_URL = 'https://github.com/kenlasko/monize';
+export const GITHUB_REPO_URL = 'https://github.com/marcoslt13-star/Pryvanta';
+
+/** Monize, the project this one is forked from: release notes cite its issue numbers. */
+export const UPSTREAM_REPO_URL = 'https://github.com/kenlasko/monize';
 
 /**
  * Canonical URL for an issue or pull-request number. GitHub redirects
@@ -7,5 +10,5 @@ export const GITHUB_REPO_URL = 'https://github.com/kenlasko/monize';
  * covers both -- release notes reference them interchangeably.
  */
 export function githubIssueUrl(number: number | string): string {
-  return `${GITHUB_REPO_URL}/issues/${number}`;
+  return `${UPSTREAM_REPO_URL}/issues/${number}`;
 }

@@ -490,7 +490,7 @@
     "docs": {
       "label": "ドキュメント",
       "description": "ユーザーガイドを参照できます。",
-      "openOnline": "monize.net で開く"
+      "openOnline": "GitHub で開く"
     },
     "supportBackup": {
       "label": "サポート用バックアップを作成",
@@ -523,7 +523,7 @@
     },
     "license": {
       "label": "ライセンス",
-      "description": "MonizeはGNU AGPL v3のもとで公開されている自由ソフトウェアです。"
+      "description": "Pryvanta は GNU AGPL v3 の下で提供されるフリーソフトウェアで、kenlasko による Monize をベースにしています。"
     },
     "securityPolicy": {
       "label": "セキュリティポリシー",

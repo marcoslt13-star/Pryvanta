@@ -67,7 +67,7 @@ services:
       retries: 5
 
   backend:
-    image: ghcr.io/kenlasko/monize-backend:latest
+    image: ghcr.io/marcoslt13-star/pryvanta-backend:latest
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -173,7 +173,7 @@ services:
       start_period: 40s
 
   frontend:
-    image: ghcr.io/kenlasko/monize-frontend:latest
+    image: ghcr.io/marcoslt13-star/pryvanta-frontend:latest
     restart: unless-stopped
     read_only: true
     tmpfs:

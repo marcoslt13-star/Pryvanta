@@ -7,7 +7,7 @@ import { APP_NAME, TEXT } from "./strings";
  * `recovery-export.ts` beside `electron-main.ts`.
  */
 
-export const RECOVERY_EXPORT_FILE_NAME = "Monize recovery key.txt";
+export const RECOVERY_EXPORT_FILE_NAME = "Pryvanta recovery key.txt";
 
 /** What the file says, around the key. The key is on a line of its own. */
 export function recoveryKeyFileText(input: {

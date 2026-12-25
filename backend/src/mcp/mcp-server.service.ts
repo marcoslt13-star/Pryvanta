@@ -100,7 +100,7 @@ export class McpServerService {
     // day per request.
     const today = todayYMD();
     const server = new McpServer(
-      { name: "monize", version: backendPkg.version },
+      { name: "pryvanta", version: backendPkg.version },
       {
         instructions: [
           "Pryvanta is a personal finance management service: accounts, transactions, investments, budgets and reports for one user.",

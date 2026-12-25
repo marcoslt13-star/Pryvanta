@@ -28,7 +28,7 @@
     "title": "Aide",
     "back": "Retour",
     "forward": "Avancer",
-    "openOnline": "Ouvrir sur monize.net",
+    "openOnline": "Ouvrir sur GitHub",
     "pin": "Épinglez le panneau d'aide pour qu'il reste ouvert quand vous changez de page",
     "unpin": "Désépingler le panneau d'aide",
     "expand": "Agrandir le panneau d'aide",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "Impossible de charger l'aide",
-      "body": "Le guide ne s'est pas chargé. Réessayez ou lisez cette page sur monize.net.",
+      "body": "Le guide ne s'est pas chargé. Réessayez ou lisez cette page sur GitHub.",
       "retry": "Réessayer"
     },
     "search": "Rechercher dans le guide",
@@ -52,7 +52,7 @@
       "prompt": "Cette page propose une visite guidée."
     },
     "version": "Guide de Pryvanta {version}",
-    "latestOnline": "Le guide le plus récent se trouve sur monize.net"
+    "latestOnline": "Le guide le plus récent se trouve sur GitHub"
   },
   "search": {
     "title": "Rechercher dans le guide",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Capture d'écran",
-    "viewScreenshot": "Voir la capture d'écran sur monize.net",
+    "viewScreenshot": "Voir la capture d'écran sur GitHub",
     "callout": {
       "note": "Remarque",
       "tip": "Astuce",

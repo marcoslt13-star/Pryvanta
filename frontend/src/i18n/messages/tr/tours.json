@@ -730,7 +730,7 @@
           },
           "panelControls": {
             "title": "Panel kontrolleri",
-            "body": "Açtığınız sayfalar arasında **Geri** ve **İleri** ile gezinin, kılavuzda **Ara** işlevini kullanın, panelin diğer sayfalarda da açık kalması için **Sabitle** düğmesini kullanın ya da sayfayı monize.net'te açın. Devam etmek için **Kapat** düğmesine (**X**) tıklayın."
+            "body": "Açtığınız sayfalar arasında **Geri** ve **İleri** ile gezinin, kılavuzda **Ara** işlevini kullanın, panelin diğer sayfalarda da açık kalması için **Sabitle** düğmesini kullanın ya da sayfayı GitHub'te açın. Devam etmek için **Kapat** düğmesine (**X**) tıklayın."
           },
           "helpMenu": {
             "title": "Yardım menüsü",

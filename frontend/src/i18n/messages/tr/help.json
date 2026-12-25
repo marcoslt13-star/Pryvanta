@@ -28,7 +28,7 @@
     "title": "Yardım",
     "back": "Geri",
     "forward": "İleri",
-    "openOnline": "monize.net adresinde aç",
+    "openOnline": "GitHub adresinde aç",
     "pin": "Sayfalar arasında geçiş yaparken açık kalması için yardım panelini sabitleyin",
     "unpin": "Yardım panelinin sabitlemesini kaldır",
     "expand": "Yardım panelini genişlet",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "Yardım yüklenemedi",
-      "body": "Kılavuz yüklenmedi. Yeniden deneyin veya bu sayfayı monize.net adresinde okuyun.",
+      "body": "Kılavuz yüklenmedi. Yeniden deneyin veya bu sayfayı GitHub adresinde okuyun.",
       "retry": "Yeniden dene"
     },
     "search": "Kılavuzda ara",
@@ -52,7 +52,7 @@
       "prompt": "Bu sayfada rehberli bir tur var."
     },
     "version": "Pryvanta {version} kılavuzu",
-    "latestOnline": "En güncel kılavuz monize.net adresinde"
+    "latestOnline": "En güncel kılavuz GitHub adresinde"
   },
   "search": {
     "title": "Kılavuzda ara",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Ekran görüntüsü",
-    "viewScreenshot": "Ekran görüntüsünü monize.net adresinde görüntüle",
+    "viewScreenshot": "Ekran görüntüsünü GitHub adresinde görüntüle",
     "callout": {
       "note": "Not",
       "tip": "İpucu",

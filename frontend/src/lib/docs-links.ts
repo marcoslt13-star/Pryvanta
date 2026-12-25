@@ -1,5 +1,5 @@
 /**
- * Every place the app links into the user documentation at monize.net/docs.
+ * Every place the app links into the user documentation on GitHub.
  *
  * The documentation is `website/docs/<page>.md` in this repository, and a
  * section's anchor is its heading's GitHub-style slug. A help link names a
@@ -8,7 +8,11 @@
  * the docs without updating its entry fails a test instead of leaving a help
  * link that lands at the top of the wrong page.
  */
-export const DOCS_BASE_URL = 'https://www.monize.net/docs';
+export const DOCS_BASE_URL = 
+  'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs';
+
+/** The site older release notes link to; recognised so they still open in the panel. */
+const LEGACY_DOCS_BASE = new URL('https://www.monize.net/docs');
 
 interface DocsTarget {
   /** File name of the page in `website/docs/`, without `.md`; `''` is the landing page. */
@@ -136,7 +140,7 @@ export type DocsLink = keyof typeof DOCS_LINKS;
 /** The URL of a documentation destination. */
 export function docsUrl(link: DocsLink): string {
   const target: DocsTarget = DOCS_LINKS[link];
-  return `${DOCS_BASE_URL}/${target.page}${target.section ? `#${target.section}` : ''}`;
+  return `${DOCS_BASE_URL}/${target.page || 'index'}.md${target.section ? `#${target.section}` : ''}`;
 }
 
 /** A destination inside the bundled guide the backend serves (`GET /help`). */
@@ -162,7 +166,7 @@ export function helpTarget(link: DocsLink): HelpTarget {
 const DOCS_BASE = new URL(DOCS_BASE_URL);
 
 /**
- * Recognise a link into the user documentation at monize.net -- the shape
+ * Recognise a link into the user documentation -- the shape
  * release notes and the assistant's answers already write (`docsUrl(...)`,
  * or a link the model composed in the same shape) -- and resolve it to a
  * target the help panel can open. `ReleaseNotesMarkdown` and
@@ -183,10 +187,13 @@ export function isGuideUrl(href: string | undefined | null): HelpTarget | null {
   } catch {
     return null;
   }
-  if (url.origin !== DOCS_BASE.origin) return null;
-  const base = DOCS_BASE.pathname;
-  if (url.pathname !== base && !url.pathname.startsWith(`${base}/`)) return null;
-  const page = url.pathname === base ? '' : url.pathname.slice(base.length + 1);
+  const docsBase = [DOCS_BASE, LEGACY_DOCS_BASE].find(
+    ({ origin, pathname }) =>
+      url.origin === origin && (url.pathname === pathname || url.pathname.startsWith(`${pathname}/`)),
+  );
+  if (!docsBase) return null;
+  const path = url.pathname.slice(docsBase.pathname.length + 1);
+  const page = docsBase === DOCS_BASE ? path.replace(/\.md$/, '') : path;
   let section: string | undefined;
   if (url.hash) {
     try {

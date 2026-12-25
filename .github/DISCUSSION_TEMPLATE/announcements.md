@@ -9,11 +9,11 @@ This is the place to connect with other community members, share ideas, and get 
 
 ### New to Monize?
 
-The **[Monize Wiki](https://github.com/kenlasko/monize/wiki)** is the best place to start. It contains installation guides, configuration details, and feature documentation.
+The **[user guide](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md)** is the best place to start. It contains installation guides, configuration details, and feature documentation.
 
 ### Reporting Bugs or Requesting Features?
 
-Please use the **[Issues section](https://github.com/kenlasko/monize/issues)** for:
+Please use the **[Issues section](https://github.com/marcoslt13-star/Pryvanta/issues)** for:
 - Bug reports
 - Feature requests
 - Technical problems

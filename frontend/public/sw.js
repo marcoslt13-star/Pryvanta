@@ -787,7 +787,7 @@ function buildOfflineHtml(strings) {
     '</style>' +
     '</head>' +
     '<body>' +
-    '<img src="/icons/monize-logo-transparent.svg" alt="">' +
+    '<img src="/icons/pryvanta-logo-transparent.svg" alt="">' +
     '<h1>' + escapeHtml(strings.title) + '</h1>' +
     '<p>' + escapeHtml(strings.message) + '</p>' +
     '<a href="/">' + escapeHtml(strings.retry) + '</a>' +

@@ -16,13 +16,15 @@ import {
   UpdatePolicyDeps,
   UpdaterPort,
 } from "./shell/update-policy";
+import { UPDATE_FEED_ENABLED } from "./shell/update-feed";
 import { followsPrereleases } from "./shell/version-policy";
 
 /**
  * electron-updater wired to `shell/update-policy.ts`, which makes every
  * decision. The feed is the GitHub provider that electron-builder writes into
  * `resources/app-update.yml` from the `publish` block of `electron-builder.yml`
- * (owner `kenlasko`, repo `monize`); nothing here names a URL.
+ * (owner `marcoslt13-star`, repo `Pryvanta`); nothing here names a URL, and
+ * `shell/update-feed.ts` keeps the feed unread for now.
  *
  * Off in development unless `dev-app-update.yml` sits beside `package.json`:
  * its presence is the opt-in, and electron-updater reads the feed from it
@@ -64,7 +66,10 @@ export function createUpdater(options: UpdaterOptions): UpdatePolicy {
   const { logger } = options;
   const forced =
     !app.isPackaged && existsSync(join(app.getAppPath(), DEV_UPDATE_CONFIG));
-  const updater = app.isPackaged || forced ? configure(logger, forced) : null;
+  const updater =
+    UPDATE_FEED_ENABLED && (app.isPackaged || forced)
+      ? configure(logger, forced)
+      : null;
   // Held so a click on it still reaches us after a garbage collection.
   let notification: Notification | null = null;
 
@@ -104,7 +109,7 @@ export function createUpdater(options: UpdaterOptions): UpdatePolicy {
   }
   logger.info(
     updater === null
-      ? `Updates: off (development run without ${DEV_UPDATE_CONFIG}).`
+      ? "Updates: off (no release feed, or a development run without one)."
       : `Updates: on, from ${forced ? DEV_UPDATE_CONFIG : "app-update.yml"}; prereleases ${autoUpdater.allowPrerelease ? "followed" : "never offered"}.`,
   );
   return policy;

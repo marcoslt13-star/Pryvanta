@@ -31,9 +31,9 @@ function sourceFiles(dir: string): string[] {
 
 describe('docsUrl', () => {
   it('links the landing page and a section on a page', () => {
-    expect(docsUrl('home')).toBe('https://www.monize.net/docs/');
-    expect(docsUrl('dashboard')).toBe('https://www.monize.net/docs/dashboard');
-    expect(docsUrl('institutions')).toBe('https://www.monize.net/docs/accounts#financial-institutions');
+    expect(docsUrl('home')).toBe('https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md');
+    expect(docsUrl('dashboard')).toBe('https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/dashboard.md');
+    expect(docsUrl('institutions')).toBe('https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/accounts.md#financial-institutions');
   });
 });
 
@@ -76,19 +76,19 @@ describe('every documentation link resolves to a page the help manifest lists', 
 
 describe('isGuideUrl', () => {
   it('resolves a page with a section', () => {
-    expect(isGuideUrl('https://www.monize.net/docs/budgets#rollover-rules')).toEqual({
+    expect(isGuideUrl('https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md#rollover-rules')).toEqual({
       page: 'budgets',
       section: 'rollover-rules',
     });
   });
 
   it('resolves a page with no section', () => {
-    expect(isGuideUrl('https://www.monize.net/docs/budgets')).toEqual({ page: 'budgets' });
+    expect(isGuideUrl('https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md')).toEqual({ page: 'budgets' });
   });
 
   it('resolves the landing page', () => {
     expect(isGuideUrl('https://www.monize.net/docs')).toEqual({ page: 'index' });
-    expect(isGuideUrl('https://www.monize.net/docs/')).toEqual({ page: 'index' });
+    expect(isGuideUrl('https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md')).toEqual({ page: 'index' });
   });
 
   it('falls through on an unrelated URL', () => {
@@ -112,7 +112,7 @@ describe('isGuideUrl', () => {
   });
 
   it('lands on the page, not a section, for a malformed %-escape in the fragment', () => {
-    expect(isGuideUrl('https://www.monize.net/docs/budgets#50%')).toEqual({
+    expect(isGuideUrl('https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md#50%')).toEqual({
       page: 'budgets',
     });
   });

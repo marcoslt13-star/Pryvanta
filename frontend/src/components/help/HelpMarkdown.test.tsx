@@ -8,7 +8,7 @@ import type { HelpImage, HelpTocEntry } from '@/lib/help';
 import { githubSlug } from '@/lib/markdown/remark-help';
 
 const DOCS_DIR = join(process.cwd(), '..', 'website', 'docs');
-const ONLINE = 'https://www.monize.net/docs/budgets';
+const ONLINE = 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md';
 
 interface RenderOptions {
   toc?: HelpTocEntry[];
@@ -105,7 +105,7 @@ describe('HelpMarkdown: links', () => {
   it('follows name.md#anchor inside the panel on a plain click', () => {
     const { onNavigate } = renderMarkdown('See [Reports](reports.md#budget-reports).');
     const link = screen.getByRole('link', { name: 'Reports' });
-    expect(link).toHaveAttribute('href', 'https://www.monize.net/docs/reports#budget-reports');
+    expect(link).toHaveAttribute('href', 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/reports.md#budget-reports');
     expect(link).not.toHaveAttribute('target');
     fireEvent.click(link);
     expect(onNavigate).toHaveBeenCalledWith({ page: 'reports', section: 'budget-reports' });
@@ -116,7 +116,7 @@ describe('HelpMarkdown: links', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Tags' }));
     expect(onNavigate).toHaveBeenLastCalledWith({ page: 'tags' });
     const home = screen.getByRole('link', { name: 'Home' });
-    expect(home).toHaveAttribute('href', 'https://www.monize.net/docs/');
+    expect(home).toHaveAttribute('href', 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md');
     fireEvent.click(home);
     expect(onNavigate).toHaveBeenLastCalledWith({ page: 'index' });
   });
@@ -187,7 +187,7 @@ describe('HelpMarkdown: images', () => {
     // reader, which has just read it as the picture's name.
     expect(img.nextElementSibling).toHaveTextContent('The budget dashboard');
     expect(img.nextElementSibling).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.queryByRole('link', { name: /View screenshot on monize.net/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /View screenshot on GitHub/ })).toBeNull();
   });
 
   it('shows the light twin in the light theme, with its own size', () => {
@@ -241,7 +241,7 @@ describe('HelpMarkdown: images', () => {
     const { container } = renderMarkdown(md, { toc, images: {} });
     expect(container.querySelector('img')).toBeNull();
     expect(container).toHaveTextContent('The budget dashboard');
-    const link = screen.getByRole('link', { name: /View screenshot on monize.net/ });
+    const link = screen.getByRole('link', { name: /View screenshot on GitHub/ });
     expect(link).toHaveAttribute('href', `${ONLINE}#dashboard`);
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -252,7 +252,7 @@ describe('HelpMarkdown: images', () => {
     act(() => fireEvent.error(screen.getByRole('img', { name: 'The budget dashboard' })));
     expect(container.querySelector('img')).toBeNull();
     expect(container).toHaveTextContent('The budget dashboard');
-    expect(screen.getByRole('link', { name: /View screenshot on monize.net/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /View screenshot on GitHub/ })).toHaveAttribute(
       'href',
       `${ONLINE}#dashboard`,
     );

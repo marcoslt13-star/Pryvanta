@@ -1,6 +1,6 @@
 # Pryvanta for Windows
 
-Pryvanta for Windows is the whole of Pryvanta in one installer: the web application, its server and its PostgreSQL database run on your own PC, with a Start Menu entry, a tray icon, automatic updates and an uninstaller. Nothing else has to be installed first: no Docker, no WSL, no Node and no separate PostgreSQL.
+Pryvanta for Windows is the whole of Pryvanta in one installer: the web application, its server and its PostgreSQL database run on your own PC, with a Start Menu entry, a tray icon and an uninstaller. Nothing else has to be installed first: no Docker, no WSL, no Node and no separate PostgreSQL.
 
 Out of the box it is a single-PC installation: everything listens on `127.0.0.1` only, so Pryvanta is reachable from this PC and from nowhere else. You can let phones, tablets and other computers on your home network use it too, with one setting in the tray menu: see [Using Pryvanta on Other Devices](#using-pryvanta-on-other-devices). It is never reachable from the internet; for that, run the [Docker or Kubernetes installation](getting-started.md#installation) on a server instead. [What the Windows App Cannot Do](#what-the-windows-app-cannot-do) lists everything that follows from this.
 
@@ -8,14 +8,14 @@ Out of the box it is a single-PC installation: everything listens on `127.0.0.1`
 
 ## Download
 
-> **Pryvanta for Windows is in beta.** The first official release of Pryvanta for Windows will be **1.22.0**. Releases before 1.22.0, including 1.21.0, have no Windows installer. Until 1.22.0 is out, download the latest beta from the [Releases page](https://github.com/kenlasko/monize/releases).
+> **Pryvanta for Windows is in beta.** The first official release of Pryvanta for Windows will be **1.22.0**. Releases before 1.22.0, including 1.21.0, have no Windows installer. Until 1.22.0 is out, download the latest beta from the [Releases page](https://github.com/marcoslt13-star/Pryvanta/releases).
 
 | Channel | What it is | Where |
 |---------|------------|-------|
-| **Beta** | A preview built from every change merged since the last release. Less tested. The only way to get Pryvanta for Windows until 1.22.0. | [Releases page](https://github.com/kenlasko/monize/releases): the release marked **Pre-release**, named **Windows beta**. Download `Monize-Setup-<version>.exe` under **Assets** |
-| **Release** | From 1.22.0 on, the current Pryvanta release. Recommended once it exists. | [Latest release](https://github.com/kenlasko/monize/releases/latest): download `Monize-Setup-<version>.exe` under **Assets** |
+| **Beta** | A preview built from every change merged since the last release. Less tested. The only way to get Pryvanta for Windows until 1.22.0. | [Releases page](https://github.com/marcoslt13-star/Pryvanta/releases): the release marked **Pre-release**, named **Windows beta**. Download `Pryvanta-Setup-<version>.exe` under **Assets** |
+| **Release** | From 1.22.0 on, the current Pryvanta release. Recommended once it exists. | [Latest release](https://github.com/marcoslt13-star/Pryvanta/releases/latest): download `Pryvanta-Setup-<version>.exe` under **Assets** |
 
-There is only ever one beta: each new one replaces the one before it. An installed beta updates itself to the next beta or to the next release, whichever is newer. An installed release never updates to a beta. To leave the beta channel, uninstall (keeping your data) and install the release; [back up](#backups-and-disaster-recovery) first.
+Automatic updates are turned off for now (see [Updates](#updates)). There is only ever one beta: each new one replaces the one before it. An installed beta updates itself to the next beta or to the next release, whichever is newer. An installed release never updates to a beta. To leave the beta channel, uninstall (keeping your data) and install the release; [back up](#backups-and-disaster-recovery) first.
 
 **System requirements:** Windows 10 or 11, 64-bit (x64). No administrator rights are needed.
 
@@ -25,7 +25,7 @@ The app and its installer are signed, under the [code signing policy](#code-sign
 
 ## Installing
 
-1. Run `Monize-Setup-<version>.exe`.
+1. Run `Pryvanta-Setup-<version>.exe`.
 2. The installer is signed with a test certificate until SignPath Foundation issues its own, and Windows does not trust the test certificate, so Windows SmartScreen says *"Windows protected your PC"*. Click **More info**, then **Run anyway**.
 3. Choose the installation folder or keep the default, `%LOCALAPPDATA%\Programs\Monize`. Pryvanta installs for your Windows account only and does not ask for administrator rights.
 4. The installer copies tens of thousands of files, so the list can sit still for several minutes, longer while antivirus software scans them. Let it finish.
@@ -146,6 +146,8 @@ Pryvanta encrypts sensitive values in its database (two-factor sign-in secrets, 
 
 ## Updates
 
+> **Automatic updates are turned off.** Pryvanta has no release feed of its own yet, so the application never looks for, downloads or installs a new version. The rest of this section describes how updates will work once they are turned on.
+
 Pryvanta checks for a new version shortly after it starts, and whenever you choose **Check for updates**. A new version downloads in the background; the tray menu then shows **Restart to update to** followed by the new version number, and a notification says it is ready. Nothing installs until you click **Restart now**: Pryvanta then stops its database cleanly, installs the update and opens again, and the new version updates your database on its first start. **Later** keeps the download for the next restart.
 
 ---
@@ -200,7 +202,7 @@ Keep at least one recent in-app backup somewhere other than this PC. Automatic b
 
 `Backup-Monize.ps1` is a PowerShell script that makes a full backup of the data folder and puts one back. It quits Pryvanta, checks that the database shut down cleanly (copying a running PostgreSQL database gives a backup that may not start), copies the whole data folder, checks that every file arrived at the same size, and starts Pryvanta again if it was running.
 
-[Download Backup-Monize.ps1](https://raw.githubusercontent.com/kenlasko/monize/main/desktop/scripts/Backup-Monize.ps1) (right-click, **Save link as**), and save it in a folder of your own, for example `Documents\Monize`.
+[Download Backup-Monize.ps1](https://raw.githubusercontent.com/marcoslt13-star/Pryvanta/main/desktop/scripts/Backup-Monize.ps1) (right-click, **Save link as**), and save it in a folder of your own, for example `Documents\Monize`.
 
 Run it from a PowerShell window. Windows blocks scripts downloaded from the internet by default, so start it with `-ExecutionPolicy Bypass`:
 
@@ -248,11 +250,11 @@ Use **Settings > Apps > Installed apps > Pryvanta > Uninstall** in Windows. The 
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-- **What is signed:** `Monize.exe` and the installer, `Monize-Setup-<version>.exe`. They are built from the [Monize repository](https://github.com/kenlasko/monize) by its GitHub Actions workflow and signed there through SignPath; nothing built anywhere else is signed. Third-party files in the installer, such as Electron's and PostgreSQL's, keep their own publishers' signatures or none.
+- **What is signed:** `Monize.exe` and the installer, `Pryvanta-Setup-<version>.exe`. They are built from the [Monize repository](https://github.com/marcoslt13-star/Pryvanta) by its GitHub Actions workflow and signed there through SignPath; nothing built anywhere else is signed. Third-party files in the installer, such as Electron's and PostgreSQL's, keep their own publishers' signatures or none.
 - **Until SignPath Foundation issues the certificate**, the app and the installer are signed with a test certificate that Windows does not trust.
 - **Committers and reviewers:** [kenlasko](https://github.com/kenlasko). Changes from anyone else reach the code only through a pull request that a committer has reviewed.
 - **Approvers:** [kenlasko](https://github.com/kenlasko). Every request to sign with the SignPath Foundation certificate waits for an approver.
-- **Privacy:** [the privacy statement](https://github.com/kenlasko/monize/blob/main/PRIVACY.md) lists every service Pryvanta contacts, when, and what it sends.
+- **Privacy:** [the privacy statement](https://github.com/marcoslt13-star/Pryvanta/blob/main/PRIVACY.md) lists every service Pryvanta contacts, when, and what it sends.
 
 ---
 

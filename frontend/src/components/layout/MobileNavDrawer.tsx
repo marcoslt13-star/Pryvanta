@@ -116,7 +116,7 @@ export function MobileNavDrawer({
             className="flex items-center gap-2 text-xl font-bold text-blue-600 dark:text-blue-400"
           >
             <Image
-              src="/icons/monize-logo-transparent.svg"
+              src="/icons/pryvanta-logo-transparent.svg"
               alt="Pryvanta"
               width={28}
               height={28}

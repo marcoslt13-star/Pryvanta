@@ -14,6 +14,12 @@ import {
 } from "./updates.service";
 import { UpdateCheckState } from "./entities/update-check-state.entity";
 
+// Exercise the check as it behaves once a source exists. The shipped value,
+// null, is covered by update-source.spec.ts.
+jest.mock("./update-source", () => ({
+  UPDATE_SOURCE_URL: "https://updates.example.test/releases/latest",
+}));
+
 jest.mock("../common/db/scoped-db", () =>
   jest.requireActual("../test-helpers/scoped-db-testing").scopedDbMockModule(),
 );
@@ -414,10 +420,10 @@ describe("UpdatesService", () => {
 
       expect(fetchMock).toHaveBeenCalledTimes(1);
       expect(fetchMock).toHaveBeenCalledWith(
-        "https://api.github.com/repos/kenlasko/monize/releases/latest",
+        "https://updates.example.test/releases/latest",
         expect.objectContaining({
           headers: expect.objectContaining({
-            "User-Agent": "Monize-UpdateCheck",
+            "User-Agent": "Pryvanta-UpdateCheck",
           }),
         }),
       );

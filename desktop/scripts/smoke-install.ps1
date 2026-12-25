@@ -37,7 +37,7 @@ installation, stops whatever it started, uninstalls what it installed, keeps
 the data directory for inspection, and exits 1.
 
 .PARAMETER Installer
-The Monize-Setup-<version>.exe to test. Default: the newest one in
+The Pryvanta-Setup-<version>.exe to test. Default: the newest one in
 desktop\release.
 
 .PARAMETER DataDir
@@ -52,7 +52,7 @@ config.json (src/ports.ts: DEFAULT_PORTS). Also BackendPort and PostgresPort.
 How long a launch may take to answer the readiness check.
 
 .EXAMPLE
-pwsh -NoProfile -File desktop\scripts\smoke-install.ps1 -Installer desktop\release\Monize-Setup-1.21.0.exe
+pwsh -NoProfile -File desktop\scripts\smoke-install.ps1 -Installer desktop\release\Pryvanta-Setup-1.21.0.exe
 #>
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingWriteHost', '', Justification = 'The output of this script is a CI log, not pipeline data.')]
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', '', Justification = 'The parameters are read by the functions below, through the script scope.')]
@@ -273,7 +273,7 @@ function Get-UninstallEntry([string] $Root) {
     return @(Get-ChildItem -LiteralPath $Root -ErrorAction SilentlyContinue | ForEach-Object {
             $properties = Get-ItemProperty -LiteralPath $_.PSPath
             $display = $properties.PSObject.Properties['DisplayName']
-            if ($null -ne $display -and $display.Value -eq 'Monize') { $properties }
+            if ($null -ne $display -and $display.Value -eq 'Pryvanta') { $properties }
         })
 }
 
@@ -494,10 +494,10 @@ if ([string]::IsNullOrWhiteSpace($env:LOCALAPPDATA)) {
 
 if ($Installer -eq '') {
     $release = Join-Path (Split-Path -Parent $PSScriptRoot) 'release'
-    $newest = @(Get-ChildItem -Path $release -Filter 'Monize-Setup-*.exe' -File -ErrorAction SilentlyContinue |
+    $newest = @(Get-ChildItem -Path $release -Filter 'Pryvanta-Setup-*.exe' -File -ErrorAction SilentlyContinue |
             Where-Object { $_.Extension -ieq '.exe' } | Sort-Object -Property LastWriteTime -Descending | Select-Object -First 1)
     if ($newest.Count -eq 0) {
-        Write-Host "No Monize-Setup-*.exe in $release; build one with npm run dist or pass -Installer."
+        Write-Host "No Pryvanta-Setup-*.exe in $release; build one with npm run dist or pass -Installer."
         exit 2
     }
     $Installer = $newest[0].FullName

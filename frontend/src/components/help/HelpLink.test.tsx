@@ -20,10 +20,10 @@ const clickAndReport = (init: MouseEventInit = {}) => {
 };
 
 describe('HelpLink', () => {
-  it('links to the same page on monize.net', () => {
+  it('links to the same page on GitHub', () => {
     render(<HelpLink link="budgets">Learn more</HelpLink>);
     const link = screen.getByRole('link', { name: 'Learn more' });
-    expect(link).toHaveAttribute('href', 'https://www.monize.net/docs/budgets');
+    expect(link).toHaveAttribute('href', 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
@@ -45,7 +45,7 @@ describe('HelpLink', () => {
     expect(useHelpStore.getState().open).toBe(false);
   });
 
-  it('leaves the anchor to open monize.net when the manifest has not arrived yet', () => {
+  it('leaves the anchor to open GitHub when the manifest has not arrived yet', () => {
     getManifest.mockReturnValue(new Promise(() => {}));
     render(<HelpLink link="budgets">Learn more</HelpLink>);
     expect(clickAndReport()).toBe(false);

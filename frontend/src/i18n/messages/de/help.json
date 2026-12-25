@@ -28,7 +28,7 @@
     "title": "Hilfe",
     "back": "Zurück",
     "forward": "Vor",
-    "openOnline": "Auf monize.net öffnen",
+    "openOnline": "Auf GitHub öffnen",
     "pin": "Hilfebereich anheften, damit er beim Seitenwechsel geöffnet bleibt",
     "unpin": "Hilfebereich lösen",
     "expand": "Hilfebereich vergrößern",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "Die Hilfe konnte nicht geladen werden",
-      "body": "Die Anleitung wurde nicht geladen. Versuchen Sie es erneut oder lesen Sie diese Seite auf monize.net.",
+      "body": "Die Anleitung wurde nicht geladen. Versuchen Sie es erneut oder lesen Sie diese Seite auf GitHub.",
       "retry": "Erneut versuchen"
     },
     "search": "Anleitung durchsuchen",
@@ -52,7 +52,7 @@
       "prompt": "Diese Seite hat eine geführte Tour."
     },
     "version": "Anleitung für Pryvanta {version}",
-    "latestOnline": "Die neueste Anleitung ist auf monize.net"
+    "latestOnline": "Die neueste Anleitung ist auf GitHub"
   },
   "search": {
     "title": "Anleitung durchsuchen",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Screenshot",
-    "viewScreenshot": "Screenshot auf monize.net ansehen",
+    "viewScreenshot": "Screenshot auf GitHub ansehen",
     "callout": {
       "note": "Hinweis",
       "tip": "Tipp",

@@ -39,7 +39,7 @@ interface PageHeaderProps {
   /**
    * The guide's page for this feature, a key of `DOCS_LINKS`
    * (`@/lib/docs-links`). A click opens it in the help panel; a modified click
-   * (new tab, copy link) goes to the same page on monize.net.
+   * (new tab, copy link) goes to the same page on GitHub.
    */
   help?: DocsLink;
   /**

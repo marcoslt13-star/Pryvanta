@@ -28,7 +28,7 @@
     "title": "說明",
     "back": "返回",
     "forward": "前進",
-    "openOnline": "在 monize.net 上開啟",
+    "openOnline": "在 GitHub 上開啟",
     "pin": "固定說明面板，在頁面之間切換時保持開啟",
     "unpin": "取消固定說明面板",
     "expand": "展開說明面板",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "無法載入說明",
-      "body": "指南未能載入。請重試，或在 monize.net 上閱讀本頁。",
+      "body": "指南未能載入。請重試，或在 GitHub 上閱讀本頁。",
       "retry": "重試"
     },
     "search": "搜尋指南",
@@ -52,7 +52,7 @@
       "prompt": "此頁面有導覽教學。"
     },
     "version": "Pryvanta {version} 指南",
-    "latestOnline": "最新指南位於 monize.net"
+    "latestOnline": "最新指南位於 GitHub"
   },
   "search": {
     "title": "搜尋指南",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "螢幕截圖",
-    "viewScreenshot": "在 monize.net 上檢視螢幕截圖",
+    "viewScreenshot": "在 GitHub 上檢視螢幕截圖",
     "callout": {
       "note": "備註",
       "tip": "提示",

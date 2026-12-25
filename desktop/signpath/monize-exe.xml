@@ -8,7 +8,7 @@
 -->
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
   <zip-file>
-    <pe-file path="Monize.exe" product-name="Monize">
+    <pe-file path="Monize.exe" product-name="Pryvanta">
       <authenticode-sign />
     </pe-file>
   </zip-file>

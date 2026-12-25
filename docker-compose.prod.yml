@@ -20,7 +20,7 @@ services:
 
   # Backend API (NestJS)
   backend:
-    image: ghcr.io/kenlasko/monize-backend:latest
+    image: ghcr.io/marcoslt13-star/pryvanta-backend:latest
     container_name: monize-backend
     restart: unless-stopped
     read_only: true
@@ -122,7 +122,7 @@ services:
 
   # Frontend (Next.js)
   frontend:
-    image: ghcr.io/kenlasko/monize-frontend:latest
+    image: ghcr.io/marcoslt13-star/pryvanta-frontend:latest
     container_name: monize-frontend
     restart: unless-stopped
     read_only: true

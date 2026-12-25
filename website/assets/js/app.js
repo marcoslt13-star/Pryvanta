@@ -11,9 +11,9 @@
    Fallback: the old project wiki on GitHub, for a name the guide does not have. */
 var LOCAL   = 'docs/images/';
 var WIKI    = 'https://raw.githubusercontent.com/wiki/kenlasko/monize/images/';
-var REPORAW = 'https://raw.githubusercontent.com/kenlasko/monize/main/';
+var REPORAW = 'https://raw.githubusercontent.com/marcoslt13-star/Pryvanta/main/';
 var DEMO    = 'https://demo.monize.net';
-var GH      = 'https://github.com/kenlasko/monize';
+var GH      = 'https://github.com/marcoslt13-star/Pryvanta';
 
 var $  = function(s,r){ return (r||document).querySelector(s); };
 var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
@@ -210,7 +210,7 @@ var QA = [
 var CODE = [
  ['Docker Compose',[
   ['c','# 1 — grab it'],
-  ['','\ngit clone https://github.com/kenlasko/monize.git\ncd monize\n\n'],
+  ['','\ngit clone https://github.com/marcoslt13-star/Pryvanta.git\ncd Pryvanta\n\n'],
   ['c','# 2 — configure'],
   ['','\ncp .env.example .env\n'],
   ['c','#   POSTGRES_PASSWORD=…'],
@@ -358,7 +358,7 @@ var SHOTS = (function(){
    is what `data-fallback` carries in the markup, not the path -- a path in an
    attribute is a path the page would follow wherever it pointed. */
 var REPO_FILES = (function(){
-  var m=Object.create(null); m.logo='frontend/public/icons/monize-logo.svg'; return m;
+  var m=Object.create(null); m.logo='frontend/public/icons/pryvanta-logo.svg'; return m;
 })();
 /* Each returns null for anything outside its vocabulary. Callers treat null as
    "there is nothing to load" -- they never assign it to a src, because
@@ -481,7 +481,7 @@ var mq=$('#marq'), mtxt=M.MARQUEE.concat(M.MARQUEE);
 mtxt.forEach(function(t){ mq.appendChild(el('span',null,t)); });
 
 /* live star count (best effort, falls back to the baked-in number) */
-fetch('https://api.github.com/repos/kenlasko/monize').then(function(r){ return r.json(); }).then(function(d){
+fetch('https://api.github.com/repos/marcoslt13-star/Pryvanta').then(function(r){ return r.json(); }).then(function(d){
   if(d && d.stargazers_count) $('#stars').textContent='★ '+d.stargazers_count;
 }).catch(function(){});
 
@@ -490,18 +490,18 @@ fetch('https://api.github.com/repos/kenlasko/monize').then(function(r){ return r
    newest release, and the one Windows beta prerelease, carry. /releases/latest
    never returns a prerelease, so a beta is never offered as the release. */
 function winAsset(rel){
-  var a=(rel&&rel.assets||[]).filter(function(x){ return /^Monize-Setup-.+\.exe$/.test(x.name); })[0];
+  var a=(rel&&rel.assets||[]).filter(function(x){ return /^Pryvanta-Setup-.+\.exe$/.test(x.name); })[0];
   return a ? {url:a.browser_download_url, version:rel.tag_name.replace(/^v/,'')} : null;
 }
-fetch('https://api.github.com/repos/kenlasko/monize/releases/latest').then(function(r){ return r.ok ? r.json() : null; }).then(function(rel){
+fetch('https://api.github.com/repos/marcoslt13-star/Pryvanta/releases/latest').then(function(r){ return r.ok ? r.json() : null; }).then(function(rel){
   var w=winAsset(rel); if(!w) return;
-  $$('[data-win-download]').forEach(function(a){ a.href=w.url; a.title='Monize-Setup-'+w.version+'.exe'; });
+  $$('[data-win-download]').forEach(function(a){ a.href=w.url; a.title='Pryvanta-Setup-'+w.version+'.exe'; });
   $$('[data-win-version]').forEach(function(s){ s.textContent='Version '+w.version+' · Windows 10/11, 64-bit.'; });
 }).catch(function(){});
-fetch('https://api.github.com/repos/kenlasko/monize/releases?per_page=30').then(function(r){ return r.ok ? r.json() : null; }).then(function(list){
+fetch('https://api.github.com/repos/marcoslt13-star/Pryvanta/releases?per_page=30').then(function(r){ return r.ok ? r.json() : null; }).then(function(list){
   var beta=(list||[]).filter(function(rel){ return rel.prerelease && /^v\d+\.\d+\.\d+-beta\.\d+$/.test(rel.tag_name); })[0];
   var w=winAsset(beta); if(!w) return;
-  $$('[data-win-beta]').forEach(function(a){ a.href=w.url; a.removeAttribute('target'); a.title='Monize-Setup-'+w.version+'.exe: a preview of the next release, less tested'; a.textContent='Windows beta '+w.version; });
+  $$('[data-win-beta]').forEach(function(a){ a.href=w.url; a.removeAttribute('target'); a.title='Pryvanta-Setup-'+w.version+'.exe: a preview of the next release, less tested'; a.textContent='Windows beta '+w.version; });
 }).catch(function(){});
 
 /* ---------- features ---------- */

@@ -9,10 +9,10 @@
  *
  *   version: 1.21.1-beta.4761
  *   files:
- *     - url: Monize-Setup-1.21.1-beta.4761.exe
+ *     - url: Pryvanta-Setup-1.21.1-beta.4761.exe
  *       sha512: <base64>
  *       size: 255982667
- *   path: Monize-Setup-1.21.1-beta.4761.exe
+ *   path: Pryvanta-Setup-1.21.1-beta.4761.exe
  *   sha512: <base64>
  *   releaseDate: '2026-11-16T12:25:03.924Z'
  *

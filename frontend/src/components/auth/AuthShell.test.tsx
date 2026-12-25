@@ -39,7 +39,7 @@ describe('AuthShell', () => {
     // The boxed logo bakes in a white background rect and renders as a white
     // square in dark mode; the shell must use the transparent mark.
     const logo = getByAltText('Pryvanta') as HTMLImageElement;
-    expect(logo.src).toContain('monize-logo-transparent');
+    expect(logo.src).toContain('pryvanta-logo-transparent');
     // Over the heading at every width, not only where the brand panel is hidden.
     expect(logo.className).not.toContain('hidden');
   });

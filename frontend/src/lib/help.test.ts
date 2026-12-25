@@ -22,7 +22,7 @@ const PAGE: HelpPage = {
   group: 'Core features',
   markdown: '# Budgets\n',
   toc: [{ depth: 2, id: 'overview', heading: 'Overview' }],
-  onlineUrl: 'https://www.monize.net/docs/budgets',
+  onlineUrl: 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md',
   images: {},
 };
 

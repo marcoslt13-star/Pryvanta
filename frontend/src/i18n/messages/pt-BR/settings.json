@@ -490,7 +490,7 @@
     "docs": {
       "label": "Documentação",
       "description": "Consulte o guia do usuário.",
-      "openOnline": "Abrir em monize.net"
+      "openOnline": "Abrir em GitHub"
     },
     "supportBackup": {
       "label": "Criar backup de suporte",
@@ -523,7 +523,7 @@
     },
     "license": {
       "label": "Licença",
-      "description": "O Monize é software livre sob a GNU AGPL v3."
+      "description": "O Pryvanta é um software livre sob a GNU AGPL v3, baseado no Monize de kenlasko."
     },
     "securityPolicy": {
       "label": "Política de segurança",

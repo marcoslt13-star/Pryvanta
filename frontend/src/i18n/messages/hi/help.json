@@ -28,7 +28,7 @@
     "title": "सहायता",
     "back": "वापस",
     "forward": "आगे",
-    "openOnline": "monize.net पर खोलें",
+    "openOnline": "GitHub पर खोलें",
     "pin": "सहायता पैनल को पिन करें, ताकि पेज बदलने पर भी वह खुला रहे",
     "unpin": "सहायता पैनल को अनपिन करें",
     "expand": "सहायता पैनल बड़ा करें",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "सहायता लोड नहीं हो सकी",
-      "body": "गाइड लोड नहीं हुई। फिर कोशिश करें, या इस पेज को monize.net पर पढ़ें।",
+      "body": "गाइड लोड नहीं हुई। फिर कोशिश करें, या इस पेज को GitHub पर पढ़ें।",
       "retry": "फिर कोशिश करें"
     },
     "search": "गाइड खोजें",
@@ -52,7 +52,7 @@
       "prompt": "इस पेज में एक गाइडेड टूर है।"
     },
     "version": "Pryvanta {version} के लिए गाइड",
-    "latestOnline": "नवीनतम गाइड monize.net पर है"
+    "latestOnline": "नवीनतम गाइड GitHub पर है"
   },
   "search": {
     "title": "गाइड खोजें",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "स्क्रीनशॉट",
-    "viewScreenshot": "monize.net पर स्क्रीनशॉट देखें",
+    "viewScreenshot": "GitHub पर स्क्रीनशॉट देखें",
     "callout": {
       "note": "नोट",
       "tip": "सुझाव",

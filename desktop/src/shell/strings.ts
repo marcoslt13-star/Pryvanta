@@ -11,7 +11,7 @@ import { MOVE_TEXT } from "./move-strings";
  * change one module.
  */
 
-export const APP_NAME = "Monize";
+export const APP_NAME = "Pryvanta";
 
 /**
  * What the splash says while the supervisor is in each status. A `Record` over
@@ -28,8 +28,8 @@ export const STATUS_TEXT: Readonly<Record<SupervisorStatus, string>> = {
   "restarting-backend": "The server stopped unexpectedly. Restarting it...",
   "restarting-frontend":
     "The web application stopped unexpectedly. Restarting it...",
-  fatal: "Monize stopped working.",
-  failed: "Monize could not start.",
+  fatal: "Pryvanta stopped working.",
+  failed: "Pryvanta could not start.",
   stopping: "Shutting down...",
   stopped: "Stopped.",
 };
@@ -37,12 +37,12 @@ export const STATUS_TEXT: Readonly<Record<SupervisorStatus, string>> = {
 export const TEXT = {
   splashPreparing: "Opening the data folder...",
   slowStart:
-    "This can take a few minutes the first time Monize starts after it is " +
+    "This can take a few minutes the first time Pryvanta starts after it is " +
     "installed or updated. Please wait.",
-  bootFailedTitle: "Monize could not start",
+  bootFailedTitle: "Pryvanta could not start",
   bootFailedAt: "This step failed:",
-  startupErrorTitle: "Monize could not start",
-  startupErrorUnknown: "An unexpected error stopped Monize from starting:",
+  startupErrorTitle: "Pryvanta could not start",
+  startupErrorUnknown: "An unexpected error stopped Pryvanta from starting:",
   retry: "Retry",
   quit: "Quit",
   showLogs: "Show logs",
@@ -50,23 +50,23 @@ export const TEXT = {
   copy: "Copy",
   cancel: "Cancel",
 
-  fatalTitle: "Monize stopped working",
+  fatalTitle: "Pryvanta stopped working",
   fatalMessage:
-    "A part of Monize stopped and could not be restarted. Your data is safe; " +
-    "quit Monize and open it again. The logs say what happened.",
+    "A part of Pryvanta stopped and could not be restarted. Your data is safe; " +
+    "quit Pryvanta and open it again. The logs say what happened.",
   fatalChild: {
     backend: "The server stopped:",
     frontend: "The web application stopped:",
   },
 
-  addressChangedTitle: "Monize has a new address",
+  addressChangedTitle: "Pryvanta has a new address",
   addressChangedMessage:
-    "The port Monize used before is taken by another program, so Monize " +
+    "The port Pryvanta used before is taken by another program, so Pryvanta " +
     "moved to a new address:",
   addressChangedDetail:
-    "Bookmarks, a browser where Monize is installed as an app, sign-in " +
+    "Bookmarks, a browser where Pryvanta is installed as an app, sign-in " +
     "providers registered for the old address and AI assistants connected " +
-    "over MCP need the new address. Monize keeps this address from now on.",
+    "over MCP need the new address. Pryvanta keeps this address from now on.",
 
   recoveryConfirmTitle: "Show the recovery key?",
   recoveryConfirmMessage:
@@ -76,7 +76,7 @@ export const TEXT = {
   recoveryKeyTitle: "Recovery key",
   recoveryKeyMessage:
     "This key decrypts your two-factor sign-in secrets and every encrypted " +
-    "value in your Monize data. Windows keeps Monize's own copy locked to " +
+    "value in your Pryvanta data. Windows keeps Pryvanta's own copy locked to " +
     "this Windows account, so it is lost with this PC; reading those values " +
     "from a copy of the data anywhere else needs this key. Store it " +
     "somewhere safe, such as a password manager, and never share it.",
@@ -84,13 +84,13 @@ export const TEXT = {
 
   recoveryReminderTitle: "Save your recovery key",
   recoveryReminderMessage:
-    "Monize made a recovery key that decrypts the protected values in your " +
+    "Pryvanta made a recovery key that decrypts the protected values in your " +
     "data, such as two-factor sign-in secrets and stored mailbox and bank " +
     "credentials. Windows keeps it locked to this Windows account, so it is " +
     "lost with this PC. Save a copy now in a password manager or another " +
     "safe place off this PC.\n\nAlso keep in-app backups (Settings, Backup " +
     "& Restore) somewhere other than this PC: they restore on any computer." +
-    "\n\nYou can save the key at any time from the Monize icon in the " +
+    "\n\nYou can save the key at any time from the Pryvanta icon in the " +
     "system tray: Show recovery key, or Export recovery key.",
   recoveryReminderButtons: {
     export: "Export to a file...",
@@ -102,7 +102,7 @@ export const TEXT = {
   recoveryExportConfirmTitle: "Export the recovery key?",
   recoveryExportConfirmMessage:
     "The recovery key decrypts your two-factor sign-in secrets and every " +
-    "encrypted value in your Monize data. Windows keeps Monize's own copy " +
+    "encrypted value in your Pryvanta data. Windows keeps Pryvanta's own copy " +
     "locked to this Windows account, so this file is the copy that outlives " +
     "this PC. The file you save holds " +
     "the key in plain text: keep it somewhere safe and off this PC, such as " +
@@ -117,14 +117,14 @@ export const TEXT = {
     `Nothing was saved. ${reason}`,
   recoveryExportFileExplanation:
     "This key decrypts the two-factor sign-in secrets and every encrypted " +
-    "value in your Monize data. Monize's own copy is locked to one Windows " +
+    "value in your Pryvanta data. Pryvanta's own copy is locked to one Windows " +
     "account; reading those values from a copy of the data anywhere else " +
     "needs this key.",
   recoveryExportFileKeepSafe:
-    "Keep this file somewhere safe and off the PC that runs Monize, and " +
+    "Keep this file somewhere safe and off the PC that runs Pryvanta, and " +
     "never share it: anyone who has it can read your encrypted data.",
 
-  logViewerTitle: "Monize logs",
+  logViewerTitle: "Pryvanta logs",
   logViewerSourceLabel: "Log",
   logViewerPause: "Pause updates",
   logViewerRefresh: "Refresh",
@@ -132,10 +132,10 @@ export const TEXT = {
   logViewerMissing: "This log has not been written yet.",
   logViewerFailed: "This log could not be read.",
   logViewerSources: {
-    main: "Monize",
+    main: "Pryvanta",
     backend: "Server",
     frontend: "Web application",
-    postgres: "Database (Monize's view)",
+    postgres: "Database (Pryvanta's view)",
     "postgres-server": "Database server",
   },
   /** "Move data folder" (`move-strings.ts`). */
@@ -143,36 +143,36 @@ export const TEXT = {
   /** Local-network access (`lan-strings.ts`). */
   lan: LAN_TEXT,
 
-  trayTooltip: "Monize",
-  trayOpen: "Open Monize",
+  trayTooltip: "Pryvanta",
+  trayOpen: "Open Pryvanta",
   trayOpenInBrowser: "Open in browser",
   trayViewLogs: "View logs",
   trayShowLogs: "Show logs folder",
   trayShowRecoveryKey: "Show recovery key...",
   trayExportRecoveryKey: "Export recovery key...",
-  trayStartAtLogin: "Start Monize when I sign in",
+  trayStartAtLogin: "Start Pryvanta when I sign in",
   trayCheckForUpdates: "Check for updates",
   trayCheckingForUpdates: "Checking for updates...",
   trayDownloadingUpdate: (percent: number) =>
     `Downloading update... ${percent}%`,
   trayRestartToUpdate: (version: string) => `Restart to update to ${version}`,
   trayInstallingUpdate: "Installing update...",
-  trayQuit: "Quit Monize",
+  trayQuit: "Quit Pryvanta",
   /** The window's menu bar entry; "&" makes Alt+M open it. */
-  appMenuMonize: "&Monize",
+  appMenuMonize: "&Pryvanta",
 
-  updateUpToDateTitle: "Monize is up to date",
+  updateUpToDateTitle: "Pryvanta is up to date",
   updateUpToDateMessage: (version: string) =>
     `You have the newest version, ${version}.`,
-  updateFailedTitle: "Monize could not check for updates",
+  updateFailedTitle: "Pryvanta could not check for updates",
   updateFailedMessage:
     "The check or the download did not complete. Check the internet " +
     "connection and try again from the tray icon; the logs say what happened. " +
-    "Monize keeps working as it is.",
+    "Pryvanta keeps working as it is.",
   updateReadyTitle: (version: string) =>
-    `Monize ${version} is ready to install`,
+    `Pryvanta ${version} is ready to install`,
   updateReadyMessage:
-    "Monize closes, stops its database and installs the update, then opens " +
+    "Pryvanta closes, stops its database and installs the update, then opens " +
     "again. This takes a minute or two; your data stays where it is.",
   updateRestartNow: "Restart now",
   updateLater: "Later",
@@ -181,9 +181,9 @@ export const TEXT = {
 
   // The page composes each notification's own title and body in the reader's
   // language; only the summary for a burst is the shell's.
-  notificationsMoreTitle: "Monize",
+  notificationsMoreTitle: "Pryvanta",
   notificationsMoreBody: (count: number) =>
     count === 1
-      ? "1 more notification is waiting in Monize."
-      : `${count} more notifications are waiting in Monize.`,
+      ? "1 more notification is waiting in Pryvanta."
+      : `${count} more notifications are waiting in Pryvanta.`,
 } as const;

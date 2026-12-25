@@ -6,7 +6,7 @@ build step on Cloudflare, no dependencies. The marketing page is three files: `i
 [Documentation](#documentation-docs) below.
 
 * Live app demo: https://demo.monize.net
-* Source: https://github.com/kenlasko/monize
+* Source: https://github.com/marcoslt13-star/Pryvanta
 
 ## Run it locally
 
@@ -68,7 +68,7 @@ docs/*.md                      documentation source, one file per page
 docs/nav.json                  documentation page order and groups
 docs/images/                   documentation screenshots, also the home page's
 docs/*.html, search-index.json, sitemap.xml   GENERATED from docs/*.md -- never edit by hand
-assets/img/monize-logo.svg     favicon + header mark
+assets/img/pryvanta-logo.svg     favicon + header mark
 ```
 
 ## Screenshots

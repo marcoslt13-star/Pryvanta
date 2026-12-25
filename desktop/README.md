@@ -197,14 +197,19 @@ The shell makes no request of its own.
 
 ## Updates
 
+**Off.** `UPDATE_FEED_ENABLED` in `src/shell/update-feed.ts` is `false` until
+Pryvanta has its own release infrastructure
+(`docs/future-plans/pryvanta-update-infrastructure.md`). What follows is how the
+updater behaves once it is on.
+
 `src/updater.ts` runs `electron-updater` against GitHub Releases; every
 decision is in `src/shell/update-policy.ts` and `src/shell/version-policy.ts`.
 
 - **Where it looks.** electron-builder writes `resources/app-update.yml` from
-  the `publish` block of `electron-builder.yml` (GitHub, `kenlasko/monize`).
+  the `publish` block of `electron-builder.yml` (GitHub, `marcoslt13-star/Pryvanta`).
   The updater reads the latest release's `latest.yml`, then downloads the
-  installer it names. A release must carry `Monize-Setup-<v>.exe`,
-  `latest.yml` and `Monize-Setup-<v>.exe.blockmap`.
+  installer it names. A release must carry `Pryvanta-Setup-<v>.exe`,
+  `latest.yml` and `Pryvanta-Setup-<v>.exe.blockmap`.
 - **When.** Once after the stack first reaches `ready`, and whenever the
   person chooses Check for updates in the tray. Never while a check or a
   download is running, and not at all in a development run (below).
@@ -249,7 +254,7 @@ installers; the Linux updaters do not apply):
 
 1. Build the installer with electron-builder and install it, then raise
    `version` in `package.json` (say to `1.21.1`) and build again. Keep the second build's `release/` folder: it holds
-   `Monize-Setup-1.21.1.exe`, its `.blockmap` and `latest.yml`.
+   `Pryvanta-Setup-1.21.1.exe`, its `.blockmap` and `latest.yml`.
 2. Serve that folder: `npx http-server release -p 8080` (or
    `python -m http.server 8080 -d release`).
 3. Point the installed build at it: in the install directory (per user, by
@@ -273,7 +278,7 @@ installers; the Linux updaters do not apply):
    check that no installer starts; the next launch offers it again.
 ## The installer
 
-`npm run dist` builds `release/Monize-Setup-<version>.exe` (with
+`npm run dist` builds `release/Pryvanta-Setup-<version>.exe` (with
 `latest.yml` and a `.blockmap` beside it, for the updater) from
 `electron-builder.yml`. It runs on Windows only: staging copies the Windows
 PostgreSQL package and the Visual C++ runtime from the build machine.
@@ -395,12 +400,12 @@ name contains a space (so every path does).
 Install and first run:
 
 - [ ] `C:\Windows\System32\vcruntime140.dll` does not exist before you start.
-- [ ] `Monize-Setup-<v>.exe` installs with no elevation prompt and no
+- [ ] `Pryvanta-Setup-<v>.exe` installs with no elevation prompt and no
       Firewall prompt, and offers no "anyone who uses this computer" choice.
 - [ ] On the directory page, choosing `%LOCALAPPDATA%`, or any folder inside
       `%LOCALAPPDATA%\Monize` once it exists, or a folder with files in it,
       greys out Next.
-- [ ] `Monize-Setup-<v>.exe /S /D=%LOCALAPPDATA%\Monize` installs nothing and
+- [ ] `Pryvanta-Setup-<v>.exe /S /D=%LOCALAPPDATA%\Monize` installs nothing and
       exits with a non-zero code.
 - [ ] The Start Menu and desktop shortcuts carry the Monize icon; so do the
       window, the taskbar button and the tray. Pinning the running window to
@@ -528,7 +533,7 @@ profile such as `C:\MonizeData`; do these before the uninstall checks):
       only Quit, and creates nothing in the drive's place.
 - [ ] With the data moved: run the installer again with the directory
       page pointed inside the moved folder (Next is greyed out), and
-      `Monize-Setup-<v>.exe /S /D=<moved folder>\app` exits non-zero.
+      `Pryvanta-Setup-<v>.exe /S /D=<moved folder>\app` exits non-zero.
 - [ ] With the data moved, install the same build over itself while Monize
       runs: Monize closes without a prompt and the data is intact.
 - [ ] With the data moved, put a file of your own in the moved folder, then
@@ -567,7 +572,7 @@ builds:
   `test`, `smoke:postgres` and `dist` here, signs Monize.exe and the
   installer ("Code signing" below), and finally
   `scripts/smoke-install.ps1` against the signed installer. A passing run
-  uploads `Monize-Setup-<v>.exe`, its `.blockmap` and `latest.yml` (a beta:
+  uploads `Pryvanta-Setup-<v>.exe`, its `.blockmap` and `latest.yml` (a beta:
   `beta.yml`, which electron-builder names after the prerelease channel) as
   the `monize-windows-installer` artifact (kept 7 days); a failing one
   uploads the smoke test's `logs` folder instead.
@@ -600,7 +605,7 @@ Windows, from the repository root, after `npm run dist`:
 
 ```powershell
 pwsh -NoProfile -File desktop\scripts\smoke-install.ps1                      # newest installer in desktop\release
-pwsh -NoProfile -File desktop\scripts\smoke-install.ps1 -Installer <path to Monize-Setup-<v>.exe>
+pwsh -NoProfile -File desktop\scripts\smoke-install.ps1 -Installer <path to Pryvanta-Setup-<v>.exe>
 ```
 
 It needs PowerShell 7.2 or later and installs and uninstalls Monize for the

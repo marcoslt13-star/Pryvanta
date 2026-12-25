@@ -180,7 +180,7 @@ describe('RuleApplications', () => {
     expect(screen.getByText('This rule has not changed anything yet')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/rules#a-rules-history',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/rules.md#a-rules-history',
     );
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });

@@ -1,7 +1,7 @@
 # Fork image publisher
 #
 # Builds runnable backend + frontend images for FORKS and pushes them to the
-# fork's own GHCR namespace (ghcr.io/<owner>/monize-{backend,frontend}). It is
+# fork's own GHCR namespace (ghcr.io/<owner>/pryvanta-{backend,frontend}). It is
 # deliberately separate from ci.yml's release pipeline: no version bump, no
 # release, no cosign signing, no SBOM/Trivy gate, and it is NOT gated on the
 # full test/security matrix. It just produces images you can `docker pull`.
@@ -14,14 +14,9 @@
 # already carries `packages: write`, so no secrets are required. Optionally mark
 # the resulting packages public under the fork's Packages settings.
 #
-# Triggers (two, because a `push` workflow runs from the copy of this file on
-# the pushed ref):
-#   * push to the curated branch globs below -- for branches that carry this
-#     file;
-#   * workflow_dispatch with an optional `ref` -- builds any branch/tag/SHA on
-#     demand, so a fork can keep `main` a clean mirror of upstream and still
-#     build anything. (workflow_dispatch only sees this file on the fork's
-#     DEFAULT branch -- a GitHub constraint, not ours.)
+# Trigger: workflow_dispatch only, with an optional `ref` to build any
+# branch/tag/SHA. Nothing is published by a push or a merge. (workflow_dispatch
+# only sees this file on the fork's DEFAULT branch -- a GitHub constraint.)
 #
 # Security: actions are pinned to commit SHAs; every ref/input reaches `run:`
 # blocks via `env:` (never `${{ }}` interpolation) to avoid template injection;
@@ -32,11 +27,6 @@
 name: Fork Images
 
 on:
-  push:
-    branches:
-      - main
-      - 'feat/**'
-      - 'fork/**'
   workflow_dispatch:
     inputs:
       ref:
@@ -70,18 +60,18 @@ jobs:
           - name: backend
             context: .
             file: backend/Dockerfile
-            title: Monize Backend
-            description: Backend for Monize, a self-hosted personal finance app
+            title: Pryvanta Backend
+            description: Backend for Pryvanta, a self-hosted personal finance app
           - name: frontend
             context: frontend
             file: frontend/Dockerfile
-            title: Monize Frontend
-            description: Frontend for Monize, a self-hosted personal finance app
+            title: Pryvanta Frontend
+            description: Frontend for Pryvanta, a self-hosted personal finance app
     steps:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
         with:
-          # On push this is the pushed ref; on dispatch it's the chosen ref (or
-          # this workflow's branch when the input is left blank).
+          # The ref chosen in the manual run, or the branch the workflow was
+          # run from when the input is left blank.
           ref: ${{ inputs.ref || github.ref }}
           persist-credentials: false
 
@@ -101,7 +91,7 @@ jobs:
           REF_NAME: ${{ inputs.ref || github.ref_name }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          image="ghcr.io/${OWNER_LC}/monize-${IMAGE_NAME}"
+          image="ghcr.io/${OWNER_LC}/pryvanta-${IMAGE_NAME}"
 
           # Docker-tag-safe slug of the ref: lowercase, collapse anything
           # outside [a-z0-9._-] to '-', trim leading/trailing separators.
@@ -117,7 +107,8 @@ jobs:
           # Tag a moving :<branch-slug> (the latest build of that branch) plus an
           # immutable :<branch-slug>-<short-sha> so each commit's image is both
           # identifiable by branch at a glance and pinnable. Move :latest only on
-          # the default branch, so feature/fork pushes never clobber :latest.
+          # the default branch, so a manual build of another ref never clobbers
+          # :latest.
           tags="$(printf '%s:%s\n%s:%s-%s\n' "$image" "$slug" "$image" "$slug" "$sha_short")"
           if [ "$REF_NAME" = "$DEFAULT_BRANCH" ]; then
             # $tags has no trailing newline ($() stripped it), so add one before

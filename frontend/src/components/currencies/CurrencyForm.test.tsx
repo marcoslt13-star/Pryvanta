@@ -239,7 +239,7 @@ describe('CurrencyForm', () => {
       expect(screen.getByText(/BTC is not a standard currency code/)).toBeInTheDocument();
       expect(
         screen.getByRole('link', { name: 'Read about cryptocurrencies in the user guide' }),
-      ).toHaveAttribute('href', 'https://www.monize.net/docs/currency-management#cryptocurrencies');
+      ).toHaveAttribute('href', 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/currency-management.md#cryptocurrencies');
     });
 
     it('offers switching the kind to Cryptocurrency', () => {
@@ -302,7 +302,7 @@ describe('CurrencyForm', () => {
       ).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'See how to record wallet fees' })).toHaveAttribute(
         'href',
-        'https://www.monize.net/docs/accounts#cryptocurrency-wallets',
+        'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/accounts.md#cryptocurrency-wallets',
       );
     });
 

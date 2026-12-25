@@ -183,7 +183,7 @@ describe('DeliveriesTab', () => {
     expect(screen.getByText('No packages tracked yet')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/deliveries',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/deliveries.md',
     );
     expect(screen.queryAllByTestId('delivery-stat-tile')).toHaveLength(0);
     expect(screen.queryByTestId('donut')).not.toBeInTheDocument();

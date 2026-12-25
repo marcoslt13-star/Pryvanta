@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/icons/monize-logo.svg" alt="Pryvanta" width="128" height="128" />
+  <img src="frontend/public/icons/pryvanta-logo.svg" alt="Pryvanta" width="128" height="128" />
 </p>
 
 # Pryvanta
@@ -30,7 +30,7 @@ A comprehensive personal finance management application built with NestJS and Ne
 
 <div align="center">
 
-### [**Live Demo**](https://demo.monize.net) | [**Documentation**](https://www.monize.net/docs/) | [**Release Notes**](docs/release-notes/) | [**Screenshots**](#screenshots)
+### [**Documentation**](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md) | [**Release Notes**](docs/release-notes/) | [**Screenshots**](#screenshots)
 
 <a href="https://buymeacoffee.com/kenlasko"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"/></a>
 
@@ -93,7 +93,7 @@ Highlights of the recent releases. Every version has full notes in [`docs/releas
 | 1.23 | Tax reporting: category groups, budget marks, tax forms and lines (a category on several lines, optionally only when tagged), tax-advantaged accounts and a rebuilt Tax Summary. KMyMoney files sync on re-upload. Microsoft Money 2000 import, and every Money investment activity as its own action (short sales, options, medium-term gains). Add Shares with a cost basis. Payee abbreviations and an "all payees except" filter. Accounts grouped by institution |
 | 1.22 | Pryvanta for Windows, the first official release. Folio and Pebble UI styles. Quick Add one-line transaction entry. Bucket budgets and transfers counted as budget income. Transfer categories. Duplicate detection on bank sync and import, and KMyMoney import. Deleted Transactions record. A page for each currency, with exchange rates before 1999. Prices refresh during market hours |
 | 1.21 | Crypto wallet accounts and cryptocurrencies with eight decimal places. The user guide in a side panel inside the app, searchable with `?`. A redesigned dashboard you arrange in place, with a net worth hero. Command palette (Ctrl/Cmd+K) and a mobile tab bar. Bills with a Custom frequency, estimated amounts and mortgage fees. Prices from a web page, US Treasury securities, time-weighted returns and market index comparison. Reports convert past amounts at the exchange rate of their own date |
-| 1.20 | Warranties (Tools > Warranties) with reminders and claims. Shared Expenses for trips and households. Payroll Deductions with yearly caps (Tools > Taxes). SimpleFIN bank sync. Convert a transaction into a transfer and back. Return of Capital. Microsoft Money 97-99 import. The user guide moved to [monize.net/docs](https://www.monize.net/docs/). A UI consistency pass and security and financial-math audits |
+| 1.20 | Warranties (Tools > Warranties) with reminders and claims. Shared Expenses for trips and households. Payroll Deductions with yearly caps (Tools > Taxes). SimpleFIN bank sync. Convert a transaction into a transfer and back. Return of Capital. Microsoft Money 97-99 import. The user guide moved to [monize.net/docs](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md). A UI consistency pass and security and financial-math audits |
 | 1.19 | Government bonds valued from their terms of issue, starting with Polish retail treasury bonds. Email receipts read brokerage trade confirmations and join buy-now-pay-later purchases to their repayments. Advanced transaction search. Hideable table columns and account-wide default views. Cash Flow Forecast dashboard widget, with overdue bills counted. OFX re-imports skip rows already imported. Exchange rates from the ECB via Frankfurter |
 | 1.18 | Bank sync through Open Banking (Enable Banking). Email receipts: order confirmations read from a mailbox and matched to transactions. Mortgage types: annuity, Canadian fixed, linear and interest-only. A bank debit settles a loan installment directly. Rules can split a row or convert it to a transfer. Cash Flow Sankey report |
 | 1.17 | Calendar view for transactions and investments, with day notes. Transaction rules (Tools > Rules) and an AI review inbox. Sort the register by any column. London Stock Exchange and Deutsche Börse price sources. Automatic backups copied off the machine (S3 and email). Several backend replicas with `CLUSTER_MODE=multi` |
@@ -304,18 +304,17 @@ Highlights of the recent releases. Every version has full notes in [`docs/releas
 - Sorting chips on the register, and a full-screen notification panel
 - Scan receipts with the camera, and share files from other apps into Pryvanta
 - A command palette (Ctrl/Cmd+K) that searches accounts, payees, categories, bills, securities, reports, pages, settings, transactions and the guide in one box
-- The [user guide](https://www.monize.net/docs/) inside the app: a side panel from the **?** on each page, screenshots in your current theme, offline, and **Learn more** links on tooltips, empty screens and error messages that open the exact section
+- The [user guide](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md) inside the app: a side panel from the **?** on each page, screenshots in your current theme, offline, and **Learn more** links on tooltips, empty screens and error messages that open the exact section
 - Guided tours of the main features, and a What's New digest after each update
 
 ### Self-Hosting and Operations
 - Docker Compose files for development, production, demo and several replicas, and a Helm chart for Kubernetes
-- A Windows installer for a single PC, with its own PostgreSQL, tray icon and automatic updates: no Docker needed ([Pryvanta for Windows](https://www.monize.net/docs/windows)). In beta now ([latest beta](https://github.com/kenlasko/monize/releases)); the first official release is 1.22.0
+- A Windows installer for a single PC, with its own PostgreSQL and tray icon: no Docker needed (automatic updates are off until Pryvanta has its own release feed) ([Pryvanta for Windows](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/windows.md)). In beta now ([latest beta](https://github.com/marcoslt13-star/Pryvanta/releases)); the first official release is 1.22.0
 - Several backend replicas with `CLUSTER_MODE=multi`, with PostgreSQL only and no Redis
 - Attachment storage in the database, on disk or in S3 (`ATTACHMENT_STORAGE_PROVIDER`); existing attachments are copied across when you switch
 - The automatic backup store on disk or in S3 (`BACKUP_STORAGE_PROVIDER`)
 - Optional PostgreSQL row-level security (`RLS_MODE`, off by default)
 - Admin -> Users shows the backup and attachment storage of each user; Admin -> Notifications switches on browser push
-- An "update available" banner for administrators (`UPDATE_CHECK_ENABLED`)
 - Every setting is described in [`.env.example`](.env.example)
 
 ### Security
@@ -557,7 +556,7 @@ monize/
 
 1. Clone the repository:
 ```bash
-git clone git@github.com:kenlasko/monize.git
+git clone git@github.com:marcoslt13-star/Pryvanta.git
 cd monize
 ```
 
@@ -778,16 +777,16 @@ installed for the current Windows account without administrator rights.
   will be **1.22.0**; releases before it, including 1.21.0, have no Windows
   installer.
 - **Download:** until 1.22.0, get the latest beta,
-  `Monize-Setup-<version>.exe`, from the one
-  [prerelease](https://github.com/kenlasko/monize/releases) named
+  `Pryvanta-Setup-<version>.exe`, from the one
+  [prerelease](https://github.com/marcoslt13-star/Pryvanta/releases) named
   "Windows beta". From 1.22.0 on, the installer is also on the
-  [latest release](https://github.com/kenlasko/monize/releases/latest). Until SignPath Foundation issues its certificate, the
+  [latest release](https://github.com/marcoslt13-star/Pryvanta/releases/latest). Until SignPath Foundation issues its certificate, the
   installer is signed with a test certificate Windows does not trust, so
   SmartScreen asks for confirmation. See the
   [code signing policy](#code-signing-policy).
 - **Reachable from that PC only.** Everything binds `127.0.0.1`: no phone,
   no other computer, no email (there are no SMTP settings), no OIDC. The
-  [Windows guide](https://www.monize.net/docs/windows#what-the-windows-app-cannot-do)
+  [Windows guide](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/windows.md#what-the-windows-app-cannot-do)
   lists everything this rules out.
 - **Data** lives in `%LOCALAPPDATA%\Monize` (`pgdata`, `attachments`,
   `backups`, `logs`, `config.json`); the tray's "Move data folder..." moves
@@ -798,7 +797,7 @@ installed for the current Windows account without administrator rights.
   for a full copy of the instance use
   [`desktop/scripts/Backup-Monize.ps1`](desktop/scripts/Backup-Monize.ps1),
   which restores under the same Windows account only. The guide's
-  [Backups and Disaster Recovery](https://www.monize.net/docs/windows#backups-and-disaster-recovery)
+  [Backups and Disaster Recovery](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/windows.md#backups-and-disaster-recovery)
   explains which copy restores where.
 - **Building it yourself:** [`desktop/README.md`](desktop/README.md).
 
@@ -875,7 +874,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io),
 certificate by [SignPath Foundation](https://signpath.org).
 
 - **What is signed:** `Monize.exe` and the installer,
-  `Monize-Setup-<version>.exe`, of Monize for Windows. They are built from
+  `Pryvanta-Setup-<version>.exe`, of Pryvanta for Windows. They are built from
   this repository by its GitHub Actions workflow and signed there through
   SignPath; nothing built anywhere else is signed. Third-party files in
   the installer, such as Electron's and PostgreSQL's, keep their own

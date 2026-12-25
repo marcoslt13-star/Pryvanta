@@ -158,7 +158,7 @@ describe('onGuideLinkClick', () => {
   it('opens the panel for a recognised guide link when the guide is bundled', () => {
     useHelpStore.getState().setGuideAvailable(true);
     const { event, preventDefault } = click();
-    onGuideLinkClick(event, 'https://www.monize.net/docs/budgets#rollover-rules');
+    onGuideLinkClick(event, 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md#rollover-rules');
     expect(preventDefault).toHaveBeenCalledTimes(1);
     expect(useHelpStore.getState().history).toEqual([
       { page: 'budgets', section: 'rollover-rules' },
@@ -175,7 +175,7 @@ describe('onGuideLinkClick', () => {
 
   it('leaves the click to the anchor while the manifest is not known yet', () => {
     const { event, preventDefault } = click();
-    onGuideLinkClick(event, 'https://www.monize.net/docs/budgets');
+    onGuideLinkClick(event, 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md');
     expect(preventDefault).not.toHaveBeenCalled();
     expect(useHelpStore.getState().open).toBe(false);
   });
@@ -183,7 +183,7 @@ describe('onGuideLinkClick', () => {
   it('leaves a modified click to the browser even when the guide is bundled', () => {
     useHelpStore.getState().setGuideAvailable(true);
     const { event, preventDefault } = click({ ctrlKey: true });
-    onGuideLinkClick(event, 'https://www.monize.net/docs/budgets');
+    onGuideLinkClick(event, 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md');
     expect(preventDefault).not.toHaveBeenCalled();
     expect(useHelpStore.getState().open).toBe(false);
   });

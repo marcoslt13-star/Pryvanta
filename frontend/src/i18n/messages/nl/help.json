@@ -28,7 +28,7 @@
     "title": "Help",
     "back": "Terug",
     "forward": "Vooruit",
-    "openOnline": "Openen op monize.net",
+    "openOnline": "Openen op GitHub",
     "pin": "Zet het helppaneel vast zodat het open blijft als je naar een andere pagina gaat",
     "unpin": "Maak het helppaneel los",
     "expand": "Helppaneel vergroten",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "De help kon niet worden geladen",
-      "body": "De handleiding is niet geladen. Probeer het opnieuw of lees deze pagina op monize.net.",
+      "body": "De handleiding is niet geladen. Probeer het opnieuw of lees deze pagina op GitHub.",
       "retry": "Opnieuw proberen"
     },
     "search": "Doorzoek de handleiding",
@@ -52,7 +52,7 @@
       "prompt": "Deze pagina heeft een rondleiding."
     },
     "version": "Handleiding voor Pryvanta {version}",
-    "latestOnline": "De nieuwste handleiding staat op monize.net"
+    "latestOnline": "De nieuwste handleiding staat op GitHub"
   },
   "search": {
     "title": "Doorzoek de handleiding",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Schermafbeelding",
-    "viewScreenshot": "Schermafbeelding bekijken op monize.net",
+    "viewScreenshot": "Schermafbeelding bekijken op GitHub",
     "callout": {
       "note": "Opmerking",
       "tip": "Tip",

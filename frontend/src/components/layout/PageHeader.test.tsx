@@ -109,7 +109,7 @@ describe('PageHeader', () => {
     const helpLink = screen.getByRole('link', HELP_LINK);
     expect(helpLink).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/accounts#financial-institutions',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/accounts.md#financial-institutions',
     );
     expect(helpLink).toHaveAttribute('target', '_blank');
     expect(helpLink).toHaveAttribute('rel', 'noopener noreferrer');

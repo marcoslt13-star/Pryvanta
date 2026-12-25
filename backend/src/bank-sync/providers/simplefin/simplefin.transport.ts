@@ -209,7 +209,7 @@ export class SimplefinTransport {
             servername: url.hostname,
             rejectUnauthorized: true,
             headers: {
-              "User-Agent": "Monize-SimpleFIN/1.0",
+              "User-Agent": "Pryvanta-SimpleFIN/1.0",
               Accept: method === "GET" ? "application/json" : "text/plain",
               // No decompression ambiguity: encoded responses fail closed.
               "Accept-Encoding": "identity",

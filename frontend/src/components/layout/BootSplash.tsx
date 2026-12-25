@@ -9,7 +9,7 @@ const SLOW_REVEAL_SECONDS = 12;
 // The logo springs in, then breathes with a halo in the palette's accent.
 const LOGO_IN_SECONDS = 0.7;
 const BOOT_GLOW_FALLBACK = '#3b82f6';
-// The arc of public/icons/monize-logo-transparent.svg; BootSplash.test.tsx holds them equal.
+// The arc of public/icons/pryvanta-logo-transparent.svg; BootSplash.test.tsx holds them equal.
 const BOOT_LOGO_PATH =
   'M412,262 L712,262 C812,262 880,340 880,440 C880,548 804,628 705,649 L705,579 C762,562 800,508 800,442 C800,386 756,340 694,340 L506,340 C464,340 440,300 412,262 Z';
 const BOOT_LOGO_BARS = [
