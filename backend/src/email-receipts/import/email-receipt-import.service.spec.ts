@@ -241,6 +241,8 @@ describe("importFiles", () => {
     expect(h.dataSource.transaction).not.toHaveBeenCalled();
   });
 
+  // Parses the full cap of messages: about 1 s alone, several under a full
+  // parallel run, so it does not fit the default 5 s.
   it("does not read more than the cap and says how many were left out", async () => {
     const h = setup();
     const one = "From a@x\nSubject: S\n\nbody\n";
@@ -254,7 +256,7 @@ describe("importFiles", () => {
     expect(result.files[0].messages).toBe(MAX_IMPORT_MESSAGES);
     expect(result.files[1].messages).toBe(0);
     expect(result.truncated).toBe(3 + 1);
-  });
+  }, 30_000);
 
   it("reports busy when the poll lease is held", async () => {
     const h = setup();

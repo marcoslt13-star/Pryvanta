@@ -82,6 +82,12 @@ describe("installGracefulShutdown", () => {
 
   const releaseAll = () => releases.forEach((release) => release());
 
+  // A fixed sleep loses on a loaded machine: shutdown then closes the listener
+  // before the request connects. Wait until the server holds it.
+  const arrived = async (count = 1) => {
+    while (releases.length < count) await tick(5);
+  };
+
   function install(
     overrides: {
       drainTimeoutMs?: number;
@@ -114,7 +120,7 @@ describe("installGracefulShutdown", () => {
   it("lets an in-flight request finish, tells the client to drop the connection, then closes the app", async () => {
     const { handle, exit, closeApp } = install();
     const slow = get(port, "/slow", agent);
-    await tick(50);
+    await arrived();
 
     const done = handle.shutdown("SIGTERM");
     await tick(50);
@@ -139,7 +145,7 @@ describe("installGracefulShutdown", () => {
   it("closes a connection whose response had already started, once it finishes", async () => {
     const { handle, logger } = install();
     const started = get(port, "/started", agent);
-    await tick(50);
+    await arrived();
 
     const t0 = Date.now();
     const done = handle.shutdown("SIGTERM");
@@ -159,7 +165,7 @@ describe("installGracefulShutdown", () => {
     const hung = get(port, "/slow", agent).catch(
       (error: NodeJS.ErrnoException) => error,
     );
-    await tick(50);
+    await arrived();
 
     await handle.shutdown("SIGTERM");
 
@@ -178,7 +184,7 @@ describe("installGracefulShutdown", () => {
     const hung = get(port, "/slow", agent).catch(
       (error: NodeJS.ErrnoException) => error,
     );
-    await tick(50);
+    await arrived();
 
     const done = handle.shutdown("SIGTERM");
     const req = new IncomingMessage(new Socket());
@@ -199,7 +205,7 @@ describe("installGracefulShutdown", () => {
   it("keeps handling a repeated signal, and shuts down once", async () => {
     const { closeApp, exit, emit, signals } = install();
     const slow = get(port, "/slow", agent);
-    await tick(50);
+    await arrived();
 
     emit("SIGTERM");
     // Still listening: with none left, the real process would die here.

@@ -25,7 +25,7 @@ npm run test:unit          # Unit tests only (src/**/*.spec.ts); no database nee
 npm run test:changed       # Specs related to changes since origin/main plus every guard; prints failures only; no coverage
 npm run test:integration   # test/integration/*.spec.ts against real PG, one worker
 npm run test:cov           # Coverage report (95% lines, 94% stmts, 95% funcs, 85% branches)
-npm run test:e2e           # test/*.e2e-spec.ts -- not a CI gate; three of five suites are broken (docs/backend/testing.md)
+npm run test:e2e           # test/*.e2e-spec.ts -- not a CI gate; all five suites are broken (docs/backend/testing.md)
 npm run i18n:pseudo        # Regenerate the xx pseudo-locale from en
 npm run i18n:check         # Verify the pseudo-locale is up to date (not a CI gate for this layer; run it anyway)
 npm run migration:lint     # Idempotency lint over database/migrations (CI gate)

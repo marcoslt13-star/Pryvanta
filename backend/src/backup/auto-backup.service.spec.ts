@@ -13,6 +13,7 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
+  realpathSync,
 } from "fs";
 import { join } from "path";
 import { tmpdir } from "os";
@@ -56,6 +57,10 @@ import {
   parseSchemaColumns,
   statementClaims,
 } from "../common/db/raw-sql-columns";
+
+// macOS reaches its temp folder through a symlink, and these paths are compared
+// after resolution, so start from the resolved one.
+const TEMP_ROOT = realpathSync(tmpdir());
 
 jest.mock("../common/db/scoped-db", () =>
   jest.requireActual("../test-helpers/scoped-db-testing").scopedDbMockModule(),
@@ -389,7 +394,7 @@ describe("AutoBackupService", () => {
     });
     jest.setSystemTime(SUITE_CLOCK);
 
-    root = mkdtempSync(join(tmpdir(), "monize-backup-spec-"));
+    root = mkdtempSync(join(TEMP_ROOT, "monize-backup-spec-"));
     defaultEnv = { BACKUP_CONTAINER_DIR: root };
 
     isDemo = false;
@@ -805,7 +810,7 @@ describe("AutoBackupService", () => {
     });
 
     it("refuses to enable a folder outside the permitted roots", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-elsewhere-"));
+      const outside = mkdtempSync(join(TEMP_ROOT, "monize-elsewhere-"));
       try {
         storePolicy({ folderPath: outside });
 
@@ -1099,7 +1104,7 @@ describe("AutoBackupService", () => {
       // than /data/backups. Probing only the default reported "no storage" for
       // a working configured root, and the banner then refused to re-arm a
       // schedule that would have saved and run.
-      const other = mkdtempSync(join(tmpdir(), "monize-backup-other-"));
+      const other = mkdtempSync(join(TEMP_ROOT, "monize-backup-other-"));
       try {
         const svc = await createService({
           BACKUP_CONTAINER_DIR: join(root, "does-not-exist", "nested"),
@@ -1123,7 +1128,9 @@ describe("AutoBackupService", () => {
       // the same containment the write does -- before touching the filesystem,
       // or it leaves a probe file outside the approved volume and then reports a
       // configuration available that `resolveUserFolder` refuses.
-      const outside = mkdtempSync(join(tmpdir(), "monize-capability-outside-"));
+      const outside = mkdtempSync(
+        join(TEMP_ROOT, "monize-capability-outside-"),
+      );
       // Observe the real `writeFile` rather than replacing it: an empty
       // directory afterwards is also what a probe that cleaned up after itself
       // would leave, so the directory listing alone cannot tell "never wrote"
@@ -1149,7 +1156,7 @@ describe("AutoBackupService", () => {
     });
 
     it("refuses a stored root symlinked out of the permitted roots (F3RB-R1-001)", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-capability-target-"));
+      const outside = mkdtempSync(join(TEMP_ROOT, "monize-capability-target-"));
       const link = join(root, "stored-escape");
       try {
         await fs.symlink(outside, link);
@@ -1168,7 +1175,9 @@ describe("AutoBackupService", () => {
     it("still reports an enabled-but-out-of-policy row as unavailable rather than throwing", async () => {
       // The admin has to be able to load the page and switch such a schedule
       // off; capability answering "no" is what the banner needs, not an error.
-      const outside = mkdtempSync(join(tmpdir(), "monize-capability-enabled-"));
+      const outside = mkdtempSync(
+        join(TEMP_ROOT, "monize-capability-enabled-"),
+      );
       try {
         storePolicy({ enabled: true, folderPath: outside });
 
@@ -1225,7 +1234,7 @@ describe("AutoBackupService", () => {
 
   describe("permitted roots", () => {
     it("refuses a writable directory outside every permitted root", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-elsewhere-"));
+      const outside = mkdtempSync(join(TEMP_ROOT, "monize-elsewhere-"));
       try {
         const result = await service.validateFolder(outside);
 
@@ -1247,7 +1256,7 @@ describe("AutoBackupService", () => {
     });
 
     it("accepts a directory an operator has permitted", async () => {
-      const second = mkdtempSync(join(tmpdir(), "monize-second-root-"));
+      const second = mkdtempSync(join(TEMP_ROOT, "monize-second-root-"));
       try {
         service = await createService({ BACKUP_ALLOWED_ROOTS: second });
 
@@ -1261,7 +1270,7 @@ describe("AutoBackupService", () => {
     });
 
     it("refuses a symlink inside a permitted root that points out of it", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-symlink-target-"));
+      const outside = mkdtempSync(join(TEMP_ROOT, "monize-symlink-target-"));
       const escape = join(root, "escape");
       try {
         await fs.symlink(outside, escape);
@@ -1290,7 +1299,7 @@ describe("AutoBackupService", () => {
         // a symlink anywhere in `<root>/<ab>/<cd>/<userId>` used to redirect the
         // write while the base still looked clean. The final path has to be
         // canonicalised too.
-        const outside = mkdtempSync(join(tmpdir(), "monize-shard-target-"));
+        const outside = mkdtempSync(join(TEMP_ROOT, "monize-shard-target-"));
         const linkPath = pick(folderFor());
         try {
           await fs.mkdir(join(linkPath, ".."), { recursive: true });
@@ -1529,7 +1538,7 @@ describe("AutoBackupService", () => {
     });
 
     it("reports a store it cannot enumerate as unknown rather than as empty", async () => {
-      const outside = mkdtempSync(join(tmpdir(), "monize-unreadable-"));
+      const outside = mkdtempSync(join(TEMP_ROOT, "monize-unreadable-"));
       try {
         mockSettingsRepo.findOne.mockResolvedValue(
           createSettings({ enabled: true, folderPath: outside }),

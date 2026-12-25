@@ -81,19 +81,19 @@ lease test in `security-price.service.spec.ts`, 2026-12-01). Mock `fetch` by
 assigning `global.fetch` or `jest.spyOn(global, "fetch")`; a spec that calls the
 refusing `fetch` on purpose clears the record with `takeUnmockedFetchCalls()`.
 
-## `test/*.e2e-spec.ts` is not a gate, and three of the five suites are broken
+## `test/*.e2e-spec.ts` is not a gate, and all five suites are broken
 
 CI runs `test:unit` and `test:integration` (filtered to `test/integration/*.spec.ts`). Nothing runs `test:e2e`, and separate rot accumulated behind a since-fixed compile error (`npm run typecheck` now closes the compile half in CI):
 
 | Suite | State | Why |
 |---|---|---|
-| `test/payee-detail.e2e-spec.ts` | passes (9 tests) | fine; this is the spec that caught the raw-select transformer class of bug |
-| `test/category-detail.e2e-spec.ts` | passes (9 tests) | fine; same shape as the payee one |
+| `test/payee-detail.e2e-spec.ts` | fails (9 tests) | its test module provides neither `I18nService` nor `CLUSTER_MODE`, which `DelegationService` and `SystemAlertMonitorService` now need |
+| `test/category-detail.e2e-spec.ts` | fails (9 tests) | its test module provides neither `I18nService` nor `CLUSTER_MODE`, which `DelegationService` and `SystemAlertMonitorService` now need |
 | `test/payees.e2e-spec.ts` | fails | calls services directly, so no request scope; never converted for RLS (`withScopedDb` throws without ambient context) |
 | `test/auth.e2e-spec.ts` | fails | `AuthController` gained a `TokenService` dependency its test module does not provide |
 | `test/transactions.e2e-spec.ts` | fails | `DelegateTransferMaskInterceptor` gained a `CrossOwnerAccessService` dependency its test module does not provide |
 
-Repair them or delete them -- what they must not stay is present, cited, and dead. Do not add `test:e2e` to CI until the three are fixed; it will be red.
+Repair them or delete them -- what they must not stay is present, cited, and dead. Do not add `test:e2e` to CI until all five are fixed; it will be red.
 
 ## An integration suite that wants RLS enforced needs two connections
 

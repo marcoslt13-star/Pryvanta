@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync } from "fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, realpathSync } from "fs";
 import { tmpdir } from "os";
 import { join, posix, win32 } from "path";
 
@@ -7,6 +7,10 @@ import {
   BackupPathNotAllowedError,
   resolveAllowedRoots,
 } from "./backup-paths";
+
+// macOS reaches its temp folder through a symlink, and these paths are compared
+// after resolution, so start from the resolved one.
+const TEMP_ROOT = realpathSync(tmpdir());
 
 /**
  * `BACKUP_ALLOWED_ROOTS` parsing and the containment check under both
@@ -83,7 +87,7 @@ describe("assertWithinAllowedRoots", () => {
     let root: string;
 
     beforeEach(() => {
-      root = mkdtempSync(join(tmpdir(), "monize-backup-paths-"));
+      root = mkdtempSync(join(TEMP_ROOT, "monize-backup-paths-"));
     });
 
     afterEach(() => {
