@@ -42,6 +42,9 @@ updates:
       # Remove this when that plan's last task merges.
       - dependency-name: "typeorm"
         update-types: ["version-update:semver-major"]
+      # ts-loader 10 requires TypeScript 7; lift with the typescript rule above.
+      - dependency-name: "ts-loader"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "npm"
     directory: "/frontend"
