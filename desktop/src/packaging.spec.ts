@@ -87,7 +87,7 @@ describe("electron-builder.yml", () => {
       "perMachine: false",
       "allowToChangeInstallationDirectory: true",
       "include: build/installer.nsh",
-      "artifactName: Monize-Setup-${version}.${ext}",
+      "artifactName: Pryvanta-Setup-${version}.${ext}",
       "deleteAppDataOnUninstall: false",
     ]) {
       expect(nsis).toContain(`  ${line}\n`);
@@ -97,22 +97,22 @@ describe("electron-builder.yml", () => {
     expect(nsis).not.toMatch(/differentialPackage:\s*false/);
     expect(block("win")).toMatch(/target: nsis\n\s+arch:\n\s+- x64\n/);
     expect(block("publish")).toMatch(
-      /provider: github\n\s+owner: kenlasko\n\s+repo: monize\n/,
+      /provider: github\n\s+owner: marcoslt13-star\n\s+repo: Pryvanta\n/,
     );
     expect(config).not.toMatch(/^electronVersion:/m);
     expect(pkg.devDependencies.electron).toMatch(/^\d+\.\d+\.\d+$/);
     expect(pkg.devDependencies["electron-builder"]).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
-  it("names the setup program Monize Setup, and only the setup program", () => {
+  it("names the setup program Pryvanta Setup, and only the setup program", () => {
     // The installer's FileDescription (what Task Manager shows) is the
     // package description; Monize.exe's is productName.
-    expect(block("extraMetadata").trim()).toBe("description: Monize Setup");
-    expect(config).toMatch(/^productName: Monize$/m);
+    expect(block("extraMetadata").trim()).toBe("description: Pryvanta Setup");
+    expect(config).toMatch(/^productName: Pryvanta$/m);
     // The template's shortcut and "Installed apps" comments use the same
     // value, so installer.nsh puts the application's name back there.
     expect(nsh).toMatch(
-      /!ifdef APP_DESCRIPTION\n\s+!undef APP_DESCRIPTION\n!endif\n!define APP_DESCRIPTION "Monize"\n/,
+      /!ifdef APP_DESCRIPTION\n\s+!undef APP_DESCRIPTION\n!endif\n!define APP_DESCRIPTION "Pryvanta"\n/,
     );
   });
 

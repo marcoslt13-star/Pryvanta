@@ -303,7 +303,7 @@ export class DeutscheBoerseFinanceService implements QuoteProvider {
       }
 
       const frames: DbgTimeseriesFrame[] = [];
-      const requestId = "monize-ts";
+      const requestId = "pryvanta-ts";
       let authenticated = false;
       let settled = false;
       let idleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -365,7 +365,7 @@ export class DeutscheBoerseFinanceService implements QuoteProvider {
         socket.send(
           JSON.stringify({
             subscribeAuthentication: { token },
-            requestId: "monize-auth",
+            requestId: "pryvanta-auth",
           }),
         );
       });

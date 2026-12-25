@@ -117,12 +117,12 @@ describe('HelpMenu', () => {
     const reportIssue = screen.getByText('Report an issue').closest('a');
     expect(reportIssue).toHaveAttribute(
       'href',
-      'https://github.com/kenlasko/monize/issues/new',
+      'https://github.com/marcoslt13-star/Pryvanta/issues/new',
     );
     expect(reportIssue).toHaveAttribute('target', '_blank');
     expect(screen.getByText('Discussions').closest('a')).toHaveAttribute(
       'href',
-      'https://github.com/kenlasko/monize/discussions',
+      'https://github.com/marcoslt13-star/Pryvanta/discussions',
     );
   });
 

@@ -3,7 +3,7 @@ import type { HelpTocEntry } from '@/lib/help';
 /**
  * Remark step that gives the guide's Markdown the meaning the website gives it
  * (`scripts/website-docs/markdown.mjs`), so the same page reads the same in the
- * app and on monize.net:
+ * app and on GitHub:
  *
  * - every `##` and deeper heading gets a GitHub-style slug id. The `##` and
  *   `###` ids are taken from the page's table of contents, in order, so the

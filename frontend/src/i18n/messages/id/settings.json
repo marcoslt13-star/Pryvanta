@@ -490,7 +490,7 @@
     "docs": {
       "label": "Dokumentasi",
       "description": "Jelajahi panduan pengguna.",
-      "openOnline": "Buka di monize.net"
+      "openOnline": "Buka di GitHub"
     },
     "supportBackup": {
       "label": "Buat cadangan dukungan",
@@ -523,7 +523,7 @@
     },
     "license": {
       "label": "Lisensi",
-      "description": "Monize adalah perangkat lunak bebas di bawah GNU AGPL v3."
+      "description": "Pryvanta adalah perangkat lunak bebas di bawah GNU AGPL v3, berbasis Monize karya kenlasko."
     },
     "securityPolicy": {
       "label": "Kebijakan keamanan",

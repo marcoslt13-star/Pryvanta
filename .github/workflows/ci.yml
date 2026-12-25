@@ -1409,7 +1409,7 @@ jobs:
           Write-Host "Monize.exe: $($sig.Status), $($sig.SignerCertificate.Subject), $($sig.SignerCertificate.Thumbprint)"
           Copy-Item -LiteralPath $signed -Destination release/win-unpacked/Monize.exe -Force
           Get-ChildItem -LiteralPath release -File |
-            Where-Object { $_.Name -match '^(Monize-Setup-.*|latest\.yml|beta\.yml)$' } |
+            Where-Object { $_.Name -match '^(Pryvanta-Setup-.*|latest\.yml|beta\.yml)$' } |
             Remove-Item
           npm run dist:prepackaged
           if ($LASTEXITCODE -ne 0) { throw "electron-builder --prepackaged exited with $LASTEXITCODE" }
@@ -1420,7 +1420,7 @@ jobs:
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: monize-installer-unsigned
-          path: desktop/release/Monize-Setup-*.exe
+          path: desktop/release/Pryvanta-Setup-*.exe
           if-no-files-found: error
           retention-days: 1
       # desktop/signpath/monize-installer.xml is the artifact configuration.
@@ -1446,8 +1446,8 @@ jobs:
         if: github.repository_owner == 'kenlasko'
         working-directory: desktop
         run: |
-          $signed = @(Get-ChildItem -LiteralPath (Join-Path $env:RUNNER_TEMP 'signed-installer') -Filter 'Monize-Setup-*.exe' -File)
-          if ($signed.Count -ne 1) { throw "expected one signed Monize-Setup-*.exe from SignPath, found $($signed.Count)" }
+          $signed = @(Get-ChildItem -LiteralPath (Join-Path $env:RUNNER_TEMP 'signed-installer') -Filter 'Pryvanta-Setup-*.exe' -File)
+          if ($signed.Count -ne 1) { throw "expected one signed Pryvanta-Setup-*.exe from SignPath, found $($signed.Count)" }
           if (-not (Test-Path -LiteralPath (Join-Path release $signed[0].Name))) { throw "SignPath returned $($signed[0].Name), which this build did not make" }
           Copy-Item -LiteralPath $signed[0].FullName -Destination release -Force
           $installer = Get-AuthenticodeSignature -LiteralPath (Join-Path release $signed[0].Name)
@@ -1473,8 +1473,8 @@ jobs:
         timeout-minutes: 30
         run: |
           $dataDir = Join-Path $env:USERPROFILE 'monize smoke data'
-          $installer = @(Get-ChildItem -Path desktop/release -Filter 'Monize-Setup-*.exe' -File | Where-Object { $_.Extension -ieq '.exe' })
-          if ($installer.Count -ne 1) { throw "expected one Monize-Setup-*.exe in desktop/release, found $($installer.Count)" }
+          $installer = @(Get-ChildItem -Path desktop/release -Filter 'Pryvanta-Setup-*.exe' -File | Where-Object { $_.Extension -ieq '.exe' })
+          if ($installer.Count -ne 1) { throw "expected one Pryvanta-Setup-*.exe in desktop/release, found $($installer.Count)" }
           pwsh -NoProfile -File desktop/scripts/smoke-install.ps1 -Installer $installer[0].FullName -DataDir $dataDir
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
@@ -1497,8 +1497,8 @@ jobs:
         with:
           name: monize-windows-installer
           path: |
-            desktop/release/Monize-Setup-*.exe
-            desktop/release/Monize-Setup-*.exe.blockmap
+            desktop/release/Pryvanta-Setup-*.exe
+            desktop/release/Pryvanta-Setup-*.exe.blockmap
             desktop/release/latest.yml
             desktop/release/beta.yml
           if-no-files-found: error
@@ -1610,19 +1610,19 @@ jobs:
       matrix:
         include:
           - name: backend
-            image: ghcr.io/kenlasko/monize-backend
+            image: ghcr.io/marcoslt13-star/pryvanta-backend
             context: .
             file: backend/Dockerfile
             workdir: backend
-            title: Monize Backend
-            description: Backend for Monize, a self-hosted personal finance app
+            title: Pryvanta Backend
+            description: Backend for Pryvanta, a self-hosted personal finance app
           - name: frontend
-            image: ghcr.io/kenlasko/monize-frontend
+            image: ghcr.io/marcoslt13-star/pryvanta-frontend
             context: frontend
             file: frontend/Dockerfile
             workdir: frontend
-            title: Monize Frontend
-            description: Frontend for Monize, a self-hosted personal finance app
+            title: Pryvanta Frontend
+            description: Frontend for Pryvanta, a self-hosted personal finance app
     steps:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
         with:
@@ -1686,8 +1686,8 @@ jobs:
           annotations: |
             index:org.opencontainers.image.title=${{ matrix.title }}
             index:org.opencontainers.image.description=${{ matrix.description }}
-            index:org.opencontainers.image.source=https://github.com/kenlasko/monize
-            index:org.opencontainers.image.url=https://github.com/kenlasko/monize
+            index:org.opencontainers.image.source=https://github.com/marcoslt13-star/Pryvanta
+            index:org.opencontainers.image.url=https://github.com/marcoslt13-star/Pryvanta
             index:org.opencontainers.image.authors=ken.lasko@gmail.com
             index:org.opencontainers.image.vendor=Ken Lasko
             index:org.opencontainers.image.revision=${{ needs.prepare-release.outputs.git_sha }}
@@ -1893,7 +1893,7 @@ jobs:
             echo "::error::The Windows installer is $BUILT_VERSION, the release is $VERSION"
             exit 1
           fi
-          for file in "Monize-Setup-${VERSION}.exe" "Monize-Setup-${VERSION}.exe.blockmap" latest.yml; do
+          for file in "Pryvanta-Setup-${VERSION}.exe" "Pryvanta-Setup-${VERSION}.exe.blockmap" latest.yml; do
             if [ ! -f "$DIR/$file" ]; then
               echo "::error::The Windows installer artifact has no $file"
               exit 1
@@ -1909,8 +1909,8 @@ jobs:
           DIR: ${{ runner.temp }}/windows-installer
         run: |
           ASSETS=(
-            "$DIR/Monize-Setup-${VERSION}.exe"
-            "$DIR/Monize-Setup-${VERSION}.exe.blockmap"
+            "$DIR/Pryvanta-Setup-${VERSION}.exe"
+            "$DIR/Pryvanta-Setup-${VERSION}.exe.blockmap"
             "$DIR/latest.yml"
           )
           if [ -n "$NOTES_PATH" ]; then
@@ -1926,7 +1926,7 @@ jobs:
           fi
 
   # Publishes the Helm chart to GHCR as an OCI artifact
-  # (oci://ghcr.io/kenlasko/charts/monize), which is what Artifact Hub indexes.
+  # (oci://ghcr.io/marcoslt13-star/charts/monize), which is what Artifact Hub indexes.
   # Runs only after the release exists, so a chart version never points at a
   # release that failed. The chart is packaged from the same gated revision the
   # images were built from (the default checkout ref), with version and
@@ -1973,8 +1973,8 @@ jobs:
           VERSION: ${{ needs.prepare-release.outputs.version }}
         run: |
           set -euo pipefail
-          sed -i -E "s#(ghcr\.io/kenlasko/monize-(backend|frontend)):latest#\1:${VERSION}#" helm/Chart.yaml
-          [ "$(grep -c "ghcr.io/kenlasko/monize-.*:${VERSION}\$" helm/Chart.yaml)" -eq 2 ] \
+          sed -i -E "s#(ghcr\.io/marcoslt13-star/pryvanta-(backend|frontend)):latest#\1:${VERSION}#" helm/Chart.yaml
+          [ "$(grep -c "ghcr.io/marcoslt13-star/pryvanta-.*:${VERSION}\$" helm/Chart.yaml)" -eq 2 ] \
             || { echo "::error::artifacthub.io/images was not pinned to ${VERSION}"; exit 1; }
       - name: Package chart
         env:
@@ -1991,7 +1991,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$GH_TOKEN" | helm registry login ghcr.io -u "$ACTOR" --password-stdin
-          helm push "$RUNNER_TEMP/monize-${VERSION}.tgz" oci://ghcr.io/kenlasko/charts 2>&1 | tee "$RUNNER_TEMP/push.log"
+          helm push "$RUNNER_TEMP/monize-${VERSION}.tgz" oci://ghcr.io/marcoslt13-star/charts 2>&1 | tee "$RUNNER_TEMP/push.log"
           DIGEST=$(sed -n -E 's/^Digest: (sha256:[0-9a-f]{64})$/\1/p' "$RUNNER_TEMP/push.log")
           [ -n "$DIGEST" ] || { echo "::error::helm push printed no digest"; exit 1; }
           echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
@@ -2007,7 +2007,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$GH_TOKEN" | cosign login ghcr.io -u "$ACTOR" --password-stdin
-          cosign sign --yes "ghcr.io/kenlasko/charts/monize@${DIGEST}"
+          cosign sign --yes "ghcr.io/marcoslt13-star/charts/monize@${DIGEST}"
 
   # ---------------------------------------------------------------------------
   # Preview publish (push to main)
@@ -2129,19 +2129,19 @@ jobs:
       matrix:
         include:
           - name: backend
-            image: ghcr.io/kenlasko/monize-backend
+            image: ghcr.io/marcoslt13-star/pryvanta-backend
             context: .
             file: backend/Dockerfile
             workdir: backend
-            title: Monize Backend
-            description: Backend for Monize, a self-hosted personal finance app
+            title: Pryvanta Backend
+            description: Backend for Pryvanta, a self-hosted personal finance app
           - name: frontend
-            image: ghcr.io/kenlasko/monize-frontend
+            image: ghcr.io/marcoslt13-star/pryvanta-frontend
             context: frontend
             file: frontend/Dockerfile
             workdir: frontend
-            title: Monize Frontend
-            description: Frontend for Monize, a self-hosted personal finance app
+            title: Pryvanta Frontend
+            description: Frontend for Pryvanta, a self-hosted personal finance app
     steps:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
         with:
@@ -2206,8 +2206,8 @@ jobs:
           annotations: |
             index:org.opencontainers.image.title=${{ matrix.title }}
             index:org.opencontainers.image.description=${{ matrix.description }}
-            index:org.opencontainers.image.source=https://github.com/kenlasko/monize
-            index:org.opencontainers.image.url=https://github.com/kenlasko/monize
+            index:org.opencontainers.image.source=https://github.com/marcoslt13-star/Pryvanta
+            index:org.opencontainers.image.url=https://github.com/marcoslt13-star/Pryvanta
             index:org.opencontainers.image.authors=ken.lasko@gmail.com
             index:org.opencontainers.image.vendor=Ken Lasko
             index:org.opencontainers.image.revision=${{ needs.prepare-preview.outputs.git_sha }}
@@ -2280,9 +2280,9 @@ jobs:
           fi
           TAG="v${VERSION}"
           shopt -s nullglob
-          ASSETS=("$DIR"/Monize-Setup-*.exe "$DIR"/Monize-Setup-*.exe.blockmap "$DIR"/*.yml)
-          if [ ! -f "$DIR/Monize-Setup-${VERSION}.exe" ]; then
-            echo "::error::The artifact has no Monize-Setup-${VERSION}.exe"
+          ASSETS=("$DIR"/Pryvanta-Setup-*.exe "$DIR"/Pryvanta-Setup-*.exe.blockmap "$DIR"/*.yml)
+          if [ ! -f "$DIR/Pryvanta-Setup-${VERSION}.exe" ]; then
+            echo "::error::The artifact has no Pryvanta-Setup-${VERSION}.exe"
             exit 1
           fi
           {
@@ -2290,7 +2290,7 @@ jobs:
             echo
             echo "Betas are not tested as much as releases. Back up first (Settings > Backup) and keep your recovery key. An installed beta updates itself to the next beta or the next release, whichever is newer."
             echo
-            echo "Download Monize-Setup-${VERSION}.exe below. Windows SmartScreen may warn about it until the installer's certificate has built up a reputation: choose More info, then Run anyway."
+            echo "Download Pryvanta-Setup-${VERSION}.exe below. Windows SmartScreen may warn about it until the installer's certificate has built up a reputation: choose More info, then Run anyway."
           } > "$RUNNER_TEMP/beta-notes.md"
           gh release create "$TAG" \
             --repo "$REPO" \

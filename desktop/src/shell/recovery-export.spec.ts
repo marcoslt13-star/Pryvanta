@@ -22,7 +22,7 @@ describe("recoveryKeyFileText", () => {
 
   it("holds the date and the application version", () => {
     expect(text).toContain("2026-11-13");
-    expect(text).toContain("Monize 1.21.0");
+    expect(text).toContain("Pryvanta 1.21.0");
   });
 
   it("says what the key restores and where to keep the file", () => {
@@ -53,6 +53,6 @@ describe("what the key never reaches", () => {
   });
 
   it("proposes the agreed file name", () => {
-    expect(RECOVERY_EXPORT_FILE_NAME).toBe("Monize recovery key.txt");
+    expect(RECOVERY_EXPORT_FILE_NAME).toBe("Pryvanta recovery key.txt");
   });
 });

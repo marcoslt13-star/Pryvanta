@@ -36,7 +36,7 @@ describe('ReleaseNotesMarkdown', () => {
   it('opens a guide link in the help panel on a plain click', () => {
     useHelpStore.getState().setGuideAvailable(true);
     render(
-      <ReleaseNotesMarkdown content="See [Budgets](https://www.monize.net/docs/budgets)." />,
+      <ReleaseNotesMarkdown content="See [Budgets](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md)." />,
     );
     fireEvent.click(screen.getByRole('link', { name: 'Budgets' }));
     expect(useHelpStore.getState().open).toBe(true);
@@ -46,7 +46,7 @@ describe('ReleaseNotesMarkdown', () => {
   it('leaves a modified click on a guide link to the browser', () => {
     useHelpStore.getState().setGuideAvailable(true);
     render(
-      <ReleaseNotesMarkdown content="See [Budgets](https://www.monize.net/docs/budgets)." />,
+      <ReleaseNotesMarkdown content="See [Budgets](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/budgets.md)." />,
     );
     fireEvent.click(screen.getByRole('link', { name: 'Budgets' }), { ctrlKey: true });
     expect(useHelpStore.getState().open).toBe(false);

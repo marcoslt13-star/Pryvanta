@@ -157,7 +157,7 @@ export class HelpService {
   /**
    * `search_help`, for the assistant and the MCP tool alike: the scorer
    * `search` runs (no screen to boost), each hit with its section's own text
-   * capped to `LLM_HELP_TEXT_MAX_CHARS` and the monize.net link a model cites.
+   * capped to `LLM_HELP_TEXT_MAX_CHARS` and the online guide link a model cites.
    * It reads only the bundled guide, never a user's data, so it needs no
    * database scope and answers a delegate exactly as it answers the owner.
    */

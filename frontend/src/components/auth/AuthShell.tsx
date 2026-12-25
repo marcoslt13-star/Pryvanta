@@ -84,7 +84,7 @@ export function AuthShell({
         <div className={cn('ui-auth-column relative w-full space-y-6', wide ? 'max-w-lg' : 'max-w-md')}>
           <div className="ui-auth-head text-center">
             <Image
-              src="/icons/monize-logo-transparent.svg"
+              src="/icons/pryvanta-logo-transparent.svg"
               alt="Pryvanta"
               width={88}
               height={88}

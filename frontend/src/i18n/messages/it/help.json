@@ -28,7 +28,7 @@
     "title": "Guida",
     "back": "Indietro",
     "forward": "Avanti",
-    "openOnline": "Apri su monize.net",
+    "openOnline": "Apri su GitHub",
     "pin": "Fissa il pannello della guida per tenerlo aperto mentre passi da una pagina all'altra",
     "unpin": "Sblocca il pannello della guida",
     "expand": "Espandi il pannello della guida",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "Impossibile caricare la guida",
-      "body": "La guida non è stata caricata. Riprova oppure leggi questa pagina su monize.net.",
+      "body": "La guida non è stata caricata. Riprova oppure leggi questa pagina su GitHub.",
       "retry": "Riprova"
     },
     "search": "Cerca nella guida",
@@ -52,7 +52,7 @@
       "prompt": "Questa pagina ha un tour guidato."
     },
     "version": "Guida di Pryvanta {version}",
-    "latestOnline": "La guida più recente è su monize.net"
+    "latestOnline": "La guida più recente è su GitHub"
   },
   "search": {
     "title": "Cerca nella guida",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Schermata",
-    "viewScreenshot": "Visualizza la schermata su monize.net",
+    "viewScreenshot": "Visualizza la schermata su GitHub",
     "callout": {
       "note": "Nota",
       "tip": "Suggerimento",

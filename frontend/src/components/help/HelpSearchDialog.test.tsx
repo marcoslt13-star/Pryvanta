@@ -31,7 +31,7 @@ function pageOf(slug: string): HelpPage {
       { depth: 2, id: 'alerts', heading: 'Alerts' },
       { depth: 2, id: 'rollover', heading: 'Rollover' },
     ],
-    onlineUrl: `https://www.monize.net/docs/${slug}`,
+    onlineUrl: `https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/${slug}.md`,
     images: {},
   };
 }

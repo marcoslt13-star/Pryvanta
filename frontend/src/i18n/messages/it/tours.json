@@ -730,7 +730,7 @@
           },
           "panelControls": {
             "title": "Controlli del pannello",
-            "body": "Scorri le pagine aperte con **Indietro** e **Avanti**, usa **Cerca** nella guida, **Fissa** il pannello perché resti aperto sulle altre pagine, oppure apri la pagina su monize.net. Fai clic su **Chiudi** (la **X**) per continuare."
+            "body": "Scorri le pagine aperte con **Indietro** e **Avanti**, usa **Cerca** nella guida, **Fissa** il pannello perché resti aperto sulle altre pagine, oppure apri la pagina su GitHub. Fai clic su **Chiudi** (la **X**) per continuare."
           },
           "helpMenu": {
             "title": "Il menu Aiuto",

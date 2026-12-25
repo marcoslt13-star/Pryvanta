@@ -21,7 +21,7 @@ backend:
   # -- Image settings
   image:
     registry: ghcr.io
-    repository: kenlasko/monize-backend
+    repository: marcoslt13-star/pryvanta-backend
     # Empty = the chart's appVersion: the release version for a published
     # chart, "latest" for an install from a source checkout.
     tag: ""
@@ -432,7 +432,7 @@ frontend:
   # -- Image settings
   image:
     registry: ghcr.io
-    repository: kenlasko/monize-frontend
+    repository: marcoslt13-star/pryvanta-frontend
     # Empty = the chart's appVersion: the release version for a published
     # chart, "latest" for an install from a source checkout.
     tag: ""

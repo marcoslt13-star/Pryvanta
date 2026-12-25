@@ -323,7 +323,7 @@ export function AppHeader() {
               className="ui-wordmark hidden xl:flex xl:shrink-0 items-center gap-2 text-2xl font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
             >
               <Image
-                src="/icons/monize-logo-transparent.svg"
+                src="/icons/pryvanta-logo-transparent.svg"
                 alt="Pryvanta"
                 width={32}
                 height={32}

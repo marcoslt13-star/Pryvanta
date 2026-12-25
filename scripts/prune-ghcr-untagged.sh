@@ -48,7 +48,7 @@
 # network error), it aborts rather than risk deleting a referenced child.
 #
 # Usage (all inputs via env):
-#   OWNER            GHCR namespace owner            (default: kenlasko)
+#   OWNER            GHCR namespace owner            (default: marcoslt13-star)
 #   PACKAGES         space-separated package names   (default: the two images)
 #   GRACE_DAYS       don't delete anything newer     (default: 7)
 #   DRY_RUN          "true" logs only, "false" deletes (default: true)
@@ -59,8 +59,8 @@
 
 set -euo pipefail
 
-OWNER="${OWNER:-kenlasko}"
-PACKAGES="${PACKAGES:-monize-backend monize-frontend}"
+OWNER="${OWNER:-marcoslt13-star}"
+PACKAGES="${PACKAGES:-pryvanta-backend pryvanta-frontend}"
 GRACE_DAYS="${GRACE_DAYS:-7}"
 DRY_RUN="${DRY_RUN:-true}"
 GH_API_TOKEN="${GH_API_TOKEN:?GH_API_TOKEN is required}"

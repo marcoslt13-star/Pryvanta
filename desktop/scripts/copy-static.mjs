@@ -24,7 +24,8 @@ export const STATIC_FILES = [
 
 /** Files from elsewhere in the repository: dist/ path -> path from the repository root. */
 export const SHARED_FILES = {
-  "splash/monize-logo.svg": "frontend/public/icons/monize-logo-transparent.svg",
+  "splash/pryvanta-logo.svg":
+    "frontend/public/icons/pryvanta-logo-transparent.svg",
 };
 
 function copy(from, file) {

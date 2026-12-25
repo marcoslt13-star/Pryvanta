@@ -14,7 +14,7 @@ async function startTour(
   { waitForGuide = false } = {},
 ) {
   // The ? beside a page title opens the panel only once the guide index has
-  // answered; before that, a click falls through to monize.net. The tour page
+  // answered; before that, a click falls through to GitHub. The tour page
   // has a ? of its own, so its prefetch fills the cache the later page reads.
   const guide = waitForGuide
     ? page.waitForResponse(
@@ -88,9 +88,14 @@ test.describe("1.21 release tours", () => {
   test("opens the help panel from the page title and closes it with its button", async ({
     authedPage: page,
   }) => {
-    await startTour(page, "Help inside the app", "The user guide, beside your work", {
-      waitForGuide: true,
-    });
+    await startTour(
+      page,
+      "Help inside the app",
+      "The user guide, beside your work",
+      {
+        waitForGuide: true,
+      },
+    );
     await nextTo(page, "Open help for this page");
     await expect(page).toHaveURL(/\/transactions/);
 
@@ -103,7 +108,9 @@ test.describe("1.21 release tours", () => {
     await expect(panel).toBeVisible();
 
     await nextTo(page, "Panel controls");
-    await panel.getByRole("button", { name: "Close help", exact: true }).click();
+    await panel
+      .getByRole("button", { name: "Close help", exact: true })
+      .click();
     await expect(panel).toBeHidden();
     await expectStep(page, "The Help menu");
 
@@ -116,7 +123,11 @@ test.describe("1.21 release tours", () => {
   test("enters dashboard edit mode from the gear and leaves with Cancel", async ({
     authedPage: page,
   }) => {
-    await startTour(page, "Arranging the dashboard", "Arrange your dashboard in place");
+    await startTour(
+      page,
+      "Arranging the dashboard",
+      "Arrange your dashboard in place",
+    );
     await nextTo(page, "Enter edit mode");
 
     await page.getByRole("button", { name: "Customize", exact: true }).click();

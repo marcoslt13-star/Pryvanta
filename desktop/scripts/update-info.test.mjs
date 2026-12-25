@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileHasSignature, peHasSignature } from "./lib/pe.mjs";
 import { buildBlockMap, rewriteUpdateInfo } from "./lib/update-info.mjs";
 
-const FILE = "Monize-Setup-1.21.1-beta.4761.exe";
+const FILE = "Pryvanta-Setup-1.21.1-beta.4761.exe";
 const OLD =
   "7oKelpCaR5b+F1rpiWczDD3ZoTiCRo6IzNhp+sQWsgcKIBkPwhSg/HMl4iXZAuQt69bLGQAY83/atzWyr5Rl+g==";
 const NEW = crypto.createHash("sha512").update("signed").digest("base64");
@@ -48,7 +48,8 @@ test("rewriteUpdateInfo refuses an installer that did not change", () => {
 test("rewriteUpdateInfo refuses a feed for another file or of another shape", () => {
   const args = { file: FILE, sha512: NEW, size: 1 };
   assert.throws(
-    () => rewriteUpdateInfo(FEED, { ...args, file: "Monize-Setup-1.0.0.exe" }),
+    () =>
+      rewriteUpdateInfo(FEED, { ...args, file: "Pryvanta-Setup-1.0.0.exe" }),
     /one files entry/,
   );
   assert.throws(

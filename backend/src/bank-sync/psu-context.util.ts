@@ -7,7 +7,7 @@ import {
 import type { PsuContext } from "./providers/bank-sync-provider.interface";
 
 /** Sent when a browser did not identify itself; still a user-present read. */
-const UNKNOWN_USER_AGENT = "Monize";
+const UNKNOWN_USER_AGENT = "Pryvanta";
 
 /**
  * Who is at the keyboard, for a user-present sync, so the bank does not count

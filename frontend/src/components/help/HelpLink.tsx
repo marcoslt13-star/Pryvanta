@@ -18,7 +18,7 @@ interface HelpLinkProps {
  * setting's description -- anywhere that is neither `InfoTooltip`'s
  * `learnMore` nor `EmptyState`'s `help`. A plain click opens the panel at
  * `link`; a modified click (new tab, copy link, middle button) follows the
- * anchor to the same page on monize.net, same as `PageHeader`'s help icon
+ * anchor to the same page on GitHub, same as `PageHeader`'s help icon
  * (`lib/help-open.ts`).
  */
 export function HelpLink({ link, children, className, onClick }: HelpLinkProps) {

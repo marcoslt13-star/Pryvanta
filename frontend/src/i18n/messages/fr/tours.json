@@ -730,7 +730,7 @@
           },
           "panelControls": {
             "title": "Commandes du panneau",
-            "body": "Avec **Retour** et **Avancer**, parcourez les pages ouvertes, utilisez **Rechercher** dans le guide, **Épinglez** le panneau pour qu'il reste ouvert sur d'autres pages, ou ouvrez la page sur monize.net. Cliquez sur **Fermer** (le **X**) pour continuer."
+            "body": "Avec **Retour** et **Avancer**, parcourez les pages ouvertes, utilisez **Rechercher** dans le guide, **Épinglez** le panneau pour qu'il reste ouvert sur d'autres pages, ou ouvrez la page sur GitHub. Cliquez sur **Fermer** (le **X**) pour continuer."
           },
           "helpMenu": {
             "title": "Le menu Aide",

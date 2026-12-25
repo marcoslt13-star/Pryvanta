@@ -55,17 +55,20 @@ export function displayClientName(
   return cleaned || boundCodePoints(fallback, CLIENT_NAME_MAX);
 }
 
+/** This application's name, and the one it had before the fork. */
+const OWN_NAMES = ["pryvanta", "monize"];
+
 /**
- * Whether a name presents itself as Monize. Compatibility-folded and
+ * Whether a name presents itself as this application. Compatibility-folded and
  * lower-cased with everything but letters and digits removed, so "M o n i z e",
  * "MONIZE-Support" and fullwidth letters all match.
  */
-export function claimsToBeMonize(name: string): boolean {
-  return name
+export function claimsToBeThisApp(name: string): boolean {
+  const folded = name
     .normalize("NFKC")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, "")
-    .includes("monize");
+    .replace(/[^\p{L}\p{N}]+/gu, "");
+  return OWN_NAMES.some((own) => folded.includes(own));
 }
 
 /**
@@ -81,8 +84,8 @@ export function clientNameProblem(name: unknown): string | null {
   if (Array.from(name).length > CLIENT_NAME_MAX) {
     return `client_name must not be longer than ${CLIENT_NAME_MAX} characters`;
   }
-  if (claimsToBeMonize(name)) {
-    return "client_name must not present the application as Monize";
+  if (claimsToBeThisApp(name)) {
+    return "client_name must not present the application as Pryvanta";
   }
   return null;
 }

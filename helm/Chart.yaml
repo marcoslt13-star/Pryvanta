@@ -10,10 +10,10 @@ type: application
 version: 1.24.1
 appVersion: "latest"
 kubeVersion: ">=1.27.0-0"
-home: https://github.com/kenlasko/monize
-icon: https://raw.githubusercontent.com/kenlasko/monize/main/frontend/public/icons/monize-logo.svg
+home: https://github.com/marcoslt13-star/Pryvanta
+icon: https://raw.githubusercontent.com/marcoslt13-star/Pryvanta/main/frontend/public/icons/pryvanta-logo.svg
 sources:
-  - https://github.com/kenlasko/monize
+  - https://github.com/marcoslt13-star/Pryvanta
 keywords:
   - monize
   - finance
@@ -27,13 +27,13 @@ annotations:
   artifacthub.io/license: AGPL-3.0-only
   artifacthub.io/links: |
     - name: Documentation
-      url: https://github.com/kenlasko/monize/tree/main/helm
+      url: https://github.com/marcoslt13-star/Pryvanta/tree/main/helm
     - name: Issues
-      url: https://github.com/kenlasko/monize/issues
+      url: https://github.com/marcoslt13-star/Pryvanta/issues
   # The release job rewrites the ":latest" tags below to the release version
   # before packaging, so Artifact Hub scans the images this chart version pins.
   artifacthub.io/images: |
     - name: monize-backend
-      image: ghcr.io/kenlasko/monize-backend:latest
+      image: ghcr.io/marcoslt13-star/pryvanta-backend:latest
     - name: monize-frontend
-      image: ghcr.io/kenlasko/monize-frontend:latest
+      image: ghcr.io/marcoslt13-star/pryvanta-frontend:latest

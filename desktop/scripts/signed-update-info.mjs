@@ -2,7 +2,7 @@
 //
 //   node scripts/signed-update-info.mjs [release-dir]
 //
-// CI signs Monize-Setup-<version>.exe after electron-builder has written its
+// CI signs Pryvanta-Setup-<version>.exe after electron-builder has written its
 // .blockmap and latest.yml (or beta.yml), and signing changes the file. This
 // refuses an installer with no signature, then rebuilds the blockmap with
 // electron-builder's own code and writes the new sha512 and size into every
@@ -19,10 +19,10 @@ async function main() {
   const dir = path.resolve(process.argv[2] ?? "release");
   const installers = fs
     .readdirSync(dir)
-    .filter((name) => /^Monize-Setup-.+\.exe$/.test(name));
+    .filter((name) => /^Pryvanta-Setup-.+\.exe$/.test(name));
   if (installers.length !== 1) {
     throw new Error(
-      `expected one Monize-Setup-*.exe in ${dir}, found ${installers.length}`,
+      `expected one Pryvanta-Setup-*.exe in ${dir}, found ${installers.length}`,
     );
   }
   const [file] = installers;

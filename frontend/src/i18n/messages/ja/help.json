@@ -28,7 +28,7 @@
     "title": "ヘルプ",
     "back": "戻る",
     "forward": "進む",
-    "openOnline": "monize.net で開く",
+    "openOnline": "GitHub で開く",
     "pin": "ヘルプパネルを固定して、ページを移動しても開いたままにします",
     "unpin": "ヘルプパネルの固定を解除",
     "expand": "ヘルプパネルを広げる",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "ヘルプを読み込めませんでした",
-      "body": "ガイドを読み込めませんでした。もう一度お試しいただくか、このページを monize.net でご覧ください。",
+      "body": "ガイドを読み込めませんでした。もう一度お試しいただくか、このページを GitHub でご覧ください。",
       "retry": "再試行"
     },
     "search": "ガイドを検索",
@@ -52,7 +52,7 @@
       "prompt": "このページにはガイド付きツアーがあります。"
     },
     "version": "Pryvanta {version} のガイド",
-    "latestOnline": "最新のガイドは monize.net にあります"
+    "latestOnline": "最新のガイドは GitHub にあります"
   },
   "search": {
     "title": "ガイドを検索",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "スクリーンショット",
-    "viewScreenshot": "monize.net でスクリーンショットを見る",
+    "viewScreenshot": "GitHub でスクリーンショットを見る",
     "callout": {
       "note": "メモ",
       "tip": "ヒント",

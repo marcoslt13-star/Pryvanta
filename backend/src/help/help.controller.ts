@@ -33,7 +33,7 @@ const REVALIDATE = "public, max-age=0, must-revalidate";
  * Public, read-only endpoint serving the bundled user guide.
  *
  * Intentionally unauthenticated, like the release notes: the guide is already
- * public at www.monize.net/docs, the login and two-factor screens need help
+ * public on GitHub, the login and two-factor screens need help
  * before there is a session, and it holds no user data. It takes only a slug,
  * which must match `^[a-z0-9-]+$` and be a page `nav.json` lists, or a picture's
  * name, which must be one the bundle holds; both are safe GETs (CSRF-exempt).

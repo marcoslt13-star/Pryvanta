@@ -490,7 +490,7 @@
     "docs": {
       "label": "Tài liệu",
       "description": "Duyệt hướng dẫn sử dụng.",
-      "openOnline": "Mở trên monize.net"
+      "openOnline": "Mở trên GitHub"
     },
     "supportBackup": {
       "label": "Tạo bản sao lưu hỗ trợ",
@@ -523,7 +523,7 @@
     },
     "license": {
       "label": "Giấy phép",
-      "description": "Monize là phần mềm tự do theo giấy phép GNU AGPL v3."
+      "description": "Pryvanta là phần mềm tự do theo GNU AGPL v3, dựa trên Monize của kenlasko."
     },
     "securityPolicy": {
       "label": "Chính sách bảo mật",

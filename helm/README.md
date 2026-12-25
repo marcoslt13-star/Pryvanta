@@ -23,14 +23,14 @@ release and pinning that release's images:
 
 ```bash
 # Install a released chart (omit --version for the newest)
-helm install monize oci://ghcr.io/kenlasko/charts/monize --version 1.23.0 \
+helm install monize oci://ghcr.io/marcoslt13-star/charts/monize --version 1.23.0 \
   -n monize --create-namespace
 ```
 
 The chart is signed with cosign (keyless, bound to the release workflow):
 
 ```bash
-cosign verify ghcr.io/kenlasko/charts/monize:1.23.0 \
+cosign verify ghcr.io/marcoslt13-star/charts/monize:1.23.0 \
   --certificate-identity-regexp '^https://github.com/kenlasko/monize/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
@@ -158,7 +158,7 @@ the write proceeds under the client's own approval prompt.
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `backend.image.registry` | Image registry | `ghcr.io` |
-| `backend.image.repository` | Image repository | `kenlasko/monize-backend` |
+| `backend.image.repository` | Image repository | `marcoslt13-star/pryvanta-backend` |
 | `backend.image.tag` | Image tag | chart `appVersion` |
 | `backend.image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `backend.replicas` | Number of replicas | `1` |
@@ -454,7 +454,7 @@ Notes on sizing and behaviour:
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `frontend.image.registry` | Image registry | `ghcr.io` |
-| `frontend.image.repository` | Image repository | `kenlasko/monize-frontend` |
+| `frontend.image.repository` | Image repository | `marcoslt13-star/pryvanta-frontend` |
 | `frontend.image.tag` | Image tag | chart `appVersion` |
 | `frontend.image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `frontend.replicas` | Number of replicas | `1` |

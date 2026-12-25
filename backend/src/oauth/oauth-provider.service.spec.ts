@@ -519,7 +519,7 @@ describe("OAuthProviderService", () => {
 
         expect(register("Claude")).not.toThrow();
         expect(register(undefined)).not.toThrow();
-        expect(register("Monize Support")).toThrow(/Monize/);
+        expect(register("Monize Support")).toThrow(/Pryvanta/);
         expect(register("Claude\u202E")).toThrow(/control/);
         expect(register("   ")).toThrow(/blank/);
         expect(register("x".repeat(101))).toThrow(/100/);

@@ -7,6 +7,7 @@ import { patchUserPreferences } from "../users/user-preference-writer";
 import { withScopedDb } from "../common/db/scoped-db";
 import { withSystemContext } from "../common/db/with-context";
 import { returnedRows } from "../common/db/query-result";
+import { UPDATE_SOURCE_URL } from "./update-source";
 import { UpdateCheckState } from "./entities/update-check-state.entity";
 
 // Version comes from the backend package.json at build/run time. Using require
@@ -14,8 +15,6 @@ import { UpdateCheckState } from "./entities/update-check-state.entity";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const backendPkg = require("../../package.json") as { version: string };
 
-const GITHUB_LATEST_RELEASE_URL =
-  "https://api.github.com/repos/kenlasko/monize/releases/latest";
 const FETCH_TIMEOUT_MS = 10_000;
 
 /**
@@ -104,15 +103,16 @@ export class UpdatesService implements OnModuleInit {
     private readonly dataSource: DataSource,
     private readonly configService: ConfigService,
   ) {
-    // Default enabled; disable with UPDATE_CHECK_ENABLED=false.
+    // Needs a release source; UPDATE_CHECK_ENABLED=false turns a sourced
+    // check off, and nothing turns an unsourced one on.
     const flag = this.configService.get<string>("UPDATE_CHECK_ENABLED");
-    this.enabled = flag === undefined ? true : flag !== "false";
+    this.enabled = UPDATE_SOURCE_URL !== null && flag !== "false";
   }
 
   onModuleInit(): void {
     if (!this.enabled) {
       this.logger.log(
-        "Upstream update check disabled via UPDATE_CHECK_ENABLED",
+        "Update check disabled: no release source, or UPDATE_CHECK_ENABLED=false",
       );
       return;
     }
@@ -148,6 +148,7 @@ export class UpdatesService implements OnModuleInit {
    * check rather than that there is nothing to install.
    */
   async refreshLatestRelease(): Promise<void> {
+    if (UPDATE_SOURCE_URL === null) return;
     if (!(await this.claimCheck())) {
       this.logger.debug(
         "Upstream release was checked inside the window; skipping",
@@ -157,10 +158,10 @@ export class UpdatesService implements OnModuleInit {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
     try {
-      const response = await fetch(GITHUB_LATEST_RELEASE_URL, {
+      const response = await fetch(UPDATE_SOURCE_URL, {
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "Monize-UpdateCheck",
+          "User-Agent": "Pryvanta-UpdateCheck",
         },
         signal: controller.signal,
       });
@@ -263,7 +264,10 @@ export class UpdatesService implements OnModuleInit {
   async dismiss(
     userId: string,
   ): Promise<{ dismissed: boolean; version: string | null }> {
-    const { latestVersion } = await this.readLatestRelease();
+    // A row stored before the source was removed must not be served.
+    const { latestVersion } = this.enabled
+      ? await this.readLatestRelease()
+      : NO_RELEASE;
     if (!latestVersion) {
       return { dismissed: false, version: null };
     }

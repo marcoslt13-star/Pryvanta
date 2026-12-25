@@ -28,7 +28,7 @@
     "title": "[XX-Help-XX]",
     "back": "[XX-Back-XX]",
     "forward": "[XX-Forward-XX]",
-    "openOnline": "[XX-Open on monize.net-XX]",
+    "openOnline": "[XX-Open on GitHub-XX]",
     "pin": "[XX-Pin the help panel so it stays open while you move between pages-XX]",
     "unpin": "[XX-Unpin the help panel-XX]",
     "expand": "[XX-Expand the help panel-XX]",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "[XX-Help could not be loaded-XX]",
-      "body": "[XX-The guide did not load. Try again, or read this page on monize.net.-XX]",
+      "body": "[XX-The guide did not load. Try again, or read this page on GitHub.-XX]",
       "retry": "[XX-Try again-XX]"
     },
     "search": "[XX-Search the guide-XX]",
@@ -52,7 +52,7 @@
       "prompt": "[XX-This page has a guided tour.-XX]"
     },
     "version": "[XX-Guide for Pryvanta {version}-XX]",
-    "latestOnline": "[XX-The latest guide is on monize.net-XX]"
+    "latestOnline": "[XX-The latest guide is on GitHub-XX]"
   },
   "search": {
     "title": "[XX-Search the guide-XX]",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "[XX-Screenshot-XX]",
-    "viewScreenshot": "[XX-View screenshot on monize.net-XX]",
+    "viewScreenshot": "[XX-View screenshot on GitHub-XX]",
     "callout": {
       "note": "[XX-Note-XX]",
       "tip": "[XX-Tip-XX]",

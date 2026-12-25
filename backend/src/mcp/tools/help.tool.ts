@@ -19,7 +19,7 @@ import { READ_ONLY } from "../mcp-annotations";
  * `search_help` (in-app help plan 6): a read-only adapter over
  * `HelpService.getLlmHelp`, the method the assistant's executor calls too, so
  * an MCP client and the assistant are handed the same sections with the same
- * monize.net links. It reads only the bundled guide; the `read` scope is
+ * online guide links. It reads only the bundled guide; the `read` scope is
  * asked for like every other read tool, though no user data is involved.
  */
 @Injectable()

@@ -20,7 +20,7 @@ interface ReleaseNotesMarkdownProps {
  *
  * A link into the guide (`isGuideUrl`, e.g. a release note linking a new
  * feature's page) opens the help panel there on a plain click instead of
- * monize.net; a modified click still goes to the website (`onGuideLinkClick`).
+ * GitHub; a modified click still goes to the website (`onGuideLinkClick`).
  */
 export function ReleaseNotesMarkdown({
   content,

@@ -730,7 +730,7 @@
           },
           "panelControls": {
             "title": "Các nút điều khiển của bảng",
-            "body": "Dùng **Quay lại** và **Tiến tới** để chuyển qua các trang đã mở, **Tìm kiếm** trong hướng dẫn, **Ghim** bảng để bảng luôn mở trên các trang khác, hoặc mở trang trên monize.net. Nhấp **Đóng** (nút **X**) để tiếp tục."
+            "body": "Dùng **Quay lại** và **Tiến tới** để chuyển qua các trang đã mở, **Tìm kiếm** trong hướng dẫn, **Ghim** bảng để bảng luôn mở trên các trang khác, hoặc mở trang trên GitHub. Nhấp **Đóng** (nút **X**) để tiếp tục."
           },
           "helpMenu": {
             "title": "Menu Trợ giúp",

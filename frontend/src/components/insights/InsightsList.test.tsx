@@ -80,7 +80,7 @@ describe('InsightsList', () => {
     });
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/ai#financial-insights',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/ai.md#financial-insights',
     );
   });
 

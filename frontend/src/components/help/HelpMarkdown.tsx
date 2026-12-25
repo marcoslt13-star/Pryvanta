@@ -24,7 +24,7 @@ interface HelpMarkdownProps {
   toc: readonly HelpTocEntry[];
   /** The page being shown: what a link to `#section` on its own page means. */
   slug: string;
-  /** The page on monize.net, which a missing screenshot's "view online" link points into. */
+  /** The page on GitHub, which a missing screenshot's "view online" link points into. */
   onlineUrl: string;
   /**
    * The page's pictures the bundle holds, by the `<name>` of `images/<name>.png`.
@@ -120,10 +120,9 @@ function isModifiedClick(e: MouseEvent): boolean {
   return e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 }
 
-/** The page on monize.net, with the section when there is one. */
+/** The page on GitHub, with the section when there is one. */
 export function onlineHref(target: HelpTarget): string {
-  const path = target.page === 'index' ? '' : target.page;
-  return `${DOCS_BASE_URL}/${path}${target.section ? `#${target.section}` : ''}`;
+  return `${DOCS_BASE_URL}/${target.page}.md${target.section ? `#${target.section}` : ''}`;
 }
 
 /**
@@ -132,7 +131,7 @@ export function onlineHref(target: HelpTarget): string {
  * Markdown means comes from the website's renderer (`remark-help.ts` lists the
  * rules); this file maps it onto the app's own components. A screenshot is the
  * picture the backend bundles, in the app's theme (the light twin when there is
- * one, as on the website), with its caption and a link to it on monize.net; one
+ * one, as on the website), with its caption and a link to it on GitHub; one
  * the bundle lacks is the caption and the link alone. No raw HTML is rendered.
  */
 export const HelpMarkdown = memo(function HelpMarkdown({

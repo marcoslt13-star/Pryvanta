@@ -74,7 +74,7 @@ interface SecurityFormProps {
 
 /** The Country choice for a bond no program supports: it works as a plain security. */
 const BOND_COUNTRY_OTHER = 'OTHER';
-const BOND_REQUEST_URL = 'https://github.com/kenlasko/monize/discussions';
+const BOND_REQUEST_URL = 'https://github.com/marcoslt13-star/Pryvanta/discussions';
 
 const securityTypeOptions = [
   { value: '', labelKey: 'form.types.select' },

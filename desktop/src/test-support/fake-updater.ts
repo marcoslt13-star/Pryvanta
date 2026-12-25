@@ -62,7 +62,7 @@ export function fakeUpdater(events: string[] = []): FakeUpdater {
     async settleDownload(error) {
       const pending = downloads.shift();
       if (pending === undefined) throw new Error("no download is pending");
-      if (error === undefined) pending.resolve(["/cache/Monize-Setup.exe"]);
+      if (error === undefined) pending.resolve(["/cache/Pryvanta-Setup.exe"]);
       else pending.reject(error);
       await tick();
     },

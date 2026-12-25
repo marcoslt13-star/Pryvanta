@@ -76,7 +76,7 @@ export function AuthBrandPanel({ showScreenshot = false }: AuthBrandPanelProps) 
       <Guilloche className="ui-auth-guilloche pointer-events-none absolute hidden" />
       <div className="ui-auth-brand-mark relative flex items-center gap-3">
         <span className="ui-auth-brand-puck flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1">
-          <Image src="/icons/monize-logo-transparent.svg" alt="" width={32} height={32} priority />
+          <Image src="/icons/pryvanta-logo-transparent.svg" alt="" width={32} height={32} priority />
         </span>
         <span className="text-xl font-bold tracking-tight">Pryvanta</span>
       </div>

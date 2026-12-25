@@ -78,7 +78,7 @@ describe('BootSplash', () => {
     // A file would leave the halo glowing around nothing on a slow connection.
     expect(container.querySelector('img')).toBeNull();
     const source = readFileSync(
-      resolve(process.cwd(), 'public/icons/monize-logo-transparent.svg'),
+      resolve(process.cwd(), 'public/icons/pryvanta-logo-transparent.svg'),
       'utf8',
     );
     const drawn = container.querySelector('svg.boot-splash-logo path');

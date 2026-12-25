@@ -39,7 +39,7 @@ describe("PasswordBreachService", () => {
     expect(fetchSpy).toHaveBeenCalledWith(
       `https://api.pwnedpasswords.com/range/${PASSWORD123_PREFIX}`,
       expect.objectContaining({
-        headers: { "User-Agent": "Monize-PasswordCheck" },
+        headers: { "User-Agent": "Pryvanta-PasswordCheck" },
       }),
     );
   });

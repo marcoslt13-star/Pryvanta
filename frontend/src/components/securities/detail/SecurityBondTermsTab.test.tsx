@@ -115,7 +115,7 @@ describe('SecurityBondTermsTab', () => {
     expect(within(region).getByText('No series of this product is stored yet.')).toBeInTheDocument();
     expect(within(region).getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/investments#terms-history',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/investments.md#terms-history',
     );
   });
 

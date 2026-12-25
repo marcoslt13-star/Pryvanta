@@ -179,7 +179,7 @@ describe("FrankfurterV2FxProvider", () => {
       await provider.fetchLatest("USD", ["CAD"]);
 
       const headers = askedInit().headers as Record<string, string>;
-      expect(headers["User-Agent"]).toContain("Monize");
+      expect(headers["User-Agent"]).toContain("Pryvanta");
       expect(headers.Accept).toBe("application/json");
       expect(timeoutSpy).toHaveBeenCalledWith(FRANKFURTER_V2_LATEST_TIMEOUT_MS);
     });

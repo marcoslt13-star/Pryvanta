@@ -28,7 +28,7 @@
     "title": "도움말",
     "back": "뒤로",
     "forward": "앞으로",
-    "openOnline": "monize.net에서 열기",
+    "openOnline": "GitHub에서 열기",
     "pin": "도움말 패널을 고정하여 페이지를 이동해도 열려 있게 합니다",
     "unpin": "도움말 패널 고정 해제",
     "expand": "도움말 패널 확대",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "도움말을 불러올 수 없습니다",
-      "body": "가이드를 불러오지 못했습니다. 다시 시도하거나 monize.net에서 이 페이지를 읽어 보세요.",
+      "body": "가이드를 불러오지 못했습니다. 다시 시도하거나 GitHub에서 이 페이지를 읽어 보세요.",
       "retry": "다시 시도"
     },
     "search": "가이드 검색",
@@ -52,7 +52,7 @@
       "prompt": "이 페이지에는 가이드 투어가 있습니다."
     },
     "version": "Pryvanta {version} 가이드",
-    "latestOnline": "최신 가이드는 monize.net에 있습니다"
+    "latestOnline": "최신 가이드는 GitHub에 있습니다"
   },
   "search": {
     "title": "가이드 검색",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "스크린샷",
-    "viewScreenshot": "monize.net에서 스크린샷 보기",
+    "viewScreenshot": "GitHub에서 스크린샷 보기",
     "callout": {
       "note": "참고",
       "tip": "팁",

@@ -47,7 +47,7 @@ describe("Shared group overview", () => {
       screen.getByRole("link", { name: "How this works" }),
     ).toHaveAttribute(
       "href",
-      "https://www.monize.net/docs/shared-expenses#creating-a-group",
+      "https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/shared-expenses.md#creating-a-group",
     );
   });
 

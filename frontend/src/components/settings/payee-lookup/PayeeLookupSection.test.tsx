@@ -274,7 +274,7 @@ describe('PayeeLookupSection', () => {
     const link = screen.getByRole('link', { name: 'Setup instructions' });
     expect(link).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/categories-and-payees#setting-up-google-places',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/categories-and-payees.md#setting-up-google-places',
     );
 
     getSettings.mockResolvedValue(settings({ mode: 'user', configured: true }));

@@ -28,7 +28,7 @@
     "title": "Bantuan",
     "back": "Kembali",
     "forward": "Maju",
-    "openOnline": "Buka di monize.net",
+    "openOnline": "Buka di GitHub",
     "pin": "Sematkan panel bantuan agar tetap terbuka saat Anda berpindah halaman",
     "unpin": "Lepas sematan panel bantuan",
     "expand": "Perbesar panel bantuan",
@@ -44,7 +44,7 @@
     },
     "error": {
       "heading": "Bantuan tidak dapat dimuat",
-      "body": "Panduan tidak termuat. Coba lagi, atau baca halaman ini di monize.net.",
+      "body": "Panduan tidak termuat. Coba lagi, atau baca halaman ini di GitHub.",
       "retry": "Coba lagi"
     },
     "search": "Cari panduan",
@@ -52,7 +52,7 @@
       "prompt": "Halaman ini memiliki tur berpemandu."
     },
     "version": "Panduan untuk Pryvanta {version}",
-    "latestOnline": "Panduan terbaru ada di monize.net"
+    "latestOnline": "Panduan terbaru ada di GitHub"
   },
   "search": {
     "title": "Cari panduan",
@@ -69,7 +69,7 @@
   },
   "markdown": {
     "screenshot": "Tangkapan layar",
-    "viewScreenshot": "Lihat tangkapan layar di monize.net",
+    "viewScreenshot": "Lihat tangkapan layar di GitHub",
     "callout": {
       "note": "Catatan",
       "tip": "Tips",

@@ -1645,7 +1645,7 @@ describe('SecurityBondCard: a program-linked security (spec bond-program-securit
     expect(within(onSale).getByText('No series is on sale today.')).toBeInTheDocument();
     expect(within(onSale).getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/investments#on-sale-now',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/investments.md#on-sale-now',
     );
   });
 

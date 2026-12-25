@@ -259,7 +259,7 @@ export async function startLanProxy(
       options.log(
         `LAN: the web application did not answer (${error.message}).`,
       );
-      if (!res.headersSent) text(res, 502, "Monize is not answering.");
+      if (!res.headersSent) text(res, 502, "Pryvanta is not answering.");
       else res.destroy();
     });
     res.on("close", () => {

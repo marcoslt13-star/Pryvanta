@@ -490,7 +490,7 @@
     "docs": {
       "label": "Документація",
       "description": "Переглядайте посібник користувача.",
-      "openOnline": "Відкрити на monize.net"
+      "openOnline": "Відкрити на GitHub"
     },
     "supportBackup": {
       "label": "Створити резервну копію для підтримки",
@@ -523,7 +523,7 @@
     },
     "license": {
       "label": "Ліцензія",
-      "description": "Monize -- вільне програмне забезпечення за ліцензією GNU AGPL v3."
+      "description": "Pryvanta — вільне програмне забезпечення за ліцензією GNU AGPL v3, створене на основі Monize від kenlasko."
     },
     "securityPolicy": {
       "label": "Політика безпеки",

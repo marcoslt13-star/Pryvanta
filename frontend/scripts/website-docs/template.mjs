@@ -111,7 +111,7 @@ function header() {
     h(
       'a',
       { className: 'brand', href: '/' },
-      h('img', { className: 'logo', src: '/assets/img/monize-logo.svg', alt: '', width: 30, height: 30 }),
+      h('img', { className: 'logo', src: '/assets/img/pryvanta-logo.svg', alt: '', width: 30, height: 30 }),
       h('span', null, 'Pryvanta'),
     ),
     h('a', { className: 'dlabel', href: '/docs/' }, 'Docs'),
@@ -254,7 +254,7 @@ export function renderShell({ page, nav, group, summary, prev, next }) {
       h('meta', { name: 'description', content: summary }),
       h('meta', { name: 'theme-color', content: '#4fa091' }),
       h('link', { rel: 'canonical', href: url }),
-      h('link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/monize-logo.svg' }),
+      h('link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/pryvanta-logo.svg' }),
       h('meta', { property: 'og:type', content: 'article' }),
       h('meta', { property: 'og:site_name', content: 'Pryvanta' }),
       h('meta', { property: 'og:title', content: title }),

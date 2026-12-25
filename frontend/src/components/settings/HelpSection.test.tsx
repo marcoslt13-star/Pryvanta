@@ -22,7 +22,7 @@ vi.mock('./SupportBackupModal', () => ({
 const getManifest = vi.fn();
 vi.mock('@/lib/help', () => ({ helpApi: { getManifest: () => getManifest() } }));
 
-const REPO_URL = 'https://github.com/kenlasko/monize';
+const REPO_URL = 'https://github.com/marcoslt13-star/Pryvanta';
 
 beforeEach(() => {
   getManifest.mockReset();
@@ -73,7 +73,7 @@ describe('HelpSection', () => {
     getManifest.mockReturnValue(new Promise(() => {}));
     render(<HelpSection />);
     const tile = screen.getByRole('link', { name: /Documentation/ });
-    expect(tile).toHaveAttribute('href', 'https://www.monize.net/docs/');
+    expect(tile).toHaveAttribute('href', 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md');
     expect(tile).toHaveAttribute('target', '_blank');
     expect(clickAndReport(tile)).toBe(false);
     expect(useHelpStore.getState().open).toBe(false);
@@ -89,8 +89,8 @@ describe('HelpSection', () => {
 
   it('keeps the guide on monize.net one click away, in a new tab', () => {
     render(<HelpSection />);
-    const link = screen.getByRole('link', { name: /Open on monize.net/ });
-    expect(link).toHaveAttribute('href', 'https://www.monize.net/docs/');
+    const link = screen.getByRole('link', { name: /Open on GitHub/ });
+    expect(link).toHaveAttribute('href', 'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });

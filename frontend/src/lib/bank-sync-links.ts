@@ -19,9 +19,9 @@ export const ENABLE_BANKING_SITE_URL = 'https://enablebanking.com';
  * templates, so anyone else's instance publishes its own version instead.
  */
 export const BANK_SYNC_PRIVACY_TEMPLATE_URL =
-  'https://github.com/kenlasko/monize/blob/main/docs/legal/bank-sync-privacy.md';
+  'https://github.com/marcoslt13-star/Pryvanta/blob/main/docs/legal/bank-sync-privacy.md';
 export const BANK_SYNC_TERMS_TEMPLATE_URL =
-  'https://github.com/kenlasko/monize/blob/main/docs/legal/bank-sync-terms.md';
+  'https://github.com/marcoslt13-star/Pryvanta/blob/main/docs/legal/bank-sync-terms.md';
 
 /** The terms that apply to the Enable Banking API, which Monize reaches through. */
 export const ENABLE_BANKING_API_TERMS_URL = 'https://auth.enablebanking.com/terms';

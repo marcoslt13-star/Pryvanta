@@ -70,7 +70,7 @@ describe('EmployeeOptionsPanel', () => {
     renderPanel();
     expect(screen.getByRole('link', { name: 'Learn more' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/investments#employee-stock-options',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/investments.md#employee-stock-options',
     );
   });
 

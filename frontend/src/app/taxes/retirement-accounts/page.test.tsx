@@ -121,7 +121,7 @@ describe('RetirementAccountsPage', () => {
     expect(screen.getByText('No retirement plans yet')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute(
       'href',
-      'https://www.monize.net/docs/taxes#creating-a-retirement-plan',
+      'https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/taxes.md#creating-a-retirement-plan',
     );
     fireEvent.click(screen.getByRole('button', { name: 'Create Your First Plan' }));
     expect(screen.getByTestId('plan-form')).toBeInTheDocument();

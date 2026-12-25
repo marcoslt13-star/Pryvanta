@@ -60,21 +60,21 @@
 !ifdef APP_DESCRIPTION
   !undef APP_DESCRIPTION
 !endif
-!define APP_DESCRIPTION "Monize"
+!define APP_DESCRIPTION "Pryvanta"
 
-!define UNINSTALL_SECTION_NAME "Remove Monize"
+!define UNINSTALL_SECTION_NAME "Remove Pryvanta"
 !define MONIZE_TXT_REMOVE_DATA "Remove my data (%LOCALAPPDATA%\${MONIZE_DATA_DIR_NAME}, or the folder it was moved to)"
 
-!define MUI_DIRECTORYPAGE_TEXT_TOP "Setup will install $(^NameDA) in the following folder. Choose a new or empty folder: the folder that holds your Monize data cannot be used. $_CLICK"
+!define MUI_DIRECTORYPAGE_TEXT_TOP "Setup will install $(^NameDA) in the following folder. Choose a new or empty folder: the folder that holds your Pryvanta data cannot be used. $_CLICK"
 
-!define MONIZE_TXT_DIR_IS_DATA "Monize cannot be installed in:$\r$\n$INSTDIR$\r$\n$\r$\nThat folder is, contains, or is inside the folder where Monize keeps your data:$\r$\n$monizeDataDirHit$\r$\n$\r$\nUpdating or uninstalling Monize deletes everything in its installation folder, so your data would be lost. Run Setup again and choose another folder."
-!define MONIZE_TXT_DIR_NOT_EMPTY "Monize cannot be installed in:$\r$\n$INSTDIR$\r$\n$\r$\nThat folder already contains other files. Updating or uninstalling Monize deletes everything in its installation folder. Run Setup again and choose a new or empty folder."
-!define MONIZE_TXT_UNINSTALL_HOLDS_DATA "Nothing was removed.$\r$\n$\r$\nThe installation folder holds Monize's data:$\r$\n$INSTDIR$\r$\n$\r$\nRemoving the application would delete that data. Copy the folder somewhere safe, then delete it by hand."
-!define MONIZE_TXT_PER_USER_ONLY "Monize installs for the current user only; /allusers is not supported."
+!define MONIZE_TXT_DIR_IS_DATA "Pryvanta cannot be installed in:$\r$\n$INSTDIR$\r$\n$\r$\nThat folder is, contains, or is inside the folder where Pryvanta keeps your data:$\r$\n$monizeDataDirHit$\r$\n$\r$\nUpdating or uninstalling Pryvanta deletes everything in its installation folder, so your data would be lost. Run Setup again and choose another folder."
+!define MONIZE_TXT_DIR_NOT_EMPTY "Pryvanta cannot be installed in:$\r$\n$INSTDIR$\r$\n$\r$\nThat folder already contains other files. Updating or uninstalling Pryvanta deletes everything in its installation folder. Run Setup again and choose a new or empty folder."
+!define MONIZE_TXT_UNINSTALL_HOLDS_DATA "Nothing was removed.$\r$\n$\r$\nThe installation folder holds Pryvanta's data:$\r$\n$INSTDIR$\r$\n$\r$\nRemoving the application would delete that data. Copy the folder somewhere safe, then delete it by hand."
+!define MONIZE_TXT_PER_USER_ONLY "Pryvanta installs for the current user only; /allusers is not supported."
 ; The installer's details list (monizeShowDetails, customInstall).
-!define MONIZE_TXT_CHECKING "Checking the installation folder and closing Monize if it is running..."
+!define MONIZE_TXT_CHECKING "Checking the installation folder and closing Pryvanta if it is running..."
 !define MONIZE_TXT_UNPACKING "Copying files... this will take some time."
-!define MONIZE_TXT_INSTALLED "Monize is installed."
+!define MONIZE_TXT_INSTALLED "Pryvanta is installed."
 
 ; ---------------------------------------------------------------------------
 ; Settings

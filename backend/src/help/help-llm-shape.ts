@@ -1,4 +1,4 @@
-import { HELP_INDEX_SLUG, HELP_ONLINE_BASE_URL } from "./help.constants";
+import { HELP_ONLINE_BASE_URL } from "./help.constants";
 
 /**
  * The `search_help` tool's shape (in-app help plan 6), shared by the
@@ -53,7 +53,7 @@ export interface LlmHelpSection {
   pageTitle: string;
   /** `''` for a page's lead paragraph, which has no heading. */
   heading: string;
-  /** The section on monize.net: `https://www.monize.net/docs/<page>#<anchor>`. */
+  /** The section's online page: `<HELP_ONLINE_BASE_URL>/<page>.md#<anchor>`. */
   url: string;
   /** The section's plain text, at most `LLM_HELP_TEXT_MAX_CHARS` and an ellipsis. */
   text: string;
@@ -76,10 +76,7 @@ export interface LlmHelpAnswer {
 
 /** The section's page on the public site, with its anchor when it has one. */
 export function helpSectionUrl(page: string, section: string | null): string {
-  const pageUrl =
-    page === HELP_INDEX_SLUG
-      ? `${HELP_ONLINE_BASE_URL}/`
-      : `${HELP_ONLINE_BASE_URL}/${page}`;
+  const pageUrl = `${HELP_ONLINE_BASE_URL}/${page}.md`;
   return section ? `${pageUrl}#${section}` : pageUrl;
 }
 
