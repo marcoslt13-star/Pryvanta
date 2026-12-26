@@ -43,6 +43,113 @@ scripts/local-env.sh migrate
 (backend runtime), `.env.admin.local` (database owner) and
 `frontend/.env.local`. Existing files are never overwritten.
 
+## Protecting the local files
+
+`.env`, `.env.admin.local` and `.local-data/` exist only on this machine. Git
+ignores them, so it cannot bring them back.
+
+| Lost | Consequence |
+|---|---|
+| `.env`: `ENCRYPTION_KEY` | Data encrypted with that key can become unrecoverable: a newly generated key cannot read it. This covers stored AI provider keys; emergency-access credentials; the per-user automatic backup key; the Web Push and OIDC signing keys; bank-sync credentials, including SimpleFIN; the email-receipt mailbox password and OAuth token; the Google Places key; the S3 credentials for off-site backups; and shared-expense invitation tokens. |
+| `.env`: `JWT_SECRET` | Sessions end, trusted devices are forgotten and two-factor (TOTP) codes stop working. |
+| `.env.admin.local` | A newly generated owner password does not match the existing volume, so `migrate` cannot connect. The data is still in the volume. |
+| `.local-data/` | The attachments and backups the backend wrote to disk are gone. |
+
+[`.env.example`](../.env.example) explains both keys, although its list of what
+`ENCRYPTION_KEY` protects is shorter than the one above.
+
+`git clean -fdx` deletes all of these: `-x` includes ignored files. Preview with
+`git clean -ndx` first.
+
+**`git clean -fd` is not safe either.** It keeps ignored files, but it deletes
+new files that Git does not track yet, including uncommitted work. Do not use it
+as routine maintenance. If you do need it, preview with `git clean -nd` first.
+
+### Keeping a copy
+
+After the first `up`, and after any edit to these files, store a copy of `.env`
+and `.env.admin.local` outside the repository, in a password manager (as
+attachments or a secure note) or on an encrypted disk. Never commit them, and
+never paste their values into an issue, a chat or a document.
+
+For an encrypted disk, set `PRYVANTA_SECRETS_DIR` to a directory on it that
+only you can read, then run from the repository root:
+
+```bash
+cp -p .env .env.admin.local "${PRYVANTA_SECRETS_DIR:?set it first}/"
+```
+
+`.local-data/` holds financial data and is not covered by that command. To copy
+it to the same encrypted disk, stop the backend and run:
+
+```bash
+mkdir -p "${PRYVANTA_SECRETS_DIR:?set it first}/local-data"
+```
+
+```bash
+cp -pR .local-data/. "${PRYVANTA_SECRETS_DIR:?set it first}/local-data/"
+```
+
+This is not a database backup: it does not include what is stored in the
+`pryvanta_local_pgdata` volume. A repeated copy overwrites files with the same
+name and keeps those already deleted from `.local-data/`.
+
+### Restoring the configuration files
+
+Stop the backend, then restore both files **before** running `up` or `setup`,
+which generate new secrets when a file is missing. If new files were already
+generated, the saved copies replace them. From the repository root:
+
+```bash
+cp -p "${PRYVANTA_SECRETS_DIR:?set it first}/.env" "${PRYVANTA_SECRETS_DIR}/.env.admin.local" .
+```
+
+```bash
+chmod 600 .env .env.admin.local
+```
+
+**Warning: do not use the application with a temporary `ENCRYPTION_KEY`.** While
+a regenerated key is in place, any newly saved encrypted data belongs to that new
+key. Restoring the old key afterwards does not make that data readable. Until the
+configuration is consistent again, do not start the backend or use the
+application, and do not save new encrypted data.
+
+If `migrate` ran while a regenerated `.env` was in place, it changed the password
+of the `pryvanta_app` role in the database to the new one. The restored `.env`
+then holds a password the database no longer accepts. With the backend still
+stopped, start the database and run `migrate` again to set the role's password
+from the restored file (it also applies any pending migration):
+
+```bash
+scripts/local-env.sh up
+```
+
+```bash
+scripts/local-env.sh migrate
+```
+
+Start the backend only after `migrate` has finished without an error.
+
+Do not remove the database volume because a file is missing: that destroys the
+data the saved files would open. `frontend/.env.local` holds no secrets, and
+`up` recreates it.
+
+### Restoring the local data
+
+This is separate from the configuration files, which the commands below do not
+touch. With the backend stopped, from the repository root:
+
+```bash
+mkdir -p .local-data
+```
+
+```bash
+cp -pR "${PRYVANTA_SECRETS_DIR:?set it first}/local-data/." .local-data/
+```
+
+Files with the same name are overwritten; other files already in `.local-data/`
+are kept.
+
 ## Daily use
 
 ```bash
@@ -71,9 +178,54 @@ loads `database/schema.sql` into an empty database and applies pending
 migrations. Run it after pulling a change under `database/`. Starting the
 application never does this.
 
+**Stop the backend (Ctrl+C) before running `migrate`.** The build deletes
+`backend/dist/`, which a running `scripts/local-env.sh backend` (`start:dev`)
+is using.
+
+```bash
+scripts/local-env.sh migrate
+```
+
+Start the backend again only after the whole `migrate` command has ended without
+an error (exit status 0). `Applied N migration(s) successfully` and `Database is
+up to date; no pending migrations` do not confirm that: the runtime role's
+permissions and the required database functions are handled after those
+messages, and can still fail. If the command fails, leave the backend stopped,
+fix the cause (see [database-migrations.md](database-migrations.md)) and run
+`migrate` again.
+
+```bash
+scripts/local-env.sh backend
+```
+
 ## Tests
 
-Unit tests need no database. From `backend/` or `frontend/`:
+Unit tests need no database. Direct `npm` commands use whatever Node.js the
+shell has, so select the version in `.nvmrc` (24, the same as CI and the
+Dockerfiles) with `nvm use` in each new terminal. For the backend, from the
+repository root:
+
+```bash
+cd backend
+```
+
+```bash
+nvm use
+```
+
+```bash
+npm run test:changed
+```
+
+For the frontend, from the repository root:
+
+```bash
+cd frontend
+```
+
+```bash
+nvm use
+```
 
 ```bash
 npm run test:changed
@@ -92,15 +244,29 @@ Integration tests start the test database and run only against it:
 scripts/local-env.sh test-integration
 ```
 
-The E2E config needs the same server: start and mark it with
-`scripts/local-env.sh test-db`, then set the variables the script sets.
-
 Pass a pattern to narrow the run. A bare `npm run test:integration` is refused
 unless every `DATABASE_*` variable names the test server.
 
 The database-backed suites verify the server before touching it and refuse the
 development one however they are started. The rules are in
-`docs/backend/testing.md`.
+[backend/testing.md](backend/testing.md).
+
+### Backend E2E tests
+
+Do not run `npm run test:e2e` until its configuration and suites are fixed; it
+is not part of local development:
+
+- All five `backend/test/*.e2e-spec.ts` suites currently fail for known reasons,
+  listed in [backend/testing.md](backend/testing.md#teste2e-spects-is-not-a-gate-and-all-five-suites-are-broken).
+  CI does not run them.
+- The `testRegex` in `backend/test/jest-e2e.json` also matches
+  `backend/test/integration/*.spec.ts`, so the command can include the
+  integration suites.
+- The safety guard refuses the run, and any database connection, unless the
+  `DATABASE_*` variables name the expected test server. When they do, the
+  integration suites are selected and run too.
+
+This is about the backend Jest config only, not the Playwright suite in `e2e/`.
 
 ## Starting over
 
