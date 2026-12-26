@@ -135,6 +135,59 @@ frontend() {
   exec npm run dev -- -H 127.0.0.1 -p 3000
 }
 
+APP_PIDS=""
+
+require_free_port() {
+  ! (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null ||
+    die "port $1 is already in use; stop the other $2 first (Ctrl+C in its terminal)"
+}
+
+prefix() {
+  local line
+  while IFS= read -r line || [ -n "$line" ]; do
+    printf '[%s] %s\n' "$1" "$line"
+  done
+}
+
+# Each application runs in its own process group, so this reaches npm and every
+# process it started.
+stop_apps() {
+  local pid
+  trap '' INT TERM HUP
+  for pid in $APP_PIDS; do
+    kill -TERM -- "-$pid" 2>/dev/null || true
+  done
+  wait 2>/dev/null || true
+}
+
+# The database, then backend and frontend in this terminal. Migrations and
+# dependency installs stay explicit steps.
+start() {
+  command -v docker >/dev/null || die "docker not found"
+  docker info >/dev/null 2>&1 || die "Docker is not running; open Docker Desktop"
+  require_free_port 3001 backend
+  require_free_port 3000 frontend
+  up
+
+  trap stop_apps EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM HUP
+  set -m
+  (backend 2>&1 | prefix backend) </dev/null &
+  local backend_pid=$!
+  APP_PIDS="$backend_pid"
+  (frontend 2>&1 | prefix frontend) </dev/null &
+  local frontend_pid=$!
+  APP_PIDS="$backend_pid $frontend_pid"
+  set +m
+
+  printf 'open http://localhost:3000 once both are ready; Ctrl+C stops both\n'
+  while kill -0 "$backend_pid" 2>/dev/null && kill -0 "$frontend_pid" 2>/dev/null; do
+    sleep 1
+  done
+  die "backend or frontend stopped; see its lines above"
+}
+
 # The full backend suite the way CI runs it (UTC). macOS reaches its temp folder
 # through a symlink (/var -> /private/var), so hand Jest the resolved one.
 test_unit() {
@@ -361,11 +414,11 @@ status() {
 command="${1:-}"
 [ "$#" -gt 0 ] && shift
 case "$command" in
-  setup | install | up | down | migrate | backend | frontend | status) "$command" ;;
+  start | setup | install | up | down | migrate | backend | frontend | status) "$command" ;;
   backup) backup ;;
   restore-test) restore_test "$@" ;;
   test-db) test_db ;;
   test-unit) test_unit "$@" ;;
   test-integration) test_integration "$@" ;;
-  *) die "usage: scripts/local-env.sh setup|install|up|down|migrate|backend|frontend|status|backup|restore-test <dir>|test-db|test-unit|test-integration [pattern]" ;;
+  *) die "usage: scripts/local-env.sh start|setup|install|up|down|migrate|backend|frontend|status|backup|restore-test <dir>|test-db|test-unit|test-integration [pattern]" ;;
 esac

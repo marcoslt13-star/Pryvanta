@@ -154,6 +154,18 @@ are kept.
 ## Daily use
 
 ```bash
+scripts/local-env.sh start
+```
+
+This starts the development database, then the backend and the frontend in the
+same terminal, each line marked `[backend]` or `[frontend]`. Ctrl+C stops both
+and leaves the database running; if one of them stops by itself, the other is
+stopped too. It refuses to start when Docker is not running or when port 3000 or
+3001 is already in use. It does not install dependencies or run migrations.
+
+To keep the two logs in separate terminals, run these instead:
+
+```bash
 scripts/local-env.sh up
 ```
 
