@@ -687,6 +687,7 @@ contacts, when, and what it sends.
 ## License
 
 AGPL-3.0 License - See LICENSE file for details.
+Pryvanta is a modified version of Monize; see [NOTICE.md](NOTICE.md).
 
 ## Credits
 
