@@ -1688,7 +1688,7 @@ jobs:
             index:org.opencontainers.image.description=${{ matrix.description }}
             index:org.opencontainers.image.source=https://github.com/marcoslt13-star/Pryvanta
             index:org.opencontainers.image.url=https://github.com/marcoslt13-star/Pryvanta
-            index:org.opencontainers.image.authors=ken.lasko@gmail.com
+            index:org.opencontainers.image.authors=https://github.com/marcoslt13-star/Pryvanta
             index:org.opencontainers.image.vendor=Ken Lasko
             index:org.opencontainers.image.revision=${{ needs.prepare-release.outputs.git_sha }}
             index:org.opencontainers.image.created=${{ needs.prepare-release.outputs.build_date }}
@@ -2208,7 +2208,7 @@ jobs:
             index:org.opencontainers.image.description=${{ matrix.description }}
             index:org.opencontainers.image.source=https://github.com/marcoslt13-star/Pryvanta
             index:org.opencontainers.image.url=https://github.com/marcoslt13-star/Pryvanta
-            index:org.opencontainers.image.authors=ken.lasko@gmail.com
+            index:org.opencontainers.image.authors=https://github.com/marcoslt13-star/Pryvanta
             index:org.opencontainers.image.vendor=Ken Lasko
             index:org.opencontainers.image.revision=${{ needs.prepare-preview.outputs.git_sha }}
             index:org.opencontainers.image.created=${{ needs.prepare-preview.outputs.build_date }}
