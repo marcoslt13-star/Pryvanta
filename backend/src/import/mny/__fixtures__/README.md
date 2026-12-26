@@ -118,7 +118,8 @@ crashed the PR #192 proof of concept, and it is the fixture that guards
 
 The five `money20*.mny` files are Apache License 2.0, Copyright the
 jackcess-encrypt authors. See <https://www.apache.org/licenses/LICENSE-2.0>.
-They are retained here under that licence. `sample-cd-redemption.mny` is part of
+They are retained here under that licence, whose text is in
+[LICENSE-APACHE-2.0.txt](LICENSE-APACHE-2.0.txt). `sample-cd-redemption.mny` is part of
 Monize and is licensed under the repository's AGPL-3.0-only licence, as is
 `sample-money99.mny`, `sample-money99-investments.mny` and
 `sample-moneyplus-options.mny`, contributed for that purpose. `sample-money2000-de.mny` and `sample-money2000-de-investments.mny`
