@@ -7,8 +7,8 @@
 import { createElement as h, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-export const SITE = 'https://monize.net';
-const REPO = 'https://github.com/kenlasko/monize';
+export const SITE = 'https://pryvanta.net';
+const REPO = 'https://github.com/marcoslt13-star/Pryvanta';
 
 export const pageUrl = (slug) => `/docs/${slug === 'index' ? '' : slug}`;
 
@@ -132,7 +132,6 @@ function header() {
       'nav',
       { className: 'dnav', 'aria-label': 'Site' },
       h('a', { href: '/' }, 'Home'),
-      h('a', { href: 'https://demo.monize.net', rel: 'noopener' }, 'Live demo'),
       h('a', { href: REPO, rel: 'noopener' }, 'GitHub'),
     ),
     h(
@@ -163,9 +162,8 @@ function footer() {
         h(
           'span',
           null,
-          h('a', { href: '/' }, 'monize.net'),
+          h('a', { href: '/' }, 'pryvanta.net'),
           ' · ',
-          h('a', { href: 'https://demo.monize.net', rel: 'noopener' }, 'Live demo'),
           ' · ',
           h('a', { href: REPO, rel: 'noopener' }, 'GitHub'),
         ),

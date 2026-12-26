@@ -314,7 +314,7 @@ The panel's header has these controls:
 | **Expand** | Fills the window for easier reading; the same button shrinks it back |
 | **Close** | Closes the panel. **Esc** does the same, or shrinks an expanded panel first |
 
-Under the header, **On this page** lists the sections of the guide page you are reading, and links to other pages in the guide open inside the panel. The panel shares its edge of the window with the AI assistant, so opening one closes the other. On a desktop, drag the panel's left edge to make it wider or narrower (or focus the edge and use the **Left** and **Right** arrow keys, **Home** and **End**); Pryvanta remembers the width in this browser. The footer names the version of the guide bundled with this instance, and points you to monize.net for the latest.
+Under the header, **On this page** lists the sections of the guide page you are reading, and links to other pages in the guide open inside the panel. The panel shares its edge of the window with the AI assistant, so opening one closes the other. On a desktop, drag the panel's left edge to make it wider or narrower (or focus the edge and use the **Left** and **Right** arrow keys, **Home** and **End**); Pryvanta remembers the width in this browser. The footer names the version of the guide bundled with this instance, and points you to GitHub for the latest.
 
 A page with a matching guided tour shows **Show me** under the panel's header, which closes the panel and starts it; a tour that walks through a page ends with **Read the full guide**, opening that page here.
 
@@ -341,7 +341,7 @@ Type a bare **?** anywhere you are not already typing into a field to search onl
 
 A few things to know:
 
-- **The guide comes with your Pryvanta.** The panel shows the guide for the version you are running, screenshots included, so it works without an internet connection. Each screenshot matches the light or dark theme Pryvanta is in, and switches when you change the theme. Under each one, **View screenshot on monize.net** opens the same picture on this website.
+- **The guide comes with your Pryvanta.** The panel shows the guide for the version you are running, screenshots included, so it works without an internet connection. Each screenshot matches the light or dark theme Pryvanta is in, and switches when you change the theme. Under each one, **View screenshot on GitHub** opens the same picture there.
 - **Ctrl-click, Cmd-click or middle-click the ? icon** to open the page on GitHub in a new tab instead of in the panel. If the guide cannot be loaded, the icon does that for a plain click too.
 - **The guide is in English**, whatever language Pryvanta is set to. In another language the panel says so at the top; the buttons and labels around it are translated.
 - **Settings > Help & Support** has a **Documentation** entry that opens the panel at the start of the guide.

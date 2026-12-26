@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://monize.net/sitemap.xml
-Sitemap: https://monize.net/docs/sitemap.xml
+Sitemap: https://pryvanta.net/sitemap.xml
+Sitemap: https://pryvanta.net/docs/sitemap.xml

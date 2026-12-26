@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 /**
- * The user documentation at monize.net/docs is Markdown in `website/docs/`
+ * The user documentation at pryvanta.net/docs is Markdown in `website/docs/`
  * turned into static pages by `scripts/build-website-docs.mjs`. Cloudflare
  * Pages serves the folder as it is, with no build step, so the generated HTML
  * is committed beside its Markdown -- and goes stale the moment someone edits

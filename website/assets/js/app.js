@@ -12,7 +12,6 @@
 var LOCAL   = 'docs/images/';
 var WIKI    = 'https://raw.githubusercontent.com/wiki/kenlasko/monize/images/';
 var REPORAW = 'https://raw.githubusercontent.com/marcoslt13-star/Pryvanta/main/';
-var DEMO    = 'https://demo.monize.net';
 var GH      = 'https://github.com/marcoslt13-star/Pryvanta';
 
 var $  = function(s,r){ return (r||document).querySelector(s); };
@@ -255,7 +254,7 @@ var CODE = [
   ['','\ncd frontend && npm install\ncp ../.env.example .env.local\nnpm run dev']
  ]],
  ['Demo stack',[
-  ['c','# the same stack that powers demo.monize.net'],
+  ['c','# a demo instance with sample data'],
   ['','\ndocker compose -f docker-compose.demo.yml up -d\n\n'],
   ['c','# seeded sample data, DEMO_MODE=true,'],
   ['','\n'],
@@ -379,7 +378,7 @@ var BUDGET=[
   rows:[['Rent/Mortgage',2370,2370],['Groceries',744.02,700],['Restaurants',162.40,180],['Fuel',188.11,240],['Travel',669.57,600],['Streaming Services',48.97,60]]}
 ];
 
-window.__MZ = {LOCAL:LOCAL,WIKI:WIKI,REPORAW:REPORAW,DEMO:DEMO,GH:GH,$:$,$$:$$,el:el,clear:clear,fill:fill,rich:rich,rnd:rnd,wireShot:wireShot,shot:shot,full:full,shotName:shotName,shotUrl:shotUrl,repoUrl:repoUrl,
+window.__MZ = {LOCAL:LOCAL,WIKI:WIKI,REPORAW:REPORAW,GH:GH,$:$,$$:$$,el:el,clear:clear,fill:fill,rich:rich,rnd:rnd,wireShot:wireShot,shot:shot,full:full,shotName:shotName,shotUrl:shotUrl,repoUrl:repoUrl,
  FCATS:FCATS,FEATURES:FEATURES,TOUR:TOUR,REPORTS:REPORTS,RCOLOR:RCOLOR,QA:QA,CODE:CODE,
  STACK:STACK,STACK2:STACK2,SECURITY:SECURITY,FORMATS:FORMATS,FAQ:FAQ,GALCATS:GALCATS,GALLERY:GALLERY,MARQUEE:MARQUEE,BUDGET:BUDGET};
 })();
@@ -564,7 +563,7 @@ function budgetMock(){
 function paintTour(){
   var t=M.TOUR[ti], ss=shots(t), stBody=$('#stBody');
   $$('button',rail).forEach(function(b,i){ b.classList.toggle('on',i===ti); });
-  $('#stTitle').textContent=t.name; $('#stDesc').textContent=t.desc; $('#stUrl').textContent='demo.monize.net'+t.url;
+  $('#stTitle').textContent=t.name; $('#stDesc').textContent=t.desc; $('#stUrl').textContent='localhost:3000'+t.url;
   clear(thumbs);
   if(!ss.length){
     stBody.classList.add('is-mock'); fill(stBody, budgetMock());

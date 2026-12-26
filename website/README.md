@@ -1,11 +1,10 @@
-# monize-site
+# pryvanta-site
 
 The marketing / "what is Pryvanta" site and the user documentation at `/docs`. No framework, no
 build step on Cloudflare, no dependencies. The marketing page is three files: `index.html`,
 `assets/css/styles.css`, `assets/js/app.js`. The documentation is described in
 [Documentation](#documentation-docs) below.
 
-* Live app demo: https://demo.monize.net
 * Source: https://github.com/marcoslt13-star/Pryvanta
 
 ## Run it locally
@@ -26,17 +25,17 @@ three options below and leave the folder without one.
 ### Option A - drag and drop (fastest, ~60 seconds)
 
 1. Cloudflare dashboard -> **Workers & Pages** -> **Create** -> **Pages** -> **Upload assets**.
-2. Name the project `monize-site`.
+2. Name the project `pryvanta-site`.
 3. Drag this whole folder onto the upload area (not a zip of the folder - the folder itself).
-4. **Deploy site**. You get `https://monize-site.pages.dev`.
-5. **Custom domains** -> add `monize.net` / `www.monize.net`. If the DNS is already on Cloudflare it wires itself up.
+4. **Deploy site**. You get `https://pryvanta-site.pages.dev`.
+5. **Custom domains** -> add `pryvanta.net` / `www.pryvanta.net`. If the DNS is already on Cloudflare it wires itself up.
 
 ### Option B - Wrangler CLI
 
 ```bash
 npm i -g wrangler
 wrangler login
-wrangler pages deploy . --project-name=monize-site
+wrangler pages deploy . --project-name=pryvanta-site
 ```
 
 ### Option C - Git (auto-deploy on push)
@@ -58,7 +57,7 @@ index.html                     the whole page
 404.html                       friendly not-found page
 _headers                       security headers + revalidate-always caching
 _redirects                     /demo /github /wiki /issues short links
-robots.txt, sitemap.xml        change the domain if it is not monize.net
+robots.txt, sitemap.xml        change the domain if it is not pryvanta.net
 assets/css/styles.css          all styling, light + dark themes
 assets/js/app.js               all interactivity and page data
 assets/css/docs.css            documentation layout, on top of styles.css
@@ -190,7 +189,7 @@ moves.
 ## Documentation (`/docs`)
 
 The user guide lives in `docs/` as Markdown, one file per page, and is served at
-`https://monize.net/docs/<page>` (`docs/accounts.md` is `/docs/accounts`, `docs/index.md` is
+`https://pryvanta.net/docs/<page>` (`docs/accounts.md` is `/docs/accounts`, `docs/index.md` is
 `/docs/`). It replaced the GitHub wiki so that a change to a feature and the change to its
 documentation land in the same pull request.
 
