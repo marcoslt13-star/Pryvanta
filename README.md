@@ -4,35 +4,16 @@
 
 # Pryvanta
 
-Pryvanta is a fork of [Monize](https://github.com/kenlasko/monize) by [kenlasko](https://github.com/kenlasko). Text written in the first person below is the original author's.
+Pryvanta is a fork of [Monize](https://github.com/kenlasko/monize) by [kenlasko](https://github.com/kenlasko).
 
-> [!CAUTION] 
-> This project is 100% written by AI. I've done practically zero manual changes. I am not a programmer by trade, but have dabbled in various languages over the years. This gives me high-level awareness on coding practices, but **I AM NOT SKILLED IN THE LANGUAGES USED IN THIS PRODUCT**. I have spent months prompting Claude Code for features, updates, fixes and tweaks. I have taken steps to ensure this is secure as it can be, given the constraints. I've performed numerous security audits (both AI-prompted and 3rd party) and have implemented best-practice security measures as much as I can (including 2FA and OIDC support). Every build must pass NPM audits and security scans before publishing. However, I can't personally guarantee the security of this code. **YOU HAVE BEEN WARNED**. 
+> [!CAUTION]
+> The code is AI-written. Monize, which Pryvanta is based on, was built by prompting Claude Code, and its author states that they are not skilled in the languages it uses; changes made for Pryvanta were also written with AI. Security measures such as 2FA, OIDC and dependency audits are in place, but nobody guarantees the security of this code. Use it at your own risk.
 
-<div align="center">
-<table>
-<tr>
-<td align="center"><a href="docs/images/readme/dashboard.png"><img src="docs/images/readme/dashboard.png" width="400" alt="Dashboard"/></a></td>
-<td align="center"><a href="docs/images/readme/transactions.png"><img src="docs/images/readme/transactions.png" width="400" alt="Transactions"/></a></td>
-<td align="center"><a href="docs/images/readme/bills.png"><img src="docs/images/readme/bills.png" width="400" alt="Bills & Deposits"/></a></td>
-<td align="center"><a href="docs/images/readme/investments.png"><img src="docs/images/readme/investments.png" width="400" alt="Investments"/></a></td>
-</tr>
-<tr>
-<td align="center"><b>Dashboard</b></td>
-<td align="center"><b>Transactions</b></td>
-<td align="center"><b>Bills & Deposits</b></td>
-<td align="center"><b>Investments</b></td>
-</tr>
-</table>
-</div>
-
-A comprehensive personal finance management application built with NestJS and Next.js. Designed as a replacement for Microsoft Money and Intuit Quicken. 100% built using farm-fresh, free-range Claude Code.
+A comprehensive personal finance management application built with NestJS and Next.js. Designed as a replacement for Microsoft Money and Intuit Quicken.
 
 <div align="center">
 
-### [**Documentation**](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md) | [**Release Notes**](docs/release-notes/) | [**Screenshots**](#screenshots)
-
-<a href="https://buymeacoffee.com/kenlasko"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"/></a>
+### [**Documentation**](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md) | [**Release Notes**](docs/release-notes/)
 
 </div>
 
@@ -40,52 +21,13 @@ A comprehensive personal finance management application built with NestJS and Ne
 
 Pick a UI style in **Settings -> Preferences** and the whole app changes shape, not just colour: the dashboard, the register and the forms are laid out anew, each style with its own palettes.
 
-<table>
-<tr>
-<td width="25%" align="center"><a href="docs/images/readme/dashboard.png"><img src="docs/images/readme/dashboard.png" alt="Dashboard in the Standard UI style"/></a><br/><sub><b>Standard</b>: the familiar Pryvanta look</sub></td>
-<td width="25%" align="center"><a href="website/docs/images/ui-style-folio.png"><img src="website/docs/images/ui-style-folio.png" alt="Dashboard in the Folio UI style, set out like a financial statement"/></a><br/><sub><b>Folio</b>: a ledger book, with serif figures and ruled tables</sub></td>
-<td width="25%" align="center"><a href="website/docs/images/ui-style-pebble.png"><img src="website/docs/images/ui-style-pebble.png" alt="Dashboard in the Pebble UI style, built from blocks of colour"/></a><br/><sub><b>Pebble</b>: bold type, colour blocks and pill-shaped controls</sub></td>
-<td width="25%" align="center"><a href="website/docs/images/ui-style-money.png"><img src="website/docs/images/ui-style-money.png" alt="Dashboard in the MS Money UI style, in its light MS Money palette, with the Common tasks pane"/></a><br/><sub><b>MS Money</b> (light): tabbed navigation and a Common tasks pane, like Microsoft Money</sub></td>
-</tr>
-</table>
+## Why This Exists
 
-<p align="center">
-  <img src="docs/images/readme/tour.gif" width="800" alt="A short tour: the dashboard, the transaction register, the calendar view and the investments page" />
-</p>
-
-## Why This Exists?
-The personal finance ecosystem is flooded with personal finance platforms. I've tried many of them, but every single one of them had deal-breakers I couldn't work with. I finally decided to try my hand at creating my own platform that met all my criteria by using  "vibe-coding", which is a dirty word in the self-hosting community. I just wanted to see what was possible with the current state of AI. It turned out to be more successful than I ever could have imagined, which is why I'm making this available for others.
-
-### A bit of background on my specific situation that brought me to create this project:
-I've been a rabid user of [Microsoft Money](https://en.wikipedia.org/wiki/Microsoft_Money) since 1995, when I had my first real job outside of university doing tech support for Microsoft. I started using it to keep track of my finances and to help get myself out of credit card debt. It allowed me to keep track of every aspect of my finances: chequing accounts, credit cards, loans, mortgages, investments, and more. Being software of the 90's, it didn't have much in the way of automation, especially for non-US customers. This forced me to meticulously enter every single transaction manually into Microsoft Money.
-
-This "feature" helped me truly understand the state of my finances. I knew where every single penny went. Nothing was ever a surprise. I could forecast my finances out a year or more with precision. I've kept that going for more than THIRTY YEARS. Yes, even though Microsoft Money hasn't had a new version since 2010, I still use it. Everything from 1995 to today is stored in Microsoft Money. I can tell you my detailed financial picture going back to 1995. It certainly isn't perfect. I can only run it on one machine. There's no mobile app or anything of the sort. When I go on a trip or something, it can take hours after I return to enter and categorize my data. I've been increasingly wanting a true replacement for Microsoft Money. 
-
-My perfect product to replace MS Money needed the following features:
-- Must support all types of banking and investment types, including:
-  - Chequing
-  - Savings
-  - Credit Cards
-  - Loans
-  - Mortgages
-  - Line of Credit
-  - Brokerage accounts
-  - Asset accounts
-- Must support importing from QIF (the export format used by MS Money and Quicken)
-- Must be self-hostable via containerization
-- Must support multiple currencies
-- Must support pulling currency exchange rates and stock prices on a regular basis
-- Must support PostgreSQL for the backend tables
-- Must have a usable mobile app or web interface
-
-Since I couldn't find anything out there to meet that criteria, I decided to create Monize! After weeks of vibe-coding and testing, I finally was able to migrate ALL of 30+ years of Microsoft Money data into Monize with no errors or discrepancies. Microsoft Money has finally been retired!
-
-Monize is running in my [Kubernetes cluster](https://github.com/kenlasko/k8s).
-
+Pryvanta is a self-hosted replacement for Microsoft Money and Intuit Quicken: every banking and investment account type, QIF import, multiple currencies, scheduled exchange rates and stock prices, PostgreSQL, containers and a usable mobile interface. The story of how Monize came to be is told by its author in the [original README](https://github.com/kenlasko/monize#readme).
 
 ## What's New
 
-Highlights of the recent releases. Every version has full notes in [`docs/release-notes/`](docs/release-notes/), and the app shows a What's New digest after each update.
+Highlights of the releases inherited from Monize. Every version has full notes in [`docs/release-notes/`](docs/release-notes/), and the app shows a What's New digest after each update.
 
 | Version | Highlights |
 |---------|------------|
@@ -334,127 +276,6 @@ Highlights of the recent releases. Every version has full notes in [`docs/releas
 - CORS protection
 - Demo mode with sample data and daily resets ([try it](#try-it-with-demo-data))
 
-## Screenshots
-
-Every screenshot comes from the built-in demo data ([Try It with Demo Data](#try-it-with-demo-data)), in the dark theme and the Standard UI style unless it says otherwise. Click a picture to open it at full size.
-
-### Everyday money
-
-<table>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/transactions-calendar.png"><img src="docs/images/readme/transactions-calendar.png" alt="Transaction register in Calendar view, with day notes"/></a><br/><sub><b>Calendar view</b>: each day's transactions, and notes on a day or a span</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/accounts.png"><img src="docs/images/readme/accounts.png" alt="Accounts list grouped by type"/></a><br/><sub><b>Accounts</b> grouped by type, with net worth, assets and liabilities</sub></td>
-</tr>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/account-chequing.png"><img src="docs/images/readme/account-chequing.png" alt="Chequing account page with balance history and a 90-day forecast"/></a><br/><sub><b>Bank account page</b>: balance history and a 90-day forecast</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/account-credit-card.png"><img src="docs/images/readme/account-credit-card.png" alt="Credit card page with the statement cycle and utilization"/></a><br/><sub><b>Credit card page</b>: statement cycle, utilization and balance history</sub></td>
-</tr>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/payee-detail.png"><img src="docs/images/readme/payee-detail.png" alt="Payee page with monthly totals and contact details"/></a><br/><sub><b>Payee page</b>: monthly totals, address, phone and email</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/category-detail.png"><img src="docs/images/readme/category-detail.png" alt="Category page with monthly totals"/></a><br/><sub><b>Category page</b>: monthly totals, payees and subcategories</sub></td>
-</tr>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/attachment-preview.png"><img src="docs/images/readme/attachment-preview.png" alt="A hotel invoice attached to a transaction, previewed in the app"/></a><br/><sub><b>Attachments</b>: a receipt previewed in the app</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/institutions.png"><img src="docs/images/readme/institutions.png" alt="Financial institutions list"/></a><br/><sub><b>Financial institutions</b> and the accounts at each</sub></td>
-</tr>
-</table>
-
-### Rules and tags
-
-<p align="center">
-  <img src="docs/images/readme/rules.gif" width="800" alt="Building a transaction rule and testing it on existing transactions" />
-</p>
-
-<table>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/rules.png"><img src="docs/images/readme/rules.png" alt="List of transaction rules"/></a><br/><sub><b>Transaction rules</b> (Tools > Rules)</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/rule-editor.png"><img src="docs/images/readme/rule-editor.png" alt="Rule editor with conditions and actions"/></a><br/><sub><b>Rule editor</b>: IF conditions, THEN actions, and a test</sub></td>
-</tr>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/tags.png"><img src="docs/images/readme/tags.png" alt="Tags with colours and icons, including KEY:VALUE tags"/></a><br/><sub><b>Tags</b> with colours and icons, including KEY:VALUE tags</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/report-tag-breakdown.png"><img src="docs/images/readme/report-tag-breakdown.png" alt="Income vs Expenses broken down by tag key"/></a><br/><sub><b>Break down by tag key</b> in Income vs Expenses</sub></td>
-</tr>
-</table>
-
-### Investments
-
-<table>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/security-detail.png"><img src="docs/images/readme/security-detail.png" alt="Security page with price chart and key information"/></a><br/><sub><b>Security page</b>: position, price chart and allocation</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/investments-calendar.png"><img src="docs/images/readme/investments-calendar.png" alt="Investments in Calendar view with daily values and changes"/></a><br/><sub><b>Investments calendar</b>: daily value and change</sub></td>
-</tr>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/monte-carlo.png"><img src="docs/images/readme/monte-carlo.png" alt="Monte Carlo retirement simulation"/></a><br/><sub><b>Monte Carlo Simulation</b> with saved scenarios</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/net-worth.png"><img src="docs/images/readme/net-worth.png" alt="Net Worth Over Time report"/></a><br/><sub><b>Net Worth Over Time</b></sub></td>
-</tr>
-</table>
-
-### Loans, budgets and reports
-
-<table>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/account-mortgage.png"><img src="docs/images/readme/account-mortgage.png" alt="Mortgage page with the overpayment simulator and saved scenarios"/></a><br/><sub><b>Mortgage</b>: overpayment simulator and two saved scenarios</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/account-asset.png"><img src="docs/images/readme/account-asset.png" alt="Vehicle asset page with the equity against its car loan"/></a><br/><sub><b>Asset page</b>: value history and equity against the car loan</sub></td>
-</tr>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/budget-wizard.png"><img src="docs/images/readme/budget-wizard.png" alt="Budget wizard suggesting amounts from spending history"/></a><br/><sub><b>Budget wizard</b>: amounts suggested from your spending history</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/budgets.png"><img src="docs/images/readme/budgets.png" alt="Monthly budget with health score and spending velocity"/></a><br/><sub><b>Budget</b>: health score, velocity and bills still to come</sub></td>
-</tr>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/reports.png"><img src="docs/images/readme/reports.png" alt="Reports catalogue"/></a><br/><sub><b>Reports</b>: 46 built-in reports and your own</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/report-income-vs-expenses.png"><img src="docs/images/readme/report-income-vs-expenses.png" alt="Income vs Expenses report"/></a><br/><sub><b>Income vs Expenses</b></sub></td>
-</tr>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/report-foreign-fees.png"><img src="docs/images/readme/report-foreign-fees.png" alt="Foreign Currency Transaction Fees report"/></a><br/><sub><b>Foreign Currency Transaction Fees</b></sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/account-loan.png"><img src="docs/images/readme/account-loan.png" alt="Car loan page with rate history and payoff timeline"/></a><br/><sub><b>Loan page</b>: rate history, simulator and payoff timeline</sub></td>
-</tr>
-</table>
-
-### UI styles
-
-<p align="center">
-  <img src="docs/images/readme/styles.gif" width="800" alt="Switching between the Standard, Folio and Pebble UI styles in Settings, and the dashboard and register in each" />
-</p>
-
-<table>
-<tr>
-<td width="50%" align="center"><a href="website/docs/images/ui-style-folio-register.png"><img src="website/docs/images/ui-style-folio-register.png" alt="Transactions register in the Folio UI style, grouped by day like a ledger"/></a><br/><sub><b>Folio register</b>: grouped by day, with Payment and Deposit columns</sub></td>
-<td width="50%" align="center"><a href="website/docs/images/ui-style-pebble-register.png"><img src="website/docs/images/ui-style-pebble-register.png" alt="Transactions register in the Pebble UI style, with the selected transaction in a side panel"/></a><br/><sub><b>Pebble register</b>: day blocks, and the selected transaction beside them</sub></td>
-</tr>
-</table>
-
-### Settings and themes
-
-<table>
-<tr>
-<td width="50%" align="center"><a href="docs/images/readme/notifications-settings.png"><img src="docs/images/readme/notifications-settings.png" alt="Notification preferences: types against channels"/></a><br/><sub><b>Notifications</b>: each type against each channel</sub></td>
-<td width="50%" align="center"><a href="docs/images/readme/theme-msmoney.png"><img src="docs/images/readme/theme-msmoney.png" alt="Dashboard in the Microsoft Money colour theme"/></a><br/><sub><b>Colour themes</b>: the dashboard in the "msmoney" palette</sub></td>
-</tr>
-</table>
-
-### On a phone
-
-<p align="center">
-  <img src="docs/images/readme/mobile.gif" width="300" alt="Phone: the navigation drawer and swiping between views" />
-</p>
-
-<table>
-<tr>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-dashboard.png"><img src="docs/images/readme/mobile-dashboard.png" alt="Phone: dashboard"/></a><br/><sub>Dashboard</sub></td>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-transactions.png"><img src="docs/images/readme/mobile-transactions.png" alt="Phone: transactions as cards"/></a><br/><sub>Transactions as cards</sub></td>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-calendar.png"><img src="docs/images/readme/mobile-calendar.png" alt="Phone: calendar view"/></a><br/><sub>Calendar</sub></td>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-menu.png"><img src="docs/images/readme/mobile-menu.png" alt="Phone: navigation drawer"/></a><br/><sub>Navigation drawer</sub></td>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-investments.png"><img src="docs/images/readme/mobile-investments.png" alt="Phone: investments"/></a><br/><sub>Investments</sub></td>
-</tr>
-<tr>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-account-mortgage.png"><img src="docs/images/readme/mobile-account-mortgage.png" alt="Phone: mortgage page"/></a><br/><sub>Mortgage</sub></td>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-bills.png"><img src="docs/images/readme/mobile-bills.png" alt="Phone: bills and deposits"/></a><br/><sub>Bills & Deposits</sub></td>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-report.png"><img src="docs/images/readme/mobile-report.png" alt="Phone: report with a donut chart"/></a><br/><sub>Report</sub></td>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-budget.png"><img src="docs/images/readme/mobile-budget.png" alt="Phone: budget"/></a><br/><sub>Budget</sub></td>
-<td width="20%" align="center"><a href="docs/images/readme/mobile-budget-wizard.png"><img src="docs/images/readme/mobile-budget-wizard.png" alt="Phone: budget wizard"/></a><br/><sub>Budget wizard</sub></td>
-</tr>
-</table>
-
 ## Technology Stack
 
 ### Backend
@@ -483,7 +304,7 @@ Every screenshot comes from the built-in demo data ([Try It with Demo Data](#try
 ## Project Structure
 
 ```
-monize/
+Pryvanta/
 ├── backend/                    # NestJS backend application
 │   ├── src/
 │   │   ├── auth/              # Authentication (Local, OIDC, 2FA, trusted devices, PAT)
@@ -557,7 +378,7 @@ monize/
 1. Clone the repository:
 ```bash
 git clone git@github.com:marcoslt13-star/Pryvanta.git
-cd monize
+cd Pryvanta
 ```
 
 2. Copy environment variables:
@@ -624,11 +445,6 @@ payees, about 450 transactions with splits and transfers, 10 scheduled
 transactions, 8 securities with price history and 4 custom reports. Demo mode
 turns off registration, fills in the sign-in form and resets the data every
 day at 4:00 AM UTC. The seed is in `backend/src/database/demo-seed-data/`.
-
-The screenshots in this README are made from that data by a Playwright script,
-which also adds tags, transaction rules, a budget, loans and other showcase data
-through the API. To make them again, see
-[`e2e/readme/README.md`](e2e/readme/README.md).
 
 ### Development Setup (Without Docker)
 
@@ -773,17 +589,10 @@ For one Windows 10/11 x64 PC there is an installer with everything inside:
 the frontend, the backend and PostgreSQL 18 run as one app with a tray icon,
 installed for the current Windows account without administrator rights.
 
-- **Status:** in beta. The first official release of Pryvanta for Windows
-  will be **1.22.0**; releases before it, including 1.21.0, have no Windows
-  installer.
-- **Download:** until 1.22.0, get the latest beta,
-  `Pryvanta-Setup-<version>.exe`, from the one
-  [prerelease](https://github.com/marcoslt13-star/Pryvanta/releases) named
-  "Windows beta". From 1.22.0 on, the installer is also on the
-  [latest release](https://github.com/marcoslt13-star/Pryvanta/releases/latest). Until SignPath Foundation issues its certificate, the
-  installer is signed with a test certificate Windows does not trust, so
-  SmartScreen asks for confirmation. See the
-  [code signing policy](#code-signing-policy).
+- **Status:** in beta.
+- **Download:** Pryvanta has not published a Windows installer yet. One built
+  from this repository is not signed, so SmartScreen asks for confirmation; see
+  the [code signing policy](#code-signing-policy).
 - **Reachable from that PC only.** Everything binds `127.0.0.1`: no phone,
   no other computer, no email (there are no SMTP settings), no OIDC. The
   [Windows guide](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/windows.md#what-the-windows-app-cannot-do)
@@ -870,25 +679,18 @@ Main tables:
 
 ## Code Signing Policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io),
-certificate by [SignPath Foundation](https://signpath.org).
-
-- **What is signed:** `Monize.exe` and the installer,
-  `Pryvanta-Setup-<version>.exe`, of Pryvanta for Windows. They are built from
-  this repository by its GitHub Actions workflow and signed there through
-  SignPath; nothing built anywhere else is signed. Third-party files in
-  the installer, such as Electron's and PostgreSQL's, keep their own
-  publishers' signatures or none.
-- **Until SignPath Foundation issues the certificate**, builds are signed
-  with a test certificate that Windows does not trust.
-- **Committers and reviewers:** [kenlasko](https://github.com/kenlasko).
-  Changes from anyone else reach `main` only through a pull request that a
-  committer has reviewed.
-- **Approvers:** [kenlasko](https://github.com/kenlasko). Every request to sign
-  with the SignPath Foundation certificate waits for an approver.
-- **Privacy:** [PRIVACY.md](PRIVACY.md) lists every service Pryvanta contacts,
-  when, and what it sends.
+Pryvanta has no code signing certificate. A Windows installer built from this
+repository is not signed by a trusted publisher, so Windows SmartScreen warns
+before running it. [PRIVACY.md](PRIVACY.md) lists every service Pryvanta
+contacts, when, and what it sends.
 
 ## License
 
 AGPL-3.0 License - See LICENSE file for details.
+
+## Credits
+
+Pryvanta is based on [Monize](https://github.com/kenlasko/monize), written by
+[kenlasko](https://github.com/kenlasko) and published under the same licence.
+To support the original author:
+[Buy Me a Coffee](https://buymeacoffee.com/kenlasko).
