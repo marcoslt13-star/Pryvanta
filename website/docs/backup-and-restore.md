@@ -291,7 +291,7 @@ If the configured storage cannot be written to, the page says *"This deployment 
 > The folder must be writable by the backend process. In Docker deployments, you must map a host directory to the container path using a volume mount.
 
 > [!NOTE]
-> **Pryvanta for Windows:** backups can only go into the `backups` folder inside the data folder (`%LOCALAPPDATA%\Monize\backups` unless you moved it), on the same disk as the database, and there is no server S3 storage. Keep a copy elsewhere: an off-site S3 copy below, your own backup tool, or the [full backup script](windows.md#full-backup-script).
+> **Pryvanta for Windows:** backups can only go into the `backups` folder inside the data folder (`%LOCALAPPDATA%\Pryvanta\backups` unless you moved it), on the same disk as the database, and there is no server S3 storage. Keep a copy elsewhere: an off-site S3 copy below, your own backup tool, or the [full backup script](windows.md#full-backup-script).
 
 ### Frequency and Timing
 

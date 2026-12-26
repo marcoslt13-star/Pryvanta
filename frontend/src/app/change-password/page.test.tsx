@@ -200,7 +200,7 @@ describe('ChangePasswordPage', () => {
     expect(screen.getByText('Change Password')).toBeInTheDocument();
   });
 
-  it('renders the Monize logo', async () => {
+  it('renders the Pryvanta logo', async () => {
     await act(async () => {
       render(<ChangePasswordPage />);
     });

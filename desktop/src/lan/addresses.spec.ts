@@ -83,14 +83,14 @@ describe("isAllowedPeer", () => {
 
 describe("servedNames and the addresses built from them", () => {
   const names = servedNames({
-    mdnsLabel: "monize",
+    mdnsLabel: "pryvanta",
     computerLabel: "desktop-1",
     addresses: servedAddresses(TABLE),
   });
 
   it("names the mDNS name first, then the computer, then each address", () => {
     expect(names).toEqual({
-      dns: ["monize.local", "desktop-1.local"],
+      dns: ["pryvanta.local", "desktop-1.local"],
       ip: ["192.168.1.23", "fd12:3456::23", "172.29.80.1"],
     });
   });
@@ -103,7 +103,7 @@ describe("servedNames and the addresses built from them", () => {
 
   it("accepts each as a Host with the port, IPv6 in brackets", () => {
     expect([...allowedHosts(names, 3382)]).toEqual([
-      "monize.local:3382",
+      "pryvanta.local:3382",
       "desktop-1.local:3382",
       "192.168.1.23:3382",
       "[fd12:3456::23]:3382",
@@ -112,6 +112,6 @@ describe("servedNames and the addresses built from them", () => {
   });
 
   it("lists the https addresses best first", () => {
-    expect(addressUrls(names, 3382)[0]).toBe("https://monize.local:3382");
+    expect(addressUrls(names, 3382)[0]).toBe("https://pryvanta.local:3382");
   });
 });

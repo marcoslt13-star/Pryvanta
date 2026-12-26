@@ -130,8 +130,8 @@
     setText("replace", str(view, "replaceButton"));
   }
 
-  const bridge = (window as unknown as { monizeLanSetup?: Bridge })
-    .monizeLanSetup;
+  const bridge = (window as unknown as { pryvantaLanSetup?: Bridge })
+    .pryvantaLanSetup;
   if (bridge === undefined) return;
 
   async function refresh(): Promise<void> {

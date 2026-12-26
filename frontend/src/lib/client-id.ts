@@ -3,7 +3,7 @@
  * operation id a write carries so a retry is not a second write.
  *
  * `crypto.randomUUID()` exists only in a secure context (HTTPS or localhost).
- * Monize is self-hosted and often served over plain HTTP on a LAN address, where
+ * Pryvanta is self-hosted and often served over plain HTTP on a LAN address, where
  * it is `undefined` and a bare call throws -- the split editor's "Add Split"
  * did nothing there (issue #2077). `crypto.getRandomValues` is available in
  * every context, so the fallback builds the same RFC 4122 version 4 UUID from

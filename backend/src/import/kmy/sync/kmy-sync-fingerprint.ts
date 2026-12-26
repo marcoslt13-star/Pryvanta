@@ -3,7 +3,7 @@ import { EntityManager } from "typeorm";
 import { chunk } from "../../mny/writers/chunk";
 
 /**
- * The Monize side of a synced group, read from the database (sync spec 4.5):
+ * The Pryvanta side of a synced group, read from the database (sync spec 4.5):
  * one function reads it both when a group is written and when it is
  * classified, never from the mapped model. Numerics and dates are read as text
  * so the fingerprint never passes through a float or the DATE parser.

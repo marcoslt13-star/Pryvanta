@@ -87,7 +87,7 @@ async function showBlocked(
   const T = TEXT.move;
   if (unattended !== null) {
     process.stderr.write(
-      `Monize: launch refused: ${JSON.stringify(verdict)}\n`,
+      `Pryvanta: launch refused: ${JSON.stringify(verdict)}\n`,
     );
     if (
       verdict.kind === "missing" &&

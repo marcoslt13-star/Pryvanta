@@ -90,7 +90,7 @@ export function PayrollDeductionLineFields({
   const { formatCurrency } = useNumberFormat();
   const { formatDate } = useDateFormat();
   const ordinal = index + 1;
-  // The bill's currency symbol in the box, as every money entry in Monize shows it.
+  // The bill's currency symbol in the box, as every money entry in Pryvanta shows it.
   const symbol = currencyCode ? getCurrencySymbol(currencyCode) : undefined;
 
   return (

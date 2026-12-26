@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "截至 {date} 为 {amount}",
       "balanceNotReported": "银行未报告",
       "balanceNotSynced": "尚未同步",
-      "monizeBalance": "Pryvanta 余额",
+      "pryvantaBalance": "Pryvanta 余额",
       "difference": "差额",
       "differenceHelp": "银行余额是银行在所示日期报告的余额。它可能包含银行尚未入账的交易，或在该日期之后入账的交易，因此两次同步之间出现小额差额是正常的。",
-      "differenceHidden": "银行余额的货币为 {bankCurrency}，而 Pryvanta 账户的货币为 {monizeCurrency}，因此不显示差额。",
+      "differenceHidden": "银行余额的货币为 {bankCurrency}，而 Pryvanta 账户的货币为 {pryvantaCurrency}，因此不显示差额。",
       "deletedNote": "您在 Pryvanta 中删除的交易不会在之后的同步中再次导入，因此已删除的行会保持删除状态。",
       "createNew": "新建账户",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "银行将此账户报告为银行卡，但 {account} 的类型是{type}，不是{creditCard}。银行卡的交易会被导入到类型不符的账户中。",
-      "monizeCard": "{account} 的类型是{creditCard}，但银行将此账户报告为：{bankType}。请确认这是正确的银行账户。",
+      "pryvantaCard": "{account} 的类型是{creditCard}，但银行将此账户报告为：{bankType}。请确认这是正确的银行账户。",
       "confirm": "我已了解，仍然关联这些账户"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "正在导入...",
       "importFailed": "无法导入交易",
       "planChanged": "自此预览以来银行的数据已更改，因此没有导入任何内容。预览已重新读取：请检查后再次导入。",
-      "monizeBalance": "Pryvanta 当前余额",
+      "pryvantaBalance": "Pryvanta 当前余额",
       "balanceAfter": "导入后的 Pryvanta 余额",
       "bankBalance": "银行余额",
       "bankBalanceAsOf": "截至 {date} 为 {amount}",
       "bankBalanceNotReported": "银行未报告",
       "difference": "导入后的差额",
       "differenceHelp": "银行余额减去导入后的 Pryvanta 余额。零表示两者一致。银行余额可能包含银行尚未入账的交易，因此小额差异是正常的。",
-      "differenceHidden": "银行余额以 {bankCurrency} 计，而 Pryvanta 账户以 {monizeCurrency} 计，因此不显示差额。",
+      "differenceHidden": "银行余额以 {bankCurrency} 计，而 Pryvanta 账户以 {pryvantaCurrency} 计，因此不显示差额。",
       "filterLabel": "显示交易",
       "filter": {
         "all": "全部",

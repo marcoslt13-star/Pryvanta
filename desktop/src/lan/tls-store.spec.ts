@@ -23,12 +23,12 @@ describe("loadOrCreateTls", () => {
   let options: TlsStoreOptions;
 
   beforeEach(() => {
-    dir = join(mkdtempSync(join(tmpdir(), "monize-tls-")), "tls");
+    dir = join(mkdtempSync(join(tmpdir(), "pryvanta-tls-")), "tls");
     options = {
       dir,
       policy: SECURE,
       computerName: "DESKTOP-1",
-      names: { dns: ["monize.local"], ip: ["192.168.1.23"] },
+      names: { dns: ["pryvanta.local"], ip: ["192.168.1.23"] },
       now: NOW,
     };
   });
@@ -69,7 +69,7 @@ describe("loadOrCreateTls", () => {
     const first = await loadOrCreateTls(options);
     const moved = await loadOrCreateTls({
       ...options,
-      names: { dns: ["monize.local"], ip: ["192.168.1.40"] },
+      names: { dns: ["pryvanta.local"], ip: ["192.168.1.40"] },
     });
     expect(moved.createdRoot).toBe(false);
     expect(moved.issued).toBe("names-changed");

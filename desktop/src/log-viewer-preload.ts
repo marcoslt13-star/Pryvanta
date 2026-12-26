@@ -2,18 +2,18 @@ import { contextBridge, ipcRenderer } from "electron";
 
 /**
  * The log viewer page's preload: three calls and nothing else. The page gets
- * `window.monizeLogs` with `listSources`, `readTail` and `subscribe`; it never
+ * `window.pryvantaLogs` with `listSources`, `readTail` and `subscribe`; it never
  * sees `ipcRenderer`, and it can name a source by id only (the main process
  * checks the id against an allowlist). Sandboxed, so the channel names are a
  * copy of `shell/log-viewer-channels.ts`, held equal by
  * `log-viewer-preload.spec.ts`.
  */
 
-export const LOG_VIEWER_API_NAME = "monizeLogs";
+export const LOG_VIEWER_API_NAME = "pryvantaLogs";
 export const LOG_VIEWER_CHANNELS = {
-  sources: "monize-logs:sources",
-  tail: "monize-logs:tail",
-  tick: "monize-logs:tick",
+  sources: "pryvanta-logs:sources",
+  tail: "pryvanta-logs:tail",
+  tick: "pryvanta-logs:tick",
 } as const;
 
 export interface LogViewerApi {

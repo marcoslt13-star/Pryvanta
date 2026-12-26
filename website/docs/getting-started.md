@@ -25,7 +25,7 @@ Before installing Pryvanta, ensure you have:
 
 ```bash
 git clone https://github.com/marcoslt13-star/Pryvanta.git
-cd monize
+cd pryvanta
 ```
 
 2. Create your `.env` file by copying the bundled example:

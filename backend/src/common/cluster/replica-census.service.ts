@@ -17,7 +17,7 @@ export const REPLICA_CENSUS_MIN_AGE_MINUTES = 10;
 export const REPLICA_CENSUS_MAX_AGE_MS = 35 * 60 * 1000;
 
 /**
- * Reads the start time back out of `monize-backend:<uuid>@<started>`. A name
+ * Reads the start time back out of `pryvanta-api:<uuid>@<started>`. A name
  * that does not end that way yields NULL, so it never matches and never raises.
  */
 const STARTED_AT_PATTERN = "@([0-9]{1,12})$";
@@ -27,7 +27,7 @@ const STARTED_AT_PATTERN = "@([0-9]{1,12})$";
  * that asserted `CLUSTER_MODE=single` can notice that it is not alone.
  *
  * Each process stamps its sessions with `application_name =
- * monize-backend:<INSTANCE_ID>@<started>` (`instance-id.ts`), so the number of
+ * pryvanta-api:<INSTANCE_ID>@<started>` (`instance-id.ts`), so the number of
  * distinct values in `pg_stat_activity` is the number of processes.
  * `application_name` is readable on every session whatever role opened it (the
  * view masks `backend_start`, `query` and the like on other roles' rows, not

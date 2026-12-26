@@ -56,7 +56,7 @@ const status = (over: Partial<BankSyncStatus> = {}): BankSyncStatus => ({
     applicationId: "app-1",
     privateKeySet: true,
   },
-  redirectUrl: "https://monize.example/settings/bank-sync/callback",
+  redirectUrl: "https://pryvanta.example/settings/bank-sync/callback",
   ...over,
 });
 
@@ -497,14 +497,14 @@ describe("provider default from active linked accounts", () => {
     expect(selector()).toHaveValue("enable_banking");
   });
 
-  it("keeps Enable Banking when the linked Monize account is closed", async () => {
+  it("keeps Enable Banking when the linked Pryvanta account is closed", async () => {
     mockGetAccounts.mockResolvedValue([{ id: "a-default", isClosed: true }]);
     mockListConnections.mockResolvedValue([liveSimplefin()]);
     await renderPage();
     expect(selector()).toHaveValue("enable_banking");
   });
 
-  it("ignores Enable Banking accounts linked only to a closed Monize account", async () => {
+  it("ignores Enable Banking accounts linked only to a closed Pryvanta account", async () => {
     mockGetAccounts.mockResolvedValue([
       { id: "a-default", isClosed: false },
       { id: "closed", isClosed: true },

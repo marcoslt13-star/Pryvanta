@@ -2,18 +2,18 @@ import { contextBridge, ipcRenderer } from "electron";
 
 /**
  * The "Set up another device" page's preload: three calls and a change
- * signal. The page gets `window.monizeLanSetup`; it never sees `ipcRenderer`
+ * signal. The page gets `window.pryvantaLanSetup`; it never sees `ipcRenderer`
  * and can pass nothing to the main process, which decides what to save and
  * where. Sandboxed, so the channel names are a copy of
  * `shell/lan-setup-channels.ts`, held equal by `lan-setup-preload.spec.ts`.
  */
 
-export const LAN_SETUP_API_NAME = "monizeLanSetup";
+export const LAN_SETUP_API_NAME = "pryvantaLanSetup";
 export const LAN_SETUP_CHANNELS = {
-  view: "monize-lan:view",
-  saveRoot: "monize-lan:save-root",
-  replaceRoot: "monize-lan:replace-root",
-  changed: "monize-lan:changed",
+  view: "pryvanta-lan:view",
+  saveRoot: "pryvanta-lan:save-root",
+  replaceRoot: "pryvanta-lan:replace-root",
+  changed: "pryvanta-lan:changed",
 } as const;
 
 export interface LanSetupApi {

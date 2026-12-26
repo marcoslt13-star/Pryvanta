@@ -22,7 +22,7 @@ import { journalOrder, replayStockAccount } from "./kmy-stock-splits";
  * no row builder with the mapper, so a defect in any of them makes the two
  * sides differ instead of agreeing by construction (M1;
  * `kmy-file-expectations.guard.spec.ts` holds the imports). What it does share
- * is the account and security identity: which Monize account a KMyMoney
+ * is the account and security identity: which Pryvanta account a KMyMoney
  * account becomes, its currency, and which holding a stock account is.
  */
 
@@ -63,10 +63,10 @@ export interface FileBalancePrecision {
 }
 
 export interface FileExpectations {
-  /** Monize account key -> the file's own final balance at `asOf`, rounded once. */
+  /** Pryvanta account key -> the file's own final balance at `asOf`, rounded once. */
   readonly fileBalances: ReadonlyMap<string, number>;
   /**
-   * Monize account key -> what one row per split, each rounded at the
+   * Pryvanta account key -> what one row per split, each rounded at the
    * account's places, sums to: what a correct mapping produces exactly.
    */
   readonly rowBalances: ReadonlyMap<string, number>;

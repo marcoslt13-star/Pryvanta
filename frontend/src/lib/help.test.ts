@@ -11,7 +11,7 @@ const MANIFEST: HelpManifest = {
   version: '1.2.3',
   available: true,
   pages: [
-    { slug: 'index', title: 'Monize Documentation', summary: '', group: '' },
+    { slug: 'index', title: 'Pryvanta Documentation', summary: '', group: '' },
     { slug: 'budgets', title: 'Budgets', summary: 'Plan.', group: 'Core features' },
   ],
 };

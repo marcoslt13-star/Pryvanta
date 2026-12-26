@@ -81,7 +81,7 @@ function eml(mail: {
   text: string;
   html?: string;
 }): Buffer {
-  const boundary = "MONIZE-DOCS-BOUNDARY";
+  const boundary = "PRYVANTA-DOCS-BOUNDARY";
   const parts = [
     `--${boundary}`,
     "Content-Type: text/plain; charset=utf-8",
@@ -141,7 +141,7 @@ function bestBuyMail(row: TransactionRow): Buffer {
     from: "Best Buy <noreply@bestbuy.ca>",
     subject: BEST_BUY_SUBJECT,
     date: rfcDate(row.transactionDate, "19:41:00"),
-    id: "docs-bestbuy-806514392817@monize.example",
+    id: "docs-bestbuy-806514392817@pryvanta.example",
     text: [
       "Thanks for your order, Demo!",
       "",
@@ -166,7 +166,7 @@ function unmatchedMail(): Buffer {
     from: "Best Buy <noreply@bestbuy.ca>",
     subject: UNMATCHED_SUBJECT,
     date: rfcDate(day, "20:17:00"),
-    id: "docs-bestbuy-806519920455@monize.example",
+    id: "docs-bestbuy-806519920455@pryvanta.example",
     text: [
       "Thanks for your order, Demo!",
       "",
@@ -215,7 +215,7 @@ function amazonMail(row: TransactionRow): Buffer {
     from: "Amazon.ca <auto-confirm@amazon.ca>",
     subject: AMAZON_SUBJECT,
     date: rfcDate(row.transactionDate, "14:12:00"),
-    id: "docs-amazon-702-4410928-5530617@monize.example",
+    id: "docs-amazon-702-4410928-5530617@pryvanta.example",
     text: [
       "Hello Demo,",
       "",
@@ -238,7 +238,7 @@ function ikeaMail(row: TransactionRow): Buffer {
     from: "IKEA Canada <no-reply@order.ikea.ca>",
     subject: IKEA_SUBJECT,
     date: rfcDate(row.transactionDate, "16:05:00"),
-    id: "docs-ikea-1187342290@monize.example",
+    id: "docs-ikea-1187342290@pryvanta.example",
     text: [
       "Hej Demo,",
       "",

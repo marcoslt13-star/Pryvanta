@@ -54,7 +54,7 @@ export const LAN_TEXT = {
       steps:
         "Open Settings and search for “CA certificate” (usually under " +
         "Security > Encryption & credentials > Install a certificate), then " +
-        "choose the downloaded monize-root.crt. Chrome then trusts it. " +
+        "choose the downloaded pryvanta-root.crt. Chrome then trusts it. " +
         "Firefox needs one more setting: in Firefox, open Settings > About " +
         "Firefox and tap the Firefox logo five times, then go back to " +
         "Settings > Secret Settings, turn on “Use third party CA " +
@@ -94,7 +94,7 @@ export const LAN_TEXT = {
     "enough. Clearing storage also removes the browser's bookmarks, open " +
     "tabs and saved passwords on that device, unless they are synced.",
   noMdnsName: (reason: string) =>
-    `The name monize.local could not be set up on this network (${reason}), so use an address below.`,
+    `The name pryvanta.local could not be set up on this network (${reason}), so use an address below.`,
   replaceHeading: "If this PC was compromised",
   replaceBody:
     "Replacing the certificate makes every device you have set up stop " +
@@ -109,7 +109,7 @@ export const LAN_TEXT = {
   replaceConfirm: "Replace",
 
   saveTitle: "Save Pryvanta's certificate",
-  saveFileName: "monize-root.crt",
+  saveFileName: "pryvanta-root.crt",
   saveFilter: "Certificate",
   notRunning:
     "Other devices cannot reach Pryvanta right now. Turn on “Allow other " +

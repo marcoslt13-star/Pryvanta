@@ -9,7 +9,7 @@ import { FrequencyType } from "../../../scheduled-transactions/dto/create-schedu
 
 /**
  * Spec 5.10.2 and reference 11.2 / 11.4: a KMyMoney schedule's occurrence to a
- * Monize frequency, and KMyMoney's own date stepping (`MyMoneySchedule`:
+ * Pryvanta frequency, and KMyMoney's own date stepping (`MyMoneySchedule`:
  * `addMonths` clamping, `fixDate`, `addHalfMonths`).
  */
 

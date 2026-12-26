@@ -13,4 +13,6 @@
  * reads this file to check the two agree.
  */
 export const DEMO_USER_EMAIL = "demo@pryvanta.net";
+/** The demo address before the rename; an existing demo account is moved off it. */
+export const RENAMED_FROM_EMAIL = "demo@monize.com";
 export const DEMO_USER_PASSWORD = "Demo123!";

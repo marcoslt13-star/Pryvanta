@@ -1,7 +1,7 @@
 import { createPostgresRunner, PostgresRunnerError } from "./postgres";
 import { createWorld, failed, FakeWorld, timedOut } from "./postgres.fake";
 
-const HOME = "/home/first last/.local/share/Monize";
+const HOME = "/home/first last/.local/share/Pryvanta";
 const DATA = `${HOME}/pgdata`;
 const PID_FILE = `${DATA}/postmaster.pid`;
 

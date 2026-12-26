@@ -9,8 +9,8 @@ function render(overrides: Partial<ConsentParams> = {}): string {
     clientUri: "https://claude.ai",
     redirectUri: "https://claude.ai/api/mcp/auth_callback",
     userEmail: "user@example.com",
-    scopes: ["monize:read", "monize:write"],
-    resource: "https://monize.example/api/v1/mcp",
+    scopes: ["pryvanta:read", "pryvanta:write"],
+    resource: "https://pryvanta.example/api/v1/mcp",
     ...overrides,
   });
 }
@@ -55,7 +55,7 @@ describe("renderConsentPage", () => {
 
     // Form still renders so user can deny; scopes ul is empty.
     expect(html).toContain('class="scopes">');
-    expect(html).not.toContain('value="monize:read"');
+    expect(html).not.toContain('value="pryvanta:read"');
   });
 
   describe("who is asking (GHSA-vmgq-326p-fprx)", () => {

@@ -157,7 +157,7 @@ export class ImportInvestmentProcessorService {
       return;
     }
 
-    // Quicken's cash-only actions have no Monize investment action: they are
+    // Quicken's cash-only actions have no Pryvanta investment action: they are
     // plain cash transactions in the cash account and write no investment row.
     // (Withdrw/Contrib naming a mapped account were routed above as transfers.)
     const hasSecurity = Boolean(qifTx.security);

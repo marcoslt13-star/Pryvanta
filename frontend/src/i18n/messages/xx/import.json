@@ -760,9 +760,9 @@
     "deletedExplainer": "[XX-These transactions are no longer in the KMyMoney file. Pryvanta keeps them; delete them by hand if they should go.-XX]",
     "listTruncated": "[XX-Showing the first {shown} of {total}.-XX]",
     "reason": {
-      "deletedInMonize": "[XX-Deleted in Pryvanta-XX]",
-      "changedInMonize": "[XX-Edited in Pryvanta-XX]",
-      "reconciledInMonize": "[XX-Reconciled in Pryvanta-XX]",
+      "deletedInPryvanta": "[XX-Deleted in Pryvanta-XX]",
+      "changedInPryvanta": "[XX-Edited in Pryvanta-XX]",
+      "reconciledInPryvanta": "[XX-Reconciled in Pryvanta-XX]",
       "investmentChanged": "[XX-Investment transaction-XX]",
       "shapeChanged": "[XX-Split or account changed-XX]",
       "deletedInKmy": "[XX-Deleted in KMyMoney-XX]"
@@ -771,15 +771,15 @@
       "date": "[XX-Date-XX]",
       "account": "[XX-Account-XX]",
       "payee": "[XX-Payee-XX]",
-      "monize": "[XX-In Pryvanta-XX]",
+      "pryvanta": "[XX-In Pryvanta-XX]",
       "kmy": "[XX-In KMyMoney-XX]",
       "reason": "[XX-Why-XX]"
     },
     "kmyNow": "[XX-{date}, {amount}-XX]",
     "openingBalancesHeading": "[XX-Opening balances that differ-XX]",
-    "openingBalance": "[XX-{account}: {kmyAmount} in KMyMoney, {monizeAmount} in Pryvanta. Pryvanta keeps its own.-XX]",
+    "openingBalance": "[XX-{account}: {kmyAmount} in KMyMoney, {pryvantaAmount} in Pryvanta. Pryvanta keeps its own.-XX]",
     "schedulesHeading": "[XX-Scheduled transactions behind KMyMoney-XX]",
-    "scheduleBehind": "[XX-{name}: next due {kmyDate} in KMyMoney, {monizeDate} in Pryvanta. Do not post an occurrence KMyMoney already entered.-XX]",
+    "scheduleBehind": "[XX-{name}: next due {kmyDate} in KMyMoney, {pryvantaDate} in Pryvanta. Do not post an occurrence KMyMoney already entered.-XX]",
     "mappedAccount": "[XX-Synced with KMyMoney: always imported, in this account's currency.-XX]",
     "resultHeading": "[XX-What the sync did-XX]",
     "verificationNote": "[XX-A transaction kept as it is in Pryvanta, or kept after KMyMoney deleted it, is a legitimate difference in the balance check below.-XX]"

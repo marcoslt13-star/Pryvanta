@@ -6104,7 +6104,7 @@ describe("BackupService", () => {
 
     it("does not spend the re-authentication when the file is unusable", async () => {
       // The artifact is single-use and the round trip that mints it loses the
-      // file selection, so a wrong backup password or a non-Monize file must not
+      // file selection, so a wrong backup password or a non-Pryvanta file must not
       // cost one. Nothing is written either way.
       mockUserRepo.findOne.mockResolvedValue({
         ...mockUser,

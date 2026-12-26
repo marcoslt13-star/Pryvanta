@@ -12,7 +12,7 @@ const logger = createLogger('Density');
  * Row density, per view, in one store under one key.
  *
  * It used to be thirteen stores under twelve keys: every page that showed a
- * table owned its own `useLocalStorage('monize-<view>-density')`, `AccountList`
+ * table owned its own `useLocalStorage('pryvanta-<view>-density')`, `AccountList`
  * hand-rolled a thirteenth under a different prefix, and three surfaces -- the
  * investment account detail register among them -- persisted nothing at all and
  * fell through to a `useState('normal')` that reset on every remount. That is

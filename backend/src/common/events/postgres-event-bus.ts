@@ -23,7 +23,7 @@ interface WakeupEnvelope {
 /**
  * The `CLUSTER_MODE=multi` event bus: `LISTEN`/`NOTIFY` over one connection.
  *
- * Every replica holds one `LISTEN monize_wakeups` for the life of its process
+ * Every replica holds one `LISTEN pryvanta_wakeups` for the life of its process
  * (`PgListener`, task F2) and routes each notification to local subscribers by
  * the logical channel named inside the payload. One server-side channel rather
  * than one per subscriber, because a subscribe happens on every SSE open and

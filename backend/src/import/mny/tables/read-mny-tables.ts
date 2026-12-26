@@ -10,7 +10,7 @@ import { recogniseUnflaggedWatchAccounts } from "./watch-accounts";
  * Reads every table the import needs out of an open Money file.
  *
  * This is the last layer that knows about Jet: mappers take `MnyTables` and
- * produce Monize entities without touching `mdb-reader`.
+ * produce Pryvanta entities without touching `mdb-reader`.
  */
 export interface MnyTables {
   readonly reference: MnyReferenceData;

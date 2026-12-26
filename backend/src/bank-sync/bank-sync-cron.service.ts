@@ -56,7 +56,7 @@ import {
 import type { DailySyncOccurrence } from "./daily-sync-schedule";
 
 /**
- * How long after a start the first look waits. Monize for Windows starts with
+ * How long after a start the first look waits. Pryvanta for Windows starts with
  * the PC, before its network is up, and a sync that fails has still spent the
  * day's claim.
  */
@@ -66,13 +66,13 @@ export const STARTUP_SETTLE_MS = 60_000;
  * The daily bank sync (docs/specs/bank-sync.md section 8), once a day at the
  * time each user chose, or 05:17 UTC (`daily-sync-schedule.ts`).
  *
- * **A sync missed while Monize was not running is caught up.** Nothing here
+ * **A sync missed while Pryvanta was not running is caught up.** Nothing here
  * depends on the process being up at the chosen minute: every five minutes, and
  * a minute after a start, the job asks which users' newest occurrence has not
  * been synced yet. That occurrence is at most a day old, so a PC that was off
  * for a week syncs once. An account that already synced since its occurrence
  * fell due (by hand, or by its first import) is not read again, so opening
- * Monize and pressing "Sync all banks" does not spend a second read.
+ * Pryvanta and pressing "Sync all banks" does not spend a second read.
  *
  * Every replica fires every cron, so what stops a second replica syncing the
  * same user is the claim: `claimOnce(BankSyncDaily, userId, <occurrence>)`, a

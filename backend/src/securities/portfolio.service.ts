@@ -541,7 +541,7 @@ function allocationOf(
  */
 export interface LlmPortfolioHolding {
   // The owned security's UUID, surfaced so the assistant can deep-link a
-  // holding to its row on the Securities page (monize://security/<id>). It is
+  // holding to its row on the Securities page (pryvanta://security/<id>). It is
   // the Security id, not the holding-row id, matching what /securities?highlight=
   // resolves against.
   securityId: string;
@@ -665,7 +665,7 @@ export interface LlmPortfolioSummary {
   /**
    * The named, dated gaps behind a withheld return, so a model answers "PPK has
    * no close from Mar 2 to May 30" rather than "not available". Carried in full,
-   * ids included: they are what a `monize://security/<id>` link quotes, exactly
+   * ids included: they are what a `pryvanta://security/<id>` link quotes, exactly
    * as `LlmPortfolioHolding.securityId` is.
    */
   returnDiagnostics: ReturnDiagnostics;

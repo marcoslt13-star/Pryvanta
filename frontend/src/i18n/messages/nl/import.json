@@ -760,9 +760,9 @@
     "deletedExplainer": "Deze transacties staan niet meer in het KMyMoney-bestand. Pryvanta behoudt ze; verwijder ze handmatig als ze weg moeten.",
     "listTruncated": "De eerste {shown} van {total} worden getoond.",
     "reason": {
-      "deletedInMonize": "Verwijderd in Pryvanta",
-      "changedInMonize": "Bewerkt in Pryvanta",
-      "reconciledInMonize": "Afgestemd in Pryvanta",
+      "deletedInPryvanta": "Verwijderd in Pryvanta",
+      "changedInPryvanta": "Bewerkt in Pryvanta",
+      "reconciledInPryvanta": "Afgestemd in Pryvanta",
       "investmentChanged": "Beleggingstransactie",
       "shapeChanged": "Splitsing of rekening gewijzigd",
       "deletedInKmy": "Verwijderd in KMyMoney"
@@ -771,15 +771,15 @@
       "date": "Datum",
       "account": "Rekening",
       "payee": "Begunstigde",
-      "monize": "In Pryvanta",
+      "pryvanta": "In Pryvanta",
       "kmy": "In KMyMoney",
       "reason": "Reden"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Afwijkende beginsaldi",
-    "openingBalance": "{account}: {kmyAmount} in KMyMoney, {monizeAmount} in Pryvanta. Pryvanta houdt zijn eigen saldo aan.",
+    "openingBalance": "{account}: {kmyAmount} in KMyMoney, {pryvantaAmount} in Pryvanta. Pryvanta houdt zijn eigen saldo aan.",
     "schedulesHeading": "Geplande transacties die achterlopen op KMyMoney",
-    "scheduleBehind": "{name}: volgende vervaldatum {kmyDate} in KMyMoney, {monizeDate} in Pryvanta. Boek geen termijn die KMyMoney al heeft ingevoerd.",
+    "scheduleBehind": "{name}: volgende vervaldatum {kmyDate} in KMyMoney, {pryvantaDate} in Pryvanta. Boek geen termijn die KMyMoney al heeft ingevoerd.",
     "mappedAccount": "Gesynchroniseerd met KMyMoney: wordt altijd geïmporteerd, in de valuta van deze rekening.",
     "resultHeading": "Wat de synchronisatie heeft gedaan",
     "verificationNote": "Een transactie die blijft zoals ze in Pryvanta is, of die is behouden nadat KMyMoney haar verwijderde, is een terecht verschil in de saldocontrole hieronder."

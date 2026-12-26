@@ -83,7 +83,7 @@ export async function lanSmoke({ status, rootCertPem }) {
   });
   check("a foreign origin is refused", foreign.status === 403, foreign.status);
 
-  // TLS names monize.local; only the Host header is the attacker's, as after
+  // TLS names pryvanta.local; only the Host header is the attacker's, as after
   // a DNS rebinding (the browser would also refuse the certificate).
   const rebinding = await send({
     ...base,

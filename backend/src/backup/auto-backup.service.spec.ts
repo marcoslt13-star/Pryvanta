@@ -394,7 +394,7 @@ describe("AutoBackupService", () => {
     });
     jest.setSystemTime(SUITE_CLOCK);
 
-    root = mkdtempSync(join(TEMP_ROOT, "monize-backup-spec-"));
+    root = mkdtempSync(join(TEMP_ROOT, "pryvanta-backup-spec-"));
     defaultEnv = { BACKUP_CONTAINER_DIR: root };
 
     isDemo = false;
@@ -647,13 +647,13 @@ describe("AutoBackupService", () => {
 
     it("should default the folder path to BACKUP_CONTAINER_DIR when configured", async () => {
       service = await createService({
-        BACKUP_CONTAINER_DIR: "/mnt/monize-backups",
+        BACKUP_CONTAINER_DIR: "/mnt/pryvanta-backups",
       });
       mockSettingsRepo.findOne.mockResolvedValue(null);
 
       const result = await service.getSettings(userId);
 
-      expect(result.folderPath).toBe("/mnt/monize-backups");
+      expect(result.folderPath).toBe("/mnt/pryvanta-backups");
     });
 
     it("should trim a configured BACKUP_CONTAINER_DIR", async () => {
@@ -810,7 +810,7 @@ describe("AutoBackupService", () => {
     });
 
     it("refuses to enable a folder outside the permitted roots", async () => {
-      const outside = mkdtempSync(join(TEMP_ROOT, "monize-elsewhere-"));
+      const outside = mkdtempSync(join(TEMP_ROOT, "pryvanta-elsewhere-"));
       try {
         storePolicy({ folderPath: outside });
 
@@ -1104,7 +1104,7 @@ describe("AutoBackupService", () => {
       // than /data/backups. Probing only the default reported "no storage" for
       // a working configured root, and the banner then refused to re-arm a
       // schedule that would have saved and run.
-      const other = mkdtempSync(join(TEMP_ROOT, "monize-backup-other-"));
+      const other = mkdtempSync(join(TEMP_ROOT, "pryvanta-backup-other-"));
       try {
         const svc = await createService({
           BACKUP_CONTAINER_DIR: join(root, "does-not-exist", "nested"),
@@ -1129,7 +1129,7 @@ describe("AutoBackupService", () => {
       // or it leaves a probe file outside the approved volume and then reports a
       // configuration available that `resolveUserFolder` refuses.
       const outside = mkdtempSync(
-        join(TEMP_ROOT, "monize-capability-outside-"),
+        join(TEMP_ROOT, "pryvanta-capability-outside-"),
       );
       // Observe the real `writeFile` rather than replacing it: an empty
       // directory afterwards is also what a probe that cleaned up after itself
@@ -1156,7 +1156,9 @@ describe("AutoBackupService", () => {
     });
 
     it("refuses a stored root symlinked out of the permitted roots (F3RB-R1-001)", async () => {
-      const outside = mkdtempSync(join(TEMP_ROOT, "monize-capability-target-"));
+      const outside = mkdtempSync(
+        join(TEMP_ROOT, "pryvanta-capability-target-"),
+      );
       const link = join(root, "stored-escape");
       try {
         await fs.symlink(outside, link);
@@ -1176,7 +1178,7 @@ describe("AutoBackupService", () => {
       // The admin has to be able to load the page and switch such a schedule
       // off; capability answering "no" is what the banner needs, not an error.
       const outside = mkdtempSync(
-        join(TEMP_ROOT, "monize-capability-enabled-"),
+        join(TEMP_ROOT, "pryvanta-capability-enabled-"),
       );
       try {
         storePolicy({ enabled: true, folderPath: outside });
@@ -1234,7 +1236,7 @@ describe("AutoBackupService", () => {
 
   describe("permitted roots", () => {
     it("refuses a writable directory outside every permitted root", async () => {
-      const outside = mkdtempSync(join(TEMP_ROOT, "monize-elsewhere-"));
+      const outside = mkdtempSync(join(TEMP_ROOT, "pryvanta-elsewhere-"));
       try {
         const result = await service.validateFolder(outside);
 
@@ -1256,7 +1258,7 @@ describe("AutoBackupService", () => {
     });
 
     it("accepts a directory an operator has permitted", async () => {
-      const second = mkdtempSync(join(TEMP_ROOT, "monize-second-root-"));
+      const second = mkdtempSync(join(TEMP_ROOT, "pryvanta-second-root-"));
       try {
         service = await createService({ BACKUP_ALLOWED_ROOTS: second });
 
@@ -1270,7 +1272,7 @@ describe("AutoBackupService", () => {
     });
 
     it("refuses a symlink inside a permitted root that points out of it", async () => {
-      const outside = mkdtempSync(join(TEMP_ROOT, "monize-symlink-target-"));
+      const outside = mkdtempSync(join(TEMP_ROOT, "pryvanta-symlink-target-"));
       const escape = join(root, "escape");
       try {
         await fs.symlink(outside, escape);
@@ -1299,7 +1301,7 @@ describe("AutoBackupService", () => {
         // a symlink anywhere in `<root>/<ab>/<cd>/<userId>` used to redirect the
         // write while the base still looked clean. The final path has to be
         // canonicalised too.
-        const outside = mkdtempSync(join(TEMP_ROOT, "monize-shard-target-"));
+        const outside = mkdtempSync(join(TEMP_ROOT, "pryvanta-shard-target-"));
         const linkPath = pick(folderFor());
         try {
           await fs.mkdir(join(linkPath, ".."), { recursive: true });
@@ -1548,7 +1550,7 @@ describe("AutoBackupService", () => {
     });
 
     it("reports a store it cannot enumerate as unknown rather than as empty", async () => {
-      const outside = mkdtempSync(join(TEMP_ROOT, "monize-unreadable-"));
+      const outside = mkdtempSync(join(TEMP_ROOT, "pryvanta-unreadable-"));
       try {
         mockSettingsRepo.findOne.mockResolvedValue(
           createSettings({ enabled: true, folderPath: outside }),
@@ -4287,7 +4289,7 @@ describe("AutoBackupService", () => {
    * about an object store.
    */
   describe("a store with no location to choose", () => {
-    const DISPLAY = "s3://monize-store/backups/";
+    const DISPLAY = "s3://pryvanta-store/backups/";
 
     let fixedStore: BackupStorageTarget;
     let published: Array<{ filename: string; bytes: Buffer }>;

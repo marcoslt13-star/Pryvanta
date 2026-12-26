@@ -17,8 +17,8 @@ import { cardOf, docShot, openDocsSession } from "./capture";
 // dialogs are closed with Cancel.
 
 const CONTACTS = [
-  { firstName: "Jordan", email: "jordan.lee@monize.example" },
-  { firstName: "Riley", email: "riley.morgan@monize.example" },
+  { firstName: "Jordan", email: "jordan.lee@pryvanta.example" },
+  { firstName: "Riley", email: "riley.morgan@pryvanta.example" },
 ];
 
 let context: BrowserContext;
@@ -100,7 +100,7 @@ test.describe("on a server that can send email", () => {
       dialog.getByRole("heading", { name: "Add emergency contact" }),
     ).toBeVisible();
     await dialog.getByLabel("First name").fill("Alex");
-    await dialog.getByLabel("Email").fill("alex.kim@monize.example");
+    await dialog.getByLabel("Email").fill("alex.kim@pryvanta.example");
     await docShot(page, "emergency-access-add-contact", dialog);
     await dialog.getByRole("button", { name: "Cancel" }).click();
     await expect(dialog).toBeHidden();

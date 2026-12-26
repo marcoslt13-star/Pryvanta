@@ -49,9 +49,9 @@ interface BankSyncAccountRowProps {
   bankAccount: BankSyncAccount;
   /** Only an active connection can be synced. */
   connectionActive: boolean;
-  /** The user's Monize accounts, as the accounts endpoint answered. */
+  /** The user's Pryvanta accounts, as the accounts endpoint answered. */
   accounts: Account[];
-  /** Monize accounts another bank account is already linked to. */
+  /** Pryvanta accounts another bank account is already linked to. */
   linkedElsewhere: ReadonlySet<string>;
   disabled?: boolean;
   /** Reload after a write, so the row shows what the server now holds. */
@@ -66,14 +66,14 @@ interface LinkDialogState {
 }
 
 /**
- * One account the bank reported, and what it is mapped to in Monize.
+ * One account the bank reported, and what it is mapped to in Pryvanta.
  *
  * The picker offers only accounts the server would accept -- own, open, not a
  * brokerage account, not already linked, and of the bank account's currency
  * when that is known -- because a choice the server answers 400 to is a dead
  * end. Picking one asks for the start date first (`BankSyncLinkDialog`), so
  * the link is never made with a date the user did not see. "Create a new
- * account" opens Monize's own account form, prefilled from the bank account,
+ * account" opens Pryvanta's own account form, prefilled from the bank account,
  * and links what it saves.
  *
  * The bank's account type is shown beside the masked number, and a card linked
@@ -233,7 +233,7 @@ export function BankSyncAccountRow({
   // Balances. Unknown is null and reads as unknown; a known zero is a number.
   const bankAmount = parseAmount(bankAccount.bankBalance);
   const bankCurrency = bankAccount.bankBalanceCurrency;
-  const monizeAmount = linkedAccount
+  const pryvantaAmount = linkedAccount
     ? parseAmount(linkedAccount.currentBalance)
     : null;
   const sameCurrency =
@@ -245,8 +245,8 @@ export function BankSyncAccountRow({
     bankCurrency !== null &&
     bankCurrency !== linkedAccount.currencyCode;
   const difference =
-    bankAmount !== null && monizeAmount !== null && sameCurrency
-      ? sumMoney([bankAmount, -monizeAmount], moneyDecimalsForCurrency(bankCurrency))
+    bankAmount !== null && pryvantaAmount !== null && sameCurrency
+      ? sumMoney([bankAmount, -pryvantaAmount], moneyDecimalsForCurrency(bankCurrency))
       : null;
 
   const formatBank = (amount: number) =>
@@ -481,13 +481,13 @@ export function BankSyncAccountRow({
       <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
         <dt className="text-gray-500 dark:text-gray-400">{t("bankBalance")}</dt>
         <dd className="text-gray-900 dark:text-gray-100">{bankBalanceText}</dd>
-        {linkedAccount && monizeAmount !== null && (
+        {linkedAccount && pryvantaAmount !== null && (
           <>
             <dt className="text-gray-500 dark:text-gray-400">
-              {t("monizeBalance")}
+              {t("pryvantaBalance")}
             </dt>
             <dd className="text-gray-900 dark:text-gray-100">
-              {formatCurrency(monizeAmount, linkedAccount.currencyCode)}
+              {formatCurrency(pryvantaAmount, linkedAccount.currencyCode)}
             </dd>
           </>
         )}
@@ -510,7 +510,7 @@ export function BankSyncAccountRow({
           <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
             {t("differenceHidden", {
               bankCurrency,
-              monizeCurrency: linkedAccount.currencyCode,
+              pryvantaCurrency: linkedAccount.currencyCode,
             })}
           </p>
         )}

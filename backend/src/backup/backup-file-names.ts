@@ -23,8 +23,19 @@ export const BACKUP_FILE_PREFIX = "pryvanta-backup-";
 
 // Names are written with BACKUP_FILE_PREFIX and read with either prefix:
 // artifacts written before the rename are still listed, restored and pruned.
+const RENAMED_PREFIX = "monize-backup-";
 
-// File extensions: .json.gz for unencrypted, .mzbe for encrypted Monize
+/**
+ * The retention slot an artifact occupies. The same tier, date and extension
+ * written under both prefixes is one recovery point, not two.
+ */
+export function retentionSlot(name: string): string {
+  return name.startsWith(RENAMED_PREFIX)
+    ? BACKUP_FILE_PREFIX + name.slice(RENAMED_PREFIX.length)
+    : name;
+}
+
+// File extensions: .json.gz for unencrypted, .mzbe for encrypted Pryvanta
 // backups. Both are matched everywhere a name is classified, so a legacy and an
 // encrypted artifact are enumerated the same way.
 const DAILY_FILE_PATTERN =
@@ -90,7 +101,7 @@ export function classifyBackupFileName(
 }
 
 /**
- * Whether an artifact is an encrypted Monize envelope, from its name.
+ * Whether an artifact is an encrypted Pryvanta envelope, from its name.
  *
  * The bytes are authoritative (the envelope's `MZBE` magic), but a listing that
  * has not opened the file has only the name -- and the name is written by the

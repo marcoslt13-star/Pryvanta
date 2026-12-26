@@ -760,9 +760,9 @@
     "deletedExplainer": "Transaksi ini tidak lagi ada di berkas KMyMoney. Pryvanta mempertahankannya; hapus secara manual jika memang harus dihapus.",
     "listTruncated": "Menampilkan {shown} pertama dari {total}.",
     "reason": {
-      "deletedInMonize": "Dihapus di Pryvanta",
-      "changedInMonize": "Diedit di Pryvanta",
-      "reconciledInMonize": "Direkonsiliasi di Pryvanta",
+      "deletedInPryvanta": "Dihapus di Pryvanta",
+      "changedInPryvanta": "Diedit di Pryvanta",
+      "reconciledInPryvanta": "Direkonsiliasi di Pryvanta",
       "investmentChanged": "Transaksi investasi",
       "shapeChanged": "Pemecahan atau akun berubah",
       "deletedInKmy": "Dihapus di KMyMoney"
@@ -771,15 +771,15 @@
       "date": "Tanggal",
       "account": "Akun",
       "payee": "Penerima",
-      "monize": "Di Pryvanta",
+      "pryvanta": "Di Pryvanta",
       "kmy": "Di KMyMoney",
       "reason": "Alasan"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Saldo awal yang berbeda",
-    "openingBalance": "{account}: {kmyAmount} di KMyMoney, {monizeAmount} di Pryvanta. Pryvanta mempertahankan miliknya sendiri.",
+    "openingBalance": "{account}: {kmyAmount} di KMyMoney, {pryvantaAmount} di Pryvanta. Pryvanta mempertahankan miliknya sendiri.",
     "schedulesHeading": "Transaksi terjadwal yang tertinggal dari KMyMoney",
-    "scheduleBehind": "{name}: jatuh tempo berikutnya {kmyDate} di KMyMoney, {monizeDate} di Pryvanta. Jangan posting kemunculan yang sudah dicatat KMyMoney.",
+    "scheduleBehind": "{name}: jatuh tempo berikutnya {kmyDate} di KMyMoney, {pryvantaDate} di Pryvanta. Jangan posting kemunculan yang sudah dicatat KMyMoney.",
     "mappedAccount": "Disinkronkan dengan KMyMoney: selalu diimpor, dalam mata uang akun ini.",
     "resultHeading": "Yang dilakukan sinkronisasi",
     "verificationNote": "Transaksi yang dipertahankan seperti di Pryvanta, atau dipertahankan setelah KMyMoney menghapusnya, merupakan selisih yang sah dalam pemeriksaan saldo di bawah."

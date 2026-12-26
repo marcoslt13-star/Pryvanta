@@ -92,7 +92,7 @@ The page is `<main className="px-4 sm:px-6 lg:px-12 pt-6 pb-8">` at full width (
 - **A table, not cards** (`CurrencyList`, `SecurityList` are the models for everything except their header cells). Cards in a grid are for a dashboard, not for a list of records the user scans, sorts and compares.
 - **Header cells are `Th` / `TH_CLASS`** (`components/ui/Table.tsx`), never a hand-copied class string or a local `HEADER_CLASS`.
 - **A sortable header** carries `aria-sort` and is reached and activated from the keyboard. In a list it is a `<th aria-sort>` in `TH_CLASS` holding a `<button>` with `SortIcon`. Report tables keep `SortableHeader`, which makes the `<th>` itself focusable (`tabIndex={0}`, Enter and Space through `onKeyDown`) and stays off `TH_CLASS` (`ui-conventions.md`, "table chrome"). A `<th onClick>` with neither is not reachable from the keyboard.
-- **Sort is remembered**: `useLocalStorage('monize-<list>-sort-field')` and `'monize-<list>-sort-dir'`. A sort, filter or search change resets to page 1. A status filter starts at `'active'`.
+- **Sort is remembered**: `useLocalStorage('pryvanta-<list>-sort-field')` and `'pryvanta-<list>-sort-dir'`. A sort, filter or search change resets to page 1. A status filter starts at `'active'`.
 - **A clickable row** goes through `useLongPress({ onClick })`; **row actions** are `RowActions`, at the right.
 - **Number, rate, amount, quantity and action columns are right-aligned** (`text-right`).
 - **Density**: `useDensityPreference(view)`, with `DensityToggleBar` above a table (`CurrencyList`) or `DensityToggle` in `ListTopToolbar` for a register.

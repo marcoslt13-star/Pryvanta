@@ -24,12 +24,12 @@ interface ConsentParams {
 }
 
 const SCOPE_LABELS: Record<string, { title: string; description: string }> = {
-  "monize:read": {
+  "pryvanta:read": {
     title: "Read your financial data",
     description:
       "View accounts, transactions, budgets, categories, payees, holdings, and reports.",
   },
-  "monize:write": {
+  "pryvanta:write": {
     title: "Modify your financial data",
     description:
       "Create and update transactions, categories, payees, and other records.",

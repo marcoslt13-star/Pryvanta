@@ -788,9 +788,9 @@ OIDC is configured via environment variables:
 
 ```bash
 OIDC_ISSUER_URL=https://your-identity-provider.com   # the provider's base URL, not its .well-known URL
-OIDC_CLIENT_ID=monize
+OIDC_CLIENT_ID=pryvanta
 OIDC_CLIENT_SECRET=your-client-secret
-OIDC_CALLBACK_URL=https://monize.example.com/api/v1/auth/oidc/callback
+OIDC_CALLBACK_URL=https://pryvanta.example.com/api/v1/auth/oidc/callback
 ```
 
 When OIDC is configured, a **Sign in with SSO** button appears on the login page (and **Sign up with SSO** on the registration page). Set `OIDC_PROVIDER_NAME` to name your provider on those buttons instead: `OIDC_PROVIDER_NAME=Pocket-ID` shows **Sign in with Pocket-ID**.
@@ -853,7 +853,7 @@ The section also displays the **MCP Server URL** for this instance, with a **Cop
 A token also signs a script in to the REST API, with no interactive sign-in. This works the same whether your account uses a password, a password with two-factor authentication, or single sign-on or a passkey. Send the token as a bearer header:
 
 ```bash
-curl -H "Authorization: Bearer pat_..." https://monize.example.com/api/v1/portfolio/summary
+curl -H "Authorization: Bearer pat_..." https://pryvanta.example.com/api/v1/portfolio/summary
 ```
 
 - A **Read** token can fetch data (GET requests). A **Write** token can create, change and delete (POST, PUT, PATCH, DELETE). A few POST requests only calculate an answer, such as a search or a preview, and work with **Read**.

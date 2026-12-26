@@ -222,7 +222,7 @@ describe("mapCategoryAttributes", () => {
       ]);
     });
 
-    it("drops an abbreviation longer than the 20 characters Monize stores", () => {
+    it("drops an abbreviation longer than the 20 characters Pryvanta stores", () => {
       const long = "A".repeat(21);
       const ref = reference([
         expense({ handle: 301, name: "Dining", abbreviation: long }),

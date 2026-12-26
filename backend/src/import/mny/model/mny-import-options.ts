@@ -42,7 +42,7 @@ export const MNY_RENAME_KINDS: readonly MnyRenameKind[] = [
 
 /**
  * The name the user chose for one file element whose own name is longer than
- * the Monize column it lands in (issue #2313). `handle` is the element's
+ * the Pryvanta column it lands in (issue #2313). `handle` is the element's
  * ordinal within its section of the file (a category is a KMyMoney account, so
  * it shares the account ordinals). Only a name that does not fit is replaced;
  * a rename of anything else is ignored.

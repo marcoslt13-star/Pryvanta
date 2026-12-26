@@ -11,7 +11,7 @@ export interface ElectronSafeStorageLike extends SafeStorageLike {
  * without a keyring Electron falls back to `basic_text`, which "encrypts" with
  * a key hard-coded in Chromium: that is plain text with extra steps, so it is
  * reported as unavailable and the secrets module applies its own rule
- * (refuse, unless `MONIZE_INSECURE_SECRETS=1`). Windows uses DPAPI and is
+ * (refuse, unless `PRYVANTA_INSECURE_SECRETS=1`). Windows uses DPAPI and is
  * passed through unchanged.
  */
 export function effectiveSafeStorage(

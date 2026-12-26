@@ -5,7 +5,7 @@
  * whitespace, control characters and dashes removed, upper case.
  *
  * Pure, and provider-neutral: the Enable Banking mapper stores the bank's side
- * of the comparison through it, and the matcher reads the Monize side through it,
+ * of the comparison through it, and the matcher reads the Pryvanta side through it,
  * so the two can never normalize differently.
  */
 
@@ -39,7 +39,7 @@ export function boundedAccountIdentifier(value: unknown): string | null {
 }
 
 /**
- * Whether a Monize account number names the bank's identifier: equal once
+ * Whether a Pryvanta account number names the bank's identifier: equal once
  * normalized, or equal to the identifier without its two-letter country prefix
  * (a Polish NRB is the IBAN without `PL`). Either side missing is no match.
  */

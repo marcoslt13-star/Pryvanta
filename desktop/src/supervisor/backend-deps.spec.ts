@@ -46,7 +46,7 @@ function runInBackend(code: string): { status: number | null; out: string } {
 const ARCHIVED = "backend/node_modules.asar/node_modules";
 
 beforeEach(() => {
-  resources = mkdtempSync(join(tmpdir(), "monize-backend-deps-"));
+  resources = mkdtempSync(join(tmpdir(), "pryvanta-backend-deps-"));
   mkdirSync(join(resources, "shell"));
   copyFileSync(PRELOAD, join(resources, "shell", BACKEND_DEPS_FILE));
   // A CommonJS package that needs a hoisted sibling.
@@ -76,10 +76,10 @@ afterEach(() => {
 describe("backendDepsPath", () => {
   it("is <resources>/shell/backend-deps.cjs in the platform's flavour", () => {
     expect(
-      backendDepsPath("C:\\Program Files\\Monize\\resources", "win32"),
-    ).toBe("C:\\Program Files\\Monize\\resources\\shell\\backend-deps.cjs");
-    expect(backendDepsPath("/opt/monize/resources", "linux")).toBe(
-      "/opt/monize/resources/shell/backend-deps.cjs",
+      backendDepsPath("C:\\Program Files\\Pryvanta\\resources", "win32"),
+    ).toBe("C:\\Program Files\\Pryvanta\\resources\\shell\\backend-deps.cjs");
+    expect(backendDepsPath("/opt/pryvanta/resources", "linux")).toBe(
+      "/opt/pryvanta/resources/shell/backend-deps.cjs",
     );
   });
 

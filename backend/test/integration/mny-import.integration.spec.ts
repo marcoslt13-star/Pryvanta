@@ -1830,7 +1830,7 @@ describe("mny writers (integration)", () => {
       const job = await runImport("money2008");
 
       expect(job.status).toBe("completed");
-      // One Money investment account -> one linked Monize pair.
+      // One Money investment account -> one linked Pryvanta pair.
       expect(job.result!.accountsCreated).toBe(2);
       expect(job.result!.verification).toHaveLength(2);
       for (const account of job.result!.verification) {
@@ -2385,7 +2385,7 @@ describe("mny writers (integration)", () => {
             .filter((code) => code === "unknownInvestmentAction"),
         ).toEqual([]);
 
-        // One Monize action per Money activity (issue #2975,
+        // One Pryvanta action per Money activity (issue #2975,
         // docs/specs/money-investment-activities.md), none collapsed into
         // another and none left out.
         expect(new Set(rows.map((row) => row.action))).toEqual(
@@ -2657,7 +2657,7 @@ describe("mny writers (integration)", () => {
         expect(rows.every((row) => row.securityId !== null)).toBe(true);
       });
 
-      // The acceptance criterion for M2.4: what Monize holds must equal what
+      // The acceptance criterion for M2.4: what Pryvanta holds must equal what
       // Money's open lots say, with no negative positions anywhere. PR #192
       // produced both wrong share counts and negative holdings.
       it("produces holdings equal to the LOT-derived positions", async () => {

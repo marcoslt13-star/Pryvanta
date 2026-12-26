@@ -13,9 +13,9 @@ import {
 } from "../../common/db/scoped-db";
 
 /** URI scheme the agent reads to fetch a relayed attachment as an MCP resource. */
-export const ATTACHMENT_URI_SCHEME = "monize-attachment";
+export const ATTACHMENT_URI_SCHEME = "pryvanta-attachment";
 
-/** Build the `monize-attachment://<id>` resource URI for an attachment id. */
+/** Build the `pryvanta-attachment://<id>` resource URI for an attachment id. */
 export function attachmentUri(id: string): string {
   return `${ATTACHMENT_URI_SCHEME}://${id}`;
 }

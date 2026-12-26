@@ -352,13 +352,13 @@ describe('PushEnableBanner', () => {
   // banner does not nag; the settings panel carries the explanation.
   describe('inside a native shell', () => {
     afterEach(() => {
-      delete window.__MONIZE_SHELL__;
+      delete window.__PRYVANTA_SHELL__;
     });
 
     it.each(['electron', 'capacitor'] as const)(
       'offers nothing and asks nothing in %s',
       async (kind) => {
-        window.__MONIZE_SHELL__ = { kind, version: '1.0.0' };
+        window.__PRYVANTA_SHELL__ = { kind, version: '1.0.0' };
 
         await renderBanner();
 
@@ -369,7 +369,7 @@ describe('PushEnableBanner', () => {
     );
 
     it('treats a malformed flag as a browser', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'toaster', version: 3 };
+      window.__PRYVANTA_SHELL__ = { kind: 'toaster', version: 3 };
 
       await renderBanner();
 

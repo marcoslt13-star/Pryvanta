@@ -28,7 +28,7 @@ export function importExchangeName(name: string): string {
 /**
  * A name map over every row `valueOf` answers for, keyed by each of the row's
  * names under `normalize`. Insertion order is table order with the code before
- * its aliases, which `mapMsnExchangeToMonize` relies on (first key wins).
+ * its aliases, which `mapMsnExchangeToPryvanta` relies on (first key wins).
  */
 function byName<V>(
   valueOf: (row: ExchangeRow) => V | null | undefined,

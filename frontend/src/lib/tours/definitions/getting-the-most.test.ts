@@ -13,7 +13,7 @@ const tour = GETTING_THE_MOST_TOUR;
 const step = (id: string) => tour.steps.find((s) => s.id === id);
 const copy = enTours.intro.gettingTheMost.steps;
 
-describe('getting the most out of Monize tour', () => {
+describe('getting the most out of Pryvanta tour', () => {
   it('is registered under a stable id in the Getting started area', () => {
     expect(tour.id).toBe('intro/getting-the-most');
     expect(tour.area).toBe('intro');

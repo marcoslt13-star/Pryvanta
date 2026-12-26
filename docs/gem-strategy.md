@@ -596,7 +596,7 @@ strategy accounts and an instrument to each role, and sets the cadence, the
 momentum window and the cost assumptions. Saving returns the refreshed report,
 so a complete configuration produces its first signal immediately.
 
-Prerequisites, since the strategy only reads what already exists in Monize:
+Prerequisites, since the strategy only reads what already exists in Pryvanta:
 
 1. A security per role. The Settings tab fills every unassigned role with the
    ETF GEM is usually run with in one click (`frontend/src/lib/gem-suggested-securities.ts`),

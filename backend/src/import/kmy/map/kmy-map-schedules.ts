@@ -134,7 +134,7 @@ class ScheduleMapper {
       this.warn("billFrequencyApproximated", schedule);
     }
     // KMyMoney's WeekendOption: MoveBefore 0, MoveAfter 1, MoveNothing 2
-    // (`mymoneyenums.h`); only MoveNothing is what Monize does.
+    // (`mymoneyenums.h`); only MoveNothing is what Pryvanta does.
     if (schedule.weekendOption !== KMY_WEEKEND_MOVE_NOTHING) {
       this.warn("scheduleWeekendRuleDropped", schedule);
     }

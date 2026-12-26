@@ -176,7 +176,7 @@ If a link could not be delivered to a contact (for example, the email server was
 
 If you have received an emergency access email, follow these steps to take over the account:
 
-1. Open the link in the email. It looks like `https://your-monize-server/emergency-access/claim?token=...`
+1. Open the link in the email. It looks like `https://your-pryvanta-server/emergency-access/claim?token=...`
 2. The page greets you by name. It does not repeat the account holder's name or their message until the claim succeeds: the email already shows both, and the link alone does not prove who opened it
 3. Enter a **New Password** (it must meet Pryvanta's standard requirements and must not appear in the [Have I Been Pwned](https://haveibeenpwned.com/) breach database)
 4. Enter it again in **Confirm Password** and click **Claim emergency access**

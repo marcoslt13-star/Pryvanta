@@ -22,7 +22,7 @@ import { absolute, copyTree, scanTree, verifyTree } from "./tree";
 /**
  * The move itself, run with the whole stack stopped:
  *
- *   journal -> copy into `<target>.monize-partial` -> verify -> rename to
+ *   journal -> copy into `<target>.pryvanta-partial` -> verify -> rename to
  *   `<target>` -> write the pointer (THE COMMIT) -> tombstone the old folder
  *
  * Bytes before the commit, deletes after it (`docs/external-side-effects.md`):
@@ -111,7 +111,7 @@ async function assertQuiescent(deps: MoveDeps, source: string): Promise<void> {
   if ((await fs.lstat(absolute(path, source, POSTMASTER_PID))) !== null) {
     throw new MoveError(
       "source-busy",
-      "The database server did not shut down cleanly, so its files cannot be copied safely. Start Monize, quit it, and try the move again.",
+      "The database server did not shut down cleanly, so its files cannot be copied safely. Start Pryvanta, quit it, and try the move again.",
     );
   }
   if ((await fs.lstat(absolute(path, source, CONFIG_FILE))) === null) {

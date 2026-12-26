@@ -26,7 +26,7 @@ import { MoveFs } from "./move-types";
 import { stagingFor } from "./target";
 import { withFault } from "./test-faults";
 
-const BACKUP = "backups/user-1/monize-backup-daily-2026-11-12.json.gz";
+const BACKUP = "backups/user-1/pryvanta-backup-daily-2026-11-12.json.gz";
 
 describe("runMove", () => {
   // Every case copies a data folder on the real disk with an fsync per file;

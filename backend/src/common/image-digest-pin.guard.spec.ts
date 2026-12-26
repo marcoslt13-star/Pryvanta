@@ -107,7 +107,7 @@ describe("missingDigestPin", () => {
       ),
     ).toEqual([]);
     expect(
-      missingDigestPin("ci.yml", "    image: monize-e2e-backend:local\n"),
+      missingDigestPin("ci.yml", "    image: pryvanta-e2e-backend:local\n"),
     ).toEqual([]);
   });
 });

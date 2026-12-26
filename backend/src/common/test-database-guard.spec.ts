@@ -77,7 +77,7 @@ describe("test database guard: destination", () => {
     ["development owner", env("pryvanta_owner", "pryvanta_test", 5433)],
     ["development app role", env("pryvanta_app", "pryvanta_test", 5433)],
     ["another _test name", { ...CI, DATABASE_NAME: "other_test" }],
-    ["the legacy test names", env("monize_test", "monize_test", 5432)],
+    ["the legacy test names", env("pryvanta_test", "pryvanta_test", 5432)],
     ["another app role", { ...CI, DATABASE_APP_USER: "pryvanta_app" }],
     ["a remote host", { ...CI, DATABASE_HOST: "db.example.com" }],
   ])("rejects %s", (_label, destination) => {

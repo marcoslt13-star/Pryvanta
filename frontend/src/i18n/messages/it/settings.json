@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "{amount} al {date}",
       "balanceNotReported": "Non comunicato dalla banca",
       "balanceNotSynced": "Non ancora sincronizzato",
-      "monizeBalance": "Saldo Pryvanta",
+      "pryvantaBalance": "Saldo Pryvanta",
       "difference": "Differenza",
       "differenceHelp": "Il saldo della banca è quello che la banca ha comunicato alla data indicata. Può includere transazioni che la banca non ha ancora contabilizzato, o che ha contabilizzato dopo quella data, quindi una piccola differenza tra una sincronizzazione e l'altra è normale.",
-      "differenceHidden": "Il saldo della banca è in {bankCurrency} e il conto Pryvanta è in {monizeCurrency}, quindi non viene mostrata alcuna differenza.",
+      "differenceHidden": "Il saldo della banca è in {bankCurrency} e il conto Pryvanta è in {pryvantaCurrency}, quindi non viene mostrata alcuna differenza.",
       "deletedNote": "Una transazione che elimini in Pryvanta non viene importata di nuovo da una sincronizzazione successiva, quindi una riga eliminata resta eliminata.",
       "createNew": "Crea un nuovo conto",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "La banca segnala questo conto come una carta, ma il tipo di {account} è {type}, non {creditCard}. Le transazioni di una carta verrebbero importate in un tipo di conto sbagliato.",
-      "monizeCard": "Il tipo di {account} è {creditCard}, ma la banca segnala questo conto come: {bankType}. Controlla che sia il conto bancario giusto.",
+      "pryvantaCard": "Il tipo di {account} è {creditCard}, ma la banca segnala questo conto come: {bankType}. Controlla che sia il conto bancario giusto.",
       "confirm": "Ho capito, collega comunque i conti"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "Importazione in corso...",
       "importFailed": "Non è stato possibile importare le transazioni",
       "planChanged": "I dati della banca sono cambiati dopo questa anteprima, quindi non è stato importato nulla. L'anteprima è stata riletta: controllala e importa di nuovo.",
-      "monizeBalance": "Saldo Pryvanta ora",
+      "pryvantaBalance": "Saldo Pryvanta ora",
       "balanceAfter": "Saldo Pryvanta dopo l'importazione",
       "bankBalance": "Saldo della banca",
       "bankBalanceAsOf": "{amount} al {date}",
       "bankBalanceNotReported": "Non comunicato dalla banca",
       "difference": "Differenza dopo l'importazione",
       "differenceHelp": "Il saldo della banca meno il saldo Pryvanta dopo l'importazione. Zero significa che i due coincidono. Il saldo della banca può includere transazioni che la banca non ha ancora contabilizzato, quindi una piccola differenza è normale.",
-      "differenceHidden": "Il saldo della banca è in {bankCurrency} e il conto Pryvanta in {monizeCurrency}, quindi non viene mostrata alcuna differenza.",
+      "differenceHidden": "Il saldo della banca è in {bankCurrency} e il conto Pryvanta in {pryvantaCurrency}, quindi non viene mostrata alcuna differenza.",
       "filterLabel": "Mostra le transazioni",
       "filter": {
         "all": "Tutte",

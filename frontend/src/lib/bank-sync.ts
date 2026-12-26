@@ -134,7 +134,7 @@ export const bankSyncApi = {
 
   /**
    * Answers with the connection and what the server linked on its own: every
-   * unlinked bank account whose number names exactly one Monize account.
+   * unlinked bank account whose number names exactly one Pryvanta account.
    */
   completeCallback: async (
     payload: BankSyncCallbackPayload,
@@ -170,7 +170,7 @@ export const bankSyncApi = {
   },
 
   /**
-   * Match the connection's bank accounts to Monize accounts by account number
+   * Match the connection's bank accounts to Pryvanta accounts by account number
    * and link the unambiguous ones. A connection made before identifiers were
    * kept has them read from the bank first, so this can outlast the default
    * timeout. It links accounts but moves no balance, so it drops `bank-sync:`

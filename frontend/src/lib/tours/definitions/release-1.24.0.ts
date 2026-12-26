@@ -112,7 +112,7 @@ export const RELEASE_1_24_RETIREMENT_ACCOUNTS_TOUR: TourDefinition = {
 };
 
 /**
- * Package deliveries (docs/specs/delivery-tracking.md): Monize reads the
+ * Package deliveries (docs/specs/delivery-tracking.md): Pryvanta reads the
  * shipping emails in the Email Receipts mailbox, matches each one to a purchase
  * and tracks the package. The tour covers the dashboard widget, the Deliveries
  * tab of Email Receipts, and the Reference Number field that lets the emails

@@ -49,7 +49,7 @@ export interface BankAccountDescriptor {
   identifierMasked: string | null;
   /**
    * The full identifier (IBAN, else another scheme's number), normalized: spaces
-   * and dashes removed, upper case, at most 64 characters. What a Monize account
+   * and dashes removed, upper case, at most 64 characters. What a Pryvanta account
    * is matched on (spec section 5a); null when the bank gave none.
    */
   accountIdentifier: string | null;
@@ -58,7 +58,7 @@ export interface BankAccountDescriptor {
   currencyCode: string | null;
 }
 
-/** One transaction as the provider reported it, before any Monize rule. */
+/** One transaction as the provider reported it, before any Pryvanta rule. */
 export interface BankTransaction {
   /** An adapter-proven refusal; never eligible for fallback identity. */
   refusalReason?: "missing_identity" | "missing_date" | "invalid_amount";
@@ -196,7 +196,7 @@ export interface BankSyncProvider {
     psu: PsuContext | null,
   ): Promise<BankAccountDescriptor>;
 
-  /** The balance to show beside Monize's, or null when the bank reported none. */
+  /** The balance to show beside Pryvanta's, or null when the bank reported none. */
   fetchBalance(
     credentials: BankSyncCredentials,
     externalAccountId: string,

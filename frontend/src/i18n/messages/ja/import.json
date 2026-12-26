@@ -760,9 +760,9 @@
     "deletedExplainer": "これらの取引は KMyMoney ファイルにもうありません。Pryvanta では残しています。不要な場合は手動で削除してください。",
     "listTruncated": "{total} 件中、最初の {shown} 件を表示しています。",
     "reason": {
-      "deletedInMonize": "Pryvanta で削除",
-      "changedInMonize": "Pryvanta で編集",
-      "reconciledInMonize": "Pryvanta で照合済み",
+      "deletedInPryvanta": "Pryvanta で削除",
+      "changedInPryvanta": "Pryvanta で編集",
+      "reconciledInPryvanta": "Pryvanta で照合済み",
       "investmentChanged": "投資取引",
       "shapeChanged": "分割または口座が変更",
       "deletedInKmy": "KMyMoney で削除"
@@ -771,15 +771,15 @@
       "date": "日付",
       "account": "口座",
       "payee": "支払先",
-      "monize": "Pryvanta の内容",
+      "pryvanta": "Pryvanta の内容",
       "kmy": "KMyMoney の内容",
       "reason": "理由"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "異なる期首残高",
-    "openingBalance": "{account}: KMyMoney では {kmyAmount}、Pryvanta では {monizeAmount}。Pryvanta の残高を維持します。",
+    "openingBalance": "{account}: KMyMoney では {kmyAmount}、Pryvanta では {pryvantaAmount}。Pryvanta の残高を維持します。",
     "schedulesHeading": "KMyMoney より遅れている定期取引",
-    "scheduleBehind": "{name}: 次回期日は KMyMoney では {kmyDate}、Pryvanta では {monizeDate} です。KMyMoney で入力済みの回は計上しないでください。",
+    "scheduleBehind": "{name}: 次回期日は KMyMoney では {kmyDate}、Pryvanta では {pryvantaDate} です。KMyMoney で入力済みの回は計上しないでください。",
     "mappedAccount": "KMyMoney と同期済み: 常にこの口座の通貨でインポートされます。",
     "resultHeading": "同期の結果",
     "verificationNote": "Pryvanta の内容を維持した取引や、KMyMoney で削除された後も残した取引は、以下の残高チェックで正当な差異となります。"

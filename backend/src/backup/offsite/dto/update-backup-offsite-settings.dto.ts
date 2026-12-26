@@ -69,7 +69,7 @@ export class UpdateBackupOffsiteSettingsDto {
 
   @ApiPropertyOptional({
     description: "Bucket your backups are copied to (own destination only)",
-    example: "my-monize-offsite",
+    example: "my-pryvanta-offsite",
   })
   @IsOptional()
   @ValidateIf((_o, value) => value !== null && value !== "")

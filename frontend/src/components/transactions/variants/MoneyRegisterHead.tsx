@@ -13,7 +13,7 @@ const HEAD = `${MONEY_REGISTER_HEAD_CELL} text-xs font-medium`;
 /**
  * The Money register's header row, in Microsoft Money's order: Num, Date,
  * Payee (with Category and Memo under it in "All Details"), C, Payment,
- * Deposit, Balance, then Monize's row actions. A register of more than one
+ * Deposit, Balance, then Pryvanta's row actions. A register of more than one
  * account leads with Account, as Money's all-accounts view did; like the
  * standard register's, that column is structural, never hidden. Each sortable column sorts as
  * it does in the standard register; Num and C keep the long-press "Hide

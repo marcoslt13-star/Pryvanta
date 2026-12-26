@@ -64,7 +64,7 @@ export function relationOf(
 
 /** The staging folder a copy is built in: a sibling, so the last step is a rename. */
 export function stagingFor(target: string): string {
-  return `${target}.monize-partial`;
+  return `${target}.pryvanta-partial`;
 }
 
 /** The rules that need no disk: what the path itself says. */

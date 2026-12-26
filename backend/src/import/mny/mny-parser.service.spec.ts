@@ -192,7 +192,7 @@ describe("computeExpectedBalances", () => {
     expect(balances.get("acct-1")).toBe(100);
   });
 
-  it("excludes voided transactions, as Monize's own balance query does", () => {
+  it("excludes voided transactions, as Pryvanta's own balance query does", () => {
     const balances = computeExpectedBalances(
       accountsWith(0),
       transactionsWith([
@@ -774,7 +774,7 @@ describe("MnyParserService", () => {
       }
     });
 
-    // Issue #2975: one Monize action per Money activity.
+    // Issue #2975: one Pryvanta action per Money activity.
     it("imports other income and expenses as the security's own rows", () => {
       const parsed = parse();
       const trade = (handle: number) =>

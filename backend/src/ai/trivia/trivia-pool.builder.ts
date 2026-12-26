@@ -105,7 +105,7 @@ export class TriviaPoolBuilder {
             a.accountType === AccountType.INVESTMENT && a.excludeFromNetWorth,
         ),
       }),
-      // Spending, income, records and warranties: the rest of Monize.
+      // Spending, income, records and warranties: the rest of Pryvanta.
       ...buildLedgerTriviaFacts(ledger),
       // The top and ranked categories, payees and sources, over a rotating window.
       ...buildRankedTriviaFacts({

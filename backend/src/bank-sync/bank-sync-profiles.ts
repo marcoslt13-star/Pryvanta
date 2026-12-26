@@ -14,7 +14,7 @@ import pkoBpProfileFile from "./profiles/pl/pko-bp.json";
 
 /**
  * Source profiles for bank sync, in their first form (docs/future-plans/
- * source-profiles.md sections 3 and 4): how one bank writes what Monize reads
+ * source-profiles.md sections 3 and 4): how one bank writes what Pryvanta reads
  * from it, as a reviewed file in the repository rather than code. Today a
  * profile says where the bank puts the operation type and which tag label each
  * known operation code gets (docs/specs/bank-sync.md section 7b), and which
@@ -91,7 +91,7 @@ const NOTE_SEVERITIES: readonly ProfileNoteSeverity[] = ["info", "warning"];
 /**
  * One thing worth knowing about how a bank's API behaves, written in the file
  * itself: a note about a Polish bank has no reason to exist in every language
- * Monize speaks. `text.en` is required and every other language is optional; the
+ * Pryvanta speaks. `text.en` is required and every other language is optional; the
  * reader gets their own language when the note has it and English otherwise.
  */
 export interface ProfileNote {

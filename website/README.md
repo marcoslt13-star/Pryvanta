@@ -272,17 +272,17 @@ stack does all of that, built from the working tree so the pictures show the bra
 
 ```bash
 # repository root
-printf 'services:\n  backend:\n    environment:\n      DEMO_MODE: "false"\n  frontend:\n    environment:\n      DISABLE_HTTPS_HEADERS: "true"\n' > /tmp/monize-docs.yml
-docker compose -p monize-docs -f docker-compose.e2e.yml -f /tmp/monize-docs.yml up -d --build --wait
+printf 'services:\n  backend:\n    environment:\n      DEMO_MODE: "false"\n  frontend:\n    environment:\n      DISABLE_HTTPS_HEADERS: "true"\n' > /tmp/pryvanta-docs.yml
+docker compose -p pryvanta-docs -f docker-compose.e2e.yml -f /tmp/pryvanta-docs.yml up -d --build --wait
 cd e2e && npm ci
 export BASE_URL=http://localhost:3001
 npm run docs:admin            # first: the first account registered becomes the instance admin
 # the e2e stack skips the demo seed the production entrypoint runs; run it once
-docker compose -p monize-docs -f ../docker-compose.e2e.yml exec -e DEMO_MODE=true backend node dist/database/seed.js
+docker compose -p pryvanta-docs -f ../docker-compose.e2e.yml exec -e DEMO_MODE=true backend node dist/database/seed.js
 npm run docs:screenshots                                          # showcase seed, then every picture, both themes
 npm run docs:screenshots -- docs-screenshots/warranties.spec.ts   # one page's pictures
 npm run docs:screenshots -- -g warranties-list                    # one picture, both themes
-docker compose -p monize-docs -f ../docker-compose.e2e.yml down -v
+docker compose -p pryvanta-docs -f ../docker-compose.e2e.yml down -v
 ```
 
 Three pictures need a setting the e2e stack leaves out. Under the override's `backend`

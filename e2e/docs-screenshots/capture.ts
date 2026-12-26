@@ -102,7 +102,7 @@ export function cardOf(inner: Locator): Locator {
  * (website/README.md, "Screenshots"); the demo user itself is not an admin.
  */
 export const DOCS_ADMIN = {
-  email: "sam.taylor@monize.example",
+  email: "sam.taylor@pryvanta.example",
   password: E2E_DEFAULT_PASSWORD,
   firstName: "Sam",
   lastName: "Taylor",

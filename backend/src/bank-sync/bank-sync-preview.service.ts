@@ -68,7 +68,7 @@ import { BankSyncAccount } from "./entities/bank-sync-account.entity";
 export interface BuildBankSyncPreviewInput {
   userId: string;
   bankAccountId: string;
-  /** The Monize account the sync read for. */
+  /** The Pryvanta account the sync read for. */
   accountId: string;
   /** The cut-off the plan was made against (as read at step 1); null when none. */
   plannedSyncFromDate: string | null;
@@ -264,12 +264,12 @@ export class BankSyncPreviewService {
           .map((row) => row.amount),
         BANK_SYNC_MONEY_DECIMALS,
       );
-      const monizeBalance = roundMoney(
+      const pryvantaBalance = roundMoney(
         Number(account.currentBalance),
         BANK_SYNC_MONEY_DECIMALS,
       );
       const balanceAfter = sumMoney(
-        [monizeBalance, newTotal],
+        [pryvantaBalance, newTotal],
         BANK_SYNC_MONEY_DECIMALS,
       );
       const bank = input.balance;
@@ -291,7 +291,7 @@ export class BankSyncPreviewService {
           pending: plan.pending,
           beforeCutoff: plan.beforeCutoff,
         },
-        monizeBalance: monizeBalance.toFixed(BANK_SYNC_MONEY_DECIMALS),
+        pryvantaBalance: pryvantaBalance.toFixed(BANK_SYNC_MONEY_DECIMALS),
         balanceAfter: balanceAfter.toFixed(BANK_SYNC_MONEY_DECIMALS),
         bankBalance:
           bank === null

@@ -177,7 +177,7 @@ async function readAbbreviationHolders(
 
 /**
  * Decides, from the stored row (updated in place, so a second Money category
- * that maps to the same Monize one fills only what the first left), what one
+ * that maps to the same Pryvanta one fills only what the first left), what one
  * category takes. Pure apart from the warnings it records.
  */
 function planCategory(
@@ -324,7 +324,7 @@ export async function writeCategoryAttributes(
   manager: EntityManager,
   userId: string,
   attributes: MappedCategoryAttributeSet,
-  /** `MappedCategory.fullName` -> the Monize category it was written to. */
+  /** `MappedCategory.fullName` -> the Pryvanta category it was written to. */
   categoryIdByFullName: ReadonlyMap<string, string>,
 ): Promise<WrittenCategoryAttributes> {
   const warnings: MnyWarning[] = [];

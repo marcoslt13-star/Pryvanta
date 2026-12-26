@@ -16,8 +16,8 @@ the receiving machine. Paths below are relative to `backend`.
 Create a private directory and initialize exactly once:
 
 ```sh
-mkdir -m 700 "$HOME/monize-push"
-node scripts/unifiedpush-client/cli.cjs init "$HOME/monize-push/device.json" https://monize.example https://ntfy.example
+mkdir -m 700 "$HOME/pryvanta-push"
+node scripts/unifiedpush-client/cli.cjs init "$HOME/pryvanta-push/device.json" https://pryvanta.example https://ntfy.example
 ```
 
 Replace both origins with your own. HTTPS is mandatory. Origin subpaths,
@@ -46,8 +46,8 @@ commands. Cookie values must come from the same login. PATs are not supported
 by these JWT-authenticated routes.
 
 ```sh
-node scripts/unifiedpush-client/cli.cjs register "$HOME/monize-push/device.json" "$HOME/monize-push/session.json"
-node scripts/unifiedpush-client/cli.cjs listen "$HOME/monize-push/device.json"
+node scripts/unifiedpush-client/cli.cjs register "$HOME/pryvanta-push/device.json" "$HOME/pryvanta-push/session.json"
+node scripts/unifiedpush-client/cli.cjs listen "$HOME/pryvanta-push/device.json"
 ```
 
 Registration creates the device named `Pryvanta ntfy CLI` with the `unifiedpush`
@@ -71,7 +71,7 @@ or native mobile UI is a separate consumer of this receiver.
 Stop the listener with Ctrl-C before removing the device:
 
 ```sh
-node scripts/unifiedpush-client/cli.cjs remove "$HOME/monize-push/device.json" "$HOME/monize-push/session.json"
+node scripts/unifiedpush-client/cli.cjs remove "$HOME/pryvanta-push/device.json" "$HOME/pryvanta-push/session.json"
 ```
 
 Removal needs fresh session cookies. It removes the Pryvanta subscription, not

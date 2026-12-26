@@ -34,7 +34,7 @@ import { MnyWarning } from "../model/mny-warnings";
 import { MnyReferenceData } from "../tables/read-reference";
 
 /**
- * Money's reference tables (`CRNC`, `ACCT`, `CAT`, `PAY`) mapped onto Monize
+ * Money's reference tables (`CRNC`, `ACCT`, `CAT`, `PAY`) mapped onto Pryvanta
  * entities. Pure functions over typed rows: nothing here touches the database,
  * and every judgement call that could lose data produces a warning.
  *
@@ -117,7 +117,7 @@ export function resolveBaseCurrency(
 
 /**
  * Makes a name unique within the import by appending ` (2)`, ` (3)`, ...
- * Comparison is case-insensitive because Monize's own uniqueness checks are.
+ * Comparison is case-insensitive because Pryvanta's own uniqueness checks are.
  */
 function uniqueName(name: string, taken: Set<string>): string {
   const base = name === "" ? "Account" : name;
@@ -140,7 +140,7 @@ function uniqueName(name: string, taken: Set<string>): string {
  * Money models an investment account as an `at = 5` row plus an ordinary cash
  * account, cross-referenced through `hacctRel` (confirmed in `money2002.mny`:
  * `hacct` 2 is `at = 5` with `hacctRel` 3, and `hacct` 3 is the `at = 0` row
- * "None Investment (Cash)" pointing back). That is exactly Monize's
+ * "None Investment (Cash)" pointing back). That is exactly Pryvanta's
  * INVESTMENT_CASH + INVESTMENT_BROKERAGE pair, so the companion must not also
  * become a standalone chequing account.
  */
@@ -211,7 +211,7 @@ function creditLimitFor(
   return usesLimit && limit > 0 ? limit : null;
 }
 
-/** The Monize pair for one Money investment account and its cash companion. */
+/** The Pryvanta pair for one Money investment account and its cash companion. */
 function mapInvestmentPair(
   account: MnyAccount,
   companion: MnyAccount | null,
@@ -225,7 +225,7 @@ function mapInvestmentPair(
     ? `acct-${companion.handle}`
     : `acct-${handle}-cash`;
   const brokerageKey = `acct-${handle}`;
-  // Money keeps the cash balance on the companion; Monize does the same, and
+  // Money keeps the cash balance on the companion; Pryvanta does the same, and
   // the brokerage side's value comes entirely from its holdings.
   const openingBalance = companion
     ? companion.openingBalance
@@ -271,7 +271,7 @@ function mapInvestmentPair(
 }
 
 /**
- * Maps `ACCT` onto Monize accounts, honouring the wizard's per-account include
+ * Maps `ACCT` onto Pryvanta accounts, honouring the wizard's per-account include
  * and currency choices.
  *
  * Ordering matters to the caller: an investment pair's cash side comes first, so
@@ -539,7 +539,7 @@ function incomeByRoot(
 /**
  * The handles of Money's category roots (INCOME / EXPENSE, in the file's
  * language), which `mapCategories` drops: they are structure, so a row filed
- * under one carries no category Monize can hold. Money 2000 files every buy
+ * under one carries no category Pryvanta can hold. Money 2000 files every buy
  * under the expense root and every share transfer under the income root.
  */
 export function categoryRootHandles(
@@ -558,10 +558,10 @@ export function categoryRootHandles(
 }
 
 /**
- * Maps `CAT` onto Monize's two-level tree.
+ * Maps `CAT` onto Pryvanta's two-level tree.
  *
  * Money's own INCOME and EXPENSE roots are structure, not categories, so they
- * are dropped and their children become Monize's top level. The items of a
+ * are dropped and their children become Pryvanta's top level. The items of a
  * classification share the table (`hct != 0`) and are not categories either:
  * `mapClassificationTags` turns those into tags. A tree deeper than
  * that flattens: the level-1 ancestor stays the parent and the remaining path is
@@ -641,9 +641,9 @@ export function mapCategories(
     }
 
     const ancestors = ancestorsOf(category, byHandle);
-    // ancestors[0] is Money's INCOME/EXPENSE root; ancestors[1] is what Monize
+    // ancestors[0] is Money's INCOME/EXPENSE root; ancestors[1] is what Pryvanta
     // calls the parent.
-    const monizeParent = ancestors[1]?.name.trim() ?? null;
+    const pryvantaParent = ancestors[1]?.name.trim() ?? null;
     const intermediate = ancestors
       .slice(2)
       .map((ancestor) => ancestor.name.trim())
@@ -653,18 +653,18 @@ export function mapCategories(
     if (intermediate.length > 0) {
       warnings.push({
         code: "categoryFlattened",
-        subject: [monizeParent, childName].filter(Boolean).join(":"),
+        subject: [pryvantaParent, childName].filter(Boolean).join(":"),
       });
     }
 
     const isIncome = sideOf(category, ancestors[0], name);
 
-    const mappedCategory: MappedCategory = monizeParent
+    const mappedCategory: MappedCategory = pryvantaParent
       ? {
           handle: category.handle,
-          parentName: monizeParent,
+          parentName: pryvantaParent,
           name: childName,
-          fullName: `${monizeParent}:${childName}`,
+          fullName: `${pryvantaParent}:${childName}`,
           isIncome,
         }
       : {
@@ -679,8 +679,8 @@ export function mapCategories(
     if (!unique.has(mappedCategory.fullName)) {
       unique.set(mappedCategory.fullName, mappedCategory);
     }
-    if (monizeParent && ancestors[1]?.handle !== null) {
-      parentHandleByName.set(monizeParent, ancestors[1].handle as number);
+    if (pryvantaParent && ancestors[1]?.handle !== null) {
+      parentHandleByName.set(pryvantaParent, ancestors[1].handle as number);
     }
   }
 
@@ -732,7 +732,7 @@ export function isDegeneratePayeeName(name: string): boolean {
 }
 
 /**
- * Maps `PAY` onto Monize payees.
+ * Maps `PAY` onto Pryvanta payees.
  *
  * @param referenced Handles an imported transaction uses, or null for all rows.
  */
@@ -774,7 +774,7 @@ export function mapPayees(
   }
 
   // Abbreviations (PAY.szAls) in `hpay` order, so the lowest handle keeps a
-  // code two payees share. Two Money payees with one name become one Monize
+  // code two payees share. Two Money payees with one name become one Pryvanta
   // payee and pool their codes.
   const ordered = payees
     .filter(

@@ -553,7 +553,7 @@ const mib = (bytes: number) => `${(bytes / MIB).toFixed(1)}MiB`;
 
 /** The parent half: build each artifact, measure it, print and record. */
 async function runParent(options: Options): Promise<void> {
-  const workDir = mkdtempSync(join(tmpdir(), "monize-peak-rss-"));
+  const workDir = mkdtempSync(join(tmpdir(), "pryvanta-peak-rss-"));
   // One password for this run's artifacts, minted here and passed to each child.
   // It never leaves the process tree and nothing outlives the run: the artifacts
   // are deleted in the `finally` below.

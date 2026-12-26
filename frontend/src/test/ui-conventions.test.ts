@@ -2712,7 +2712,7 @@ describe("a payee contact lookup surface asks whether a lookup can run", () => {
 
 describe("a random id comes from newClientId, never a bare crypto.randomUUID", () => {
   /**
-   * `crypto.randomUUID()` exists only in a secure context, and Monize is
+   * `crypto.randomUUID()` exists only in a secure context, and Pryvanta is
    * routinely served over plain HTTP on a LAN address, where a bare call
    * throws: the split editor's "Add Split" did nothing there (issue #2077).
    * `newClientId()` (`lib/client-id.ts`) calls it when it exists and builds the

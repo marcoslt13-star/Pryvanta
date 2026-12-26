@@ -30,7 +30,7 @@ interface UnmatchedDeliveryEmailsProps {
 }
 
 /**
- * The delivery emails Monize read a status from but matched to no purchase,
+ * The delivery emails Pryvanta read a status from but matched to no purchase,
  * each with the likely purchases to link it to and a Dismiss. A failed load is
  * an error with a retry, never an empty list.
  */

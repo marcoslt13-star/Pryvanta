@@ -225,7 +225,7 @@ describe("mapKmyTransactions: cross-currency (spec 5.6.4, 4.7)", () => {
   });
 
   describe("the rate of a split row's transfer counterpart (spec 5.6.4.1, m2)", () => {
-    it("rates a sending counterpart as Monize does, the parent keeping 1, when the parent receives", () => {
+    it("rates a sending counterpart as Pryvanta does, the parent keeping 1, when the parent receives", () => {
       // The review's input: EUR account +100 (parent), Checking -33 USD
       // (value -30 EUR), Salary -70.
       const { transactions } = run([

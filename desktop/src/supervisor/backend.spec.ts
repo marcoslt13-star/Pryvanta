@@ -16,7 +16,7 @@ import {
 } from "./backend";
 import { createChildLauncher } from "./child";
 
-const RUNTIME = { cwd: "/res/backend", env: { DATABASE_NAME: "monize" } };
+const RUNTIME = { cwd: "/res/backend", env: { DATABASE_NAME: "pryvanta" } };
 const [DB_INIT, DB_MIGRATE] = BACKEND_ONE_SHOT_STEPS;
 
 function setup() {
@@ -24,7 +24,7 @@ function setup() {
   const clock = manualClock();
   const logger = memoryLogger();
   const launch = createChildLauncher({
-    execPath: "/opt/monize/Monize",
+    execPath: "/opt/pryvanta/Pryvanta",
     ...FAKE_PARENT_WATCH_DEPS,
     logger,
     spawn: spawner.spawn,
@@ -71,7 +71,7 @@ describe("runBackendOneShot", () => {
       "dist/db-init.js",
     ]);
     expect(spawned.options.cwd).toBe("/res/backend");
-    expect(spawned.options.env).toEqual({ DATABASE_NAME: "monize" });
+    expect(spawned.options.env).toEqual({ DATABASE_NAME: "pryvanta" });
     spawned.exit(0);
     await expect(running).resolves.toEqual({ kind: "ok" });
   });

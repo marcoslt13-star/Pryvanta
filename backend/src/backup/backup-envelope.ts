@@ -4,7 +4,7 @@ import { promisify } from "util";
 /**
  * The encrypted-backup envelope, shared by both container versions.
  *
- * Monize has two, and the second exists because the first cannot stream:
+ * Pryvanta has two, and the second exists because the first cannot stream:
  *
  * ```
  * v1 (monolithic)
@@ -123,7 +123,7 @@ export class BackupDecryptionError extends Error {
 }
 
 /**
- * The envelope version `buf` carries, or null if it is not a Monize envelope.
+ * The envelope version `buf` carries, or null if it is not a Pryvanta envelope.
  *
  * `Buffer.isBuffer` guard is defensive: Express body-parser may deliver a string
  * or parsed JSON object depending on upstream middleware, and CodeQL's taint flow

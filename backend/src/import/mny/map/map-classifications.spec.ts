@@ -11,7 +11,7 @@ import {
 } from "./map-classifications";
 
 /**
- * Money's two classifications become Monize tags under the `key:value`
+ * Money's two classifications become Pryvanta tags under the `key:value`
  * convention. The shape is pinned from the maintainer's file: one `CT` row
  * (`hct` 1, "Properties") and one top-level item in `CAT` (`hcat` 552,
  * `hct` 1, `nLevel` 0, no parent), referenced by 67 rows through `lHcls1`.

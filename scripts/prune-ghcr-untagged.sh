@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prune orphaned GHCR manifests for the Monize container packages: untagged
+# Prune orphaned GHCR manifests for the Pryvanta container packages: untagged
 # leftovers, and the retired per-PR (`:pr-<n>`) preview tags.
 #
 # Why this exists: the CI publishes moving tags (`:latest`, `:beta`). Every

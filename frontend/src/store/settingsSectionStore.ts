@@ -6,7 +6,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
  * under one key.
  *
  * One store rather than one per section, for the reason `densityStore` gives:
- * thirteen surfaces each owning their own `useLocalStorage('monize-<x>')` is
+ * thirteen surfaces each owning their own `useLocalStorage('pryvanta-<x>')` is
  * how twelve keys came to disagree about the same question (issue #1193). The
  * next section that grows a disclosure adds a member to `SettingsSectionId`
  * and a default below -- not a second store, and not a second entry in

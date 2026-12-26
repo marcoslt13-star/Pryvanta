@@ -146,7 +146,7 @@ interface SyncContext {
 }
 
 /**
- * Linking a bank account to a Monize account, and syncing one or every linked
+ * Linking a bank account to a Pryvanta account, and syncing one or every linked
  * account of a connection (docs/specs/bank-sync.md sections 7 and 9).
  *
  * **Every refusal precedes the write it would have contradicted.** Linking
@@ -201,7 +201,7 @@ export class BankSyncService {
   }
 
   /**
-   * Map a bank account to a Monize account, or (with `accountId: null`) unmap
+   * Map a bank account to a Pryvanta account, or (with `accountId: null`) unmap
    * it. Returns the bank account.
    *
    * The cut-off defaults to the day after the newest transaction in the account
@@ -863,7 +863,7 @@ export class BankSyncService {
 
   // ---------------------------------------------------------------------------
 
-  /** Step 1: the link, its connection and the Monize account, in one transaction. */
+  /** Step 1: the link, its connection and the Pryvanta account, in one transaction. */
   private async loadContext(
     userId: string,
     bankAccountId: string,

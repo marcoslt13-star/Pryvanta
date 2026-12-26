@@ -207,7 +207,7 @@ const withNote = (note: string): string => (note ? ` ${note}` : "");
 
 /**
  * The mark a summary line carries beside a figure that holds provisional
- * transfer amounts (Monize's estimates until the other account's file is
+ * transfer amounts (Pryvanta's estimates until the other account's file is
  * imported); nothing at 0, or when the read carried no count.
  */
 const includesEstimates = (count: number | undefined): string =>

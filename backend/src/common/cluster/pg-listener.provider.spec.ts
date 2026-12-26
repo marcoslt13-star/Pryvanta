@@ -112,7 +112,7 @@ function buildListener(
 }
 
 describe("assertValidChannel", () => {
-  it.each(["monize_wakeups", "a", "a_1", "z9_z"])("accepts %s", (channel) => {
+  it.each(["pryvanta_wakeups", "a", "a_1", "z9_z"])("accepts %s", (channel) => {
     expect(() => assertValidChannel(channel)).not.toThrow();
   });
 
@@ -155,7 +155,7 @@ describe("resolveListenerClientConfig", () => {
     const values: Record<string, string> = {
       DATABASE_HOST: "db",
       DATABASE_PORT: "6543",
-      DATABASE_NAME: "monize",
+      DATABASE_NAME: "pryvanta",
       DATABASE_USER: "owner",
       DATABASE_PASSWORD: "owner-secret",
       ...overrides,
@@ -168,7 +168,7 @@ describe("resolveListenerClientConfig", () => {
     expect(config).toMatchObject({
       host: "db",
       port: 6543,
-      database: "monize",
+      database: "pryvanta",
       user: "owner",
       password: "owner-secret",
       keepAlive: true,
@@ -188,11 +188,11 @@ describe("resolveListenerClientConfig", () => {
     const config = resolveListenerClientConfig(
       env({
         RLS_MODE: "enforce",
-        DATABASE_APP_USER: "monize_app",
+        DATABASE_APP_USER: "pryvanta_app",
         DATABASE_APP_PASSWORD: "app-secret",
       }),
     );
-    expect(config.user).toBe("monize_app");
+    expect(config.user).toBe("pryvanta_app");
     expect(config.password).toBe("app-secret");
   });
 

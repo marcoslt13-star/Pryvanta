@@ -185,7 +185,7 @@ export function createMoveCoordinator(deps: CoordinatorDeps): MoveCoordinator {
         },
         launch.paths.data.dataDir,
       );
-      // The stack was never stopped: Monize carries on as it was.
+      // The stack was never stopped: Pryvanta carries on as it was.
       return;
     }
     const { records } = launch;

@@ -261,7 +261,7 @@ export async function startMdns(options: MdnsOptions): Promise<MdnsResponder> {
   if (claimed === null) {
     await transport.close();
     throw new MdnsError(
-      "Every name Monize tries on this network is already taken.",
+      "Every name Pryvanta tries on this network is already taken.",
     );
   }
   const label = claimed;

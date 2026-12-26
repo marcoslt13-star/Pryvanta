@@ -200,7 +200,7 @@ describe("checkClusterBoot", () => {
           ...SECRETS,
           ATTACHMENT_STORAGE_PROVIDER: "s3",
           BACKUP_STORAGE_PROVIDER: "s3",
-          BACKUP_STORE_S3_BUCKET: "monize-store",
+          BACKUP_STORE_S3_BUCKET: "pryvanta-store",
         },
         mode: "multi",
         refusals: [],
@@ -263,8 +263,8 @@ describe("checkClusterBoot", () => {
         env: {
           ...SECRETS,
           BACKUP_STORAGE_PROVIDER: "s3",
-          BACKUP_STORE_S3_BUCKET: "monize-store",
-          BACKUP_S3_BUCKET: "monize-offsite",
+          BACKUP_STORE_S3_BUCKET: "pryvanta-store",
+          BACKUP_S3_BUCKET: "pryvanta-offsite",
         },
         mode: "single",
         refusals: [],
@@ -294,7 +294,7 @@ describe("checkClusterBoot", () => {
         env: {
           ...SECRETS,
           BACKUP_STORAGE_PROVIDER: "s3",
-          BACKUP_STORE_S3_BUCKET: "monize-store",
+          BACKUP_STORE_S3_BUCKET: "pryvanta-store",
         },
         mode: "single",
         refusals: [],

@@ -30,8 +30,8 @@ export const KMY_TYPE = {
   EQUITY: 16,
 } as const;
 
-/** Monize account type of a KMyMoney asset/liability type (spec 5.2.1). */
-export const MONIZE_TYPE: ReadonlyMap<number, AccountType> = new Map([
+/** Pryvanta account type of a KMyMoney asset/liability type (spec 5.2.1). */
+export const PRYVANTA_TYPE: ReadonlyMap<number, AccountType> = new Map([
   [KMY_TYPE.CHECKING, AccountType.CHEQUING],
   [KMY_TYPE.SAVINGS, AccountType.SAVINGS],
   [KMY_TYPE.CASH, AccountType.CASH],

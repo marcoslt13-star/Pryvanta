@@ -45,7 +45,7 @@ export async function parseKmyBytes(
       asOf: input.asOf,
     });
   } catch (err) {
-    // The reader accepted the file, so a failure here is Monize's own
+    // The reader accepted the file, so a failure here is Pryvanta's own
     // defect: typed, so neither the preview nor the job reports it as a
     // damaged file or as worth retrying.
     if (err instanceof KmyImportError) {

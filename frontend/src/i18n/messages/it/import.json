@@ -760,9 +760,9 @@
     "deletedExplainer": "Queste transazioni non sono più nel file KMyMoney. Pryvanta le mantiene; eliminale a mano se devono sparire.",
     "listTruncated": "Vengono mostrate le prime {shown} di {total}.",
     "reason": {
-      "deletedInMonize": "Eliminata in Pryvanta",
-      "changedInMonize": "Modificata in Pryvanta",
-      "reconciledInMonize": "Riconciliata in Pryvanta",
+      "deletedInPryvanta": "Eliminata in Pryvanta",
+      "changedInPryvanta": "Modificata in Pryvanta",
+      "reconciledInPryvanta": "Riconciliata in Pryvanta",
       "investmentChanged": "Transazione di investimento",
       "shapeChanged": "Suddivisione o conto modificati",
       "deletedInKmy": "Eliminata in KMyMoney"
@@ -771,15 +771,15 @@
       "date": "Data",
       "account": "Conto",
       "payee": "Beneficiario",
-      "monize": "In Pryvanta",
+      "pryvanta": "In Pryvanta",
       "kmy": "In KMyMoney",
       "reason": "Motivo"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Saldi iniziali diversi",
-    "openingBalance": "{account}: {kmyAmount} in KMyMoney, {monizeAmount} in Pryvanta. Pryvanta mantiene il proprio.",
+    "openingBalance": "{account}: {kmyAmount} in KMyMoney, {pryvantaAmount} in Pryvanta. Pryvanta mantiene il proprio.",
     "schedulesHeading": "Transazioni pianificate indietro rispetto a KMyMoney",
-    "scheduleBehind": "{name}: prossima scadenza il {kmyDate} in KMyMoney, il {monizeDate} in Pryvanta. Non registrare un'occorrenza che KMyMoney ha già inserito.",
+    "scheduleBehind": "{name}: prossima scadenza il {kmyDate} in KMyMoney, il {pryvantaDate} in Pryvanta. Non registrare un'occorrenza che KMyMoney ha già inserito.",
     "mappedAccount": "Sincronizzato con KMyMoney: viene sempre importato, nella valuta di questo conto.",
     "resultHeading": "Cosa ha fatto la sincronizzazione",
     "verificationNote": "Una transazione mantenuta com'è in Pryvanta, o mantenuta dopo che KMyMoney l'ha eliminata, è una differenza legittima nel controllo dei saldi qui sotto."

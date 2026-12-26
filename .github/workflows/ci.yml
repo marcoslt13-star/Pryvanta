@@ -1182,7 +1182,7 @@ jobs:
   # Code signing (task C3, desktop/README.md "Code signing") goes through
   # SignPath, which signs what it downloads from this run's artifacts: a file
   # is uploaded, signed and brought back. SignPath cannot open an NSIS
-  # installer, so that happens twice. Monize.exe is signed first and the
+  # installer, so that happens twice. Pryvanta.exe is signed first and the
   # installer is rebuilt around it; then the installer itself is signed and
   # the updater's files are rewritten to match it. The SignPath settings are
   # repository variables and a secret; a fork has none and builds unsigned.
@@ -1371,17 +1371,17 @@ jobs:
         working-directory: desktop
         run: npm run dist
 
-      - name: Upload Monize.exe for signing
+      - name: Upload Pryvanta.exe for signing
         id: unsigned-exe
         if: github.repository_owner == 'kenlasko'
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: monize-exe-unsigned
-          path: desktop/release/win-unpacked/Monize.exe
+          name: pryvanta-exe-unsigned
+          path: desktop/release/win-unpacked/Pryvanta.exe
           if-no-files-found: error
           retention-days: 1
-      # desktop/signpath/monize-exe.xml is the artifact configuration.
-      - name: Sign Monize.exe
+      # desktop/signpath/pryvanta-exe.xml is the artifact configuration.
+      - name: Sign Pryvanta.exe
         if: github.repository_owner == 'kenlasko'
         uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
         with:
@@ -1389,25 +1389,25 @@ jobs:
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
           project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-          artifact-configuration-slug: monize-exe
+          artifact-configuration-slug: pryvanta-exe
           github-artifact-id: ${{ steps.unsigned-exe.outputs.artifact-id }}
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: ${{ runner.temp }}/signed-exe
 
-      # The same application with the signed Monize.exe in it, packed again by
+      # The same application with the signed Pryvanta.exe in it, packed again by
       # electron-builder with no build or staging step. The first pass's
       # installer and feed file are removed first, so nothing unsigned is
       # left for a later step to pick up.
-      - name: Rebuild the installer around the signed Monize.exe
+      - name: Rebuild the installer around the signed Pryvanta.exe
         if: github.repository_owner == 'kenlasko'
         working-directory: desktop
         run: |
-          $signed = Join-Path $env:RUNNER_TEMP 'signed-exe/Monize.exe'
+          $signed = Join-Path $env:RUNNER_TEMP 'signed-exe/Pryvanta.exe'
           $sig = Get-AuthenticodeSignature -LiteralPath $signed
-          if ($null -eq $sig.SignerCertificate) { throw "SignPath returned a Monize.exe with no signature" }
-          Write-Host "Monize.exe: $($sig.Status), $($sig.SignerCertificate.Subject), $($sig.SignerCertificate.Thumbprint)"
-          Copy-Item -LiteralPath $signed -Destination release/win-unpacked/Monize.exe -Force
+          if ($null -eq $sig.SignerCertificate) { throw "SignPath returned a Pryvanta.exe with no signature" }
+          Write-Host "Pryvanta.exe: $($sig.Status), $($sig.SignerCertificate.Subject), $($sig.SignerCertificate.Thumbprint)"
+          Copy-Item -LiteralPath $signed -Destination release/win-unpacked/Pryvanta.exe -Force
           Get-ChildItem -LiteralPath release -File |
             Where-Object { $_.Name -match '^(Pryvanta-Setup-.*|latest\.yml|beta\.yml)$' } |
             Remove-Item
@@ -1419,11 +1419,11 @@ jobs:
         if: github.repository_owner == 'kenlasko'
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: monize-installer-unsigned
+          name: pryvanta-installer-unsigned
           path: desktop/release/Pryvanta-Setup-*.exe
           if-no-files-found: error
           retention-days: 1
-      # desktop/signpath/monize-installer.xml is the artifact configuration.
+      # desktop/signpath/pryvanta-installer.xml is the artifact configuration.
       - name: Sign the installer
         if: github.repository_owner == 'kenlasko'
         uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
@@ -1432,7 +1432,7 @@ jobs:
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
           project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-          artifact-configuration-slug: monize-installer
+          artifact-configuration-slug: pryvanta-installer
           github-artifact-id: ${{ steps.unsigned-installer.outputs.artifact-id }}
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
@@ -1451,13 +1451,13 @@ jobs:
           if (-not (Test-Path -LiteralPath (Join-Path release $signed[0].Name))) { throw "SignPath returned $($signed[0].Name), which this build did not make" }
           Copy-Item -LiteralPath $signed[0].FullName -Destination release -Force
           $installer = Get-AuthenticodeSignature -LiteralPath (Join-Path release $signed[0].Name)
-          $app = Get-AuthenticodeSignature -LiteralPath release/win-unpacked/Monize.exe
+          $app = Get-AuthenticodeSignature -LiteralPath release/win-unpacked/Pryvanta.exe
           foreach ($sig in $installer, $app) {
             if ($null -eq $sig.SignerCertificate) { throw "$($sig.Path) has no signature" }
             Write-Host "$(Split-Path -Leaf $sig.Path): $($sig.Status), $($sig.SignerCertificate.Subject), $($sig.SignerCertificate.Thumbprint)"
           }
           if ($installer.SignerCertificate.Thumbprint -ne $app.SignerCertificate.Thumbprint) {
-            throw "the installer and Monize.exe were signed with different certificates"
+            throw "the installer and Pryvanta.exe were signed with different certificates"
           }
           npm run signed-update-info
           if ($LASTEXITCODE -ne 0) { throw "signed-update-info exited with $LASTEXITCODE" }
@@ -1472,7 +1472,7 @@ jobs:
       - name: Install, run and uninstall the installer
         timeout-minutes: 30
         run: |
-          $dataDir = Join-Path $env:USERPROFILE 'monize smoke data'
+          $dataDir = Join-Path $env:USERPROFILE 'pryvanta smoke data'
           $installer = @(Get-ChildItem -Path desktop/release -Filter 'Pryvanta-Setup-*.exe' -File | Where-Object { $_.Extension -ieq '.exe' })
           if ($installer.Count -ne 1) { throw "expected one Pryvanta-Setup-*.exe in desktop/release, found $($installer.Count)" }
           pwsh -NoProfile -File desktop/scripts/smoke-install.ps1 -Installer $installer[0].FullName -DataDir $dataDir
@@ -1483,7 +1483,7 @@ jobs:
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: desktop-windows-smoke-logs
-          path: ~/monize smoke data/logs/
+          path: ~/pryvanta smoke data/logs/
           if-no-files-found: ignore
           retention-days: 7
 

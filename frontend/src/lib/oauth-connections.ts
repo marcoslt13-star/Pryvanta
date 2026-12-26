@@ -1,7 +1,7 @@
 import apiClient from '@/lib/api';
 
 /**
- * One app the account has allowed through Monize's OAuth consent screen
+ * One app the account has allowed through Pryvanta's OAuth consent screen
  * (Settings > Connected Apps). The name is what the app registered itself as
  * and is never verified; `destinations` are where its authorizations go.
  */

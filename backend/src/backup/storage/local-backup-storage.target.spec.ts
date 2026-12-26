@@ -47,7 +47,7 @@ describe("LocalBackupStorageTarget", () => {
     }) as never;
 
   beforeEach(async () => {
-    root = mkdtempSync(join(TEMP_ROOT, "monize-local-target-"));
+    root = mkdtempSync(join(TEMP_ROOT, "pryvanta-local-target-"));
     target = new LocalBackupStorageTarget(config(root));
     location = await target.resolveLocation(USER_ID, null, { create: true });
   });
@@ -63,7 +63,7 @@ describe("LocalBackupStorageTarget", () => {
     });
 
     it("creates nothing on the read path", async () => {
-      const other = mkdtempSync(join(TEMP_ROOT, "monize-local-target-read-"));
+      const other = mkdtempSync(join(TEMP_ROOT, "pryvanta-local-target-read-"));
       try {
         const readOnly = new LocalBackupStorageTarget(config(other));
         const read = await readOnly.resolveLocation(USER_ID, null, {
@@ -265,7 +265,7 @@ async function read(stream: NodeJS.ReadableStream): Promise<string> {
  * rather than pretending `process.platform` is something else.
  */
 describe("folder path validation across platforms", () => {
-  const WIN_BASE = "C:\\Monize\\backups";
+  const WIN_BASE = "C:\\Pryvanta\\backups";
 
   describe("validateBackupFolderPath", () => {
     it("accepts a normalized absolute POSIX path and trims trailing slashes", () => {
@@ -279,7 +279,7 @@ describe("folder path validation across platforms", () => {
     });
 
     it("refuses a relative or unnormalized POSIX path", () => {
-      for (const bad of ["data/backups", "C:\\Monize\\backups", "//data"]) {
+      for (const bad of ["data/backups", "C:\\Pryvanta\\backups", "//data"]) {
         expect(() => validateBackupFolderPath(bad, posix)).toThrow(
           BadRequestException,
         );
@@ -292,17 +292,17 @@ describe("folder path validation across platforms", () => {
       expect(validateBackupFolderPath("C:\\", win32)).toBe("C:\\");
     });
 
-    // A drive-less rooted path (`\Monize\backups`) is not listed: Windows
+    // A drive-less rooted path (`\Pryvanta\backups`) is not listed: Windows
     // resolves it against the process's current drive, so it fails the
     // normalized-form check there, but `path.win32` on a Linux runner has no
     // drive to add and cannot show that.
     it("refuses a Windows path that is relative, drive-relative, unnormalized or traversing", () => {
       for (const bad of [
-        "Monize\\backups",
-        "C:Monize\\backups",
-        "C:/Monize/backups",
-        "C:\\Monize\\..\\Windows",
-        "C:\\Monize\\backups\0",
+        "Pryvanta\\backups",
+        "C:Pryvanta\\backups",
+        "C:/Pryvanta/backups",
+        "C:\\Pryvanta\\..\\Windows",
+        "C:\\Pryvanta\\backups\0",
       ]) {
         expect(() => validateBackupFolderPath(bad, win32)).toThrow(
           BadRequestException,
@@ -328,7 +328,7 @@ describe("folder path validation across platforms", () => {
 
     it("joins a sharded segment inside a Windows base", () => {
       expect(safeBackupPath(WIN_BASE, "22/22/u", win32)).toBe(
-        "C:\\Monize\\backups\\22\\22\\u",
+        "C:\\Pryvanta\\backups\\22\\22\\u",
       );
       expect(
         safeBackupPath(
@@ -336,7 +336,7 @@ describe("folder path validation across platforms", () => {
           "pryvanta-backup-daily-2026-09-14.json.gz",
           win32,
         ),
-      ).toBe("C:\\Monize\\backups\\pryvanta-backup-daily-2026-09-14.json.gz");
+      ).toBe("C:\\Pryvanta\\backups\\pryvanta-backup-daily-2026-09-14.json.gz");
     });
 
     it("refuses Windows traversal, a drive change, a UNC path and a prefix sibling", () => {
@@ -346,7 +346,7 @@ describe("folder path validation across platforms", () => {
         "\\\\server\\share\\x",
         "\\Windows",
         "..\\backups-evil\\x",
-        "c:\\monize\\backups-evil",
+        "c:\\pryvanta\\backups-evil",
       ]) {
         expect(() => safeBackupPath(WIN_BASE, bad, win32)).toThrow(
           BadRequestException,

@@ -4288,7 +4288,7 @@ describe('TransactionsPage', () => {
       expect(mockExportToCsv).not.toHaveBeenCalled();
     });
 
-    it('generates filename starting with Monize', async () => {
+    it('generates filename starting with Pryvanta', async () => {
       const exportTransactions = [
         { id: 'tx-1', transactionDate: '2026-02-01', amount: -50, status: 'UNRECONCILED', payee: null, payeeName: null, category: null, account: { id: 'acc-1', name: 'Checking' }, description: null, tags: [], currencyCode: 'USD', isTransfer: false },
       ];

@@ -1,5 +1,6 @@
 import {
   classifyBackupFileName,
+  retentionSlot,
   isEncryptedBackupFileName,
   PARTIAL_TIER_NAME,
 } from "./backup-file-names";
@@ -35,7 +36,7 @@ describe("classifyBackupFileName", () => {
     "pryvanta-backup-daily-2026-04-15.zip",
     "monize-backup-hourly-2026-04-15.json.gz",
     "pryvanta-backup-daily-2026-04-15.json.gz.bak",
-    "monize-support-backup-2026-04-15.mzbe",
+    "pryvanta-support-backup-2026-04-15.mzbe",
     "notes.txt",
     "",
   ])("does not recognise %s", (name) => {
@@ -71,6 +72,15 @@ describe("isEncryptedBackupFileName", () => {
 });
 
 describe("artifacts written before the rename", () => {
+  it("share a retention slot with the same artifact under the new name", () => {
+    expect(retentionSlot("monize-backup-daily-2026-04-01.mzbe")).toBe(
+      retentionSlot("pryvanta-backup-daily-2026-04-01.mzbe"),
+    );
+    expect(retentionSlot("monize-backup-daily-2026-04-02.mzbe")).not.toBe(
+      retentionSlot("pryvanta-backup-daily-2026-04-01.mzbe"),
+    );
+  });
+
   it.each([
     ["monize-backup-daily-2026-04-01.json.gz", "daily"],
     ["monize-backup-weekly-2026-04-14.mzbe", "weekly"],

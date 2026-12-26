@@ -203,7 +203,7 @@ describe("export streaming", () => {
     await service.streamExport(userId, res);
 
     const fetches = statements.filter((sql) =>
-      /^FETCH FORWARD \d+ FROM monize_export_/.test(sql),
+      /^FETCH FORWARD \d+ FROM pryvanta_export_/.test(sql),
     );
     const transactionsCursor = statements.find(
       (sql) => sql.startsWith("DECLARE") && /FROM transactions\b/.test(sql),

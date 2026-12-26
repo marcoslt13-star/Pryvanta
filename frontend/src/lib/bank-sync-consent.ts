@@ -1,5 +1,5 @@
 /**
- * The longest consent Monize asks a bank for, whatever the bank would allow.
+ * The longest consent Pryvanta asks a bank for, whatever the bank would allow.
  * Mirrors `MAX_CONSENT_VALIDITY_DAYS` on the server, which is what asks for
  * `min(the bank's maximum, 180 days)`; the client never sends a validity.
  */

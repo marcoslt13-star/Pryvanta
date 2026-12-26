@@ -5,7 +5,7 @@ import { buildAllowedOrigins, createCorsDelegate } from "./cors-policy";
 
 // Drives the middleware the Express adapter's enableCors installs, so the
 // assertions are the headers a browser reads, not the options object.
-const APP_ORIGIN = "https://app.monize.test";
+const APP_ORIGIN = "https://app.pryvanta.test";
 const FOREIGN_ORIGIN = "https://evil.example";
 
 function buildApp() {

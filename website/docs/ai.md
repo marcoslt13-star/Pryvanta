@@ -263,7 +263,7 @@ This is the easiest method when your Pryvanta instance is publicly reachable. To
 
 **What you'll need:**
 
-- Pryvanta running behind a public HTTPS URL (e.g., `https://monize.example.com`).
+- Pryvanta running behind a public HTTPS URL (e.g., `https://pryvanta.example.com`).
 - The `PUBLIC_APP_URL` environment variable on the backend set to that same URL. The OAuth issuer, MCP resource URL, and consent redirects are all derived from `PUBLIC_APP_URL`, so it must match exactly what Claude Desktop will see in the browser.
 - Claude Desktop signed in to your Pryvanta account in a browser tab on the same machine. The consent flow piggybacks on your existing web session.
 
@@ -271,9 +271,9 @@ This is the easiest method when your Pryvanta instance is publicly reachable. To
 
 1. In Claude Desktop, open **Settings > Connectors**.
 2. Click **Add custom connector** (or **Add Connector**).
-3. Enter your Pryvanta URL: `https://monize.example.com` (no trailing path -- the connector resolves the MCP and OAuth metadata endpoints automatically via `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`).
+3. Enter your Pryvanta URL: `https://pryvanta.example.com` (no trailing path -- the connector resolves the MCP and OAuth metadata endpoints automatically via `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`).
 4. Claude Desktop opens your browser to Pryvanta's consent screen. Its heading names where the authorization will be sent (for example, *claude.ai wants access to your Pryvanta account*), and the line below it gives the name the application chose for itself. Anyone can register an application under any name, so check the address, not the name.
-5. Review the requested scopes (`monize:read`, `monize:write`) and click **Allow access**.
+5. Review the requested scopes (`pryvanta:read`, `pryvanta:write`) and click **Allow access**.
 6. The browser redirects back to Claude Desktop, which stores the access + refresh tokens internally.
 
 After consent, Claude Desktop automatically refreshes tokens (default access-token lifetime is 1 hour, refresh-token lifetime is 14 days). You can revoke access from either side:
@@ -285,7 +285,7 @@ After consent, Claude Desktop automatically refreshes tokens (default access-tok
 
 - All grants are PKCE-protected (S256). The OAuth flow rejects the legacy implicit and password grant types entirely.
 - Applications register themselves, so Pryvanta cannot vouch for an application's name. Registration refuses a name that claims to be Pryvanta or hides characters that change how it reads, and an application may only receive authorizations over `https`, or over plain `http` on the same computer (`localhost`, `127.0.0.1`).
-- Tokens are audience-bound to your Pryvanta MCP URL. A token issued for `https://monize.example.com/api/v1/mcp` cannot be replayed against a different Pryvanta instance.
+- Tokens are audience-bound to your Pryvanta MCP URL. A token issued for `https://pryvanta.example.com/api/v1/mcp` cannot be replayed against a different Pryvanta instance.
 - Disabling a user in **Admin > User Management** immediately invalidates every existing OAuth access token, refresh token, and grant for that user, in addition to refresh tokens and PATs.
 
 ### Option 2: Personal Access Token + Local Bridge
@@ -320,12 +320,12 @@ Add the following entry under `mcpServers`. The `mcp-remote` package (from `@mod
 ```json
 {
   "mcpServers": {
-    "monize": {
+    "pryvanta": {
       "command": "npx",
       "args": [
         "-y",
         "mcp-remote",
-        "https://monize.lan/api/v1/mcp",
+        "https://pryvanta.lan/api/v1/mcp",
         "--header",
         "Authorization: Bearer pat_your_token_here"
       ]
@@ -334,7 +334,7 @@ Add the following entry under `mcpServers`. The `mcp-remote` package (from `@mod
 }
 ```
 
-Replace `https://monize.lan/api/v1/mcp` with your Pryvanta URL (LAN, VPN, tunnel -- whatever your machine can reach) and `pat_your_token_here` with the token you generated.
+Replace `https://pryvanta.lan/api/v1/mcp` with your Pryvanta URL (LAN, VPN, tunnel -- whatever your machine can reach) and `pat_your_token_here` with the token you generated.
 
 **Step 3: Restart Claude Desktop**
 
@@ -459,7 +459,7 @@ The exact commands (with your instance URL pre-filled, and **Copy** buttons) app
 With Claude CLI:
 
 ```bash
-claude mcp add --transport http pryvanta https://monize.example.com/api/v1/mcp --header "Authorization: Bearer <your-token>"
+claude mcp add --transport http pryvanta https://pryvanta.example.com/api/v1/mcp --header "Authorization: Bearer <your-token>"
 ```
 
 Restart Claude with auto-approval so it doesn't prompt for every Pryvanta tool call:
@@ -472,12 +472,12 @@ Or with Codex -- add this to `~/.codex/config.toml`, set `PRYVANTA_TOKEN` to you
 
 ```toml
 [mcp_servers.pryvanta]
-url = "https://monize.example.com/api/v1/mcp"
+url = "https://pryvanta.example.com/api/v1/mcp"
 bearer_token_env_var = "PRYVANTA_TOKEN"
 default_tools_approval_mode = "auto"
 ```
 
-Replace `https://monize.example.com/api/v1/mcp` with your own instance URL.
+Replace `https://pryvanta.example.com/api/v1/mcp` with your own instance URL.
 
 **Step 4 -- Start the agent loop.** Give the agent this instruction so it listens for prompts from Pryvanta:
 

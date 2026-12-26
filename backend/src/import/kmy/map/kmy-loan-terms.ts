@@ -37,7 +37,7 @@ const MAX_PRINCIPAL = rational(999999999999n);
 const MAX_AMORTIZATION_MONTHS = 1200;
 const RATE_KEY = /^ir-(\d{4}-\d{2}-\d{2})$/;
 
-/** The KVP-stated terms of one loan account, by its Monize key. */
+/** The KVP-stated terms of one loan account, by its Pryvanta key. */
 export interface KmyLoanKvpTerms {
   readonly accountKey: string;
   readonly rates: readonly MappedLoanRate[];

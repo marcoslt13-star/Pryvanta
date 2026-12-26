@@ -8,7 +8,7 @@ import { ToolAnnotations } from "@modelcontextprotocol/server";
  * explicitly -- `readOnlyHint`, `destructiveHint`, `idempotentHint`, and
  * `openWorldHint` -- so no tool relies on the SDK's implicit defaults
  * (`destructiveHint`/`idempotentHint` default to true/false respectively, which
- * is wrong for our read-only tools). Every Monize tool operates over the
+ * is wrong for our read-only tools). Every Pryvanta tool operates over the
  * authenticated user's own closed financial dataset, so `openWorldHint` is
  * `false` (no external/open-world interaction), except `FETCH_EXTERNAL`: the one
  * tool that reads an external site (`fetch_bond_series`).

@@ -230,7 +230,7 @@ export interface Account {
   // How many top-level rows are UNRECONCILED or CLEARED, whatever their date:
   // what the reconcile screen lists. Absent means no information, as above.
   unreconciledCount?: number;
-  // How many provisional transfer amounts (Monize's estimates, awaiting the
+  // How many provisional transfer amounts (Pryvanta's estimates, awaiting the
   // other account's own import) are inside `currentBalance`. Absent means no
   // information; read with `provisionalCountOf` (`lib/provisional-amount.ts`).
   provisionalCount?: number;

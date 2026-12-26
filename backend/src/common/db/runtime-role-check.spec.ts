@@ -95,12 +95,12 @@ describe("runtimeRoleViolations", () => {
     // The operator asked for pryvanta_app; the pool handed us the owner. Selecting
     // a username is not the same as connecting under it.
     const violations = runtimeRoleViolations(
-      { ...SAFE, currentUser: "monize" },
+      { ...SAFE, currentUser: "pryvanta" },
       "pryvanta_app",
     );
 
     expect(violations).toEqual([
-      'connected as "monize" but DATABASE_APP_USER names "pryvanta_app"',
+      'connected as "pryvanta" but DATABASE_APP_USER names "pryvanta_app"',
     ]);
   });
 
@@ -109,12 +109,12 @@ describe("runtimeRoleViolations", () => {
     // next one on the following restart.
     const violations = runtimeRoleViolations(
       {
-        currentUser: "monize",
+        currentUser: "pryvanta",
         directForbiddenAttributes: ["SUPERUSER", "BYPASSRLS", "REPLICATION"],
         ownsDatabase: true,
         ownedPoliciedTables: 53,
-        exemptReachableContexts: ["monize"],
-        inheritedOwnerRoles: ["monize"],
+        exemptReachableContexts: ["pryvanta"],
+        inheritedOwnerRoles: ["pryvanta"],
         inheritedForbiddenRoles: ["pg_execute_server_program"],
       },
       "pryvanta_app",
@@ -132,12 +132,12 @@ describe("runtimeRoleViolations -- exempt role membership (DR-V2)", () => {
     // membership in the owner (or in any BYPASSRLS role) passes every other
     // check while being one statement away from seeing every tenant.
     const violations = runtimeRoleViolations(
-      { ...SAFE, exemptReachableContexts: ["monize", "rds_superuser"] },
+      { ...SAFE, exemptReachableContexts: ["pryvanta", "rds_superuser"] },
       "pryvanta_app",
     );
 
     expect(violations).toHaveLength(1);
-    expect(violations[0]).toContain('"monize"');
+    expect(violations[0]).toContain('"pryvanta"');
     expect(violations[0]).toContain('"rds_superuser"');
     expect(violations[0]).toContain("SET ROLE");
   });
@@ -230,12 +230,12 @@ describe("runtimeRoleViolations -- exempt role membership (DR-V2)", () => {
     // a live server -- `GRANT owner TO app WITH INHERIT TRUE, SET FALSE` yields
     // SET=false, USAGE=true, row_security_active=false, and every tenant's rows.
     const violations = runtimeRoleViolations(
-      { ...SAFE, inheritedOwnerRoles: ["monize_owner"] },
+      { ...SAFE, inheritedOwnerRoles: ["pryvanta_owner"] },
       "pryvanta_app",
     );
 
     expect(violations).toHaveLength(1);
-    expect(violations[0]).toContain('"monize_owner"');
+    expect(violations[0]).toContain('"pryvanta_owner"');
     expect(violations[0]).toContain("inherits the privileges");
     // The remedy differs from a revoke, so the message has to say so.
     expect(violations[0]).toContain("INHERIT FALSE");
@@ -245,7 +245,7 @@ describe("runtimeRoleViolations -- exempt role membership (DR-V2)", () => {
     const violations = runtimeRoleViolations(
       {
         ...SAFE,
-        inheritedOwnerRoles: ["monize_owner"],
+        inheritedOwnerRoles: ["pryvanta_owner"],
         exemptReachableContexts: ["some_superuser"],
       },
       "pryvanta_app",
@@ -431,10 +431,10 @@ describe("readRuntimeRoleFacts", () => {
     const filled = await readRuntimeRoleFacts(
       arrayQuerier({
         ...SAFE_ROW,
-        exempt_reachable_contexts: '{monize,"odd role"}',
+        exempt_reachable_contexts: '{pryvanta,"odd role"}',
       }),
     );
-    expect(filled.exemptReachableContexts).toEqual(["monize", "odd role"]);
+    expect(filled.exemptReachableContexts).toEqual(["pryvanta", "odd role"]);
     expect(runtimeRoleViolations(filled, "pryvanta_app")).toHaveLength(1);
   });
 
@@ -621,14 +621,14 @@ describe("assertRuntimeRoleSafeByName", () => {
     ["a REPLICATION role", { rolreplication: true }],
     ["the database owner", { owns_database: true }],
     ["an owner of policied tables", { owned_policied_tables: "2" }],
-    ["an inherited owner", { inherited_owner_roles: ["monize"] }],
+    ["an inherited owner", { inherited_owner_roles: ["pryvanta"] }],
     [
       "a forbidden predefined-role member",
       { inherited_forbidden_roles: ["pg_execute_server_program"] },
     ],
     [
       "a role with an exempt reachable context",
-      { exempt_reachable_contexts: ["monize"] },
+      { exempt_reachable_contexts: ["pryvanta"] },
     ],
   ])(
     "gives the same verdict as the runtime check on %s",

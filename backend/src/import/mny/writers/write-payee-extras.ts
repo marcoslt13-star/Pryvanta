@@ -219,7 +219,7 @@ export async function writePayeeExtras(
 const ABBREVIATION_SAVEPOINT = "mny_payee_abbreviations";
 
 /**
- * Money import: adds the file's abbreviations for one payee to the Monize
+ * Money import: adds the file's abbreviations for one payee to the Pryvanta
  * payee's own (PAYEE-ABBR-1), keeping the codes it already has first and
  * stopping at ten. A code another payee or a category holds is skipped with
  * `duplicatePayeeAbbreviation`; categories are written before payees, so a

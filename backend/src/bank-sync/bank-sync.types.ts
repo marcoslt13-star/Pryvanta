@@ -91,7 +91,7 @@ export interface BankSyncAccountView {
    */
   cashAccountType: string | null;
   currencyCode: string | null;
-  /** The Monize account this bank account feeds; null while unlinked. */
+  /** The Pryvanta account this bank account feeds; null while unlinked. */
   accountId: string | null;
   syncFromDate: string | null;
   lastSyncedAt: string | null;
@@ -206,19 +206,19 @@ export interface BankSyncRemovedExceptionsView {
   removed: number;
 }
 
-/** A bank account linked to a Monize account by `POST .../match` or the callback. */
+/** A bank account linked to a Pryvanta account by `POST .../match` or the callback. */
 export interface BankSyncLinkedMatch {
   bankAccountId: string;
   accountId: string;
 }
 
-/** A bank account with two or more Monize accounts that could be it; nothing is linked. */
+/** A bank account with two or more Pryvanta accounts that could be it; nothing is linked. */
 export interface BankSyncMatchSuggestion {
   bankAccountId: string;
   accountIds: string[];
 }
 
-/** What matching bank accounts to Monize accounts did (spec section 5a). */
+/** What matching bank accounts to Pryvanta accounts did (spec section 5a). */
 export interface BankSyncMatchResult {
   linked: BankSyncLinkedMatch[];
   suggestions: BankSyncMatchSuggestion[];
@@ -313,7 +313,7 @@ export interface BankSyncPreviewRowView {
 export interface BankSyncPreviewView {
   history?: { dateFrom: string; dateTo: string; remaining: boolean };
   bankAccountId: string;
-  /** The Monize account's currency: every amount of a new row is in it. */
+  /** The Pryvanta account's currency: every amount of a new row is in it. */
   currencyCode: string;
   rows: BankSyncPreviewRowView[];
   /** Names for the ids in the rows' rule traces, so no raw id reaches the screen. */
@@ -330,8 +330,8 @@ export interface BankSyncPreviewView {
     pending: number;
     beforeCutoff: number;
   };
-  /** The Monize account's current balance, a decimal string. */
-  monizeBalance: string;
+  /** The Pryvanta account's current balance, a decimal string. */
+  pryvantaBalance: string;
   /**
    * The balance after the new rows: the current balance plus their sum. A
    * possible duplicate is left out: nothing is written for it by default.

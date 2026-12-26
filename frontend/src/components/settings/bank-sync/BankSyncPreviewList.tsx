@@ -204,7 +204,7 @@ export function BankSyncPreviewList({
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <div className="shrink-0 space-y-4">
         <dl className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-          <SummaryItem label={t('monizeBalance')}>{money(preview.monizeBalance)}</SummaryItem>
+          <SummaryItem label={t('pryvantaBalance')}>{money(preview.pryvantaBalance)}</SummaryItem>
           <SummaryItem label={t('balanceAfter')} strong>
             {money(preview.balanceAfter)}
           </SummaryItem>
@@ -235,7 +235,7 @@ export function BankSyncPreviewList({
           <p className="text-xs text-gray-500 dark:text-gray-400">
             {t('differenceHidden', {
               bankCurrency: bank.currencyCode,
-              monizeCurrency: preview.currencyCode,
+              pryvantaCurrency: preview.currencyCode,
             })}
           </p>
         )}

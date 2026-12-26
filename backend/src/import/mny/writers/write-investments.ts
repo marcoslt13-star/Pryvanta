@@ -57,7 +57,7 @@ import {
  */
 
 export interface WrittenSecurities {
-  /** `SEC.hsec` -> the Monize security id it landed in. */
+  /** `SEC.hsec` -> the Pryvanta security id it landed in. */
   readonly idByHandle: ReadonlyMap<number, string>;
   readonly created: number;
   /** Securities matched to a row this user already had. */
@@ -202,9 +202,9 @@ function resolveReference(
 
 export interface WriteInvestmentsInput extends MnyCategoryInput {
   readonly transactions: readonly MappedInvestmentTransaction[];
-  /** Import-local account key -> Monize account id. */
+  /** Import-local account key -> Pryvanta account id. */
   readonly accountIdByKey: ReadonlyMap<string, string>;
-  /** `SEC.hsec` -> Monize security id. */
+  /** `SEC.hsec` -> Pryvanta security id. */
   readonly securityIdByHandle: ReadonlyMap<number, string>;
   readonly categoryIdByHandle: ReadonlyMap<number, string>;
   readonly payeeIdByHandle: ReadonlyMap<number, string>;
@@ -221,7 +221,7 @@ export interface WriteInvestmentsInput extends MnyCategoryInput {
   readonly writtenTransactionIds?: ReadonlySet<string>;
   readonly writtenSplitIds?: ReadonlySet<string>;
   /**
-   * Classification item (`CAT.hcat`) -> Monize tag id, from `writeTags`. The
+   * Classification item (`CAT.hcat`) -> Pryvanta tag id, from `writeTags`. The
    * cash leg this writer creates carries the trade's `tagHandles`; an adopted
    * banking row or an embedding split leg brought its own when
    * `writeTransactions` wrote it.
@@ -294,7 +294,7 @@ function warningFor(
  *
  * A cash leg is a plain transaction in the account's cash sleeve, linked from
  * the investment row through `transaction_id`. It is not a transfer pair: the
- * brokerage side of a Monize investment pair carries no cash balance of its own,
+ * brokerage side of a Pryvanta investment pair carries no cash balance of its own,
  * so mirroring the leg there would invent a balance the Money file never had and
  * make the verification report disagree with itself.
  *

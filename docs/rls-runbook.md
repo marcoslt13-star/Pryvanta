@@ -56,7 +56,7 @@ spec:
       - name: pryvanta_app
         login: true
         passwordSecret:
-          name: monize-app-db-credentials
+          name: pryvanta-app-db-credentials
 ```
 
 db-init's grant step still runs (grants require only ownership) and converges on the next restart after the role appears. `RLS_MODE` / `DATABASE_APP_USER` go in the backend ConfigMap (helm `values.yaml` + `configmap-backend.yaml`, or the kustomize overlay's `env-vars-backend`); `DATABASE_APP_PASSWORD` in the backend's DB Secret, matching the CNPG `passwordSecret`.

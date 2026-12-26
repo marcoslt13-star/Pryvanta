@@ -70,7 +70,7 @@ describe("BankSyncMatchService", () => {
       ...over,
     });
 
-  const monize = (over: Partial<Account> = {}): Account =>
+  const pryvanta = (over: Partial<Account> = {}): Account =>
     ({
       id: ACCOUNT_ID,
       userId: USER_ID,
@@ -98,7 +98,7 @@ describe("BankSyncMatchService", () => {
     credentials.resolveCredentials.mockResolvedValue(CREDS);
     connectionRepo.findOne.mockResolvedValue(connectionRow());
     bankAccounts([unlinked()]);
-    accountRepo.find.mockResolvedValue([monize()]);
+    accountRepo.find.mockResolvedValue([pryvanta()]);
     manager.query.mockResolvedValue([]);
     bankSync.linkAccount.mockResolvedValue({} as never);
 
@@ -141,8 +141,8 @@ describe("BankSyncMatchService", () => {
 
     it("links nothing and offers every candidate when two accounts match", async () => {
       accountRepo.find.mockResolvedValue([
-        monize(),
-        monize({ id: OTHER_ACCOUNT_ID, accountNumber: IBAN }),
+        pryvanta(),
+        pryvanta({ id: OTHER_ACCOUNT_ID, accountNumber: IBAN }),
       ]);
       await expect(run()).resolves.toEqual({
         linked: [],
@@ -169,19 +169,19 @@ describe("BankSyncMatchService", () => {
 
     it("skips closed, brokerage and other-currency accounts", async () => {
       accountRepo.find.mockResolvedValue([
-        monize({ isClosed: true }),
-        monize({
+        pryvanta({ isClosed: true }),
+        pryvanta({
           id: OTHER_ACCOUNT_ID,
           accountSubType: AccountSubType.INVESTMENT_BROKERAGE,
         }),
-        monize({ id: THIRD_ACCOUNT_ID, currencyCode: "EUR" }),
+        pryvanta({ id: THIRD_ACCOUNT_ID, currencyCode: "EUR" }),
       ]);
       await expect(run()).resolves.toEqual({ linked: [], suggestions: [] });
     });
 
     it("never offers a CRYPTO wallet, even one whose number matches", async () => {
       accountRepo.find.mockResolvedValue([
-        monize({ accountType: AccountType.CRYPTO }),
+        pryvanta({ accountType: AccountType.CRYPTO }),
       ]);
       await expect(run()).resolves.toEqual({ linked: [], suggestions: [] });
     });
@@ -215,8 +215,8 @@ describe("BankSyncMatchService", () => {
         }),
       ]);
       accountRepo.find.mockResolvedValue([
-        monize(),
-        monize({
+        pryvanta(),
+        pryvanta({
           id: OTHER_ACCOUNT_ID,
           accountNumber: "DE89 3704 0044 0532 0130 00",
         }),
@@ -244,11 +244,11 @@ describe("BankSyncMatchService", () => {
         }),
       ]);
       accountRepo.find.mockResolvedValue([
-        monize({
+        pryvanta({
           id: OTHER_ACCOUNT_ID,
           accountNumber: "DE89 3704 0044 0532 0130 00",
         }),
-        monize(),
+        pryvanta(),
       ]);
       const result = await run();
       expect(result.linked.map((l) => l.bankAccountId)).toEqual([

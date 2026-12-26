@@ -17,7 +17,7 @@ export interface HeldLedgerRow {
 }
 
 /**
- * The planned rows the Monize account's ledger already holds (INV-BANKSYNC-001),
+ * The planned rows the Pryvanta account's ledger already holds (INV-BANKSYNC-001),
  * keyed by the planned row's `externalKey`. A read-only `SELECT` in the
  * caller's transaction, filtered by `userId`. A planned row is held when the
  * ledger has, first match wins:

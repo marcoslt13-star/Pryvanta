@@ -31,10 +31,10 @@ export const KMY_SYNC_LIST_LIMIT = 200;
 
 export interface KmySyncRowSummary {
   readonly reason: KmySyncConflictReason | "deletedInKmy";
-  /** What Monize has (YYYY-MM-DD, its account, amount and payee). */
+  /** What Pryvanta has (YYYY-MM-DD, its account, amount and payee). */
   readonly date: string;
   readonly accountName: string;
-  /** Null when Monize has no figure: every row gone, or no investment total. */
+  /** Null when Pryvanta has no figure: every row gone, or no investment total. */
   readonly amount: number | null;
   readonly currencyCode: string;
   readonly payeeName: string | null;
@@ -47,14 +47,14 @@ export interface KmySyncRowSummary {
 export interface KmySyncOpeningBalanceDiffers {
   readonly accountName: string;
   readonly kmyAmount: number;
-  readonly monizeAmount: number;
+  readonly pryvantaAmount: number;
   readonly currencyCode: string;
 }
 
 export interface KmySyncScheduleBehind {
   readonly name: string;
   readonly kmyNextDueDate: string;
-  readonly monizeNextDueDate: string;
+  readonly pryvantaNextDueDate: string;
 }
 
 export interface KmySyncResult {
@@ -67,7 +67,7 @@ export interface KmySyncResult {
   readonly needsStartFresh: boolean;
   /**
    * Keys of the parsed accounts an earlier import of this file mapped: always
-   * imported, in the Monize account's currency (6.4), so the review step shows
+   * imported, in the Pryvanta account's currency (6.4), so the review step shows
    * their box ticked and fixed.
    */
   readonly mappedAccountKeys: readonly string[];
@@ -165,26 +165,26 @@ export async function summarizeKmySync(
   const deletedInKmy: KmySyncRowSummary[] = [];
   for (const outcome of reported) {
     const ids = keyRows.get(outcome.stored.id);
-    const monize = ids ? summaryRow(rows, ids) : null;
-    const account = monize ? accountById.get(monize.accountId) : undefined;
+    const pryvanta = ids ? summaryRow(rows, ids) : null;
+    const account = pryvanta ? accountById.get(pryvanta.accountId) : undefined;
     const mapped = session.mappedGroups.get(outcome.key);
-    // The KMyMoney row on the same account as the Monize row shown, so the
+    // The KMyMoney row on the same account as the Pryvanta row shown, so the
     // two figures side by side are one row's (a transfer's legs differ).
     const kmyRow =
       mapped?.transactions.find(
         (row) =>
-          monize !== null &&
+          pryvanta !== null &&
           session.mapped.accountIdByKey.get(row.accountKey) ===
-            monize.accountId,
+            pryvanta.accountId,
       ) ?? mapped?.transactions[0];
     const kmyInvestment = mapped?.investments[0];
     const summary: KmySyncRowSummary = {
       reason: outcome.kind === "conflict" ? outcome.reason : "deletedInKmy",
-      date: monize?.date ?? "",
+      date: pryvanta?.date ?? "",
       accountName: account?.name ?? "",
-      amount: monize?.amount ?? null,
-      currencyCode: monize?.currencyCode || account?.currency_code || "",
-      payeeName: monize?.payeeName ?? null,
+      amount: pryvanta?.amount ?? null,
+      currencyCode: pryvanta?.currencyCode || account?.currency_code || "",
+      payeeName: pryvanta?.payeeName ?? null,
       kmyDate:
         kmyRow?.transactionDate ?? kmyInvestment?.transactionDate ?? null,
       kmyAmount: kmyRow?.amount ?? kmyInvestment?.totalAmount ?? null,
@@ -218,7 +218,7 @@ export async function summarizeKmySync(
 }
 
 /**
- * Spec 6.5: a mapped account whose file opening balance differs from Monize's
+ * Spec 6.5: a mapped account whose file opening balance differs from Pryvanta's
  * is reported with both figures and not changed.
  */
 async function openingBalancesDiffering(
@@ -239,17 +239,17 @@ async function openingBalancesDiffering(
   );
   return parsed.accounts.accounts.flatMap((account) => {
     const id = mapped.get(account.key);
-    const monize = id === undefined ? undefined : openingById.get(id);
-    if (monize === undefined) return [];
+    const pryvanta = id === undefined ? undefined : openingById.get(id);
+    if (pryvanta === undefined) return [];
     const places =
       parsed.moneyPlaces?.get(account.currencyCode) ?? FIAT_MONEY_DECIMALS;
-    return roundToDecimals(account.openingBalance - monize, places) === 0
+    return roundToDecimals(account.openingBalance - pryvanta, places) === 0
       ? []
       : [
           {
             accountName: account.name,
             kmyAmount: account.openingBalance,
-            monizeAmount: monize,
+            pryvantaAmount: pryvanta,
             currencyCode: account.currencyCode,
           },
         ];
@@ -258,7 +258,7 @@ async function openingBalancesDiffering(
 
 /**
  * Spec 6.4: a mapped bill is not advanced; one whose KMyMoney next due date is
- * later than Monize's is reported, so a person does not post an occurrence
+ * later than Pryvanta's is reported, so a person does not post an occurrence
  * KMyMoney already entered.
  */
 async function schedulesBehind(
@@ -287,13 +287,13 @@ async function schedulesBehind(
   const byId = new Map(rows.map((row) => [row.id, row]));
   return parsed.bills.bills.flatMap((bill) => {
     const id = mapped.get(bill.handle);
-    const monize = id === undefined ? undefined : byId.get(id);
-    return monize && bill.nextDueDate > monize.next_due_date
+    const pryvanta = id === undefined ? undefined : byId.get(id);
+    return pryvanta && bill.nextDueDate > pryvanta.next_due_date
       ? [
           {
-            name: monize.name,
+            name: pryvanta.name,
             kmyNextDueDate: bill.nextDueDate,
-            monizeNextDueDate: monize.next_due_date,
+            pryvantaNextDueDate: pryvanta.next_due_date,
           },
         ]
       : [];

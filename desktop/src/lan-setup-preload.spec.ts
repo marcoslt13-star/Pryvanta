@@ -32,7 +32,7 @@ describe("device setup preload", () => {
   });
 
   it("exposes four functions and no ipcRenderer", () => {
-    expect(exposed.map(([key]) => key)).toEqual(["monizeLanSetup"]);
+    expect(exposed.map(([key]) => key)).toEqual(["pryvantaLanSetup"]);
     const api = exposed[0][1] as Record<string, unknown>;
     expect(Object.keys(api).sort()).toEqual([
       "replaceRoot",

@@ -13,9 +13,9 @@ export const ENABLE_BANKING_CONTROL_PANEL_URL =
 export const ENABLE_BANKING_SITE_URL = 'https://enablebanking.com';
 
 /**
- * The privacy notice and terms of use templates that ship with Monize. Enable
+ * The privacy notice and terms of use templates that ship with Pryvanta. Enable
  * Banking requires a URL for each when a Production application is registered;
- * a person running Monize only for themselves can enter these two. They are
+ * a person running Pryvanta only for themselves can enter these two. They are
  * templates, so anyone else's instance publishes its own version instead.
  */
 export const BANK_SYNC_PRIVACY_TEMPLATE_URL =
@@ -23,7 +23,7 @@ export const BANK_SYNC_PRIVACY_TEMPLATE_URL =
 export const BANK_SYNC_TERMS_TEMPLATE_URL =
   'https://github.com/marcoslt13-star/Pryvanta/blob/main/docs/legal/bank-sync-terms.md';
 
-/** The terms that apply to the Enable Banking API, which Monize reaches through. */
+/** The terms that apply to the Enable Banking API, which Pryvanta reaches through. */
 export const ENABLE_BANKING_API_TERMS_URL = 'https://auth.enablebanking.com/terms';
 
 /**
@@ -43,7 +43,7 @@ export const ENABLE_BANKING_FORM_LABELS = {
 } as const;
 
 /**
- * What a person running Monize only for themselves enters in that form. The
+ * What a person running Pryvanta only for themselves enters in that form. The
  * environment and the key option are radio choices, so they are named rather
  * than pasted.
  */

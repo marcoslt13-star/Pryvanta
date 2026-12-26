@@ -190,7 +190,7 @@ describe("windowMenuModel", () => {
     lan: { enabled: true, running: true, busy: false },
   } as const;
 
-  it("is the tray's menu without Open Monize, entry for entry", () => {
+  it("is the tray's menu without Open Pryvanta, entry for entry", () => {
     const tray = trayMenuModel(state);
     expect(windowMenuModel(state)).toEqual(
       tray.filter((entry) => entry.type !== "item" || entry.id !== "open"),

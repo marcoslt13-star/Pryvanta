@@ -45,12 +45,12 @@ describe("normalizeChildLine", () => {
     expect(
       normalizeChildLine(
         "[Nest] 7  - 11/15/2026, 11:33:34 PM     LOG [RlsRuntimeRole] " +
-          'RLS_MODE=enforce verified: connected as "monize_app"',
+          'RLS_MODE=enforce verified: connected as "pryvanta_app"',
         "info",
       ),
     ).toEqual({
       level: "info",
-      msg: '[RlsRuntimeRole] RLS_MODE=enforce verified: connected as "monize_app"',
+      msg: '[RlsRuntimeRole] RLS_MODE=enforce verified: connected as "pryvanta_app"',
     });
   });
 

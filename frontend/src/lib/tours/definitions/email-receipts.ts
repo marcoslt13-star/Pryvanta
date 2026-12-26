@@ -5,7 +5,7 @@ import type { TourDefinition } from '../types';
 export const EMAIL_RECEIPTS_MINOR = '1.18';
 
 /**
- * Email receipts: why Monize reads order-confirmation emails, why in practice
+ * Email receipts: why Pryvanta reads order-confirmation emails, why in practice
  * an AI provider is required (the per-shop profiles are written by an AI), and
  * where the pieces live. Offered from the 1.18 What's New digest, where the
  * feature arrived, and, like every tour, from Settings > Tours afterwards.

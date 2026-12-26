@@ -31,11 +31,11 @@ interface MatchInput {
 }
 
 /**
- * Matching a connection's bank accounts to the user's Monize accounts by account
+ * Matching a connection's bank accounts to the user's Pryvanta accounts by account
  * number, and linking the unambiguous ones (docs/specs/bank-sync.md section 5a).
  *
  * **Reads before writes, the provider outside every transaction.** The bank
- * accounts and the candidate Monize accounts are read in one transaction; a bank
+ * accounts and the candidate Pryvanta accounts are read in one transaction; a bank
  * account stored before identifiers were kept has its details read from the
  * provider (no transaction open) and stored; the matcher runs over the result.
  *

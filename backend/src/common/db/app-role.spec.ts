@@ -35,7 +35,7 @@ describe("provisionAppRole", () => {
     const logger = makeLogger();
 
     await provisionAppRole(client, {
-      appUser: "monize_app",
+      appUser: "pryvanta_app",
       appPassword: "s3cret",
       logger,
     });
@@ -43,7 +43,7 @@ describe("provisionAppRole", () => {
     // Role name carried via a parameterized session GUC (no interpolation).
     expect(calls[0]).toEqual({
       text: "SELECT set_config($1, $2, false)",
-      params: [APP_ROLE_NAME_GUC, "monize_app"],
+      params: [APP_ROLE_NAME_GUC, "pryvanta_app"],
     });
     // Password carried via a parameterized session GUC (never in SQL text).
     expect(calls[1]).toEqual({
@@ -57,7 +57,7 @@ describe("provisionAppRole", () => {
     expect(logger.warn).not.toHaveBeenCalled();
   });
 
-  it("defaults the role name to monize_app when appUser is unset", async () => {
+  it("defaults the role name to pryvanta_app when appUser is unset", async () => {
     const { client, calls } = makeClient();
     await provisionAppRole(client, {
       appUser: undefined,
@@ -72,7 +72,7 @@ describe("provisionAppRole", () => {
     const logger = makeLogger();
 
     await provisionAppRole(client, {
-      appUser: "monize_app",
+      appUser: "pryvanta_app",
       appPassword: undefined,
       logger,
     });
@@ -99,7 +99,7 @@ describe("provisionAppRole", () => {
       .mockImplementation(() => {});
     try {
       await provisionAppRole(client, {
-        appUser: "monize_app",
+        appUser: "pryvanta_app",
         appPassword: "pw",
       });
       expect(logSpy).toHaveBeenCalledTimes(1);
@@ -113,7 +113,7 @@ describe("provisionAppRole", () => {
   it("never emits the password as a literal in any SQL statement text", async () => {
     const { client, calls } = makeClient();
     await provisionAppRole(client, {
-      appUser: "monize_app",
+      appUser: "pryvanta_app",
       appPassword: "super-secret-value",
       logger: makeLogger(),
     });
@@ -270,7 +270,7 @@ describe("runtime role session defaults", () => {
   it("is not part of the grants-only pass db-migrate runs", async () => {
     const { client, calls } = makeClient();
 
-    await applyAppRoleGrants(client, { appUser: "monize_app" });
+    await applyAppRoleGrants(client, { appUser: "pryvanta_app" });
 
     expect(calls.map((c) => c.text)).not.toContain(APP_ROLE_SETTINGS_SQL);
   });
@@ -321,17 +321,17 @@ describe("applyAppRoleGrants", () => {
   it("sets the role-name GUC parameterized, then applies the grants", async () => {
     const { client, calls } = makeClient();
 
-    await applyAppRoleGrants(client, { appUser: "monize_app" });
+    await applyAppRoleGrants(client, { appUser: "pryvanta_app" });
 
     expect(calls).toHaveLength(2);
     expect(calls[0]).toEqual({
       text: "SELECT set_config($1, $2, false)",
-      params: [APP_ROLE_NAME_GUC, "monize_app"],
+      params: [APP_ROLE_NAME_GUC, "pryvanta_app"],
     });
     expect(calls[1].text).toBe(APP_ROLE_GRANTS_SQL);
   });
 
-  it("defaults the role name to monize_app when appUser is unset", async () => {
+  it("defaults the role name to pryvanta_app when appUser is unset", async () => {
     const { client, calls } = makeClient();
 
     await applyAppRoleGrants(client, { appUser: undefined });
@@ -345,7 +345,7 @@ describe("applyAppRoleGrants", () => {
     // side effect of replaying migrations.
     const { client, calls } = makeClient();
 
-    await applyAppRoleGrants(client, { appUser: "monize_app" });
+    await applyAppRoleGrants(client, { appUser: "pryvanta_app" });
 
     for (const call of calls) {
       expect(call.text).not.toBe(APP_ROLE_UPSERT_SQL);

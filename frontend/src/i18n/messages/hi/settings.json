@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "{date} तक {amount}",
       "balanceNotReported": "बैंक द्वारा नहीं बताया गया",
       "balanceNotSynced": "अभी तक सिंक नहीं हुआ",
-      "monizeBalance": "Pryvanta शेष",
+      "pryvantaBalance": "Pryvanta शेष",
       "difference": "अंतर",
       "differenceHelp": "बैंक शेष वह है जो बैंक ने दिखाई गई तिथि पर बताया था। इसमें ऐसे लेन-देन शामिल हो सकते हैं जिन्हें बैंक ने अभी तक दर्ज नहीं किया है, या उस तिथि के बाद दर्ज किया है, इसलिए सिंक के बीच थोड़ा अंतर सामान्य है।",
-      "differenceHidden": "बैंक शेष {bankCurrency} में है और Pryvanta खाता {monizeCurrency} में है, इसलिए कोई अंतर नहीं दिखाया गया है।",
+      "differenceHidden": "बैंक शेष {bankCurrency} में है और Pryvanta खाता {pryvantaCurrency} में है, इसलिए कोई अंतर नहीं दिखाया गया है।",
       "deletedNote": "Pryvanta में आपके द्वारा हटाया गया लेन-देन बाद के सिंक में दोबारा आयात नहीं किया जाता, इसलिए हटाई गई पंक्ति हटी ही रहती है।",
       "createNew": "नया खाता बनाएं",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "बैंक इस खाते को कार्ड बताता है, लेकिन {account} का प्रकार {type} है, {creditCard} नहीं। कार्ड के लेन-देन गलत प्रकार के खाते में आयात हो जाएंगे।",
-      "monizeCard": "{account} का प्रकार {creditCard} है, लेकिन बैंक इस खाते को इस रूप में बताता है: {bankType}। जांच लें कि यह सही बैंक खाता है।",
+      "pryvantaCard": "{account} का प्रकार {creditCard} है, लेकिन बैंक इस खाते को इस रूप में बताता है: {bankType}। जांच लें कि यह सही बैंक खाता है।",
       "confirm": "समझ लिया, फिर भी इन खातों को जोड़ें"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "आयात हो रहा है...",
       "importFailed": "लेन-देन आयात नहीं हो सके",
       "planChanged": "इस पूर्वावलोकन के बाद बैंक का डेटा बदल गया, इसलिए कुछ भी आयात नहीं हुआ। पूर्वावलोकन फिर से पढ़ा गया है: उसे जांचें और दोबारा आयात करें।",
-      "monizeBalance": "अभी Pryvanta शेष",
+      "pryvantaBalance": "अभी Pryvanta शेष",
       "balanceAfter": "आयात के बाद Pryvanta शेष",
       "bankBalance": "बैंक शेष",
       "bankBalanceAsOf": "{date} तक {amount}",
       "bankBalanceNotReported": "बैंक द्वारा नहीं बताया गया",
       "difference": "आयात के बाद अंतर",
       "differenceHelp": "बैंक शेष में से आयात के बाद का Pryvanta शेष घटाया गया। शून्य का अर्थ है कि दोनों मेल खाते हैं। बैंक शेष में वे लेन-देन भी हो सकते हैं जो बैंक ने अभी दर्ज नहीं किए हैं, इसलिए थोड़ा अंतर सामान्य है।",
-      "differenceHidden": "बैंक शेष {bankCurrency} में है और Pryvanta खाता {monizeCurrency} में है, इसलिए कोई अंतर नहीं दिखाया गया।",
+      "differenceHidden": "बैंक शेष {bankCurrency} में है और Pryvanta खाता {pryvantaCurrency} में है, इसलिए कोई अंतर नहीं दिखाया गया।",
       "filterLabel": "लेन-देन दिखाएं",
       "filter": {
         "all": "सभी",

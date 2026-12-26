@@ -404,7 +404,7 @@ export interface SecurityBondValuation {
   refusal: BondLotsRefusal | null;
   benchmarkCoverage?: BondBenchmarkCoverage[];
   /**
-   * True when a series the security holds trades on a market: Monize writes no
+   * True when a series the security holds trades on a market: Pryvanta writes no
    * price for the security, so its price is the person's own. Absent means no
    * information; read it as `=== true`.
    */

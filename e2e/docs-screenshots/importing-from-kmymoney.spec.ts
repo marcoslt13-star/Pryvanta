@@ -27,7 +27,7 @@ const KMY_SAMPLE = join(KMY_FIXTURES, "sample-synthetic.kmy");
 
 /**
  * A payee named by the whole text of a SEPA direct debit, as a bank import
- * into KMyMoney leaves it: longer than the 255 characters Monize stores.
+ * into KMyMoney leaves it: longer than the 255 characters Pryvanta stores.
  */
 const SEPA_PAYEE =
   "SEPA-LASTSCHRIFT Stadtwerke Musterstadt GmbH EREF: 2024-0117-000042 " +
@@ -111,7 +111,7 @@ test.describe("the KMyMoney review step", () => {
   });
 });
 
-test.describe("a KMyMoney file with a name too long for Monize", () => {
+test.describe("a KMyMoney file with a name too long for Pryvanta", () => {
   test("import-kmy-name-fixes", async () => {
     await openImport(page);
     await page.locator('input[type="file"]').setInputFiles({

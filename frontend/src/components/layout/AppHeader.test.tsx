@@ -105,7 +105,7 @@ describe('AppHeader', () => {
     };
   });
 
-  it('renders the Monize logo and brand name', () => {
+  it('renders the Pryvanta logo and brand name', () => {
     render(<AppHeader />);
     expect(screen.getByText('Pryvanta')).toBeInTheDocument();
     expect(screen.getByAltText('Pryvanta')).toBeInTheDocument();

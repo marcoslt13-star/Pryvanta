@@ -34,7 +34,7 @@ export function hasBlankRename(
 }
 
 /**
- * The file's names that are longer than Monize can store (issue #2313): a
+ * The file's names that are longer than Pryvanta can store (issue #2313): a
  * KMyMoney payee created from a SEPA direct debit carries the whole remittance
  * text. Each starts as the server's shortened name, and the input stops at the
  * element's own bound, so the import never refuses one.

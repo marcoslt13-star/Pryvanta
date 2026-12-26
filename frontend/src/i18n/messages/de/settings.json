@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "{amount} am {date}",
       "balanceNotReported": "Von der Bank nicht gemeldet",
       "balanceNotSynced": "Noch nicht synchronisiert",
-      "monizeBalance": "Pryvanta-Saldo",
+      "pryvantaBalance": "Pryvanta-Saldo",
       "difference": "Differenz",
       "differenceHelp": "Der Banksaldo ist der Stand, den die Bank am angezeigten Datum gemeldet hat. Er kann Umsätze enthalten, die die Bank noch nicht gebucht hat oder erst nach diesem Datum gebucht hat, daher ist zwischen zwei Synchronisierungen eine kleine Differenz normal.",
-      "differenceHidden": "Der Banksaldo ist in {bankCurrency} und das Pryvanta-Konto in {monizeCurrency}, daher wird keine Differenz angezeigt.",
+      "differenceHidden": "Der Banksaldo ist in {bankCurrency} und das Pryvanta-Konto in {pryvantaCurrency}, daher wird keine Differenz angezeigt.",
       "deletedNote": "Eine Buchung, die du in Pryvanta löschst, wird von einer späteren Synchronisierung nicht erneut importiert, eine gelöschte Zeile bleibt also gelöscht.",
       "createNew": "Neues Konto erstellen",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "Die Bank meldet dieses Konto als Karte, aber der Typ von {account} ist {type}, nicht {creditCard}. Die Buchungen einer Karte würden in die falsche Kontoart importiert.",
-      "monizeCard": "Der Typ von {account} ist {creditCard}, aber die Bank meldet dieses Konto als: {bankType}. Prüfe, ob dies das richtige Bankkonto ist.",
+      "pryvantaCard": "Der Typ von {account} ist {creditCard}, aber die Bank meldet dieses Konto als: {bankType}. Prüfe, ob dies das richtige Bankkonto ist.",
       "confirm": "Ich verstehe, Konten trotzdem verknüpfen"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "Wird importiert...",
       "importFailed": "Die Buchungen konnten nicht importiert werden",
       "planChanged": "Die Daten der Bank haben sich seit dieser Vorschau geändert, daher wurde nichts importiert. Die Vorschau wurde neu gelesen: Prüfe sie und importiere erneut.",
-      "monizeBalance": "Pryvanta-Saldo jetzt",
+      "pryvantaBalance": "Pryvanta-Saldo jetzt",
       "balanceAfter": "Pryvanta-Saldo nach dem Import",
       "bankBalance": "Banksaldo",
       "bankBalanceAsOf": "{amount} am {date}",
       "bankBalanceNotReported": "Von der Bank nicht gemeldet",
       "difference": "Differenz nach dem Import",
       "differenceHelp": "Der Banksaldo minus der Pryvanta-Saldo nach dem Import. Null bedeutet, dass beide übereinstimmen. Der Banksaldo kann Buchungen enthalten, die die Bank noch nicht gebucht hat, daher ist eine kleine Differenz normal.",
-      "differenceHidden": "Der Banksaldo ist in {bankCurrency} und das Pryvanta-Konto in {monizeCurrency}, daher wird keine Differenz angezeigt.",
+      "differenceHidden": "Der Banksaldo ist in {bankCurrency} und das Pryvanta-Konto in {pryvantaCurrency}, daher wird keine Differenz angezeigt.",
       "filterLabel": "Buchungen anzeigen",
       "filter": {
         "all": "Alle",

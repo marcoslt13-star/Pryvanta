@@ -148,7 +148,7 @@ export type RemoveOldResult =
  * Deletes the old copy, on the person's request and never otherwise. It must
  * be a folder apart from the current one that carries a tombstone naming the
  * current one: proof that it is the copy this data was moved from. Only what
- * Monize created in it is removed; the folder itself goes only if that
+ * Pryvanta created in it is removed; the folder itself goes only if that
  * leaves it empty. The tombstone goes last, so a deletion that stops halfway
  * leaves a folder the shell still refuses to start on.
  */

@@ -86,7 +86,7 @@ describe("email receipt mailbox (integration)", () => {
       encryption,
       new EmailReceiptOAuthConfig(
         new ConfigService({
-          PUBLIC_APP_URL: "https://monize.example.com",
+          PUBLIC_APP_URL: "https://pryvanta.example.com",
           EMAIL_RECEIPTS_GOOGLE_CLIENT_ID: "google-client",
           EMAIL_RECEIPTS_GOOGLE_CLIENT_SECRET: "google-secret",
         }),

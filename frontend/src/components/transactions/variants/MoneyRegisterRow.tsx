@@ -71,7 +71,7 @@ export interface MoneyRegisterRowProps {
 
 /**
  * One row of the Money register, laid out as Microsoft Money's was: Num,
- * Date, Payee, C, Payment, Deposit, Balance, then Monize's row actions, led
+ * Date, Payee, C, Payment, Deposit, Balance, then Pryvanta's row actions, led
  * by Account on a register of more than one account. "Top Line Only" keeps
  * every row to that one line; "All Details" writes the category under the
  * payee and the memo under that, inside the payee cell, so the columns stay

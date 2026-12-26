@@ -59,8 +59,10 @@ describe("generateSecret", () => {
 
 describe("insecureSecretsAllowed", () => {
   it("is true only for exactly 1", () => {
-    expect(insecureSecretsAllowed({ MONIZE_INSECURE_SECRETS: "1" })).toBe(true);
-    expect(insecureSecretsAllowed({ MONIZE_INSECURE_SECRETS: "true" })).toBe(
+    expect(insecureSecretsAllowed({ PRYVANTA_INSECURE_SECRETS: "1" })).toBe(
+      true,
+    );
+    expect(insecureSecretsAllowed({ PRYVANTA_INSECURE_SECRETS: "true" })).toBe(
       false,
     );
     expect(insecureSecretsAllowed({})).toBe(false);
@@ -82,10 +84,10 @@ describe("wrapSecret / unwrapSecret", () => {
     expect(unwrapSecret(stored, "jwtSecret", SECURE)).toBe(secret);
   });
 
-  it("refuses to store plaintext without MONIZE_INSECURE_SECRETS", () => {
+  it("refuses to store plaintext without PRYVANTA_INSECURE_SECRETS", () => {
     const error = caught(() => wrapSecret(secret, "jwtSecret", NO_OS_STRICT));
     expect(error.code).toBe("insecure-not-allowed");
-    expect(error.message).toContain("MONIZE_INSECURE_SECRETS=1");
+    expect(error.message).toContain("PRYVANTA_INSECURE_SECRETS=1");
   });
 
   it("stores and reads plaintext when insecure secrets are allowed", () => {
@@ -94,7 +96,7 @@ describe("wrapSecret / unwrapSecret", () => {
     expect(unwrapSecret(stored, "jwtSecret", NO_OS_INSECURE)).toBe(secret);
   });
 
-  it("refuses to read a plain secret without MONIZE_INSECURE_SECRETS", () => {
+  it("refuses to read a plain secret without PRYVANTA_INSECURE_SECRETS", () => {
     const stored = wrapSecret(secret, "jwtSecret", NO_OS_INSECURE);
     expect(caught(() => unwrapSecret(stored, "jwtSecret", SECURE)).code).toBe(
       "insecure-not-allowed",

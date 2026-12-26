@@ -50,7 +50,7 @@ describe("McpFinancialSummaryResource", () => {
   it("should register the resource", () => {
     expect(server.registerResource).toHaveBeenCalledWith(
       "financial-summary",
-      "monize://financial-summary",
+      "pryvanta://financial-summary",
       expect.any(Object),
       expect.any(Function),
     );
@@ -58,13 +58,13 @@ describe("McpFinancialSummaryResource", () => {
 
   it("should return error when no user context", async () => {
     ctx.setUser(undefined);
-    const result = await handler("monize://financial-summary", ctx);
+    const result = await handler("pryvanta://financial-summary", ctx);
     expect(result.contents[0].text).toContain("Error");
   });
 
   it("should return error when scope check fails", async () => {
     ctx.setUser({ userId: "u1", scopes: "write" });
-    const result = await handler("monize://financial-summary", ctx);
+    const result = await handler("pryvanta://financial-summary", ctx);
     expect(result.contents[0].text).toContain("Insufficient scope");
   });
 
@@ -79,7 +79,7 @@ describe("McpFinancialSummaryResource", () => {
 
       const result = await requestContextStorage.run(
         { userId: "u1", timezone: "Pacific/Kiritimati" },
-        () => handler("monize://financial-summary", ctx),
+        () => handler("pryvanta://financial-summary", ctx),
       );
 
       expect(JSON.parse(result.contents[0].text).currentMonth.period).toEqual({
@@ -113,7 +113,7 @@ describe("McpFinancialSummaryResource", () => {
       missingRatePairs: [],
     });
 
-    const result = await handler("monize://financial-summary", ctx);
+    const result = await handler("pryvanta://financial-summary", ctx);
     const parsed = JSON.parse(result.contents[0].text);
     expect(parsed.netWorth.netWorth).toBe(8000);
     expect(parsed.currentMonth.totalsCurrency).toBe("PLN");
@@ -141,7 +141,7 @@ describe("McpFinancialSummaryResource", () => {
       missingRatePairs: ["USD->PLN"],
     });
 
-    const result = await handler("monize://financial-summary", ctx);
+    const result = await handler("pryvanta://financial-summary", ctx);
     const month = JSON.parse(result.contents[0].text).currentMonth;
 
     expect(month.totalExpenses).toBeNull();
@@ -176,7 +176,7 @@ describe("McpFinancialSummaryResource", () => {
       totalExpenses: 0,
     });
 
-    const result = await handler("monize://financial-summary", ctx);
+    const result = await handler("pryvanta://financial-summary", ctx);
     const nw = JSON.parse(result.contents[0].text).netWorth;
 
     expect(nw.netWorth).toBeNull();
@@ -199,7 +199,7 @@ describe("McpFinancialSummaryResource", () => {
       totalExpenses: 0,
     });
 
-    await handler("monize://financial-summary", ctx);
+    await handler("pryvanta://financial-summary", ctx);
 
     // 10th positional arg is excludeInvestmentLinked.
     const args = analyticsService.getSummary.mock.calls[0];

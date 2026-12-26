@@ -216,7 +216,7 @@ export function MailboxForm({ mailbox, onSaved }: MailboxFormProps) {
           id="email-receipts-password"
           label={t('passwordLabel')}
           type="password"
-          // Not a credential of this site: an autofilled Monize password here
+          // Not a credential of this site: an autofilled Pryvanta password here
           // would be stored as the mailbox's password and every poll would fail.
           autoComplete="off"
           value={password}

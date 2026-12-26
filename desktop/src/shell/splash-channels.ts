@@ -5,7 +5,7 @@
  * holds the copies equal.
  */
 export const SPLASH_CHANNELS = {
-  view: "monize-splash:view",
-  retry: "monize-splash:retry",
-  quit: "monize-splash:quit",
+  view: "pryvanta-splash:view",
+  retry: "pryvanta-splash:retry",
+  quit: "pryvanta-splash:quit",
 } as const;

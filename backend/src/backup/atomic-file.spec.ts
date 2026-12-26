@@ -20,7 +20,7 @@ describe("atomic backup file writes", () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), "monize-atomic-spec-"));
+    dir = mkdtempSync(join(tmpdir(), "pryvanta-atomic-spec-"));
   });
 
   afterEach(() => {
@@ -335,7 +335,7 @@ describe("atomic backup file writes", () => {
    * something a second process cannot reproduce.
    */
   it("gives every write a temp name no other process can be holding", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "monize-atomic-uuid-"));
+    const dir = mkdtempSync(join(tmpdir(), "pryvanta-atomic-uuid-"));
     const seen = new Set<string>();
     const originalRename = fs.rename;
     const spy = jest

@@ -113,7 +113,7 @@ export interface ReportSummary {
   /** `null` with `total`: a mean over the rows that converted is not the mean. */
   average: number | null;
   /**
-   * How many provisional transfer amounts (`amountIsProvisional`: Monize's
+   * How many provisional transfer amounts (`amountIsProvisional`: Pryvanta's
    * estimate until the other account's file is imported or the amount is
    * confirmed) are inside `total` / `knownTotal`. The figures include them;
    * nothing is withheld for it. A row left out for want of a rate is not

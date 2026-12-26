@@ -19,7 +19,7 @@ describe("buildRfc822FromMsg", () => {
   it("ends the header block with an empty line before the first boundary", () => {
     const source = build({ body: "text", bodyHtml: "<p>html</p>" });
     expect(source).toMatch(
-      /boundary="(monize-[0-9a-f]+)"\r\n\r\n--monize-[0-9a-f]+\r\n/,
+      /boundary="(pryvanta-[0-9a-f]+)"\r\n\r\n--pryvanta-[0-9a-f]+\r\n/,
     );
   });
 

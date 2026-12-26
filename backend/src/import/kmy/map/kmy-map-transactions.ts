@@ -178,7 +178,7 @@ function transferPair(
     context.mapping.keyById.get(first.account) ===
     context.mapping.keyById.get(second.account)
   ) {
-    // m1: two splits on one Monize account. A transfer from an account to
+    // m1: two splits on one Pryvanta account. A transfer from an account to
     // itself is not one, so each split is its own row, as KMyMoney's ledger
     // lists them, and the user is told.
     collector.warn("sameAccountTransferUnlinked", transaction);

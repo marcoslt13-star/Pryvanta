@@ -55,7 +55,7 @@ jest.mock("otplib", () => ({
   generateURI: jest
     .fn()
     .mockReturnValue(
-      "otpauth://totp/Monize:test@example.com?secret=TESTSECRET&issuer=Monize",
+      "otpauth://totp/Pryvanta:test@example.com?secret=TESTSECRET&issuer=Pryvanta",
     ),
 }));
 

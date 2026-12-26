@@ -83,7 +83,7 @@ import { McpServerService } from "./mcp-server.service";
 // instrument and `created` back) and the administrator's
 // `enter_bond_series_manually` (1,685 bytes: the per-series values of a template).
 // Total 62,040 -> 63,050 (63,046 measured, a 4-byte margin); no existing cap moved.
-// Approved by the owner on 2026-10-11 (WMP/monize#24).
+// Approved by the owner on 2026-10-11 (WMP/pryvanta#24).
 //
 // Raised, as a reviewed decision (owner-approved): `email_receipt_parsers`
 // gained the read-only `get` operation (the saved parsers, or one in full with
@@ -233,7 +233,7 @@ const TOOL_BYTE_BUDGET: Record<string, number> = {
 //
 // Raised by the measured bytes, as for #2662 (issue #2975, the owner asked for
 // a 1:1 match of Microsoft Money's investment activities): the action enum
-// both investment tools carry gained the ten actions Monize lacked (short sale
+// both investment tools carry gained the ten actions Pryvanta lacked (short sale
 // and cover, the medium-term gain and its reinvestment, other income and
 // expense, four stock option events), and no sentence of prose was added to
 // either tool. list_investment_transactions 2,720 -> 2,884 bytes measured, cap
@@ -387,7 +387,7 @@ async function listRealTools(): Promise<{
   bytesByTool: Map<string, number>;
 }> {
   const server = new McpServer(
-    { name: "monize-budget", version: "0.0.0" },
+    { name: "pryvanta-budget", version: "0.0.0" },
     { capabilities: { tools: {} } },
   );
   for (const { name, config } of collectToolConfigs()) {

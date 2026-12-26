@@ -10,7 +10,7 @@ import { toNumber } from "../model/kmy-rational";
  */
 
 export interface WarningRowContext {
-  /** Raw account id -> Monize account key, for the account name lookup. */
+  /** Raw account id -> Pryvanta account key, for the account name lookup. */
   readonly keyById: ReadonlyMap<string, string>;
   /** Payee id -> handle. */
   readonly payeeHandleById: ReadonlyMap<string, number>;

@@ -13,7 +13,7 @@ import { KmySyncFile } from "./kmy-sync-file.entity";
 /**
  * One KMyMoney transaction of a sync file (sync spec 4.3):
  * `uq_kmy_sync_transactions_key` is what writes it at most once per file
- * (INV-IMPORT-005). The source hash and the Monize fingerprint are what a
+ * (INV-IMPORT-005). The source hash and the Pryvanta fingerprint are what a
  * later upload compares (spec 4.4, 4.5, 5.2).
  */
 @Entity("kmy_sync_transactions")

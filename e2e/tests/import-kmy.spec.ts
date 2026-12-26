@@ -12,7 +12,7 @@ import { test, expect } from "../fixtures";
  * schedule and prices, so the whole wizard has something to show. The mapping
  * is covered row by row by the backend specs; this proves the wizard reaches
  * each step with the file understood, ends on a verification report with no
- * differences, and refuses the containers KMyMoney can save but Monize cannot
+ * differences, and refuses the containers KMyMoney can save but Pryvanta cannot
  * read with a KMyMoney message, not Money's and not a password prompt.
  */
 
@@ -52,7 +52,7 @@ test.describe("KMyMoney (.kmy) import", () => {
     // No KMyMoney code asks for a password, so no dialog opens.
     await expect(page.getByRole("dialog")).toHaveCount(0);
 
-    // An investment account becomes Monize's linked cash + brokerage pair.
+    // An investment account becomes Pryvanta's linked cash + brokerage pair.
     await expect(page.getByText("Brokerage Account - Cash")).toBeVisible();
     await expect(page.getByText("Brokerage Account - Brokerage")).toBeVisible();
     // The sample's "City Power" payee has a match key and a default category,

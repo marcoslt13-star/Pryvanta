@@ -161,7 +161,7 @@ export interface NetWorthTotals {
   unpricedSecurityIds: string[];
   unpricedSymbols: string[];
   /**
-   * How many provisional transfer amounts (Monize's estimates, awaiting the
+   * How many provisional transfer amounts (Pryvanta's estimates, awaiting the
    * other account's own import) are inside `netWorth`, `totalAssets` and
    * `totalLiabilities`: the sum over their accounts, as of the latest month's
    * end or today. None of the figures changes or is withheld because of them

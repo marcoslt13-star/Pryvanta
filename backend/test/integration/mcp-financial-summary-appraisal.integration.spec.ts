@@ -28,7 +28,7 @@ describe("MCP financial summary and recent transactions with a physical asset re
   let app: TestingModule;
   let db: DataSource;
   const registerResource = jest.fn();
-  const uri = "monize://financial-summary";
+  const uri = "pryvanta://financial-summary";
 
   beforeAll(async () => {
     app = await createIntegrationModule([TransactionsModule]);
@@ -155,7 +155,7 @@ describe("MCP financial summary and recent transactions with a physical asset re
 
       // The 30-day resource leaves the appraisal out of its totals but still
       // lists it among the recent rows.
-      const recentUri = "monize://recent-transactions";
+      const recentUri = "pryvanta://recent-transactions";
       const [, , , recentHandler] = registerResource.mock.calls.find(
         ([name, address]) =>
           name === "recent-transactions" && address === recentUri,

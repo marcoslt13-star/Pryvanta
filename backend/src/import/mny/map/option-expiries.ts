@@ -10,7 +10,7 @@ import { MnyWarning, MnyWarningRow } from "../model/mny-warnings";
 import { orderForReplay } from "./replay-order";
 
 /**
- * Money Plus's traded option expiry (`act` 41 / 42), held to what Monize's
+ * Money Plus's traded option expiry (`act` 41 / 42), held to what Pryvanta's
  * own `EXPIRATION` stores (`docs/specs/stock-options.md` 7.1,
  * `resolveExpirationWrite`): the quantity is the whole position it closes,
  * and it takes no commission.
@@ -18,7 +18,7 @@ import { orderForReplay } from "./replay-order";
  * Money writes its own quantity and a commission on the row. A quantity
  * larger than the position flips its sign in `applyActionToQuantity`, while
  * `expirePosition` clamps at zero, so the share count and the basis would
- * disagree; a commission is a charge no expiry written in Monize can hold.
+ * disagree; a commission is a charge no expiry written in Pryvanta can hold.
  * So the quantity becomes the absolute position in that account and security
  * just before the row, in the order the written rows replay (date, journal
  * id, a transfer's out leg ahead of its in leg; VOID rows move nothing), and

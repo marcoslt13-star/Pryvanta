@@ -276,7 +276,7 @@ There is no destructive preset for a read tool. The eight `manage_*` tools (`man
 
 ## Scopes
 
-`requireScope(ctx.scopes, ...)` gates each handler. Scopes in use: `read` (queries, including report/anomaly tools) and `write` (mutations). Resources gate with `hasScope(ctx.scopes, "read")`. There is no separate `reports` scope: the OAuth layer only issues `monize:read`/`monize:write`, so reports are folded into `read`.
+`requireScope(ctx.scopes, ...)` gates each handler. Scopes in use: `read` (queries, including report/anomaly tools) and `write` (mutations). Resources gate with `hasScope(ctx.scopes, "read")`. There is no separate `reports` scope: the OAuth layer only issues `pryvanta:read`/`pryvanta:write`, so reports are folded into `read`.
 
 ## Resources & prompts
 

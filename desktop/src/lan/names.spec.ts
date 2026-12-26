@@ -8,18 +8,18 @@ import {
 } from "./names";
 
 describe("isMdnsLabel", () => {
-  it.each(["monize", "monize-2", "a", "desktop-8f3k2qx", "x".repeat(63)])(
+  it.each(["pryvanta", "pryvanta-2", "a", "desktop-8f3k2qx", "x".repeat(63)])(
     "accepts %s",
     (label) => expect(isMdnsLabel(label)).toBe(true),
   );
 
   it.each([
     "",
-    "Monize",
-    "-monize",
-    "monize-",
+    "Pryvanta",
+    "-pryvanta",
+    "pryvanta-",
     "mon_ize",
-    "monize.local",
+    "pryvanta.local",
     "x".repeat(64),
     null,
     7,
@@ -27,20 +27,20 @@ describe("isMdnsLabel", () => {
 });
 
 describe("mdnsCandidates", () => {
-  it("starts from monize and counts up from 2", () => {
+  it("starts from pryvanta and counts up from 2", () => {
     const list = mdnsCandidates(null);
-    expect(list.slice(0, 3)).toEqual(["monize", "monize-2", "monize-3"]);
+    expect(list.slice(0, 3)).toEqual(["pryvanta", "pryvanta-2", "pryvanta-3"]);
     expect(list).toHaveLength(MAX_MDNS_SUFFIX);
   });
 
   it("tries the persisted label first and does not repeat it", () => {
-    const list = mdnsCandidates("monize-3");
+    const list = mdnsCandidates("pryvanta-3");
     expect(list.slice(0, 3)).toEqual([
-      "monize-3",
+      "pryvanta-3",
       DEFAULT_MDNS_LABEL,
-      "monize-2",
+      "pryvanta-2",
     ]);
-    expect(list.filter((label) => label === "monize-3")).toHaveLength(1);
+    expect(list.filter((label) => label === "pryvanta-3")).toHaveLength(1);
   });
 
   it("ignores a persisted value that is not a label", () => {
@@ -63,6 +63,6 @@ describe("computerLabel", () => {
   });
 
   it("builds the .local name", () => {
-    expect(localName("monize-2")).toBe("monize-2.local");
+    expect(localName("pryvanta-2")).toBe("pryvanta-2.local");
   });
 });

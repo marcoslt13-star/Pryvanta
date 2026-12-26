@@ -33,7 +33,7 @@ function setup(configure: (process: FakeProcess) => void = () => undefined) {
   const clock = manualClock();
   const logger = memoryLogger();
   const child = startChild(SPEC, {
-    execPath: "/opt/monize/Monize",
+    execPath: "/opt/pryvanta/Pryvanta",
     ...FAKE_PARENT_WATCH_DEPS,
     logger,
     spawn: spawner.spawn,
@@ -58,7 +58,7 @@ describe("startChild with a fake spawner", () => {
   it("spawns the executable with the argv, the directory and the composed environment as the whole environment", () => {
     const { process: spawned, child } = setup();
 
-    expect(spawned.command).toBe("/opt/monize/Monize");
+    expect(spawned.command).toBe("/opt/pryvanta/Pryvanta");
     // The parent-watch preload comes first, before the layer's own arguments.
     expect(spawned.args).toEqual([
       "--require",
@@ -81,7 +81,7 @@ describe("startChild with a fake spawner", () => {
     const spawner = fakeSpawner();
     const logger = memoryLogger();
     const child = startChild(SPEC, {
-      execPath: "/opt/monize/Monize",
+      execPath: "/opt/pryvanta/Pryvanta",
       parentWatch: "/res/shell/parent-watch.cjs",
       fileExists: () => false,
       logger,
@@ -182,7 +182,7 @@ describe("startChild with a fake spawner", () => {
   it("settles `exited` with the error when the spawner throws", async () => {
     const clock = manualClock();
     const child = startChild(SPEC, {
-      execPath: "/opt/monize/Monize",
+      execPath: "/opt/pryvanta/Pryvanta",
       ...FAKE_PARENT_WATCH_DEPS,
       logger: memoryLogger(),
       clock,
@@ -301,7 +301,7 @@ describe("startChild with a fake spawner", () => {
 });
 
 describe("startChild with a real process", () => {
-  const PARENT_ONLY = "MONIZE_CHILD_SPEC_PARENT_ONLY";
+  const PARENT_ONLY = "PRYVANTA_CHILD_SPEC_PARENT_ONLY";
   const real = (
     args: readonly string[],
     execPath = process.execPath,
@@ -313,7 +313,7 @@ describe("startChild with a real process", () => {
         source: "frontend",
         args,
         cwd: __dirname,
-        env: { MONIZE_CHILD_SPEC: "given" },
+        env: { PRYVANTA_CHILD_SPEC: "given" },
       },
       { execPath, parentWatch, logger },
     );
@@ -327,7 +327,7 @@ describe("startChild with a real process", () => {
   it("runs with only the environment it was given, and logs both streams before `exited` settles", async () => {
     process.env[PARENT_ONLY] = "leaked";
     const script =
-      `console.log(process.env.MONIZE_CHILD_SPEC + " " + process.env.${PARENT_ONLY});` +
+      `console.log(process.env.PRYVANTA_CHILD_SPEC + " " + process.env.${PARENT_ONLY});` +
       'console.error("to stderr"); process.exitCode = 3;';
 
     const { child, logger } = real(["-e", script]);
@@ -356,7 +356,7 @@ describe("startChild with a real process", () => {
   });
 
   it("loads the parent-watch preload by absolute path, even one with spaces in it", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "monize child spec "));
+    const dir = mkdtempSync(join(tmpdir(), "pryvanta child spec "));
     try {
       const preload = join(dir, "Program Files", "shell", "parent-watch.cjs");
       mkdirSync(join(dir, "Program Files", "shell"), { recursive: true });

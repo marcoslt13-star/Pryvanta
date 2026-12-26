@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 import readme from "./playwright.readme.config";
 
 // Documentation capture: the screenshots in website/docs/images/, taken from a
-// running Monize instance that holds the built-in demo data, once per theme.
+// running Pryvanta instance that holds the built-in demo data, once per theme.
 // The `dark` project writes `<name>.png` and the `light` project
 // `<name>.light.png`; the docs show the one matching the reader's theme. It
 // reuses the README capture's seed (readme/01-seed.spec.ts, the `seed` project

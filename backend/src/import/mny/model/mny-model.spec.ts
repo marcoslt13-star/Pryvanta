@@ -525,7 +525,7 @@ describe("isIncomeCategoryType", () => {
 
 /**
  * Every cadence Microsoft Money's bill frequency picker offers, with the
- * `(BILL.frq, BILL.cFrqInst)` pair it stores and the Monize frequency it is.
+ * `(BILL.frq, BILL.cFrqInst)` pair it stores and the Pryvanta frequency it is.
  *
  * This is evidence, not a reference table. Each row was read out of a Money
  * Plus Sunset file in which one bill per cadence was created with the picker's
@@ -572,12 +572,12 @@ describe("mapFrequency", () => {
     },
   );
 
-  it("covers every Monize frequency exactly once", () => {
+  it("covers every Pryvanta frequency exactly once", () => {
     // The two lists are the same length on purpose: EVERY4MONTHS and
     // EVERY2YEARS were added for the last two picker entries that had no type.
     // A frequency added here without a Money cadence, or a cadence that starts
     // sharing a type with another, shows up as a duplicate or a gap.
-    // CUSTOM is the one Monize frequency Money has no cadence for: a rule of
+    // CUSTOM is the one Pryvanta frequency Money has no cadence for: a rule of
     // chosen days has no fixed cycle (`FREQUENCY_CYCLE_DAYS.CUSTOM` is 0), so
     // no `(frq, cFrqInst)` pair can name it.
     expect(MONEY_CADENCES.map((row) => row[3]).sort()).toEqual(

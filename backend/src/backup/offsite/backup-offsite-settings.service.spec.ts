@@ -478,7 +478,7 @@ describe("BackupOffsiteSettingsService", () => {
           s3Mode: "own",
           s3Bucket: "my-bucket",
           s3Region: "us-west-2",
-          s3Prefix: "monize",
+          s3Prefix: "pryvanta",
           s3Endpoint: "http://minio:9000",
           s3ForcePathStyle: true,
           s3AccessKeyId: cipherOf(ACCESS_KEY_PLAINTEXT),
@@ -490,7 +490,7 @@ describe("BackupOffsiteSettingsService", () => {
         target: {
           bucket: "my-bucket",
           region: "us-west-2",
-          prefix: "monize/",
+          prefix: "pryvanta/",
           endpoint: "http://minio:9000",
           forcePathStyle: true,
           credentials: {

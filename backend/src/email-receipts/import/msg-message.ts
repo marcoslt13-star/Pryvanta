@@ -176,7 +176,7 @@ export function buildRfc822FromMsg(data: FieldsData): Buffer {
 
   let body: string;
   if (html !== null && text) {
-    const boundary = `monize-${createHash("sha256")
+    const boundary = `pryvanta-${createHash("sha256")
       .update(text)
       .update(html)
       .digest("hex")

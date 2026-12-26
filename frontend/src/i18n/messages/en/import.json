@@ -760,9 +760,9 @@
     "deletedExplainer": "These transactions are no longer in the KMyMoney file. Pryvanta keeps them; delete them by hand if they should go.",
     "listTruncated": "Showing the first {shown} of {total}.",
     "reason": {
-      "deletedInMonize": "Deleted in Pryvanta",
-      "changedInMonize": "Edited in Pryvanta",
-      "reconciledInMonize": "Reconciled in Pryvanta",
+      "deletedInPryvanta": "Deleted in Pryvanta",
+      "changedInPryvanta": "Edited in Pryvanta",
+      "reconciledInPryvanta": "Reconciled in Pryvanta",
       "investmentChanged": "Investment transaction",
       "shapeChanged": "Split or account changed",
       "deletedInKmy": "Deleted in KMyMoney"
@@ -771,15 +771,15 @@
       "date": "Date",
       "account": "Account",
       "payee": "Payee",
-      "monize": "In Pryvanta",
+      "pryvanta": "In Pryvanta",
       "kmy": "In KMyMoney",
       "reason": "Why"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Opening balances that differ",
-    "openingBalance": "{account}: {kmyAmount} in KMyMoney, {monizeAmount} in Pryvanta. Pryvanta keeps its own.",
+    "openingBalance": "{account}: {kmyAmount} in KMyMoney, {pryvantaAmount} in Pryvanta. Pryvanta keeps its own.",
     "schedulesHeading": "Scheduled transactions behind KMyMoney",
-    "scheduleBehind": "{name}: next due {kmyDate} in KMyMoney, {monizeDate} in Pryvanta. Do not post an occurrence KMyMoney already entered.",
+    "scheduleBehind": "{name}: next due {kmyDate} in KMyMoney, {pryvantaDate} in Pryvanta. Do not post an occurrence KMyMoney already entered.",
     "mappedAccount": "Synced with KMyMoney: always imported, in this account's currency.",
     "resultHeading": "What the sync did",
     "verificationNote": "A transaction kept as it is in Pryvanta, or kept after KMyMoney deleted it, is a legitimate difference in the balance check below."

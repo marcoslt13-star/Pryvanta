@@ -153,7 +153,7 @@ const COMMON: SyncRoute[] = [
 ];
 
 describe("summarizeKmySync (spec 7)", () => {
-  it("shows each conflict with the KMyMoney row on the Monize row's account", async () => {
+  it("shows each conflict with the KMyMoney row on the Pryvanta row's account", async () => {
     const fake = fakeSyncManager([
       ...COMMON,
       {
@@ -189,7 +189,7 @@ describe("summarizeKmySync (spec 7)", () => {
         key: "k-1",
         stored: stored("k-1"),
         clearDeleted: false,
-        reason: "changedInMonize",
+        reason: "changedInPryvanta",
       },
     ];
     const result = await summarizeKmySync(
@@ -216,7 +216,7 @@ describe("summarizeKmySync (spec 7)", () => {
     // t-a is the lowest id: its account is Savings, so KMyMoney's is m-2.
     expect(result.conflicts).toEqual([
       {
-        reason: "changedInMonize",
+        reason: "changedInPryvanta",
         date: "2026-11-05",
         accountName: "Savings",
         amount: 73,
@@ -232,7 +232,7 @@ describe("summarizeKmySync (spec 7)", () => {
       {
         accountName: "Savings",
         kmyAmount: 50,
-        monizeAmount: 40,
+        pryvantaAmount: 40,
         currencyCode: "CAD",
       },
     ]);
@@ -240,12 +240,12 @@ describe("summarizeKmySync (spec 7)", () => {
       {
         name: "Rent",
         kmyNextDueDate: "2026-12-01",
-        monizeNextDueDate: "2026-11-01",
+        pryvantaNextDueDate: "2026-11-01",
       },
     ]);
   });
 
-  it("leaves an unknown Monize figure null: every row gone, or an investment row without a total", async () => {
+  it("leaves an unknown Pryvanta figure null: every row gone, or an investment row without a total", async () => {
     const fake = fakeSyncManager([
       ...COMMON,
       {
@@ -287,7 +287,7 @@ describe("summarizeKmySync (spec 7)", () => {
           key: "k-1",
           stored: stored("k-1"),
           clearDeleted: false,
-          reason: "deletedInMonize",
+          reason: "deletedInPryvanta",
         },
         {
           kind: "conflict",
@@ -302,7 +302,7 @@ describe("summarizeKmySync (spec 7)", () => {
     expect(
       result.conflicts.map((row) => [row.reason, row.amount, row.date]),
     ).toEqual([
-      ["deletedInMonize", null, ""],
+      ["deletedInPryvanta", null, ""],
       ["investmentChanged", null, "2026-11-02"],
     ]);
     expect(result.conflicts[1].currencyCode).toBe("CAD");

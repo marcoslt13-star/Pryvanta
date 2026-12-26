@@ -18,13 +18,13 @@ import { randomBytes } from "crypto";
  * Storage: wrapped with Electron `safeStorage` (DPAPI on Windows), injected as
  * `SafeStorageLike` so this module runs under plain Node. Without OS
  * encryption, and whenever a stored secret is `plain`, it proceeds only when
- * `MONIZE_INSECURE_SECRETS=1` (development and the CI smoke run).
+ * `PRYVANTA_INSECURE_SECRETS=1` (development and the CI smoke run).
  *
  * No message raised here contains a secret value or any part of it.
  */
 
 export const SECRET_BYTES = 48;
-export const INSECURE_SECRETS_ENV = "MONIZE_INSECURE_SECRETS";
+export const INSECURE_SECRETS_ENV = "PRYVANTA_INSECURE_SECRETS";
 
 /** Shortest value accepted back from storage: the backend's own floor. */
 export const MIN_SECRET_LENGTH = 32;
@@ -38,7 +38,7 @@ export interface SafeStorageLike {
 
 export interface SecretPolicy {
   readonly safeStorage: SafeStorageLike;
-  /** True only when `MONIZE_INSECURE_SECRETS=1`. */
+  /** True only when `PRYVANTA_INSECURE_SECRETS=1`. */
   readonly allowInsecure: boolean;
 }
 

@@ -4,7 +4,7 @@ import { ledgerMovementPredicate } from "../common/ledger-balance.sql";
 import { DEFAULT_CUTOFF_LOOKBACK_DAYS } from "./bank-sync.constants";
 
 /**
- * What linking a bank account to a Monize account would default its cut-off to
+ * What linking a bank account to a Pryvanta account would default its cut-off to
  * (spec section 7), and the fact the default follows.
  */
 export interface LinkDefaults {
@@ -16,7 +16,7 @@ export interface LinkDefaults {
 
 /**
  * The cut-off default, and the one definition of it: the day after the newest
- * non-VOID transaction in the Monize account (capped at today), or today minus
+ * non-VOID transaction in the Pryvanta account (capped at today), or today minus
  * `DEFAULT_CUTOFF_LOOKBACK_DAYS` for an empty one. `BankSyncService.linkAccount`
  * writes it and the link dialog's preview shows it, both through this function,
  * so the date the user is shown is the date the link gets.

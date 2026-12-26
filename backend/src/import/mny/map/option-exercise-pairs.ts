@@ -18,7 +18,7 @@ import { MnyWarning, MnyWarningRow } from "../model/mny-warnings";
 import { orderForReplay } from "./replay-order";
 
 /**
- * Money's exercise of a traded option, rebuilt as Monize's EXERCISE or
+ * Money's exercise of a traded option, rebuilt as Pryvanta's EXERCISE or
  * ASSIGNMENT (`docs/specs/stock-options.md` 7.2; the maintainer's decision of
  * 2026-12-20, issue #3166).
  *
@@ -40,7 +40,7 @@ import { orderForReplay } from "./replay-order";
  * (`replayPositionBasis`, as `optionExerciseRelief` reads it after the write,
  * where `syncExerciseBasisAdjustments` re-derives it). Each rebuilt pair is
  * named in one `optionExerciseRebuilt` warning whose detail is Money's figure
- * and Monize's. A pair that does not match stays the two rows Money wrote.
+ * and Pryvanta's. A pair that does not match stays the two rows Money wrote.
  */
 
 /** Money rounds both prices to the cent's tenth (3.507, 63.507 in the sample). */
@@ -294,7 +294,7 @@ export function rebuildOptionExercisePairs(
       row.id === close.id ? exercise : row.id === stock.id ? stockLeg : row,
     );
 
-    // Money's cost of the stock (or its proceeds), then Monize's: the
+    // Money's cost of the stock (or its proceeds), then Pryvanta's: the
     // strike's total plus what the option relieved. The detail is every
     // flagged row's own and is shown untranslated, so it is the two bare
     // figures; the summary samples (five at most) name the option and date.

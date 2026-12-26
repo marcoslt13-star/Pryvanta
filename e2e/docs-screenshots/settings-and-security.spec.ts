@@ -32,7 +32,7 @@ import {
 // 2FA the admin resets before each run so the run can enable it again.
 
 const SECURITY_USER = {
-  email: "alex.morgan@monize.example",
+  email: "alex.morgan@pryvanta.example",
   firstName: "Alex",
   lastName: "Morgan",
   password: E2E_DEFAULT_PASSWORD,

@@ -156,7 +156,7 @@ describe("PostgresEventBus across two instances (real PostgreSQL)", () => {
 });
 
 /** Identifies this spec's two listener sessions in `pg_stat_activity`. */
-const SPEC_APPLICATION_NAME = "monize-event-bus-spec";
+const SPEC_APPLICATION_NAME = "pryvanta-event-bus-spec";
 
 /**
  * Drop this spec's listener sessions server-side, the way a database restart or

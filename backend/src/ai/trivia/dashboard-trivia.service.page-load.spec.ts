@@ -131,7 +131,7 @@ describe("DashboardTriviaService", () => {
     });
   });
 
-  describe("the rest of Monize", () => {
+  describe("the rest of Pryvanta", () => {
     const records = {
       transactions: 1234,
       firstTransactionDate: "2019-04-02",

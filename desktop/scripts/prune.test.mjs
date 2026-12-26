@@ -13,7 +13,7 @@ import { formatSummary, stage } from "./lib/stage.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 function tmp() {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "monize-prune-test-"));
+  return fs.mkdtempSync(path.join(os.tmpdir(), "pryvanta-prune-test-"));
 }
 function write(root, rel, content = rel) {
   const file = path.join(root, rel);

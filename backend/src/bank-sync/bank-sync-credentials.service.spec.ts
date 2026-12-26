@@ -299,13 +299,13 @@ describe("BankSyncCredentialsService", () => {
         storedRow(encryption.encrypt(testRsaPem())),
       );
       provider.testCredentials.mockResolvedValue({
-        applicationName: "Monize",
+        applicationName: "Pryvanta",
         redirectUrls: ["https://x/callback"],
       });
       const service = await build();
       await expect(service.test(USER_ID)).resolves.toEqual({
         ok: true,
-        applicationName: "Monize",
+        applicationName: "Pryvanta",
         redirectUrls: ["https://x/callback"],
       });
     });

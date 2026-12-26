@@ -349,14 +349,14 @@ describe("BankSyncCronService", () => {
     expect(service["logger"].log).not.toHaveBeenCalled();
   });
 
-  describe("a sync missed while Monize was not running (issue #3207)", () => {
+  describe("a sync missed while Pryvanta was not running (issue #3207)", () => {
     beforeEach(() => {
       users = [USER_ID];
     });
     const synced = () =>
       bankSync.syncAccountEntry.mock.calls.map((call) => call[1]);
 
-    it("runs when Monize starts later the same day", async () => {
+    it("runs when Pryvanta starts later the same day", async () => {
       jest.setSystemTime(new Date("2026-09-30T13:40:00.000Z"));
       await service.handleDailySync();
       expect(jobClaims.claimOnce.mock.calls).toEqual([
@@ -634,7 +634,7 @@ describe("BankSyncCronService", () => {
         institutionName: "Test Bank",
         notifySuccess: "always",
         validUntil: new Date("2027-01-01T00:00:00.000Z"),
-        // Each with the Monize account it is linked to, which the import
+        // Each with the Pryvanta account it is linked to, which the import
         // notice opens the register on.
         synced: [
           {

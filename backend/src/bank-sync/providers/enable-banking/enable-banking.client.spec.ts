@@ -189,7 +189,7 @@ describe("EnableBankingProvider", () => {
       const result = await provider.startAuthorization(credentials, {
         institutionName: "Example Bank",
         country: "PL",
-        redirectUrl: "https://monize.example/settings/bank-sync/callback",
+        redirectUrl: "https://pryvanta.example/settings/bank-sync/callback",
         state: "state-123",
         validUntil: new Date("2026-06-01T12:00:00.000Z"),
         psuType: "personal",
@@ -204,7 +204,7 @@ describe("EnableBankingProvider", () => {
         access: { valid_until: "2026-06-01T12:00:00.000Z" },
         aspsp: { name: "Example Bank", country: "PL" },
         state: "state-123",
-        redirect_url: "https://monize.example/settings/bank-sync/callback",
+        redirect_url: "https://pryvanta.example/settings/bank-sync/callback",
         psu_type: "personal",
       });
     });
@@ -215,7 +215,7 @@ describe("EnableBankingProvider", () => {
         provider.startAuthorization(credentials, {
           institutionName: "Example Bank",
           country: "PL",
-          redirectUrl: "https://monize.example/cb",
+          redirectUrl: "https://pryvanta.example/cb",
           state: "s",
           validUntil: new Date(),
           psuType: "business",

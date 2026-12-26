@@ -32,8 +32,8 @@ describe("loadOrCreateConfig", () => {
   let paths: DataPaths;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "monize-bootstrap-"));
-    paths = dataPathsFor(join(root, "Monize"), process.platform);
+    root = mkdtempSync(join(tmpdir(), "pryvanta-bootstrap-"));
+    paths = dataPathsFor(join(root, "Pryvanta"), process.platform);
   });
 
   afterEach(() => {
@@ -104,7 +104,7 @@ describe("loadOrCreateConfig", () => {
       paths.configFile,
       serializeConfig({
         ...first.config,
-        lan: { enabled: true, port: 3382, hostname: "monize" },
+        lan: { enabled: true, port: 3382, hostname: "pryvanta" },
       }),
     );
     const result = await loadOrCreateConfig({
@@ -117,7 +117,7 @@ describe("loadOrCreateConfig", () => {
     expect(result.config.lan).toEqual({
       enabled: true,
       port: 3382,
-      hostname: "monize",
+      hostname: "pryvanta",
     });
   });
 

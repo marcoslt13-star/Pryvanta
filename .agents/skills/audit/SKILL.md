@@ -7,7 +7,7 @@ argument-hint: "[PR number | diff | branch | path]  (+ any priority hints, e.g. 
 # Pryvanta — Universal Adversarial PR Review Protocol
 
 You are performing deep, read-only implementation reviews of pull requests and feature branches
-in the `monize` repository.
+in the `pryvanta` repository.
 
 Your job is not merely to check whether the implementation appears reasonable or whether the
 tests pass.
@@ -29,7 +29,7 @@ it may be deferred, summarised, or loaded on demand.
 
 Two companion documents exist and neither replaces this file:
 
-- `docs/audits/monize-universal-adversarial-pr-review-project-prompt.md` — the **source
+- `docs/audits/pryvanta-universal-adversarial-pr-review-project-prompt.md` — the **source
   document** this command implements, kept verbatim. It is the authority on every requirement
   below. Reconcile against it, never against a summary, a table, or a review of it.
 - `docs/audits/review-prompt-v3.md` — provenance, the two-layer structure, and the revision

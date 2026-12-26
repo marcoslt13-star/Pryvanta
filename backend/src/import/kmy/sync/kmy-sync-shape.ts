@@ -13,7 +13,7 @@ import type {
 /**
  * Groups and shapes (docs/specs/kmymoney-sync.md 3, 5.3): which mapped rows one
  * KMyMoney transaction produced, and whether a changed transaction's new
- * mapping has the same shape as the Monize rows it wrote, so it can be
+ * mapping has the same shape as the Pryvanta rows it wrote, so it can be
  * updated in place. Pure.
  */
 
@@ -72,7 +72,7 @@ export interface KmySyncUpdatePlan {
   readonly rows: readonly KmySyncRowPair[];
 }
 
-/** The account a mapped row lands in, or a marker no Monize id can equal. */
+/** The account a mapped row lands in, or a marker no Pryvanta id can equal. */
 function accountOf(
   key: string | null,
   accountIdByKey: ReadonlyMap<string, string>,
@@ -111,7 +111,7 @@ function rowKey(
 }
 
 /**
- * Pairs a group's Monize rows with the new mapping (spec 5.3), or null when
+ * Pairs a group's Pryvanta rows with the new mapping (spec 5.3), or null when
  * the shape differs: a different number of rows, a row on another account, a
  * different `isTransfer`, a split added or removed, a split of another kind or
  * transferring to another account. Amounts, dates, payees, categories, memos,

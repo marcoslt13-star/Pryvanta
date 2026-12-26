@@ -1,5 +1,5 @@
 /**
- * Rasterizes the Monize glyph into the monochrome mask Chrome needs for a
+ * Rasterizes the Pryvanta glyph into the monochrome mask Chrome needs for a
  * notification badge.
  *
  * Chrome on Android draws `badge` as a MASK: it keeps the alpha channel, throws

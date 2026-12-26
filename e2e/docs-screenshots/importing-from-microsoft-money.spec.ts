@@ -127,7 +127,7 @@ test.describe("the Money review step", () => {
 
 /** The user the import runs as, so the demo data is never imported into. */
 const IMPORT_USER: DocsUser = {
-  email: "morgan.reyes@monize.example",
+  email: "morgan.reyes@pryvanta.example",
   firstName: "Morgan",
   lastName: "Reyes",
   password: E2E_DEFAULT_PASSWORD,

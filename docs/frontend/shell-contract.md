@@ -8,15 +8,15 @@ This is a contract, not a framework. The shells share no code; they share these 
 
 ## A shell announces itself with one flag
 
-`window.__MONIZE_SHELL__` is either absent or `{ kind: 'electron' | 'capacitor', version: string }`. Absent means an ordinary browser, installed PWA included.
+`window.__PRYVANTA_SHELL__` is either absent or `{ kind: 'electron' | 'capacitor', version: string }`. Absent means an ordinary browser, installed PWA included.
 
 The Electron preload sets it through `contextBridge.exposeInMainWorld` with `contextIsolation` on, so it exists before any page script runs and the page's own scripts cannot replace the preload's object. A shell that set it from a page-injected script after load would race the helper's first read.
 
-The flag is data and nothing else. The Electron preload exposes exactly two other keys, `window.__MONIZE_SHELL_NOTIFICATIONS__`, the notification bridge described in "Native notifications", and `window.__MONIZE_SHELL_MENU__`, described in "The shell menu"; no other key, and no other function, crosses into the page.
+The flag is data and nothing else. The Electron preload exposes exactly two other keys, `window.__PRYVANTA_SHELL_NOTIFICATIONS__`, the notification bridge described in "Native notifications", and `window.__PRYVANTA_SHELL_MENU__`, described in "The shell menu"; no other key, and no other function, crosses into the page.
 
 The page reads the flag in one helper, `detectShell()` in `frontend/src/lib/shell.ts`. It returns the flag when present and well-formed (a `kind` the capability table knows and a string `version`; anything else counts as absent); otherwise it duck-types `window.Capacitor` and answers `capacitor`, unless the object's `isNativePlatform()` answers false, which is Capacitor's web build running in a plain browser. The fallback is there because the Android plan already detects Capacitor that way and its bridge does not set the flag, so that plan needs no change. The helper never answers "browser" for a shell: a feature written as "not a browser" would treat the Electron window as a browser and offer push that cannot work there.
 
-The page owns the helper, and no component reads `window.__MONIZE_SHELL__`, `window.__MONIZE_SHELL_NOTIFICATIONS__`, `window.__MONIZE_SHELL_MENU__` or `window.Capacitor` directly, so a new shell kind or a renamed flag changes one file.
+The page owns the helper, and no component reads `window.__PRYVANTA_SHELL__`, `window.__PRYVANTA_SHELL_NOTIFICATIONS__`, `window.__PRYVANTA_SHELL_MENU__` or `window.Capacitor` directly, so a new shell kind or a renamed flag changes one file.
 
 ## The page asks for capabilities, not kinds
 
@@ -24,19 +24,19 @@ The page branches on five capabilities, derived from `kind` in one helper the pa
 
 - `canReceivePush`: true in a browser that has the Push API, true in `capacitor` once FCM is built, false in `electron` (see Notifications).
 - `opensExternalLinksNatively`: true when the shell itself sends a foreign-origin navigation to the system browser (see External links).
-- `supportsDeepLinks`: true when the operating system hands `monize://` URLs to the shell (see Deep links).
+- `supportsDeepLinks`: true when the operating system hands `pryvanta://` URLs to the shell (see Deep links).
 - `receivesNotificationsNatively`: true when the shell raises the operating system's own notifications from what the page publishes to it (see Native notifications). It is not push and does not change `canReceivePush`. It also needs the shell's side to be present: the table says yes for `electron`, and the helper answers true only if the bridge key is there too, so a page newer than its shell never says notifications appear when nothing would show them.
 - `offersShellMenu`: true when the shell has a menu of its own that the page can ask it to show in the window (see The shell menu). Like `receivesNotificationsNatively`, the helper answers true only when the table says yes and the preload's key is there.
 
 A component that tests `kind === 'electron'` has to be found and edited when a third shell appears; one that tests a capability does not. The derivation table is the only place a kind is named.
 
-## Deep links use the `monize://` scheme
+## Deep links use the `pryvanta://` scheme
 
-A shell registers `monize://` with the operating system. The only route accepted initially is `monize://open/<path>`, which the shell maps onto the same path of the app's own origin (`monize://open/accounts` opens `/accounts`) and loads in its window.
+A shell registers `pryvanta://` with the operating system. The only route accepted initially is `pryvanta://open/<path>`, which the shell maps onto the same path of the app's own origin (`pryvanta://open/accounts` opens `/accounts`) and loads in its window.
 
 The shell must reject anything else: a host other than `open`, a path that would leave the app's origin, or a URL that fails to parse. The scheme is reachable from any other program and any web page, so it is an input the user did not type. A link never carries a credential and never authenticates: the page it opens applies the ordinary cookie session and sends a signed-out user to login.
 
-New routes under `monize://` are added to this section when a shell implements them. The Android plan does not define deep links today; the section is the shared definition if it adds them.
+New routes under `pryvanta://` are added to this section when a shell implements them. The Android plan does not define deep links today; the section is the shared definition if it adds them.
 
 ## External links stay ordinary anchors
 
@@ -58,7 +58,7 @@ The Electron shell shows the notification centre's unread rows as the operating 
 
 **The page polls, with its own session.** Mounted in the authenticated shell, the hook reads `GET /notifications` every minute through `notificationsApi`, the bell's own client, so the request carries the page's cookies, refreshes and CSRF exactly as the bell's does, and the shell never holds, reads or replays a credential (see "Auth is not bypassed"). It reads the full list, not `unreadOnly`, because that read is what materializes bill reminders. A failed read doubles the wait, up to 15 minutes. A hidden window keeps polling: Chromium throttles a hidden page's timers to about once a minute, which this interval already is. The page, not the main process, is the caller because only the page knows who is signed in and can refresh an expired access token; a main-process request with the window's cookies would stop working once the access token expired and could not tell one person from the next.
 
-**The snapshot.** After each read the page calls `window.__MONIZE_SHELL_NOTIFICATIONS__.publish({ identity, rows })`, through `publishNotificationsToShell()`: `identity` is the signed-in user's id, or `null` when nobody is signed in or the reader is acting for another account; `rows` are the unread rows, each `{ id, createdAt, title, body, target }`. The page says nothing while its auth store is still hydrating after a reload, rather than briefly reporting nobody, and drops a response that arrives after the person changed. The title and body are the same generic per-category copy Web Push sends (`notifications.native.<category>`, mirroring the server's `push.notification.<category>`), because a notification can show on a locked screen and a row's own text carries amounts and names; the row, one click away, has the detail. `target` is the row's path after `safeNotificationTarget`, or `null`.
+**The snapshot.** After each read the page calls `window.__PRYVANTA_SHELL_NOTIFICATIONS__.publish({ identity, rows })`, through `publishNotificationsToShell()`: `identity` is the signed-in user's id, or `null` when nobody is signed in or the reader is acting for another account; `rows` are the unread rows, each `{ id, createdAt, title, body, target }`. The page says nothing while its auth store is still hydrating after a reload, rather than briefly reporting nobody, and drops a response that arrives after the person changed. The title and body are the same generic per-category copy Web Push sends (`notifications.native.<category>`, mirroring the server's `push.notification.<category>`), because a notification can show on a locked screen and a row's own text carries amounts and names; the row, one click away, has the detail. `target` is the row's path after `safeNotificationTarget`, or `null`.
 
 **The shell decides.** The preload forwards the snapshot over IPC and receives nothing back. The main process accepts it only from the main window's page on the app origin and only in the shape above (bounded lengths, at most 100 rows; anything else is dropped whole), then applies these rules, each held by a spec:
 
@@ -78,7 +78,7 @@ The Electron shell shows the notification centre's unread rows as the operating 
 The Electron shell's tray menu (open in browser, logs, the recovery key, moving the data folder, start at sign-in, updates, quit) is also reachable from inside the window, because a person who never finds the tray icon, or runs a session without a tray, still needs those items. There are two ways in, both built by the main process from the same model and handlers as the tray (`windowMenuModel` in `desktop/src/shell/tray-model.ts`, glue in `desktop/src/window-menus.ts`), so the three never disagree; "Open Pryvanta" is left out of both because the reader is already in the window.
 
 - **The menu bar.** The window hides its menu bar until Alt is pressed. Its first menu is "Pryvanta" (Alt+M) with the tray's items, in place of Electron's File menu; Electron's Edit, View and Window menus follow for the clipboard, zoom and reload, and Electron's Help menu, which links to electronjs.org, is left out. The page plays no part in it.
-- **The Help menu entry.** Where `offersShellMenu()` is true, the header Help menu and its phone twin (`useHelpMenuEntries`) add "Desktop app menu", which calls `openShellMenu()`. That calls `window.__MONIZE_SHELL_MENU__.open()`, the preload sends one message on `pryvanta:shell-menu` with no payload, and the main process pops the native menu up at the pointer in the window.
+- **The Help menu entry.** Where `offersShellMenu()` is true, the header Help menu and its phone twin (`useHelpMenuEntries`) add "Desktop app menu", which calls `openShellMenu()`. That calls `window.__PRYVANTA_SHELL_MENU__.open()`, the preload sends one message on `pryvanta:shell-menu` with no payload, and the main process pops the native menu up at the pointer in the window.
 
 **The request carries nothing and returns nothing.** The page cannot choose an item, pass an argument or learn the menu's state: the shell builds the menu from its own state at the moment of the request, and every item still needs the reader's own click, most of them then opening a native dialog. A script that reached the key could at most open the menu. The main process accepts the request only from the main window's page on the app origin, the same check the notification bridge applies (`desktop/src/shell/ipc-sender.ts`), so another window that shares the preload is ignored.
 

@@ -37,8 +37,8 @@ describe("recoveryKeyFileText", () => {
 
 describe("what the key never reaches", () => {
   it("is absent from the log message, which names the path only", () => {
-    const message = recoveryExportLogMessage("C:\\Users\\A B\\Monize.txt");
-    expect(message).toContain("C:\\Users\\A B\\Monize.txt");
+    const message = recoveryExportLogMessage("C:\\Users\\A B\\Pryvanta.txt");
+    expect(message).toContain("C:\\Users\\A B\\Pryvanta.txt");
     expect(message).not.toContain(KEY);
   });
 

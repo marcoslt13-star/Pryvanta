@@ -39,7 +39,7 @@ export function simplefinRedactor(
 
 /**
  * The redactor for SimpleFIN's error messages, which are cut to a length
- * before Monize sees them whole: besides every whole secret, a message that
+ * before Pryvanta sees them whole: besides every whole secret, a message that
  * ends in the beginning of one (the cut fell inside it) has that ending
  * redacted too.
  */

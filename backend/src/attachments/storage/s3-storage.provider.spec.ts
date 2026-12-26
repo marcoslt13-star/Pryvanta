@@ -255,11 +255,11 @@ describe("S3StorageProvider.locate", () => {
     const provider = new S3StorageProvider(
       configFor({
         ATTACHMENT_S3_BUCKET: "my-bucket",
-        ATTACHMENT_S3_PREFIX: "monize/attachments//",
+        ATTACHMENT_S3_PREFIX: "pryvanta/attachments//",
       }),
     );
     expect(provider.locate(KEY)).toEqual({
-      path: `s3://my-bucket/monize/attachments/${KEY}`,
+      path: `s3://my-bucket/pryvanta/attachments/${KEY}`,
       pathKind: "object",
     });
   });

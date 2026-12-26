@@ -226,7 +226,7 @@ var CODE = [
  ]],
  ['Kubernetes',[
   ['c','# Helm charts ship in the repo'],
-  ['','\nhelm install monize ./helm\n\n'],
+  ['','\nhelm install pryvanta ./helm\n\n'],
   ['c','# health probes for your cluster'],
   ['','\n'],
   ['k','livenessProbe'],
@@ -249,7 +249,7 @@ var CODE = [
  ]],
  ['Local dev',[
   ['c','# backend'],
-  ['','\ncd backend && npm install\ncreatedb monize\npsql monize < ../database/schema.sql\nnpm run start:dev\n\n'],
+  ['','\ncd backend && npm install\ncreatedb pryvanta\npsql pryvanta < ../database/schema.sql\nnpm run start:dev\n\n'],
   ['c','# frontend, second terminal'],
   ['','\ncd frontend && npm install\ncp ../.env.example .env.local\nnpm run dev']
  ]],

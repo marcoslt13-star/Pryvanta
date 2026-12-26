@@ -506,7 +506,7 @@ export interface LlmTransactionRow {
   originalCurrencyCode?: string;
   exchangeRate?: number;
   /**
-   * `true` on a provisional transfer leg: its amount is Monize's estimate
+   * `true` on a provisional transfer leg: its amount is Pryvanta's estimate
    * until the other account's file is imported or the amount is confirmed
    * (`docs/specs/provisional-amounts.md`). Absent on a confirmed row
    * and on a split line, which is never provisional.

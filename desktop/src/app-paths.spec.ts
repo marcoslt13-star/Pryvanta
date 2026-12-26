@@ -14,7 +14,7 @@ function input(overrides: Partial<AppPathsInput> = {}): AppPathsInput {
     env: {},
     platform: "linux",
     isPackaged: false,
-    resourcesPath: "/opt/Monize/resources",
+    resourcesPath: "/opt/Pryvanta/resources",
     desktopRoot: "/repo/desktop",
     homeDir: "/home/user",
     ...overrides,
@@ -24,7 +24,7 @@ function input(overrides: Partial<AppPathsInput> = {}): AppPathsInput {
 describe("resolveResourcesDir", () => {
   it("uses the Electron resources path when packaged", () => {
     expect(resolveResourcesDir(input({ isPackaged: true }))).toBe(
-      "/opt/Monize/resources",
+      "/opt/Pryvanta/resources",
     );
   });
 
@@ -35,34 +35,37 @@ describe("resolveResourcesDir", () => {
   it("joins with Windows separators on win32", () => {
     expect(
       resolveResourcesDir(
-        input({ platform: "win32", desktopRoot: "C:\\src\\monize\\desktop" }),
+        input({ platform: "win32", desktopRoot: "C:\\src\\pryvanta\\desktop" }),
       ),
-    ).toBe("C:\\src\\monize\\desktop\\staging");
+    ).toBe("C:\\src\\pryvanta\\desktop\\staging");
   });
 });
 
 describe("resolveDataDir", () => {
-  it("prefers MONIZE_DATA_DIR on every platform", () => {
+  it("prefers PRYVANTA_DATA_DIR on every platform", () => {
     expect(
       resolveDataDir(
         input({
           platform: "win32",
-          env: { MONIZE_DATA_DIR: "D:\\Data\\Monize", LOCALAPPDATA: "C:\\x" },
+          env: {
+            PRYVANTA_DATA_DIR: "D:\\Data\\Pryvanta",
+            LOCALAPPDATA: "C:\\x",
+          },
         }),
       ),
-    ).toBe("D:\\Data\\Monize");
-    expect(resolveDataDir(input({ env: { MONIZE_DATA_DIR: "/tmp/m" } }))).toBe(
-      "/tmp/m",
-    );
+    ).toBe("D:\\Data\\Pryvanta");
+    expect(
+      resolveDataDir(input({ env: { PRYVANTA_DATA_DIR: "/tmp/m" } })),
+    ).toBe("/tmp/m");
   });
 
-  it("refuses a relative MONIZE_DATA_DIR", () => {
+  it("refuses a relative PRYVANTA_DATA_DIR", () => {
     expect(() =>
-      resolveDataDir(input({ env: { MONIZE_DATA_DIR: "data" } })),
+      resolveDataDir(input({ env: { PRYVANTA_DATA_DIR: "data" } })),
     ).toThrow(AppPathsError);
   });
 
-  it("uses %LOCALAPPDATA%\\Monize on Windows", () => {
+  it("uses %LOCALAPPDATA%\\Pryvanta on Windows", () => {
     expect(
       resolveDataDir(
         input({
@@ -70,7 +73,7 @@ describe("resolveDataDir", () => {
           env: { LOCALAPPDATA: "C:\\Users\\a\\AppData\\Local" },
         }),
       ),
-    ).toBe("C:\\Users\\a\\AppData\\Local\\Monize");
+    ).toBe("C:\\Users\\a\\AppData\\Local\\Pryvanta");
   });
 
   it("refuses Windows without LOCALAPPDATA", () => {
@@ -82,14 +85,14 @@ describe("resolveDataDir", () => {
   it("uses XDG_DATA_HOME off Windows, ignoring a relative one", () => {
     expect(
       resolveDataDir(input({ env: { XDG_DATA_HOME: "/home/user/.data" } })),
-    ).toBe("/home/user/.data/Monize");
+    ).toBe("/home/user/.data/Pryvanta");
     expect(resolveDataDir(input({ env: { XDG_DATA_HOME: "rel" } }))).toBe(
-      "/home/user/.local/share/Monize",
+      "/home/user/.local/share/Pryvanta",
     );
   });
 
-  it("falls back to ~/.local/share/Monize", () => {
-    expect(resolveDataDir(input())).toBe("/home/user/.local/share/Monize");
+  it("falls back to ~/.local/share/Pryvanta", () => {
+    expect(resolveDataDir(input())).toBe("/home/user/.local/share/Pryvanta");
   });
 });
 
@@ -109,25 +112,25 @@ describe("dataPathsFor", () => {
 
 describe("resolveAppPaths", () => {
   it("combines the resources dir and the data layout", () => {
-    const paths = resolveAppPaths(input({ env: { MONIZE_DATA_DIR: "/d" } }));
+    const paths = resolveAppPaths(input({ env: { PRYVANTA_DATA_DIR: "/d" } }));
     expect(paths.resourcesDir).toBe("/repo/desktop/staging");
     expect(paths.data.configFile).toBe("/d/config.json");
   });
 });
 
 describe("the data-folder pointer", () => {
-  it("is used when MONIZE_DATA_DIR is not set", () => {
+  it("is used when PRYVANTA_DATA_DIR is not set", () => {
     expect(
-      resolveDataDirOrigin(input({ movedDataDir: "/mnt/big/Monize" })),
-    ).toEqual({ dataDir: "/mnt/big/Monize", origin: "pointer" });
+      resolveDataDirOrigin(input({ movedDataDir: "/mnt/big/Pryvanta" })),
+    ).toEqual({ dataDir: "/mnt/big/Pryvanta", origin: "pointer" });
   });
 
-  it("loses to MONIZE_DATA_DIR, so a launch that names its folder gets it", () => {
+  it("loses to PRYVANTA_DATA_DIR, so a launch that names its folder gets it", () => {
     expect(
       resolveDataDirOrigin(
         input({
-          env: { MONIZE_DATA_DIR: "/tmp/one-launch" },
-          movedDataDir: "/mnt/big/Monize",
+          env: { PRYVANTA_DATA_DIR: "/tmp/one-launch" },
+          movedDataDir: "/mnt/big/Pryvanta",
         }),
       ),
     ).toEqual({ dataDir: "/tmp/one-launch", origin: "env" });
@@ -136,14 +139,14 @@ describe("the data-folder pointer", () => {
   it("is absent or null for an install that never moved", () => {
     for (const movedDataDir of [undefined, null]) {
       expect(resolveDataDirOrigin(input({ movedDataDir }))).toEqual({
-        dataDir: "/home/user/.local/share/Monize",
+        dataDir: "/home/user/.local/share/Pryvanta",
         origin: "default",
       });
     }
   });
 
   it("refuses a relative folder", () => {
-    expect(() => resolveDataDir(input({ movedDataDir: "Monize" }))).toThrow(
+    expect(() => resolveDataDir(input({ movedDataDir: "Pryvanta" }))).toThrow(
       AppPathsError,
     );
   });
@@ -154,9 +157,9 @@ describe("the data-folder pointer", () => {
         input({
           platform: "win32",
           env: { LOCALAPPDATA: "C:\\Users\\a\\AppData\\Local" },
-          movedDataDir: "D:\\Monize",
+          movedDataDir: "D:\\Pryvanta",
         }),
       ),
-    ).toBe("C:\\Users\\a\\AppData\\Local\\Monize");
+    ).toBe("C:\\Users\\a\\AppData\\Local\\Pryvanta");
   });
 });

@@ -760,9 +760,9 @@
     "deletedExplainer": "Bu işlemler artık KMyMoney dosyasında yok. Pryvanta bunları korur; kaldırılmaları gerekiyorsa elle silin.",
     "listTruncated": "{total} öğeden ilk {shown} tanesi gösteriliyor.",
     "reason": {
-      "deletedInMonize": "Pryvanta'da silindi",
-      "changedInMonize": "Pryvanta'da düzenlendi",
-      "reconciledInMonize": "Pryvanta'da mutabakatı yapıldı",
+      "deletedInPryvanta": "Pryvanta'da silindi",
+      "changedInPryvanta": "Pryvanta'da düzenlendi",
+      "reconciledInPryvanta": "Pryvanta'da mutabakatı yapıldı",
       "investmentChanged": "Yatırım işlemi",
       "shapeChanged": "Bölme veya hesap değişti",
       "deletedInKmy": "KMyMoney'de silindi"
@@ -771,15 +771,15 @@
       "date": "Tarih",
       "account": "Hesap",
       "payee": "Alıcı",
-      "monize": "Pryvanta'da",
+      "pryvanta": "Pryvanta'da",
       "kmy": "KMyMoney'de",
       "reason": "Neden"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Farklı olan açılış bakiyeleri",
-    "openingBalance": "{account}: KMyMoney'de {kmyAmount}, Pryvanta'da {monizeAmount}. Pryvanta kendi bakiyesini korur.",
+    "openingBalance": "{account}: KMyMoney'de {kmyAmount}, Pryvanta'da {pryvantaAmount}. Pryvanta kendi bakiyesini korur.",
     "schedulesHeading": "KMyMoney'in gerisinde kalan zamanlanmış işlemler",
-    "scheduleBehind": "{name}: sonraki vade KMyMoney'de {kmyDate}, Pryvanta'da {monizeDate}. KMyMoney'in zaten girdiği bir ödemeyi kaydetmeyin.",
+    "scheduleBehind": "{name}: sonraki vade KMyMoney'de {kmyDate}, Pryvanta'da {pryvantaDate}. KMyMoney'in zaten girdiği bir ödemeyi kaydetmeyin.",
     "mappedAccount": "KMyMoney ile eşitlendi: her zaman bu hesabın para biriminde içe aktarılır.",
     "resultHeading": "Eşitlemenin yaptıkları",
     "verificationNote": "Pryvanta'daki hâliyle korunan ya da KMyMoney sildikten sonra korunan bir işlem, aşağıdaki bakiye kontrolünde meşru bir farktır."

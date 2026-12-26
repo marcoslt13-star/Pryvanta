@@ -20,7 +20,7 @@ import { abs, parseKmyNumber } from "../model/kmy-rational";
 import {
   AccountTree,
   KMY_TYPE,
-  MONIZE_TYPE,
+  PRYVANTA_TYPE,
   isAssetOrLiability,
   isCategoryType,
 } from "./kmy-account-tree";
@@ -35,15 +35,15 @@ import {
 } from "./kmy-name-fixes";
 
 /**
- * Spec 5.2: KMyMoney accounts to Monize accounts and investment pairs.
+ * Spec 5.2: KMyMoney accounts to Pryvanta accounts and investment pairs.
  *
  * Opening balances are left at 0 here; `kmy-opening-balances` folds them in
- * (spec 5.3) once it knows which Monize key each KMyMoney account maps to.
+ * (spec 5.3) once it knows which Pryvanta key each KMyMoney account maps to.
  */
 
 const CURRENCY_CODE = /^[A-Z]{3}$/;
 
-/** One investment account and the two Monize accounts it becomes. */
+/** One investment account and the two Pryvanta accounts it becomes. */
 export interface KmyPair {
   /** The type-7 account's id. */
   readonly investmentId: string;
@@ -58,13 +58,13 @@ export interface KmyAccountMapping {
   /** Opening balances are 0 until `withOpeningBalances`. */
   readonly mapped: MappedAccounts;
   /**
-   * KMyMoney account id -> the Monize key its splits' `shares` land in: an
+   * KMyMoney account id -> the Pryvanta key its splits' `shares` land in: an
    * ordinary account's own key, and a pair's cash key for the cash account
    * and for the type-7 account itself (spec 6.1). Absent for categories,
    * equity, stock accounts and accounts that do not import.
    */
   readonly keyById: ReadonlyMap<string, string>;
-  /** Monize account key -> its currency (after the wizard's override). */
+  /** Pryvanta account key -> its currency (after the wizard's override). */
   readonly currencyByKey: ReadonlyMap<string, string>;
   /** Type-7 account id -> its pair. */
   readonly pairs: ReadonlyMap<string, KmyPair>;
@@ -331,7 +331,7 @@ export function mapKmyAccounts(input: MapKmyAccountsInput): KmyAccountMapping {
 
     const accountType = isCrypto
       ? AccountType.CRYPTO
-      : (MONIZE_TYPE.get(account.type) as AccountType);
+      : (PRYVANTA_TYPE.get(account.type) as AccountType);
     const requested = account.name.trim() || "Account";
     const name = uniqueName(requested, taken);
     if (name !== requested) {

@@ -140,7 +140,7 @@ function splitSentence(template: string): Part[] {
 }
 
 /**
- * The day's trivia about the reader's Monize (net worth, investments, spending,
+ * The day's trivia about the reader's Pryvanta (net worth, investments, spending,
  * income, their records and their warranties), one fact at a
  * time: it moves on by itself, and the arrows step through by hand. Each fact
  * wears its topic's colour and picture, its figures picked out in the sentence.

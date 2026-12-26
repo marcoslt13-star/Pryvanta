@@ -42,7 +42,7 @@ export type PlainSecrets = Readonly<Record<SecretName, string>>;
 /**
  * Local-network access (docs/future-plans/desktop-lan-access.md, L1 and L7).
  * `port` is the LAN listener's, distinct from the three loopback ports;
- * `hostname` is the mDNS label last claimed (`monize`, `monize-2`, ...), or
+ * `hostname` is the mDNS label last claimed (`pryvanta`, `pryvanta-2`, ...), or
  * null before the first claim.
  */
 export interface LanSettings {

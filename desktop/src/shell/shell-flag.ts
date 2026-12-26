@@ -7,7 +7,7 @@
  * the two copies equal.
  */
 
-export const VERSION_ARG_PREFIX = "--monize-shell-version=";
+export const VERSION_ARG_PREFIX = "--pryvanta-shell-version=";
 
 /** Semver and its build metadata; anything else is not passed on. */
 export const VERSION_PATTERN = /^[0-9A-Za-z.+-]{1,64}$/;

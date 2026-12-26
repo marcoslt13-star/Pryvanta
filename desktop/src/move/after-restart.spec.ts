@@ -217,7 +217,7 @@ describe("the launch after a move", () => {
     await move();
     rmSync(fixture.locationFile);
     rmSync(join(fixture.source, "moved-elsewhere.json"));
-    writeFileSync(join(fixture.target, ".monize-move"), "move-1\n");
+    writeFileSync(join(fixture.target, ".pryvanta-move"), "move-1\n");
     await writeJournal(nodeMoveFs, fixture.journalFile, {
       id: "move-1",
       from: fixture.source,

@@ -12,7 +12,7 @@ import { KmyAccountMapping } from "./kmy-map-accounts";
  */
 
 export interface OpeningBalanceResult {
-  /** Monize account key -> opening balance, for the keys that have one. */
+  /** Pryvanta account key -> opening balance, for the keys that have one. */
   readonly balances: ReadonlyMap<string, number>;
   /** Ordinals of the transactions folded away. */
   readonly folded: ReadonlySet<number>;

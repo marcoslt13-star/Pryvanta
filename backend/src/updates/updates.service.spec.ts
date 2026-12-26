@@ -63,7 +63,7 @@ describe("UpdatesService", () => {
 
   const buildRelease = (overrides: Partial<Record<string, unknown>> = {}) => ({
     tag_name: "v99.0.0",
-    name: "Monize 99.0.0",
+    name: "Pryvanta 99.0.0",
     html_url: "https://github.com/kenlasko/monize/releases/tag/v99.0.0",
     published_at: "2026-01-01T00:00:00Z",
     draft: false,
@@ -218,7 +218,7 @@ describe("UpdatesService", () => {
         checkedAt: new Date(),
         latestVersion: "99.0.0",
         releaseUrl: "https://example.test/99",
-        releaseName: "Monize 99.0.0",
+        releaseName: "Pryvanta 99.0.0",
         publishedAt: new Date("2026-01-01T00:00:00Z"),
         lastError: null,
       };
@@ -258,7 +258,7 @@ describe("UpdatesService", () => {
       expect(status.releaseUrl).toBe(
         "https://github.com/kenlasko/monize/releases/tag/v99.0.0",
       );
-      expect(status.releaseName).toBe("Monize 99.0.0");
+      expect(status.releaseName).toBe("Pryvanta 99.0.0");
       expect(status.updateAvailable).toBe(true);
       expect(status.error).toBeNull();
       expect(status.checkedAt).not.toBeNull();

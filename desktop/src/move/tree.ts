@@ -45,7 +45,7 @@ export function absolute(path: PathModule, root: string, rel: string): string {
  * Lists what is under `root`, skipping (and not entering) what `include`
  * refuses. A link, a device or anything else that is neither a file nor a
  * folder stops the move: PostgreSQL uses links only for tablespaces, which
- * Monize never creates, so one here is something this code does not know.
+ * Pryvanta never creates, so one here is something this code does not know.
  */
 export async function scanTree(
   context: TreeContext,

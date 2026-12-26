@@ -63,7 +63,7 @@ describe("mapKmyPayees (spec 5.5)", () => {
     expect(result.skipped).toBe(1);
   });
 
-  it("imports only referenced payees and warns once per payee, and per field list, with details Monize has no field for", () => {
+  it("imports only referenced payees and warns once per payee, and per field list, with details Pryvanta has no field for", () => {
     const result = mapKmyPayees(raw, new Set([2]));
     expect(result.payees).toEqual([
       { handle: 2, sourceId: "P2", name: "City Power" },

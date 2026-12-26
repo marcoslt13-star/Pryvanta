@@ -49,9 +49,9 @@ describe("preload", () => {
 
   it("exposes exactly the shell flag, the notification bridge and the shell menu, once each", () => {
     expect(exposed.map(([key]) => key)).toEqual([
-      "__MONIZE_SHELL__",
-      "__MONIZE_SHELL_NOTIFICATIONS__",
-      "__MONIZE_SHELL_MENU__",
+      "__PRYVANTA_SHELL__",
+      "__PRYVANTA_SHELL_NOTIFICATIONS__",
+      "__PRYVANTA_SHELL_MENU__",
     ]);
     const [, flag] = exposed[0];
     expect(Object.keys(flag as object).sort()).toEqual(["kind", "version"]);
@@ -64,7 +64,7 @@ describe("preload", () => {
     const [, menu] = exposed[2];
     expect(Object.keys(menu as object)).toEqual(["open"]);
     (menu as { open(...args: unknown[]): void }).open({ x: 1 });
-    expect(sent).toEqual([["monize:shell-menu"]]);
+    expect(sent).toEqual([["pryvanta:shell-menu"]]);
   });
 
   it("never throws into the page when the menu request cannot be sent", () => {
@@ -78,7 +78,7 @@ describe("preload", () => {
     const [, bridge] = exposed[1];
     const snapshot = { identity: null, rows: [] };
     (bridge as { publish(value: unknown): void }).publish(snapshot);
-    expect(sent).toEqual([["monize:notifications", snapshot]]);
+    expect(sent).toEqual([["pryvanta:notifications", snapshot]]);
   });
 
   it("never throws into the page when IPC cannot send a value", () => {

@@ -1,8 +1,8 @@
 /**
- * `monize://` links (`docs/frontend/shell-contract.md`, "Deep links").
+ * `pryvanta://` links (`docs/frontend/shell-contract.md`, "Deep links").
  *
  * The scheme is reachable from any program and any web page, so a link is
- * input nobody typed. The only route is `monize://open/<path>`, mapped onto the
+ * input nobody typed. The only route is `pryvanta://open/<path>`, mapped onto the
  * same path of the app's own origin; everything else is refused. The checks
  * run on the raw text before the URL parser sees it, because the parser
  * forgives things (tabs and newlines dropped, `..` resolved, backslashes kept
@@ -10,7 +10,7 @@
  * something other than what it looks like.
  */
 
-export const DEEP_LINK_SCHEME = "monize";
+export const DEEP_LINK_SCHEME = "pryvanta";
 const PREFIX = `${DEEP_LINK_SCHEME}://`;
 const OPEN_HOST = "open";
 export const MAX_DEEP_LINK_LENGTH = 2048;

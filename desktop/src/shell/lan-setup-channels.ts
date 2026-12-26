@@ -4,8 +4,8 @@
  * module); `lan-setup-preload.spec.ts` holds the copies equal.
  */
 export const LAN_SETUP_CHANNELS = {
-  view: "monize-lan:view",
-  saveRoot: "monize-lan:save-root",
-  replaceRoot: "monize-lan:replace-root",
-  changed: "monize-lan:changed",
+  view: "pryvanta-lan:view",
+  saveRoot: "pryvanta-lan:save-root",
+  replaceRoot: "pryvanta-lan:replace-root",
+  changed: "pryvanta-lan:changed",
 } as const;

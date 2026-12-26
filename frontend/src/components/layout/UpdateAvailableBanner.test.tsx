@@ -31,7 +31,7 @@ const baseStatus: UpdateStatus = {
   latestVersion: '1.9.0',
   updateAvailable: true,
   releaseUrl: 'https://github.com/kenlasko/monize/releases/tag/v1.9.0',
-  releaseName: 'Monize 1.9.0',
+  releaseName: 'Pryvanta 1.9.0',
   publishedAt: '2026-02-01T00:00:00Z',
   checkedAt: '2026-02-02T00:00:00Z',
   dismissed: false,

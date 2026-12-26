@@ -36,12 +36,12 @@ describe("mapApplication", () => {
   it("reads the name and the registered redirect URLs", () => {
     expect(
       mapApplication({
-        name: "  My Monize  ",
-        redirect_urls: ["https://monize.example/settings/bank-sync/callback"],
+        name: "  My Pryvanta  ",
+        redirect_urls: ["https://pryvanta.example/settings/bank-sync/callback"],
       }),
     ).toEqual({
-      applicationName: "My Monize",
-      redirectUrls: ["https://monize.example/settings/bank-sync/callback"],
+      applicationName: "My Pryvanta",
+      redirectUrls: ["https://pryvanta.example/settings/bank-sync/callback"],
     });
   });
 

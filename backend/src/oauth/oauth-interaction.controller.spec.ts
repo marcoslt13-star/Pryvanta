@@ -62,7 +62,7 @@ describe("OAuthInteractionController", () => {
       getMcpResourceUrl: jest
         .fn()
         .mockReturnValue(
-          overrides.mcpResourceUrl ?? "https://app.monize.test/api/v1/mcp",
+          overrides.mcpResourceUrl ?? "https://app.pryvanta.test/api/v1/mcp",
         ),
     } as any;
     const jwtService = {
@@ -83,7 +83,7 @@ describe("OAuthInteractionController", () => {
     const configService = {
       get: jest
         .fn()
-        .mockReturnValue(overrides.publicUrl ?? "https://app.monize.test"),
+        .mockReturnValue(overrides.publicUrl ?? "https://app.pryvanta.test"),
     } as any;
     const oauthClientAuthorized =
       overrides.oauthClientAuthorized ?? jest.fn().mockResolvedValue(undefined);
@@ -206,7 +206,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u",
           prompt: { name: "consent" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
       });
       const req = { cookies: { auth_token: "valid" } } as any;
@@ -228,8 +228,8 @@ describe("OAuthInteractionController", () => {
           params: {
             client_id: "claude-desktop",
             client_name: "Claude Desktop",
-            scope: "monize:read monize:write",
-            resource: "https://app.monize.test/api/v1/mcp",
+            scope: "pryvanta:read pryvanta:write",
+            resource: "https://app.pryvanta.test/api/v1/mcp",
           },
         }),
       });
@@ -260,7 +260,7 @@ describe("OAuthInteractionController", () => {
           prompt: { name: "consent" },
           params: {
             client_id: "claude-desktop",
-            scope: "monize:read",
+            scope: "pryvanta:read",
             redirect_uri: "https://attacker.example:8443/callback?x=1",
           },
         }),
@@ -315,7 +315,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "live-uid",
           prompt: { name: "consent" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
       });
       const req = {
@@ -328,7 +328,7 @@ describe("OAuthInteractionController", () => {
 
       expect(res.redirect).toHaveBeenCalledWith(
         302,
-        "https://app.monize.test/api/v1/oauth-consent/live-uid",
+        "https://app.pryvanta.test/api/v1/oauth-consent/live-uid",
       );
       expect(res.send).not.toHaveBeenCalled();
     });
@@ -338,7 +338,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "consent" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
       });
       const req = {
@@ -374,9 +374,17 @@ describe("OAuthInteractionController", () => {
 
   describe("POST /oauth-consent/:uid/confirm", () => {
     const consentDetails = {
-      missingOIDCScope: ["openid", "profile", "monize:read", "monize:write"],
+      missingOIDCScope: [
+        "openid",
+        "profile",
+        "pryvanta:read",
+        "pryvanta:write",
+      ],
       missingResourceScopes: {
-        "https://app.monize.test/api/v1/mcp": ["monize:read", "monize:write"],
+        "https://app.pryvanta.test/api/v1/mcp": [
+          "pryvanta:read",
+          "pryvanta:write",
+        ],
       },
     };
 
@@ -438,7 +446,7 @@ describe("OAuthInteractionController", () => {
 
       expect(res.redirect).toHaveBeenCalledWith(
         303,
-        "https://app.monize.test/api/v1/oauth-consent/live-uid",
+        "https://app.pryvanta.test/api/v1/oauth-consent/live-uid",
       );
       expect(grant.save).not.toHaveBeenCalled();
       expect(interactionFinished).not.toHaveBeenCalled();
@@ -531,10 +539,10 @@ describe("OAuthInteractionController", () => {
           prompt: {
             name: "consent",
             details: {
-              missingOIDCScope: ["openid", "profile", "monize:read"],
+              missingOIDCScope: ["openid", "profile", "pryvanta:read"],
               missingOIDCClaims: ["sub", "email"],
               missingResourceScopes: {
-                "https://app.monize.test/api/v1/mcp": ["monize:read"],
+                "https://app.pryvanta.test/api/v1/mcp": ["pryvanta:read"],
               },
             },
           },
@@ -549,15 +557,15 @@ describe("OAuthInteractionController", () => {
       await controller.confirm(req, res);
 
       // OIDC identity scopes (openid, profile) AND the resource scope are all
-      // granted -- not just the monize:* subset -- so the consent check clears
+      // granted -- not just the pryvanta:* subset -- so the consent check clears
       // and the provider stops re-prompting with a new uid.
       expect(grant.addOIDCScope).toHaveBeenCalledWith(
-        "openid profile monize:read",
+        "openid profile pryvanta:read",
       );
       expect(grant.addOIDCClaims).toHaveBeenCalledWith(["sub", "email"]);
       expect(grant.addResourceScope).toHaveBeenCalledWith(
-        "https://app.monize.test/api/v1/mcp",
-        "monize:read",
+        "https://app.pryvanta.test/api/v1/mcp",
+        "pryvanta:read",
       );
       expect(interactionFinished).toHaveBeenCalledWith(
         req,
@@ -628,7 +636,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "consent" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
       });
       const req = { cookies: {}, originalUrl: "/oauth-consent/u1" } as any;
@@ -644,7 +652,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "consent" },
-          params: { client_id: "unknown-client", scope: "monize:read" },
+          params: { client_id: "unknown-client", scope: "pryvanta:read" },
         }),
       });
       const req = { cookies: { auth_token: "tok" } } as any;
@@ -658,7 +666,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "consent" },
-          params: { client_id: "", scope: "monize:read" },
+          params: { client_id: "", scope: "pryvanta:read" },
         }),
       });
       const req = { cookies: { auth_token: "tok" } } as any;
@@ -672,7 +680,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "consent" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
       });
       provider.Client.find = jest.fn().mockRejectedValue(new Error("db down"));
@@ -689,7 +697,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "login" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
         jwtVerify: jest
           .fn()
@@ -707,7 +715,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "login" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
         findUser: jest.fn().mockResolvedValue({
           id: "u1",
@@ -730,7 +738,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "login" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
         findUser: jest.fn().mockResolvedValue({
           id: "u1",
@@ -753,7 +761,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "login" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
         jwtVerify: jest.fn().mockRejectedValue(new Error("invalid")),
       });
@@ -771,7 +779,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "consent" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
         findUser: jest.fn().mockResolvedValue({
           id: "u1",
@@ -793,7 +801,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "login" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
         findUser: jest.fn().mockResolvedValue(null),
         publicUrl: "https://example.com/",
@@ -814,7 +822,7 @@ describe("OAuthInteractionController", () => {
         interactionDetails: jest.fn().mockResolvedValue({
           uid: "u1",
           prompt: { name: "login" },
-          params: { client_id: "claude-desktop", scope: "monize:read" },
+          params: { client_id: "claude-desktop", scope: "pryvanta:read" },
         }),
         findUser: jest.fn().mockResolvedValue(null),
         publicUrl: undefined,
@@ -828,9 +836,9 @@ describe("OAuthInteractionController", () => {
 
   describe("confirm branches", () => {
     const consentDetails = {
-      missingOIDCScope: ["openid", "monize:read"],
+      missingOIDCScope: ["openid", "pryvanta:read"],
       missingResourceScopes: {
-        "https://app.monize.test/api/v1/mcp": ["monize:read"],
+        "https://app.pryvanta.test/api/v1/mcp": ["pryvanta:read"],
       },
     };
 
@@ -863,7 +871,9 @@ describe("OAuthInteractionController", () => {
       const res = makeRes();
       await controller.confirm(req, res);
       expect(GrantMock.find).toHaveBeenCalledWith("g1");
-      expect(existing.addOIDCScope).toHaveBeenCalledWith("openid monize:read");
+      expect(existing.addOIDCScope).toHaveBeenCalledWith(
+        "openid pryvanta:read",
+      );
       expect(existing.save).toHaveBeenCalled();
     });
 
@@ -997,7 +1007,9 @@ describe("OAuthInteractionController", () => {
         // Nothing was added to the foreign grant, and it was not saved.
         expect(foreign.addOIDCScope).not.toHaveBeenCalled();
         expect(foreign.save).not.toHaveBeenCalled();
-        expect(created.addOIDCScope).toHaveBeenCalledWith("openid monize:read");
+        expect(created.addOIDCScope).toHaveBeenCalledWith(
+          "openid pryvanta:read",
+        );
         expect(created.save).toHaveBeenCalled();
       },
     );

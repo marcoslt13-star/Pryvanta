@@ -184,7 +184,7 @@ describe("EXCHANGE_TABLE", () => {
   });
 
   it("puts each exchange's code first among the names for its MIC", () => {
-    // mapMsnExchangeToMonize answers with the first key naming a MIC.
+    // mapMsnExchangeToPryvanta answers with the first key naming a MIC.
     for (const row of EXCHANGE_TABLE) {
       if (!row.msnMic) continue;
       const first = Object.entries(EXCHANGE_TO_MSN).find(

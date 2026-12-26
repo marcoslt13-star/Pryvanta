@@ -19,7 +19,7 @@ export interface BankSyncConnectionOutcome {
   institutionName: string;
   notifySuccess: BankSyncNotifySuccessMode;
   validUntil: Date | null;
-  /** The bank accounts that synced, with the Monize account each is linked to. */
+  /** The bank accounts that synced, with the Pryvanta account each is linked to. */
   synced: {
     accountId: string;
     imported: number;

@@ -24,7 +24,7 @@ export interface PayeeContactResult {
   /** The fields that could not be imported, in the order notes, email, phone, address. */
   readonly notImported: readonly string[];
   /**
-   * The payee's name was too long for Monize and its whole text did not fit
+   * The payee's name was too long for Pryvanta and its whole text did not fit
    * in the notes beside them (`originalNameCut`).
    */
   readonly originalNameCut: boolean;
@@ -101,9 +101,9 @@ export function mapPayeeContact(
   };
 }
 
-/** What `defaultaccountid` means to Monize (spec 5.5.2). */
+/** What `defaultaccountid` means to Pryvanta (spec 5.5.2). */
 export interface PayeeDefaults {
-  /** Default category handle by lowercased trimmed payee name; one entry per Monize payee. */
+  /** Default category handle by lowercased trimmed payee name; one entry per Pryvanta payee. */
   readonly handleByName: ReadonlyMap<string, number>;
   /** Income and expense account handles a written payee's default category references. */
   readonly categoryHandles: ReadonlySet<number>;

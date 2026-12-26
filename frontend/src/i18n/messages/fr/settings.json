@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "{amount} au {date}",
       "balanceNotReported": "Non communiqué par la banque",
       "balanceNotSynced": "Pas encore synchronisé",
-      "monizeBalance": "Solde Pryvanta",
+      "pryvantaBalance": "Solde Pryvanta",
       "difference": "Écart",
       "differenceHelp": "Le solde de la banque est celui que la banque a communiqué à la date indiquée. Il peut inclure des transactions que la banque n'a pas encore comptabilisées, ou comptabilisées après cette date : un petit écart est donc normal entre deux synchronisations.",
-      "differenceHidden": "Le solde de la banque est en {bankCurrency} et le compte Pryvanta en {monizeCurrency} : aucun écart n'est donc affiché.",
+      "differenceHidden": "Le solde de la banque est en {bankCurrency} et le compte Pryvanta en {pryvantaCurrency} : aucun écart n'est donc affiché.",
       "deletedNote": "Une transaction que vous supprimez dans Pryvanta n'est pas réimportée par une synchronisation ultérieure : une ligne supprimée reste donc supprimée.",
       "createNew": "Créer un nouveau compte",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "La banque déclare ce compte comme une carte, mais le type de {account} est {type}, et non {creditCard}. Les transactions d'une carte seraient importées dans un mauvais type de compte.",
-      "monizeCard": "Le type de {account} est {creditCard}, mais la banque déclare ce compte comme : {bankType}. Vérifiez qu'il s'agit bien du bon compte bancaire.",
+      "pryvantaCard": "Le type de {account} est {creditCard}, mais la banque déclare ce compte comme : {bankType}. Vérifiez qu'il s'agit bien du bon compte bancaire.",
       "confirm": "J'ai compris, lier ces comptes quand même"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "Import en cours...",
       "importFailed": "Impossible d'importer les transactions",
       "planChanged": "Les données de la banque ont changé depuis cet aperçu, donc rien n'a été importé. L'aperçu a été relu : vérifiez-le et importez de nouveau.",
-      "monizeBalance": "Solde Pryvanta actuel",
+      "pryvantaBalance": "Solde Pryvanta actuel",
       "balanceAfter": "Solde Pryvanta après l'import",
       "bankBalance": "Solde de la banque",
       "bankBalanceAsOf": "{amount} au {date}",
       "bankBalanceNotReported": "Non communiqué par la banque",
       "difference": "Écart après l'import",
       "differenceHelp": "Le solde de la banque moins le solde Pryvanta après l'import. Zéro signifie que les deux concordent. Le solde de la banque peut inclure des transactions que la banque n'a pas encore comptabilisées ; un petit écart est donc normal.",
-      "differenceHidden": "Le solde de la banque est en {bankCurrency} et le compte Pryvanta en {monizeCurrency} ; aucun écart n'est donc affiché.",
+      "differenceHidden": "Le solde de la banque est en {bankCurrency} et le compte Pryvanta en {pryvantaCurrency} ; aucun écart n'est donc affiché.",
       "filterLabel": "Afficher les transactions",
       "filter": {
         "all": "Toutes",

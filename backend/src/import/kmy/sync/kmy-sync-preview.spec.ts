@@ -59,7 +59,7 @@ describe("kmyMappedAccountOptions (spec 6.4)", () => {
     ).toBeNull();
   });
 
-  it("changes nothing when every mapped account is already included in its Monize currency", async () => {
+  it("changes nothing when every mapped account is already included in its Pryvanta currency", async () => {
     withRoutes([
       SYNC_FILE,
       {
@@ -72,7 +72,7 @@ describe("kmyMappedAccountOptions (spec 6.4)", () => {
     ).toBeNull();
   });
 
-  it("includes an excluded mapped account, and maps one in its Monize currency", async () => {
+  it("includes an excluded mapped account, and maps one in its Pryvanta currency", async () => {
     withRoutes([
       SYNC_FILE,
       {

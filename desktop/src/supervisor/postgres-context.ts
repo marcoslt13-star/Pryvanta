@@ -19,7 +19,7 @@ import {
 } from "./postgres-types";
 
 /** Written inside the data directory once initdb has exited 0. */
-export const INIT_MARKER = "monize.initialized";
+export const INIT_MARKER = "pryvanta.initialized";
 export const PID_FILE = "postmaster.pid";
 
 /**

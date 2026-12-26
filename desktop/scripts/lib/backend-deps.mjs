@@ -20,7 +20,7 @@ export function installBackendDeps({
   tmpRoot = os.tmpdir(),
   env = process.env,
 }) {
-  const work = fs.mkdtempSync(path.join(tmpRoot, "monize-backend-deps-"));
+  const work = fs.mkdtempSync(path.join(tmpRoot, "pryvanta-backend-deps-"));
   try {
     for (const name of ["package.json", "package-lock.json"]) {
       fs.copyFileSync(path.join(backendDir, name), path.join(work, name));

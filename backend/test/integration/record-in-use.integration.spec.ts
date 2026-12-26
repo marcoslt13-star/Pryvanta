@@ -24,7 +24,7 @@ import {
 } from "../helpers/test-factories";
 
 /**
- * Kenlasko/monize#2368: a refused delete writes nothing, undo of a delete that
+ * Kenlasko/pryvanta#2368: a refused delete writes nothing, undo of a delete that
  * moved rows moves them back, and undo of a create that rows now use is refused.
  */
 describe("Record in use (integration)", () => {

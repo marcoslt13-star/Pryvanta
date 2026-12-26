@@ -44,7 +44,7 @@ export const RENEW_BEFORE_DAYS = 30;
 export const BACKDATE_MS = 60 * 60 * 1000;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const ORGANIZATION = "Monize";
+const ORGANIZATION = "Pryvanta";
 
 export interface PemPair {
   readonly certPem: string;
@@ -75,7 +75,7 @@ export function rootSubject(computerName: string): DistinguishedName {
   const safe = computerName.replace(/[^A-Za-z0-9 ._-]/g, "").trim();
   return {
     organization: ORGANIZATION,
-    commonName: (safe === "" ? "Monize" : `Monize on ${safe}`).slice(0, 64),
+    commonName: (safe === "" ? "Pryvanta" : `Pryvanta on ${safe}`).slice(0, 64),
   };
 }
 
@@ -209,7 +209,7 @@ export function fingerprintOf(certPem: string): string {
   return new X509Certificate(certPem).fingerprint256;
 }
 
-/** The DER bytes a device downloads as `monize-root.crt`. */
+/** The DER bytes a device downloads as `pryvanta-root.crt`. */
 export function derOf(certPem: string): Buffer {
   return Buffer.from(new X509Certificate(certPem).raw);
 }

@@ -563,6 +563,8 @@ cp .env.example .env
 docker compose -f docker-compose.prod.yml up -d
 ```
 
+**Upgrading an installation from before the rename to Pryvanta:** the default host folders moved from `./monize/` to `./pryvanta/`. Either move the folder, or set `ATTACHMENT_HOST_DIR=./monize/attachments` and `BACKUP_HOST_DIR=./monize/backups` in `.env`. The development compose file also has new database defaults: keep `POSTGRES_DB=monize`, `POSTGRES_USER=monize_user` and `POSTGRES_PASSWORD=monize_password` for a volume created with them.
+
 ### Kubernetes
 
 The application is Kubernetes-ready with:
@@ -597,14 +599,14 @@ installed for the current Windows account without administrator rights.
   no other computer, no email (there are no SMTP settings), no OIDC. The
   [Windows guide](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/windows.md#what-the-windows-app-cannot-do)
   lists everything this rules out.
-- **Data** lives in `%LOCALAPPDATA%\Monize` (`pgdata`, `attachments`,
+- **Data** lives in `%LOCALAPPDATA%\Pryvanta` (`pgdata`, `attachments`,
   `backups`, `logs`, `config.json`); the tray's "Move data folder..." moves
   it. The secrets in `config.json` are generated on first start and
   encrypted for the Windows account.
 - **Backups:** save the recovery key from the tray ("Export recovery
   key..."), keep in-app backups off the PC (they restore anywhere), and
   for a full copy of the instance use
-  [`desktop/scripts/Backup-Monize.ps1`](desktop/scripts/Backup-Monize.ps1),
+  [`desktop/scripts/Backup-Pryvanta.ps1`](desktop/scripts/Backup-Pryvanta.ps1),
   which restores under the same Windows account only. The guide's
   [Backups and Disaster Recovery](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/windows.md#backups-and-disaster-recovery)
   explains which copy restores where.

@@ -32,7 +32,7 @@ describe("log viewer preload", () => {
   });
 
   it("exposes three functions and no ipcRenderer", () => {
-    expect(exposed.map(([key]) => key)).toEqual(["monizeLogs"]);
+    expect(exposed.map(([key]) => key)).toEqual(["pryvantaLogs"]);
     const api = exposed[0][1] as Record<string, unknown>;
     expect(Object.keys(api).sort()).toEqual([
       "listSources",

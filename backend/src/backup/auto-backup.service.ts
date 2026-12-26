@@ -49,6 +49,7 @@ import {
   BACKUP_FILE_PREFIX,
   BackupTier,
   classifyBackupFileName,
+  retentionSlot,
   isEncryptedBackupFileName,
   PARTIAL_TIER_NAME,
 } from "./backup-file-names";
@@ -237,7 +238,7 @@ export interface StoredBackup {
   modifiedAt: string;
   /** Size in bytes. */
   size: number;
-  /** True for an encrypted Monize envelope, which needs its password to restore. */
+  /** True for an encrypted Pryvanta envelope, which needs its password to restore. */
   encrypted: boolean;
   /**
    * The newest off-machine copy status per destination for this artifact, as an
@@ -2398,8 +2399,12 @@ export class AutoBackupService {
       const sorted = owned
         .filter((f) => f.tier === tier)
         .sort((a, b) => b.date.getTime() - a.date.getTime());
-      for (let i = limit; i < sorted.length; i++) {
-        const { entry } = sorted[i];
+      const slots = [
+        ...new Set(sorted.map((f) => retentionSlot(f.entry.name))),
+      ];
+      const expired = new Set(slots.slice(limit));
+      for (const { entry } of sorted) {
+        if (!expired.has(retentionSlot(entry.name))) continue;
         try {
           await this.store.remove(location, entry);
           this.logger.log(`Retention: deleted old backup ${entry.name}`);

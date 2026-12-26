@@ -760,9 +760,9 @@
     "deletedExplainer": "Các giao dịch này không còn trong tệp KMyMoney. Pryvanta vẫn giữ chúng; hãy tự xóa nếu chúng không còn cần.",
     "listTruncated": "Đang hiển thị {shown} mục đầu tiên trong tổng số {total}.",
     "reason": {
-      "deletedInMonize": "Đã xóa trong Pryvanta",
-      "changedInMonize": "Đã sửa trong Pryvanta",
-      "reconciledInMonize": "Đã đối soát trong Pryvanta",
+      "deletedInPryvanta": "Đã xóa trong Pryvanta",
+      "changedInPryvanta": "Đã sửa trong Pryvanta",
+      "reconciledInPryvanta": "Đã đối soát trong Pryvanta",
       "investmentChanged": "Giao dịch đầu tư",
       "shapeChanged": "Phần phân tách hoặc tài khoản đã thay đổi",
       "deletedInKmy": "Đã xóa trong KMyMoney"
@@ -771,15 +771,15 @@
       "date": "Ngày",
       "account": "Tài khoản",
       "payee": "Người nhận",
-      "monize": "Trong Pryvanta",
+      "pryvanta": "Trong Pryvanta",
       "kmy": "Trong KMyMoney",
       "reason": "Lý do"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Số dư đầu kỳ khác nhau",
-    "openingBalance": "{account}: {kmyAmount} trong KMyMoney, {monizeAmount} trong Pryvanta. Pryvanta giữ số dư của mình.",
+    "openingBalance": "{account}: {kmyAmount} trong KMyMoney, {pryvantaAmount} trong Pryvanta. Pryvanta giữ số dư của mình.",
     "schedulesHeading": "Giao dịch theo lịch chậm hơn KMyMoney",
-    "scheduleBehind": "{name}: hạn tiếp theo là {kmyDate} trong KMyMoney, {monizeDate} trong Pryvanta. Đừng ghi sổ một kỳ mà KMyMoney đã nhập.",
+    "scheduleBehind": "{name}: hạn tiếp theo là {kmyDate} trong KMyMoney, {pryvantaDate} trong Pryvanta. Đừng ghi sổ một kỳ mà KMyMoney đã nhập.",
     "mappedAccount": "Đã đồng bộ với KMyMoney: luôn được nhập, theo đơn vị tiền tệ của tài khoản này.",
     "resultHeading": "Kết quả đồng bộ",
     "verificationNote": "Một giao dịch được giữ nguyên như trong Pryvanta, hoặc được giữ lại sau khi KMyMoney đã xóa, là một chênh lệch hợp lệ trong phần kiểm tra số dư bên dưới."

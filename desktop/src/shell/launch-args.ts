@@ -17,7 +17,7 @@ export const QUIT_FLAG = "--quit";
 
 export interface LaunchRequest {
   readonly quit: boolean;
-  /** The raw `monize:` argument, unvalidated: `parseDeepLink` decides. */
+  /** The raw `pryvanta:` argument, unvalidated: `parseDeepLink` decides. */
   readonly deepLink: string | null;
 }
 
@@ -30,7 +30,7 @@ export function launchRequestFrom(argv: readonly string[]): LaunchRequest {
 
 /** What a second launch sends to the first as `additionalData`. */
 export function instanceData(request: LaunchRequest): Record<string, unknown> {
-  return { monize: 1, quit: request.quit, deepLink: request.deepLink };
+  return { pryvanta: 1, quit: request.quit, deepLink: request.deepLink };
 }
 
 function fromData(data: unknown): LaunchRequest | null {
@@ -38,7 +38,7 @@ function fromData(data: unknown): LaunchRequest | null {
     return null;
   }
   const record = data as Record<string, unknown>;
-  if (record.monize !== 1 || typeof record.quit !== "boolean") {
+  if (record.pryvanta !== 1 || typeof record.quit !== "boolean") {
     return null;
   }
   const deepLink = typeof record.deepLink === "string" ? record.deepLink : null;

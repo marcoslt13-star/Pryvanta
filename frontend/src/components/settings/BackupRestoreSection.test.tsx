@@ -1408,7 +1408,7 @@ describe('BackupRestoreSection', () => {
     });
 
     it('finds the restore after the answer was lost and follows it', async () => {
-      // A proxy in front of Monize closed the request; the server went on.
+      // A proxy in front of Pryvanta closed the request; the server went on.
       vi.mocked(backupApi.restoreBackup).mockRejectedValue(
         axiosFailure({ status: 504, data: 'Gateway Timeout' }),
       );
@@ -1833,7 +1833,7 @@ describe('BackupRestoreSection', () => {
 
   describe('restoring from the automatic backups on the server', () => {
     const storedBackup = {
-      filename: 'monize-backup-daily-2026-04-15.mzbe',
+      filename: 'pryvanta-backup-daily-2026-04-15.mzbe',
       modifiedAt: '2026-04-15T02:00:00.000Z',
       size: 2048,
       encrypted: true,

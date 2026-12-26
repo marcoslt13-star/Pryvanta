@@ -30,7 +30,7 @@ describe("splash preload", () => {
   });
 
   it("exposes three functions and no ipcRenderer", () => {
-    expect(exposed.map(([key]) => key)).toEqual(["monizeSplash"]);
+    expect(exposed.map(([key]) => key)).toEqual(["pryvantaSplash"]);
     const api = exposed[0][1] as Record<string, unknown>;
     expect(Object.keys(api).sort()).toEqual(["onView", "quit", "retry"]);
     for (const value of Object.values(api)) {

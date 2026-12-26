@@ -9,7 +9,7 @@ import { JournalIds } from "./replay-order";
 
 /**
  * Money Plus's employee "Exercise & Sell" (`act` 19), rebuilt as the
- * same-day-sale employee exercise Monize writes from Employee options
+ * same-day-sale employee exercise Pryvanta writes from Employee options
  * (`docs/specs/stock-options.md` section 8; the maintainer's decision of
  * 2026-12-20, issue #3166).
  *
@@ -17,7 +17,7 @@ import { JournalIds } from "./replay-order";
  * sample, the row sits on the grant with `TRN_INV.qty` the options exercised
  * and `dPrice` the sale price, and its cash, `qty x (dPrice - strike)` less any
  * commission, is paired through `TRN_XFER` with the grant account's cash.
- * Money records no trade of the underlying. Monize's group is the
+ * Money records no trade of the underlying. Pryvanta's group is the
  * `OPTION_EXERCISE` row on the grant (the units, the strike as price, total 0,
  * linked to the BUY), a BUY of the units at the strike whose
  * `basis_adjustment` is the spread (NSO) or 0 (ISO), and a SELL at the sale

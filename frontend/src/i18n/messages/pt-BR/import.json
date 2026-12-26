@@ -760,9 +760,9 @@
     "deletedExplainer": "Essas transações não estão mais no arquivo do KMyMoney. A Pryvanta as mantém; exclua-as manualmente se elas não devem ficar.",
     "listTruncated": "Mostrando as primeiras {shown} de {total}.",
     "reason": {
-      "deletedInMonize": "Excluída na Pryvanta",
-      "changedInMonize": "Editada na Pryvanta",
-      "reconciledInMonize": "Reconciliada na Pryvanta",
+      "deletedInPryvanta": "Excluída na Pryvanta",
+      "changedInPryvanta": "Editada na Pryvanta",
+      "reconciledInPryvanta": "Reconciliada na Pryvanta",
       "investmentChanged": "Transação de investimento",
       "shapeChanged": "Divisão ou conta alterada",
       "deletedInKmy": "Excluída no KMyMoney"
@@ -771,15 +771,15 @@
       "date": "Data",
       "account": "Conta",
       "payee": "Favorecido",
-      "monize": "Na Pryvanta",
+      "pryvanta": "Na Pryvanta",
       "kmy": "No KMyMoney",
       "reason": "Motivo"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Saldos iniciais diferentes",
-    "openingBalance": "{account}: {kmyAmount} no KMyMoney, {monizeAmount} na Pryvanta. A Pryvanta mantém o próprio.",
+    "openingBalance": "{account}: {kmyAmount} no KMyMoney, {pryvantaAmount} na Pryvanta. A Pryvanta mantém o próprio.",
     "schedulesHeading": "Transações agendadas atrasadas em relação ao KMyMoney",
-    "scheduleBehind": "{name}: próximo vencimento em {kmyDate} no KMyMoney, {monizeDate} na Pryvanta. Não lance uma ocorrência que o KMyMoney já registrou.",
+    "scheduleBehind": "{name}: próximo vencimento em {kmyDate} no KMyMoney, {pryvantaDate} na Pryvanta. Não lance uma ocorrência que o KMyMoney já registrou.",
     "mappedAccount": "Sincronizada com o KMyMoney: sempre importada, na moeda desta conta.",
     "resultHeading": "O que a sincronização fez",
     "verificationNote": "Uma transação mantida como está na Pryvanta, ou mantida depois que o KMyMoney a excluiu, é uma diferença legítima na verificação de saldos abaixo."

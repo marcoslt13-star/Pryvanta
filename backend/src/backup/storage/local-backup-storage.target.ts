@@ -28,7 +28,7 @@ import {
 
 /**
  * Folder automatic backups are written to when BACKUP_CONTAINER_DIR is unset.
- * Monize runs in a container, so this is a container path: mount a host folder
+ * Pryvanta runs in a container, so this is a container path: mount a host folder
  * there (see .env.example and the docker-compose files).
  */
 export const DEFAULT_BACKUP_CONTAINER_DIR = "/data/backups";
@@ -685,7 +685,7 @@ export class LocalBackupStorageTarget implements BackupStorageTarget {
  * Join `filename` onto `basePath` and refuse a result outside the base
  * (CWE-22). The boundary is the platform's separator, so on Windows a drive
  * change (`D:\x`), a UNC path or `..\..\Windows` resolves outside
- * `C:\Monize\backups` and is refused exactly as `../../etc` is on POSIX.
+ * `C:\Pryvanta\backups` and is refused exactly as `../../etc` is on POSIX.
  *
  * `pathApi` exists so the win32 semantics can be proven on a Linux runner with
  * `path.win32` (the pattern `common/jest-config.guard.spec.ts` follows); every
@@ -712,7 +712,7 @@ export function safeBackupPath(
 /**
  * Validate a user- or operator-supplied folder path and return its normalized
  * form: absolute on the host platform (`/data/backups` on POSIX,
- * `C:\Monize\backups` on Windows), no `..`, no null bytes, and already in the
+ * `C:\Pryvanta\backups` on Windows), no `..`, no null bytes, and already in the
  * form `resolve` would give it. `pathApi` is injectable for the same reason
  * as in `safeBackupPath`.
  */

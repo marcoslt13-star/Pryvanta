@@ -8,7 +8,7 @@ describe("log viewer service", () => {
   let root: string;
   let logs: string;
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "monize-viewer-"));
+    root = mkdtempSync(join(tmpdir(), "pryvanta-viewer-"));
     logs = join(root, "logs");
     mkdirSync(logs);
     writeFileSync(join(root, "config.json"), "SECRET-CONFIG\n");

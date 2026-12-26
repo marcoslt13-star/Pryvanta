@@ -100,7 +100,7 @@ export interface BankSyncAccount {
   identifierMasked: string | null;
   /**
    * The bank's full account identifier (IBAN or number), normalized. It is the
-   * owner's own data with the sensitivity of a Monize account number, and is
+   * owner's own data with the sensitivity of a Pryvanta account number, and is
    * here only to prefill a new account's number; lists show `identifierMasked`.
    */
   accountIdentifier: string | null;
@@ -110,7 +110,7 @@ export interface BankSyncAccount {
    */
   cashAccountType: string | null;
   currencyCode: string | null;
-  /** The Monize account this bank account is mapped to, or null when unlinked. */
+  /** The Pryvanta account this bank account is mapped to, or null when unlinked. */
   accountId: string | null;
   syncFromDate: string | null;
   lastSyncedAt: string | null;
@@ -192,13 +192,13 @@ export interface UpdateBankSyncAccount {
   syncFromDate?: string;
 }
 
-/** A bank account the server linked to the Monize account its number names. */
+/** A bank account the server linked to the Pryvanta account its number names. */
 export interface BankSyncLinkedMatch {
   bankAccountId: string;
   accountId: string;
 }
 
-/** A bank account two or more Monize accounts could be; nothing was linked. */
+/** A bank account two or more Pryvanta accounts could be; nothing was linked. */
 export interface BankSyncMatchSuggestion {
   bankAccountId: string;
   accountIds: string[];
@@ -298,13 +298,13 @@ export interface BankSyncPreviewSummary {
 export interface BankSyncPreview {
   history?: { dateFrom: string; dateTo: string; remaining: boolean };
   bankAccountId: string;
-  /** The Monize account's currency; every figure below is in it. */
+  /** The Pryvanta account's currency; every figure below is in it. */
   currencyCode: string;
   rows: BankSyncPreviewRow[];
   labels: BankSyncPreviewLabels;
   summary: BankSyncPreviewSummary;
   /** Decimal strings. */
-  monizeBalance: string;
+  pryvantaBalance: string;
   balanceAfter: string;
   /** What the bank reported, or null when it reported none. */
   bankBalance: {

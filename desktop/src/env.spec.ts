@@ -23,7 +23,7 @@ const CONFIG: ChildEnvConfig = {
     databaseAppPassword: generateSecret(),
   },
 };
-const PATHS = dataPathsFor("C:\\Users\\a\\AppData\\Local\\Monize", "win32");
+const PATHS = dataPathsFor("C:\\Users\\a\\AppData\\Local\\Pryvanta", "win32");
 
 const HOSTILE: Record<string, string> = {
   HOST: "0.0.0.0",
@@ -43,7 +43,7 @@ const HOSTILE: Record<string, string> = {
   ENCRYPTION_KEY: "",
   ELECTRON_RUN_AS_NODE: "0",
   RLS_MODE: "off",
-  DATABASE_APP_USER: "monize",
+  DATABASE_APP_USER: "pryvanta",
   DATABASE_APP_PASSWORD: "",
   Path: "C:\\Windows\\System32",
   SystemRoot: "C:\\Windows",
@@ -59,7 +59,7 @@ describe("the backend's database identity", () => {
   // runtime role with enforcement on, whatever the parent environment says.
   it("connects as the runtime role with row-level security enforced", () => {
     expect(backend.RLS_MODE).toBe("enforce");
-    expect(backend.DATABASE_APP_USER).toBe("monize_app");
+    expect(backend.DATABASE_APP_USER).toBe("pryvanta_app");
     expect(backend.DATABASE_APP_USER).not.toBe(backend.DATABASE_USER);
     expect(backend.DATABASE_APP_PASSWORD).toBe(
       CONFIG.secrets.databaseAppPassword,
@@ -131,21 +131,21 @@ describe("composeBackendEnv", () => {
       HOSTNAME: "127.0.0.1",
       DATABASE_HOST: "127.0.0.1",
       DATABASE_PORT: "6433",
-      DATABASE_USER: "monize",
+      DATABASE_USER: "pryvanta",
       DATABASE_PASSWORD: CONFIG.secrets.databasePassword,
       RLS_MODE: "enforce",
-      DATABASE_APP_USER: "monize_app",
+      DATABASE_APP_USER: "pryvanta_app",
       DATABASE_APP_PASSWORD: CONFIG.secrets.databaseAppPassword,
-      DATABASE_NAME: "monize",
+      DATABASE_NAME: "pryvanta",
       JWT_SECRET: CONFIG.secrets.jwtSecret,
       ENCRYPTION_KEY: CONFIG.secrets.encryptionKey,
       PUBLIC_APP_URL: "http://127.0.0.1:4380",
       CORS_ORIGIN: "http://127.0.0.1:4380",
       DISABLE_HTTPS_HEADERS: "true",
-      BACKUP_CONTAINER_DIR: "C:\\Users\\a\\AppData\\Local\\Monize\\backups",
+      BACKUP_CONTAINER_DIR: "C:\\Users\\a\\AppData\\Local\\Pryvanta\\backups",
       ATTACHMENT_CONTAINER_DIR:
-        "C:\\Users\\a\\AppData\\Local\\Monize\\attachments",
-      BACKUP_ALLOWED_ROOTS: "C:\\Users\\a\\AppData\\Local\\Monize\\backups",
+        "C:\\Users\\a\\AppData\\Local\\Pryvanta\\attachments",
+      BACKUP_ALLOWED_ROOTS: "C:\\Users\\a\\AppData\\Local\\Pryvanta\\backups",
       UPDATE_CHECK_ENABLED: "false",
     });
   });

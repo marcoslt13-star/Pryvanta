@@ -96,7 +96,7 @@ const REFERENCE_DATA: ReadonlyArray<[string, string]> = [
   ],
   [
     'bank-sync:',
-    "bank sync status, institutions and connections with their bank accounts: the bank's own balance and the sync outcome, none of it summed from Monize transactions. The sync routes drop it themselves and, when a row was written, the balance caches as well",
+    "bank sync status, institutions and connections with their bank accounts: the bank's own balance and the sync outcome, none of it summed from Pryvanta transactions. The sync routes drop it themselves and, when a row was written, the balance caches as well",
   ],
 ];
 

@@ -14,12 +14,12 @@ import { Transaction } from "../../transactions/entities/transaction.entity";
 
 /**
  * The ledger behind INV-BANKSYNC-001 (docs/specs/bank-sync.md sections 3, 4 and
- * 7): "this provider transaction was imported into this Monize account".
+ * 7): "this provider transaction was imported into this Pryvanta account".
  * `UNIQUE (account_id, external_key)` is the mechanism that makes an import
  * happen at most once; the row is inserted `ON CONFLICT DO NOTHING` before the
- * transaction row, in the same transaction. It is keyed on the Monize account,
+ * transaction row, in the same transaction. It is keyed on the Pryvanta account,
  * not the connection, and `transactionId` is ON DELETE SET NULL so a deleted
- * Monize transaction keeps its ledger row and is not brought back.
+ * Pryvanta transaction keeps its ledger row and is not brought back.
  */
 @Entity("bank_sync_imported_transactions")
 @Unique("uq_bank_sync_imported_transactions_key", ["accountId", "externalKey"])
@@ -49,7 +49,7 @@ export class BankSyncImportedTransaction {
   @Column({ type: "varchar", name: "external_key", length: 255 })
   externalKey: string;
 
-  /** Null after the Monize transaction was deleted. */
+  /** Null after the Pryvanta transaction was deleted. */
   @Column({ type: "uuid", name: "transaction_id", nullable: true })
   transactionId: string | null;
 

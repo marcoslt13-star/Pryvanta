@@ -871,7 +871,7 @@ describe("writeCategoryAttributes", () => {
     expect(db.categories[0].tax_form_id).toBe("form-mine");
   });
 
-  it("writes a Money category that maps onto the same Monize category once, the lowest handle first", async () => {
+  it("writes a Money category that maps onto the same Pryvanta category once, the lowest handle first", async () => {
     const db = fakeDb({ categories: [categoryRow()] });
     const { manager } = managerFor(db);
 

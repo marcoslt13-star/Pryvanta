@@ -52,7 +52,7 @@ describe("RelayAttachmentStore", () => {
     expect(ref.filename).toBe("chart.png");
     expect(ref.kind).toBe("image");
     expect(ref.mediaType).toBe("image/png");
-    expect(ref.uri).toBe(`monize-attachment://${ref.id}`);
+    expect(ref.uri).toBe(`pryvanta-attachment://${ref.id}`);
 
     const stored = await store.get(USER, ref.id);
     expect(stored?.data.toString("base64")).toBe(PNG_BASE64);

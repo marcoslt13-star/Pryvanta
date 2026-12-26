@@ -120,7 +120,7 @@ function readRateRecords(body: unknown): RateRecord[] | null {
 /**
  * `[{ iso_code, type, ... }]`, kept to `type: "currency"`: a coin is priced by
  * the crypto provider alone (INV-CRYPTO-002) and a metal is not a currency
- * Monize holds. A list with no currency in it is not one this adapter can act on.
+ * Pryvanta holds. A list with no currency in it is not one this adapter can act on.
  */
 function readCurrencyList(body: unknown): ReadonlySet<string> | null {
   if (!Array.isArray(body)) return null;

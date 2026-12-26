@@ -51,6 +51,23 @@ helm install pryvanta ./helm -n pryvanta --create-namespace \
 helm template pryvanta ./helm -n pryvanta
 ```
 
+## Upgrading from the `monize` chart
+
+The chart, its workloads, its claims and the default runtime role were renamed to `pryvanta`. A release installed from the `monize` chart upgrades with new, empty claims unless you point it at the old ones (they are kept, not deleted):
+
+```yaml
+backend:
+  persistence:
+    backups:
+      existingClaim: monize-backend-backups
+    attachments:
+      existingClaim: monize-backend-attachments
+  rls:
+    DATABASE_APP_USER: monize_app
+```
+
+Set only the claims you had enabled. `DATABASE_APP_USER` matters when the role was provisioned outside the app (CNPG).
+
 ## Routing Options
 
 This chart supports two mutually exclusive routing strategies:

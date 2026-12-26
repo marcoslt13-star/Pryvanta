@@ -15,7 +15,7 @@ import type {
   EmailReceiptOAuthProviders,
 } from '@/types/email-receipts';
 
-/** Where the user removes the grant at the provider; Monize cannot revoke it from here. */
+/** Where the user removes the grant at the provider; Pryvanta cannot revoke it from here. */
 const PROVIDER_PERMISSIONS_URL: Record<EmailReceiptOAuthProvider, string> = {
   google: 'https://myaccount.google.com/permissions',
   microsoft: 'https://myapps.microsoft.com',
@@ -34,7 +34,7 @@ interface OAuthMailboxPanelProps {
  * disconnect, and the four settings it has (saved by `PATCH /settings`, since
  * there is no host, port or password to send).
  *
- * Disconnecting deletes Monize's stored token and nothing else; the grant stays
+ * Disconnecting deletes Pryvanta's stored token and nothing else; the grant stays
  * at the provider until the user removes it there, so the panel says so and
  * links to the page where that is done.
  */

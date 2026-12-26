@@ -3,8 +3,8 @@ import { getPushSupport } from '@/lib/push';
 /**
  * The page's side of the native-shell contract (`docs/frontend/shell-contract.md`).
  *
- * This is the only module that reads `window.__MONIZE_SHELL__`,
- * `window.__MONIZE_SHELL_NOTIFICATIONS__`, `window.__MONIZE_SHELL_MENU__` or
+ * This is the only module that reads `window.__PRYVANTA_SHELL__`,
+ * `window.__PRYVANTA_SHELL_NOTIFICATIONS__`, `window.__PRYVANTA_SHELL_MENU__` or
  * `window.Capacitor`, and
  * `SHELL_CAPABILITIES` is the only place a shell kind is named. Components ask for a capability, never for a kind, so a third shell or
  * a renamed flag is a change here and nowhere else.
@@ -20,11 +20,11 @@ export interface Shell {
 declare global {
   interface Window {
     /** Set by a native shell's preload; absent in an ordinary browser. */
-    __MONIZE_SHELL__?: unknown;
+    __PRYVANTA_SHELL__?: unknown;
     /** The Electron preload's notification bridge: `{ publish(snapshot) }`. */
-    __MONIZE_SHELL_NOTIFICATIONS__?: unknown;
+    __PRYVANTA_SHELL_NOTIFICATIONS__?: unknown;
     /** The Electron preload's shell menu: `{ open() }`. */
-    __MONIZE_SHELL_MENU__?: unknown;
+    __PRYVANTA_SHELL_MENU__?: unknown;
     /** Present in a Capacitor WebView; its bridge does not set the flag. */
     Capacitor?: { isNativePlatform?: () => boolean } & Record<string, unknown>;
   }
@@ -35,7 +35,7 @@ interface ShellCapabilities {
   canReceivePush: boolean;
   /** The shell sends a foreign-origin navigation to the system browser. */
   opensExternalLinksNatively: boolean;
-  /** The operating system hands `monize://` URLs to the shell. */
+  /** The operating system hands `pryvanta://` URLs to the shell. */
   supportsDeepLinks: boolean;
   /**
    * The shell raises the operating system's own notifications from what this
@@ -79,7 +79,7 @@ function isShellKind(value: unknown): value is ShellKind {
 export function detectShell(): Shell | null {
   if (typeof window === 'undefined') return null;
 
-  const flag = window.__MONIZE_SHELL__;
+  const flag = window.__PRYVANTA_SHELL__;
   if (typeof flag === 'object' && flag !== null) {
     const { kind, version } = flag as { kind?: unknown; version?: unknown };
     if (isShellKind(kind) && typeof version === 'string') {
@@ -155,7 +155,7 @@ interface NotificationBridge {
 
 function notificationBridge(): NotificationBridge | null {
   if (typeof window === 'undefined') return null;
-  const bridge = window.__MONIZE_SHELL_NOTIFICATIONS__;
+  const bridge = window.__PRYVANTA_SHELL_NOTIFICATIONS__;
   if (typeof bridge !== 'object' || bridge === null) return null;
   return typeof (bridge as { publish?: unknown }).publish === 'function'
     ? (bridge as NotificationBridge)
@@ -198,7 +198,7 @@ interface ShellMenuBridge {
 
 function shellMenuBridge(): ShellMenuBridge | null {
   if (typeof window === 'undefined') return null;
-  const bridge = window.__MONIZE_SHELL_MENU__;
+  const bridge = window.__PRYVANTA_SHELL_MENU__;
   if (typeof bridge !== 'object' || bridge === null) return null;
   return typeof (bridge as { open?: unknown }).open === 'function'
     ? (bridge as ShellMenuBridge)

@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "[XX-{amount} as of {date}-XX]",
       "balanceNotReported": "[XX-Not reported by the bank-XX]",
       "balanceNotSynced": "[XX-Not synced yet-XX]",
-      "monizeBalance": "[XX-Pryvanta balance-XX]",
+      "pryvantaBalance": "[XX-Pryvanta balance-XX]",
       "difference": "[XX-Difference-XX]",
       "differenceHelp": "[XX-The bank balance is what the bank reported on the date shown. It can include transactions the bank has not booked yet, or booked after that date, so a small difference is normal between syncs.-XX]",
-      "differenceHidden": "[XX-The bank balance is in {bankCurrency} and the Pryvanta account is in {monizeCurrency}, so no difference is shown.-XX]",
+      "differenceHidden": "[XX-The bank balance is in {bankCurrency} and the Pryvanta account is in {pryvantaCurrency}, so no difference is shown.-XX]",
       "deletedNote": "[XX-A transaction you delete in Pryvanta is not imported again by a later sync, so a deleted row stays deleted.-XX]",
       "createNew": "[XX-Create a new account-XX]",
       "suggestedName": "[XX-{type} {number}-XX]",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "[XX-The bank reports this account as a card, but the type of {account} is {type}, not {creditCard}. A card's transactions would be imported into the wrong kind of account.-XX]",
-      "monizeCard": "[XX-The type of {account} is {creditCard}, but the bank reports this account as: {bankType}. Check that this is the right bank account.-XX]",
+      "pryvantaCard": "[XX-The type of {account} is {creditCard}, but the bank reports this account as: {bankType}. Check that this is the right bank account.-XX]",
       "confirm": "[XX-I understand, link these accounts anyway-XX]"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "[XX-Importing...-XX]",
       "importFailed": "[XX-Could not import the transactions-XX]",
       "planChanged": "[XX-The bank's data changed since this preview, so nothing was imported. The preview was read again: check it and import once more.-XX]",
-      "monizeBalance": "[XX-Pryvanta balance now-XX]",
+      "pryvantaBalance": "[XX-Pryvanta balance now-XX]",
       "balanceAfter": "[XX-Pryvanta balance after the import-XX]",
       "bankBalance": "[XX-Bank balance-XX]",
       "bankBalanceAsOf": "[XX-{amount} as of {date}-XX]",
       "bankBalanceNotReported": "[XX-Not reported by the bank-XX]",
       "difference": "[XX-Difference after the import-XX]",
       "differenceHelp": "[XX-The bank balance minus the Pryvanta balance after the import. Zero means the two agree. The bank balance can include transactions the bank has not booked yet, so a small difference is normal.-XX]",
-      "differenceHidden": "[XX-The bank balance is in {bankCurrency} and the Pryvanta account is in {monizeCurrency}, so no difference is shown.-XX]",
+      "differenceHidden": "[XX-The bank balance is in {bankCurrency} and the Pryvanta account is in {pryvantaCurrency}, so no difference is shown.-XX]",
       "filterLabel": "[XX-Show transactions-XX]",
       "filter": {
         "all": "[XX-All-XX]",

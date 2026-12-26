@@ -32,7 +32,7 @@ import { ACCEPTED_ATTACHMENT_TYPES } from '@/types/attachment';
 
 const swSource = readFileSync(resolve(__dirname, '../../public/sw.js'), 'utf8');
 
-const ORIGIN = 'https://monize.test';
+const ORIGIN = 'https://pryvanta.test';
 
 interface SharedInput {
   name: string;

@@ -5,7 +5,7 @@ import type { TourDefinition, TourRequirement } from '../types';
 const QUICK_ADD_REQUIREMENTS: readonly TourRequirement[] = ['ownerView', 'transactionEntry'];
 
 /**
- * "Getting the most out of Monize": the features and shortcuts that make the
+ * "Getting the most out of Pryvanta": the features and shortcuts that make the
  * app more useful but are easy to miss -- payee lookup (and its free Google
  * Places allowance), email receipts and delivery tracking, payee and category
  * abbreviations, typed dates and the date-field keys, quick fill and the amount

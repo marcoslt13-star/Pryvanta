@@ -4,7 +4,7 @@ import { FrequencyType } from "../../../scheduled-transactions/dto/create-schedu
 import { TransactionStatus } from "../../../transactions/entities/transaction.entity";
 
 /**
- * Microsoft Money's coded values, and how they map onto Monize's domain.
+ * Microsoft Money's coded values, and how they map onto Pryvanta's domain.
  *
  * Every constant here is either **confirmed** against the committed fixtures
  * (see `mny-model.spec.ts`, which asserts the fixture evidence) or carried
@@ -46,7 +46,7 @@ const ACCOUNT_TYPE_BY_CODE: ReadonlyMap<number, AccountType> = new Map([
 ]);
 
 /**
- * The Monize account type for a Money `at` code, or null when the code is
+ * The Pryvanta account type for a Money `at` code, or null when the code is
  * unknown. Money has no separate savings type, so bank accounts land on
  * CHEQUING; the wizard lets the user change it.
  */
@@ -94,12 +94,12 @@ const STATUS_BY_CODE: ReadonlyMap<number, TransactionStatus> = new Map([
  * | 0x4000 | Loan-payment template | 50 rows, which is **exactly** the ten account-less `ps = 5` split parents plus their legs and those legs' transfer counterparts -- set equality in both directions, and one family per loan or mortgage account |
  * | 0x200000 | Member of a scheduled series | 4,653 of 4,692 are `frq != -1` templates, and no template lacks it |
  *
- * Only the two Monize acts on are exported; the rest are documented here and in
+ * Only the two Pryvanta acts on are exported; the rest are documented here and in
  * `docs/ms-money-data-model.md` so the next reader does not have to re-measure.
  */
 export const MNY_TRANSACTION_FLAG = {
   /**
-   * Transaction is voided. Monize imports it with status VOID.
+   * Transaction is voided. Pryvanta imports it with status VOID.
    *
    * PR #192's format reference called this 0x80, and 0x80 is the bit every loan
    * and mortgage payment carries -- so **every loan payment imported as VOID**,
@@ -187,7 +187,7 @@ export function isDebtAccountRow(flags: number): boolean {
 
 /**
  * The reference (Money's "Num" column) a `TRN.szId` holds, or null for a value
- * Monize has nothing to show.
+ * Pryvanta has nothing to show.
  *
  * **`szId` packs two fields into one string**: a leading digit saying what kind
  * of reference it is, then the reference itself. Imported whole, it reads as
@@ -310,7 +310,7 @@ export function isRecurrenceTemplate(frequency: number): boolean {
 }
 
 /**
- * The Monize status for a transaction. Voided wins over the reconciliation
+ * The Pryvanta status for a transaction. Voided wins over the reconciliation
  * state; an unknown `cs` falls back to UNRECONCILED, which is the safe
  * direction (a wrongly-reconciled row hides a real discrepancy).
  */
@@ -475,7 +475,7 @@ const UNIT_DAYS: Record<number, number> = {
 export interface MnyFrequencyMapping {
   readonly frequency: FrequencyType;
   /**
-   * True when Monize has no type for the cadence Money recorded, so the mapping
+   * True when Pryvanta has no type for the cadence Money recorded, so the mapping
    * changes how often the bill falls due and the mapper must warn per bill.
    * Every cadence Money's own picker offers maps exactly -- `EVERY4MONTHS` and
    * `EVERY2YEARS` were added for the last two of them -- so this is reserved
@@ -517,7 +517,7 @@ function nearestShorterFrequency(days: number): FrequencyType {
 }
 
 /**
- * Maps a Money recurrence onto a Monize frequency.
+ * Maps a Money recurrence onto a Pryvanta frequency.
  *
  * Returns null for an unknown `frq`, which the mapper reports (`unusableBill`,
  * with the raw pair) rather than guesses. The bill mapper asks the series' own

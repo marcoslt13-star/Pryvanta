@@ -1,13 +1,13 @@
 /**
  * The names local-network access answers on (docs/future-plans/
  * desktop-lan-access.md, L5, L7 and L8): the mDNS label the app claims for
- * itself, `monize` first and then `monize-2`, `monize-3` and so on when
+ * itself, `pryvanta` first and then `pryvanta-2`, `pryvanta-3` and so on when
  * another device on the network holds it, and the computer's own name, which
  * Windows answers for under `.local`.
  */
 
 export const MDNS_DOMAIN = "local";
-export const DEFAULT_MDNS_LABEL = "monize";
+export const DEFAULT_MDNS_LABEL = "pryvanta";
 
 /** How far the suffix goes before the claim gives up. */
 export const MAX_MDNS_SUFFIX = 99;
@@ -19,7 +19,7 @@ export function isMdnsLabel(value: unknown): value is string {
   return typeof value === "string" && LABEL.test(value);
 }
 
-/** `monize`, `monize-2`, ... `monize-99`. */
+/** `pryvanta`, `pryvanta-2`, ... `pryvanta-99`. */
 export function mdnsCandidate(index: number): string {
   return index <= 1 ? DEFAULT_MDNS_LABEL : `${DEFAULT_MDNS_LABEL}-${index}`;
 }

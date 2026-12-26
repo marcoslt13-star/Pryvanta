@@ -77,7 +77,7 @@ export interface MnyAccount {
   readonly favourite: boolean;
   /**
    * `fWatch`: Money's built-in "Investments to Watch" account. It tracks
-   * quotes, never money, so Monize imports it excluded from net worth.
+   * quotes, never money, so Pryvanta imports it excluded from net worth.
    */
   readonly watch: boolean;
   /** `mComment` */
@@ -275,7 +275,7 @@ export interface MnyTransaction {
   readonly billSeries: number | null;
   /**
    * `lHcls1`: the `CAT.hcat` of the classification-1 item this row carries, or
-   * null (Money writes -1 for none). Classifications become Monize tags.
+   * null (Money writes -1 for none). Classifications become Pryvanta tags.
    */
   readonly classification1: number | null;
   /** `lHcls2`: the classification-2 item, as `classification1`. */

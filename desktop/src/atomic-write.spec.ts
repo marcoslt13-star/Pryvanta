@@ -16,7 +16,7 @@ describe("writeFileAtomic", () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), "monize-atomic-"));
+    dir = mkdtempSync(join(tmpdir(), "pryvanta-atomic-"));
   });
 
   afterEach(() => {

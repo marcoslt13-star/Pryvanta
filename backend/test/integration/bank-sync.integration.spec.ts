@@ -187,7 +187,7 @@ describe("Bank sync (integration)", () => {
 
   async function seedBank(
     userId: string,
-    monizeAccountId: string | null,
+    pryvantaAccountId: string | null,
     over: { hash?: string; external?: string; institution?: string } = {},
   ): Promise<{ connectionId: string; bankAccountId: string }> {
     const [conn] = await query<{ id: string }>(
@@ -207,10 +207,10 @@ describe("Bank sync (integration)", () => {
        RETURNING id`,
       [userId, conn.id, over.external ?? "ext-1", over.hash ?? "hash-1"],
     );
-    if (monizeAccountId !== null) {
+    if (pryvantaAccountId !== null) {
       await asAlice(() =>
         bankSync.linkAccount(userId, bank.id, {
-          accountId: monizeAccountId,
+          accountId: pryvantaAccountId,
           syncFromDate: daysAgo(30),
         }),
       );
@@ -542,7 +542,7 @@ describe("Bank sync (integration)", () => {
       await sync();
       await asAlice(() => connections.disconnect(aliceId, connectionId));
       expect(await count("bank_sync_accounts")).toBe(0);
-      // The ledger is keyed on the Monize account, not the connection.
+      // The ledger is keyed on the Pryvanta account, not the connection.
       expect(await count("bank_sync_imported_transactions")).toBe(4);
 
       ({ connectionId, bankAccountId } = await seedBank(aliceId, accountId));
@@ -1952,7 +1952,7 @@ describe("Bank sync (integration)", () => {
         beforeCutoff: 1,
       });
       expect(view.currencyCode).toBe("PLN");
-      expect(view.monizeBalance).toBe("1000.0000");
+      expect(view.pryvantaBalance).toBe("1000.0000");
       expect(view.balanceAfter).toBe((OPENING + BANK_SUM).toFixed(4));
       expect(view.bankBalance).toMatchObject({
         amount: "2137.7500",
@@ -3502,7 +3502,7 @@ describe("Bank sync (integration)", () => {
         [bankId, identifier, type],
       );
 
-    const monizeAccount = async (
+    const pryvantaAccount = async (
       name: string,
       number: string | null,
       userId = aliceId,
@@ -3522,7 +3522,7 @@ describe("Bank sync (integration)", () => {
       ({ connectionId: freeConnectionId, bankAccountId: freeBankId } =
         await seedBank(aliceId, null, { hash: "h-m", external: "e-m" }));
       await identify(freeBankId, IBAN);
-      target = await monizeAccount("Everyday", NRB);
+      target = await pryvantaAccount("Everyday", NRB);
     });
 
     const match = () =>
@@ -3621,7 +3621,7 @@ describe("Bank sync (integration)", () => {
         accountId: target.id,
         syncFromDate: daysAgo(89),
       });
-      // The card account has no Monize account with its number: it stays unlinked.
+      // The card account has no Pryvanta account with its number: it stays unlinked.
       expect(accounts.find((a) => a.cashAccountType === "CARD")).toMatchObject({
         accountId: null,
       });
@@ -3638,7 +3638,7 @@ describe("Bank sync (integration)", () => {
     });
 
     it("links nothing and suggests both when two accounts carry the number", async () => {
-      const twin = await monizeAccount("Twin", IBAN);
+      const twin = await pryvantaAccount("Twin", IBAN);
 
       const answer = await match();
 
@@ -3656,12 +3656,12 @@ describe("Bank sync (integration)", () => {
       await db.query(`UPDATE accounts SET is_closed = true WHERE id = $1`, [
         target.id,
       ]);
-      const euro = await monizeAccount("Euro", NRB);
+      const euro = await pryvantaAccount("Euro", NRB);
       await db.query(
         `UPDATE accounts SET currency_code = 'EUR' WHERE id = $1`,
         [euro.id],
       );
-      await monizeAccount("Bob", NRB, bobId);
+      await pryvantaAccount("Bob", NRB, bobId);
 
       await expect(match()).resolves.toMatchObject({
         linked: [],

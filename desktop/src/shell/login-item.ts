@@ -11,7 +11,7 @@
  */
 
 /** The argument a login launch carries, so it can tell itself from a double-click. */
-export const LOGIN_LAUNCH_ARG = "--monize-login";
+export const LOGIN_LAUNCH_ARG = "--pryvanta-login";
 
 export function loginItemOffered(input: {
   readonly platform: string;

@@ -18,7 +18,7 @@ import { showFixtureInsights } from "./insights-fixture";
 // demo user is left without a provider, so nothing changes on its pages.
 
 const AI_USER = {
-  email: "avery.quinn@monize.example",
+  email: "avery.quinn@pryvanta.example",
   firstName: "Avery",
   lastName: "Quinn",
   password: E2E_DEFAULT_PASSWORD,

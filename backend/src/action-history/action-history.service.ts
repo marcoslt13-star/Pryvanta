@@ -600,7 +600,7 @@ function assertConversionUndoable(
  * confirmed. A transfer edit records no entry of its own, so the confirmation
  * can still be the newest action after the reader has stated another amount
  * for the leg, or turned it into an ordinary transaction; that figure is
- * theirs, not Monize's estimate (design decisions 4 and 5 of
+ * theirs, not Pryvanta's estimate (design decisions 4 and 5 of
  * docs/specs/provisional-amounts.md). Refused before any write.
  */
 function assertConfirmationUndoable(

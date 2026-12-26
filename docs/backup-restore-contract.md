@@ -737,7 +737,7 @@ cryptographic step-up in the repository rather than two.
 
 The wire names are historical. The header is `X-Restore-OIDC-Token` and the field
 is `oidcIdToken` (`backend/src/backup/backup-format.ts`,
-`frontend/src/lib/backupApi.ts`), but the value is a Monize-minted
+`frontend/src/lib/backupApi.ts`), but the value is a Pryvanta-minted
 re-authentication artifact, **not** an OIDC ID token — nothing verifies it against
 the provider's JWKS, and it would fail if it did. Do not add ID-token claim
 checks here on the strength of the name.
@@ -1122,7 +1122,7 @@ deployment's data, or server configuration; whole-instance disaster recovery is 
 separate backup of PostgreSQL and the attachment storage. On the Windows desktop
 build that backup is the whole data folder (`pgdata` and `attachments` together
 with the shell's configuration file and Chromium's key file) copied while the app
-is stopped, which is what `desktop/scripts/Backup-Monize.ps1` does; it restores
+is stopped, which is what `desktop/scripts/Backup-Pryvanta.ps1` does; it restores
 only under the same Windows account, because the configuration file holds the
 database passwords encrypted with DPAPI, so a new PC recovers from per-user
 backups instead. A person's own manual

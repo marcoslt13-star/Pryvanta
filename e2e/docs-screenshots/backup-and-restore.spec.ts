@@ -97,7 +97,7 @@ test("backup-restore-form", async () => {
   await backupCard()
     .getByLabel("Select backup file")
     .setInputFiles({
-      name: "monize-backup-2026-10-01.mzbe",
+      name: "pryvanta-backup-2026-10-01.mzbe",
       mimeType: "application/octet-stream",
       buffer: Buffer.concat([Buffer.from("MZBE"), Buffer.alloc(124)]),
     });
@@ -239,7 +239,7 @@ test.describe("Admin > Backups", () => {
 
 /** The user the restore runs as: a restore replaces all of its user's data. */
 const RESTORE_USER: DocsUser = {
-  email: "jamie.chen@monize.example",
+  email: "jamie.chen@pryvanta.example",
   firstName: "Jamie",
   lastName: "Chen",
   password: E2E_DEFAULT_PASSWORD,
@@ -276,7 +276,7 @@ test.describe("a completed restore", () => {
     const card = cardOf(heading);
     await card.getByRole("button", { name: "Restore from Backup..." }).click();
     await card.getByLabel("Select backup file").setInputFiles({
-      name: `monize-backup-${new Date().toISOString().slice(0, 10)}.json.gz`,
+      name: `pryvanta-backup-${new Date().toISOString().slice(0, 10)}.json.gz`,
       mimeType: "application/gzip",
       buffer: backup,
     });

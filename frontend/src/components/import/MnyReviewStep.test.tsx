@@ -378,7 +378,7 @@ describe('MnyReviewStep', () => {
     expect(defaultProps.onBack).toHaveBeenCalled();
   });
 
-  it('cannot untick the cash side Monize adds to an investment pair', () => {
+  it('cannot untick the cash side Pryvanta adds to an investment pair', () => {
     // It has no Money handle of its own, so there is nothing to exclude.
     render(
       <MnyReviewStep
@@ -752,7 +752,7 @@ describe('MnyReviewStep with a KMyMoney import', () => {
     );
   });
 
-  describe('names too long for Monize (issue #2313)', () => {
+  describe('names too long for Pryvanta (issue #2313)', () => {
     const sepa = `SEPA-LASTSCHRIFT ${'Mandatsreferenz MR-0042 '.repeat(15)}`.trim();
     const shortened = sepa.slice(0, 255).trimEnd();
     const nameFixes = {

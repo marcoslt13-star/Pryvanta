@@ -10,7 +10,7 @@ import { basename, dirname, join } from "path";
  * new one, never a truncated config that would read as a damaged install.
  */
 
-const TEMP_PREFIX = ".monize-tmp-";
+const TEMP_PREFIX = ".pryvanta-tmp-";
 
 function tempPathFor(finalPath: string): string {
   return join(

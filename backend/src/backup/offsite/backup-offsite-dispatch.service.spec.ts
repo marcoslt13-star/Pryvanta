@@ -137,7 +137,7 @@ function installLedger(
 }
 
 const s3Target = (): OffsiteS3Target => ({
-  bucket: "monize-offsite",
+  bucket: "pryvanta-offsite",
   region: "us-east-1",
   forcePathStyle: false,
   deadlineMs: 300000,
@@ -235,7 +235,7 @@ describe("BackupOffsiteDispatchService", () => {
   const key = (): string => offsiteObjectKey(USER_ID, FILENAME, digest);
 
   beforeEach(async () => {
-    root = mkdtempSync(join(tmpdir(), "monize-offsite-spec-"));
+    root = mkdtempSync(join(tmpdir(), "pryvanta-offsite-spec-"));
     // The real `local` target over a real directory, not a fake: the property
     // under test at "records a failure rather than reading a name this
     // deployment never wrote" is a property of the store's own name matching,
@@ -251,7 +251,7 @@ describe("BackupOffsiteDispatchService", () => {
     // The per-user namespace the target computed, which is where an artifact
     // this deployment wrote would actually be.
     folder = location.display;
-    bytes = Buffer.from("encrypted-monize-envelope-bytes");
+    bytes = Buffer.from("encrypted-pryvanta-envelope-bytes");
     digest = createHash("sha256").update(bytes).digest("hex");
     writeFileSync(join(folder, FILENAME), bytes);
     build();

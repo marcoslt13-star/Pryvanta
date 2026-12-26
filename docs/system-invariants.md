@@ -8040,7 +8040,7 @@ Enforcement         TokenService.refreshTokens takes lockTokenFamily, then a
                     response set. A predecessor whose successor has itself rotated,
                     or one presented after the window, is reuse. The browser
                     client serializes refreshes across tabs with the Web Locks API
-                    (frontend/src/lib/api.ts, monize-token-refresh), so the grace
+                    (frontend/src/lib/api.ts, pryvanta-token-refresh), so the grace
                     is the fallback rather than the common path.
 Concurrency scope   per token family
 Retry semantics     A retried rotation of the same token inside the grace gets an

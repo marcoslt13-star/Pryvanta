@@ -12,7 +12,7 @@ describe("startFrontendServer", () => {
     const spawner = fakeSpawner();
     const logger = memoryLogger();
     const launch = createChildLauncher({
-      execPath: "/opt/monize/Monize",
+      execPath: "/opt/pryvanta/Pryvanta",
       ...FAKE_PARENT_WATCH_DEPS,
       logger,
       spawn: spawner.spawn,
@@ -24,7 +24,7 @@ describe("startFrontendServer", () => {
     });
 
     const [spawned] = spawner.processes;
-    expect(spawned.command).toBe("/opt/monize/Monize");
+    expect(spawned.command).toBe("/opt/pryvanta/Pryvanta");
     // The parent-watch preload first, by absolute path, then the image's CMD.
     expect(spawned.args).toEqual([
       "--require",

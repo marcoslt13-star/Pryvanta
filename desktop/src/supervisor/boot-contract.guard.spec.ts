@@ -179,7 +179,7 @@ const SAMPLE = {
 };
 const BACKEND_ENV = composeBackendEnv(
   SAMPLE,
-  dataPathsFor("/data/Monize", "linux"),
+  dataPathsFor("/data/Pryvanta", "linux"),
   { DEMO_MODE: "true" },
 );
 const FRONTEND_ENV = composeFrontendEnv(SAMPLE, {});
@@ -359,7 +359,7 @@ describe("the health routes the supervisor polls exist", () => {
 });
 
 describe("what the supervisor spawns is the containers' commands behind the named desktop-only prefixes", () => {
-  const RESOURCES = "/opt/monize/resources";
+  const RESOURCES = "/opt/pryvanta/resources";
   /** Arguments the desktop adds to every child: the orphan guard, never a layer argument. */
   const DESKTOP_ONLY_PREFIX = parentWatchArgs(
     parentWatchPath(RESOURCES, "linux"),
@@ -420,14 +420,14 @@ describe("what the supervisor spawns is the containers' commands behind the name
     const supervisor = createSupervisor({
       paths: {
         resourcesDir: RESOURCES,
-        data: dataPathsFor("/data/Monize", "linux"),
+        data: dataPathsFor("/data/Pryvanta", "linux"),
       },
       config: { ports: SAMPLE.ports },
       secrets: SAMPLE.secrets,
       logger: memoryLogger(),
       postgres: fakePostgres(journal),
       baseEnv: {},
-      execPath: "/opt/monize/Monize",
+      execPath: "/opt/pryvanta/Pryvanta",
       platform: "linux",
       spawn: spawner.spawn,
       fileExists: () => true,
@@ -451,14 +451,14 @@ describe("what the supervisor spawns is the containers' commands behind the name
   it("the backend's own prefix is two arguments, a --require of its staged preload's absolute path", () => {
     expect(BACKEND_ONLY_PREFIX).toEqual([
       "--require",
-      "/opt/monize/resources/shell/backend-deps.cjs",
+      "/opt/pryvanta/resources/shell/backend-deps.cjs",
     ]);
   });
 
   it("the prefix is two arguments, a --require of the staged preload's absolute path", () => {
     expect(DESKTOP_ONLY_PREFIX).toEqual([
       "--require",
-      "/opt/monize/resources/shell/parent-watch.cjs",
+      "/opt/pryvanta/resources/shell/parent-watch.cjs",
     ]);
   });
 

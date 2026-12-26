@@ -108,7 +108,7 @@ export class BankSyncSelectionRefusedException extends BadRequestException {}
 export interface BankSyncWriteInput {
   userId: string;
   bankAccountId: string;
-  /** The Monize account the sync read for; the write refuses when the link moved. */
+  /** The Pryvanta account the sync read for; the write refuses when the link moved. */
   accountId: string;
   /**
    * The cut-off date (`sync_from_date`) the plan was made against, as read at
@@ -203,7 +203,7 @@ export interface BankSyncWriteOutcome {
  * is skipped. Every other row first claims its ledger row with
  * `INSERT ... ON CONFLICT (account_id, external_key) DO NOTHING RETURNING id`;
  * nothing returned means the bank transaction was imported before, and nothing
- * else is written for it. The ledger is keyed on the Monize account, so the
+ * else is written for it. The ledger is keyed on the Pryvanta account, so the
  * claim holds across reconnects, and the unique index is what makes two
  * concurrent syncs converge.
  *
@@ -300,7 +300,7 @@ export class BankSyncWriterService {
         );
       }
 
-      // 2. The Monize account, locked for a balance write before it is read.
+      // 2. The Pryvanta account, locked for a balance write before it is read.
       await lockAccountsForBalanceWrite(m, [accountId], userId);
       const account = await m
         .getRepository(Account)

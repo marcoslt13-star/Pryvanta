@@ -29,7 +29,7 @@ import { BackupStoreLocation } from "@/backup/storage/backup-storage.interface";
  * a suite that quietly discovers nothing is a suite nobody notices is not running.
  */
 const ENDPOINT = process.env.BACKUP_STORE_S3_TEST_ENDPOINT;
-const BUCKET = process.env.BACKUP_STORE_S3_TEST_BUCKET ?? "monize-store-test";
+const BUCKET = process.env.BACKUP_STORE_S3_TEST_BUCKET ?? "pryvanta-store-test";
 
 describe("s3 backup store", () => {
   it("names the variable that turns the bucket-backed checks on", () => {

@@ -15,7 +15,7 @@ vi.mock('undici', () => ({
   fetch: (...args: Parameters<typeof fetch>) => globalThis.fetch(...args),
 }));
 
-const BASE = 'https://monize.example';
+const BASE = 'https://pryvanta.example';
 const MIB = 1024 * 1024;
 
 function upload(

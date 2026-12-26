@@ -13,7 +13,7 @@ import vm from 'node:vm';
 
 const swSource = readFileSync(resolve(__dirname, '../../public/sw.js'), 'utf8');
 
-const ORIGIN = 'https://monize.test';
+const ORIGIN = 'https://pryvanta.test';
 
 type Listener = (event: unknown) => unknown;
 
@@ -170,13 +170,13 @@ describe('service worker push handling', () => {
 
     await sw.dispatchPush({
       type: 'TEST',
-      title: 'Monize test notification',
+      title: 'Pryvanta test notification',
       body: 'Push notifications are working on this device.',
       target: '/settings',
     });
 
     expect(sw.shown).toHaveLength(1);
-    expect(sw.shown[0].title).toBe('Monize test notification');
+    expect(sw.shown[0].title).toBe('Pryvanta test notification');
     expect(sw.shown[0].options.body).toBe(
       'Push notifications are working on this device.',
     );
@@ -329,7 +329,7 @@ describe('service worker push handling', () => {
 
     await sw.dispatchPush({ title: 'a', body: 'b' });
 
-    expect(sw.shown[0].options.tag).toBe('monize');
+    expect(sw.shown[0].options.tag).toBe('pryvanta');
   });
 
   // A push with no readable payload still has to produce a notification: the
