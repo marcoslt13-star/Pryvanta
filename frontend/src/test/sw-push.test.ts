@@ -543,7 +543,7 @@ describe('service worker subscription rotation', () => {
       options: { applicationServerKey: KEY },
     });
 
-    expect(sw.posted).toEqual([{ type: 'monize-push-subscription-changed' }]);
+    expect(sw.posted).toEqual([{ type: 'pryvanta-push-subscription-changed' }]);
   });
 
   // Firefox -- where Web Push is most used -- fires this event with no
@@ -577,7 +577,7 @@ describe('service worker subscription rotation', () => {
     await sw.dispatchSubscriptionChange(oldSub, newSub);
 
     expect(sw.resubscribe).not.toHaveBeenCalled();
-    expect(sw.posted).toEqual([{ type: 'monize-push-subscription-changed' }]);
+    expect(sw.posted).toEqual([{ type: 'pryvanta-push-subscription-changed' }]);
   });
 
   // A failed resubscribe is exactly when the page needs to know: the panel is
@@ -592,7 +592,7 @@ describe('service worker subscription rotation', () => {
       options: { applicationServerKey: KEY },
     });
 
-    expect(sw.posted).toEqual([{ type: 'monize-push-subscription-changed' }]);
+    expect(sw.posted).toEqual([{ type: 'pryvanta-push-subscription-changed' }]);
   });
 
   it('does not reject when resubscribing fails', async () => {

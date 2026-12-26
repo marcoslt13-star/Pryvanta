@@ -88,11 +88,11 @@ export function CurrencyRateTable({
   const [localFilter, setLocalFilter] = useState<RateSourceFilter>('all');
   const filter = controlledFilter ?? localFilter;
   const [sortField, setSortField] = useLocalStorage<RateSortField>(
-    'monize-currency-rates-sort-field',
+    'pryvanta-currency-rates-sort-field',
     'date',
   );
   const [sortDirection, setSortDirection] = useLocalStorage<RateSortDirection>(
-    'monize-currency-rates-sort-dir',
+    'pryvanta-currency-rates-sort-dir',
     'desc',
   );
   const [currentPage, setCurrentPage] = useState(1);

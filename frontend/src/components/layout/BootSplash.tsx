@@ -1,6 +1,6 @@
 import { BOOT_BACKGROUND, BOOT_FOREGROUND, type ResolvedTheme } from '@/lib/pwa-theme';
 
-export const BOOT_SPLASH_ID = 'monize-boot-splash';
+export const BOOT_SPLASH_ID = 'pryvanta-boot-splash';
 
 // How long the boot screen waits before admitting something is wrong. Long
 // enough that a slow-but-working boot never shows it, short enough that a
@@ -25,7 +25,7 @@ export interface BootSplashStrings {
 }
 
 interface BootSplashProps {
-  // The resolved theme from the monize-resolved-theme cookie, or null when
+  // The resolved theme from the pryvanta-resolved-theme cookie, or null when
   // the cookie is absent -- in which case the palette follows the system
   // preference via prefers-color-scheme.
   bootTheme: ResolvedTheme | null;
@@ -92,7 +92,7 @@ html[data-theme='highcontrast'] #${BOOT_SPLASH_ID} .boot-splash-mark::before { d
   border: 3px solid currentColor;
   border-top-color: transparent;
   opacity: 0.4;
-  animation: monize-boot-spin 0.9s linear infinite;
+  animation: pryvanta-boot-spin 0.9s linear infinite;
 }
 #${BOOT_SPLASH_ID} .boot-splash-slow {
   position: absolute;
@@ -103,26 +103,26 @@ html[data-theme='highcontrast'] #${BOOT_SPLASH_ID} .boot-splash-mark::before { d
   line-height: 1.5;
   opacity: 0;
   visibility: hidden;
-  animation: monize-boot-reveal 0.4s ease-out ${SLOW_REVEAL_SECONDS}s forwards;
+  animation: pryvanta-boot-reveal 0.4s ease-out ${SLOW_REVEAL_SECONDS}s forwards;
 }
 #${BOOT_SPLASH_ID} .boot-splash-slow a {
   color: inherit;
   font-weight: 600;
   text-decoration: underline;
 }
-@keyframes monize-boot-spin { to { transform: rotate(360deg); } }
-@keyframes monize-boot-reveal { to { opacity: 1; visibility: visible; } }
-@keyframes monize-boot-logo-in { from { opacity: 0; transform: scale(0.72); } }
-@keyframes monize-boot-logo-breathe { 50% { transform: scale(1.06); } }
-@keyframes monize-boot-halo { 50% { opacity: 1; } }
+@keyframes pryvanta-boot-spin { to { transform: rotate(360deg); } }
+@keyframes pryvanta-boot-reveal { to { opacity: 1; visibility: visible; } }
+@keyframes pryvanta-boot-logo-in { from { opacity: 0; transform: scale(0.72); } }
+@keyframes pryvanta-boot-logo-breathe { 50% { transform: scale(1.06); } }
+@keyframes pryvanta-boot-halo { 50% { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   #${BOOT_SPLASH_ID} .boot-splash-logo {
     animation:
-      monize-boot-logo-in ${LOGO_IN_SECONDS}s cubic-bezier(0.34, 1.56, 0.64, 1) both,
-      monize-boot-logo-breathe 2.4s ease-in-out ${LOGO_IN_SECONDS}s infinite;
+      pryvanta-boot-logo-in ${LOGO_IN_SECONDS}s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      pryvanta-boot-logo-breathe 2.4s ease-in-out ${LOGO_IN_SECONDS}s infinite;
   }
   #${BOOT_SPLASH_ID} .boot-splash-mark::before {
-    animation: monize-boot-halo 2.4s ease-in-out ${LOGO_IN_SECONDS}s infinite;
+    animation: pryvanta-boot-halo 2.4s ease-in-out ${LOGO_IN_SECONDS}s infinite;
   }
 }
 @media (prefers-reduced-motion: reduce) {

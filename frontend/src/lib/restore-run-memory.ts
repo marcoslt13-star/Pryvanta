@@ -24,7 +24,7 @@ import { isUuid } from '@/lib/uuid';
  * one. sessionStorage survives both an in-app navigation and a reload; a
  * module variable holds the same entry where the browser refuses storage.
  */
-export const RESTORE_RUN_MEMORY_KEY = 'monize-restore-run';
+export const RESTORE_RUN_MEMORY_KEY = 'pryvanta-restore-run';
 
 /** As long as the server keeps a finished run; nothing is looked for after. */
 const MEMORY_WINDOW_MS = 24 * 60 * 60 * 1000;

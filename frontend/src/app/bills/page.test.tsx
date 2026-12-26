@@ -363,7 +363,7 @@ describe('BillsPage', () => {
     // The All / Bills / Deposits choice lives inside the folding filter panel;
     // start with the panel open so the type cases can reach it. The folded
     // panel has its own cases below.
-    localStorage.setItem('monize-bills-filters-expanded', 'true');
+    localStorage.setItem('pryvanta-bills-filters-expanded', 'true');
     // The Table / Calendar choice lives in the shared view-mode store, which
     // outlives a render: start every case on the list.
     useViewModeStore.getState().setView('bills', 'table');
@@ -1840,7 +1840,7 @@ describe('BillsPage', () => {
     });
 
     it('folds with the register\'s "Show filters" / "Hide" toggle', async () => {
-      localStorage.setItem('monize-bills-filters-expanded', 'false');
+      localStorage.setItem('pryvanta-bills-filters-expanded', 'false');
       render(<BillsPage />);
       await waitFor(() => expect(screen.getByTestId('scheduled-transaction-list')).toBeInTheDocument());
 
@@ -1855,8 +1855,8 @@ describe('BillsPage', () => {
     });
 
     it('counts and chips a type filter folded out of sight, and Clear resets it', async () => {
-      localStorage.setItem('monize-bills-filter-type', '"deposits"');
-      localStorage.setItem('monize-bills-filters-expanded', 'false');
+      localStorage.setItem('pryvanta-bills-filter-type', '"deposits"');
+      localStorage.setItem('pryvanta-bills-filters-expanded', 'false');
       render(<BillsPage />);
       await waitFor(() => expect(screen.getByTestId('scheduled-transaction-list')).toBeInTheDocument());
 
@@ -1870,19 +1870,19 @@ describe('BillsPage', () => {
     });
 
     it('shows the bill a link names even when the saved filters would hide it', async () => {
-      localStorage.setItem('monize-bills-filter-type', '"deposits"');
+      localStorage.setItem('pryvanta-bills-filter-type', '"deposits"');
       nav.searchParams = new URLSearchParams('highlight=st-1');
       render(<BillsPage />);
       await waitFor(() => expect(screen.getByTestId('scheduled-transaction-list')).toBeInTheDocument());
 
       expect(screen.getByText('Rent')).toBeInTheDocument();
       // The reader's filter is left as they saved it.
-      expect(localStorage.getItem('monize-bills-filter-type')).toBe('"deposits"');
+      expect(localStorage.getItem('pryvanta-bills-filter-type')).toBe('"deposits"');
     });
 
     it('removes the type filter from its chip', async () => {
-      localStorage.setItem('monize-bills-filter-type', '"bills"');
-      localStorage.setItem('monize-bills-filters-expanded', 'false');
+      localStorage.setItem('pryvanta-bills-filter-type', '"bills"');
+      localStorage.setItem('pryvanta-bills-filters-expanded', 'false');
       render(<BillsPage />);
       await waitFor(() => expect(screen.getByTestId('scheduled-transaction-list')).toBeInTheDocument());
 

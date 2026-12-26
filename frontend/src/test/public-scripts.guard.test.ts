@@ -67,7 +67,7 @@ function withBuiltFixture(
   check: (publicDir: string, projectDir: string) => void,
 ) {
   const projectDir = fs.mkdtempSync(
-    path.join(tmpdir(), 'monize-public-scripts-'),
+    path.join(tmpdir(), 'pryvanta-public-scripts-'),
   );
   const publicDir = path.join(projectDir, 'public');
   try {

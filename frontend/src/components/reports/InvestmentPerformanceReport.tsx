@@ -67,7 +67,7 @@ import { CHART_TOOLTIP_CLASS } from '@/lib/chart-style';
 import { TWR_SERIES_MAX_ACCOUNTS } from '@/lib/constants';
 import { CARD_CLASS } from '@/components/ui/Card';
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-investment-performance-accounts';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-investment-performance-accounts';
 
 // The comparison endpoint caps `securityIds` at 20 (`@ArrayMaxSize(20)` on
 // `PerformanceComparisonQueryDto`): sending more returns 400 and the whole chart

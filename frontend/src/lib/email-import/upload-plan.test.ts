@@ -49,10 +49,10 @@ describe("selectionExceedsLimit", () => {
 
 describe("names", () => {
   it("derives the stem and the part name", () => {
-    expect(nameStem("monize.mbox")).toBe("monize");
+    expect(nameStem("pryvanta.mbox")).toBe("pryvanta");
     expect(nameStem("dir/All mail.mbox")).toBe("All mail");
     expect(nameStem("mbox")).toBe("mbox");
-    expect(mboxPartName("monize", 3)).toBe("monize-3.mbox");
+    expect(mboxPartName("pryvanta", 3)).toBe("pryvanta-3.mbox");
   });
 });
 
@@ -63,7 +63,7 @@ describe("planMbox", () => {
     // 6 messages of 10 MiB: two per part (3 would be 30 MiB).
     const starts = Array.from({ length: 6 }, (_, i) => i * 10 * MB);
     const { parts, oversized } = planMbox(
-      "monize.mbox",
+      "pryvanta.mbox",
       bytes(60 * MB),
       starts,
     );
@@ -71,9 +71,9 @@ describe("planMbox", () => {
     expect(
       parts.map((p) => [p.file.name, p.file.size, p.messages, p.origin]),
     ).toEqual([
-      ["monize-1.mbox", 20 * MB, 2, "monize.mbox"],
-      ["monize-2.mbox", 20 * MB, 2, "monize.mbox"],
-      ["monize-3.mbox", 20 * MB, 2, "monize.mbox"],
+      ["pryvanta-1.mbox", 20 * MB, 2, "pryvanta.mbox"],
+      ["pryvanta-2.mbox", 20 * MB, 2, "pryvanta.mbox"],
+      ["pryvanta-3.mbox", 20 * MB, 2, "pryvanta.mbox"],
     ]);
   });
 

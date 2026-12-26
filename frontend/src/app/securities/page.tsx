@@ -71,8 +71,8 @@ function SecuritiesContent() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('active');
   const [currentPage, setCurrentPage] = useState(1);
-  const [sortField, setSortField] = useLocalStorage<SecuritySortField>('monize-securities-sort-field', 'symbol');
-  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('monize-securities-sort-dir', 'asc');
+  const [sortField, setSortField] = useLocalStorage<SecuritySortField>('pryvanta-securities-sort-field', 'symbol');
+  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('pryvanta-securities-sort-dir', 'asc');
   const [lastPriceUpdate, setLastPriceUpdate] = useState<string | null>(null);
   // The program whose post-save refresh is running; null hides the progress bar.
   const [bondRefreshProgramId, setBondRefreshProgramId] = useState<string | null>(null);

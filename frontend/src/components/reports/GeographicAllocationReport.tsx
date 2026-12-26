@@ -217,7 +217,7 @@ function CustomTooltip({ active, payload, formatCurrencyFull, holdingLabel }: {
   );
 }
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-geographic-allocation-accounts';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-geographic-allocation-accounts';
 
 export function GeographicAllocationReport() {
   const t = useTranslations('reports');

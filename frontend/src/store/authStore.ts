@@ -127,8 +127,8 @@ export const useAuthStore = create<AuthState>()(
         // SECURITY: Clear AI chat history so conversations don't leak across accounts
         try {
           if (typeof window !== 'undefined') {
-            window.localStorage.removeItem('monize:ai-chat-messages');
-            window.localStorage.removeItem('monize:monte-carlo-results');
+            window.localStorage.removeItem('pryvanta:ai-chat-messages');
+            window.localStorage.removeItem('pryvanta:monte-carlo-results');
           }
         } catch {
           // localStorage unavailable — nothing to do

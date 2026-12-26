@@ -1038,8 +1038,8 @@ describe('InvestmentTransactionForm', () => {
   });
 
   describe('Remembering the last entered date', () => {
-    const INVESTMENT_DATE_KEY = 'monize-last-investment-transaction-date';
-    const REGULAR_DATE_KEY = 'monize-last-transaction-date';
+    const INVESTMENT_DATE_KEY = 'pryvanta-last-investment-transaction-date';
+    const REGULAR_DATE_KEY = 'pryvanta-last-transaction-date';
 
     beforeEach(() => {
       sessionStorage.clear();

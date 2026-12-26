@@ -330,7 +330,7 @@ describe("IncomeVsExpensesReport", () => {
     start, end, expectedStart, expectedEnd, income, expenses,
   ) => {
     mockGetAllAccounts.mockResolvedValue([{ id: "acct-a", name: "Checking", accountType: "CHEQUING" }]);
-    localStorage.setItem("monize-reports-income-vs-expenses-accounts", JSON.stringify(["acct-a"]));
+    localStorage.setItem("pryvanta-reports-income-vs-expenses-accounts", JSON.stringify(["acct-a"]));
     mockRange.start = start;
     mockRange.end = end;
     const net = income - expenses;
@@ -815,7 +815,7 @@ describe("IncomeVsExpensesReport", () => {
 
     it("reopens on the accounts the user last chose", async () => {
       window.localStorage.setItem(
-        "monize-reports-income-vs-expenses-accounts",
+        "pryvanta-reports-income-vs-expenses-accounts",
         JSON.stringify(["acct-checking"]),
       );
       mockGetAllAccounts.mockResolvedValue(accounts);
@@ -830,7 +830,7 @@ describe("IncomeVsExpensesReport", () => {
   });
 
   describe("realized capital gains (issue #3076)", () => {
-    const REALIZED_KEY = "monize-reports-income-vs-expenses-include-realized";
+    const REALIZED_KEY = "pryvanta-reports-income-vs-expenses-include-realized";
     const accounts = [
       { id: "acct-checking", name: "Checking", accountType: "CHEQUING", accountSubType: null, linkedAccountId: null },
       { id: "acct-rrsp", name: "RRSP", accountType: "INVESTMENT", accountSubType: "INVESTMENT_CASH", linkedAccountId: null },
@@ -941,7 +941,7 @@ describe("IncomeVsExpensesReport", () => {
 
     it("keeps a chosen investment account for when realized gains are back on, but does not ask for it while they are off", async () => {
       window.localStorage.setItem(
-        "monize-reports-income-vs-expenses-accounts",
+        "pryvanta-reports-income-vs-expenses-accounts",
         JSON.stringify(["acct-checking", "acct-rrsp"]),
       );
       mockGetAllAccounts.mockResolvedValue(accounts);
@@ -1142,7 +1142,7 @@ describe("IncomeVsExpensesReport", () => {
     });
 
     describe("stacking toggle", () => {
-      const STACK_KEY = "monize-reports-income-vs-expenses-stack-tagged";
+      const STACK_KEY = "pryvanta-reports-income-vs-expenses-stack-tagged";
       const switchName = { name: "Include tagged transfers" };
       // The breakdown card below the chart draws its own Income/Expenses bars,
       // so the main chart's bar is the first of each key.
@@ -1176,7 +1176,7 @@ describe("IncomeVsExpensesReport", () => {
       });
 
       it("is hidden while realized gains are shown (issue #3076)", async () => {
-        window.localStorage.setItem("monize-reports-income-vs-expenses-include-realized", "true");
+        window.localStorage.setItem("pryvanta-reports-income-vs-expenses-include-realized", "true");
         mockGetIncomeVsExpenses.mockResolvedValue(withBuckets);
         render(<IncomeVsExpensesReport />);
         await screen.findByRole("tab", { name: "household" });
@@ -1184,7 +1184,7 @@ describe("IncomeVsExpensesReport", () => {
       });
 
       it("stays offered when a category group filter leaves realized gains out (issue #3076)", async () => {
-        window.localStorage.setItem("monize-reports-income-vs-expenses-include-realized", "true");
+        window.localStorage.setItem("pryvanta-reports-income-vs-expenses-include-realized", "true");
         mockGetCategoryGroups.mockResolvedValue([{ id: "g-1", name: "Household" }]);
         mockGetIncomeVsExpenses.mockResolvedValue(withBuckets);
         render(<IncomeVsExpensesReport />);
@@ -1661,7 +1661,7 @@ describe("IncomeVsExpensesReport: a reload is not the previous answer", () => {
     });
 
     it("leaves realized gains out under a category group filter, and says why", async () => {
-      window.localStorage.setItem("monize-reports-income-vs-expenses-include-realized", "true");
+      window.localStorage.setItem("pryvanta-reports-income-vs-expenses-include-realized", "true");
       render(<IncomeVsExpensesReport />);
       const picker = await screen.findByLabelText("Category groups");
       expect(screen.queryByText(/A sale belongs to no category group/)).toBeNull();
@@ -1678,7 +1678,7 @@ describe("IncomeVsExpensesReport: a reload is not the previous answer", () => {
     });
 
     it("does not ask for realized gains in the By group view, which has no place for them", async () => {
-      window.localStorage.setItem("monize-reports-income-vs-expenses-include-realized", "true");
+      window.localStorage.setItem("pryvanta-reports-income-vs-expenses-include-realized", "true");
       render(<IncomeVsExpensesReport />);
       const byGroupButton = await screen.findByRole("button", { name: "By group" });
       await waitFor(() =>
@@ -1745,7 +1745,7 @@ describe("IncomeVsExpensesReport: a reload is not the previous answer", () => {
 
     it("keeps the chosen accounts on a group drill", async () => {
       mockGetAllAccounts.mockResolvedValue([{ id: "acct-a", name: "Checking", accountType: "CHEQUING" }]);
-      localStorage.setItem("monize-reports-income-vs-expenses-accounts", JSON.stringify(["acct-a"]));
+      localStorage.setItem("pryvanta-reports-income-vs-expenses-accounts", JSON.stringify(["acct-a"]));
       fireEvent.click(await groupRow("Household"));
       expect(pushedParams().get("accountIds")).toBe("acct-a");
       expect(pushedParams().get("search")).toBe('group:="Household"');

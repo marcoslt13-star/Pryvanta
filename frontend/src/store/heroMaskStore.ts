@@ -16,7 +16,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
  * the dashboard starts hidden (`startVisit`), so a figure shown and forgotten is
  * not left on screen next time.
  */
-export const HERO_MASK_STORAGE_KEY = "monize-hero-mask";
+export const HERO_MASK_STORAGE_KEY = "pryvanta-hero-mask";
 
 interface HeroMaskState {
   /** Start every dashboard visit hidden. */

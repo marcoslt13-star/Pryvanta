@@ -70,7 +70,7 @@ export function useInvestmentData() {
   const t = useTranslations('investments');
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [selectedAccountIds, setSelectedAccountIds] = useLocalStorage<string[]>('monize-investments-accounts', []);
+  const [selectedAccountIds, setSelectedAccountIds] = useLocalStorage<string[]>('pryvanta-investments-accounts', []);
   // The column the brokerage register is sorted by. Part of the request, not
   // a filter: a change re-asks the server from page 1, because page 3 of one
   // order is a different set of rows from page 3 of another.

@@ -62,7 +62,7 @@ const HEADER_CLASS =
 const FIGURE_CELL =
   'p-0 text-right text-xs whitespace-nowrap sm:table-cell sm:px-4 sm:py-3 sm:text-sm';
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-realized-gains-accounts';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-realized-gains-accounts';
 
 export function RealizedGainsReport() {
   const t = useTranslations('reports');

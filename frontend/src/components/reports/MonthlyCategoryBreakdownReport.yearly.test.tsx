@@ -99,8 +99,8 @@ vi.mock('@/lib/pdf-export', () => ({
   exportToPdf: (...args: unknown[]) => mockExportToPdf(...args),
 }));
 
-const PERIOD_KEY = 'monize-reports-monthly-category-breakdown-period';
-const SORT_COLUMN_KEY = 'monize-reports-monthly-category-breakdown-sort-column';
+const PERIOD_KEY = 'pryvanta-reports-monthly-category-breakdown-period';
+const SORT_COLUMN_KEY = 'pryvanta-reports-monthly-category-breakdown-sort-column';
 
 const response = {
   currency: 'USD',
@@ -296,11 +296,11 @@ describe('MonthlyCategoryBreakdownReport yearly view', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Monthly' }));
     });
-    const monthly = mockSetters['monize-reports-monthly-category-breakdown-range'];
+    const monthly = mockSetters['pryvanta-reports-monthly-category-breakdown-range'];
     expect(monthly.range).toHaveBeenLastCalledWith('custom');
     expect(monthly.start).toHaveBeenLastCalledWith('2025-01-01');
     expect(monthly.end).toHaveBeenLastCalledWith('2025-12-31');
-    expect(mockSetters['monize-reports-monthly-category-breakdown-yearly-range'].range).not.toHaveBeenCalled();
+    expect(mockSetters['pryvanta-reports-monthly-category-breakdown-yearly-range'].range).not.toHaveBeenCalled();
     mockResolvedRange.start = '2024-11-15';
     mockResolvedRange.end = '2025-06-30';
   });
@@ -310,7 +310,7 @@ describe('MonthlyCategoryBreakdownReport yearly view', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Yearly' }));
     });
-    const yearly = mockSetters['monize-reports-monthly-category-breakdown-yearly-range'];
+    const yearly = mockSetters['pryvanta-reports-monthly-category-breakdown-yearly-range'];
     expect(yearly.range).toHaveBeenLastCalledWith('custom');
     expect(yearly.start).toHaveBeenLastCalledWith('2024-01-01');
     expect(yearly.end).toHaveBeenLastCalledWith('2025-12-31');
@@ -324,7 +324,7 @@ describe('MonthlyCategoryBreakdownReport yearly view', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Monthly' }));
     });
-    expect(mockSetters['monize-reports-monthly-category-breakdown-range'].range).not.toHaveBeenCalled();
+    expect(mockSetters['pryvanta-reports-monthly-category-breakdown-range'].range).not.toHaveBeenCalled();
     mockResolvedRange.start = '2024-11-15';
   });
 

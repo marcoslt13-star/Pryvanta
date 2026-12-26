@@ -503,12 +503,12 @@ describe('service worker share stash lifetime', () => {
       sw.shareRequest([{ name: 'a.png', type: 'image/png' }]),
     );
     // A cache from an older worker, which activate is entitled to drop.
-    await sw.caches.open('monize-static-v2');
+    await sw.caches.open('pryvanta-static-v2');
 
     await sw.dispatchActivate();
 
     expect(await sw.caches.keys()).toContain(SHARE_CACHE_NAME);
-    expect(await sw.caches.keys()).not.toContain('monize-static-v2');
+    expect(await sw.caches.keys()).not.toContain('pryvanta-static-v2');
     expect(sw.shareStore().size).toBeGreaterThan(0);
   });
 

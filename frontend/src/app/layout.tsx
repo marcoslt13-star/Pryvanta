@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { cookies, headers } from 'next/headers';
 import { Inter } from 'next/font/google';
+import Script from 'next/script';
+import { STORAGE_RENAME_SCRIPT } from '@/lib/storage-rename';
 import { Toaster } from 'react-hot-toast';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
@@ -134,6 +136,13 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className={inter.className}>
+        {/* Runs before any store reads the browser's saved values. */}
+        <Script
+          id="storage-rename"
+          strategy="beforeInteractive"
+          nonce={headersList.get('x-nonce') ?? undefined}
+          dangerouslySetInnerHTML={{ __html: STORAGE_RENAME_SCRIPT }}
+        />
         {/* Rendered in the body and hoisted into <head> by React. The link is
             hand-written rather than generated from a manifest.ts because the
             splash palette depends on the resolved-theme cookie, and cookies

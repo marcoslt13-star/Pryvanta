@@ -134,13 +134,13 @@ describe('useHiddenColumns', () => {
     act(() => {
       result.current.hide('refNumber');
     });
-    expect(JSON.parse(window.localStorage.getItem('monize-hidden-columns')!)).toEqual({
+    expect(JSON.parse(window.localStorage.getItem('pryvanta-hidden-columns')!)).toEqual({
       state: { columns: { transactions: ['refNumber'] } },
       version: 0,
     });
 
     window.localStorage.setItem(
-      'monize-hidden-columns',
+      'pryvanta-hidden-columns',
       JSON.stringify({
         state: { columns: { transactions: ['status', 'bogus'], nope: ['x'], investmentHoldings: 'x' } },
         version: 0,

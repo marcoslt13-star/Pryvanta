@@ -50,7 +50,7 @@ describe('useBillsFilters', () => {
       result.current.setFilterType('deposits');
     });
     expect(result.current.activeFilterCount).toBe(1);
-    expect(localStorage.getItem('monize-bills-filter-type')).toBe('"deposits"');
+    expect(localStorage.getItem('pryvanta-bills-filter-type')).toBe('"deposits"');
     act(() => {
       result.current.clearFilters();
     });

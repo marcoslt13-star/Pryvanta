@@ -14,7 +14,7 @@ describe('clearBrowserViewChoices', () => {
     useDateDisplayStore.setState({ compactMobileDates: false });
     window.localStorage.setItem(TRANSACTIONS_PANEL_STORAGE_KEYS.chart, 'true');
     window.localStorage.setItem(TRANSACTIONS_PANEL_STORAGE_KEYS.payeeWidget, 'false');
-    window.localStorage.setItem('monize-view-mode', '{"kept":true}');
+    window.localStorage.setItem('pryvanta-view-mode', '{"kept":true}');
 
     clearBrowserViewChoices();
 
@@ -22,6 +22,6 @@ describe('clearBrowserViewChoices', () => {
     expect(useDateDisplayStore.getState().compactMobileDates).toBeNull();
     expect(window.localStorage.getItem(TRANSACTIONS_PANEL_STORAGE_KEYS.chart)).toBeNull();
     expect(window.localStorage.getItem(TRANSACTIONS_PANEL_STORAGE_KEYS.payeeWidget)).toBeNull();
-    expect(window.localStorage.getItem('monize-view-mode')).toBe('{"kept":true}');
+    expect(window.localStorage.getItem('pryvanta-view-mode')).toBe('{"kept":true}');
   });
 });

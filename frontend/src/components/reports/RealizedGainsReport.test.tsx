@@ -843,7 +843,7 @@ describe('RealizedGainsReport', () => {
 
   it('restores the persisted account selection', async () => {
     window.localStorage.setItem(
-      'monize-reports-realized-gains-accounts',
+      'pryvanta-reports-realized-gains-accounts',
       JSON.stringify(['acc-1']),
     );
     mockGetRealizedGains.mockResolvedValue([]);

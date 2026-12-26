@@ -51,7 +51,7 @@ export async function openDocsSession(
   // The demo data saves the demo user's theme as dark; "system" hands the
   // choice back to the browser, where each project sets it.
   await apiFor(page).patch("/users/preferences", { theme: "system" });
-  await page.evaluate(() => window.localStorage.removeItem("monize-theme"));
+  await page.evaluate(() => window.localStorage.removeItem("pryvanta-theme"));
   await page.close();
   return context;
 }
@@ -176,7 +176,7 @@ export async function openFreshDocsUser(browser: Browser, user: DocsUser) {
     await loginUser(page, email, user.password);
     await dismissNotificationPrompt(page);
     await apiFor(page).patch("/users/preferences", { theme: "system" });
-    await page.evaluate(() => window.localStorage.removeItem("monize-theme"));
+    await page.evaluate(() => window.localStorage.removeItem("pryvanta-theme"));
     await page.close();
     return { context, close };
   } catch (error) {

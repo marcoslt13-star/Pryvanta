@@ -332,7 +332,7 @@ describe('MonthlyCategoryBreakdownReport: folding a group', () => {
 
   it('folds nothing when the stored value is not a list', async () => {
     window.localStorage.setItem(
-      'monize-reports-monthly-category-breakdown-collapsed-groups',
+      'pryvanta-reports-monthly-category-breakdown-collapsed-groups',
       JSON.stringify({ expense: true }),
     );
     await renderReport();

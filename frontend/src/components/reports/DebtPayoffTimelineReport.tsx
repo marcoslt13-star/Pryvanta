@@ -126,7 +126,7 @@ function DebtPayoffTooltip({ active, payload, label, payoffSchedule, formatCurre
   return null;
 }
 
-const ACCOUNT_STORAGE_KEY = 'monize-reports-debt-payoff-timeline-account';
+const ACCOUNT_STORAGE_KEY = 'pryvanta-reports-debt-payoff-timeline-account';
 
 export function DebtPayoffTimelineReport() {
   const t = useTranslations('reports');

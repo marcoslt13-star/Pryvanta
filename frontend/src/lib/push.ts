@@ -675,7 +675,7 @@ export async function disablePushOnThisDevice(
  * classifies as a revocation -- the conservative half: nothing is re-registered
  * behind the user's back, and the Enable button is still there.
  */
-const REGISTERED_ENDPOINT_KEY = 'monize.push.registeredEndpoint';
+const REGISTERED_ENDPOINT_KEY = 'pryvanta.push.registeredEndpoint';
 
 /**
  * The endpoint this browser registered, and WHOSE registration it was.
@@ -825,7 +825,7 @@ export function pushPromptState(input: {
   return null;
 }
 
-const PROMPT_DISMISSED_KEY = 'monize.push.promptDismissed';
+const PROMPT_DISMISSED_KEY = 'pryvanta.push.promptDismissed';
 
 interface PromptDismissal {
   userId: string;

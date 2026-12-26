@@ -7,12 +7,12 @@ import {
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 
 const STORAGE_KEYS = {
-  filterType: 'monize-bills-filter-type',
-  nameSearch: 'monize-bills-name-search',
-  payeeIds: 'monize-bills-payee-ids',
-  accountIds: 'monize-bills-account-ids',
-  categoryIds: 'monize-bills-category-ids',
-  filtersExpanded: 'monize-bills-filters-expanded',
+  filterType: 'pryvanta-bills-filter-type',
+  nameSearch: 'pryvanta-bills-name-search',
+  payeeIds: 'pryvanta-bills-payee-ids',
+  accountIds: 'pryvanta-bills-account-ids',
+  categoryIds: 'pryvanta-bills-category-ids',
+  filtersExpanded: 'pryvanta-bills-filters-expanded',
 } as const;
 
 /**

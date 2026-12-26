@@ -161,8 +161,8 @@ const NO_INCOMPLETE_DATA: IncompleteDataCauses = {
   rates: [],
   cash: [],
 };
-const RANGE_STORAGE_KEY = 'monize-reports-portfolio-value-range';
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-portfolio-value-accounts';
+const RANGE_STORAGE_KEY = 'pryvanta-reports-portfolio-value-range';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-portfolio-value-accounts';
 
 // A money cell inside a wrapped breakdown row: no padding of its own below `sm`
 // (the row's grid supplies it), this table's own `px-4 py-3 text-sm` from `sm`
@@ -330,7 +330,7 @@ export function PortfolioValueReport() {
   // Whether the chart stacks per-security contribution bands instead of a
   // single portfolio-total area. Persisted so the choice survives navigation.
   const [seriesMode, setSeriesMode] = useLocalStorage<'total' | 'securities'>(
-    'monize-reports-portfolio-value-series-mode',
+    'pryvanta-reports-portfolio-value-series-mode',
     'total',
   );
   const [loadedBreakdown, setBreakdown] = useState<SecuritiesBreakdown | null>(null);

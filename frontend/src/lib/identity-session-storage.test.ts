@@ -77,7 +77,7 @@ describe('clearIdentityScopedLocalStorage', () => {
 
   it("names the Investments registers' remembered filters", () => {
     expect([...IDENTITY_SCOPED_LOCAL_KEYS].sort()).toEqual(
-      ['monize-investments-brokerage-filters', 'monize-investments-cash-filters'].sort(),
+      ['pryvanta-investments-brokerage-filters', 'pryvanta-investments-cash-filters'].sort(),
     );
   });
 
@@ -85,13 +85,13 @@ describe('clearIdentityScopedLocalStorage', () => {
     for (const k of IDENTITY_SCOPED_LOCAL_KEYS) {
       window.localStorage.setItem(k, '{"search":"rent"}');
     }
-    window.localStorage.setItem('monize-density', '{"state":{}}');
+    window.localStorage.setItem('pryvanta-density', '{"state":{}}');
 
     clearIdentityScopedLocalStorage();
 
     for (const k of IDENTITY_SCOPED_LOCAL_KEYS) {
       expect(window.localStorage.getItem(k)).toBeNull();
     }
-    expect(window.localStorage.getItem('monize-density')).toBe('{"state":{}}');
+    expect(window.localStorage.getItem('pryvanta-density')).toBe('{"state":{}}');
   });
 });

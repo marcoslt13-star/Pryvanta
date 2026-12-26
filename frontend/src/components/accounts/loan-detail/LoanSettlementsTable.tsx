@@ -33,7 +33,7 @@ interface LoanSettlementsTableProps {
  * Whether the reader folded the table away: browser-local, like the other
  * page-level view preferences, since it is a fact about the screen.
  */
-export const SETTLEMENTS_COLLAPSED_STORAGE_KEY = 'monize-loan-settlements-collapsed';
+export const SETTLEMENTS_COLLAPSED_STORAGE_KEY = 'pryvanta-loan-settlements-collapsed';
 
 /** A control inside the clickable row keeps its own press (`docs/frontend/ui-conventions.md`). */
 const stop = (event: { stopPropagation: () => void }) => event.stopPropagation();

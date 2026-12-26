@@ -1,10 +1,10 @@
-const CACHE_NAME = 'monize-static-v4';
+const CACHE_NAME = 'pryvanta-static-v4';
 
 // Synthetic cache key for the localized offline-fallback strings. Populated
 // by OfflineFallbackSync (a postMessage handshake from the app), read by
 // buildOfflineResponse. Never served to a fetch: it is not a static asset
 // and navigations are handled separately.
-var OFFLINE_STRINGS_URL = '/__monize/offline-strings';
+var OFFLINE_STRINGS_URL = '/__pryvanta/offline-strings';
 
 // How long a navigation may hang before the offline fallback is served.
 // Without this, an unreachable or stalled server leaves the installed PWA
@@ -70,10 +70,10 @@ function isStaticAsset(url) {
 // agree, the same way sw-offline.test.ts pins the boot palette.
 // ---------------------------------------------------------------------------
 
-var SHARE_CACHE_NAME = 'monize-share-v1';
+var SHARE_CACHE_NAME = 'pryvanta-share-v1';
 var SHARE_TARGET_PATH = '/share-target';
 var SHARE_PAGE_PATH = '/share';
-var SHARE_KEY_PREFIX = '/__monize/share/';
+var SHARE_KEY_PREFIX = '/__pryvanta/share/';
 var SHARE_NAME_HEADER = 'X-Monize-Share-Name';
 var SHARE_TARGET_FILES_FIELD = 'files';
 
@@ -334,7 +334,7 @@ self.addEventListener('activate', function (event) {
 // Offline-strings handshake from the app (OfflineFallbackSync).
 self.addEventListener('message', function (event) {
   var data = event.data;
-  if (!data || data.type !== 'monize-offline-strings' || !data.payload) return;
+  if (!data || data.type !== 'pryvanta-offline-strings' || !data.payload) return;
 
   var stored = {};
   Object.keys(OFFLINE_DEFAULT_STRINGS).forEach(function (key) {
@@ -532,7 +532,7 @@ function announceSubscriptionChange() {
     .matchAll({ type: 'window', includeUncontrolled: true })
     .then(function (clientList) {
       for (var i = 0; i < clientList.length; i++) {
-        clientList[i].postMessage({ type: 'monize-push-subscription-changed' });
+        clientList[i].postMessage({ type: 'pryvanta-push-subscription-changed' });
       }
     });
 }

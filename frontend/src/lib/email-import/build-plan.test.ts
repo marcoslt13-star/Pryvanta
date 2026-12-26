@@ -35,16 +35,16 @@ describe("buildUploadPlan", () => {
 
   it("splits a large mbox and packs the parts", async () => {
     const text = bigMbox(PART_MAX_BYTES * 2 + 1000, 6 * 1024 * 1024);
-    const plan = await buildUploadPlan([new File([text], "monize.mbox")]);
+    const plan = await buildUploadPlan([new File([text], "pryvanta.mbox")]);
     const parts = plan.requests.flat();
     expect(parts.length).toBeGreaterThanOrEqual(3);
     expect(
       parts.every(
-        (p) => p.file.size <= PART_MAX_BYTES && p.origin === "monize.mbox",
+        (p) => p.file.size <= PART_MAX_BYTES && p.origin === "pryvanta.mbox",
       ),
     ).toBe(true);
     expect(parts.reduce((s, p) => s + p.file.size, 0)).toBe(text.length);
-    expect(parts[0].file.name).toBe("monize-1.mbox");
+    expect(parts[0].file.name).toBe("pryvanta-1.mbox");
     expect(plan.notes).toEqual([]);
   });
 

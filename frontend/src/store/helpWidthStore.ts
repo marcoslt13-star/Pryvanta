@@ -20,7 +20,7 @@ import { HELP_PANEL_DEFAULT_WIDTH } from '@/components/help/help-layout';
  * from `helpStore`, whose state is never persisted, so that store's contents
  * stay out of storage an XSS can read.
  */
-export const HELP_WIDTH_STORAGE_KEY = 'monize-help-width';
+export const HELP_WIDTH_STORAGE_KEY = 'pryvanta-help-width';
 
 interface HelpWidthState {
   width: number;

@@ -62,13 +62,13 @@ vi.mock('@/hooks/useLocalStorage', () => ({
   useLocalStorage: (key: string, initialValue: unknown) => {
     const { useState, useCallback } = require('react');
     const [value, setValue] = useState(() => {
-      if (key === 'monize-investments-accounts') return mockStoredSelection ?? initialValue;
+      if (key === 'pryvanta-investments-accounts') return mockStoredSelection ?? initialValue;
       return key in mockStoredValues ? mockStoredValues[key] : initialValue;
     });
     const set = useCallback((next: unknown) => {
       setValue((prev: unknown) => {
         const resolved = typeof next === 'function' ? (next as (p: unknown) => unknown)(prev) : next;
-        if (key !== 'monize-investments-accounts') mockStoredValues[key] = resolved;
+        if (key !== 'pryvanta-investments-accounts') mockStoredValues[key] = resolved;
         return resolved;
       });
     }, [key]);
@@ -175,14 +175,14 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
     await act(async () => {
       result.current.handleFiltersChange({ action: 'BUY', search: 'aapl' });
     });
-    expect(mockStoredValues['monize-investments-brokerage-filters']).toEqual({
+    expect(mockStoredValues['pryvanta-investments-brokerage-filters']).toEqual({
       action: 'BUY',
       search: 'aapl',
     });
   });
 
   it('restores the brokerage filters and asks the server with them on mount', async () => {
-    mockStoredValues['monize-investments-brokerage-filters'] = {
+    mockStoredValues['pryvanta-investments-brokerage-filters'] = {
       action: 'SELL',
       startDate: '2024-01-01',
     };
@@ -199,7 +199,7 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
     await settle();
     first.unmount();
 
-    mockStoredValues['monize-investments-brokerage-filters'] = { action: 'SELL' };
+    mockStoredValues['pryvanta-investments-brokerage-filters'] = { action: 'SELL' };
     mockGetTransactions.mockReturnValue(new Promise(() => {}));
     const { result } = renderHook(() => useInvestmentData());
     expect(result.current.isLoading).toBe(true);
@@ -222,7 +222,7 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
     await act(async () => {
       first.result.current.setCashFilters(values);
     });
-    expect(mockStoredValues['monize-investments-cash-filters']).toEqual(values);
+    expect(mockStoredValues['pryvanta-investments-cash-filters']).toEqual(values);
     first.unmount();
 
     vi.mocked(payeesApi.getAll).mockResolvedValueOnce([{ id: 'p1' }] as never);
@@ -233,8 +233,8 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
   });
 
   it('reads a corrupted stored value as no filter', async () => {
-    mockStoredValues['monize-investments-brokerage-filters'] = null;
-    mockStoredValues['monize-investments-cash-filters'] = null;
+    mockStoredValues['pryvanta-investments-brokerage-filters'] = null;
+    mockStoredValues['pryvanta-investments-cash-filters'] = null;
     const { result } = renderHook(() => useInvestmentData());
     await settle();
     expect(result.current.transactionFilters).toEqual({});
@@ -242,7 +242,7 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
   });
 
   it('drops a remembered security that no longer exists, keeping the rest', async () => {
-    mockStoredValues['monize-investments-brokerage-filters'] = {
+    mockStoredValues['pryvanta-investments-brokerage-filters'] = {
       securityIds: ['gone', 's1'],
       action: 'BUY',
     };
@@ -252,14 +252,14 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
     // Inactive securities count as existing.
     expect(mockGetSecurities).toHaveBeenCalledWith(true);
     expect(result.current.transactionFilters).toEqual({ securityIds: ['s1'], action: 'BUY' });
-    expect(mockStoredValues['monize-investments-brokerage-filters']).toEqual({
+    expect(mockStoredValues['pryvanta-investments-brokerage-filters']).toEqual({
       securityIds: ['s1'],
       action: 'BUY',
     });
   });
 
   it('clears the security filter when every remembered security is gone', async () => {
-    mockStoredValues['monize-investments-brokerage-filters'] = { securityIds: ['gone'] };
+    mockStoredValues['pryvanta-investments-brokerage-filters'] = { securityIds: ['gone'] };
     mockGetSecurities.mockResolvedValue([{ id: 's1' }]);
     const { result } = renderHook(() => useInvestmentData());
     await settle();
@@ -270,7 +270,7 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
   });
 
   it('drops remembered payees and categories that no longer exist', async () => {
-    mockStoredValues['monize-investments-cash-filters'] = {
+    mockStoredValues['pryvanta-investments-cash-filters'] = {
       payeeIds: ['deleted-payee'],
       categoryIds: ['deleted-cat', 'cat-1', 'uncategorized'],
       startDate: '',
@@ -289,7 +289,7 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
   });
 
   it('keeps the remembered ids when the lookup fails', async () => {
-    mockStoredValues['monize-investments-brokerage-filters'] = { securityIds: ['s1'] };
+    mockStoredValues['pryvanta-investments-brokerage-filters'] = { securityIds: ['s1'] };
     mockGetSecurities.mockRejectedValue(new Error('offline'));
     const { result } = renderHook(() => useInvestmentData());
     await settle();
@@ -297,7 +297,7 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
   });
 
   it('asks for no catalog when no remembered filter names an id', async () => {
-    mockStoredValues['monize-investments-brokerage-filters'] = { action: 'BUY' };
+    mockStoredValues['pryvanta-investments-brokerage-filters'] = { action: 'BUY' };
     renderHook(() => useInvestmentData());
     await settle();
     expect(mockGetSecurities).not.toHaveBeenCalled();
@@ -306,7 +306,7 @@ describe('useInvestmentData – remembered filters (#2737)', () => {
   });
 
   it('fills the fields a stored cash filter value lacks', async () => {
-    mockStoredValues['monize-investments-cash-filters'] = { search: 'rent' };
+    mockStoredValues['pryvanta-investments-cash-filters'] = { search: 'rent' };
     const { result } = renderHook(() => useInvestmentData());
     await settle();
     expect(result.current.cashFilters).toEqual({
@@ -911,7 +911,7 @@ describe('useInvestmentData – pruning stale account IDs', () => {
     mockGetPortfolioSummary.mockResolvedValue(mockSummary);
     mockGetAllAccounts.mockResolvedValue([]);
     // Pre-populate localStorage with accounts that no longer exist
-    localStorage.setItem('monize-investments-accounts', JSON.stringify(['stale-id']));
+    localStorage.setItem('pryvanta-investments-accounts', JSON.stringify(['stale-id']));
   });
 
   it('prunes stale account IDs from localStorage when accounts load', async () => {

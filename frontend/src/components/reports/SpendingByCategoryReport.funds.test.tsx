@@ -271,7 +271,7 @@ describe("SpendingByCategoryReport funding view", () => {
       { id: ACCOUNT, name: "Checking", accountType: "CHEQUING", isClosed: false },
     ]);
     window.localStorage.setItem(
-      "monize-reports-spending-by-category-accounts",
+      "pryvanta-reports-spending-by-category-accounts",
       JSON.stringify([ACCOUNT]),
     );
     mockGetIncomeVsExpenses.mockResolvedValue(funding([bucket()]));

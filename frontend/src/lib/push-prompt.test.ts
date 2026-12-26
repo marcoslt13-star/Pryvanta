@@ -78,7 +78,7 @@ describe('the prompt dismissal', () => {
   const withStore = (initial?: string) => {
     const store = new Map<string, string>();
     if (initial !== undefined) {
-      store.set('monize.push.promptDismissed', initial);
+      store.set('pryvanta.push.promptDismissed', initial);
     }
     vi.stubGlobal('window', {
       localStorage: {

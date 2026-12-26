@@ -52,8 +52,8 @@ function CurrenciesContent() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('active');
   const [currentPage, setCurrentPage] = useState(1);
-  const [sortField, setSortField] = useLocalStorage<CurrencySortField>('monize-currencies-sort-field', 'code');
-  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('monize-currencies-sort-dir', 'asc');
+  const [sortField, setSortField] = useLocalStorage<CurrencySortField>('pryvanta-currencies-sort-field', 'code');
+  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('pryvanta-currencies-sort-dir', 'asc');
 
   // The configured FX providers in the order the server asks them; empty until
   // the status answers, and left empty if it does not (the line is omitted).

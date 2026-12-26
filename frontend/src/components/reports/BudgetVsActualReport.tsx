@@ -52,7 +52,7 @@ import { CHART_GRID_PROPS, CHART_TOOLTIP_CLASS } from '@/lib/chart-style';
 import { ChartActiveDot } from '@/components/ui/ChartActiveDot';
 import { CARD_CLASS } from '@/components/ui/Card';
 
-const INCLUDE_TRANSFERS_STORAGE_KEY = 'monize-reports-budget-vs-actual-include-transfers';
+const INCLUDE_TRANSFERS_STORAGE_KEY = 'pryvanta-reports-budget-vs-actual-include-transfers';
 // The budget's own actual is not account-scoped, so the funding fetch is not
 // either; its tagged flows are bounded like "All Accounts" (spec 10.8.1).
 const NO_ACCOUNTS: string[] = [];

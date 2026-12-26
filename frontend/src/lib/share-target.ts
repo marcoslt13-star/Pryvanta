@@ -23,14 +23,14 @@ export const SHARE_TARGET_PATH = '/share-target';
 export const SHARE_PAGE_PATH = '/share';
 
 /** The stash. Separate from the static cache so a worker update cannot drop it. */
-export const SHARE_CACHE_NAME = 'monize-share-v1';
+export const SHARE_CACHE_NAME = 'pryvanta-share-v1';
 
 /**
  * Synthetic key prefix for stash entries. Deliberately extension-less: the
  * worker's `isStaticAsset` matches on a trailing extension, so no stash key can
  * ever be mistaken for a cacheable asset and served to a page fetch.
  */
-export const SHARE_KEY_PREFIX = '/__monize/share/';
+export const SHARE_KEY_PREFIX = '/__pryvanta/share/';
 
 /** Header carrying the original filename on a stored file's Response. */
 export const SHARE_NAME_HEADER = 'X-Monize-Share-Name';

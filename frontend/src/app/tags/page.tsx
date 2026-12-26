@@ -68,8 +68,8 @@ function TagsContent() {
   const [transactionCounts, setTransactionCounts] = useState<Record<string, number>>({});
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortField, setSortField] = useLocalStorage<SortField>('monize-tags-sort-field', 'name');
-  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('monize-tags-sort-dir', 'asc');
+  const [sortField, setSortField] = useLocalStorage<SortField>('pryvanta-tags-sort-field', 'name');
+  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('pryvanta-tags-sort-dir', 'asc');
   const [deleteTag, setDeleteTag] = useState<Tag | null>(null);
   // null while unknown; deleteImpactFailed says the lookup failed (never "unused").
   const [deleteImpact, setDeleteImpact] = useState<TagDeleteImpact | null>(null);

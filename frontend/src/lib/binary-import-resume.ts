@@ -17,7 +17,7 @@ import { isUuid } from '@/lib/uuid';
  * already give its owner. The server stays the authority: a job it no longer
  * knows, or one belonging to someone else, is a 404, and the entry is dropped.
  */
-export const BINARY_IMPORT_RESUME_KEY = 'monize-binary-import-job';
+export const BINARY_IMPORT_RESUME_KEY = 'pryvanta-binary-import-job';
 
 /**
  * As long as the server keeps a staged file, counted from when the job was

@@ -26,7 +26,7 @@ import { BUILT_IN_VIEW_DEFAULTS } from '@/lib/view-defaults';
  * (the `hideRegisterYear` view default) for a browser that has chosen nothing,
  * which is what `null` records here.
  */
-export const DATE_DISPLAY_STORAGE_KEY = 'monize-register-date-display';
+export const DATE_DISPLAY_STORAGE_KEY = 'pryvanta-register-date-display';
 
 interface DateDisplayState {
   /** This browser's choice, or `null` when it has made none. */
