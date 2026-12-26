@@ -11,14 +11,14 @@
 <li>Under <strong>Create Backup</strong>, click <strong>Download Backup</strong></li>
 <li>In the <strong>Encrypt Backup</strong> dialog, enter the password to encrypt the file with -- your login password (or your backup password, if you sign in with SSO)</li>
 <li>Click <strong>Download</strong></li>
-<li>Your browser downloads a file named <code>monize-backup-YYYY-MM-DD.mzbe</code>, dated in your own time zone</li>
+<li>Your browser downloads a file named <code>pryvanta-backup-YYYY-MM-DD.mzbe</code>, dated in your own time zone</li>
 </ol>
 <figure><img src="/docs/images/backup-encryption-download.png" alt="The Encrypt Backup dialog that asks for the password before a backup is downloaded" width="384" height="196" loading="lazy" decoding="async" class="shot-dark"/><img src="/docs/images/backup-encryption-download.light.png" alt="The Encrypt Backup dialog that asks for the password before a backup is downloaded" width="384" height="196" loading="lazy" decoding="async" class="shot-light"/><figcaption>The Encrypt Backup dialog that asks for the password before a backup is downloaded</figcaption></figure>
 <aside class="callout callout-warning">
 <p class="callout-title">Warning</p>
 <p>The file is encrypted with exactly what you type in that dialog. Pryvanta does not check it against your login password, so a typo produces a file that only the mistyped password opens. Type carefully, or use a password manager.</p>
 </aside>
-<p>If your backups are not encrypted (an SSO account that has set no backup password), there is no dialog and the file is named <code>monize-backup-YYYY-MM-DD.json.gz</code> instead.</p>
+<p>If your backups are not encrypted (an SSO account that has set no backup password), there is no dialog and the file is named <code>pryvanta-backup-YYYY-MM-DD.json.gz</code> instead.</p>
 <p>The backup contains all of your financial data, including the files attached to your transactions, accounts and statements, as gzip-compressed JSON, wrapped in an encrypted envelope when encryption is on. It is streamed from the server, so a large dataset does not have to fit in memory.</p>
 <p>If some attachment files could not be read intact, the download still completes but you are told the backup is <strong>incomplete</strong> and how many attachments are missing or failed their integrity check. Do not treat such a file as a full backup: fix the attachment storage and export again.</p>
 <h2 id="restoring-from-a-backup">Restoring from a Backup<a class="hlink" href="#restoring-from-a-backup" aria-label="Link to this section">#</a></h2>
@@ -229,7 +229,7 @@ written with.</p>
 <p>A backup that could not include every attachment is saved as a separate <strong>partial</strong> file instead of a daily one, so it never takes the place of a complete backup. Partial files are kept to the same count as daily ones.</p>
 <h4 id="file-naming">File Naming<a class="hlink" href="#file-naming" aria-label="Link to this section">#</a></h4>
 <p>Backup files are named by their retention tier and the date (in the policy&#x27;s time zone):</p>
-<div class="table-wrap"><table><thead><tr><th>Tier</th><th>File Name Pattern</th></tr></thead><tbody><tr><td>Daily</td><td><code>monize-backup-daily-YYYY-MM-DD.mzbe</code></td></tr><tr><td>Weekly</td><td><code>monize-backup-weekly-YYYY-MM-DD.mzbe</code></td></tr><tr><td>Monthly</td><td><code>monize-backup-monthly-YY-MM.mzbe</code></td></tr><tr><td>Partial</td><td><code>monize-backup-partial-YYYY-MM-DD.mzbe</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>File Name Pattern</th></tr></thead><tbody><tr><td>Daily</td><td><code>pryvanta-backup-daily-YYYY-MM-DD.mzbe</code></td></tr><tr><td>Weekly</td><td><code>pryvanta-backup-weekly-YYYY-MM-DD.mzbe</code></td></tr><tr><td>Monthly</td><td><code>pryvanta-backup-monthly-YY-MM.mzbe</code></td></tr><tr><td>Partial</td><td><code>pryvanta-backup-partial-YYYY-MM-DD.mzbe</code></td></tr></tbody></table></div>
 <p>An account whose backups are not <a href="#encrypted-backups">encrypted</a> gets <code>.json.gz</code> instead of <code>.mzbe</code>. Retention recognises both extensions, so unencrypted backups from before encryption was turned on are still managed correctly. Files that do not follow these names -- including backups an older version wrote directly into the base folder -- are never deleted by retention; remove those by hand once you no longer need them.</p>
 <aside class="callout callout-note">
 <p class="callout-title">Note</p>
@@ -307,12 +307,12 @@ written with.</p>
 <p class="callout-title">Note</p>
 <p><strong>Pryvanta for Windows:</strong> there is nothing to configure here; see <a href="/docs/windows#backups-and-disaster-recovery">Backups and Disaster Recovery</a> for what to back up and how.</p>
 </aside>
-<p>When running Pryvanta in Docker, the backend container runs with a read-only filesystem for security, so automatic backups need a host directory mapped into the container. The supplied <code>docker-compose</code> files already do this: <code>BACKUP_HOST_DIR</code> (default <code>./monize/backups</code>) is mapped to <code>BACKUP_CONTAINER_DIR</code> (default <code>/data/backups</code>) inside the backend container:</p>
+<p>When running Pryvanta in Docker, the backend container runs with a read-only filesystem for security, so automatic backups need a host directory mapped into the container. The supplied <code>docker-compose</code> files already do this: <code>BACKUP_HOST_DIR</code> (default <code>./pryvanta/backups</code>) is mapped to <code>BACKUP_CONTAINER_DIR</code> (default <code>/data/backups</code>) inside the backend container:</p>
 <pre><code class="language-yaml">services:
   backend:
     # ... existing configuration ...
     volumes:
-      - ${BACKUP_HOST_DIR:-./monize/backups}:${BACKUP_CONTAINER_DIR:-/data/backups}
+      - ${BACKUP_HOST_DIR:-./pryvanta/backups}:${BACKUP_CONTAINER_DIR:-/data/backups}
 </code></pre>
 <p>Then use <code>/data/backups</code> (or a folder inside it) as the backup folder on <strong>Admin &gt; Backups</strong>. Folders outside <code>BACKUP_CONTAINER_DIR</code> are refused unless they are listed in the server&#x27;s <code>BACKUP_ALLOWED_ROOTS</code> setting.</p>
 <aside class="callout callout-tip">

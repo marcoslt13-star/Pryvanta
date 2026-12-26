@@ -311,4 +311,4 @@ The documentation adds about 160 files.
 
 ## Licence
 
-Same spirit as the app: AGPL-3.0. Screenshots and the Monize name belong to the Monize project.
+Same spirit as the app: AGPL-3.0. Screenshots and the Pryvanta name belong to the Pryvanta project.

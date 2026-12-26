@@ -1,6 +1,6 @@
 # README pictures
 
-Playwright specs that fill a running Monize instance with showcase data and then
+Playwright specs that fill a running Pryvanta instance with showcase data and then
 photograph it: the PNG screenshots and the four GIFs in `docs/images/readme/`, and
 the four UI style pictures in `website/docs/images/`.
 They are not part of the test suite. `playwright.config.ts` only looks in
@@ -51,7 +51,7 @@ Pebble, in Settings, with the dashboard and register in each), `mobile.gif`
 
 ## Prerequisites
 
-1. A Monize instance that holds the built-in demo data, for example
+1. A Pryvanta instance that holds the built-in demo data, for example
    `docker compose -f docker-compose.prod.yml -f docker-compose.demo.yml up -d`,
    which seeds the demo user (its login is `DEMO_USER_EMAIL` and
    `DEMO_USER_PASSWORD` in `frontend/src/lib/demo-credentials.ts`). In demo mode

@@ -44,7 +44,7 @@ import { S3BackupStorageTarget } from "./s3-backup-storage.target";
 import { BackupStoreLocation } from "./backup-storage.interface";
 
 const USER_ID = "22222222-2222-4222-8222-222222222222";
-const ARTIFACT = "monize-backup-daily-2026-09-14.mzbe";
+const ARTIFACT = "pryvanta-backup-daily-2026-09-14.mzbe";
 /** `<prefix><ab>/<cd>/<userId>/`, the local layout in key form. */
 const PREFIX = `backups/22/22/${USER_ID}/`;
 
@@ -185,7 +185,7 @@ describe("S3BackupStorageTarget", () => {
       await target.promote(
         location,
         ARTIFACT,
-        "monize-backup-weekly-2026-09-14.mzbe",
+        "pryvanta-backup-weekly-2026-09-14.mzbe",
       );
 
       expect(mockSend).toHaveBeenCalledTimes(1);
@@ -194,7 +194,7 @@ describe("S3BackupStorageTarget", () => {
         input: {
           Bucket: "monize-store",
           CopySource: encodeURI(`monize-store/${PREFIX}${ARTIFACT}`),
-          Key: `${PREFIX}monize-backup-weekly-2026-09-14.mzbe`,
+          Key: `${PREFIX}pryvanta-backup-weekly-2026-09-14.mzbe`,
         },
       });
     });

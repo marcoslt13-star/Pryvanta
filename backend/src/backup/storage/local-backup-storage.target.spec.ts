@@ -32,7 +32,7 @@ const TEMP_ROOT = realpathSync(tmpdir());
  */
 describe("LocalBackupStorageTarget", () => {
   const USER_ID = "22222222-2222-4222-8222-222222222222";
-  const ARTIFACT = "monize-backup-daily-2026-09-14.json.gz";
+  const ARTIFACT = "pryvanta-backup-daily-2026-09-14.json.gz";
 
   let root: string;
   let target: LocalBackupStorageTarget;
@@ -138,7 +138,7 @@ describe("LocalBackupStorageTarget", () => {
 
     it("never reports the leftovers of an interrupted write", async () => {
       writeFileSync(
-        join(location.display, `.monize-backup-tmp-1-2-3-${ARTIFACT}`),
+        join(location.display, `.pryvanta-backup-tmp-1-2-3-${ARTIFACT}`),
         "half",
       );
 
@@ -148,7 +148,7 @@ describe("LocalBackupStorageTarget", () => {
     it("marks the pre-namespacing flat base as legacy, and the user's own as not", async () => {
       // What a version before per-user folders wrote: no owner in the name.
       writeFileSync(
-        join(root, "monize-backup-daily-2026-09-01.json.gz"),
+        join(root, "pryvanta-backup-daily-2026-09-01.json.gz"),
         "old",
       );
       await target.publish(location, ARTIFACT, Buffer.from("mine"));
@@ -160,7 +160,7 @@ describe("LocalBackupStorageTarget", () => {
           .map((e) => [e.name, e.legacy])
           .sort((a, b) => (a[0] as string).localeCompare(b[0] as string)),
       ).toEqual([
-        ["monize-backup-daily-2026-09-01.json.gz", true],
+        ["pryvanta-backup-daily-2026-09-01.json.gz", true],
         [ARTIFACT, false],
       ]);
     });
@@ -190,7 +190,7 @@ describe("LocalBackupStorageTarget", () => {
 
   describe("removing", () => {
     it("deletes the user's own entry and never a legacy one", async () => {
-      const legacyName = "monize-backup-daily-2026-09-01.json.gz";
+      const legacyName = "pryvanta-backup-daily-2026-09-01.json.gz";
       writeFileSync(join(root, legacyName), "old");
       await target.publish(location, ARTIFACT, Buffer.from("mine"));
       const entries = await target.list(location);
@@ -216,7 +216,7 @@ describe("LocalBackupStorageTarget", () => {
   describe("the capability report", () => {
     it("counts only the artifacts this user's namespace holds", async () => {
       writeFileSync(
-        join(root, "monize-backup-daily-2026-09-01.json.gz"),
+        join(root, "pryvanta-backup-daily-2026-09-01.json.gz"),
         "old",
       );
       await target.publish(location, ARTIFACT, Buffer.from("mine"));
@@ -333,10 +333,10 @@ describe("folder path validation across platforms", () => {
       expect(
         safeBackupPath(
           WIN_BASE,
-          "monize-backup-daily-2026-09-14.json.gz",
+          "pryvanta-backup-daily-2026-09-14.json.gz",
           win32,
         ),
-      ).toBe("C:\\Monize\\backups\\monize-backup-daily-2026-09-14.json.gz");
+      ).toBe("C:\\Monize\\backups\\pryvanta-backup-daily-2026-09-14.json.gz");
     });
 
     it("refuses Windows traversal, a drive change, a UNC path and a prefix sibling", () => {

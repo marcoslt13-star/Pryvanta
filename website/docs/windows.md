@@ -55,7 +55,7 @@ Closing the window does not stop Pryvanta: it keeps running in the system tray, 
 The same items, apart from **Open Pryvanta**, are also inside the window, so you do not have to find the tray icon:
 
 - **Help menu:** click **?** in the top bar and choose **Desktop app menu**. The menu opens where you clicked.
-- **Menu bar:** press **Alt** to show the window's menu bar, then open **Monize** (or press **Alt+M**). The bar also has Edit, View and Window menus for copy and paste, zoom and reload.
+- **Menu bar:** press **Alt** to show the window's menu bar, then open **Pryvanta** (or press **Alt+M**). The bar also has Edit, View and Window menus for copy and paste, zoom and reload.
 
 On a PC whose taskbar has no tray area, these two are the only way to reach the items.
 

@@ -1,6 +1,6 @@
 # How the repository instructs an AI agent
 
-Monize is built almost entirely with AI assistance, so the files an agent reads before and during a task are part of the codebase's design. This document describes that design: which files an agent reads when, what each one is allowed to hold, the guards that keep the always-on files small, and how to add a rule without growing them. `AGENTS.md` states the rules; this document explains the shape they live in.
+Pryvanta is built almost entirely with AI assistance, so the files an agent reads before and during a task are part of the codebase's design. This document describes that design: which files an agent reads when, what each one is allowed to hold, the guards that keep the always-on files small, and how to add a rule without growing them. `AGENTS.md` states the rules; this document explains the shape they live in.
 
 ## The problem this shape solves
 

@@ -1325,7 +1325,7 @@ describe("BackupService", () => {
         const { res, headers, chunks } = responseDouble();
         res.setHeader(
           "Content-Disposition",
-          'attachment; filename="monize-backup-2026-08-05.json.gz"',
+          'attachment; filename="pryvanta-backup-2026-08-05.json.gz"',
         );
 
         await service.streamExport(userId, res);
@@ -1356,7 +1356,7 @@ describe("BackupService", () => {
         const { res, headers } = responseDouble();
         res.setHeader(
           "Content-Disposition",
-          'attachment; filename="monize-backup-2026-08-05.mzbe"',
+          'attachment; filename="pryvanta-backup-2026-08-05.mzbe"',
         );
 
         await service.streamExport(userId, res, "backup-secret");
@@ -1381,7 +1381,7 @@ describe("BackupService", () => {
         const { res, headers } = responseDouble();
         res.setHeader(
           "Content-Disposition",
-          'attachment; filename="monize-backup-2026-08-05.json.gz"',
+          'attachment; filename="pryvanta-backup-2026-08-05.json.gz"',
         );
 
         await service.streamExport(userId, res);

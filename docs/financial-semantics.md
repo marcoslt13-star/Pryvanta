@@ -1337,7 +1337,7 @@ used to compute a balance.
 
 ### A settled installment is the bank's row re-divided
 
-A bank that posts one undivided mortgage debit never tells Monize the
+A bank that posts one undivided mortgage debit never tells Pryvanta the
 principal/interest split; `settle_loan_installment` (a transaction-rule
 structural action, `docs/specs/loan-installment-settlement.md`) re-divides
 that one row into the installment the loan core would have priced for the
@@ -1353,7 +1353,7 @@ unless the row paid exactly that.
 `LOAN_SETTLEMENT_TOLERANCE_MINOR_UNITS = 5` minor units of the account's
 currency (0.05 EUR/USD, 5 JPY, 0.005 KWD) the difference is rounding, not
 money, and lands on the interest line: a bank's own day-count or rounding
-convention differs from Monize's by a few minor units on an otherwise
+convention differs from Pryvanta's by a few minor units on an otherwise
 correct installment, and no one overpays a mortgage by five cents, so
 anything inside the tolerance is absorbed and anything outside it is money.
 Above the tolerance the excess becomes a third line, extra principal

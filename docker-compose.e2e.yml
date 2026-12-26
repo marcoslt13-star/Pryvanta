@@ -28,13 +28,13 @@ x-backend-env: &backend-env
   PORT: 3000
   DATABASE_HOST: postgres
   DATABASE_PORT: 5432
-  DATABASE_NAME: monize
-  DATABASE_USER: monize_user
-  DATABASE_PASSWORD: monize_password
+  DATABASE_NAME: pryvanta
+  DATABASE_USER: pryvanta_user
+  DATABASE_PASSWORD: pryvanta_password
   # RLS stays off for E2E (behavior identical to pre-RLS). Keys present so
   # the compose files stay uniform; see docs/specs/row-level-security.md.
   RLS_MODE: "off"
-  DATABASE_APP_USER: monize_app
+  DATABASE_APP_USER: pryvanta_app
   DATABASE_APP_PASSWORD: ""
   JWT_SECRET: test-jwt-secret-for-ci-minimum-32-characters-long
   JWT_EXPIRATION: 15m
@@ -68,7 +68,7 @@ x-backend: &backend
     context: .
     dockerfile: backend/Dockerfile
     target: e2e
-  image: monize-e2e-backend:local
+  image: pryvanta-e2e-backend:local
   depends_on:
     postgres:
       condition: service_healthy
@@ -97,9 +97,9 @@ services:
   postgres:
     image: mirror.gcr.io/library/postgres:18-alpine@sha256:b6972e1115a4ff8eba5d7f7d19184926d1e16d7d1136ae1e1a7ebf286da0f015
     environment:
-      POSTGRES_DB: monize
-      POSTGRES_USER: monize_user
-      POSTGRES_PASSWORD: monize_password
+      POSTGRES_DB: pryvanta
+      POSTGRES_USER: pryvanta_user
+      POSTGRES_PASSWORD: pryvanta_password
       POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
     # Throwaway data, as in the integration jobs (.github/workflows/ci.yml): the
     # data directory lives in memory and nothing waits on a disk flush. From
@@ -118,7 +118,7 @@ services:
     networks:
       - e2e-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U monize_user -d monize"]
+      test: ["CMD-SHELL", "pg_isready -U pryvanta_user -d pryvanta"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -186,7 +186,7 @@ services:
         REPORT_BUNDLE_SIZES: "true"
     # Pinned like the backend's, so CI can build it once, `docker save` it and
     # load it in every E2E shard under the name this file expects.
-    image: monize-e2e-frontend:local
+    image: pryvanta-e2e-frontend:local
     depends_on:
       backend:
         condition: service_healthy

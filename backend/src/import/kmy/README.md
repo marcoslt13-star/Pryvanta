@@ -57,7 +57,7 @@ The user guide is `website/docs/importing-from-kmymoney.md`.
   to the file's stock value. **Cost basis is not verified**: the file stores none, and the amount invested
   is not a basis once a sale removes basis at average cost (spec 6.1).
 - **Payee matching: regex keys are searched, aliases are whole-text globs.** A KMyMoney key is a PCRE2
-  pattern found anywhere in an imported payee text; a Monize alias is a glob over the whole text,
+  pattern found anywhere in an imported payee text; a Pryvanta alias is a glob over the whole text,
   case-insensitive, with `*` the only metacharacter (`matchesAliasPattern`). `kmy-payee-match.ts` translates
   a key only when the two agree on every text: the subset grammar (`^`, `$`, plain and backslash-escaped
   characters, `.*`, `.*?`), then checks 1 to 9 of spec 5.5.1. The key is tokenized by hand and never
@@ -71,7 +71,7 @@ The user guide is `website/docs/importing-from-kmymoney.md`.
   the rows keep the payee KMyMoney assigned (`kmy-import-payee-rules.integration.spec.ts`, with its
   control). It only fills empty fields of an existing payee (`payeeDetailsKept`), and issues no query for a
   payee list without a new field, which is every Money file.
-- **A name may be longer than its column.** KMyMoney names have no limit and Monize's name columns are
+- **A name may be longer than its column.** KMyMoney names have no limit and Pryvanta's name columns are
   `VARCHAR(255)` (a tag's 100), so `applyKmyNameFixes` (`map/kmy-name-fixes.ts`) replaces every too-long name in the raw
   model before mapping, with the user's `options.renames` entry or the name cut to fit (spec 5.13). A
   mapper that appends to a name keeps the whole inside the column with `fitName`.

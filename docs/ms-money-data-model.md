@@ -11,7 +11,7 @@ that were never observed say so.
 > `poc/import-from-dotmny:migration/ms-money-data-model.md` -- a path in that
 > branch's tree, not in this one -- from PR #192 by
 > **marksimpson**, derived from analysis of a real 30-year Money file. That
-> analysis is the foundation of Monize's `.mny` importer and the single most
+> analysis is the foundation of Pryvanta's `.mny` importer and the single most
 > valuable thing the proof of concept produced.
 >
 > This version carries corrections found while building the native importer.
@@ -35,7 +35,7 @@ arrive as JavaScript `Date` objects and need no parsing.
 >
 > The real "no date" sentinel is **year 10000** (`+010000-02-28`). It is common:
 > 1,320 of the 2,292 date values in `money2002.mny` are it. Jet's own zero date
-> (1899-12-30) also appears. Monize normalises anything outside 1900–2199 to
+> (1899-12-30) also appears. Pryvanta normalises anything outside 1900–2199 to
 > null (`model/mny-values.ts`, `toDate`).
 
 ## Key tables
@@ -64,7 +64,7 @@ versions keep a scheduled series as Money 97-99 do: a `TRN` recurrence template
 (`frq != -1`) whose `htrnSrc` names one pending instance, a `frq = -1` row dated
 at the next due date that is not in Money's register or its balance. The
 instance's `grftt` is not the Money Plus layout (0x9800 on a German Money 2000
-file, against 0x8800 on its template), so it is identified by the link. Monize reads every
+file, against 0x8800 on its template), so it is identified by the link. Pryvanta reads every
 table through `getTableOrNull` and every column through a spec with a declared
 default, so an absent table yields zero rows and an absent column yields the
 default -- both reported rather than thrown (`tables/table-reader.ts`).
@@ -105,7 +105,7 @@ concept did.
 
 A file has exactly one of the two columns. Reading only `hpay` drops every payee
 on a Money 2001 or 2002 file; reading only `lHpay` drops them on a Money Plus
-file. Monize's reader takes a list of column aliases, newest first.
+file. Pryvanta's reader takes a list of column aliases, newest first.
 
 ## DHD (file defaults)
 
@@ -216,7 +216,7 @@ described above.
 All 72 and 41 rows in the maintainer's and the German files resolve to a
 category. A category with more than one `TXSRC` row keeps the lowest `htxsrc`.
 A line can exist with `fTax` off: 7 categories in the maintainer's file and all
-41 in the German file are linked and unticked, and Monize keeps the line and
+41 in the German file are linked and unticked, and Pryvanta keeps the line and
 treatment rather than dropping them.
 
 **`DHD.lcid` chooses the catalogue, because `txn` means different things per
@@ -240,11 +240,11 @@ category has a tax meaning.
 The catalogues are static TypeScript tables of refnum, form, line number, line
 name and sign (`money-tax-lines.ts`), generated once from the Money Plus
 install's `WebCache/tax.tbl` and `taxCDN.tbl`. Only refnum, form and line number
-are Money's facts: the line names are Monize's own wording, written from the
+are Money's facts: the line names are Pryvanta's own wording, written from the
 public IRS and CRA forms (decision Q4 of the plan), not Microsoft's text.
 A US form takes its `tax.tbl` header name; Canadian headers name T1 sections,
 so every Canadian line goes on one form, "T1 General". The table carries
-1998's three-digit T1 line numbers (`1998:T1:104`); Monize writes the current
+1998's three-digit T1 line numbers (`1998:T1:104`); Pryvanta writes the current
 five-digit number (`10400`) and keeps Money's own in `external_ref`. A file with no catalogue gets one form, "Microsoft Money tax lines", and
 a "Line <txn>" per distinct refnum (`external_ref` `MNY:<lcid>:<txn>`).
 
@@ -268,7 +268,7 @@ A transaction names its item in `TRN.lHcls1` (classification 1) and `lHcls2`
 and is not read. Split children carry their own slots, and in the maintainer's
 file a classified split parent's legs carry the same item as the parent (67 rows
 across top-level postings, split legs and recurrence templates, none on an
-investment row). Monize has no second axis of categorisation, so the importer
+investment row). Pryvanta has no second axis of categorisation, so the importer
 writes each item as a tag named `<classification>:<item path>`
 (`map/map-classifications.ts`), which the `key:value` tag convention groups
 under the classification.
@@ -317,7 +317,7 @@ Every edition measured (Money 99, the German Money 2000 file from #2975, Money
 true on most rows, which is the tax-export inclusion, not a tax status). Both
 are false on every row of every committed fixture, including the investment
 accounts, so which of them is Money's "tax-deferred" account setting cannot be
-told from the files. The import leaves Monize's `accounts.is_tax_advantaged`
+told from the files. The import leaves Pryvanta's `accounts.is_tax_advantaged`
 (issue #3002, `docs/specs/category-tax-groups.md` CT-7) at false, and the
 reader flags the account in the account form after the import. Ticking the
 setting on a test account in Money and reading which column changes would
@@ -325,7 +325,7 @@ settle the mapping.
 
 ### Account types (`at`)
 
-| at | Meaning | Monize type |
+| at | Meaning | Pryvanta type |
 |----|---------|-------------|
 | 0 | Bank (chequing/savings) | CHEQUING |
 | 1 | Credit card | CREDIT_CARD |
@@ -342,7 +342,7 @@ outside this table is skipped with a counted warning, never guessed at.
 ### Investment account pairs
 
 An investment account (`at = 5`) points at its cash sleeve through `hacctRel`.
-This maps exactly onto Monize's linked INVESTMENT_CASH + INVESTMENT_BROKERAGE
+This maps exactly onto Pryvanta's linked INVESTMENT_CASH + INVESTMENT_BROKERAGE
 pair. Not every investment account has one.
 
 > **Correction.** A `z ` prefix on an account name is *not* a Money closure
@@ -412,7 +412,7 @@ The original's table is reproduced in the **Correction** below; this one is what
 the files measure, read off `LOT` (which transaction opened and closed each tax
 lot) and `TRN_XFER` (whether Money records a cash counterpart at all).
 
-| act | Meaning | `TRN_INV` row? | Cash counterpart? | Monize action |
+| act | Meaning | `TRN_INV` row? | Cash counterpart? | Pryvanta action |
 |-----|---------|:--------------:|:-----------------:|---------------|
 | 0 | Buy, Money 2001-era | yes | — | BUY |
 | 1 | Buy | yes | 2,015 of 2,029 | BUY |
@@ -437,7 +437,7 @@ lot) and `TRN_XFER` (whether Money records a cash counterpart at all).
 
 `act` 5 and 14 have never been observed in any available file; 12 has been
 observed, and issue #1149 supplies Money's own name for it ("Add Shares") --
-Monize keeps mapping it to REINVEST so the stated value survives as cost basis.
+Pryvanta keeps mapping it to REINVEST so the stated value survives as cost basis.
 The `act` 10 / 24 / 26 / 27 / 29 / 30 family was named by issue #1149's reporter
 against Money's own register (the labels match Money's QIF vocabulary --
 `ReinvInt`, `CGShort`, `CGLong`, `ReinvSh`, `ReinvLg`). Issue #2962 measured
@@ -480,9 +480,9 @@ times in 1,090, while `act` 12 does so **zero** times in 92 -- exactly like the
 plan contribution, credited without passing through the member's cash.
 
 Money's own name for the code is "Add Shares" (issue #1149), and ADD_SHARES is
-the Monize action that matches: a position, no cash leg, no income. The row's
+the Pryvanta action that matches: a position, no cash leg, no income. The row's
 `TRN.amt` is the cost of the units, so the importer prices the row at
-`|amt| / qty` and Monize keeps that as cost basis (issue #2966, on the basis
+`|amt| / qty` and Pryvanta keeps that as cost basis (issue #2966, on the basis
 rule of `docs/specs/add-shares-cost-basis.md`). A zero `amt` -- Money
 also uses Add Shares for zero-quantity account true-ups and sub-account
 transfers, which carry a zero `dPrice` and a memo -- leaves the row unpriced,
@@ -555,7 +555,7 @@ identifies the whole family, and it is the only reliable handle on it.
 > **Correction.** The original reference had `0x80` as "voided" and `0x8000` as
 > "auto-entered". Both are wrong, and the first one is expensive: `0x80` is the
 > bit *every loan and mortgage payment* carries, so every loan payment imported
-> with status VOID. Monize's balance logic then excluded them, and each loan and
+> with status VOID. Pryvanta's balance logic then excluded them, and each loan and
 > mortgage sat frozen at its opening balance with a full register above it.
 > 1,084 of the file's 33,734 transactions imported voided; the real number is 31.
 >
@@ -586,7 +586,7 @@ identifies the whole family, and it is the only reliable handle on it.
 > The phantom rule is `frq != -1` and nothing else.
 >
 > *Voided rows are real rows.* They should be imported with a VOID status, which
-> Monize's balance logic already excludes from totals. Dropping them loses the
+> Pryvanta's balance logic already excludes from totals. Dropping them loses the
 > record that the transaction existed at all. The void bit is `0x100`; `0x80`
 > marks a debt-account row and voids nothing (see the `grftt` table above).
 >
@@ -618,7 +618,7 @@ Amount, category and memo live on the child's own `TRN` row, not here.
 category leg.** This is how Money records a loan payment: the principal is a
 transfer into the loan account, the interest is an ordinary category leg.
 Importing the child as category-only loses the transfer, which is the second
-half of the loans-import bug. In Monize it becomes a
+half of the loans-import bug. In Pryvanta it becomes a
 `transaction_splits.kind = 'transfer'` row wired to the counterpart, and the
 counterpart is imported exactly once.
 
@@ -633,13 +633,13 @@ Both sides exist as separate `TRN` rows with their own amounts. Because the
 pairing is exact, a `.mny` importer must never fall back to matching transfers
 by name and amount the way a QIF importer has to.
 
-### The cash counterpart of a trade, and which side Monize keeps
+### The cash counterpart of a trade, and which side Pryvanta keeps
 
 A `TRN_XFER` pairing whose far side carries `hsec` is never an ordinary
 transfer: the investment row is *both* the cash arriving and the trade. Where
-the near side sits decides which of Monize's three shapes it becomes.
+the near side sits decides which of Pryvanta's three shapes it becomes.
 
-| Near side | What Money is recording | What Monize does | Issue |
+| Near side | What Money is recording | What Pryvanta does | Issue |
 |---|---|---|---|
 | A top-level row in the brokerage's own cash companion (`ACCT.hacctRel`) | The cash half of the trade | **Drops** the row. `writeInvestments` creates that sleeve transaction from the investment row's `cashAmount` and links the two through `investment_transactions.transaction_id` | #1175 |
 | A top-level row in any other account | The cash the trade was paid for with, in the account that paid | **Keeps** the row and makes it the trade's cash leg. The trade records the account as its `funding_account_id`, which is what a natively entered trade funded from elsewhere already stores | #1212 |
@@ -686,11 +686,11 @@ transaction replay (still Money's own data) for any security the file records no
 lot for at all. Treating the absent lot as zero shares flagged every such
 position as a discrepancy the correct import never introduced.
 
-Monize does **not** import holdings from `LOT`. Holdings come only from the
+Pryvanta does **not** import holdings from `LOT`. Holdings come only from the
 canonical rebuild over imported transactions -- a second, private fold is what
 left the proof of concept with negative positions. `LOT` is used instead as an
 independent check: open lots against the action replay, and both against what
-Monize ended up holding, with any disagreement reported as a verification
+Pryvanta ended up holding, with any disagreement reported as a verification
 warning rather than a failed import.
 
 ## SEC (securities)
@@ -711,7 +711,7 @@ for foreign ones (`GB:VOD`, `US:VT`), and empty for many funds.
 > `3` mutual fund, `4` currency). **The codes shift between releases.** The same
 > Amex index securities are `sct` 6 in Money 2001 and 2002 and `sct` 7 in Money
 > Plus, and `sct` 3 is a unit trust in one of them. Any fixed mapping mislabels
-> some file, so Monize deliberately leaves `securityType` null for the user to
+> some file, so Pryvanta deliberately leaves `securityType` null for the user to
 > set. The one exception is a file numbered the Money 2000 way (an MSISAM file
 > without `BILL`): its codes 0 fund, 2 savings certificate, 3 stock, 4 bond and
 > 7 employee stock option were measured on a German Money 2000 file
@@ -731,7 +731,7 @@ for foreign ones (`GB:VOD`, `US:VT`), and empty for many funds.
 >
 > Currencies are not in `SEC` at all in any file measured -- they live in `CRNC`,
 > whose `szSymbol` always has the shape `/GBPUS`. That symbol shape is the entire
-> test Monize applies to a `SEC` row (`isCurrencyPseudoSecurity`); no `sct` code
+> test Pryvanta applies to a `SEC` row (`isCurrencyPseudoSecurity`); no `sct` code
 > is read to decide whether a row is a currency.
 
 ## SEC_SPLIT (stock splits)
@@ -842,14 +842,14 @@ from the head row and the limit from the latest row, as above; a series with
 no head reads both from its representative.
 
 > **Known gap.** A bounded series with payments left (12 of 12, 11 paid)
-> imports without `occurrences_remaining`, so Monize keeps scheduling it after
+> imports without `occurrences_remaining`, so Pryvanta keeps scheduling it after
 > its last payment. Carrying `cInstMax - iinstNextUnpaid`, less the occurrences
 > the roll-forward to the import date skips, needs the bill writer to set the
 > column and is left to a follow-up.
 
 > **Correction.** The original records `st = 1` as "active". No file available
 > to this project has ever contained a `BILL` row, so no value of `st` has been
-> observed and the claim cannot be checked. Monize therefore **filters on
+> observed and the claim cannot be checked. Pryvanta therefore **filters on
 > nothing**: series are selected by date horizon and shape, the raw `st` rides
 > along on every candidate, and `npm run mny:inspect` prints its distribution so
 > one run against a real file settles it. A plausible-looking constant here
@@ -929,7 +929,7 @@ file is read in this numbering when it is MSISAM and has no `BILL` table
 (`actionCodesOf`). A German Money 2000 file whose author recorded each of
 Money's investment activities once measured the code of every one but the
 reinvested medium-term gain (10, inferred, because Money refused to record
-it), and each maps to a Monize action of its own:
+it), and each maps to a Pryvanta action of its own:
 the short sale and cover, the medium-term gain and its reinvestment, other
 income and other expense, and the four employee stock option events among
 them. A short position moved between accounts is a pair of codes (27 and 28)

@@ -61,11 +61,11 @@ implied.
 | INV-IMPORT-003 | A category collision does not abort an import | enforced |
 | INV-IMPORT-004 | A possible duplicate is never written without the person's decision | enforced |
 | INV-IMPORT-005 | A KMyMoney transaction is written at most once per sync file | partial |
-| INV-IMPORT-006 | A KMyMoney sync never overwrites a Monize change | partial |
+| INV-IMPORT-006 | A KMyMoney sync never overwrites a Pryvanta change | partial |
 | INV-IMPORT-007 | An import never invents a tax meaning it cannot resolve | enforced |
-| INV-BANKSYNC-001 | A bank transaction is imported into a Monize account at most once | partial |
+| INV-BANKSYNC-001 | A bank transaction is imported into a Pryvanta account at most once | partial |
 | INV-BANKSYNC-002 | Bank sync provider secrets never leave the server | enforced |
-| INV-BANKSYNC-003 | A synced row is written in the Monize account's currency or not at all | enforced |
+| INV-BANKSYNC-003 | A synced row is written in the Pryvanta account's currency or not at all | enforced |
 | INV-BANKSYNC-004 | Nothing imports a bank account awaiting its first preview except the confirmed single-account sync | enforced |
 | INV-API-001 | An API create carrying an `externalId` produces at most one row per account and key | partial |
 | INV-BALANCE-001 | `current_balance` equals opening balance plus included ledger rows | enforced |
@@ -205,7 +205,7 @@ implied.
 | INV-SHARE-001 | A shared file reaches the server only through an endpoint that already existed | enforced |
 | INV-SHARE-002 | Nothing is imported, attached or saved from a share without an explicit action | enforced |
 | INV-SHARE-003 | The share stash holds only files within the declared limits, and outlives neither its lifetime nor the session | enforced |
-| INV-SHARE-004 | A share always lands on a Monize page that explains what happened | enforced |
+| INV-SHARE-004 | A share always lands on a Pryvanta page that explains what happened | enforced |
 | INV-SHARE-005 | A stashed share belongs to one account, and no other account can see it | enforced |
 | INV-BACKUP-001 | A backup file is complete, verified and owner-namespaced | enforced |
 | INV-BACKUP-002 | An artifact is encrypted before it leaves the machine | enforced |
@@ -523,7 +523,7 @@ Microsoft Money and multi-account QIF imports, and investment rows.
 
 ```text
 Statement           For one KMyMoney file (its kmm-id) of one user, a KMyMoney
-                    transaction produces its Monize rows at most once, across a
+                    transaction produces its Pryvanta rows at most once, across a
                     retry, a repeated upload of the same or a re-saved file, and
                     a concurrent writer.
 Source of truth     kmy_sync_transactions(sync_file_id, kmy_transaction_id) and
@@ -564,11 +564,11 @@ imports after them. A profile imported before the keys existed is not covered
 at all: the keyless marker gates its next KMyMoney import (spec 6.3) rather than
 matching it row by row.
 
-### INV-IMPORT-006 -- a KMyMoney sync never overwrites a Monize change
+### INV-IMPORT-006 -- a KMyMoney sync never overwrites a Pryvanta change
 
 ```text
-Statement           A group of Monize rows a KMyMoney transaction produced is
-                    updated from the file only when nobody changed it in Monize
+Statement           A group of Pryvanta rows a KMyMoney transaction produced is
+                    updated from the file only when nobody changed it in Pryvanta
                     since it was written or last acknowledged, none of its rows
                     is RECONCILED, it holds no investment row, and the new
                     mapping has the same shape; otherwise nothing of the group is
@@ -590,18 +590,18 @@ Enforcement         prepareKmySync (kmy-sync-session.ts) locks the differing
 Concurrency scope   per group, under the locks of 6.2
 Retry semantics     A conflict is acknowledged in the same transaction (5.4), so
                     a retry or a later upload reports nothing new.
-Failure response    The group is kept as Monize has it and listed in the result.
+Failure response    The group is kept as Pryvanta has it and listed in the result.
 Required tests      Unit: kmy-sync-classify.spec.ts rows 4 to 9 and the shape
                     cases. Integration: kmy-sync.integration.spec.ts "keeps
-                    Monize's version of a row both sides changed", "reports a
-                    reconciled row and a row deleted in Monize as conflicts",
+                    Pryvanta's version of a row both sides changed", "reports a
+                    reconciled row and a row deleted in Pryvanta as conflicts",
                     the contribution and transfer-split cases, and the two
                     connection case that an unchanged group's lock is not
                     waited on.
 Status              partial
 ```
 
-Residual (why `partial`): a Monize edit between the preview and the commit is
+Residual (why `partial`): a Pryvanta edit between the preview and the commit is
 covered sequentially ("turns an update the preview showed into a conflict"), not
 by a second connection committing while the sync waits on the lock. The straddling
 share transfer of spec 5.6 is covered by unit cases only (kmy-sync-session.spec.ts),
@@ -639,10 +639,10 @@ Plan: CT-8.
 
 The specification is `docs/specs/bank-sync.md`.
 
-### INV-BANKSYNC-001 -- a bank transaction is imported into a Monize account at most once
+### INV-BANKSYNC-001 -- a bank transaction is imported into a Pryvanta account at most once
 
 ```text
-Statement           For one Monize account, a provider transaction (identified
+Statement           For one Pryvanta account, a provider transaction (identified
                     by its external key, docs/specs/bank-sync.md section 6)
                     produces at most one transaction row, across every sync,
                     replica, reconnection and re-authorization.
@@ -659,9 +659,9 @@ Enforcement         Unique index on (account_id, external_key), over a key that
                     row with ON CONFLICT DO NOTHING RETURNING before the
                     transaction row, in the same withScopedDb transaction; no
                     returned row means nothing else is written for that
-                    provider row. The ledger is keyed on the Monize account, so
+                    provider row. The ledger is keyed on the Pryvanta account, so
                     a new connection does not re-import.
-Concurrency scope   Monize account
+Concurrency scope   Pryvanta account
 Retry semantics     A retry re-fetches and re-plans; every already-imported row
                     hits the index and is skipped. The per-account lease
                     (JobClaimType.BankSyncAccount) only saves provider quota.
@@ -723,11 +723,11 @@ Required tests      Unit: the credentials view and every controller answer carry
 Status              enforced
 ```
 
-### INV-BANKSYNC-003 -- a synced row is written in the Monize account's currency or not at all
+### INV-BANKSYNC-003 -- a synced row is written in the Pryvanta account's currency or not at all
 
 ```text
 Statement           A provider transaction whose currency differs from the
-                    linked Monize account's currency is refused and counted; it
+                    linked Pryvanta account's currency is refused and counted; it
                     is never converted, and never written with the foreign
                     amount in the account's currency.
 Source of truth     accounts.currency_code
@@ -736,7 +736,7 @@ Enforcement         planBankImport refuses the row (currency_mismatch); the
                     (assertTransactionCurrencyMatchesAccount). Linking refuses
                     an account whose currency differs from the bank account's
                     known currency.
-Concurrency scope   Monize account
+Concurrency scope   Pryvanta account
 Retry semantics     A refused row is refused again on every sync.
 Crash semantics     --
 Failure response    refused (counted per reason in the sync result)
@@ -8761,10 +8761,10 @@ Enforcement         confirmWriteMany, the only confirmation door, applies
                     user, the credential and the action types.
 Concurrency scope   per tool call
 Failure response    A tool error telling the user to approve the change in the
-                    Monize web chat, the app, or a client that shows dialogs
+                    Pryvanta web chat, the app, or a client that shows dialogs
                     (ConfirmRequiredError), or that the confirmation was not
                     answered in time and the change can be made again or in the
-                    Monize web chat or Monize itself (ConfirmNotAnsweredError);
+                    Pryvanta web chat or Pryvanta itself (ConfirmNotAnsweredError);
                     no write.
 Required tests      Present: mcp-confirm.spec.ts covers a delete, a bulk card and
                     a multi-item round with no elicitation and with an
@@ -9054,7 +9054,7 @@ switch's reload; `frontend/src/lib/session-storage.guard.test.ts` lists every
 ```text
 Statement           On every path -- worker present or absent, body readable or
                     not, browser capable or not, bundle live, expired, empty or
-                    gone -- the user lands on a Monize page that says what
+                    gone -- the user lands on a Pryvanta page that says what
                     happened and what to do next. A share never produces a
                     browser error page or a blank screen.
 Enforcement         `handleShareTarget` in the worker always resolves to a
@@ -9070,7 +9070,7 @@ Enforcement         `handleShareTarget` in the worker always resolves to a
                     `src/test/sw-share-target.test.ts`.
 Concurrency scope   per share
 Retry semantics     Every state names the way forward (share again, or add the
-                    files from inside Monize).
+                    files from inside Pryvanta).
 Crash semantics     A stash that cannot be read is reported as nothing to
                     review, never as a share with no files in it.
 Status              enforced
@@ -12672,7 +12672,7 @@ Design: `docs/future-plans/email-receipts.md` (section 7). Arithmetic:
 ### INV-RECEIPT-001 -- a receipt mailbox is read, never written
 
 ```text
-Statement           Monize never sets a flag on, moves, copies, deletes or appends
+Statement           Pryvanta never sets a flag on, moves, copies, deletes or appends
                     to a message in a receipt mailbox, whichever way it logged in.
 Source of truth     the IMAP server's folder
 Enforcement         backend/src/email-receipts/imap/imap-mailbox-client.ts is the

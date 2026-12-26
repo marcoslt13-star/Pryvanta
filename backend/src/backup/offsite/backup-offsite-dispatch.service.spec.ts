@@ -53,8 +53,8 @@ jest.mock("../../common/db/scoped-db", () =>
 
 const USER_ID = "22222222-2222-4222-8222-222222222222";
 const MIB = 1024 * 1024;
-const FILENAME = "monize-backup-daily-2026-09-14.mzbe";
-const PLAINTEXT_FILENAME = "monize-backup-daily-2026-09-14.json.gz";
+const FILENAME = "pryvanta-backup-daily-2026-09-14.mzbe";
+const PLAINTEXT_FILENAME = "pryvanta-backup-daily-2026-09-14.json.gz";
 
 /** One row of the stateful ledger double. */
 interface LedgerRow {
@@ -599,7 +599,7 @@ describe("BackupOffsiteDispatchService", () => {
 
     it("refuses an artifact whose name is not a published tier", async () => {
       withS3();
-      const partial = "monize-backup-partial-2026-09-14.mzbe";
+      const partial = "pryvanta-backup-partial-2026-09-14.mzbe";
       writeFileSync(join(folder, partial), bytes);
 
       await service.dispatchAfterBackup(input({ filename: partial }));

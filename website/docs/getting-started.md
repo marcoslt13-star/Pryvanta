@@ -67,8 +67,8 @@ JWT_SECRET=your-secret-key-minimum-32-characters-long
 ENCRYPTION_KEY=your-encryption-key-minimum-32-characters
 
 # Database (the example file's values)
-POSTGRES_DB=monize
-POSTGRES_USER=monize_user
+POSTGRES_DB=pryvanta
+POSTGRES_USER=pryvanta_user
 POSTGRES_PASSWORD=your-database-password
 ```
 

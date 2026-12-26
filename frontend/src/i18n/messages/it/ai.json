@@ -512,7 +512,7 @@
     "step3": "Avvia un ciclo dell'agente affinché Claude ascolti le richieste di Pryvanta:",
     "loopPrompt": "Loop forever: call get_next_prompt; if hasPrompt is false, call it again; otherwise handle the request with the Pryvanta tools and call post_response with the answer; then repeat.",
     "codexHeading": "Oppure usa Codex",
-    "codexNote": "Aggiungi questo a ~/.codex/config.toml, imposta MONIZE_TOKEN sul tuo token, quindi esegui codex e incolla il prompt sopra.",
+    "codexNote": "Aggiungi questo a ~/.codex/config.toml, imposta PRYVANTA_TOKEN sul tuo token, quindi esegui codex e incolla il prompt sopra.",
     "copy": "Copia",
     "copied": "Copiato negli appunti"
   }

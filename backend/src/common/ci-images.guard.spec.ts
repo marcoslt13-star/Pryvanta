@@ -86,7 +86,7 @@ describe("disallowedImages", () => {
       "image: ghcr.io/owner/app",
       "image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:abc",
       "image: ${{ matrix.image }}@${{ steps.build.outputs.digest }}",
-      "image: monize-e2e-backend:local",
+      "image: pryvanta-e2e-backend:local",
       "# image: postgres:16",
     ].join("\n");
     expect(disallowedImages("ci.yml", text)).toEqual([]);

@@ -59,7 +59,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - monize-network
+      - pryvanta-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
@@ -94,7 +94,7 @@ services:
       DATABASE_USER: ${POSTGRES_USER}
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
       RLS_MODE: ${RLS_MODE:-off}
-      DATABASE_APP_USER: ${DATABASE_APP_USER:-monize_app}
+      DATABASE_APP_USER: ${DATABASE_APP_USER:-pryvanta_app}
       DATABASE_APP_PASSWORD: ${DATABASE_APP_PASSWORD:-}
       # The mode itself. Without it these two replicas would each enforce their
       # own rate limits and neither would see the other's relay prompts.
@@ -164,7 +164,7 @@ services:
       # the named volume makes the sharing explicit.
       - backups:/data/backups
     networks:
-      - monize-network
+      - pryvanta-network
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:' + (process.env.PORT || 3000) + '/api/v1/health/ready').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
       interval: 30s
@@ -199,7 +199,7 @@ services:
     # No ports: two replicas cannot both publish one host port. The proxy below
     # is the single entry point.
     networks:
-      - monize-network
+      - pryvanta-network
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:' + (process.env.PORT || 3000) + '/api/v1/health/live').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
       interval: 30s
@@ -222,10 +222,10 @@ services:
     ports:
       - "${PROXY_PORT:-3000}:80"
     networks:
-      - monize-network
+      - pryvanta-network
 
 networks:
-  monize-network:
+  pryvanta-network:
     driver: bridge
 
 volumes:

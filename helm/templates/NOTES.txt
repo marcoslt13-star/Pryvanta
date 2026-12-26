@@ -1,28 +1,28 @@
-Monize has been deployed successfully!
+Pryvanta has been deployed successfully!
 
 Components:
-  - Backend:  monize-backend  (port {{ .Values.backend.service.port }})
-  - Frontend: monize-frontend (port {{ .Values.frontend.service.port }})
+  - Backend:  pryvanta-backend  (port {{ .Values.backend.service.port }})
+  - Frontend: pryvanta-frontend (port {{ .Values.frontend.service.port }})
 
 {{- if .Values.httpRoute.enabled }}
 
 Access via HTTPRoute (Gateway API):
-  Hostname: {{ include "monize.hostname" . }}
+  Hostname: {{ include "pryvanta.hostname" . }}
   Gateway:  {{ (index .Values.httpRoute.parentRefs 0).namespace }}/{{ (index .Values.httpRoute.parentRefs 0).name }}
 {{- end }}
 
 {{- if .Values.ingress.enabled }}
 
 Access via Ingress:
-  Hostname: {{ include "monize.hostname" . }}
+  Hostname: {{ include "pryvanta.hostname" . }}
   {{- if .Values.ingress.className }}
   Class:    {{ .Values.ingress.className }}
   {{- end }}
 {{- end }}
 
-Public URL: {{ include "monize.publicAppUrl" . }}
+Public URL: {{ include "pryvanta.publicAppUrl" . }}
 
-{{- if eq (include "monize.clusterMulti" .) "true" }}
+{{- if eq (include "pryvanta.clusterMulti" .) "true" }}
 
 CLUSTER_MODE=multi: two things this chart cannot check for you.
 
@@ -43,7 +43,7 @@ CLUSTER_MODE=multi: two things this chart cannot check for you.
      "s3" attachment provider.
 {{- end }}
 {{- end }}
-{{- if eq (include "monize.backupStore" .) "local" }}
+{{- if eq (include "pryvanta.backupStore" .) "local" }}
 {{- if .Values.backend.persistence.backups.enabled }}
 {{- if ne .Values.backend.persistence.backups.accessMode "ReadWriteMany" }}
      backend.persistence.backups.accessMode is
@@ -53,7 +53,7 @@ CLUSTER_MODE=multi: two things this chart cannot check for you.
      files.
 {{- end }}
 {{- end }}
-{{- if ne (include "monize.isTrue" .Values.cluster.backupSharedVolume) "true" }}
+{{- if ne (include "pryvanta.isTrue" .Values.cluster.backupSharedVolume) "true" }}
      cluster.backupSharedVolume is not true, and multi refuses to boot without
      it while the backup store is "local". Note that the ConfigMap tests it for
      exactly "true", so a quoted "false" is false here and there alike. The
@@ -64,7 +64,7 @@ CLUSTER_MODE=multi: two things this chart cannot check for you.
 {{- end }}
 
 {{- if not .Values.backend.persistence.backups.enabled }}
-{{- if eq (include "monize.backupStore" .) "local" }}
+{{- if eq (include "pryvanta.backupStore" .) "local" }}
 
 NOTE: automatic backups have nowhere durable to write.
 
@@ -80,7 +80,7 @@ NOTE: automatic backups have nowhere durable to write.
 {{- end }}
 {{- end }}
 {{- if not .Values.backend.persistence.attachments.enabled }}
-{{- if eq (include "monize.attachmentProvider" .) "local" }}
+{{- if eq (include "pryvanta.attachmentProvider" .) "local" }}
 
 NOTE: ATTACHMENT_STORAGE_PROVIDER=local has nowhere durable to write.
 

@@ -1,7 +1,7 @@
-# Monize bank sync: terms of use
+# Pryvanta bank sync: terms of use
 
 > **Template, not legal advice.** These terms describe how the bank sync
-> feature of a Monize instance may be used. The person or organization that
+> feature of a Pryvanta instance may be used. The person or organization that
 > runs the instance (the operator) is responsible for checking that they fit
 > their situation and the law that applies to them. An operator who serves
 > other people should publish their own version, with their name, and have it
@@ -13,7 +13,7 @@ Last reviewed against the code: 2026-10-01 (`docs/specs/bank-sync.md`).
 
 Bank sync reads account information from the user's bank through Enable
 Banking, a licensed account information service provider (AISP) under PSD2,
-and imports booked transactions into the user's Monize accounts. Access is
+and imports booked transactions into the user's Pryvanta accounts. Access is
 read-only. Bank sync does not initiate payments.
 
 ## 2. Who may use it
@@ -27,17 +27,17 @@ read-only. Bank sync does not initiate payments.
 
 - The user gives consent at their own bank. The consent is valid until its
   expiry date, at most 180 days, or until the user revokes it.
-- The user can revoke the consent at any time: in Monize (Disconnect), at the
+- The user can revoke the consent at any time: in Pryvanta (Disconnect), at the
   bank, or in the Enable Banking control panel.
 
 ## 4. Accuracy
 
-- Monize imports what the bank reports. The bank's records are the
+- Pryvanta imports what the bank reports. The bank's records are the
   authoritative source.
-- Monize imports only booked transactions. Pending transactions do not appear
+- Pryvanta imports only booked transactions. Pending transactions do not appear
   until the bank books them.
 - A bank can limit how often its data is read without the user present
-  (under PSD2, usually about four times a day). Monize syncs automatically
+  (under PSD2, usually about four times a day). Pryvanta syncs automatically
   once a day.
 - The user checks imported transactions and balances before relying on them
   for a decision.
@@ -46,7 +46,7 @@ read-only. Bank sync does not initiate payments.
 
 Bank sync depends on the bank, on Enable Banking and on the instance's
 network access to `api.enablebanking.com`. It can be unavailable at any time.
-Monize is open-source software provided "as is", without warranty, under the
+Pryvanta is open-source software provided "as is", without warranty, under the
 license in the repository's `LICENSE` file.
 
 ## 6. Data

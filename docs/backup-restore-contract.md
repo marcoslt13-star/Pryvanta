@@ -1,6 +1,6 @@
 # Backup and restore contract
 
-What a Monize backup promises, what it deliberately does not, and where the
+What a Pryvanta backup promises, what it deliberately does not, and where the
 boundaries are. Written because these guarantees were spread across five files
 and a set of assumptions, and the gaps between them were where the defects lived:
 an audit found a backup that could not be restored, attachments that came back
@@ -1302,7 +1302,7 @@ location"; it never answered "where do my backups live".
   store, so one bucket holding both is a 3-2-1 arrangement that is actually a 1.
 - **Completeness is part of an artifact's identity, not a note beside it
   (F3RB-001, issue #1069).** A run that knows its artifact is incomplete publishes
-  it as `monize-backup-partial-<date>.<ext>`, in its own retention tier; nothing
+  it as `pryvanta-backup-partial-<date>.<ext>`, in its own retention tier; nothing
   named `daily-`, `weekly-` or `monthly-` is ever written by such a run. The name
   is chosen *after* the export, from what the export found, because
   a publish replaces a final name by design: choosing it first destroyed
@@ -1421,7 +1421,7 @@ Known and unresolved; none of these is a bug report waiting to be filed:
   (§6), which is a separate number and deliberately not strict.
 - **A framed envelope does not open on an older instance.** Encrypted downloads
   are `MZBE` v2 as of issue #1070, and a build from before it recognises only v1 —
-  it reports the file as not being in the encrypted Monize format. Restoring
+  it reports the file as not being in the encrypted Pryvanta format. Restoring
   backwards across that boundary means an unencrypted export, or restoring on a
   build at least as new as the one that produced the file. The reverse direction
   is fine: every version reads v1. Automatic backups are `MZBE` v3 from the

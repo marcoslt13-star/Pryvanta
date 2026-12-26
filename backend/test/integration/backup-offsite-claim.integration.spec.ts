@@ -65,7 +65,7 @@ describe("off-site upload claim (integration)", () => {
   let bytes: Buffer;
   let digest: string;
 
-  const FILENAME = "monize-backup-daily-2026-09-14.mzbe";
+  const FILENAME = "pryvanta-backup-daily-2026-09-14.mzbe";
 
   /** Calls the doubled uploader has seen, so "uploaded once" is checkable. */
   let uploads: string[];

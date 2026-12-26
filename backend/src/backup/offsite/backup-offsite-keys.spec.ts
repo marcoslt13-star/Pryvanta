@@ -19,8 +19,14 @@ const DIGEST = "9f3c1a2b4d5e" + "0".repeat(52);
 describe("the off-site object key", () => {
   it("shards by user and disambiguates by digest", () => {
     expect(
-      offsiteObjectKey(USER_ID, "monize-backup-daily-2026-09-14.mzbe", DIGEST),
-    ).toBe(`22/22/${USER_ID}/monize-backup-daily-2026-09-14-9f3c1a2b4d5e.mzbe`);
+      offsiteObjectKey(
+        USER_ID,
+        "pryvanta-backup-daily-2026-09-14.mzbe",
+        DIGEST,
+      ),
+    ).toBe(
+      `22/22/${USER_ID}/pryvanta-backup-daily-2026-09-14-9f3c1a2b4d5e.mzbe`,
+    );
   });
 
   it("distinguishes two artifacts of the same day", () => {
@@ -29,12 +35,12 @@ describe("the off-site object key", () => {
     // destination cannot be asked to replace one.
     const first = offsiteObjectKey(
       USER_ID,
-      "monize-backup-daily-2026-09-14.mzbe",
+      "pryvanta-backup-daily-2026-09-14.mzbe",
       DIGEST,
     );
     const second = offsiteObjectKey(
       USER_ID,
-      "monize-backup-daily-2026-09-14.mzbe",
+      "pryvanta-backup-daily-2026-09-14.mzbe",
       "71aa9c0d1e2f" + "0".repeat(52),
     );
     expect(first).not.toBe(second);
@@ -42,15 +48,19 @@ describe("the off-site object key", () => {
 
   it("keeps a monthly artifact's own name", () => {
     expect(
-      offsiteObjectKey(USER_ID, "monize-backup-monthly-26-09.mzbe", DIGEST),
-    ).toContain("monize-backup-monthly-26-09-9f3c1a2b4d5e.mzbe");
+      offsiteObjectKey(USER_ID, "pryvanta-backup-monthly-26-09.mzbe", DIGEST),
+    ).toContain("pryvanta-backup-monthly-26-09-9f3c1a2b4d5e.mzbe");
   });
 
   it("refuses an id that cannot be sharded", () => {
     // The shard segments are path segments; an id outside the safe alphabet
     // would be a traversal an append-only destination could never un-write.
     expect(() =>
-      offsiteObjectKey("../etc", "monize-backup-daily-2026-09-14.mzbe", DIGEST),
+      offsiteObjectKey(
+        "../etc",
+        "pryvanta-backup-daily-2026-09-14.mzbe",
+        DIGEST,
+      ),
     ).toThrow(/off-site object key/);
   });
 });
@@ -58,9 +68,9 @@ describe("the off-site object key", () => {
 describe("the artifact filename behind a key", () => {
   it("round-trips every published tier", () => {
     for (const filename of [
-      "monize-backup-daily-2026-09-14.mzbe",
-      "monize-backup-weekly-2026-09-14.mzbe",
-      "monize-backup-monthly-26-09.mzbe",
+      "pryvanta-backup-daily-2026-09-14.mzbe",
+      "pryvanta-backup-weekly-2026-09-14.mzbe",
+      "pryvanta-backup-monthly-26-09.mzbe",
     ]) {
       expect(
         offsiteArtifactFileName(
@@ -76,7 +86,7 @@ describe("the artifact filename behind a key", () => {
     // A `.json.gz` artifact never leaves the machine (INV-BACKUP-002), but it
     // does get a `skipped-unencrypted` row, and that row's key has to name the
     // artifact it is about.
-    const filename = "monize-backup-daily-2026-09-14.json.gz";
+    const filename = "pryvanta-backup-daily-2026-09-14.json.gz";
     expect(
       offsiteArtifactFileName(
         "s3",
@@ -90,10 +100,10 @@ describe("the artifact filename behind a key", () => {
     expect(
       offsiteArtifactFileName(
         "email",
-        "monize-backup-daily-2026-09-14.mzbe",
+        "pryvanta-backup-daily-2026-09-14.mzbe",
         DIGEST,
       ),
-    ).toBe("monize-backup-daily-2026-09-14.mzbe");
+    ).toBe("pryvanta-backup-daily-2026-09-14.mzbe");
   });
 
   it("returns a key it did not compose unchanged", () => {

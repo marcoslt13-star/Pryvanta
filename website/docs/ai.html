@@ -243,15 +243,15 @@ AI_DEFAULT_API_KEY=sk-ant-...
 <p><strong>Step 2 -- Create an access token.</strong> In <strong>Settings &gt; API Access</strong>, create a Personal Access Token (starts with <code>pat_</code>, shown once). The relay authenticates with the same PAT as any MCP client. Give the agent a token of its own: a token shared with another MCP client sends that client&#x27;s confirmations to the chat too. One token serves your chat at a time, and only the token that picked up a prompt can answer it: while the connected agent is listening or working on a prompt, an agent using any other token of yours receives no prompts. It takes over about 45 seconds after the first agent stops polling, or, if the first agent stopped in the middle of a prompt, once that prompt times out (about 3 minutes).</p>
 <p><strong>Step 3 -- Connect the agent.</strong></p>
 <p>With Claude CLI:</p>
-<pre><code class="language-bash">claude mcp add --transport http monize https://monize.example.com/api/v1/mcp --header &quot;Authorization: Bearer &lt;your-token&gt;&quot;
+<pre><code class="language-bash">claude mcp add --transport http pryvanta https://monize.example.com/api/v1/mcp --header &quot;Authorization: Bearer &lt;your-token&gt;&quot;
 </code></pre>
 <p>Restart Claude with auto-approval so it doesn&#x27;t prompt for every Pryvanta tool call:</p>
-<pre><code class="language-bash">claude --allowedTools &quot;mcp__monize__*&quot;
+<pre><code class="language-bash">claude --allowedTools &quot;mcp__pryvanta__*&quot;
 </code></pre>
-<p>Or with Codex -- add this to <code>~/.codex/config.toml</code>, set <code>MONIZE_TOKEN</code> to your token, then run <code>codex</code>:</p>
-<pre><code class="language-toml">[mcp_servers.monize]
+<p>Or with Codex -- add this to <code>~/.codex/config.toml</code>, set <code>PRYVANTA_TOKEN</code> to your token, then run <code>codex</code>:</p>
+<pre><code class="language-toml">[mcp_servers.pryvanta]
 url = &quot;https://monize.example.com/api/v1/mcp&quot;
-bearer_token_env_var = &quot;MONIZE_TOKEN&quot;
+bearer_token_env_var = &quot;PRYVANTA_TOKEN&quot;
 default_tools_approval_mode = &quot;auto&quot;
 </code></pre>
 <p>Replace <code>https://monize.example.com/api/v1/mcp</code> with your own instance URL.</p>

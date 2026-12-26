@@ -407,7 +407,7 @@ function assertSafePrefixSegment(segment: string): void {
 
 /**
  * Validate an egress object key, which is a *path* of shard segments ending in a
- * filename: `<ab>/<cd>/<userId>/monize-backup-<tier>-<date>-<digest12>.mzbe`.
+ * filename: `<ab>/<cd>/<userId>/pryvanta-backup-<tier>-<date>-<digest12>.mzbe`.
  *
  * `assertSafeStorageKey` is the attachment rule -- one segment, from an alphabet
  * with no `.` and no `/` in it at all -- and it is what every segment but the

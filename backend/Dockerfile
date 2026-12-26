@@ -86,8 +86,8 @@ FROM mirror.gcr.io/library/node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366
 ARG GIT_SHA
 ARG BUILD_DATE
 ARG VERSION
-LABEL org.opencontainers.image.title="Monize Backend" \
-      org.opencontainers.image.description="Backend for Monize, a self-hosted personal finance app" \
+LABEL org.opencontainers.image.title="Pryvanta Backend" \
+      org.opencontainers.image.description="Backend for Pryvanta, a self-hosted personal finance app" \
       org.opencontainers.image.source="https://github.com/marcoslt13-star/Pryvanta" \
       org.opencontainers.image.url="https://github.com/marcoslt13-star/Pryvanta" \
       org.opencontainers.image.authors="https://github.com/marcoslt13-star/Pryvanta" \

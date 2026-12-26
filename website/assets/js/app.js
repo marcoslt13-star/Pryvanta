@@ -239,7 +239,7 @@ var CODE = [
   ['',': INTERNAL_API_URL\n  '],
   ['k','value'],
   ['',': '],
-  ['s','"http://monize-backend-service:3001"'],
+  ['s','"http://pryvanta-backend-service:3001"'],
   ['','\n- '],
   ['k','name'],
   ['',': PUBLIC_APP_URL\n  '],

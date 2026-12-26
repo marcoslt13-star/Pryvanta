@@ -6,7 +6,7 @@ not reach production until flip A has soaked -- see Rollout). It lives in `docs/
 has shipped: `withScopedDb` is the only door to the database, every out-of-request path is
 context-wrapped and the policies are deployed inert. The contract is
 `docs/row-level-security-contract.md`, which wins where the two disagree; the design record is
-`docs/specs/row-level-security.md`. Until the runtime is switched to the `monize_app` role, RLS
+`docs/specs/row-level-security.md`. Until the runtime is switched to the `pryvanta_app` role, RLS
 policies are inert even where enabled, because the app connects as the owner role, which bypasses
 policies on tables it owns.
 
@@ -20,10 +20,10 @@ The mechanism: every database operation runs inside a transaction (opened by the
 
 | Role | Privilege | Used by | Subject to RLS? |
 |------|-----------|---------|-----------------|
-| Owner (`POSTGRES_USER` -- name is operator-chosen; `monize_user` in `.env.example`, `pryvanta_test` in CI) | Schema owner. Superuser on the compose Postgres image; **non-superuser without `CREATEROLE`** on the CNPG/k8s deployment | `db-init`, `db-migrate`, seed scripts | No (owner bypass -- from table ownership, not superuser-ness; holds in both environments because db-init/db-migrate created every table and `FORCE` is never used) |
-| `monize_app` | LOGIN, non-superuser, non-owner, no `BYPASSRLS`, table DML grants only | The long-running API process (`main`) | **Yes** |
+| Owner (`POSTGRES_USER` -- name is operator-chosen; `pryvanta_user` in `.env.example`, `pryvanta_test` in CI) | Schema owner. Superuser on the compose Postgres image; **non-superuser without `CREATEROLE`** on the CNPG/k8s deployment | `db-init`, `db-migrate`, seed scripts | No (owner bypass -- from table ownership, not superuser-ness; holds in both environments because db-init/db-migrate created every table and `FORCE` is never used) |
+| `pryvanta_app` | LOGIN, non-superuser, non-owner, no `BYPASSRLS`, table DML grants only | The long-running API process (`main`) | **Yes** |
 
-The split is **by process**: startup scripts connect as the owner; the API runtime connects as `monize_app`. This is what makes RLS effective — the runtime role cannot bypass policies. No SQL anywhere hardcodes the owner-role name (grants use `ALTER DEFAULT PRIVILEGES` without `FOR ROLE`, which binds to the current role).
+The split is **by process**: startup scripts connect as the owner; the API runtime connects as `pryvanta_app`. This is what makes RLS effective — the runtime role cannot bypass policies. No SQL anywhere hardcodes the owner-role name (grants use `ALTER DEFAULT PRIVILEGES` without `FOR ROLE`, which binds to the current role).
 
 ### Pooler compatibility
 
@@ -33,7 +33,7 @@ The GUC is transaction-local and the transaction is the unit every pooler preser
 
 | Env var | Purpose | Default |
 |---------|---------|---------|
-| `DATABASE_USER` / `DATABASE_PASSWORD` | Owner role (init, migrate, seed) | `monize_user` |
+| `DATABASE_USER` / `DATABASE_PASSWORD` | Owner role (init, migrate, seed) | `pryvanta_user` |
 | `DATABASE_APP_USER` / `DATABASE_APP_PASSWORD` | Unprivileged runtime role (required for `enforce`) | unset (falls back to owner) |
 | `RLS_MODE` | `off` \| `shadow` \| `enforce` — one enum controls both GUC emission and the runtime role | `off` |
 
@@ -41,11 +41,11 @@ The GUC is transaction-local and the transaction is the unit every pooler preser
 |------------|--------------|--------------|--------|
 | `off` | no | owner | Identical to pre-RLS behavior. |
 | `shadow` | yes | owner | Tenant transactions + GUCs live; policies bypassed (owner). Safe soak; transaction-wrapping latency shows up early. |
-| `enforce` | yes | `monize_app` | Policies live **on tables where RLS is enabled**. Before the enable migration ships (flip B), this only drops privileges (flip A) and row visibility is unchanged. |
+| `enforce` | yes | `pryvanta_app` | Policies live **on tables where RLS is enabled**. Before the enable migration ships (flip B), this only drops privileges (flip A) and row visibility is unchanged. |
 
 The single enum replaces an earlier two-boolean design in which "unprivileged role but no GUC emission" (zero rows everywhere) was representable. The only startup validation needed: `RLS_MODE=enforce` without `DATABASE_APP_PASSWORD` refuses to boot.
 
-**Role and grants are managed entirely by `db-init` -- no migration references `monize_app`**, so migrations can never fail on a missing role and existing deployments upgrade with no new required env vars and no behavior change. On every startup (before its tables-exist early return) db-init: (1) creates/rotates `monize_app` when `DATABASE_APP_PASSWORD` is set, tolerating `insufficient_privilege` with a warning; (2) re-applies DML grants + default privileges idempotently whenever the role exists, however it was provisioned. If `DATABASE_APP_PASSWORD` is unset, db-init skips with a warning. The compose files reference the new vars with empty defaults (`${DATABASE_APP_PASSWORD:-}`) so old `.env` files neither warn nor break.
+**Role and grants are managed entirely by `db-init` -- no migration references `pryvanta_app`**, so migrations can never fail on a missing role and existing deployments upgrade with no new required env vars and no behavior change. On every startup (before its tables-exist early return) db-init: (1) creates/rotates `pryvanta_app` when `DATABASE_APP_PASSWORD` is set, tolerating `insufficient_privilege` with a warning; (2) re-applies DML grants + default privileges idempotently whenever the role exists, however it was provisioned. If `DATABASE_APP_PASSWORD` is unset, db-init skips with a warning. The compose files reference the new vars with empty defaults (`${DATABASE_APP_PASSWORD:-}`) so old `.env` files neither warn nor break.
 
 **Kubernetes/CNPG:** the owner has no `CREATEROLE`, so db-init cannot create the role there. Declare it in the CNPG `Cluster` manifest instead:
 
@@ -53,7 +53,7 @@ The single enum replaces an earlier two-boolean design in which "unprivileged ro
 spec:
   managed:
     roles:
-      - name: monize_app
+      - name: pryvanta_app
         login: true
         passwordSecret:
           name: monize-app-db-credentials
@@ -63,7 +63,7 @@ db-init's grant step still runs (grants require only ownership) and converges on
 
 ### Rotating the app-role password
 
-`db-init` re-applies the password on **every** startup (`ALTER ROLE monize_app PASSWORD ...`, passed via a parameterized `set_config`, never string interpolation). To rotate: change `DATABASE_APP_PASSWORD` in the environment and restart the stack. No manual SQL needed. On CNPG, update the Secret referenced by `managed.roles.passwordSecret` instead -- CNPG reconciles it.
+`db-init` re-applies the password on **every** startup (`ALTER ROLE pryvanta_app PASSWORD ...`, passed via a parameterized `set_config`, never string interpolation). To rotate: change `DATABASE_APP_PASSWORD` in the environment and restart the stack. No manual SQL needed. On CNPG, update the Secret referenced by `managed.roles.passwordSecret` instead -- CNPG reconciles it.
 
 > Log caveat: with `log_statement = 'all'` (enabled during the staging phase below), the extended-protocol bind parameter carrying the password appears in the Postgres log at each startup. Rotate the password after the statement-logging phase, or scrub those logs.
 
@@ -98,7 +98,7 @@ Fail-loud helper: `withScopedDb()` **throws** (`DB access outside request/user/s
 | Cron job, cross-user fan-out (e.g. "all users in timezone X") | `withSystemContext(fn)` |
 | Seeders / demo reset | `withSystemContext(fn)` |
 | Admin (cross-user) | `withSystemContext(fn)` (or a dedicated owner DataSource if hardened) |
-| Backup restore | Normal user context + `preserveTimestamps: true` context flag; `withScopedDb()` adds `app.preserve_timestamps = 'on'` to each restore transaction (replaces the old `ALTER TABLE ... DISABLE TRIGGER` DDL, which `monize_app` cannot run). |
+| Backup restore | Normal user context + `preserveTimestamps: true` context flag; `withScopedDb()` adds `app.preserve_timestamps = 'on'` to each restore transaction (replaces the old `ALTER TABLE ... DISABLE TRIGGER` DDL, which `pryvanta_app` cannot run). |
 | Unauthenticated health check | None — direct DataSource ping, reads no user data. |
 | `db-init` / `db-migrate` | None needed — they run as the owner and bypass RLS. |
 
@@ -113,13 +113,13 @@ Each step is independently revertible. Do not skip the soak phases. The structur
 1. **Plumbing as a no-op** — deploy with `RLS_MODE=off`. `withScopedDb` and the `withSystemContext`/`withUserContext` helpers exist but emit no GUCs. Because `withScopedDb()` throws on context-less DB access even at `off`, most context gaps already surface in dev/CI here. No behavior change.
 2. **Shadow soak** — `RLS_MODE=shadow` in production. GUCs emitted per transaction, runtime still the owner (policies bypassed). Land the helper/trigger + policy migrations — policies without `ENABLE ROW LEVEL SECURITY` are inert, and no migration references the app role (grants live in db-init). Soak for **weeks, not days**: the transaction wrapping proves itself (endpoint latency, error rates) while RLS itself is still off.
 3. **Staging, fully enforced — not the demo alone.** The demo cannot verify the riskiest paths: `DEMO_MODE=true` makes backup **restore** and the emergency-access **claim** `@DemoRestricted` (403 before any service code). Stand up a non-demo staging stack — the prod compose with `DEMO_MODE=false` and a **pinned pre-release image tag** — at `RLS_MODE=enforce` *with* the enable migration deployed. Enable Postgres `log_statement`. Run the full e2e + integration suites, plus the four paths most likely to break: a backup **restore**, an emergency-access **claim**, an MCP request authenticated by PAT, and **delegate-acting flows** (switch account, favourite, delegate's own password change). The demo may run enforce in parallel for general-traffic soak. Image discipline for the whole rollout: prod must run a pinned release tag, **not `:latest`** — demo and prod share the same image reference today, so an unpinned prod would pull flip-B the moment it is published anywhere. Watch the monitoring signals below.
-4. **Production flip A: privilege drop** — set `RLS_MODE=enforce` while the enable migration is **not** yet deployed to prod. The runtime becomes `monize_app`; no table has RLS enabled, so row visibility is unchanged. Only privilege bugs can surface (loud `permission denied` errors, e.g. a missed grant or a DDL path). Soak. Revert: `RLS_MODE=shadow`.
+4. **Production flip A: privilege drop** — set `RLS_MODE=enforce` while the enable migration is **not** yet deployed to prod. The runtime becomes `pryvanta_app`; no table has RLS enabled, so row visibility is unchanged. Only privilege bugs can surface (loud `permission denied` errors, e.g. a missed grant or a DDL path). Soak. Revert: `RLS_MODE=shadow`.
 5. **Production flip B: enable RLS** — deploy the release containing the enable migration (`123_rls_enable.sql`, which derives its targets from `pg_policies` so tables policied after M2 are included automatically). RLS is now live; only context bugs can surface. Keep watching the signals through at least one daily-cron cycle (scheduled-transaction auto-post, demo reset). Emergency revert is unchanged and instant: `RLS_MODE=shadow` — the owner role bypasses RLS even on enabled tables.
 
 ### Monitoring signals during soak and after enforcement
 
 - **RLS violations in the Postgres log** — should be zero in steady state: `grep 'violates row-level security' <pg log>`; each hit is a write path with wrong/missing context. (On k8s/CNPG there is no log file to grep — use `kubectl logs` on the CNPG instance pods, which emit JSON records.)
-- **Permission errors** — `grep 'permission denied for' <pg log>`; a hit means a missing GRANT or a privileged operation (DDL) attempted as `monize_app`.
+- **Permission errors** — `grep 'permission denied for' <pg log>`; a hit means a missing GRANT or a privileged operation (DDL) attempted as `pryvanta_app`.
 - **Cron comparisons on k8s:** with more than one backend replica every replica runs every cron (pre-existing behavior) — account for the duplication when comparing cron summary logs before/after a flip.
 - **Context errors in the API log** — `DB access outside request/user/system context` means a call path reached the DB with no ambient scope; wrap it in `withUserContext`/`withSystemContext`. (Without the throwing accessor this would have been a silent zero-row result.)
 - **Zero-row anomalies** — endpoints or crons that suddenly return/process nothing (a missing `withSystemContext`/`withUserContext`). Compare cron summary logs before/after the flip.
@@ -131,7 +131,7 @@ Each step is independently revertible. Do not skip the soak phases. The structur
 As the unprivileged role, the GUC alone should gate visibility (bypassing the app's `WHERE user_id`):
 
 ```sql
--- Connect as monize_app (or: SET LOCAL ROLE monize_app inside a transaction as a superuser)
+-- Connect as pryvanta_app (or: SET LOCAL ROLE pryvanta_app inside a transaction as a superuser)
 SET app.current_user_id = '<userA-uuid>';
 SELECT count(*) FROM transactions;            -- expect: only userA's count
 SET app.current_user_id = '<userB-uuid>';
@@ -161,10 +161,10 @@ FROM pg_class WHERE relkind = 'r' AND relrowsecurity ORDER BY relname;
 - **Emergency (instant, no DB change):** set `RLS_MODE=shadow` (or `off`) and redeploy (on k8s: ConfigMap edit + rollout restart). The API reconnects as the owner role and bypasses RLS immediately — even on tables where RLS is enabled. Policies remain in place but inert.
 - **Full removal (DB change):** the migration runner is forward-only, so apply the down-SQL manually as the owner, **in this order** — `DROP ROLE` fails while sessions for the role exist:
 
-1. Remove `DATABASE_APP_PASSWORD` (and set `RLS_MODE=off`) from the environment, then redeploy so nothing reconnects as `monize_app` — and so db-init does not simply recreate the role on the next restart. On CNPG, also remove the `managed.roles` entry.
+1. Remove `DATABASE_APP_PASSWORD` (and set `RLS_MODE=off`) from the environment, then redeploy so nothing reconnects as `pryvanta_app` — and so db-init does not simply recreate the role on the next restart. On CNPG, also remove the `managed.roles` entry.
 2. Terminate any straggling sessions:
    ```sql
-   SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE usename = 'monize_app';
+   SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE usename = 'pryvanta_app';
    ```
    (Requires superuser, `pg_signal_backend` membership, or being the same role — on CNPG run it as the `postgres` superuser via the operator, since the app owner may lack it.)
 3. Run the down-SQL as the owner. Drop policies keyed on **`pg_policies`, not on which tables have RLS enabled** — the rollout deliberately creates a state where policies exist on every user-owned table (53 when M3 shipped) while zero are enabled (pre-flip-B), and `DROP FUNCTION` fails with a dependency error while any policy still references the helpers:
@@ -181,13 +181,13 @@ FROM pg_class WHERE relkind = 'r' AND relrowsecurity ORDER BY relname;
    DROP FUNCTION IF EXISTS app_bypass_rls();
    -- Note: update_updated_at_column() stays (its GUC check is harmless without RLS).
 
-   REVOKE ALL ON ALL TABLES IN SCHEMA public FROM monize_app;
-   REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM monize_app;
-   REVOKE USAGE ON SCHEMA public FROM monize_app;
+   REVOKE ALL ON ALL TABLES IN SCHEMA public FROM pryvanta_app;
+   REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM pryvanta_app;
+   REVOKE USAGE ON SCHEMA public FROM pryvanta_app;
    -- Run as the owner; no FOR ROLE clause (binds to the current role, whatever its name):
-   ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM monize_app;
-   ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM monize_app;
-   DROP ROLE IF EXISTS monize_app;
+   ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM pryvanta_app;
+   ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM pryvanta_app;
+   DROP ROLE IF EXISTS pryvanta_app;
    ```
 
 ## Troubleshooting
@@ -196,17 +196,17 @@ FROM pg_class WHERE relkind = 'r' AND relrowsecurity ORDER BY relname;
 |---------|--------------|-----|
 | API throws `DB access outside request/user/system context` | A service/cron/one-off path reached the DB with no ambient scope — previously this would have been silent zero rows | Wrap the call path in `withUserContext` (almost always right) or `withSystemContext` (only if genuinely cross-user; lint-allowlisted). |
 | Every read returns 0 rows after enforcement, no errors anywhere | The query ran outside `withScopedDb` (hand-rolled QueryRunner or leftover injected repo), so no GUC was set for its transaction | Route the data access through `withScopedDb()`; confirm the lint ban on `@InjectRepository`/`createQueryRunner` covers the module. |
-| A cron job suddenly processes nothing | The job runs context-less under `monize_app` | Wrap its cross-user query in `withSystemContext` and per-user work in `withUserContext`. |
+| A cron job suddenly processes nothing | The job runs context-less under `pryvanta_app` | Wrap its cross-user query in `withSystemContext` and per-user work in `withUserContext`. |
 | `ERROR: new row violates row-level security policy` on a legitimate write | The row's `user_id` does not match `app.current_user_id`, or the write runs without context | Ensure the writing path sets the GUC to the owning user; for system writes use `withSystemContext`. |
 | Login fails after enforcement | Auth's by-email/OIDC lookup hits the `users` policy before a session exists | Wrap genuinely pre-identity reads in `withSystemContext`; `jwt.strategy` lookups belong in `withUserContext(payload.sub)` instead. |
 | A delegate gets 404 on password change, or favourites vanish / can't be saved while acting for an owner | A delegate-keyed read/write ran with only `app.current_user_id` (= owner) — `app.real_user_id` missing or not used by the policy | Confirm `withScopedDb` emits both identity GUCs and the `users` / `account_delegates` / `delegate_account_favourites` policies carry the `app_real_user_id()` arm. |
 | Queries error with `invalid input syntax for type uuid` on every policied table | A GUC was set to a non-UUID garbage value (bad caller of `withUserContext`, manual `SET`) | Fail-closed but loud by design. Find the caller that set the bad value; `withUserContext` should validate its argument is a UUID. |
 | All MCP requests fail auth (401) or return empty after enforcement | PAT validation scans `personal_access_tokens` across users pre-session | Wrap the PAT lookup in `withSystemContext`. |
-| Backup restore fails with `ERROR: must be owner of table ...` | Restore still uses the old `ALTER TABLE ... DISABLE TRIGGER` DDL, which `monize_app` cannot run | Use the `app.preserve_timestamps` GUC path (the trigger function honors it); no DDL at restore time. |
+| Backup restore fails with `ERROR: must be owner of table ...` | Restore still uses the old `ALTER TABLE ... DISABLE TRIGGER` DDL, which `pryvanta_app` cannot run | Use the `app.preserve_timestamps` GUC path (the trigger function honors it); no DDL at restore time. |
 | Emergency-access claim appears to succeed but changes nothing (or errors) | The claim flow touches the grantor's rows with the grantee's (wrong) context | Wrap the claim flow in `withSystemContext`. |
-| `permission denied for table ...` (not a row error) | Missing GRANT to `monize_app` | Restart the backend — db-init re-applies grants + default privileges idempotently on every startup. Only tables created by a role other than the owner escape the default privileges. |
+| `permission denied for table ...` (not a row error) | Missing GRANT to `pryvanta_app` | Restart the backend — db-init re-applies grants + default privileges idempotently on every startup. Only tables created by a role other than the owner escape the default privileges. |
 | Bulk report/export got slow | Per-row `EXISTS` on an indirect-table policy over a large scan | Confirm the FK index exists and the policy uses the `(SELECT app_current_user_id())` initplan form; as a last resort run that specific export under `withSystemContext`. |
-| Requests queue / time out under load; `pg_stat_activity` shows `monize_app` at the pool cap | A long-lived transaction is holding connections — almost always slow non-DB work (LLM call, external fetch) wrapped inside a `withScopedDb` | Find it via the long-transaction query above; move the slow work outside the transaction so each `withScopedDb` stays milliseconds-short. |
+| Requests queue / time out under load; `pg_stat_activity` shows `pryvanta_app` at the pool cap | A long-lived transaction is holding connections — almost always slow non-DB work (LLM call, external fetch) wrapped inside a `withScopedDb` | Find it via the long-transaction query above; move the slow work outside the transaction so each `withScopedDb` stays milliseconds-short. |
 | Suspected cross-request data bleed | Should be impossible: the GUC is transaction-local and Postgres reverts it at COMMIT/ROLLBACK | Grep for session-scoped `set_config(..., false)` calls outside `scoped-db.ts` — any hit is the bug; the `rls-enforcement` GUC-scope test asserts the revert. |
 
 ## Adding a new table later
@@ -215,7 +215,7 @@ When a migration adds a user-owned table, in the same migration (and mirrored in
 
 1. `ALTER TABLE <t> ENABLE ROW LEVEL SECURITY;` (post-flip-B, new tables enable immediately — the staged enable was only for the initial rollout).
 2. Create the isolation policy — direct (`user_id = (SELECT app_current_user_id()) OR (SELECT app_bypass_rls())`); or, if the table is keyed by another owner column (an `owner_user_id`, a delegate-side column), a bespoke policy naming that column (delegate-keyed columns compare against `app_real_user_id()`); or, if it has no owner column, an `EXISTS` against its owning parent. Keep the `(SELECT ...)` initplan form.
-3. Grants are automatic via the default privileges db-init maintains **only** if the owner role created the table; verify `monize_app` has DML on it otherwise (a backend restart re-applies grants).
+3. Grants are automatic via the default privileges db-init maintains **only** if the owner role created the table; verify `pryvanta_app` has DML on it otherwise (a backend restart re-applies grants).
 4. Test coverage is automatic: the catalog-driven `rls-enforcement.integration.spec.ts` enumerates tables from the schema and `pg_policies`, and **fails** if a table is in none of the four buckets — `user_id` column, owner-column map, indirect-ownership map, or exemption list. For anything but a plain `user_id` table, update the relevant map/list in the spec — that is the only manual step; forgetting it is a test failure, not a silent gap.
 
 Similarly, any new route reachable without `req.user` (public endpoint, new auth strategy) must wrap its user-table access in `withSystemContext` — see "How context is set per code path".

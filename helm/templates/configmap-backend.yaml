@@ -4,11 +4,11 @@ metadata:
   name: env-vars-backend
   namespace: {{ .Values.global.namespace }}
   labels:
-    {{- include "monize.backend.labels" . | nindent 4 }}
+    {{- include "pryvanta.backend.labels" . | nindent 4 }}
 data:
   # App
   NODE_ENV: {{ .Values.backend.app.NODE_ENV | quote }}
-  PUBLIC_APP_URL: {{ .Values.backend.app.PUBLIC_APP_URL | default (include "monize.publicAppUrl" .) | quote }}
+  PUBLIC_APP_URL: {{ .Values.backend.app.PUBLIC_APP_URL | default (include "pryvanta.publicAppUrl" .) | quote }}
   # Database
   DATABASE_HOST: {{ .Values.backend.database.DATABASE_HOST | quote }}
   DATABASE_NAME: {{ .Values.backend.database.DATABASE_NAME | quote }}
@@ -23,15 +23,15 @@ data:
   # because somebody quoted the value would convert that boot refusal into two
   # replicas writing backups to two different disks and each seeing half.
   CLUSTER_MODE: {{ .Values.cluster.mode | quote }}
-  {{- if eq (include "monize.isTrue" .Values.cluster.attachmentSharedVolume) "true" }}
+  {{- if eq (include "pryvanta.isTrue" .Values.cluster.attachmentSharedVolume) "true" }}
   ATTACHMENT_SHARED_VOLUME: "true"
   {{- end }}
-  {{- if eq (include "monize.isTrue" .Values.cluster.backupSharedVolume) "true" }}
+  {{- if eq (include "pryvanta.isTrue" .Values.cluster.backupSharedVolume) "true" }}
   BACKUP_SHARED_VOLUME: "true"
   {{- end }}
   # Row-Level Security (mode + runtime role name; password lives in the DB Secret)
   RLS_MODE: {{ .Values.backend.rls.RLS_MODE | default "off" | quote }}
-  DATABASE_APP_USER: {{ .Values.backend.rls.DATABASE_APP_USER | default "monize_app" | quote }}
+  DATABASE_APP_USER: {{ .Values.backend.rls.DATABASE_APP_USER | default "pryvanta_app" | quote }}
   # Auth
   LOCAL_AUTH_ENABLED: {{ .Values.backend.auth.LOCAL_AUTH_ENABLED | quote }}
   REGISTRATION_ENABLED: {{ .Values.backend.auth.REGISTRATION_ENABLED | quote }}

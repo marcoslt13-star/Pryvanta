@@ -25,7 +25,7 @@ describe("EmailService", () => {
             SMTP_USER: "user@example.com",
             SMTP_PASSWORD: "password123",
             SMTP_PORT: "587",
-            EMAIL_FROM: "noreply@monize.app",
+            EMAIL_FROM: "noreply@pryvanta.net",
           };
           return config[key] ?? defaultVal;
         }),
@@ -79,7 +79,7 @@ describe("EmailService", () => {
       await service.sendMail("to@example.com", "Subject", "<p>Body</p>", {
         attachments: [
           {
-            filename: "monize-backup-daily-2026-09-14.mzbe",
+            filename: "pryvanta-backup-daily-2026-09-14.mzbe",
             content,
             contentType: "application/octet-stream",
           },
@@ -93,7 +93,7 @@ describe("EmailService", () => {
           to: "to@example.com",
           attachments: [
             {
-              filename: "monize-backup-daily-2026-09-14.mzbe",
+              filename: "pryvanta-backup-daily-2026-09-14.mzbe",
               content,
               contentType: "application/octet-stream",
             },
@@ -321,7 +321,7 @@ describe("EmailService", () => {
             SMTP_USER: "user@example.com",
             SMTP_PASSWORD: "password123",
             SMTP_PORT: "465",
-            EMAIL_FROM: "noreply@monize.app",
+            EMAIL_FROM: "noreply@pryvanta.net",
           };
           return config[key] ?? defaultVal;
         }),

@@ -2,12 +2,12 @@ services:
   # PostgreSQL Database
   postgres:
     image: postgres:18-alpine
-    container_name: monize-postgres
+    container_name: pryvanta-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-monize}
-      POSTGRES_USER: ${POSTGRES_USER:-monize_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-monize_password}
+      POSTGRES_DB: ${POSTGRES_DB:-pryvanta}
+      POSTGRES_USER: ${POSTGRES_USER:-pryvanta_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pryvanta_password}
       POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
     volumes:
       # PostgreSQL 18's image keeps PGDATA at /var/lib/postgresql/18/docker, so
@@ -21,7 +21,7 @@ services:
     networks:
       - finance-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-monize_user} -d ${POSTGRES_DB:-monize}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pryvanta_user} -d ${POSTGRES_DB:-pryvanta}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -32,7 +32,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
       target: development
-    container_name: monize-backend
+    container_name: pryvanta-backend
     restart: unless-stopped
     depends_on:
       postgres:
@@ -42,14 +42,14 @@ services:
       PORT: ${BACKEND_PORT:-3000}
       DATABASE_HOST: postgres
       DATABASE_PORT: 5432
-      DATABASE_NAME: ${POSTGRES_DB:-monize}
-      DATABASE_USER: ${POSTGRES_USER:-monize_user}
-      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-monize_password}
+      DATABASE_NAME: ${POSTGRES_DB:-pryvanta}
+      DATABASE_USER: ${POSTGRES_USER:-pryvanta_user}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-pryvanta_password}
       # Row-Level Security (defense-in-depth; off by default). See
       # docs/specs/row-level-security.md. Empty-safe so an untouched
       # .env boots unchanged.
       RLS_MODE: ${RLS_MODE:-off}
-      DATABASE_APP_USER: ${DATABASE_APP_USER:-monize_app}
+      DATABASE_APP_USER: ${DATABASE_APP_USER:-pryvanta_app}
       DATABASE_APP_PASSWORD: ${DATABASE_APP_PASSWORD:-}
       # Required: the backend refuses to start without a JWT_SECRET of at least
       # 32 characters, and warns (log, admin alert, banner) when it is a known
@@ -78,7 +78,7 @@ services:
       ATTACHMENT_CONTAINER_DIR: ${ATTACHMENT_CONTAINER_DIR:-/data/attachments}
       # The same host folder the volume below mounts, so Settings > Documents can
       # show an administrator where each file is on the host. Display only.
-      ATTACHMENT_HOST_DIR: ${ATTACHMENT_HOST_DIR:-./monize/attachments}
+      ATTACHMENT_HOST_DIR: ${ATTACHMENT_HOST_DIR:-./pryvanta/attachments}
       # Demo mode (optional)
       DEMO_MODE: ${DEMO_MODE:-false}
       # OIDC (optional)
@@ -119,10 +119,10 @@ services:
       # to the copy baked into the image at /app/help).
       - ./website/docs:/app/help:ro
       # Automatic backups are written to BACKUP_CONTAINER_DIR in the container.
-      - ${BACKUP_HOST_DIR:-./monize/backups}:${BACKUP_CONTAINER_DIR:-/data/backups}
+      - ${BACKUP_HOST_DIR:-./pryvanta/backups}:${BACKUP_CONTAINER_DIR:-/data/backups}
       # Attachments are written to ATTACHMENT_CONTAINER_DIR in the container
       # when ATTACHMENT_STORAGE_PROVIDER=local.
-      - ${ATTACHMENT_HOST_DIR:-./monize/attachments}:${ATTACHMENT_CONTAINER_DIR:-/data/attachments}
+      - ${ATTACHMENT_HOST_DIR:-./pryvanta/attachments}:${ATTACHMENT_CONTAINER_DIR:-/data/attachments}
       - /app/node_modules
     ports:
       - "127.0.0.1:${BACKEND_PORT:-3000}:3000"
@@ -136,7 +136,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       target: development
-    container_name: monize-frontend
+    container_name: pryvanta-frontend
     restart: unless-stopped
     depends_on:
       - backend

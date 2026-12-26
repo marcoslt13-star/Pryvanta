@@ -395,7 +395,7 @@ A step can also carry `links` (`TourStepLink` in `lib/tours/types.ts`): a `guide
 
 ## The panel footer names the bundled guide's version
 
-`HelpPanel`'s footer reads "Guide for Monize {version}" from the manifest (`useHelpManifest()`, `GET /help`, dedupe-cached like every other help read) plus a constant pointer to monize.net -- the website can describe newer features than this instance's bundled guide, and the footer says so rather than letting a stale guide read as current.
+`HelpPanel`'s footer reads "Guide for Pryvanta {version}" from the manifest (`useHelpManifest()`, `GET /help`, dedupe-cached like every other help read) plus a constant pointer to monize.net -- the website can describe newer features than this instance's bundled guide, and the footer says so rather than letting a stale guide read as current.
 
 ## The header's `?` menu and the mobile drawer share one entry list
 
@@ -403,7 +403,7 @@ A step can also carry `links` (`TourStepLink` in `lib/tours/types.ts`): a `guide
 
 ## A random id is `newClientId()`, never `Math.random()` or a bare `crypto.randomUUID()`
 
-Every client-side use so far has been an id -- a list key, a removal handle, a temporary split row, the operation id a write carries -- and those want uniqueness. `newClientId()` (`lib/client-id.ts`) returns `crypto.randomUUID()` where the browser offers it and builds the same version 4 UUID from `crypto.getRandomValues` where it does not: `randomUUID` exists only in a secure context, and Monize is routinely served over plain HTTP on a LAN address, where a bare call throws (the split editor's "Add Split" did nothing there, issue #2077). `Math.random()` is not a security primitive, and Bearer flags it as CWE-330; `SplitEditor` carried that as a dated exception rather than a fix until issue #1323. `ui-conventions.test.ts` fails on `Math.random` in any production source and on a `randomUUID(` call outside `lib/client-id.ts` and `proxy.ts` (the server, where it always exists).
+Every client-side use so far has been an id -- a list key, a removal handle, a temporary split row, the operation id a write carries -- and those want uniqueness. `newClientId()` (`lib/client-id.ts`) returns `crypto.randomUUID()` where the browser offers it and builds the same version 4 UUID from `crypto.getRandomValues` where it does not: `randomUUID` exists only in a secure context, and Pryvanta is routinely served over plain HTTP on a LAN address, where a bare call throws (the split editor's "Add Split" did nothing there, issue #2077). `Math.random()` is not a security primitive, and Bearer flags it as CWE-330; `SplitEditor` carried that as a dated exception rather than a fix until issue #1323. `ui-conventions.test.ts` fails on `Math.random` in any production source and on a `randomUUID(` call outside `lib/client-id.ts` and `proxy.ts` (the server, where it always exists).
 
 ## The demo login is `lib/demo-credentials.ts`, and it matches the server's
 
@@ -791,7 +791,7 @@ Format a date with `useDateFormat()` (`useChartDateFormat` on a chart axis) and 
 
 ## Bank Sync provider default
 
-The Bank Sync settings page defaults to SimpleFIN when at least one active connection has an account linked to an open Monize account and every such connection uses SimpleFIN. Pending, expired, revoked, failed, unlinked and closed-account-only connections do not decide the default. Automatic sync selects the cadence and is not an enablement test. Empty, loading and failed reads retain Enable Banking; a manual provider selection wins over subsequent reads for the current visit. Regression coverage is in `frontend/src/app/settings/bank-sync/page.test.tsx`.
+The Bank Sync settings page defaults to SimpleFIN when at least one active connection has an account linked to an open Pryvanta account and every such connection uses SimpleFIN. Pending, expired, revoked, failed, unlinked and closed-account-only connections do not decide the default. Automatic sync selects the cadence and is not an enablement test. Empty, loading and failed reads retain Enable Banking; a manual provider selection wins over subsequent reads for the current visit. Regression coverage is in `frontend/src/app/settings/bank-sync/page.test.tsx`.
 
 ## Shared-expense forms and stacked dialogs
 

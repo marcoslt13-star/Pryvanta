@@ -459,21 +459,21 @@ The exact commands (with your instance URL pre-filled, and **Copy** buttons) app
 With Claude CLI:
 
 ```bash
-claude mcp add --transport http monize https://monize.example.com/api/v1/mcp --header "Authorization: Bearer <your-token>"
+claude mcp add --transport http pryvanta https://monize.example.com/api/v1/mcp --header "Authorization: Bearer <your-token>"
 ```
 
 Restart Claude with auto-approval so it doesn't prompt for every Pryvanta tool call:
 
 ```bash
-claude --allowedTools "mcp__monize__*"
+claude --allowedTools "mcp__pryvanta__*"
 ```
 
-Or with Codex -- add this to `~/.codex/config.toml`, set `MONIZE_TOKEN` to your token, then run `codex`:
+Or with Codex -- add this to `~/.codex/config.toml`, set `PRYVANTA_TOKEN` to your token, then run `codex`:
 
 ```toml
-[mcp_servers.monize]
+[mcp_servers.pryvanta]
 url = "https://monize.example.com/api/v1/mcp"
-bearer_token_env_var = "MONIZE_TOKEN"
+bearer_token_env_var = "PRYVANTA_TOKEN"
 default_tools_approval_mode = "auto"
 ```
 

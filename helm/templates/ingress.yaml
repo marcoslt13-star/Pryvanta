@@ -2,10 +2,10 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: monize-frontend
+  name: pryvanta-frontend
   namespace: {{ .Values.global.namespace }}
   labels:
-    {{- include "monize.frontend.labels" . | nindent 4 }}
+    {{- include "pryvanta.frontend.labels" . | nindent 4 }}
   {{- with .Values.ingress.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
@@ -25,14 +25,14 @@ spec:
     {{- end }}
   {{- end }}
   rules:
-    - host: {{ include "monize.hostname" . | quote }}
+    - host: {{ include "pryvanta.hostname" . | quote }}
       http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: monize-frontend-service
+                name: pryvanta-frontend-service
                 port:
                   number: {{ .Values.frontend.service.port }}
 {{- end }}
@@ -47,16 +47,16 @@ spec:
 # reasons. Affinity annotations apply to a whole Ingress, so scoping them to the
 # MCP path needs its own resource; and the path has to reach the backend Service
 # directly. Every other route is served by the frontend, whose middleware proxies
-# to monize-backend-service with a server-side fetch -- affinity at the edge
+# to pryvanta-backend-service with a server-side fetch -- affinity at the edge
 # would pin the frontend pod and kube-proxy would still spread that fetch across
 # backend replicas.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: monize-mcp
+  name: pryvanta-mcp
   namespace: {{ .Values.global.namespace }}
   labels:
-    {{- include "monize.backend.labels" . | nindent 4 }}
+    {{- include "pryvanta.backend.labels" . | nindent 4 }}
   annotations:
     {{- with .Values.ingress.annotations }}
     {{- toYaml . | nindent 4 }}
@@ -80,14 +80,14 @@ spec:
     {{- end }}
   {{- end }}
   rules:
-    - host: {{ include "monize.hostname" . | quote }}
+    - host: {{ include "pryvanta.hostname" . | quote }}
       http:
         paths:
           - path: {{ .Values.mcp.stickySessions.path }}
             pathType: Prefix
             backend:
               service:
-                name: monize-backend-service
+                name: pryvanta-backend-service
                 port:
                   number: {{ .Values.backend.service.port }}
 {{- end }}

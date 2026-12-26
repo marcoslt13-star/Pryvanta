@@ -555,7 +555,7 @@ jobs:
       - name: Report bundle sizes
         # Read the report without starting the application container.
         run: |
-          container=$(docker create monize-e2e-frontend:local)
+          container=$(docker create pryvanta-e2e-frontend:local)
           trap 'docker rm "$container"' EXIT
           docker cp "$container:/app/bundle-sizes.md" "$RUNNER_TEMP/bundle-sizes.md"
           cat "$RUNNER_TEMP/bundle-sizes.md" >> "$GITHUB_STEP_SUMMARY"
@@ -644,7 +644,7 @@ jobs:
         # resource it exists to produce -- a template that silently rendered
         # nothing would leave the valid statefulsets/services and pass the parse.
         run: |
-          helm template monize ./helm > "$RUNNER_TEMP/rendered.yaml"
+          helm template pryvanta ./helm > "$RUNNER_TEMP/rendered.yaml"
           grep -q '^kind: HTTPRoute$' "$RUNNER_TEMP/rendered.yaml" \
             || { echo "default values rendered no HTTPRoute (httpRoute.enabled defaults true)"; exit 1; }
       # Each variant the README documents. Rendering only the defaults would
@@ -656,21 +656,21 @@ jobs:
       # here as well, since parsing a doc that never rendered cannot fail.
       - name: Render with Ingress enabled
         run: |
-          helm template monize ./helm \
+          helm template pryvanta ./helm \
             --set ingress.enabled=true \
             --set httpRoute.enabled=false \
             --set ingress.className=nginx > "$RUNNER_TEMP/rendered-ingress.yaml"
           grep -q '^kind: Ingress$' "$RUNNER_TEMP/rendered-ingress.yaml" \
             || { echo "ingress.enabled=true rendered no Ingress -- the value flag is not turning the resource on"; exit 1; }
       - name: Render with HTTPRoute disabled
-        run: helm template monize ./helm --set httpRoute.enabled=false > "$RUNNER_TEMP/rendered-minimal.yaml"
+        run: helm template pryvanta ./helm --set httpRoute.enabled=false > "$RUNNER_TEMP/rendered-minimal.yaml"
       # CLUSTER_MODE=multi turns on templates the default render never reaches:
       # both PodDisruptionBudgets, the backend HPA and CLUSTER_MODE in the
       # configmap. Asserted by presence for the same reason as the Ingress
       # above -- parsing a doc that never rendered cannot fail.
       - name: Render with CLUSTER_MODE=multi
         run: |
-          helm template monize ./helm -f ./helm/ci/multi-values.yaml \
+          helm template pryvanta ./helm -f ./helm/ci/multi-values.yaml \
             > "$RUNNER_TEMP/rendered-multi.yaml"
           grep -q '^kind: PodDisruptionBudget$' "$RUNNER_TEMP/rendered-multi.yaml" \
             || { echo "multi values rendered no PodDisruptionBudget"; exit 1; }
@@ -717,7 +717,7 @@ jobs:
         # operator chose. Nothing else renders this branch: persistence is off
         # by default and ReadWriteMany in the multi values.
         run: |
-          helm template monize ./helm \
+          helm template pryvanta ./helm \
             --set backend.persistence.backups.enabled=true \
             > "$RUNNER_TEMP/rendered-exclusive-claim.yaml"
           grep -q 'type: Recreate' "$RUNNER_TEMP/rendered-exclusive-claim.yaml" \
@@ -734,7 +734,7 @@ jobs:
           set -uo pipefail
           refuses() {
             local why="$1"; shift
-            if helm template monize ./helm "$@" > /dev/null 2>&1; then
+            if helm template pryvanta ./helm "$@" > /dev/null 2>&1; then
               echo "chart rendered a configuration it must refuse: $why"
               exit 1
             fi
@@ -749,7 +749,7 @@ jobs:
             --set backend.topologySpreadConstraints[0].maxSkew=1 \
             --set backend.topologySpreadConstraints[0].topologyKey=kubernetes.io/hostname \
             --set backend.topologySpreadConstraints[0].whenUnsatisfiable=ScheduleAnyway \
-            --set backend.topologySpreadConstraints[0].labelSelector.matchLabels.app=monize
+            --set backend.topologySpreadConstraints[0].labelSelector.matchLabels.app=pryvanta
           refuses "a disruption budget that permits no disruption" \
             -f ./helm/ci/multi-values.yaml \
             --set backend.autoscaling.enabled=false \
@@ -763,7 +763,7 @@ jobs:
       # `minAvailable` -- giving the operator a budget they did not write.
       - name: Honour an explicit maxUnavailable
         run: |
-          helm template monize ./helm -f ./helm/ci/multi-values.yaml \
+          helm template pryvanta ./helm -f ./helm/ci/multi-values.yaml \
             --set backend.podDisruptionBudget.maxUnavailable=1 \
             > "$RUNNER_TEMP/rendered-maxunavailable.yaml"
           grep -q '^  maxUnavailable: 1$' "$RUNNER_TEMP/rendered-maxunavailable.yaml" \
@@ -774,7 +774,7 @@ jobs:
       # boot refusal into two replicas writing backups to two different disks.
       - name: Refuse to assert a shared volume the operator set to a quoted false
         run: |
-          helm template monize ./helm -f ./helm/ci/multi-values.yaml \
+          helm template pryvanta ./helm -f ./helm/ci/multi-values.yaml \
             --set-string cluster.backupSharedVolume=false \
             > "$RUNNER_TEMP/rendered-quoted-false.yaml"
           ! grep -q 'BACKUP_SHARED_VOLUME: "true"' "$RUNNER_TEMP/rendered-quoted-false.yaml" \
@@ -883,7 +883,7 @@ jobs:
           skip-rule: "javascript_lang_logger_leak,javascript_express_https_protocol_missing,javascript_lang_exception" 
           # .trail/ is the Trail tool's own hook and learning notes: developer tooling
           # that never ships in an image or runs in the app, so its findings are not
-          # Monize's attack surface.
+          # Pryvanta's attack surface.
           # desktop/scripts/ is the desktop package's build and development tooling
           # (the staging script, the icon generator, dev-boot, the PostgreSQL and
           # install smoke tests, and their tests). It runs on a developer's machine
@@ -1926,7 +1926,7 @@ jobs:
           fi
 
   # Publishes the Helm chart to GHCR as an OCI artifact
-  # (oci://ghcr.io/marcoslt13-star/charts/monize), which is what Artifact Hub indexes.
+  # (oci://ghcr.io/marcoslt13-star/charts/pryvanta), which is what Artifact Hub indexes.
   # Runs only after the release exists, so a chart version never points at a
   # release that failed. The chart is packaged from the same gated revision the
   # images were built from (the default checkout ref), with version and
@@ -1991,7 +1991,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$GH_TOKEN" | helm registry login ghcr.io -u "$ACTOR" --password-stdin
-          helm push "$RUNNER_TEMP/monize-${VERSION}.tgz" oci://ghcr.io/marcoslt13-star/charts 2>&1 | tee "$RUNNER_TEMP/push.log"
+          helm push "$RUNNER_TEMP/pryvanta-${VERSION}.tgz" oci://ghcr.io/marcoslt13-star/charts 2>&1 | tee "$RUNNER_TEMP/push.log"
           DIGEST=$(sed -n -E 's/^Digest: (sha256:[0-9a-f]{64})$/\1/p' "$RUNNER_TEMP/push.log")
           [ -n "$DIGEST" ] || { echo "::error::helm push printed no digest"; exit 1; }
           echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
@@ -2007,7 +2007,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$GH_TOKEN" | cosign login ghcr.io -u "$ACTOR" --password-stdin
-          cosign sign --yes "ghcr.io/marcoslt13-star/charts/monize@${DIGEST}"
+          cosign sign --yes "ghcr.io/marcoslt13-star/charts/pryvanta@${DIGEST}"
 
   # ---------------------------------------------------------------------------
   # Preview publish (push to main)
@@ -2286,7 +2286,7 @@ jobs:
             exit 1
           fi
           {
-            echo "A preview of the next Monize release for Windows, built from ${SHA} on main."
+            echo "A preview of the next Pryvanta release for Windows, built from ${SHA} on main."
             echo
             echo "Betas are not tested as much as releases. Back up first (Settings > Backup) and keep your recovery key. An installed beta updates itself to the next beta or the next release, whichever is newer."
             echo
@@ -2322,14 +2322,14 @@ jobs:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
         with:
           persist-credentials: false
-      # Builds monize-e2e-backend:local and monize-e2e-frontend:local, the names
+      # Builds pryvanta-e2e-backend:local and pryvanta-e2e-frontend:local, the names
       # docker-compose.e2e.yml pins; backend-2 reuses the backend image.
       - name: Build application images
         run: docker compose -f docker-compose.e2e.yml build
       - name: Save application images
         shell: bash
         run: |
-          docker save monize-e2e-backend:local monize-e2e-frontend:local \
+          docker save pryvanta-e2e-backend:local pryvanta-e2e-frontend:local \
             | zstd -T0 -3 -o "$RUNNER_TEMP/test-images.tar.zst"
           ls -lh "$RUNNER_TEMP/test-images.tar.zst"
       - name: Upload application images

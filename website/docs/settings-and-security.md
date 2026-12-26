@@ -448,7 +448,7 @@ The **Path** column says where each file is stored. Only an administrator sees t
 | Storage | What an administrator sees |
 |---------|----------------------------|
 | Database (the default) | *Stored in the database*. The file has no path of its own. |
-| Local folder | The file's path on the host, labelled **Host path**, under the folder named by `ATTACHMENT_HOST_DIR` (shown as written, so a relative folder such as `./monize/attachments` is relative to the folder holding your docker-compose file). If that variable does not reach the backend, the path is labelled **Container path**: the path inside the Pryvanta container, under `ATTACHMENT_CONTAINER_DIR`. |
+| Local folder | The file's path on the host, labelled **Host path**, under the folder named by `ATTACHMENT_HOST_DIR` (shown as written, so a relative folder such as `./pryvanta/attachments` is relative to the folder holding your docker-compose file). If that variable does not reach the backend, the path is labelled **Container path**: the path inside the Pryvanta container, under `ATTACHMENT_CONTAINER_DIR`. |
 | S3 object storage | The object's address, `s3://bucket/key`. |
 
 Files written by Pryvanta versions that kept every file directly in the attachments folder are still found there, not in the two-level subfolders the path shows.

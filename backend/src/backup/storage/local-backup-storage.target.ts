@@ -68,7 +68,7 @@ interface LocalBackupStoreLocation extends BackupStoreLocation {
  *
  * **Layout.** Each user's backups live in their own folder under the configured
  * base, fanned out by user id exactly the way attachment bytes are:
- * `<BACKUP_CONTAINER_DIR>/<ab>/<cd>/<userId>/monize-backup-daily-<date>.json.gz`
+ * `<BACKUP_CONTAINER_DIR>/<ab>/<cd>/<userId>/pryvanta-backup-daily-<date>.json.gz`
  * (`common/shard-path.util.ts`). The filenames carry only a tier and a date, so
  * a flat shared folder gave every user the same name for the same day --
  * whoever ran last overwrote the others, and one user's retention pass deleted
@@ -172,7 +172,7 @@ export class LocalBackupStorageTarget implements BackupStorageTarget {
       // folder's syntax unless the same call enables the schedule, and a
       // deployment upgraded from before confinement can already hold an
       // arbitrary path -- so a stored root may be outside BACKUP_ALLOWED_ROOTS.
-      // Probing it first would create and delete a `.monize-write-test-*` file
+      // Probing it first would create and delete a `.pryvanta-write-test-*` file
       // outside the approved volume and then report a configuration available
       // that `resolveLocation` refuses.
       const root = await this.assertAllowedRoot(base);
@@ -655,7 +655,7 @@ export class LocalBackupStorageTarget implements BackupStorageTarget {
     // enabling backups; in the cron it aborts that user's backup.
     const testFile = this.safePath(
       safePath,
-      `.monize-write-test-${randomUUID()}`,
+      `.pryvanta-write-test-${randomUUID()}`,
     );
     try {
       await fs.writeFile(testFile, "");
