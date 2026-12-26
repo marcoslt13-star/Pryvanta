@@ -91,7 +91,8 @@ cp -pR .local-data/. "${PRYVANTA_SECRETS_DIR:?set it first}/local-data/"
 ```
 
 This is not a database backup: it does not include what is stored in the
-`pryvanta_local_pgdata` volume. A repeated copy overwrites files with the same
+`pryvanta_local_pgdata` volume, which [Database backups](#database-backups)
+covers. A repeated copy overwrites files with the same
 name and keeps those already deleted from `.local-data/`.
 
 ### Restoring the configuration files
@@ -151,6 +152,18 @@ Files with the same name are overwritten; other files already in `.local-data/`
 are kept.
 
 ## Daily use
+
+```bash
+scripts/local-env.sh start
+```
+
+This starts the development database, then the backend and the frontend in the
+same terminal, each line marked `[backend]` or `[frontend]`. Ctrl+C stops both
+and leaves the database running; if one of them stops by itself, the other is
+stopped too. It refuses to start when Docker is not running or when port 3000 or
+3001 is already in use. It does not install dependencies or run migrations.
+
+To keep the two logs in separate terminals, run these instead:
 
 ```bash
 scripts/local-env.sh up
@@ -267,6 +280,84 @@ is not part of local development:
   integration suites are selected and run too.
 
 This is about the backend Jest config only, not the Playwright suite in `e2e/`.
+
+## Database backups
+
+These commands act only on the **local development** database, `pryvanta_dev` in
+the container `pryvanta-postgres`. They take no host, URL or container name, and
+refuse to run when Docker points at another machine. They do not back up or
+restore a production server.
+
+```bash
+scripts/local-env.sh backup
+```
+
+The command asks for a passphrase twice (at least 12 characters) and works while
+the application is running. Each backup is a directory named after the
+environment, database, date and time, under `~/PryvantaBackups/` (set
+`PRYVANTA_BACKUP_DIR` to use another place outside the repository):
+
+| File | Holds |
+|---|---|
+| `database.dump.enc` | the database, `pg_dump` custom format, encrypted |
+| `files.tar.gz.enc` | attachments and automatic backups from `.local-data/`, encrypted |
+| `fingerprint.txt` | rows per table and the number of policies, indexes and functions |
+| `manifest.txt` | environment, database, time and server version |
+| `SHA256SUMS` | checksums of the files above |
+
+The files are readable only by you and encrypted with AES-256 (`openssl enc`,
+PBKDF2). `fingerprint.txt` and `manifest.txt` are not encrypted; they hold table
+names and counts, no financial data.
+
+**A lost passphrase means a lost backup.** Keep it in a password manager. The
+backup does not include `.env` or `.env.admin.local`: without the
+`ENCRYPTION_KEY` that was in use, the encrypted values in a restored database
+cannot be read (see [Protecting the local files](#protecting-the-local-files)).
+
+A backup on the same disk does not survive the disk. Copy the directory to an
+external disk or another machine.
+
+### Testing a restore
+
+```bash
+scripts/local-env.sh restore-test ~/PryvantaBackups/local_pryvanta_dev_YYYY-MM-DD_HHMMSS
+```
+
+This checks the checksums, restores into a temporary PostgreSQL server with no
+network and its data in memory, compares it with `fingerprint.txt` and removes
+the server. The development database is not touched.
+
+### Restoring over the development database
+
+There is deliberately no command for this: it destroys the current data. Run
+`restore-test` on the backup first, then take a new backup of the current state,
+stop the backend, and from the repository root set the backup to restore:
+
+```bash
+BACKUP=~/PryvantaBackups/local_pryvanta_dev_YYYY-MM-DD_HHMMSS
+```
+
+```bash
+docker exec pryvanta-postgres dropdb -U pryvanta_owner pryvanta_dev
+```
+
+```bash
+docker exec pryvanta-postgres createdb -U pryvanta_owner pryvanta_dev
+```
+
+```bash
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -in "$BACKUP/database.dump.enc" | docker exec -i pryvanta-postgres pg_restore --exit-on-error -U pryvanta_owner -d pryvanta_dev
+```
+
+To restore the files as well (files with the same name are overwritten):
+
+```bash
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -in "$BACKUP/files.tar.gz.enc" | tar -C .local-data -xzf -
+```
+
+Then run `scripts/local-env.sh migrate` before starting the backend. On a new
+machine or an empty volume, restore `.env` and `.env.admin.local`, run `up` and
+`migrate`, and only then follow the steps above.
 
 ## Starting over
 
