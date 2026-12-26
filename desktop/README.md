@@ -560,7 +560,7 @@ builds:
     `<next patch>-beta.<run number>`;
   - a manual dispatch on any other branch, at once, with the version in
     `package.json`: `gh workflow run "CI Pipeline" --ref <branch>`, then
-    fetch the `monize-windows-installer` artifact. This is how a branch's
+    fetch the `pryvanta-windows-installer` artifact. This is how a branch's
     installer is tried before it merges.
 
   It sets that version in `backend/`, `frontend/` and here with
@@ -574,7 +574,7 @@ builds:
   `scripts/smoke-install.ps1` against the signed installer. A passing run
   uploads `Pryvanta-Setup-<v>.exe`, its `.blockmap` and `latest.yml` (a beta:
   `beta.yml`, which electron-builder names after the prerelease channel) as
-  the `monize-windows-installer` artifact (kept 7 days); a failing one
+  the `pryvanta-windows-installer` artifact (kept 7 days); a failing one
   uploads the smoke test's `logs` folder instead.
 - **`release`** needs `desktop-windows`, checks that the artifact carries the
   release version, and attaches the three files to the GitHub release. A

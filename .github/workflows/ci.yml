@@ -1495,7 +1495,7 @@ jobs:
       - name: Upload the installer
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: monize-windows-installer
+          name: pryvanta-windows-installer
           path: |
             desktop/release/Pryvanta-Setup-*.exe
             desktop/release/Pryvanta-Setup-*.exe.blockmap
@@ -1880,7 +1880,7 @@ jobs:
       - name: Download the Windows installer
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: monize-windows-installer
+          name: pryvanta-windows-installer
           path: ${{ runner.temp }}/windows-installer
 
       - name: Check the Windows installer
@@ -2263,7 +2263,7 @@ jobs:
       - name: Download the Windows installer
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: monize-windows-installer
+          name: pryvanta-windows-installer
           path: ${{ runner.temp }}/windows-installer
 
       - name: Publish the beta prerelease
