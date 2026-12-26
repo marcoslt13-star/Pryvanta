@@ -27,7 +27,7 @@ Pryvanta is a self-hosted replacement for Microsoft Money and Intuit Quicken: ev
 
 ## What's New
 
-Highlights of the releases inherited from Pryvanta. Every version has full notes in [`docs/release-notes/`](docs/release-notes/), and the app shows a What's New digest after each update.
+Highlights of the releases inherited from Monize. Every version has full notes in [`docs/release-notes/`](docs/release-notes/), and the app shows a What's New digest after each update.
 
 | Version | Highlights |
 |---------|------------|
@@ -689,7 +689,7 @@ contacts, when, and what it sends.
 ## License
 
 AGPL-3.0 License - See LICENSE file for details.
-Pryvanta is a modified version of Pryvanta; see [NOTICE.md](NOTICE.md).
+Pryvanta is a modified version of Monize; see [NOTICE.md](NOTICE.md).
 
 ## Credits
 

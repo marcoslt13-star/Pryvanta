@@ -77,9 +77,8 @@ protocols:
       - pryvanta
 
 win:
-  # The file names keep the old one: Pryvanta.exe, and with it the install folder
-  # (electron-builder takes both from here), so an existing installation is
-  # updated in place and finds its data.
+  # Also names the install folder (electron-builder takes both from here), so
+  # changing it stops an existing installation being updated in place.
   executableName: Pryvanta
   target:
     - target: nsis
