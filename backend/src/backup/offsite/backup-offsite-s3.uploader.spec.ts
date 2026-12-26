@@ -265,7 +265,7 @@ describe("BackupOffsiteS3Uploader against a fake S3 endpoint", () => {
 
   /** The sharded, digest-disambiguated key shape the dispatcher composes. */
   const keyFor = (digest: string): string =>
-    `55/55/55555555-5555-5555-5555-555555555555/monize-backup-daily-2026-09-14-${digest.slice(0, 12)}.mzbe`;
+    `55/55/55555555-5555-5555-5555-555555555555/pryvanta-backup-daily-2026-09-14-${digest.slice(0, 12)}.mzbe`;
 
   const uploader = new BackupOffsiteS3Uploader();
 
@@ -395,7 +395,7 @@ describe("BackupOffsiteS3Uploader against a fake S3 endpoint", () => {
     await expect(
       uploader.upload(
         targetFor(),
-        "55/../../etc/monize-backup-daily-2026-09-14-abc.mzbe",
+        "55/../../etc/pryvanta-backup-daily-2026-09-14-abc.mzbe",
         body,
         hexSha(body),
       ),

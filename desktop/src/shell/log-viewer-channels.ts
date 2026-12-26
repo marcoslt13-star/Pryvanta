@@ -4,7 +4,7 @@
  * `log-viewer-preload.spec.ts` holds the copies equal.
  */
 export const LOG_VIEWER_CHANNELS = {
-  sources: "monize-logs:sources",
-  tail: "monize-logs:tail",
-  tick: "monize-logs:tick",
+  sources: "pryvanta-logs:sources",
+  tail: "pryvanta-logs:tail",
+  tick: "pryvanta-logs:tick",
 } as const;

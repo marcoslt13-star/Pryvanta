@@ -31,7 +31,7 @@ const TARGET_PROBLEMS: Readonly<Record<TargetProblem, string>> = {
     "That folder already contains files. Choose an empty folder, or create a new one.",
   leftover:
     "Next to that folder there is already a folder with the same name ending " +
-    "in .monize-partial. Delete it, or choose another folder.",
+    "in .pryvanta-partial. Delete it, or choose another folder.",
   "no-space": "There is not enough free space there.",
 };
 
@@ -48,7 +48,7 @@ export const MOVE_TEXT = {
 
   notMovableTitle: "The data folder cannot be moved right now",
   envOverride:
-    "This Pryvanta was started with the MONIZE_DATA_DIR setting, which names " +
+    "This Pryvanta was started with the PRYVANTA_DATA_DIR setting, which names " +
     "the data folder for one launch and wins over a move. Start Pryvanta " +
     "without it to move the data folder.",
   updateRunning:

@@ -52,7 +52,7 @@ export interface ShellController {
   boot(): Promise<void>;
   /** The splash's Retry: only after a failed boot, and only once at a time. */
   retry(): Promise<void>;
-  /** A raw `monize:` argument; refused unless it maps onto the app origin. */
+  /** A raw `pryvanta:` argument; refused unless it maps onto the app origin. */
   deepLink(raw: string): void;
   shutdown(): Promise<void>;
   readonly runtime: Runtime | null;
@@ -77,7 +77,9 @@ export function createShellController(deps: ControllerDeps): ShellController {
   function resolveDeepLink(rt: Runtime, raw: string): string | null {
     const target = parseDeepLink(raw, rt.origin);
     if (target === null) {
-      rt.logger.warn("Refused a monize: link that does not name an app page.");
+      rt.logger.warn(
+        "Refused a pryvanta: link that does not name an app page.",
+      );
     }
     return target;
   }

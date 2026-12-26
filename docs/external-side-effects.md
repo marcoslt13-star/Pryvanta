@@ -100,7 +100,7 @@ safety comes from a deterministic `operationId` per (receipt, part), answered by
 `uq_attachments_upload_request`, and its refusal (the request no longer applied
 on that transaction) is the `precondition` run under the parent lock, so a
 refused write has stored no byte. The bytes come from re-reading the message in
-the mailbox, never from a copy Monize keeps, so the feature adds no object store
+the mailbox, never from a copy Pryvanta keeps, so the feature adds no object store
 and nothing to the gap register.
 
 **Database provider.** `save` opens `withScopedDb`, which joins the ambient

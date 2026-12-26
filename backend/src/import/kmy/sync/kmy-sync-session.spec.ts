@@ -154,7 +154,7 @@ describe("prepareKmySync", () => {
     expect(session.view.tags.tags).toHaveLength(0);
     expect(session.view.securities.securities).toHaveLength(0);
     expect(session.view.bills.bills).toHaveLength(0);
-    // A mapped payee is written under its Monize name.
+    // A mapped payee is written under its Pryvanta name.
     expect(session.payeeNameByHandle.get(1)).toBe("The Corner Market");
     expect(PAYEE_NAMES.match).toBeTruthy();
     expect(fake.callsWith("FROM payees")[0].params).toEqual([
@@ -504,7 +504,7 @@ describe("finishKmySync", () => {
     ]);
     const session = await prepareKmySync(fake.manager, "user-1", parsed);
     // The changed group's stored fingerprint "fp" differs from the empty
-    // group's read here, so it is a Monize change: acknowledged (5.4).
+    // group's read here, so it is a Pryvanta change: acknowledged (5.4).
     expect(session.classification.counts).toMatchObject({
       new: 1,
       conflicts: 1,

@@ -108,7 +108,7 @@ const preview = (over: Partial<BankSyncPreview> = {}): BankSyncPreview => ({
     pending: 1,
     beforeCutoff: 1,
   },
-  monizeBalance: '1000.0000',
+  pryvantaBalance: '1000.0000',
   balanceAfter: '2150.1234',
   bankBalance: { amount: '2200.1234', currencyCode: 'PLN', referenceDate: '2026-09-29' },
   difference: '50.0000',
@@ -318,7 +318,7 @@ describe('BankSyncPreviewModal', () => {
   });
 
   describe('the summary', () => {
-    it('shows the Monize balance now and after the import, and the bank balance with its date', async () => {
+    it('shows the Pryvanta balance now and after the import, and the bank balance with its date', async () => {
       await loaded();
       expect(await screen.findByText('PLN 1000.00')).toBeInTheDocument();
       expect(screen.getByText('Pryvanta balance after the import')).toBeInTheDocument();

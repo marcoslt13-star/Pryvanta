@@ -47,7 +47,7 @@ describe("resolveDeploymentS3Target", () => {
     expect(
       resolveDeploymentS3Target(
         getter({
-          BACKUP_S3_BUCKET: "my-monize-offsite",
+          BACKUP_S3_BUCKET: "my-pryvanta-offsite",
           BACKUP_S3_REGION: "eu-west-1",
           BACKUP_S3_PREFIX: "backups",
           BACKUP_S3_ENDPOINT: "http://minio:9000",
@@ -59,7 +59,7 @@ describe("resolveDeploymentS3Target", () => {
         }),
       ),
     ).toEqual({
-      bucket: "my-monize-offsite",
+      bucket: "my-pryvanta-offsite",
       region: "eu-west-1",
       prefix: "backups/",
       endpoint: "http://minio:9000",
@@ -88,7 +88,7 @@ describe("resolveDeploymentS3Target", () => {
   it.each([
     ["one trailing slash from none", "backups", "backups/"],
     ["one trailing slash from several", "backups///", "backups/"],
-    ["a nested prefix", "monize/offsite/", "monize/offsite/"],
+    ["a nested prefix", "pryvanta/offsite/", "pryvanta/offsite/"],
   ])("normalises a prefix: %s", (_label, configured, expected) => {
     expect(
       resolveDeploymentS3Target(

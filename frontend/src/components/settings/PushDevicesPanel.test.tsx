@@ -137,13 +137,13 @@ describe('PushDevicesPanel', () => {
 
   describe('inside a native shell', () => {
     afterEach(() => {
-      delete window.__MONIZE_SHELL__;
-      delete window.__MONIZE_SHELL_NOTIFICATIONS__;
+      delete window.__PRYVANTA_SHELL__;
+      delete window.__PRYVANTA_SHELL_NOTIFICATIONS__;
     });
 
     it('says notifications appear on this PC when the desktop app shows them natively', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.0.0' };
-      window.__MONIZE_SHELL_NOTIFICATIONS__ = { publish: vi.fn() };
+      window.__PRYVANTA_SHELL__ = { kind: 'electron', version: '1.0.0' };
+      window.__PRYVANTA_SHELL_NOTIFICATIONS__ = { publish: vi.fn() };
 
       render(<PushDevicesPanel />);
 
@@ -158,8 +158,8 @@ describe('PushDevicesPanel', () => {
     });
 
     it('says the same where push is off on the server', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.0.0' };
-      window.__MONIZE_SHELL_NOTIFICATIONS__ = { publish: vi.fn() };
+      window.__PRYVANTA_SHELL__ = { kind: 'electron', version: '1.0.0' };
+      window.__PRYVANTA_SHELL_NOTIFICATIONS__ = { publish: vi.fn() };
       mockGetConfig.mockResolvedValue({ enabled: false, configured: false, publicKey: null });
 
       render(<PushDevicesPanel />);
@@ -170,7 +170,7 @@ describe('PushDevicesPanel', () => {
     });
 
     it('says why in place of Enable in the Electron window', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.0.0' };
+      window.__PRYVANTA_SHELL__ = { kind: 'electron', version: '1.0.0' };
 
       render(<PushDevicesPanel />);
 
@@ -184,7 +184,7 @@ describe('PushDevicesPanel', () => {
     });
 
     it('says why in place of Enable in the Android app', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'capacitor', version: '' };
+      window.__PRYVANTA_SHELL__ = { kind: 'capacitor', version: '' };
 
       render(<PushDevicesPanel />);
 
@@ -197,7 +197,7 @@ describe('PushDevicesPanel', () => {
     });
 
     it('still offers Enable for a malformed flag', async () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron' };
+      window.__PRYVANTA_SHELL__ = { kind: 'electron' };
 
       render(<PushDevicesPanel />);
 

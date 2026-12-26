@@ -43,13 +43,24 @@ describe("db-demo-check", () => {
 
     expect(mockQuery).toHaveBeenCalledWith(
       "SELECT id FROM users WHERE email = $1",
-      ["demo@monize.com"],
+      ["demo@pryvanta.net"],
     );
     expect(mockExit).toHaveBeenCalledWith(0);
     expect(logSpy).toHaveBeenCalledWith(
       "Demo user already exists; skipping seed",
     );
     expect(mockEnd).toHaveBeenCalled();
+  });
+
+  it("moves a demo account seeded before the rename to the new address", async () => {
+    mockQuery.mockResolvedValue({ rows: [{ id: "demo-id" }] });
+
+    await checkDemoUser();
+
+    expect(mockQuery).toHaveBeenCalledWith(
+      expect.stringContaining("UPDATE users SET email = $1"),
+      ["demo@pryvanta.net", "demo@monize.com"],
+    );
   });
 
   it("exits 1 when the demo user is absent, so the entrypoint seeds", async () => {
@@ -124,7 +135,7 @@ describe("demoUserExistsOn", () => {
 
     expect(query).toHaveBeenCalledWith(
       "SELECT id FROM users WHERE email = $1",
-      ["demo@monize.com"],
+      ["demo@pryvanta.net"],
     );
   });
 

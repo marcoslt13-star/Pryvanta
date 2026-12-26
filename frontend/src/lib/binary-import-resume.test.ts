@@ -9,7 +9,7 @@ import {
 const ENTRY = {
   format: 'mny' as const,
   jobId: '7f8e2a4c-1b3d-4e5f-9a6b-0c1d2e3f4a5b',
-  fileName: 'Monize test1.mny',
+  fileName: 'Pryvanta test1.mny',
   baseCurrency: 'EUR',
 };
 

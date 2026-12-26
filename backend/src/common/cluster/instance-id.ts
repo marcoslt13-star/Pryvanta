@@ -33,10 +33,10 @@ export const PROCESS_STARTED_AT_EPOCH_S: number = Math.floor(Date.now() / 1000);
  * matches on it, so another client of the same database (psql, a migration
  * runner, a BI tool) is never counted as a backend process.
  */
-export const APPLICATION_NAME_PREFIX = "monize-backend:";
+export const APPLICATION_NAME_PREFIX = "pryvanta-api:";
 
 /**
- * `monize-backend:<uuid>@<started>`: 62 characters until the year 2286, inside
+ * `pryvanta-api:<uuid>@<started>`: 60 characters until the year 2286, inside
  * PostgreSQL's 63-byte `NAMEDATALEN` limit, so the server never truncates it
  * into a value two processes could share or a start time it cannot read back.
  */

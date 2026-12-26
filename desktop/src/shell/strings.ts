@@ -159,7 +159,7 @@ export const TEXT = {
   trayInstallingUpdate: "Installing update...",
   trayQuit: "Quit Pryvanta",
   /** The window's menu bar entry; "&" makes Alt+M open it. */
-  appMenuMonize: "&Pryvanta",
+  appMenuPryvanta: "&Pryvanta",
 
   updateUpToDateTitle: "Pryvanta is up to date",
   updateUpToDateMessage: (version: string) =>

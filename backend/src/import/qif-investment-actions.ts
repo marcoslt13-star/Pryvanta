@@ -27,7 +27,7 @@ const INVESTMENT_ACTIONS: Readonly<Record<string, InvestmentAction>> = {
   div: InvestmentAction.DIVIDEND,
   intinc: InvestmentAction.INTEREST,
   // Quicken/Money distinguish the term of a capital-gain distribution and
-  // whether it was reinvested; Monize carries the full vocabulary (issues
+  // whether it was reinvested; Pryvanta carries the full vocabulary (issues
   // #1149 and #2975), so nothing is collapsed.
   cglong: InvestmentAction.CAPITAL_GAIN_LONG,
   cgshort: InvestmentAction.CAPITAL_GAIN_SHORT,
@@ -95,7 +95,7 @@ export function qifCashOnlySign(
   return own(CASH_ONLY_SIGN, key);
 }
 
-/** The Monize action a QIF investment action maps to, or `null` when none. */
+/** The Pryvanta action a QIF investment action maps to, or `null` when none. */
 export function qifInvestmentAction(
   action: string,
   hasSecurity = false,

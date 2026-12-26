@@ -31,7 +31,7 @@ const dateStringTransformer = {
 };
 
 /**
- * One account a connection can read, mapped to at most one Monize account
+ * One account a connection can read, mapped to at most one Pryvanta account
  * (docs/specs/bank-sync.md section 4). `accountId` is ON DELETE SET NULL, and a
  * linked row always has `syncFromDate` (a CHECK in the schema). `bankBalance`
  * is what the bank reported, at money precision; it never writes
@@ -99,7 +99,7 @@ export class BankSyncAccount {
 
   /**
    * The bank account's full identifier (IBAN, else another scheme's number),
-   * normalized: spaces and dashes removed, upper case. It is what a Monize
+   * normalized: spaces and dashes removed, upper case. It is what a Pryvanta
    * account is matched on (spec section 5a) and has the sensitivity of
    * `accounts.account_number`. The view returns it to its owner to prefill an
    * account created from the bank account; lists show `identifier_masked`.
@@ -130,7 +130,7 @@ export class BankSyncAccount {
   })
   currencyCode: string | null;
 
-  /** The Monize account this bank account feeds; null while unlinked. */
+  /** The Pryvanta account this bank account feeds; null while unlinked. */
   @Column({ type: "uuid", name: "account_id", nullable: true })
   accountId: string | null;
 

@@ -416,8 +416,8 @@ describe("BackupController", () => {
     });
 
     it.each([
-      ["monize-backup-daily-2026-04-15.json.gz", "application/gzip"],
-      ["monize-backup-daily-2026-04-15.mzbe", "application/octet-stream"],
+      ["pryvanta-backup-daily-2026-04-15.json.gz", "application/gzip"],
+      ["pryvanta-backup-daily-2026-04-15.mzbe", "application/octet-stream"],
     ])("streams %s as %s", async (filename, contentType) => {
       // What the store hands back: a stream of the artifact's bytes and the
       // length it measured. There is no path -- an object store has none, and

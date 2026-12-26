@@ -9,7 +9,7 @@ import { LARGE_UPLOAD_ROUTES } from "@/lib/proxy-body-limit";
 (globalThis as { AsyncLocalStorage?: unknown }).AsyncLocalStorage ??=
   AsyncLocalStorage;
 
-const BASE = "https://monize.example";
+const BASE = "https://pryvanta.example";
 
 /**
  * The matcher is the half of the body limit the proxy's code cannot see: Next

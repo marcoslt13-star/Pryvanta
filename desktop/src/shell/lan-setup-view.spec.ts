@@ -7,14 +7,14 @@ import { LAN_TEXT } from "./lan-strings";
 const ON: LanStatus = {
   kind: "on",
   port: 3382,
-  label: "monize",
+  label: "pryvanta",
   mdnsProblem: null,
   urls: [
-    "https://monize.local:3382",
+    "https://pryvanta.local:3382",
     "https://desktop-1.local:3382",
     "https://192.168.1.23:3382",
   ],
-  downloadUrls: ["http://192.168.1.23:3382/monize-root.crt"],
+  downloadUrls: ["http://192.168.1.23:3382/pryvanta-root.crt"],
   rootFingerprint: "AB:CD",
 };
 
@@ -26,7 +26,7 @@ describe("lanSetupView", () => {
   it("leads with the mDNS address and lists the rest", () => {
     const view = lanSetupView(ON);
     expect(view.running).toBe(true);
-    expect(view.primaryUrl).toBe("https://monize.local:3382");
+    expect(view.primaryUrl).toBe("https://pryvanta.local:3382");
     expect(view.otherUrls).toEqual([
       "https://desktop-1.local:3382",
       "https://192.168.1.23:3382",
@@ -37,11 +37,11 @@ describe("lanSetupView", () => {
 
   it("downloads the certificate from an IP address, which every phone resolves", () => {
     expect(lanSetupView(ON).downloadUrl).toBe(
-      "http://192.168.1.23:3382/monize-root.crt",
+      "http://192.168.1.23:3382/pryvanta-root.crt",
     );
   });
 
-  it("says why there is no monize.local", () => {
+  it("says why there is no pryvanta.local", () => {
     const view = lanSetupView({
       ...ON,
       label: null,
@@ -71,7 +71,7 @@ describe("lanSetupView", () => {
 
 describe("qrDataUrl", () => {
   it("draws the library's modules into a self-contained SVG", () => {
-    const url = "https://monize.local:3382";
+    const url = "https://pryvanta.local:3382";
     const svg = svgOf(qrDataUrl(url));
     const code = qrcode(0, "M");
     code.addData(url, "Byte");

@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "{amount} на {date}",
       "balanceNotReported": "Банк не сообщил",
       "balanceNotSynced": "Ещё не синхронизирован",
-      "monizeBalance": "Баланс в Pryvanta",
+      "pryvantaBalance": "Баланс в Pryvanta",
       "difference": "Разница",
       "differenceHelp": "Баланс в банке — это то, что банк сообщил на указанную дату. Он может включать проводки, которые банк ещё не провёл или провёл после этой даты, поэтому небольшая разница между синхронизациями нормальна.",
-      "differenceHidden": "Баланс в банке указан в {bankCurrency}, а счёт Pryvanta ведётся в {monizeCurrency}, поэтому разница не показывается.",
+      "differenceHidden": "Баланс в банке указан в {bankCurrency}, а счёт Pryvanta ведётся в {pryvantaCurrency}, поэтому разница не показывается.",
       "deletedNote": "Проводка, которую вы удалили в Pryvanta, не импортируется повторно при следующей синхронизации, поэтому удалённая строка остаётся удалённой.",
       "createNew": "Создать новый счёт",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "Банк сообщает, что это карта, но у счёта {account} тип «{type}», а не «{creditCard}». Проводки по карте были бы импортированы в счёт неподходящего типа.",
-      "monizeCard": "У счёта {account} тип «{creditCard}», но банк сообщает об этом счёте так: {bankType}. Проверьте, тот ли это банковский счёт.",
+      "pryvantaCard": "У счёта {account} тип «{creditCard}», но банк сообщает об этом счёте так: {bankType}. Проверьте, тот ли это банковский счёт.",
       "confirm": "Я понимаю, всё равно связать счета"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "Импорт...",
       "importFailed": "Не удалось импортировать проводки",
       "planChanged": "Данные банка изменились после этого предпросмотра, поэтому ничего не импортировано. Предпросмотр прочитан заново: проверьте его и импортируйте ещё раз.",
-      "monizeBalance": "Баланс Pryvanta сейчас",
+      "pryvantaBalance": "Баланс Pryvanta сейчас",
       "balanceAfter": "Баланс Pryvanta после импорта",
       "bankBalance": "Баланс в банке",
       "bankBalanceAsOf": "{amount} на {date}",
       "bankBalanceNotReported": "Банк не сообщил",
       "difference": "Разница после импорта",
       "differenceHelp": "Баланс в банке минус баланс Pryvanta после импорта. Ноль означает, что они совпадают. Баланс в банке может включать проводки, которые банк ещё не провёл, поэтому небольшая разница нормальна.",
-      "differenceHidden": "Баланс в банке указан в {bankCurrency}, а счёт Pryvanta ведётся в {monizeCurrency}, поэтому разница не показана.",
+      "differenceHidden": "Баланс в банке указан в {bankCurrency}, а счёт Pryvanta ведётся в {pryvantaCurrency}, поэтому разница не показана.",
       "filterLabel": "Показать проводки",
       "filter": {
         "all": "Все",

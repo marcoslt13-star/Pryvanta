@@ -439,7 +439,7 @@ With the `.env` from steps 2 and 3:
 docker compose -f docker-compose.prod.yml -f docker-compose.demo.yml up -d
 ```
 
-On its first start the backend seeds a demo account (`demo@monize.com` /
+On its first start the backend seeds a demo account (`demo@pryvanta.net` /
 `Demo123!`) with twelve months of data: 15 accounts at five institutions, 36
 payees, about 450 transactions with splits and transfers, 10 scheduled
 transactions, 8 securities with price history and 4 custom reports. Demo mode
@@ -456,15 +456,15 @@ npm install
 
 2. Set up PostgreSQL database:
 ```bash
-createdb monize
-psql monize < ../database/schema.sql
+createdb pryvanta
+psql pryvanta < ../database/schema.sql
 ```
 
 3. Create `backend/.env`:
 ```env
 DATABASE_HOST=localhost
 DATABASE_PORT=5432
-DATABASE_NAME=monize
+DATABASE_NAME=pryvanta
 DATABASE_USER=your_user
 DATABASE_PASSWORD=your_password
 JWT_SECRET=            # required: openssl rand -base64 32
@@ -491,8 +491,8 @@ npm run dev
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `POSTGRES_DB` | Database name | `monize` |
-| `POSTGRES_USER` | Database user | `monize_user` |
+| `POSTGRES_DB` | Database name | `pryvanta` |
+| `POSTGRES_USER` | Database user | `pryvanta_user` |
 | `POSTGRES_PASSWORD` | Database password | `secure-password` |
 | `JWT_SECRET` | JWT signing key (min 32 random chars; the server will not start without it). A published placeholder or typed pattern still starts but is reported to administrators. Changing it later stops authenticator (2FA) codes from working: see [Changing JWT_SECRET](docs/backend/modules-and-runtime.md#changing-jwt_secret) | `openssl rand -base64 32` |
 | `ENCRYPTION_KEY` | Encrypts AI provider keys, emergency-access credentials, each user's backup key and the Web Push and OIDC signing keys (min 32 chars; the server will not start without it). Keep it safe and keep it unchanged -- losing it makes every stored secret unreadable. Formerly `AI_ENCRYPTION_KEY`, which is still accepted | `openssl rand -hex 32` |
@@ -536,9 +536,9 @@ npm run dev
 | `DISABLE_HTTPS_HEADERS` | Disable HSTS and COOP headers and the `Secure` cookie flag. Required (`true`) when Pryvanta is reached over plain HTTP (see [Plain HTTP](#plain-http)) | `false` |
 | `DEMO_MODE` | Enable demo mode with sample data | `false` |
 | `BACKUP_CONTAINER_DIR` | Container folder automatic backups are written to (each user gets a `<ab>/<cd>/<user-id>/` folder underneath it) | `/data/backups` |
-| `BACKUP_HOST_DIR` | Host folder mapped to `BACKUP_CONTAINER_DIR` by docker-compose | `./monize/backups` |
+| `BACKUP_HOST_DIR` | Host folder mapped to `BACKUP_CONTAINER_DIR` by docker-compose | `./pryvanta/backups` |
 | `ATTACHMENT_CONTAINER_DIR` | Container folder local attachments are written to (was `ATTACHMENT_LOCAL_DIR`) | `/data/attachments` |
-| `ATTACHMENT_HOST_DIR` | Host folder mapped to `ATTACHMENT_CONTAINER_DIR` by docker-compose | `./monize/attachments` |
+| `ATTACHMENT_HOST_DIR` | Host folder mapped to `ATTACHMENT_CONTAINER_DIR` by docker-compose | `./pryvanta/attachments` |
 
 The `AI_DEFAULT_*` and `AI_QUERY_*` variables configure the **centrally managed
 AI** -- the provider used for any user who has not configured one of their own.
@@ -562,6 +562,8 @@ cp .env.example .env
 ```bash
 docker compose -f docker-compose.prod.yml up -d
 ```
+
+**Upgrading an installation from before the rename to Pryvanta:** the default host folders moved from `./monize/` to `./pryvanta/`. Either move the folder, or set `ATTACHMENT_HOST_DIR=./monize/attachments` and `BACKUP_HOST_DIR=./monize/backups` in `.env`. The development compose file also has new database defaults: keep `POSTGRES_DB=monize`, `POSTGRES_USER=monize_user` and `POSTGRES_PASSWORD=monize_password` for a volume created with them.
 
 ### Kubernetes
 
@@ -597,14 +599,14 @@ installed for the current Windows account without administrator rights.
   no other computer, no email (there are no SMTP settings), no OIDC. The
   [Windows guide](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/windows.md#what-the-windows-app-cannot-do)
   lists everything this rules out.
-- **Data** lives in `%LOCALAPPDATA%\Monize` (`pgdata`, `attachments`,
+- **Data** lives in `%LOCALAPPDATA%\Pryvanta` (`pgdata`, `attachments`,
   `backups`, `logs`, `config.json`); the tray's "Move data folder..." moves
   it. The secrets in `config.json` are generated on first start and
   encrypted for the Windows account.
 - **Backups:** save the recovery key from the tray ("Export recovery
   key..."), keep in-app backups off the PC (they restore anywhere), and
   for a full copy of the instance use
-  [`desktop/scripts/Backup-Monize.ps1`](desktop/scripts/Backup-Monize.ps1),
+  [`desktop/scripts/Backup-Pryvanta.ps1`](desktop/scripts/Backup-Pryvanta.ps1),
   which restores under the same Windows account only. The guide's
   [Backups and Disaster Recovery](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/windows.md#backups-and-disaster-recovery)
   explains which copy restores where.

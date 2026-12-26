@@ -2,7 +2,7 @@
  * The opt-in diagnostic log of what Enable Banking answered (`BANK_SYNC_LOG_RAW`).
  *
  * The preview deliberately does not show the provider's own fields; when a bank
- * sends something Monize reads wrongly, the only way to see it is the raw JSON,
+ * sends something Pryvanta reads wrongly, the only way to see it is the raw JSON,
  * so the adapter can write each answer to the debug log. That log holds bank
  * data (counterparty names, remittance text, amounts), so:
  *

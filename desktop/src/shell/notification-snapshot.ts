@@ -14,9 +14,9 @@
  */
 
 /** Where the preload exposes the bridge in the page's world. */
-export const NOTIFICATIONS_KEY = "__MONIZE_SHELL_NOTIFICATIONS__";
+export const NOTIFICATIONS_KEY = "__PRYVANTA_SHELL_NOTIFICATIONS__";
 /** The IPC channel the preload sends a snapshot on. */
-export const NOTIFICATIONS_CHANNEL = "monize:notifications";
+export const NOTIFICATIONS_CHANNEL = "pryvanta:notifications";
 
 /** The backend's list returns 50 rows; anything past this is not the page. */
 export const MAX_SNAPSHOT_ROWS = 100;

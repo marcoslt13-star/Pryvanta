@@ -97,7 +97,7 @@ export class BondCatalogService implements OnApplicationBootstrap {
 
   constructor(
     private readonly dataSource: DataSource,
-    // Currencies are created on demand in Monize, so a fresh deployment holds
+    // Currencies are created on demand in Pryvanta, so a fresh deployment holds
     // none of an instrument's currencies until something asks for one.
     @Inject(forwardRef(() => CurrenciesService))
     private readonly currencies: Pick<

@@ -26,7 +26,7 @@ const VALID: AppConfig = {
 
 const WITH_LAN: AppConfig = {
   ...VALID,
-  lan: { enabled: true, port: 3382, hostname: "monize-2" },
+  lan: { enabled: true, port: 3382, hostname: "pryvanta-2" },
 };
 
 function mutate(
@@ -71,7 +71,7 @@ describe("parseConfig", () => {
   it("keeps version 2 once the feature has been turned off again", () => {
     const off: AppConfig = {
       ...VALID,
-      lan: { enabled: false, port: 3382, hostname: "monize" },
+      lan: { enabled: false, port: 3382, hostname: "pryvanta" },
     };
     expect(configVersionOf(off)).toBe(2);
     expect(parseConfig(serializeConfig(off))).toEqual(off);
@@ -93,7 +93,7 @@ describe("parseConfig", () => {
     ],
     [
       "a hostname that is not a DNS label",
-      (raw) => ((raw.lan as Record<string, unknown>).hostname = "Monize PC"),
+      (raw) => ((raw.lan as Record<string, unknown>).hostname = "Pryvanta PC"),
     ],
     [
       "an unknown lan key",
@@ -187,7 +187,7 @@ describe("readConfig / writeConfig", () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), "monize-config-"));
+    dir = mkdtempSync(join(tmpdir(), "pryvanta-config-"));
   });
 
   afterEach(() => {
@@ -218,7 +218,7 @@ describe("readConfig / writeConfig", () => {
 describe("writeLanSettings", () => {
   let dir: string;
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), "monize-lan-config-"));
+    dir = mkdtempSync(join(tmpdir(), "pryvanta-lan-config-"));
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 

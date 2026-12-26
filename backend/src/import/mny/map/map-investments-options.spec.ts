@@ -475,7 +475,7 @@ describe("mapInvestments: Money Plus options and shorts (issue #3166)", () => {
           warning.row?.handle,
         ]),
       ).toEqual([
-        // Every flagged row carries both figures, Money's then Monize's, as
+        // Every flagged row carries both figures, Money's then Pryvanta's, as
         // bare numbers: the detail is shown untranslated, while the
         // subject is only one of five samples.
         [

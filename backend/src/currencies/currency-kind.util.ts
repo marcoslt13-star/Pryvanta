@@ -30,7 +30,7 @@ export function quoteSymbolRefusal(
 /**
  * The Yahoo coin ticker of a `<COIN>-<FIAT>` symbol: everything before the
  * last hyphen (`BTC-EUR` -> `BTC`, `USDT-X-CAD` -> `USDT-X`). The ticker need
- * not equal the three-letter Monize code (`DOG` priced from `DOGE-USD`,
+ * not equal the three-letter Pryvanta code (`DOG` priced from `DOGE-USD`,
  * decision 3). `null` when the symbol is not a pair.
  */
 export function quoteSymbolCoinTicker(quoteSymbol: string): string | null {

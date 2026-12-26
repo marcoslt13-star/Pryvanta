@@ -1325,7 +1325,7 @@ describe("BackupService", () => {
         const { res, headers, chunks } = responseDouble();
         res.setHeader(
           "Content-Disposition",
-          'attachment; filename="monize-backup-2026-08-05.json.gz"',
+          'attachment; filename="pryvanta-backup-2026-08-05.json.gz"',
         );
 
         await service.streamExport(userId, res);
@@ -1356,7 +1356,7 @@ describe("BackupService", () => {
         const { res, headers } = responseDouble();
         res.setHeader(
           "Content-Disposition",
-          'attachment; filename="monize-backup-2026-08-05.mzbe"',
+          'attachment; filename="pryvanta-backup-2026-08-05.mzbe"',
         );
 
         await service.streamExport(userId, res, "backup-secret");
@@ -1381,7 +1381,7 @@ describe("BackupService", () => {
         const { res, headers } = responseDouble();
         res.setHeader(
           "Content-Disposition",
-          'attachment; filename="monize-backup-2026-08-05.json.gz"',
+          'attachment; filename="pryvanta-backup-2026-08-05.json.gz"',
         );
 
         await service.streamExport(userId, res);
@@ -6104,7 +6104,7 @@ describe("BackupService", () => {
 
     it("does not spend the re-authentication when the file is unusable", async () => {
       // The artifact is single-use and the round trip that mints it loses the
-      // file selection, so a wrong backup password or a non-Monize file must not
+      // file selection, so a wrong backup password or a non-Pryvanta file must not
       // cost one. Nothing is written either way.
       mockUserRepo.findOne.mockResolvedValue({
         ...mockUser,

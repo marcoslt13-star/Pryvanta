@@ -20,7 +20,7 @@ export const WAKE_GAP_MS = 60_000;
 /**
  * How long after a wake an outbound job waits before calling anybody.
  *
- * Monize for Windows logged "this PC's network addresses changed" on wake and
+ * Pryvanta for Windows logged "this PC's network addresses changed" on wake and
  * again thirty seconds later, and every provider lookup in between failed with
  * `getaddrinfo ENOTFOUND`. Two minutes covers that with room to spare.
  */

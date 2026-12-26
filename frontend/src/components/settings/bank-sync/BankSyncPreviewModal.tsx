@@ -27,7 +27,7 @@ import { BankSyncPreviewList } from './BankSyncPreviewList';
 interface BankSyncPreviewModalProps {
   isOpen: boolean;
   bankAccountId: string;
-  /** The Monize account the rows would go into, by name. */
+  /** The Pryvanta account the rows would go into, by name. */
   accountName: string;
   /**
    * Download from the bank rather than reuse the last day's SimpleFIN

@@ -253,7 +253,7 @@ export interface LlmConvertedFlowFields {
   fxComplete: boolean;
   missingRatePairs: string[];
   /**
-   * How many provisional transfer amounts (`amountIsProvisional`: Monize's
+   * How many provisional transfer amounts (`amountIsProvisional`: Pryvanta's
    * estimate until the other account's file is imported) the known totals
    * hold. They are included; nothing is withheld for them. 0 whenever the
    * read excludes transfers, as `list_transactions` and `query_transactions`

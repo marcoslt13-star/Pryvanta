@@ -447,7 +447,7 @@ describe('backupApi', () => {
       enabled: true,
       backups: [
         {
-          filename: 'monize-backup-daily-2026-04-15.json.gz',
+          filename: 'pryvanta-backup-daily-2026-04-15.json.gz',
           modifiedAt: '2026-04-15T02:00:00.000Z',
           size: 2048,
           encrypted: false,
@@ -466,18 +466,18 @@ describe('backupApi', () => {
     });
 
     const file = await backupApi.downloadStoredBackup(
-      'monize-backup-daily-2026-04-15.mzbe',
+      'pryvanta-backup-daily-2026-04-15.mzbe',
     );
 
     expect(apiClient.get).toHaveBeenCalledWith(
-      '/backup/stored-backups/monize-backup-daily-2026-04-15.mzbe',
+      '/backup/stored-backups/pryvanta-backup-daily-2026-04-15.mzbe',
       { responseType: 'blob', timeout: 120000 },
     );
     // A `File`, not a `Blob`: `restoreBackup` reads the extension to decide
     // whether the body is already compressed or an encrypted envelope, so an
     // artifact from this list has to arrive carrying its name.
     expect(file).toBeInstanceOf(File);
-    expect(file.name).toBe('monize-backup-daily-2026-04-15.mzbe');
+    expect(file.name).toBe('pryvanta-backup-daily-2026-04-15.mzbe');
   });
 
   it('downloadStoredBackup surfaces the JSON reason behind a blob error', async () => {
@@ -488,7 +488,7 @@ describe('backupApi', () => {
     // Axios delivers error bodies as Blobs for a blob request, which hides the
     // backend's message from the toast unless it is parsed back.
     await expect(
-      backupApi.downloadStoredBackup('monize-backup-daily-2026-04-15.mzbe'),
+      backupApi.downloadStoredBackup('pryvanta-backup-daily-2026-04-15.mzbe'),
     ).rejects.toMatchObject({
       response: { data: { message: 'Not found' } },
     });

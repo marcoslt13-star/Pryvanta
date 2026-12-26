@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: monize-backend
+  name: pryvanta-backend
   namespace: {{ .Values.global.namespace }}
   labels:
-    {{- include "monize.backend.labels" . | nindent 4 }}
+    {{- include "pryvanta.backend.labels" . | nindent 4 }}
     {{- with .Values.backend.extraLabels }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
@@ -64,7 +64,7 @@ spec:
   revisionHistoryLimit: 2
   selector:
     matchLabels:
-      {{- include "monize.backend.selectorLabels" . | nindent 6 }}
+      {{- include "pryvanta.backend.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       {{- /*
@@ -78,12 +78,12 @@ spec:
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap-backend.yaml") . | sha256sum }}
       labels:
-        {{- include "monize.backend.labels" . | nindent 8 }}
+        {{- include "pryvanta.backend.labels" . | nindent 8 }}
         {{- with .Values.backend.extraLabels }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
     spec:
-      {{- include "monize.assertClusterMode" . }}
+      {{- include "pryvanta.assertClusterMode" . }}
       {{- with .Values.backend.topologySpreadConstraints }}
       {{- /*
         Without this, the scheduler is free to put every replica on one node,
@@ -94,11 +94,11 @@ spec:
         a constraint that selects nothing is satisfied by every placement and
         reports no error at any layer.
       */}}
-      {{- include "monize.assertSpreadSelectors" (dict
+      {{- include "pryvanta.assertSpreadSelectors" (dict
             "constraints" .
             "podLabels" (merge
               (deepCopy ($.Values.backend.extraLabels | default dict))
-              (include "monize.backend.labels" $ | fromYaml))
+              (include "pryvanta.backend.labels" $ | fromYaml))
             "path" "backend") }}
       topologySpreadConstraints:
         {{- toYaml . | nindent 8 }}
@@ -109,7 +109,7 @@ spec:
       automountServiceAccountToken: false
       affinity: null
       containers:
-        - name: monize-backend
+        - name: pryvanta-backend
           image: "{{ .Values.backend.image.registry }}/{{ .Values.backend.image.repository }}:{{ (.Values.backend.image.tag | default .Chart.AppVersion) }}"
           imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
           {{- with .Values.backend.securityContext }}
@@ -216,12 +216,12 @@ spec:
         {{- if .Values.backend.persistence.backups.enabled }}
         - name: backups
           persistentVolumeClaim:
-            claimName: {{ .Values.backend.persistence.backups.existingClaim | default "monize-backend-backups" }}
+            claimName: {{ .Values.backend.persistence.backups.existingClaim | default "pryvanta-backend-backups" }}
         {{- end }}
         {{- if .Values.backend.persistence.attachments.enabled }}
         - name: attachments
           persistentVolumeClaim:
-            claimName: {{ .Values.backend.persistence.attachments.existingClaim | default "monize-backend-attachments" }}
+            claimName: {{ .Values.backend.persistence.attachments.existingClaim | default "pryvanta-backend-attachments" }}
         {{- end }}
         {{- with .Values.backend.extraVolumes }}
         {{- toYaml . | nindent 8 }}

@@ -1,6 +1,6 @@
 apiVersion: v2
-name: monize
-description: Helm chart for the Monize personal finance application (backend + frontend)
+name: pryvanta
+description: Helm chart for the Pryvanta personal finance application (backend + frontend)
 type: application
 # version is the release version: the release job's version-bump commit sets
 # it alongside the package.json files. publish-chart packages with
@@ -15,7 +15,7 @@ icon: https://raw.githubusercontent.com/marcoslt13-star/Pryvanta/main/frontend/p
 sources:
   - https://github.com/marcoslt13-star/Pryvanta
 keywords:
-  - monize
+  - pryvanta
   - finance
   - budget
   - personal-finance
@@ -33,7 +33,7 @@ annotations:
   # The release job rewrites the ":latest" tags below to the release version
   # before packaging, so Artifact Hub scans the images this chart version pins.
   artifacthub.io/images: |
-    - name: monize-backend
+    - name: pryvanta-backend
       image: ghcr.io/marcoslt13-star/pryvanta-backend:latest
-    - name: monize-frontend
+    - name: pryvanta-frontend
       image: ghcr.io/marcoslt13-star/pryvanta-frontend:latest

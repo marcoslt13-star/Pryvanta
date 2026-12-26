@@ -82,7 +82,7 @@ describe("Money 97-99 action codes", () => {
     [MONEY99_ACTION.CAPITAL_GAIN, InvestmentAction.CAPITAL_GAIN],
     [MONEY99_ACTION.ADD_SHARES, InvestmentAction.ADD_SHARES],
     [MONEY99_ACTION.REMOVE_SHARES, InvestmentAction.REMOVE_SHARES],
-    // Issue #2975: one Monize action per Money activity.
+    // Issue #2975: one Pryvanta action per Money activity.
     [MONEY99_ACTION.OTHER_INCOME, InvestmentAction.MISC_INCOME],
     [MONEY99_ACTION.OTHER_EXPENSE, InvestmentAction.MISC_EXPENSE],
     [MONEY99_ACTION.OPTION_GRANT, InvestmentAction.OPTION_GRANT],

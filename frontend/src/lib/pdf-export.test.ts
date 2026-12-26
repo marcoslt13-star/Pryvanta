@@ -161,7 +161,7 @@ describe('exportToPdf', () => {
 
     // Should call setPage for footer
     expect(mockSetPage).toHaveBeenCalledWith(1);
-    // Should have "Monize" and page number in footer
+    // Should have "Pryvanta" and page number in footer
     expect(mockText).toHaveBeenCalledWith('Pryvanta', expect.any(Number), expect.any(Number));
     expect(mockText).toHaveBeenCalledWith(
       'Page 1 of 1',

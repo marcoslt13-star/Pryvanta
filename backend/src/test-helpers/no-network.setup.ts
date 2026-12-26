@@ -9,7 +9,7 @@
 // `global.fetch` or spies on it replaces this, exactly as it replaced the real
 // one.
 
-const CALLS_KEY = Symbol.for("monize.unmockedFetchCalls");
+const CALLS_KEY = Symbol.for("pryvanta.unmockedFetchCalls");
 
 type CallLog = { [CALLS_KEY]?: string[] };
 

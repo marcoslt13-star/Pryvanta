@@ -74,7 +74,7 @@ var SHARE_CACHE_NAME = 'pryvanta-share-v1';
 var SHARE_TARGET_PATH = '/share-target';
 var SHARE_PAGE_PATH = '/share';
 var SHARE_KEY_PREFIX = '/__pryvanta/share/';
-var SHARE_NAME_HEADER = 'X-Monize-Share-Name';
+var SHARE_NAME_HEADER = 'X-Pryvanta-Share-Name';
 var SHARE_TARGET_FILES_FIELD = 'files';
 
 var SHARE_MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -293,7 +293,7 @@ function handleShareTarget(request) {
     })
     .catch(function () {
       // A malformed body, a storage refusal, a quota error: the user still
-      // lands on a Monize page that explains, never on a browser error page.
+      // lands on a Pryvanta page that explains, never on a browser error page.
       return shareRedirect(SHARE_PAGE_PATH + '?error=stash');
     });
 }
@@ -425,7 +425,7 @@ function safeNotificationPath(value) {
  * in the tag.
  */
 function collapseTag(payload) {
-  var type = pushText(payload.type, 'monize');
+  var type = pushText(payload.type, 'pryvanta');
   var key = pushText(payload.collapseKey, '');
   return key === '' ? type : type + '|' + key;
 }

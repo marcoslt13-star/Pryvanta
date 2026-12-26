@@ -1,7 +1,7 @@
 /** The project's GitHub repository, used for help links and issue references. */
 export const GITHUB_REPO_URL = 'https://github.com/marcoslt13-star/Pryvanta';
 
-/** Monize, the project this one is forked from: release notes cite its issue numbers. */
+/** Pryvanta, the project this one is forked from: release notes cite its issue numbers. */
 export const UPSTREAM_REPO_URL = 'https://github.com/kenlasko/monize';
 
 /**

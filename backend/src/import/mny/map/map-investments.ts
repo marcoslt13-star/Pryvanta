@@ -57,7 +57,7 @@ import { rebuildOptionExercisePairs } from "./option-exercise-pairs";
 import { closeExpiredPositions } from "./option-expiries";
 
 /**
- * `TRN` rows carrying a security, mapped onto Monize investment transactions.
+ * `TRN` rows carrying a security, mapped onto Pryvanta investment transactions.
  *
  * Every rule here answers a specific way PR #192 corrupted positions (issue 4 in
  * the design's assessment table):

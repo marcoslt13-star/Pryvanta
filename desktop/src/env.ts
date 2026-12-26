@@ -22,15 +22,15 @@ export interface ChildEnvConfig {
 }
 
 export const LOOPBACK = "127.0.0.1";
-export const DATABASE_USER = "monize";
-export const DATABASE_NAME = "monize";
+export const DATABASE_USER = "pryvanta";
+export const DATABASE_NAME = "pryvanta";
 /**
  * The runtime role the backend connects as. db-init creates it (and rotates
  * its password) on every start, because the cluster's owner is a superuser
  * here and can; the backend's startup check then refuses to serve unless the
  * connection is that role and it holds no SUPERUSER or BYPASSRLS.
  */
-export const DATABASE_APP_USER = "monize_app";
+export const DATABASE_APP_USER = "pryvanta_app";
 export const RLS_MODE = "enforce";
 
 /** The backend's floor for `JWT_SECRET` and `ENCRYPTION_KEY`. */

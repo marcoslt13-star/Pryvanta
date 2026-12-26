@@ -5,7 +5,7 @@ import type { EmployeeOptionVesting } from '@/types/employee-options';
  * server writes it (docs/specs/stock-options.md, 6.4 and 8): a first tranche
  * after N months, then equal percentage tranches every M months until the
  * whole grant has vested. Tranche n is `floor(quantity * percent / 100)`; the
- * last tranche takes whatever rounding left, so a Monize grant always vests its
+ * last tranche takes whatever rounding left, so a Pryvanta grant always vests its
  * whole quantity. Dates are calendar dates (`YYYY-MM-DD`) worked in strings, so
  * no time zone can move one.
  */

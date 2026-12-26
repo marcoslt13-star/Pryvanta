@@ -44,7 +44,7 @@ export interface DailyBalanceTotalPoint {
    */
   knownSubtotal: number;
   /**
-   * How many provisional transfer amounts (Monize's estimates, awaiting the
+   * How many provisional transfer amounts (Pryvanta's estimates, awaiting the
    * other account's own import) are inside `knownSubtotal`: each account's
    * non-VOID legs dated on or before `date`, summed over the accounts whose
    * balance it holds (`docs/specs/provisional-amounts.md` section 6,

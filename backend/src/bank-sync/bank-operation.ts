@@ -104,7 +104,7 @@ export interface OperationTag {
 
 /**
  * The tag a bank operation gives a transaction, or null when the bank named no
- * operation Monize can use as a tag name.
+ * operation Pryvanta can use as a tag name.
  *
  * The operation is the first of the remittance code, the transaction code's
  * sub code, its code and its description that the bank gave. A code the

@@ -400,7 +400,7 @@ export class BankSyncConnectionsService {
         accounts: session.accounts,
       });
     } catch (error) {
-      // The consent exists at the bank but Monize could not record it: ask the
+      // The consent exists at the bank but Pryvanta could not record it: ask the
       // bank to drop it rather than leave a session nobody can see.
       await this.revokeBestEffort(userId, claimed.provider, session.sessionId);
       await this.markFailed(

@@ -2,11 +2,11 @@ import { contextBridge, ipcRenderer } from "electron";
 
 /**
  * The main window's preload (`docs/frontend/shell-contract.md`). It exposes
- * exactly three things: the shell flag, `window.__MONIZE_SHELL__ = { kind:
+ * exactly three things: the shell flag, `window.__PRYVANTA_SHELL__ = { kind:
  * 'electron', version }`; the notification bridge,
- * `window.__MONIZE_SHELL_NOTIFICATIONS__ = { publish(snapshot) }`, which
+ * `window.__PRYVANTA_SHELL_NOTIFICATIONS__ = { publish(snapshot) }`, which
  * carries what the page found in its own notification centre to the main
- * process; and the shell menu, `window.__MONIZE_SHELL_MENU__ = { open() }`,
+ * process; and the shell menu, `window.__PRYVANTA_SHELL_MENU__ = { open() }`,
  * which asks the main process to pop up the tray's menu in the window.
  * `contextBridge` freezes a copy of each into the page's world before any page
  * script runs, so the page cannot replace them.
@@ -22,13 +22,13 @@ import { contextBridge, ipcRenderer } from "electron";
  * `preload.spec.ts`.
  */
 
-export const SHELL_FLAG_KEY = "__MONIZE_SHELL__";
-export const VERSION_ARG_PREFIX = "--monize-shell-version=";
+export const SHELL_FLAG_KEY = "__PRYVANTA_SHELL__";
+export const VERSION_ARG_PREFIX = "--pryvanta-shell-version=";
 const VERSION_PATTERN = /^[0-9A-Za-z.+-]{1,64}$/;
-export const NOTIFICATIONS_KEY = "__MONIZE_SHELL_NOTIFICATIONS__";
-export const NOTIFICATIONS_CHANNEL = "monize:notifications";
-export const SHELL_MENU_KEY = "__MONIZE_SHELL_MENU__";
-export const SHELL_MENU_CHANNEL = "monize:shell-menu";
+export const NOTIFICATIONS_KEY = "__PRYVANTA_SHELL_NOTIFICATIONS__";
+export const NOTIFICATIONS_CHANNEL = "pryvanta:notifications";
+export const SHELL_MENU_KEY = "__PRYVANTA_SHELL_MENU__";
+export const SHELL_MENU_CHANNEL = "pryvanta:shell-menu";
 
 export interface ShellFlag {
   readonly kind: "electron";

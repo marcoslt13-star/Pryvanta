@@ -128,7 +128,7 @@ describe("the move coordinator", () => {
     ).toBe(fixture.target);
   });
 
-  it("does nothing under MONIZE_DATA_DIR but say why", async () => {
+  it("does nothing under PRYVANTA_DATA_DIR but say why", async () => {
     await createMoveCoordinator(
       deps({ launch: launch({ origin: "env", records: null }) }),
     ).start();
@@ -162,7 +162,7 @@ describe("the move coordinator", () => {
       ["refused:root"],
     ],
     ["the person says no", { confirm: async () => false }, ["pick"]],
-  ])("leaves Monize running when %s", async (_name, overrides, expected) => {
+  ])("leaves Pryvanta running when %s", async (_name, overrides, expected) => {
     await createMoveCoordinator(deps({ ui: ui(overrides) })).start();
     expect(events).toEqual(expected);
     expect(exists(fixture.locationFile)).toBe(false);

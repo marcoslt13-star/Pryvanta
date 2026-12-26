@@ -7,8 +7,10 @@ describe("i18nFormatter", () => {
 
   it("substitutes numeric values via String coercion", () => {
     expect(
-      i18nFormatter("Monize: {{ count }} alerts need attention", { count: 3 }),
-    ).toBe("Monize: 3 alerts need attention");
+      i18nFormatter("Pryvanta: {{ count }} alerts need attention", {
+        count: 3,
+      }),
+    ).toBe("Pryvanta: 3 alerts need attention");
   });
 
   it("substitutes multiple placeholders in one template", () => {

@@ -13,14 +13,14 @@ describe("dns-packet", () => {
       encodePacket({
         id: 7,
         isResponse: true,
-        answers: [aRecord("monize.local", "192.168.1.23", 120)],
+        answers: [aRecord("pryvanta.local", "192.168.1.23", 120)],
       }),
     );
     expect(packet.id).toBe(7);
     expect(packet.isResponse).toBe(true);
     expect(packet.answers).toHaveLength(1);
     expect(packet.answers[0]).toMatchObject({
-      name: "monize.local",
+      name: "pryvanta.local",
       type: TYPE.A,
       cacheFlush: true,
       ttl: 120,
@@ -29,10 +29,10 @@ describe("dns-packet", () => {
   });
 
   it("reads a compressed name, lower-cased", () => {
-    // Question "Monize.local" A, then an answer whose name is a pointer to it.
+    // Question "Pryvanta.local" A, then an answer whose name is a pointer to it.
     const name = Buffer.from([
-      6,
-      ...Buffer.from("Monize"),
+      8,
+      ...Buffer.from("Pryvanta"),
       5,
       ...Buffer.from("local"),
       0,
@@ -43,8 +43,8 @@ describe("dns-packet", () => {
       0xc0, 12, 0, 1, 0, 1, 0, 0, 0, 120, 0, 4, 10, 0, 0, 9,
     ]);
     const packet = decodePacket(Buffer.concat([header, question, answer]));
-    expect(packet.questions[0]?.name).toBe("monize.local");
-    expect(packet.answers[0]?.name).toBe("monize.local");
+    expect(packet.questions[0]?.name).toBe("pryvanta.local");
+    expect(packet.answers[0]?.name).toBe("pryvanta.local");
     expect(aAddress(packet.answers[0] as never)).toBe("10.0.0.9");
   });
 
@@ -83,7 +83,7 @@ describe("dns-packet", () => {
   });
 
   it("only writes IPv4 into an A record", () => {
-    expect(() => aRecord("monize.local", "fd00::1", 120)).toThrow(
+    expect(() => aRecord("pryvanta.local", "fd00::1", 120)).toThrow(
       DnsPacketError,
     );
   });

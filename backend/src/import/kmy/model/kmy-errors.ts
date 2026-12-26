@@ -83,7 +83,7 @@ export class KmyTooManyRecordsError extends KmyImportError {
 }
 
 /**
- * The file was read but the mapper failed on it: a defect in Monize, not in
+ * The file was read but the mapper failed on it: a defect in Pryvanta, not in
  * the file. Typed so the preview says so in the reader's language and the
  * job fails with a key of its own, not retryable (the same bytes fail the
  * same way), instead of an untranslated 500 or "try again".

@@ -25,7 +25,7 @@ const CURRENCY_ROWS: Array<Pick<Currency, "code" | "kind" | "quoteSymbol">> = [
   { code: "CAD", kind: "FIAT", quoteSymbol: null },
   { code: "EUR", kind: "FIAT", quoteSymbol: null },
   { code: "BTC", kind: "CRYPTO", quoteSymbol: "BTC-CAD" },
-  // A coin whose Yahoo ticker is longer than its three-letter Monize code.
+  // A coin whose Yahoo ticker is longer than its three-letter Pryvanta code.
   { code: "DOG", kind: "CRYPTO", quoteSymbol: "DOGE-USD" },
   { code: "XYZ", kind: "CRYPTO", quoteSymbol: null },
 ];
@@ -226,7 +226,7 @@ describe("CryptoFxProvider", () => {
       });
     });
 
-    it("uses the coin ticker of the price symbol, not the Monize code", async () => {
+    it("uses the coin ticker of the price symbol, not the Pryvanta code", async () => {
       yahoo.fetchPairSymbolQuote.mockResolvedValue(quote(0.25));
 
       const answer = await provider.fetchLatest("CAD", ["DOG"]);

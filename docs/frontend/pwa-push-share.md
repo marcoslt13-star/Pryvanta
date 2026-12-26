@@ -62,7 +62,7 @@ the browser had refused after they had allowed it, with the Enable button hidden
 
 ## A shared file has one accept list and one reader -- `share-target.ts`, `share-inbox.ts`
 
-The Web Share Target puts Monize in the OS share sheet, and the two halves of it
+The Web Share Target puts Pryvanta in the OS share sheet, and the two halves of it
 each live in exactly one file:
 
 - **`lib/share-target.ts` is the accept list, the limits and the
@@ -199,7 +199,7 @@ button**, and `pushPromptState` (`lib/push.ts`) decides that moment.
 `PushEnableBanner` renders its three answers app-wide, and two of them carry no
 button because nothing a button could do would help: an iPhone in a Safari tab
 needs the Home Screen app first, and a browser already refusing can only be
-undone in its own settings -- **iOS Settings, then Notifications, then Monize**
+undone in its own settings -- **iOS Settings, then Notifications, then Pryvanta**
 for an installed app, not any site settings. Those two states are exactly what
 the product had nothing to say about, and the reported experience was a user
 deleting the PWA to find out.
@@ -212,7 +212,7 @@ is then told they did not grant, with no prompt ever shown. And the dismissal is
 remembered per account **and** per kind (`pryvanta.push.promptDismissed`): the
 account for the reason the registered-endpoint marker carries one, and the kind
 because waving away the offer says nothing about wanting to know, later, that the
-browser has started blocking Monize.
+browser has started blocking Pryvanta.
 
 ## A notification's `badge` is a mask, its `icon` is a picture
 

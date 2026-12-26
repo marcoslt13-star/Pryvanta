@@ -59,7 +59,7 @@ describe("createRuntime", () => {
   let paths: AppPaths;
 
   beforeEach(async () => {
-    root = await fs.mkdtemp(join(tmpdir(), "monize-runtime-"));
+    root = await fs.mkdtemp(join(tmpdir(), "pryvanta-runtime-"));
     paths = {
       resourcesDir: join(root, "resources"),
       data: dataPathsFor(join(root, "data"), process.platform),
@@ -74,7 +74,7 @@ describe("createRuntime", () => {
     paths,
     safeStorage: fakeSafeStorage(),
     baseEnv: {},
-    execPath: "/opt/monize/Monize",
+    execPath: "/opt/pryvanta/Pryvanta",
     stdout: null,
     deps,
   });
@@ -94,8 +94,8 @@ describe("createRuntime", () => {
     expect(postgres.binDir).toBe(join(paths.resourcesDir, "postgres", "bin"));
     expect(postgres.dataDir).toBe(paths.data.pgdata);
     expect(postgres.port).toBe(DEFAULT_PORTS.postgres);
-    expect(postgres.superuser).toBe("monize");
-    expect(postgres.database).toBe("monize");
+    expect(postgres.superuser).toBe("pryvanta");
+    expect(postgres.database).toBe("pryvanta");
     expect(postgres.password).toBe(runtime.bootstrap.secrets.databasePassword);
     expect(postgres.serverLogFile.startsWith(paths.data.logs)).toBe(true);
 
@@ -103,7 +103,7 @@ describe("createRuntime", () => {
     const [supervisor] = h.supervisorInputs;
     expect(supervisor.secrets).toBe(runtime.bootstrap.secrets);
     expect(supervisor.config.ports).toEqual(DEFAULT_PORTS);
-    expect(supervisor.execPath).toBe("/opt/monize/Monize");
+    expect(supervisor.execPath).toBe("/opt/pryvanta/Pryvanta");
   });
 
   it("gives local-network access the config, the tls folder and the loopback ports", async () => {

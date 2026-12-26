@@ -106,7 +106,7 @@ describe("electron-builder.yml", () => {
 
   it("names the setup program Pryvanta Setup, and only the setup program", () => {
     // The installer's FileDescription (what Task Manager shows) is the
-    // package description; Monize.exe's is productName.
+    // package description; Pryvanta.exe's is productName.
     expect(block("extraMetadata").trim()).toBe("description: Pryvanta Setup");
     expect(config).toMatch(/^productName: Pryvanta$/m);
     // The template's shortcut and "Installed apps" comments use the same
@@ -169,7 +169,7 @@ describe("build/installer.nsh", () => {
       homeDir: "C:\\Users\\a",
     });
     expect(dataDir).toBe(
-      `C:\\Users\\a\\AppData\\Local\\${define("MONIZE_DATA_DIR_NAME")}`,
+      `C:\\Users\\a\\AppData\\Local\\${define("PRYVANTA_DATA_DIR_NAME")}`,
     );
   });
 
@@ -177,7 +177,7 @@ describe("build/installer.nsh", () => {
     expect(nsh).toContain(
       `'"$INSTDIR\\\${APP_EXECUTABLE_FILENAME}" ${QUIT_FLAG}'`,
     );
-    expect(Number(define("MONIZE_QUIT_TIMEOUT_MS"))).toBeGreaterThan(
+    expect(Number(define("PRYVANTA_QUIT_TIMEOUT_MS"))).toBeGreaterThan(
       QUIT_WAIT_MS,
     );
   });
@@ -198,11 +198,10 @@ describe("build/installer.nsh", () => {
   });
 
   it("removes data only from the unticked checkbox or the explicit switch, never on an update", () => {
-    expect(nsh).toMatch(/Section \/o "un\.\$\{MONIZE_TXT_REMOVE_DATA\}"/);
-    expect(define("MONIZE_REMOVE_DATA_SWITCH")).toBe("--remove-data");
-    const remove = /Function un\.MonizeRemoveData\n([\s\S]*?)FunctionEnd/.exec(
-      nsh,
-    )?.[1];
+    expect(nsh).toMatch(/Section \/o "un\.\$\{PRYVANTA_TXT_REMOVE_DATA\}"/);
+    expect(define("PRYVANTA_REMOVE_DATA_SWITCH")).toBe("--remove-data");
+    const remove =
+      /Function un\.PryvantaRemoveData\n([\s\S]*?)FunctionEnd/.exec(nsh)?.[1];
     expect(remove).toMatch(
       /^\s*;.*\n\s*;.*\n\s*\$\{If\} \$\{isUpdated\}\n\s*Return/,
     );
@@ -210,16 +209,16 @@ describe("build/installer.nsh", () => {
 
   describe("the moved data folder", () => {
     it("finds the pointer where the shell writes it, and reads the keys it writes", () => {
-      const dataDir = "C:\\Users\\a\\AppData\\Local\\Monize";
+      const dataDir = "C:\\Users\\a\\AppData\\Local\\Pryvanta";
       expect(locationFileFor(dataDir)).toBe(
-        `${dataDir}${define("MONIZE_LOCATION_SUFFIX")}`,
+        `${dataDir}${define("PRYVANTA_LOCATION_SUFFIX")}`,
       );
       expect(journalFileFor(dataDir)).toBe(
-        `${dataDir}${define("MONIZE_JOURNAL_SUFFIX")}`,
+        `${dataDir}${define("PRYVANTA_JOURNAL_SUFFIX")}`,
       );
-      expect(define("MONIZE_LOCATION_SECTION")).toBe(LOCATION_SECTION);
+      expect(define("PRYVANTA_LOCATION_SECTION")).toBe(LOCATION_SECTION);
       const written = serializeLocation({
-        dataDir: "D:\\Monize",
+        dataDir: "D:\\Pryvanta",
         previousDataDir: dataDir,
         state: "confirmed",
         movedAt: "2026-11-13T10:00:00.000Z",
@@ -228,36 +227,36 @@ describe("build/installer.nsh", () => {
         .toString("utf16le");
       for (const key of ["dataDir", "previousDataDir"]) {
         expect(written).toContain(`\r\n${key}=`);
-        expect(nsh).toContain(`"\${MONIZE_LOCATION_SECTION}" "${key}"`);
+        expect(nsh).toContain(`"\${PRYVANTA_LOCATION_SECTION}" "${key}"`);
       }
     });
 
     it("protects it like the default folder: every data folder is tried", () => {
       const relation =
-        /Function \$\{MONIZE_UN\}MonizeRelationToData\n([\s\S]*?)FunctionEnd/.exec(
+        /Function \$\{PRYVANTA_UN\}PryvantaRelationToData\n([\s\S]*?)FunctionEnd/.exec(
           nsh,
         )?.[1];
       for (const folder of [
-        "$monizeDataDir",
-        "$monizeDataDirAlt",
-        "$monizeDataDirMoved",
-        "$monizeDataDirPrev",
+        "$pryvantaDataDir",
+        "$pryvantaDataDirAlt",
+        "$pryvantaDataDirMoved",
+        "$pryvantaDataDirPrev",
       ]) {
         expect(relation).toContain(
-          `!insertmacro monizeTryRelation ${folder}\n`,
+          `!insertmacro pryvantaTryRelation ${folder}\n`,
         );
       }
     });
 
     it("recognises a moved folder by what the shell puts in one, and removes only that", () => {
       const remove =
-        /Function un\.MonizeRemoveMovedFolder\n([\s\S]*?)FunctionEnd/.exec(
+        /Function un\.PryvantaRemoveMovedFolder\n([\s\S]*?)FunctionEnd/.exec(
           nsh,
         )?.[1] ?? "";
-      expect(define("MONIZE_INIT_MARKER")).toBe(INIT_MARKER);
+      expect(define("PRYVANTA_INIT_MARKER")).toBe(INIT_MARKER);
       expect(remove).toContain(`\${FileExists} "$0\\${CONFIG_FILE}"`);
       expect(remove).toContain(
-        `\${FileExists} "$0\\${PGDATA_DIR}\\\${MONIZE_INIT_MARKER}"`,
+        `\${FileExists} "$0\\${PGDATA_DIR}\\\${PRYVANTA_INIT_MARKER}"`,
       );
       const removed = [
         ...remove.matchAll(/(?:RMDir \/r|Delete) "\$0\\([^"]+)"/g),
@@ -272,18 +271,18 @@ describe("build/installer.nsh", () => {
 
     it("removes it, the copy a move left, and the pointer, only with the data", () => {
       const remove =
-        /Function un\.MonizeRemoveData\n([\s\S]*?)FunctionEnd/.exec(nsh)?.[1];
+        /Function un\.PryvantaRemoveData\n([\s\S]*?)FunctionEnd/.exec(nsh)?.[1];
       expect(remove).toMatch(
-        /Push \$monizeDataDirMoved\n\s*Call un\.MonizeRemoveMovedFolder/,
+        /Push \$pryvantaDataDirMoved\n\s*Call un\.PryvantaRemoveMovedFolder/,
       );
       expect(remove).toMatch(
-        /Push \$monizeDataDirPrev\n\s*Call un\.MonizeRemoveMovedFolder/,
+        /Push \$pryvantaDataDirPrev\n\s*Call un\.PryvantaRemoveMovedFolder/,
       );
       expect(remove).toContain(
-        'Delete "$monizeDataDir${MONIZE_LOCATION_SUFFIX}"',
+        'Delete "$pryvantaDataDir${PRYVANTA_LOCATION_SUFFIX}"',
       );
       // Nothing else in the file deletes a moved folder.
-      expect(nsh.split("Call un.MonizeRemoveMovedFolder").length - 1).toBe(2);
+      expect(nsh.split("Call un.PryvantaRemoveMovedFolder").length - 1).toBe(2);
     });
   });
 });

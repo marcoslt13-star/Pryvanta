@@ -37,9 +37,9 @@ describe("the unattended move (development builds only)", () => {
         "--test-move-to=/mnt/x",
         "--test-move-fault=copy",
         "--test-move-answers=later",
-        "monize://open/accounts",
+        "pryvanta://open/accounts",
       ]),
-    ).toEqual([".", "--test-move-answers=later", "monize://open/accounts"]);
+    ).toEqual([".", "--test-move-answers=later", "pryvanta://open/accounts"]);
   });
 
   it("answers the dialogs as told, never deleting unless told to", async () => {

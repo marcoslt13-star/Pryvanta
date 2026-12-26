@@ -760,9 +760,9 @@
     "deletedExplainer": "這些交易已不在 KMyMoney 檔案中。Pryvanta 會保留它們；如果它們應該刪除，請手動刪除。",
     "listTruncated": "顯示前 {shown} 項，共 {total} 項。",
     "reason": {
-      "deletedInMonize": "已在 Pryvanta 中刪除",
-      "changedInMonize": "已在 Pryvanta 中編輯",
-      "reconciledInMonize": "已在 Pryvanta 中對帳",
+      "deletedInPryvanta": "已在 Pryvanta 中刪除",
+      "changedInPryvanta": "已在 Pryvanta 中編輯",
+      "reconciledInPryvanta": "已在 Pryvanta 中對帳",
       "investmentChanged": "投資交易",
       "shapeChanged": "拆分項目或帳戶已變更",
       "deletedInKmy": "已在 KMyMoney 中刪除"
@@ -771,15 +771,15 @@
       "date": "日期",
       "account": "帳戶",
       "payee": "收款人",
-      "monize": "Pryvanta 中",
+      "pryvanta": "Pryvanta 中",
       "kmy": "KMyMoney 中",
       "reason": "原因"
     },
     "kmyNow": "{date}，{amount}",
     "openingBalancesHeading": "不一致的期初餘額",
-    "openingBalance": "{account}：KMyMoney 中為 {kmyAmount}，Pryvanta 中為 {monizeAmount}。Pryvanta 保留自己的餘額。",
+    "openingBalance": "{account}：KMyMoney 中為 {kmyAmount}，Pryvanta 中為 {pryvantaAmount}。Pryvanta 保留自己的餘額。",
     "schedulesHeading": "落後於 KMyMoney 的排程交易",
-    "scheduleBehind": "{name}：KMyMoney 中下次到期為 {kmyDate}，Pryvanta 中為 {monizeDate}。請勿過帳 KMyMoney 已輸入的期次。",
+    "scheduleBehind": "{name}：KMyMoney 中下次到期為 {kmyDate}，Pryvanta 中為 {pryvantaDate}。請勿過帳 KMyMoney 已輸入的期次。",
     "mappedAccount": "已與 KMyMoney 同步：一律匯入，並使用此帳戶的幣別。",
     "resultHeading": "同步結果",
     "verificationNote": "依 Pryvanta 中現狀保留的交易，或在 KMyMoney 刪除後仍保留的交易，在下面的餘額核對中屬於合理差異。"

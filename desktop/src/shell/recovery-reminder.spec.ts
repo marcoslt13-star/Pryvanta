@@ -65,7 +65,7 @@ describe("the recovery key reminder", () => {
     );
   });
 
-  it("keeps its file among what Monize owns in a data folder, so it moves and is removed with the data", () => {
+  it("keeps its file among what Pryvanta owns in a data folder, so it moves and is removed with the data", () => {
     expect(OWNED_TOP_LEVEL).toContain(RECOVERY_REMINDER_FILE);
   });
 

@@ -108,7 +108,7 @@ describe('ResetPasswordPage', () => {
     expect(screen.getByText('Enter your new password below.')).toBeInTheDocument();
   });
 
-  it('renders the Monize logo', async () => {
+  it('renders the Pryvanta logo', async () => {
     await act(async () => {
       render(<ResetPasswordPage />);
     });

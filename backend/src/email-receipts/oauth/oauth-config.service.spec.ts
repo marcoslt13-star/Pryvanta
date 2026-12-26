@@ -44,8 +44,12 @@ describe("EmailReceiptOAuthConfig", () => {
 
   it("builds the redirect URI from PUBLIC_APP_URL without a trailing slash", () => {
     expect(
-      config({ PUBLIC_APP_URL: "https://monize.example.com///" }).redirectUri(),
-    ).toBe("https://monize.example.com/settings/email-receipts/oauth-callback");
+      config({
+        PUBLIC_APP_URL: "https://pryvanta.example.com///",
+      }).redirectUri(),
+    ).toBe(
+      "https://pryvanta.example.com/settings/email-receipts/oauth-callback",
+    );
     expect(OAUTH_CALLBACK_PATH).toBe("/settings/email-receipts/oauth-callback");
   });
 

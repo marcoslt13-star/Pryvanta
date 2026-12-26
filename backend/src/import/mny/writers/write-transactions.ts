@@ -36,16 +36,16 @@ export { INSERT_CHUNK_SIZE };
 
 export interface WriteTransactionsInput extends MnyCategoryInput {
   readonly transactions: readonly MappedTransaction[];
-  /** Import-local account key -> Monize account id. */
+  /** Import-local account key -> Pryvanta account id. */
   readonly accountIdByKey: ReadonlyMap<string, string>;
-  /** Money `hcat` -> Monize category id, for transactions and category splits. */
+  /** Money `hcat` -> Pryvanta category id, for transactions and category splits. */
   readonly categoryIdByHandle: ReadonlyMap<number, string>;
-  /** Money `hpay` -> Monize payee id. */
+  /** Money `hpay` -> Pryvanta payee id. */
   readonly payeeIdByHandle: ReadonlyMap<number, string>;
   /** Money `hpay` -> the payee's name, stored alongside the id. */
   readonly payeeNameByHandle: ReadonlyMap<number, string>;
   /**
-   * Classification item (`CAT.hcat`) -> Monize tag id, from `writeTags`. A
+   * Classification item (`CAT.hcat`) -> Pryvanta tag id, from `writeTags`. A
    * handle absent here (an unknown item) writes no link.
    */
   readonly tagIdByHandle: ReadonlyMap<number, string>;

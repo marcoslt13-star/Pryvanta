@@ -9,6 +9,6 @@
  */
 
 /** Where the preload exposes the bridge in the page's world. */
-export const SHELL_MENU_KEY = "__MONIZE_SHELL_MENU__";
+export const SHELL_MENU_KEY = "__PRYVANTA_SHELL_MENU__";
 /** The IPC channel the preload sends the request on. */
-export const SHELL_MENU_CHANNEL = "monize:shell-menu";
+export const SHELL_MENU_CHANNEL = "pryvanta:shell-menu";

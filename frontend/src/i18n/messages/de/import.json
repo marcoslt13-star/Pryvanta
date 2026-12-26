@@ -760,9 +760,9 @@
     "deletedExplainer": "Diese Transaktionen sind nicht mehr in der KMyMoney-Datei. Pryvanta behält sie; löschen Sie sie von Hand, wenn sie entfernt werden sollen.",
     "listTruncated": "Die ersten {shown} von {total} werden angezeigt.",
     "reason": {
-      "deletedInMonize": "In Pryvanta gelöscht",
-      "changedInMonize": "In Pryvanta bearbeitet",
-      "reconciledInMonize": "In Pryvanta abgeglichen",
+      "deletedInPryvanta": "In Pryvanta gelöscht",
+      "changedInPryvanta": "In Pryvanta bearbeitet",
+      "reconciledInPryvanta": "In Pryvanta abgeglichen",
       "investmentChanged": "Wertpapiertransaktion",
       "shapeChanged": "Splittung oder Konto geändert",
       "deletedInKmy": "In KMyMoney gelöscht"
@@ -771,15 +771,15 @@
       "date": "Datum",
       "account": "Konto",
       "payee": "Zahlungsempfänger",
-      "monize": "In Pryvanta",
+      "pryvanta": "In Pryvanta",
       "kmy": "In KMyMoney",
       "reason": "Grund"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Abweichende Anfangssalden",
-    "openingBalance": "{account}: {kmyAmount} in KMyMoney, {monizeAmount} in Pryvanta. Pryvanta behält seinen eigenen.",
+    "openingBalance": "{account}: {kmyAmount} in KMyMoney, {pryvantaAmount} in Pryvanta. Pryvanta behält seinen eigenen.",
     "schedulesHeading": "Terminierte Buchungen, die hinter KMyMoney zurückliegen",
-    "scheduleBehind": "{name}: nächste Fälligkeit {kmyDate} in KMyMoney, {monizeDate} in Pryvanta. Buchen Sie kein Vorkommen, das KMyMoney bereits erfasst hat.",
+    "scheduleBehind": "{name}: nächste Fälligkeit {kmyDate} in KMyMoney, {pryvantaDate} in Pryvanta. Buchen Sie kein Vorkommen, das KMyMoney bereits erfasst hat.",
     "mappedAccount": "Mit KMyMoney synchronisiert: wird immer importiert, in der Währung dieses Kontos.",
     "resultHeading": "Was die Synchronisierung getan hat",
     "verificationNote": "Eine Transaktion, die wie in Pryvanta belassen oder nach dem Löschen in KMyMoney behalten wurde, ist bei der Saldoprüfung unten eine berechtigte Abweichung."

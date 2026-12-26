@@ -25,7 +25,7 @@ export interface LaunchPaths {
   readonly origin: DataDirOrigin;
   /**
    * Where a move keeps its records, beside the default data folder. Null
-   * under `MONIZE_DATA_DIR`: that launch ignores the pointer, so it must not
+   * under `PRYVANTA_DATA_DIR`: that launch ignores the pointer, so it must not
    * write one either, and the data folder cannot be moved from it.
    */
   readonly records: {
@@ -86,7 +86,7 @@ export type LaunchVerdict =
   /**
    * The pointer names a folder with no `config.json`: a drive that is not
    * connected, or a folder deleted or renamed by hand. Starting would create
-   * an empty Monize there, so the launch stops. `canGoBack` when the move
+   * an empty Pryvanta there, so the launch stops. `canGoBack` when the move
    * never started there and the previous folder is still whole.
    */
   | {

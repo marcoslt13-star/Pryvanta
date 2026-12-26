@@ -44,7 +44,7 @@ export const MAX_BANK_SYNC_PROVIDER_MESSAGE_LENGTH = 300;
 export interface BankSyncProviderErrorDetail {
   /**
    * When the next request can be made (ISO 8601), when the provider or
-   * Monize's own request budget says so; null when nobody knows.
+   * Pryvanta's own request budget says so; null when nobody knows.
    */
   retryAt?: string | null;
   /**

@@ -1,7 +1,7 @@
 {
-  "name": "monize-desktop",
+  "name": "pryvanta-desktop",
   "version": "1.24.1",
-  "description": "Monize for Windows: the Electron shell that runs the backend, the frontend and a bundled PostgreSQL on one machine",
+  "description": "Pryvanta for Windows: the Electron shell that runs the backend, the frontend and a bundled PostgreSQL on one machine",
   "private": true,
   "license": "AGPL-3.0-only",
   "main": "dist/electron-main.js",

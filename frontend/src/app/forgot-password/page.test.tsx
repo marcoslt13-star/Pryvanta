@@ -134,7 +134,7 @@ describe('ForgotPasswordPage', () => {
     });
   });
 
-  it('renders the Monize logo', async () => {
+  it('renders the Pryvanta logo', async () => {
     render(<ForgotPasswordPage />);
     await waitFor(() => {
       expect(screen.getByAltText('Pryvanta')).toBeInTheDocument();

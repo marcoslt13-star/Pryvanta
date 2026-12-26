@@ -19,7 +19,7 @@ const NOW = new Date();
 const root = issueRoot({ computerName: "SPEC", now: NOW });
 const first = issueServer({
   root,
-  names: { dns: ["monize.local"], ip: [] },
+  names: { dns: ["pryvanta.local"], ip: [] },
   now: NOW,
 });
 
@@ -73,7 +73,7 @@ async function startProxy(): Promise<LanProxy> {
     upstreamPort: (upstream.address() as AddressInfo).port,
     upstreamOrigin,
     tls: { cert: first.certPem, key: first.keyPem },
-    isAllowedHost: (host) => host === `monize.local:${proxy.port}`,
+    isAllowedHost: (host) => host === `pryvanta.local:${proxy.port}`,
     isAllowedPeer: () => peerAllowed,
     rootDer: () => (setupOpen ? Buffer.from("ROOT-DER") : null),
     log: () => undefined,
@@ -97,9 +97,9 @@ function secure(
         port: proxy.port,
         path,
         method: options.method ?? "GET",
-        servername: "monize.local",
+        servername: "pryvanta.local",
         ca: options.ca ?? root.certPem,
-        headers: { host: `monize.local:${proxy.port}`, ...options.headers },
+        headers: { host: `pryvanta.local:${proxy.port}`, ...options.headers },
         agent: false,
       },
       (res) => {
@@ -120,7 +120,7 @@ function secure(
 
 function plain(
   path: string,
-  host = `monize.local:${proxy.port}`,
+  host = `pryvanta.local:${proxy.port}`,
 ): Promise<Reply> {
   return new Promise((resolve, reject) => {
     const req = httpRequest(
@@ -179,7 +179,7 @@ describe("the LAN listener over TLS", () => {
       headers: IncomingHttpHeaders;
     };
     expect(seen.url).toBe("/dashboard?x=1");
-    expect(seen.headers.host).toBe(`monize.local:${proxy.port}`);
+    expect(seen.headers.host).toBe(`pryvanta.local:${proxy.port}`);
     // A client's own value stays on the left; the right-most is the peer.
     expect(seen.headers["x-forwarded-for"]).toBe("203.0.113.9, 127.0.0.1");
     expect(seen.headers["x-forwarded-proto"]).toBe("https");
@@ -189,7 +189,7 @@ describe("the LAN listener over TLS", () => {
     const reply = await secure("/api/v1/auth/login", {
       method: "POST",
       headers: {
-        origin: `https://monize.local:${proxy.port}`,
+        origin: `https://pryvanta.local:${proxy.port}`,
         "content-type": "application/json",
       },
       body: '{"email":"a@b.c"}',
@@ -237,7 +237,7 @@ describe("the LAN listener over TLS", () => {
     const reply = await secure("/to-login");
     expect(reply.status).toBe(307);
     expect(reply.headers.location).toBe(
-      `https://monize.local:${proxy.port}/login?next=%2F`,
+      `https://pryvanta.local:${proxy.port}/login?next=%2F`,
     );
   });
 
@@ -291,7 +291,7 @@ describe("the LAN listener over TLS", () => {
     const other = issueRoot({ computerName: "OTHER", now: NOW });
     const next = issueServer({
       root: other,
-      names: { dns: ["monize.local"], ip: [] },
+      names: { dns: ["pryvanta.local"], ip: [] },
       now: NOW,
     });
     proxy.setCredentials({ cert: next.certPem, key: next.keyPem });
@@ -312,7 +312,7 @@ describe("the LAN listener's other answers", () => {
     const reply = await plain("/accounts?id=1");
     expect(reply.status).toBe(301);
     expect(reply.headers.location).toBe(
-      `https://monize.local:${proxy.port}/accounts?id=1`,
+      `https://pryvanta.local:${proxy.port}/accounts?id=1`,
     );
     expect(hits).toBe(0);
   });

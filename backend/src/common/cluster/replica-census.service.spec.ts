@@ -64,7 +64,7 @@ describe("ReplicaCensusService", () => {
     const [sql, params] = censusCall();
     expect(sql).toMatch(/count\(DISTINCT application_name\)::int AS n/);
     expect(sql).toMatch(/FROM pg_stat_activity/);
-    // The view spans the server: another Monize database on it (staging beside
+    // The view spans the server: another Pryvanta database on it (staging beside
     // production) is another deployment, not a second replica of this one.
     expect(sql).toMatch(/WHERE datname = current_database\(\)/);
     // A prefix test with no pattern characters: the prefix is compared as-is.
@@ -75,7 +75,7 @@ describe("ReplicaCensusService", () => {
     expect(sql).toMatch(/substring\(application_name FROM \$2\)::bigint/);
     expect(sql).not.toMatch(/backend_start/);
     expect(params).toEqual([
-      "monize-backend:",
+      "pryvanta-api:",
       "@([0-9]{1,12})$",
       REPLICA_CENSUS_MIN_AGE_MINUTES,
     ]);
@@ -176,7 +176,7 @@ describe("instance identity", () => {
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
     );
     expect(APPLICATION_NAME).toBe(
-      `monize-backend:${INSTANCE_ID}@${PROCESS_STARTED_AT_EPOCH_S}`,
+      `pryvanta-api:${INSTANCE_ID}@${PROCESS_STARTED_AT_EPOCH_S}`,
     );
     // NAMEDATALEN - 1: a longer name is silently cut, which would drop the
     // start time the census reads back.

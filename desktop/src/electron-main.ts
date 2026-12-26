@@ -75,7 +75,7 @@ import {
 
 /**
  * The Electron main process: the twin of `scripts/dev-boot.mjs` with a window.
- * Order matters. The data folder is resolved first (`MONIZE_DATA_DIR`, else
+ * Order matters. The data folder is resolved first (`PRYVANTA_DATA_DIR`, else
  * the pointer a move wrote, else the default), because the single-instance
  * lock is keyed on it; the lock is taken before anything else is done (a
  * second shell would otherwise find the first one's PostgreSQL, take it for
@@ -181,7 +181,7 @@ function main(): void {
   app.setPath("userData", join(paths.data.dataDir, "shell"));
   if (process.platform === "win32") {
     // The id the installer's shortcuts carry, so Windows groups this window
-    // under them and attributes its notifications to Monize.
+    // under them and attributes its notifications to Pryvanta.
     app.setAppUserModelId(APP_ID);
   }
   if (!app.requestSingleInstanceLock(instanceData(launch))) {

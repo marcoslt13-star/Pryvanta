@@ -18,14 +18,14 @@ You can download a full backup of your data at any time.
 2. Under **Create Backup**, click **Download Backup**
 3. In the **Encrypt Backup** dialog, enter the password to encrypt the file with -- your login password (or your backup password, if you sign in with SSO)
 4. Click **Download**
-5. Your browser downloads a file named `monize-backup-YYYY-MM-DD.mzbe`, dated in your own time zone
+5. Your browser downloads a file named `pryvanta-backup-YYYY-MM-DD.mzbe`, dated in your own time zone
 
 ![The Encrypt Backup dialog that asks for the password before a backup is downloaded](images/backup-encryption-download.png)
 
 > [!WARNING]
 > The file is encrypted with exactly what you type in that dialog. Pryvanta does not check it against your login password, so a typo produces a file that only the mistyped password opens. Type carefully, or use a password manager.
 
-If your backups are not encrypted (an SSO account that has set no backup password), there is no dialog and the file is named `monize-backup-YYYY-MM-DD.json.gz` instead.
+If your backups are not encrypted (an SSO account that has set no backup password), there is no dialog and the file is named `pryvanta-backup-YYYY-MM-DD.json.gz` instead.
 
 The backup contains all of your financial data, including the files attached to your transactions, accounts and statements, as gzip-compressed JSON, wrapped in an encrypted envelope when encryption is on. It is streamed from the server, so a large dataset does not have to fit in memory.
 
@@ -291,7 +291,7 @@ If the configured storage cannot be written to, the page says *"This deployment 
 > The folder must be writable by the backend process. In Docker deployments, you must map a host directory to the container path using a volume mount.
 
 > [!NOTE]
-> **Pryvanta for Windows:** backups can only go into the `backups` folder inside the data folder (`%LOCALAPPDATA%\Monize\backups` unless you moved it), on the same disk as the database, and there is no server S3 storage. Keep a copy elsewhere: an off-site S3 copy below, your own backup tool, or the [full backup script](windows.md#full-backup-script).
+> **Pryvanta for Windows:** backups can only go into the `backups` folder inside the data folder (`%LOCALAPPDATA%\Pryvanta\backups` unless you moved it), on the same disk as the database, and there is no server S3 storage. Keep a copy elsewhere: an off-site S3 copy below, your own backup tool, or the [full backup script](windows.md#full-backup-script).
 
 ### Frequency and Timing
 
@@ -329,10 +329,10 @@ Backup files are named by their retention tier and the date (in the policy's tim
 
 | Tier | File Name Pattern |
 |------|-------------------|
-| Daily | `monize-backup-daily-YYYY-MM-DD.mzbe` |
-| Weekly | `monize-backup-weekly-YYYY-MM-DD.mzbe` |
-| Monthly | `monize-backup-monthly-YY-MM.mzbe` |
-| Partial | `monize-backup-partial-YYYY-MM-DD.mzbe` |
+| Daily | `pryvanta-backup-daily-YYYY-MM-DD.mzbe` |
+| Weekly | `pryvanta-backup-weekly-YYYY-MM-DD.mzbe` |
+| Monthly | `pryvanta-backup-monthly-YY-MM.mzbe` |
+| Partial | `pryvanta-backup-partial-YYYY-MM-DD.mzbe` |
 
 An account whose backups are not [encrypted](#encrypted-backups) gets `.json.gz` instead of `.mzbe`. Retention recognises both extensions, so unencrypted backups from before encryption was turned on are still managed correctly. Files that do not follow these names -- including backups an older version wrote directly into the base folder -- are never deleted by retention; remove those by hand once you no longer need them.
 
@@ -483,14 +483,14 @@ A backup restores onto the same or a newer version of Pryvanta. A backup taken u
 > [!NOTE]
 > **Pryvanta for Windows:** there is nothing to configure here; see [Backups and Disaster Recovery](windows.md#backups-and-disaster-recovery) for what to back up and how.
 
-When running Pryvanta in Docker, the backend container runs with a read-only filesystem for security, so automatic backups need a host directory mapped into the container. The supplied `docker-compose` files already do this: `BACKUP_HOST_DIR` (default `./monize/backups`) is mapped to `BACKUP_CONTAINER_DIR` (default `/data/backups`) inside the backend container:
+When running Pryvanta in Docker, the backend container runs with a read-only filesystem for security, so automatic backups need a host directory mapped into the container. The supplied `docker-compose` files already do this: `BACKUP_HOST_DIR` (default `./pryvanta/backups`) is mapped to `BACKUP_CONTAINER_DIR` (default `/data/backups`) inside the backend container:
 
 ```yaml
 services:
   backend:
     # ... existing configuration ...
     volumes:
-      - ${BACKUP_HOST_DIR:-./monize/backups}:${BACKUP_CONTAINER_DIR:-/data/backups}
+      - ${BACKUP_HOST_DIR:-./pryvanta/backups}:${BACKUP_CONTAINER_DIR:-/data/backups}
 ```
 
 Then use `/data/backups` (or a folder inside it) as the backup folder on **Admin > Backups**. Folders outside `BACKUP_CONTAINER_DIR` are refused unless they are listed in the server's `BACKUP_ALLOWED_ROOTS` setting.

@@ -43,7 +43,7 @@ export function accountWarnings(
     ...(account.lastReconciled ? [account.lastReconciled] : []),
   ].sort();
   if (reconciled.length > 0) {
-    // m4: Monize keeps a row's reconciled state and date, not the account's
+    // m4: Pryvanta keeps a row's reconciled state and date, not the account's
     // statement history; the latest statement date is named.
     warnings.push({
       code: "reconciliationHistoryNotImported",

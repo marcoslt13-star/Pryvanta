@@ -90,7 +90,7 @@ function utcDay(epochSeconds: number): string {
  * hyphen, and the fiat is whichever fiat the pair names, not the one in the
  * symbol: `BTC` mapped to `BTC-CAD` is priced against EUR through `BTC-EUR`.
  * A pair of two coins asks `<coinA>-<coinB>` once, in the order asked. An
- * observation is `from = <Monize coin code>`, `to = <fiat code>` (the first
+ * observation is `from = <Pryvanta coin code>`, `to = <fiat code>` (the first
  * coin for two coins), at the quote's `regularMarketPrice`, dated by the UTC
  * day of its `regularMarketTime` (a coin's Yahoo session is the UTC day), else
  * today's UTC day. No `MIN_PRECISE_QUOTED_RATE` check: that rule is about the

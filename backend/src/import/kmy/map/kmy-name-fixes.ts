@@ -11,12 +11,12 @@ import type {
   MnyRenameKind,
 } from "../../mny/model/mny-import-options";
 import { KmyAccount, KmyRawFile } from "../model/kmy-raw";
-import { KMY_TYPE, MONIZE_TYPE, isCategoryType } from "./kmy-account-tree";
+import { KMY_TYPE, PRYVANTA_TYPE, isCategoryType } from "./kmy-account-tree";
 import { MAX_TAG_NAME_LENGTH } from "../../mny/map/map-classifications";
 
 /**
  * Issue #2313: a KMyMoney name can be any length (a payee created from a SEPA
- * direct debit carries the whole remittance text), while the Monize columns
+ * direct debit carries the whole remittance text), while the Pryvanta columns
  * it is written to (`payees.name`, `accounts.name`, `categories.name`,
  * `securities.name`, `scheduled_transactions.name`, `accounts.institution`)
  * are `VARCHAR(255)`. An INSERT of a longer one failed the whole import; a
@@ -94,7 +94,7 @@ function accountKind(account: KmyAccount): MnyRenameKind | null {
   if (isCategoryType(account.type) || account.type === KMY_TYPE.EQUITY) {
     return "category";
   }
-  if (MONIZE_TYPE.has(account.type) || account.type === KMY_TYPE.INVESTMENT) {
+  if (PRYVANTA_TYPE.has(account.type) || account.type === KMY_TYPE.INVESTMENT) {
     return "account";
   }
   return null;

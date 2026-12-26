@@ -2,15 +2,15 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: monize-frontend
+  name: pryvanta-frontend
   namespace: {{ .Values.global.namespace }}
   labels:
-    {{- include "monize.frontend.labels" . | nindent 4 }}
+    {{- include "pryvanta.frontend.labels" . | nindent 4 }}
 spec:
   parentRefs:
     {{- toYaml .Values.httpRoute.parentRefs | nindent 4 }}
   hostnames:
-    - {{ include "monize.hostname" . }}
+    - {{ include "pryvanta.hostname" . }}
   rules:
     {{- if .Values.mcp.stickySessions.enabled }}
     # A 2025-era MCP session lives in ONE backend process and cannot be rebuilt
@@ -20,7 +20,7 @@ spec:
     # `initialize`.
     #
     # The rule goes straight to the backend Service: every other route is served
-    # by the frontend, whose middleware proxies to monize-backend-service with a
+    # by the frontend, whose middleware proxies to pryvanta-backend-service with a
     # server-side fetch, and persistence at the gateway would pin the frontend
     # pod while kube-proxy still spread that fetch across backend replicas.
     #
@@ -36,13 +36,13 @@ spec:
         sessionName: {{ .Values.mcp.stickySessions.cookieName | quote }}
       backendRefs:
         - kind: Service
-          name: monize-backend-service
+          name: pryvanta-backend-service
           namespace: {{ .Values.global.namespace }}
           port: {{ .Values.backend.service.port }}
     {{- end }}
     - backendRefs:
         - kind: Service
-          name: monize-frontend-service
+          name: pryvanta-frontend-service
           namespace: {{ .Values.global.namespace }}
           port: {{ .Values.frontend.service.port }}
 {{- end }}

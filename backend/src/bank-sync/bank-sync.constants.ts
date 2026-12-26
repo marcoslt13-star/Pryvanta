@@ -20,7 +20,7 @@ import { FIAT_MONEY_DECIMALS } from "../common/round.util";
  */
 export const BANK_SYNC_MONEY_DECIMALS = FIAT_MONEY_DECIMALS;
 
-/** The aggregators Monize can talk to; `enable_banking` is the first. */
+/** The aggregators Pryvanta can talk to; `enable_banking` is the first. */
 export const BANK_SYNC_PROVIDERS = ["enable_banking", "simplefin"] as const;
 export type BankSyncProviderName = (typeof BANK_SYNC_PROVIDERS)[number];
 
@@ -91,7 +91,7 @@ export const BANK_SYNC_CALLBACK_PATH = "/settings/bank-sync/callback";
  */
 export const AUTH_STATE_TTL_MS = 30 * 60 * 1000;
 
-/** The longest consent Monize asks a bank for, whatever the bank would allow. */
+/** The longest consent Pryvanta asks a bank for, whatever the bank would allow. */
 export const MAX_CONSENT_VALIDITY_DAYS = 180;
 
 /** A consent length as the provider states it: seconds. */
@@ -115,7 +115,7 @@ export const SYNC_LEASE_TTL_MS = 30 * 60 * 1000;
 export const SYNC_OVERLAP_DAYS = 7;
 
 /**
- * The cut-off default for a bank account linked to an empty Monize account.
+ * The cut-off default for a bank account linked to an empty Pryvanta account.
  * One day inside the 90 days many banks serve after the first hour of a
  * consent (Enable Banking FAQ), so the first sync does not ask for a day the
  * bank refuses with WRONG_TRANSACTIONS_PERIOD.

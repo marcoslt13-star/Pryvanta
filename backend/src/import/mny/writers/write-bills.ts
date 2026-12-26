@@ -10,7 +10,7 @@ import { MappedBill } from "../model/mny-import-model";
 import { tagIdsFor } from "./write-tags";
 
 /**
- * Writer for the bills the wizard selected, as Monize scheduled transactions.
+ * Writer for the bills the wizard selected, as Pryvanta scheduled transactions.
  *
  * Two rules carry the history here (design section 3, issue 2):
  *
@@ -32,7 +32,7 @@ export interface WriteBillsInput extends MnyCategoryInput {
   readonly securityIdByHandle: ReadonlyMap<number, string>;
   /** Account key -> its investment-pair partner, for funding accounts. */
   readonly linkedKeyByKey: ReadonlyMap<string, string>;
-  /** Classification item (`CAT.hcat`) -> Monize tag id, from `writeTags`. */
+  /** Classification item (`CAT.hcat`) -> Pryvanta tag id, from `writeTags`. */
   readonly tagIdByHandle: ReadonlyMap<number, string>;
   /** Currency code -> the places a bill's amounts are written at; absent: four (Money). */
   readonly moneyPlaces?: ReadonlyMap<string, number>;

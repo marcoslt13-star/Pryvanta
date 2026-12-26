@@ -164,7 +164,7 @@ describe("kmy import: section 18 rows in the database (integration)", () => {
     expect(Number(sell.price)).toBe(30);
     expect(Number(sell.cash_amount)).toBe(145);
 
-    // Monize stores no realised-gain column: what the sell leaves is the
+    // Pryvanta stores no realised-gain column: what the sell leaves is the
     // holding. 505 over 20 post-split shares, 5 sold: 15 at 25.25 = 378.75.
     const held = await query<{ quantity: string; average_cost: string }>(
       `SELECT h.quantity, h.average_cost FROM holdings h

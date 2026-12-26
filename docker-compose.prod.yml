@@ -2,7 +2,7 @@ services:
   # PostgreSQL Database
   postgres:
     image: postgres:16-alpine
-    container_name: monize-postgres
+    container_name: pryvanta-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -11,7 +11,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - monize-network
+      - pryvanta-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
@@ -21,7 +21,7 @@ services:
   # Backend API (NestJS)
   backend:
     image: ghcr.io/marcoslt13-star/pryvanta-backend:latest
-    container_name: monize-backend
+    container_name: pryvanta-backend
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -45,7 +45,7 @@ services:
       # docs/specs/row-level-security.md and the runbook before enabling.
       # Empty-safe so an existing .env without these keys upgrades unchanged.
       RLS_MODE: ${RLS_MODE:-off}
-      DATABASE_APP_USER: ${DATABASE_APP_USER:-monize_app}
+      DATABASE_APP_USER: ${DATABASE_APP_USER:-pryvanta_app}
       DATABASE_APP_PASSWORD: ${DATABASE_APP_PASSWORD:-}
       # Required: the backend refuses to start without a JWT_SECRET of at least
       # 32 characters, and warns (log, admin alert, banner) when it is a known
@@ -75,7 +75,7 @@ services:
       ATTACHMENT_CONTAINER_DIR: ${ATTACHMENT_CONTAINER_DIR:-/data/attachments}
       # The same host folder the volume below mounts, so Settings > Documents can
       # show an administrator where each file is on the host. Display only.
-      ATTACHMENT_HOST_DIR: ${ATTACHMENT_HOST_DIR:-./monize/attachments}
+      ATTACHMENT_HOST_DIR: ${ATTACHMENT_HOST_DIR:-./pryvanta/attachments}
       # Demo mode (optional)
       DEMO_MODE: ${DEMO_MODE:-false}
       # OIDC (optional)
@@ -107,12 +107,12 @@ services:
       DISABLE_HTTPS_HEADERS: ${DISABLE_HTTPS_HEADERS:-false}
     volumes:
       # Automatic backups are written to BACKUP_CONTAINER_DIR in the container.
-      - ${BACKUP_HOST_DIR:-./monize/backups}:${BACKUP_CONTAINER_DIR:-/data/backups}
+      - ${BACKUP_HOST_DIR:-./pryvanta/backups}:${BACKUP_CONTAINER_DIR:-/data/backups}
       # Attachments are written to ATTACHMENT_CONTAINER_DIR in the container
       # when ATTACHMENT_STORAGE_PROVIDER=local.
-      - ${ATTACHMENT_HOST_DIR:-./monize/attachments}:${ATTACHMENT_CONTAINER_DIR:-/data/attachments}
+      - ${ATTACHMENT_HOST_DIR:-./pryvanta/attachments}:${ATTACHMENT_CONTAINER_DIR:-/data/attachments}
     networks:
-      - monize-network
+      - pryvanta-network
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:' + (process.env.PORT || 3000) + '/api/v1/health/live').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
       interval: 30s
@@ -123,7 +123,7 @@ services:
   # Frontend (Next.js)
   frontend:
     image: ghcr.io/marcoslt13-star/pryvanta-frontend:latest
-    container_name: monize-frontend
+    container_name: pryvanta-frontend
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -144,7 +144,7 @@ services:
     ports:
       - "${FRONTEND_PORT:-3000}:${FRONTEND_PORT:-3000}"
     networks:
-      - monize-network
+      - pryvanta-network
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:' + (process.env.PORT || 3000) + '/api/v1/health/live').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
       interval: 30s
@@ -152,7 +152,7 @@ services:
       retries: 3
 
 networks:
-  monize-network:
+  pryvanta-network:
     driver: bridge
 
 volumes:

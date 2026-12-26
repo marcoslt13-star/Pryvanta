@@ -6,7 +6,7 @@
  * into one archive, `<resources>/backend/node_modules.asar`, whose root holds
  * a `node_modules` directory. One file instead of about 18,000 is what makes
  * the installer, and the first start after it, fast on Windows, where every
- * file written is also scanned. The backend runs on Monize.exe with
+ * file written is also scanned. The backend runs on Pryvanta.exe with
  * ELECTRON_RUN_AS_NODE, and Electron's `fs` reads inside an .asar archive as
  * if it were a directory; its one native module is left beside the archive in
  * `node_modules.asar.unpacked/`, which Electron loads from transparently.

@@ -127,7 +127,7 @@ export function servedNames(options: {
   };
 }
 
-/** `monize.local:3382`, `192.168.1.23:3382`, `[fd12::23]:3382`. */
+/** `pryvanta.local:3382`, `192.168.1.23:3382`, `[fd12::23]:3382`. */
 export function hostValue(name: string, port: number): string {
   return `${isIPv6(name) ? `[${name}]` : name}:${port}`.toLowerCase();
 }

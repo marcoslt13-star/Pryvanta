@@ -282,7 +282,7 @@ export async function connect(config: PgConnectConfig): Promise<PgSession> {
     database: config.database,
     ssl: false,
     connectionTimeoutMillis: config.connectTimeoutMs,
-    application_name: "monize-desktop-supervisor",
+    application_name: "pryvanta-desktop-supervisor",
   });
   // An idle connection the server drops emits "error"; unhandled, that event
   // would take the Electron main process down.

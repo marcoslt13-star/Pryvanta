@@ -42,7 +42,7 @@ const STATUS_VARIANTS: Record<BankSyncConnectionStatus, BadgeVariant> = {
 interface BankSyncConnectionCardProps {
   connection: BankSyncConnection;
   accounts: Account[];
-  /** Monize accounts linked to a bank account of ANY connection. */
+  /** Pryvanta accounts linked to a bank account of ANY connection. */
   linkedAccountIds: ReadonlySet<string>;
   disabled?: boolean;
   /** Reload connections and accounts after a write. */
@@ -258,7 +258,7 @@ export function BankSyncConnectionCard({
     }
   };
 
-  // Link each bank account to the Monize account with the same account number.
+  // Link each bank account to the Pryvanta account with the same account number.
   // The toast says how many were linked and how many matched more than one
   // account, which the person has to choose between.
   const handleMatch = async () => {

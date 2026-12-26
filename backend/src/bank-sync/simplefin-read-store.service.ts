@@ -6,7 +6,7 @@ import { EncryptionService } from "../common/encryption/encryption.service";
 
 /**
  * How long a SimpleFIN download may answer a preview or its confirmation
- * (issue #3134). Within it the data Monize already paid a request for is
+ * (issue #3134). Within it the data Pryvanta already paid a request for is
  * reused; past it the next read downloads again.
  */
 export const SIMPLEFIN_READ_REUSE_HOURS = 24;
@@ -56,7 +56,7 @@ interface StoredRow {
 
 /**
  * Keeps SimpleFIN downloads, encrypted, so a preview and its confirmation do
- * not spend another request on data Monize already downloaded (issue #3134,
+ * not spend another request on data Pryvanta already downloaded (issue #3134,
  * `docs/specs/simplefin-bank-sync.md` "Stored downloads").
  *
  * A read is stored by every SimpleFIN read that went to the network (manual

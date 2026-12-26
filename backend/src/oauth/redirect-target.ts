@@ -37,7 +37,7 @@ function parse(value: string | null | undefined): URL | null {
 
 /**
  * Who the consent page says is asking, read from the redirect_uri alone: the
- * one fact about a self-registered client Monize can vouch for (the code goes
+ * one fact about a self-registered client Pryvanta can vouch for (the code goes
  * there), unlike the name, which the registrant chose.
  *
  * - `web`: a website, named by its host (ASCII form, with a non-default port);

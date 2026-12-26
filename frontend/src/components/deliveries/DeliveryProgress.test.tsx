@@ -85,7 +85,7 @@ describe('DeliveryProgress', () => {
     expect(screen.getByText(/Email/)).toBeInTheDocument();
   });
 
-  it('renders nothing when Monize detected no delivery for the transaction', async () => {
+  it('renders nothing when Pryvanta detected no delivery for the transaction', async () => {
     api.forTransaction.mockResolvedValue([]);
     const { container } = render(<DeliveryProgress transactionId="t1" />);
     await waitFor(() => expect(api.forTransaction).toHaveBeenCalledWith('t1'));

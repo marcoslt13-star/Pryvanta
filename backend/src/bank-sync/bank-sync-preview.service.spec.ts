@@ -323,7 +323,7 @@ describe("BankSyncPreviewService", () => {
           }),
         ]),
       );
-      expect(view.monizeBalance).toBe("0.1000");
+      expect(view.pryvantaBalance).toBe("0.1000");
       // 0.1 + 0.2 + 0.0001 with no float residue.
       expect(view.balanceAfter).toBe("0.3001");
     });

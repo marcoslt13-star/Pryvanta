@@ -25,7 +25,7 @@ import {
 const NOW = new Date("2026-11-17T12:00:00Z");
 const DAY = 24 * 60 * 60 * 1000;
 const NAMES: SubjectNames = {
-  dns: ["monize.local", "desktop-8f3k2qx.local"],
+  dns: ["pryvanta.local", "desktop-8f3k2qx.local"],
   ip: ["192.168.1.23", "fd12:3456::23"],
 };
 
@@ -114,8 +114,8 @@ describe("issueRoot", () => {
   });
 
   it("names the computer, so a phone can tell two roots apart", () => {
-    expect(cert.subject).toContain("CN=Monize on DESKTOP-8F3K2QX");
-    expect(cert.subject).toContain("O=Monize");
+    expect(cert.subject).toContain("CN=Pryvanta on DESKTOP-8F3K2QX");
+    expect(cert.subject).toContain("O=Pryvanta");
   });
 
   it("is valid for ten years from an hour ago", () => {
@@ -129,8 +129,8 @@ describe("issueRoot", () => {
   });
 
   it("keeps the subject free of characters a name printer escapes", () => {
-    expect(rootSubject('KEN,"PC"=1').commonName).toBe("Monize on KENPC1");
-    expect(rootSubject("").commonName).toBe("Monize");
+    expect(rootSubject('KEN,"PC"=1').commonName).toBe("Pryvanta on KENPC1");
+    expect(rootSubject("").commonName).toBe("Pryvanta");
   });
 
   it("exposes a fingerprint and DER bytes for the download", () => {
@@ -159,7 +159,7 @@ describe("issueServer", () => {
   });
 
   it("names every address it serves on", () => {
-    expect(cert.checkHost("monize.local")).toBe("monize.local");
+    expect(cert.checkHost("pryvanta.local")).toBe("pryvanta.local");
     expect(cert.checkHost("desktop-8f3k2qx.local")).toBe(
       "desktop-8f3k2qx.local",
     );
@@ -192,18 +192,18 @@ describe("the chain under OpenSSL's own verification", () => {
   });
   const notExpiry = /expired|not yet valid/i;
 
-  it("is trusted for monize.local by a device holding the root", async () => {
+  it("is trusted for pryvanta.local by a device holding the root", async () => {
     const result = await handshake(
       liveServer,
       liveRoot.certPem,
-      "monize.local",
+      "pryvanta.local",
     );
     expect(result).toEqual({ authorized: true, error: null });
   });
 
   it("is not trusted by a device without the root", async () => {
     const other = issueRoot({ computerName: "OTHER", now: liveNow });
-    const result = await handshake(liveServer, other.certPem, "monize.local");
+    const result = await handshake(liveServer, other.certPem, "pryvanta.local");
     expect(result.authorized).toBe(false);
     expect(result.error).not.toMatch(notExpiry);
   });
@@ -216,8 +216,8 @@ describe("the chain under OpenSSL's own verification", () => {
     ],
     [
       "a public IP address",
-      { dns: ["monize.local"], ip: ["8.8.8.8"] },
-      "monize.local",
+      { dns: ["pryvanta.local"], ip: ["8.8.8.8"] },
+      "pryvanta.local",
     ],
   ])(
     "cannot vouch for %s, even with the root's key",
@@ -253,7 +253,7 @@ describe("serverReissueReason", () => {
       serverReissueReason({
         ...base,
         names: {
-          dns: ["DESKTOP-8F3K2QX.local", "monize.local"],
+          dns: ["DESKTOP-8F3K2QX.local", "pryvanta.local"],
           ip: ["fd12:3456:0:0:0:0:0:23", "192.168.1.23"],
         },
         now: NOW,

@@ -78,7 +78,7 @@ INV-LOAN-002's entry names the missing source scan while its row said `--`.
 | INV-IMPORT-003 category collision | supporting | -- | required | **required** | -- | -- | -- | -- |
 | INV-IMPORT-004 possible duplicate needs a decision | required | -- | **required** | supporting | -- | -- | -- | -- |
 | INV-IMPORT-005 KMyMoney transaction written once per sync file | supporting | -- | required | required (not yet met) | -- | **required (not yet met)** | -- | optional |
-| INV-IMPORT-006 sync never overwrites a Monize change | required | -- | required | **required (not yet met)** | -- | -- | -- | optional |
+| INV-IMPORT-006 sync never overwrites a Pryvanta change | required | -- | required | **required (not yet met)** | -- | -- | -- | optional |
 | INV-IMPORT-007 an import never invents a tax meaning | required | -- | **required** | -- | -- | -- | -- | -- |
 | INV-BANKSYNC-001 imported at most once | supporting | -- | **required** | required | supporting | -- | -- | -- |
 | INV-BANKSYNC-002 key never leaves the server | **required** | supporting | -- | -- | -- | -- | -- | -- |

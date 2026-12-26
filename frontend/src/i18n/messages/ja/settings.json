@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "{amount} ({date} 時点)",
       "balanceNotReported": "銀行から報告されていません",
       "balanceNotSynced": "未同期",
-      "monizeBalance": "Pryvanta の残高",
+      "pryvantaBalance": "Pryvanta の残高",
       "difference": "差額",
       "differenceHelp": "銀行の残高は、表示されている日付に銀行が報告した残高です。銀行がまだ計上していない取引や、その日付より後に計上された取引が含まれる場合があるため、同期の合間に少額の差が出るのは正常です。",
-      "differenceHidden": "銀行の残高は {bankCurrency}、Pryvanta の口座は {monizeCurrency} のため、差額は表示されません。",
+      "differenceHidden": "銀行の残高は {bankCurrency}、Pryvanta の口座は {pryvantaCurrency} のため、差額は表示されません。",
       "deletedNote": "Pryvanta で削除した取引は、その後の同期で再びインポートされることはなく、削除した行は削除されたままになります。",
       "createNew": "新しい口座を作成",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "銀行はこの口座をカードとして報告していますが、{account} の種類は {creditCard} ではなく {type} です。カードの取引が種類の異なる口座にインポートされます。",
-      "monizeCard": "{account} の種類は {creditCard} ですが、銀行はこの口座を次のように報告しています: {bankType}。正しい銀行口座か確認してください。",
+      "pryvantaCard": "{account} の種類は {creditCard} ですが、銀行はこの口座を次のように報告しています: {bankType}。正しい銀行口座か確認してください。",
       "confirm": "理解しました。それでも口座をリンクする"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "インポート中...",
       "importFailed": "取引をインポートできませんでした",
       "planChanged": "このプレビューの後に銀行のデータが変わったため、何もインポートされませんでした。プレビューを読み込み直しました。内容を確認して、もう一度インポートしてください。",
-      "monizeBalance": "現在の Pryvanta の残高",
+      "pryvantaBalance": "現在の Pryvanta の残高",
       "balanceAfter": "インポート後の Pryvanta の残高",
       "bankBalance": "銀行の残高",
       "bankBalanceAsOf": "{date} 時点で {amount}",
       "bankBalanceNotReported": "銀行から報告されていません",
       "difference": "インポート後の差額",
       "differenceHelp": "銀行の残高からインポート後の Pryvanta の残高を引いた額です。ゼロなら両者は一致しています。銀行の残高には銀行がまだ計上していない取引が含まれることがあるため、少額の差は正常です。",
-      "differenceHidden": "銀行の残高は {bankCurrency}、Pryvanta の口座は {monizeCurrency} のため、差額は表示されません。",
+      "differenceHidden": "銀行の残高は {bankCurrency}、Pryvanta の口座は {pryvantaCurrency} のため、差額は表示されません。",
       "filterLabel": "取引を表示",
       "filter": {
         "all": "すべて",

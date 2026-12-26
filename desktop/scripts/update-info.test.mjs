@@ -107,7 +107,7 @@ test("peHasSignature finds a certificate table inside the file and nothing else"
 });
 
 test("fileHasSignature reads only the headers but checks against the file's size", () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "monize-sign-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pryvanta-sign-test-"));
   const file = path.join(dir, "big.exe");
   const image = Buffer.alloc(0x3000);
   fakePe({ offset: 0x2000, size: 0x1000 }).copy(image);
@@ -118,7 +118,7 @@ test("fileHasSignature reads only the headers but checks against the file's size
 });
 
 test("electron-builder's blockmap function still resolves and hashes the whole file", async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "monize-blockmap-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pryvanta-blockmap-test-"));
   const file = path.join(dir, "installer.exe");
   const bytes = crypto.randomBytes(200_000);
   fs.writeFileSync(file, bytes);

@@ -28,7 +28,7 @@ const CODE = "auth-code-SECRET";
 const REFRESH = "refresh-token-SECRET";
 const ACCESS = "access-token-SECRET";
 const REDIRECT =
-  "https://monize.example.com/settings/email-receipts/oauth-callback";
+  "https://pryvanta.example.com/settings/email-receipts/oauth-callback";
 
 const encryption = new EncryptionService(
   new ConfigService({ ENCRYPTION_KEY: "k".repeat(40) }),
@@ -83,7 +83,7 @@ function setup(env: Record<string, string> | null = null) {
   const config = new EmailReceiptOAuthConfig(
     new ConfigService(
       env ?? {
-        PUBLIC_APP_URL: "https://monize.example.com/",
+        PUBLIC_APP_URL: "https://pryvanta.example.com/",
         EMAIL_RECEIPTS_GOOGLE_CLIENT_ID: "google-client",
         EMAIL_RECEIPTS_GOOGLE_CLIENT_SECRET: "google-secret",
         EMAIL_RECEIPTS_MICROSOFT_CLIENT_ID: "ms-client",

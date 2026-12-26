@@ -25,7 +25,7 @@ Before installing Pryvanta, ensure you have:
 
 ```bash
 git clone https://github.com/marcoslt13-star/Pryvanta.git
-cd monize
+cd pryvanta
 ```
 
 2. Create your `.env` file by copying the bundled example:
@@ -67,8 +67,8 @@ JWT_SECRET=your-secret-key-minimum-32-characters-long
 ENCRYPTION_KEY=your-encryption-key-minimum-32-characters
 
 # Database (the example file's values)
-POSTGRES_DB=monize
-POSTGRES_USER=monize_user
+POSTGRES_DB=pryvanta
+POSTGRES_USER=pryvanta_user
 POSTGRES_PASSWORD=your-database-password
 ```
 

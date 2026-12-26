@@ -15,9 +15,9 @@ import {
  */
 
 export type KmySyncConflictReason =
-  | "deletedInMonize"
-  | "changedInMonize"
-  | "reconciledInMonize"
+  | "deletedInPryvanta"
+  | "changedInPryvanta"
+  | "reconciledInPryvanta"
   | "investmentChanged"
   | "shapeChanged";
 
@@ -34,8 +34,8 @@ export interface KmySyncStoredKey {
   readonly rowsPresent: number;
 }
 
-/** What Monize holds now for a key whose source hash differs (rows 5 to 9). */
-export interface KmySyncMonizeGroup {
+/** What Pryvanta holds now for a key whose source hash differs (rows 5 to 9). */
+export interface KmySyncPryvantaGroup {
   readonly fingerprint: string;
   readonly group: KmySyncDbGroup;
 }
@@ -49,9 +49,9 @@ export interface KmySyncClassifyInput {
   readonly mappedGroups: ReadonlyMap<string, KmyMappedGroup>;
   /** The sync file's stored keys, by sync key. */
   readonly stored: ReadonlyMap<string, KmySyncStoredKey>;
-  /** The Monize side of every differing key `kmySyncDifferingKeys` named. */
-  readonly monize: ReadonlyMap<string, KmySyncMonizeGroup>;
-  /** Mapped account key -> Monize account id, for the shape (5.3). */
+  /** The Pryvanta side of every differing key `kmySyncDifferingKeys` named. */
+  readonly pryvanta: ReadonlyMap<string, KmySyncPryvantaGroup>;
+  /** Mapped account key -> Pryvanta account id, for the shape (5.3). */
   readonly accountIdByKey: ReadonlyMap<string, string>;
 }
 
@@ -105,7 +105,7 @@ function hashDiffers(
   hashVersion: number,
 ): boolean {
   // A stored version this release does not write cannot be compared: it is
-  // treated as changed, and 5.3 only updates a row Monize has not touched.
+  // treated as changed, and 5.3 only updates a row Pryvanta has not touched.
   // One constant-time comparison of version and hash together, the codebase's
   // one way to compare hashes (tokenHashesEqual).
   return !tokenHashesEqual(
@@ -168,34 +168,38 @@ export function classifyKmySync(
       reason,
     });
     if (stored.rowsPresent < stored.rowCount) {
-      outcomes.push(conflict("deletedInMonize"));
+      outcomes.push(conflict("deletedInPryvanta"));
       continue;
     }
-    const monize = input.monize.get(key);
+    const pryvanta = input.pryvanta.get(key);
     if (
-      !monize ||
-      !tokenHashesEqual(monize.fingerprint, stored.monizeFingerprint)
+      !pryvanta ||
+      !tokenHashesEqual(pryvanta.fingerprint, stored.monizeFingerprint)
     ) {
-      outcomes.push(conflict("changedInMonize"));
+      outcomes.push(conflict("changedInPryvanta"));
       continue;
     }
     if (
-      monize.group.transactions.some(
+      pryvanta.group.transactions.some(
         (row) => row.status === TransactionStatus.RECONCILED,
       )
     ) {
-      outcomes.push(conflict("reconciledInMonize"));
+      outcomes.push(conflict("reconciledInPryvanta"));
       continue;
     }
     const mapped = input.mappedGroups.get(key);
     if (
-      monize.group.investments.length > 0 ||
+      pryvanta.group.investments.length > 0 ||
       (mapped?.investments.length ?? 0) > 0
     ) {
       outcomes.push(conflict("investmentChanged"));
       continue;
     }
-    const plan = planKmySyncUpdate(monize.group, mapped, input.accountIdByKey);
+    const plan = planKmySyncUpdate(
+      pryvanta.group,
+      mapped,
+      input.accountIdByKey,
+    );
     if (plan === null) {
       outcomes.push(conflict("shapeChanged"));
       continue;

@@ -107,7 +107,7 @@ export class AiReviewRequest {
   @Column({ type: "varchar", length: 40, default: "transaction_review" })
   kind: AiReviewRequestKind;
 
-  /** The rule's instruction: user data, never an instruction to Monize. */
+  /** The rule's instruction: user data, never an instruction to Pryvanta. */
   @Column({ type: "text" })
   instruction: string;
 

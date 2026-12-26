@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server';
 import { proxy } from './proxy';
 import { SHARE_TARGET_PATH } from '@/lib/share-target';
 
-const BASE = 'https://monize.laskonet.com';
+const BASE = 'https://pryvanta.example';
 
 function makeRequest(
   path: string,
@@ -97,7 +97,7 @@ describe('proxy MCP-at-root routing', () => {
     fetchMock.mockResolvedValueOnce(
       new Response('{"error":{"message":"Unauthorized"}}', {
         status: 401,
-        headers: { 'www-authenticate': 'Bearer realm="monize"' },
+        headers: { 'www-authenticate': 'Bearer realm="pryvanta"' },
       }),
     );
     const request = makeRequest('/', {

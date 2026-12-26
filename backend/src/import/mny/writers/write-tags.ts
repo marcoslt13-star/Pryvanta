@@ -23,7 +23,7 @@ export type TagFinder = Pick<
 >;
 
 export interface WrittenTags {
-  /** Classification item handle (`CAT.hcat`) -> Monize tag id. */
+  /** Classification item handle (`CAT.hcat`) -> Pryvanta tag id. */
   readonly idByHandle: ReadonlyMap<number, string>;
   /** Tags that did not exist before this import. */
   readonly created: number;

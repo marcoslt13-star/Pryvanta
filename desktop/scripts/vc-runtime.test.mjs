@@ -46,7 +46,7 @@ function fakePe({ machine = MACHINE_X64, imports = [] } = {}) {
 }
 
 function tmp() {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "monize-vc-test-"));
+  return fs.mkdtempSync(path.join(os.tmpdir(), "pryvanta-vc-test-"));
 }
 function write(root, rel, content) {
   const file = path.join(root, rel);

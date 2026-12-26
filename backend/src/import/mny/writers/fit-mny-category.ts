@@ -11,7 +11,7 @@ import {
 
 /** The category maps a Money writer reads a row's category from. */
 export interface MnyCategoryInput {
-  /** Money `hcat` -> Monize category id. */
+  /** Money `hcat` -> Pryvanta category id. */
   readonly categoryIdByHandle: ReadonlyMap<number, string>;
   /**
    * The ids among `categoryIdByHandle` that are Transfer categories. Money

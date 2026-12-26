@@ -141,8 +141,8 @@ async function main() {
 
   const baseEnv = {
     ...process.env,
-    MONIZE_DATA_DIR: options.dataDir,
-    MONIZE_INSECURE_SECRETS: "1",
+    PRYVANTA_DATA_DIR: options.dataDir,
+    PRYVANTA_INSECURE_SECRETS: "1",
   };
   const paths = resolveAppPaths({
     env: baseEnv,

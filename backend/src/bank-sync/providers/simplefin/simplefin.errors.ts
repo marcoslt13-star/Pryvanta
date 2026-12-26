@@ -17,7 +17,7 @@ import { SimplefinTransportError } from "./simplefin.transport";
  * (`shownToUser`).
  */
 
-/** How much of SimpleFIN's own text a message quotes; the rest of it is Monize's. */
+/** How much of SimpleFIN's own text a message quotes; the rest of it is Pryvanta's. */
 const QUOTED_DETAIL_MAX_LENGTH = 160;
 
 type Redact = (value: string | null) => string | null;
@@ -125,7 +125,7 @@ function fitted(
 }
 
 /**
- * Monize's own rolling budget refused the read before anything was sent: name
+ * Pryvanta's own rolling budget refused the read before anything was sent: name
  * the limit, why it exists, and when enough requests free up.
  */
 export function simplefinBudgetRefusal(

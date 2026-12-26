@@ -21,9 +21,9 @@ export type KmySyncEntityKind =
   "account" | "category" | "payee" | "tag" | "security" | "schedule";
 
 /**
- * One Monize entity a KMyMoney id produced (sync spec 4.3, 6.4). Exactly one
+ * One Pryvanta entity a KMyMoney id produced (sync spec 4.3, 6.4). Exactly one
  * target column is set, the one `kind` names (`ck_kmy_sync_entities_one_target`).
- * Every target cascades, so an entity deleted in Monize reads as unmapped.
+ * Every target cascades, so an entity deleted in Pryvanta reads as unmapped.
  */
 @Entity("kmy_sync_entities")
 @Unique("uq_kmy_sync_entities_key", ["syncFileId", "kind", "kmyId"])

@@ -126,7 +126,7 @@ export function summarise(tables: MnyTables): string[] {
 /**
  * How `TRN.amt` is signed in this file, and every column `TRN` actually has.
  *
- * Monize has no income/expense column -- the sign of `amount` *is* the
+ * Pryvanta has no income/expense column -- the sign of `amount` *is* the
  * direction -- so if Money does not sign `amt`, every row imports as income.
  * No committed fixture contains a single banking transaction, so this cannot be
  * answered from the corpus; it has to be read off a real file. The transfer
@@ -176,7 +176,7 @@ function chunkColumns(names: readonly string[], perLine = 8): string[] {
 }
 
 /**
- * What the mappers make of the file: which Monize accounts it produces, how many
+ * What the mappers make of the file: which Pryvanta accounts it produces, how many
  * transactions land in each, and each account's final balance computed from the
  * file. These are the numbers the verification report reconciles against, so
  * running this against a real file is how a per-account discrepancy gets traced

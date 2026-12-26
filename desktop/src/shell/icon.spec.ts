@@ -5,14 +5,14 @@ import { iconPathFor, trayResizeFor, WINDOWS_ICON } from "./icon";
 
 describe("iconPathFor", () => {
   it("is the staged multi-size icon on Windows", () => {
-    expect(iconPathFor("C:\\Monize\\resources", "win32")).toBe(
-      "C:\\Monize\\resources\\shell\\icon.ico",
+    expect(iconPathFor("C:\\Pryvanta\\resources", "win32")).toBe(
+      "C:\\Pryvanta\\resources\\shell\\icon.ico",
     );
   });
 
   it("is the web manifest's PNG elsewhere", () => {
-    expect(iconPathFor("/opt/monize/resources", "linux")).toBe(
-      "/opt/monize/resources/frontend/public/icons/icon-192x192.png",
+    expect(iconPathFor("/opt/pryvanta/resources", "linux")).toBe(
+      "/opt/pryvanta/resources/frontend/public/icons/icon-192x192.png",
     );
   });
 

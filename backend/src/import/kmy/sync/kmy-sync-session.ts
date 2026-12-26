@@ -29,7 +29,7 @@ import { kmySyncStoredId } from "./kmy-sync-keys";
 import type { KmySyncEntityKind } from "./entities/kmy-sync-entity.entity";
 import {
   KmySyncClassification,
-  KmySyncMonizeGroup,
+  KmySyncPryvantaGroup,
   KmySyncOutcome,
   KmySyncStoredKey,
   classifyKmySync,
@@ -83,11 +83,11 @@ export interface KmySyncSession {
   readonly view: MnyParsedFile;
   /** Mapped entities' ids (6.4), merged into each writer's result. */
   readonly mapped: KmySyncMappedIds;
-  /** Payee handle -> name, a mapped payee's as Monize has it. */
+  /** Payee handle -> name, a mapped payee's as Pryvanta has it. */
   readonly payeeNameByHandle: ReadonlyMap<number, string>;
   readonly mappedGroups: ReadonlyMap<string, KmyMappedGroup>;
   readonly classification: KmySyncClassification;
-  /** The groups KMyMoney changed and Monize did not, paired (6.2). */
+  /** The groups KMyMoney changed and Pryvanta did not, paired (6.2). */
   readonly plans: readonly KmySyncUpdatePlan[];
   /** Commit-time warnings (5.6). */
   readonly warnings: readonly MnyWarning[];
@@ -193,13 +193,13 @@ function unpairStraddling(
   };
 }
 
-/** The Monize side of the groups whose source hash differs (5.1). */
+/** The Pryvanta side of the groups whose source hash differs (5.1). */
 async function lockAndReadDiffering(
   manager: EntityManager,
   userId: string,
   differing: readonly KmySyncStoredKey[],
   mappedAccountIds: readonly string[],
-): Promise<Map<string, KmySyncMonizeGroup>> {
+): Promise<Map<string, KmySyncPryvantaGroup>> {
   const keyRows = await readKmySyncKeyRows(
     manager,
     differing.map((key) => key.id),
@@ -216,16 +216,16 @@ async function lockAndReadDiffering(
     transactionIds: [...keyRows.values()].flatMap((ids) => ids.transactionIds),
     investmentIds: [...keyRows.values()].flatMap((ids) => ids.investmentIds),
   });
-  const monize = new Map<string, KmySyncMonizeGroup>();
+  const pryvanta = new Map<string, KmySyncPryvantaGroup>();
   for (const key of differing) {
     const ids = keyRows.get(key.id) as KmySyncRowIds;
     const group = kmySyncGroupOf(rows, ids);
-    monize.set(key.kmyTransactionId, {
+    pryvanta.set(key.kmyTransactionId, {
       fingerprint: kmySyncFingerprintOf(group),
       group,
     });
   }
-  return monize;
+  return pryvanta;
 }
 
 export interface PrepareKmySyncOptions {
@@ -281,7 +281,7 @@ export async function prepareKmySync(
       : await readKmySyncKeys(manager, resolution.syncFileId);
   const fileHashes = source?.sourceHashes ?? new Map<string, string>();
   const differing = kmySyncDifferingKeys(fileHashes, hashVersion, stored);
-  const monize = options.lock
+  const pryvanta = options.lock
     ? await lockAndReadDiffering(
         manager,
         userId,
@@ -295,7 +295,7 @@ export async function prepareKmySync(
     hashVersion,
     mappedGroups,
     stored,
-    monize,
+    pryvanta,
     accountIdByKey: mapped.accountIdByKey,
   });
   const newKeys = new Set(
@@ -415,9 +415,9 @@ export async function prepareKmySync(
  * for a mapped one the sync writes new rows into, before the first write:
  * rows in the file account's currency must not land in an account of another
  * currency (a currency code is derived from the account). The parser already
- * maps a mapped account in its Monize currency, so this fires only if the
+ * maps a mapped account in its Pryvanta currency, so this fires only if the
  * account changed between the parse and the job. A closed account is not
- * refused: it keeps its Monize settings (6.4), and KMyMoney still writes to it.
+ * refused: it keeps its Pryvanta settings (6.4), and KMyMoney still writes to it.
  */
 async function assertMappedAccountsWritable(
   manager: EntityManager,
@@ -493,11 +493,11 @@ export function newRowAccountIds(
   ];
 }
 
-/** The preview's read: the same Monize side, without the locks (5.1). */
+/** The preview's read: the same Pryvanta side, without the locks (5.1). */
 async function readDiffering(
   manager: EntityManager,
   differing: readonly KmySyncStoredKey[],
-): Promise<Map<string, KmySyncMonizeGroup>> {
+): Promise<Map<string, KmySyncPryvantaGroup>> {
   const keyRows = await readKmySyncKeyRows(
     manager,
     differing.map((key) => key.id),
@@ -506,19 +506,19 @@ async function readDiffering(
     transactionIds: [...keyRows.values()].flatMap((ids) => ids.transactionIds),
     investmentIds: [...keyRows.values()].flatMap((ids) => ids.investmentIds),
   });
-  const monize = new Map<string, KmySyncMonizeGroup>();
+  const pryvanta = new Map<string, KmySyncPryvantaGroup>();
   for (const key of differing) {
     const group = kmySyncGroupOf(rows, keyRows.get(key.id) as KmySyncRowIds);
-    monize.set(key.kmyTransactionId, {
+    pryvanta.set(key.kmyTransactionId, {
       fingerprint: kmySyncFingerprintOf(group),
       group,
     });
   }
-  return monize;
+  return pryvanta;
 }
 
 /**
- * Payee handle -> the name written beside its id: a mapped payee's as Monize
+ * Payee handle -> the name written beside its id: a mapped payee's as Pryvanta
  * has it now, so a rename in KMyMoney does not put a second name on its rows.
  */
 async function mappedPayeeNames(
@@ -648,7 +648,7 @@ export interface KmySyncFinished {
   readonly affectedAccountIds: ReadonlySet<string>;
 }
 
-/** The Monize rows each new group wrote, a trade's own cash row included. */
+/** The Pryvanta rows each new group wrote, a trade's own cash row included. */
 async function newGroupRows(
   manager: EntityManager,
   session: KmySyncSession,

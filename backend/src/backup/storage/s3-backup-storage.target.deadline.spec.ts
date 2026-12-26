@@ -29,7 +29,7 @@ describe("S3BackupStorageTarget deadline against a stalled endpoint", () => {
   const DEADLINE_MS = 400;
   const TRICKLE_MS = 25;
   const USER_ID = "22222222-2222-4222-8222-222222222222";
-  const ARTIFACT = "monize-backup-daily-2026-09-14.mzbe";
+  const ARTIFACT = "pryvanta-backup-daily-2026-09-14.mzbe";
 
   let server: http.Server;
   const sockets = new Set<Socket>();
@@ -140,7 +140,7 @@ describe("S3BackupStorageTarget deadline against a stalled endpoint", () => {
         target.promote(
           location,
           ARTIFACT,
-          "monize-backup-weekly-2026-09-14.mzbe",
+          "pryvanta-backup-weekly-2026-09-14.mzbe",
         ),
       "CopyObject",
     );

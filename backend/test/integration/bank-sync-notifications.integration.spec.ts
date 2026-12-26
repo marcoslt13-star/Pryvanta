@@ -504,7 +504,7 @@ describe("Bank sync notifications (integration)", () => {
 
     let connectionId: string;
     let bankAccountId: string;
-    let monizeAccountId: string;
+    let pryvantaAccountId: string;
 
     /** The day passes: the next daily sync is unclaimed, and owed again. */
     const claimAgain = async () => {
@@ -520,7 +520,7 @@ describe("Bank sync notifications (integration)", () => {
       jest.spyOn(provider, "fetchTransactions").mockResolvedValue(rows);
 
     beforeEach(async () => {
-      monizeAccountId = (
+      pryvantaAccountId = (
         await createTestAccount(db, aliceId, {
           name: "Checking",
           currencyCode: "PLN",
@@ -543,7 +543,7 @@ describe("Bank sync notifications (integration)", () => {
       bankAccountId = bank.id;
       await withUserContext(aliceId, () =>
         bankSync.linkAccount(aliceId, bankAccountId, {
-          accountId: monizeAccountId,
+          accountId: pryvantaAccountId,
           syncFromDate: daysAgo(30),
         }),
       );
@@ -619,7 +619,7 @@ describe("Bank sync notifications (integration)", () => {
         // preview again, and the cron leaves it alone until it is confirmed.
         await withUserContext(aliceId, () =>
           bankSync.linkAccount(aliceId, bankAccountId, {
-            accountId: monizeAccountId,
+            accountId: pryvantaAccountId,
             syncFromDate: daysAgo(20),
           }),
         );
@@ -657,7 +657,7 @@ describe("Bank sync notifications (integration)", () => {
           severity: "success",
           dedupe_key: `bsc:imp:${connectionId}:${syncDay()}`,
           // Opens the register on the one account the rows went into.
-          target: `/transactions?accountId=${monizeAccountId}`,
+          target: `/transactions?accountId=${pryvantaAccountId}`,
         });
         expect(rows[0].data).toMatchObject({
           connectionId,

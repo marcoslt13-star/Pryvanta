@@ -47,7 +47,7 @@ describe('help links', () => {
 
   it('no page under src/app spells out a documentation URL', () => {
     expect(
-      offenders(/monize\.net\/docs|DOCS_BASE_URL/, (path) => path.startsWith('/src/app/')),
+      offenders(/pryvanta\.net\/docs|DOCS_BASE_URL/, (path) => path.startsWith('/src/app/')),
       'name a destination in lib/docs-links.ts and pass its key (`help`, or docsUrl(key) for an inline link)',
     ).toEqual([]);
   });

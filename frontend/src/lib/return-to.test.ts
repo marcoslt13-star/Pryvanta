@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { safeReturnTo } from './return-to';
 
-const ORIGIN = 'https://monize.example';
+const ORIGIN = 'https://pryvanta.example';
 
 describe('safeReturnTo', () => {
   it('keeps a same-origin path with its query string and fragment', () => {
@@ -23,7 +23,7 @@ describe('safeReturnTo', () => {
     ['backslash after a tab', '/\t\\evil.example'],
     ['protocol-relative', '//evil.example'],
     ['absolute https URL', 'https://evil.example/'],
-    ['absolute URL on this host but another scheme', 'http://monize.example/'],
+    ['absolute URL on this host but another scheme', 'http://pryvanta.example/'],
     ['javascript: URL', 'javascript:alert(1)'],
     ['data: URL', 'data:text/html,hi'],
   ])('refuses a value that leaves the origin (%s)', (_label, value) => {

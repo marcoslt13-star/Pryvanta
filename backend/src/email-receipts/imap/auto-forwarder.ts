@@ -18,8 +18,8 @@ export function normalizeForwarderAddress(value: string): string | null {
 
 /**
  * Whether `address` is the mailbox. A login that is a full address must match
- * the whole address. A login with no `@` (Gmail accepts "monizemorley" for
- * "monizemorley@gmail.com") is only a name, so it is compared with the part of
+ * the whole address. A login with no `@` (Gmail accepts "pryvantamorley" for
+ * "pryvantamorley@gmail.com") is only a name, so it is compared with the part of
  * the address before the `@`.
  */
 function isMailbox(address: string, mailboxLogin: string): boolean {

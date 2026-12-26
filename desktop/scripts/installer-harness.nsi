@@ -8,25 +8,25 @@
 ;
 ; The two programs it produces also run (under Wine, for one): the first
 ; refuses a /D= folder as the real installer does (exit code 2); the second,
-; run with /S, writes "Uninstall Monize.exe", whose --remove-data is the real
+; run with /S, writes "Uninstall Pryvanta.exe", whose --remove-data is the real
 ; one. desktop/README.md, "Checking installer.nsh off Windows", has the steps.
 ; It proves syntax and the logic of the hooks, not electron-builder's own
 ; template around them.
 Unicode true
-Name "MonizeHarness"
+Name "PryvantaHarness"
 OutFile "${OUT}"
-InstallDir "$LOCALAPPDATA\Programs\Monize"
+InstallDir "$LOCALAPPDATA\Programs\Pryvanta"
 RequestExecutionLevel user
 ; As the template's common.nsh does, ahead of customHeader.
 ShowInstDetails nevershow
 
-!define PRODUCT_FILENAME "Monize"
-!define APP_FILENAME "Monize"
-!define APP_EXECUTABLE_FILENAME "Monize.exe"
-!define APP_PACKAGE_NAME "monize-desktop"
+!define PRODUCT_FILENAME "Pryvanta"
+!define APP_FILENAME "Pryvanta"
+!define APP_EXECUTABLE_FILENAME "Pryvanta.exe"
+!define APP_PACKAGE_NAME "pryvanta-desktop"
 ; electron-builder passes it with -D; build/installer.nsh redefines it.
-!define APP_DESCRIPTION "Monize Setup"
-!define APP_INSTALLER_STORE_FILE "monize-desktop-updater\installer.exe"
+!define APP_DESCRIPTION "Pryvanta Setup"
+!define APP_INSTALLER_STORE_FILE "pryvanta-desktop-updater\installer.exe"
 
 Var installMode
 Var isForceCurrentInstall
@@ -79,7 +79,7 @@ UninstPage instfiles
 !else
   Section "Main"
     SetOutPath $INSTDIR
-    WriteUninstaller "$INSTDIR\Uninstall Monize.exe"
+    WriteUninstaller "$INSTDIR\Uninstall Pryvanta.exe"
   SectionEnd
   Function .onInit
     StrCpy $installMode "current"

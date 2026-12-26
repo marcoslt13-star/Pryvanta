@@ -6,10 +6,10 @@ import { pathFor } from "../supervisor/postgres-args";
 /**
  * The data-folder pointer: the one record of where a moved data folder is.
  *
- * It is a file beside the DEFAULT data folder (`%LOCALAPPDATA%\Monize` has
- * `%LOCALAPPDATA%\Monize-location.ini` next to it), never inside a data
+ * It is a file beside the DEFAULT data folder (`%LOCALAPPDATA%\Pryvanta` has
+ * `%LOCALAPPDATA%\Pryvanta-location.ini` next to it), never inside a data
  * folder: a pointer inside the folder it replaces dies with that folder, and
- * the person who deletes their old copy by hand would get an empty Monize.
+ * the person who deletes their old copy by hand would get an empty Pryvanta.
  * Not the registry, so the shell reads it without starting a process and the
  * whole move runs under jest and on Linux.
  *
@@ -17,7 +17,7 @@ import { pathFor } from "../supervisor/postgres-args";
  * file in UTF-16LE with a byte-order mark, which NSIS's `ReadINIStr` (the
  * Windows profile API) reads as Unicode, so a folder named in any script
  * survives. Read strictly: a pointer that cannot be read stops the launch.
- * Falling back to the default folder would start an empty Monize beside the
+ * Falling back to the default folder would start an empty Pryvanta beside the
  * person's real data.
  */
 
@@ -34,7 +34,7 @@ const KEYS = [
 type Key = (typeof KEYS)[number];
 
 /**
- * `pending`: written by the move; the folder has not started Monize yet, so
+ * `pending`: written by the move; the folder has not started Pryvanta yet, so
  * going back to `previousDataDir` loses nothing. `confirmed`: it has.
  */
 export type LocationState = "pending" | "confirmed";
@@ -54,9 +54,9 @@ export class LocationError extends Error {
     why: string,
   ) {
     super(
-      `The file that records where Monize's data folder was moved to cannot ` +
-        `be used (${why}): ${file}. Monize will not guess, because starting ` +
-        "on the wrong folder would show an empty Monize beside your data. " +
+      `The file that records where Pryvanta's data folder was moved to cannot ` +
+        `be used (${why}): ${file}. Pryvanta will not guess, because starting ` +
+        "on the wrong folder would show an empty Pryvanta beside your data. " +
         "Restore the file, or delete it to use the default data folder again.",
     );
     this.name = "LocationError";

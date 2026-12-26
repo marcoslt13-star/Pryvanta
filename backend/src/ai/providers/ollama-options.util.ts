@@ -1,6 +1,6 @@
 import type { AiCompletionRequest } from "./ai-provider.interface";
 
-/** The `options` Ollama's `/api/chat` reads, limited to the ones Monize sets. */
+/** The `options` Ollama's `/api/chat` reads, limited to the ones Pryvanta sets. */
 interface OllamaOptions {
   temperature?: number;
   num_predict?: number;

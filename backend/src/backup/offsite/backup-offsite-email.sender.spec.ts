@@ -39,7 +39,7 @@ const input = (
   return {
     to: "owner@example.com",
     recipientLang: "en",
-    filename: "monize-backup-daily-2026-09-14.mzbe",
+    filename: "pryvanta-backup-daily-2026-09-14.mzbe",
     body,
     sizeBytes: body.length,
     digest: "c".repeat(64),
@@ -59,11 +59,11 @@ describe("BackupOffsiteEmailSender", () => {
     expect(result).toEqual({ outcome: "uploaded" });
     const [to, subject, html, options] = sendMail.mock.calls[0];
     expect(to).toBe("owner@example.com");
-    expect(subject).toContain("monize-backup-daily-2026-09-14.mzbe");
+    expect(subject).toContain("pryvanta-backup-daily-2026-09-14.mzbe");
     expect(html).toContain("attached");
     expect(options?.attachments).toEqual([
       {
-        filename: "monize-backup-daily-2026-09-14.mzbe",
+        filename: "pryvanta-backup-daily-2026-09-14.mzbe",
         content: body,
         contentType: "application/octet-stream",
       },
@@ -102,7 +102,7 @@ describe("BackupOffsiteEmailSender", () => {
 
     await expect(
       sender.send(
-        input({ filename: "monize-backup-daily-2026-09-14.json.gz" }),
+        input({ filename: "pryvanta-backup-daily-2026-09-14.json.gz" }),
       ),
     ).rejects.toThrow("only an encrypted .mzbe artifact");
     expect(sendMail).not.toHaveBeenCalled();
@@ -153,7 +153,7 @@ describe("BackupOffsiteEmailSender", () => {
 
     await sender.send(
       input({
-        filename: "monize-backup-monthly-26-09.mzbe",
+        filename: "pryvanta-backup-monthly-26-09.mzbe",
         tier: "monthly",
         body: Buffer.alloc(64),
       }),

@@ -10,15 +10,15 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: monize-backend
+  name: pryvanta-backend
   namespace: {{ .Values.global.namespace }}
   labels:
-    {{- include "monize.backend.labels" . | nindent 4 }}
+    {{- include "pryvanta.backend.labels" . | nindent 4 }}
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: monize-backend
+    name: pryvanta-backend
   minReplicas: {{ .Values.backend.autoscaling.minReplicas }}
   maxReplicas: {{ .Values.backend.autoscaling.maxReplicas }}
   metrics:

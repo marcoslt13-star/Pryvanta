@@ -300,7 +300,7 @@ describe("SimpleFIN operation-scoped batch reader", () => {
     ).rejects.toMatchObject({ kind: "rate_limited" });
     expect(client.accounts).not.toHaveBeenCalled();
   });
-  it("names Monize's own daily limit and when the next request fits", async () => {
+  it("names Pryvanta's own daily limit and when the next request fits", async () => {
     budget.reserve.mockResolvedValue({
       allowed: false,
       remaining: 0,
@@ -357,7 +357,7 @@ describe("SimpleFIN operation-scoped batch reader", () => {
     expect(message).not.toContain("bridge-opaque");
   });
   it("redacts a credential that SimpleFIN's bounded error text cut in half", async () => {
-    // The transport bounds SimpleFIN's text before Monize sees it whole: here
+    // The transport bounds SimpleFIN's text before Pryvanta sees it whole: here
     // the bound fell inside the access URL, after "https://user:bridge".
     const cut = `${"x".repeat(100)} ${creds.accessUrl}`.slice(0, 120);
     client.accounts.mockRejectedValue(

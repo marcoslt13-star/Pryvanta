@@ -2278,7 +2278,7 @@ describe("EmailReceiptPipelineService.process", () => {
       const h = ready();
       const warn = jest.spyOn(Logger.prototype, "warn").mockImplementation();
       h.actions.confirm.mockRejectedValue(
-        new Error("password authentication failed for user monize_user"),
+        new Error("password authentication failed for user pryvanta_user"),
       );
       await run(h);
       expect(String(warn.mock.calls[0][0])).not.toContain("password");

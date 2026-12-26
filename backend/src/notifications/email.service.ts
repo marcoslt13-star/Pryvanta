@@ -240,7 +240,7 @@ export class EmailService implements OnModuleInit {
 
     const from = this.configService.get<string>(
       "EMAIL_FROM",
-      "noreply@monize.app",
+      "noreply@pryvanta.net",
     );
     const attachments = options?.attachments ?? [];
     try {

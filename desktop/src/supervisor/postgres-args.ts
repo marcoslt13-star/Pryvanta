@@ -7,7 +7,7 @@ import { PostgresTimeouts } from "./postgres-types";
  *
  * Every list is an argv array given to the binary directly, never a shell
  * string, so a data directory such as
- * `C:\Users\First Last\AppData\Local\Monize\pgdata` needs no quoting here.
+ * `C:\Users\First Last\AppData\Local\Pryvanta\pgdata` needs no quoting here.
  * `pg_ctl start` is the exception one level down: it builds its own command
  * line for `/bin/sh -c` (CMD.EXE /C on Windows) and pastes the `-o` text into
  * it unquoted, while wrapping the `-D` and `-l` paths in double quotes itself.

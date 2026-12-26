@@ -6,4 +6,4 @@
  * when the process declares the id the shortcut carries.
  * `app-id.spec.ts` holds the two strings equal.
  */
-export const APP_ID = "com.monize.desktop";
+export const APP_ID = "com.pryvanta.desktop";

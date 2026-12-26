@@ -5,7 +5,7 @@ import {
   secondInstanceAction,
 } from "./launch-args";
 
-const EXE = "C:\\Program Files\\Monize\\Monize.exe";
+const EXE = "C:\\Program Files\\Pryvanta\\Pryvanta.exe";
 
 describe("launchRequestFrom", () => {
   it("reads --quit and a deep link", () => {
@@ -13,9 +13,9 @@ describe("launchRequestFrom", () => {
       quit: true,
       deepLink: null,
     });
-    expect(launchRequestFrom([EXE, "monize://open/accounts"])).toEqual({
+    expect(launchRequestFrom([EXE, "pryvanta://open/accounts"])).toEqual({
       quit: false,
-      deepLink: "monize://open/accounts",
+      deepLink: "pryvanta://open/accounts",
     });
   });
 
@@ -36,17 +36,17 @@ describe("secondInstanceAction", () => {
     });
     expect(
       secondInstanceAction(
-        [EXE, "--some-chromium-switch", "monize://open/x"],
+        [EXE, "--some-chromium-switch", "pryvanta://open/x"],
         {},
       ),
-    ).toEqual({ kind: "deep-link", raw: "monize://open/x" });
+    ).toEqual({ kind: "deep-link", raw: "pryvanta://open/x" });
   });
 
   it("passes a deep link on unvalidated, for the parser to judge", () => {
-    const data = instanceData({ quit: false, deepLink: "monize://evil/x" });
+    const data = instanceData({ quit: false, deepLink: "pryvanta://evil/x" });
     expect(secondInstanceAction([EXE], data)).toEqual({
       kind: "deep-link",
-      raw: "monize://evil/x",
+      raw: "pryvanta://evil/x",
     });
   });
 
@@ -62,7 +62,7 @@ describe("secondInstanceAction", () => {
 
   it("ignores additional data of the wrong shape", () => {
     expect(
-      secondInstanceAction([EXE], { monize: 1, quit: "yes", deepLink: 5 }),
+      secondInstanceAction([EXE], { pryvanta: 1, quit: "yes", deepLink: 5 }),
     ).toEqual({ kind: "focus" });
   });
 });

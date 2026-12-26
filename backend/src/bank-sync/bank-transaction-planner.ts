@@ -12,7 +12,7 @@ import {
 import type { BankTransaction } from "./providers/bank-sync-provider.interface";
 
 /**
- * Turns the rows a provider returned into the rows Monize will write, and
+ * Turns the rows a provider returned into the rows Pryvanta will write, and
  * counts what it did not write and why. Pure: no clock, no database, no
  * provider. The truth table is `docs/specs/bank-sync.md` section 6 and the
  * first matching line wins:
@@ -23,7 +23,7 @@ import type { BankTransaction } from "./providers/bank-sync-provider.interface";
  * 4. date after today + 1 day: refused `future_date`;
  * 5. amount not `^\d{1,16}(\.\d{1,8})?$` after trimming: refused `invalid_amount`;
  * 6. direction neither credit nor debit: refused `unknown_direction`;
- * 7. currency differs from the Monize account's: refused `currency_mismatch`
+ * 7. currency differs from the Pryvanta account's: refused `currency_mismatch`
  *    (INV-BANKSYNC-003: never converted, never written with a foreign amount);
  * 8. otherwise planned.
  *
@@ -141,7 +141,7 @@ export interface ExplainedBankImport {
 }
 
 export interface BankImportContext {
-  /** The Monize account's currency. */
+  /** The Pryvanta account's currency. */
   accountCurrencyCode: string;
   /** The cut-off date, `YYYY-MM-DD`: rows dated before it are never imported. */
   syncFromDate: string;

@@ -41,7 +41,7 @@ describe("decideNavigation", () => {
     ["data:", "data:text/html,<script>alert(1)</script>"],
     ["blob: on the origin", `blob:${ORIGIN}/7d2a`],
     ["a custom scheme", "ms-settings:privacy"],
-    ["another custom scheme", "monize://open/accounts"],
+    ["another custom scheme", "pryvanta://open/accounts"],
     ["about:", "about:blank"],
     ["vbscript:", "vbscript:msgbox(1)"],
     ["credentials on the origin", "http://user:pw@127.0.0.1:3380/"],

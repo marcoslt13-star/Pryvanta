@@ -22,7 +22,7 @@ The app and its installer are not signed by a trusted publisher; see the [code s
 
 1. Run `Pryvanta-Setup-<version>.exe`.
 2. The installer is not signed by a trusted publisher, so Windows SmartScreen says *"Windows protected your PC"*. Click **More info**, then **Run anyway**. Do this only for an installer you built yourself or took from the Pryvanta repository.
-3. Choose the installation folder or keep the default, `%LOCALAPPDATA%\Programs\Monize`. Pryvanta installs for your Windows account only and does not ask for administrator rights.
+3. Choose the installation folder or keep the default, `%LOCALAPPDATA%\Programs\Pryvanta`. Pryvanta installs for your Windows account only and does not ask for administrator rights.
 4. The installer copies tens of thousands of files, so the list can sit still for several minutes, longer while antivirus software scans them. Let it finish.
 5. Pryvanta starts when the installer closes.
 
@@ -55,7 +55,7 @@ Closing the window does not stop Pryvanta: it keeps running in the system tray, 
 The same items, apart from **Open Pryvanta**, are also inside the window, so you do not have to find the tray icon:
 
 - **Help menu:** click **?** in the top bar and choose **Desktop app menu**. The menu opens where you clicked.
-- **Menu bar:** press **Alt** to show the window's menu bar, then open **Monize** (or press **Alt+M**). The bar also has Edit, View and Window menus for copy and paste, zoom and reload.
+- **Menu bar:** press **Alt** to show the window's menu bar, then open **Pryvanta** (or press **Alt+M**). The bar also has Edit, View and Window menus for copy and paste, zoom and reload.
 
 On a PC whose taskbar has no tray area, these two are the only way to reach the items.
 
@@ -81,10 +81,10 @@ Each device has to trust Pryvanta once, by installing Pryvanta's certificate. Th
 2. On the device, scan the first code with the camera and download the certificate. You can also click **Save certificate...** and send the file to the device yourself, for example by email or AirDrop.
 3. Install it:
    - **iPhone and iPad:** open **Settings**, tap **Profile Downloaded** and install it. Then turn it on under **Settings > General > About > Certificate Trust Settings**.
-   - **Android:** open **Settings** and search for *CA certificate* (usually under **Security > Encryption & credentials > Install a certificate**), then choose the downloaded `monize-root.crt`. Chrome then trusts it. Firefox needs one more setting: in Firefox, open **Settings > About Firefox** and tap the Firefox logo five times, then go back to **Settings > Secret Settings**, turn on **Use third party CA certificates**, and close and reopen Firefox.
+   - **Android:** open **Settings** and search for *CA certificate* (usually under **Security > Encryption & credentials > Install a certificate**), then choose the downloaded `pryvanta-root.crt`. Chrome then trusts it. Firefox needs one more setting: in Firefox, open **Settings > About Firefox** and tap the Firefox logo five times, then go back to **Settings > Secret Settings**, turn on **Use third party CA certificates**, and close and reopen Firefox.
    - **Windows:** open the file and choose **Install Certificate**, **Current User**, then **Trusted Root Certification Authorities**. Firefox keeps its own list: import the file in its settings under **Certificates**.
    - **Mac:** open the file to add it to Keychain Access, then open it there and set **Trust** to **Always Trust**.
-4. Scan the second code, or type the address the window shows (`https://monize.local:3382`) into the device's browser, and sign in as usual. From the browser's menu you can then install Pryvanta as an app.
+4. Scan the second code, or type the address the window shows (`https://pryvanta.local:3382`) into the device's browser, and sign in as usual. From the browser's menu you can then install Pryvanta as an app.
 
 **If the browser warns that the connection is not secure, do not choose *Accept the risk*, *Proceed* or *Continue to the site*.** The warning means the device does not trust Pryvanta's certificate yet: finish installing it first. A browser you let past the warning remembers that, and keeps calling Pryvanta not secure even after the certificate is installed.
 
@@ -96,7 +96,7 @@ The window also shows the certificate's fingerprint. If you want to be sure the 
 
 The window lists every address Pryvanta answers on, best first:
 
-- `https://monize.local:3382`, the name Pryvanta gives itself on your network. If another PC on the network already runs Pryvanta, this one becomes `monize-2.local`, and keeps that name.
+- `https://pryvanta.local:3382`, the name Pryvanta gives itself on your network. If another PC on the network already runs Pryvanta, this one becomes `pryvanta-2.local`, and keeps that name.
 - `https://<computer name>.local:3382`, your PC's own name.
 - `https://<IP address>:3382`, which works even where `.local` names do not (some older Android phones, and some networks). If the router gives the PC a new IP address, the old one stops working; the names keep working.
 
@@ -112,7 +112,7 @@ The port is 3382 unless another program already uses it.
 
 ## Where Your Data Lives
 
-Everything Pryvanta keeps is in one folder for your Windows account, `%LOCALAPPDATA%\Monize` (paste that into File Explorer's address bar to open it):
+Everything Pryvanta keeps is in one folder for your Windows account, `%LOCALAPPDATA%\Pryvanta` (paste that into File Explorer's address bar to open it):
 
 | Folder or file | Holds |
 |----------------|-------|
@@ -195,35 +195,35 @@ Keep at least one recent in-app backup somewhere other than this PC. Automatic b
 
 ### Full Backup Script
 
-`Backup-Monize.ps1` is a PowerShell script that makes a full backup of the data folder and puts one back. It quits Pryvanta, checks that the database shut down cleanly (copying a running PostgreSQL database gives a backup that may not start), copies the whole data folder, checks that every file arrived at the same size, and starts Pryvanta again if it was running.
+`Backup-Pryvanta.ps1` is a PowerShell script that makes a full backup of the data folder and puts one back. It quits Pryvanta, checks that the database shut down cleanly (copying a running PostgreSQL database gives a backup that may not start), copies the whole data folder, checks that every file arrived at the same size, and starts Pryvanta again if it was running.
 
-[Download Backup-Monize.ps1](https://raw.githubusercontent.com/marcoslt13-star/Pryvanta/main/desktop/scripts/Backup-Monize.ps1) (right-click, **Save link as**), and save it in a folder of your own, for example `Documents\Monize`.
+[Download Backup-Pryvanta.ps1](https://raw.githubusercontent.com/marcoslt13-star/Pryvanta/main/desktop/scripts/Backup-Pryvanta.ps1) (right-click, **Save link as**), and save it in a folder of your own, for example `Documents\Pryvanta`.
 
 Run it from a PowerShell window. Windows blocks scripts downloaded from the internet by default, so start it with `-ExecutionPolicy Bypass`:
 
 ```powershell
-cd $HOME\Documents\Monize
+cd $HOME\Documents\Pryvanta
 
 # A full backup into a new, dated folder on drive E:
-powershell -ExecutionPolicy Bypass -File .\Backup-Monize.ps1 -Destination E:\MonizeBackups
+powershell -ExecutionPolicy Bypass -File .\Backup-Pryvanta.ps1 -Destination E:\PryvantaBackups
 
 # The same, as one .zip file
-powershell -ExecutionPolicy Bypass -File .\Backup-Monize.ps1 -Destination E:\MonizeBackups -Zip
+powershell -ExecutionPolicy Bypass -File .\Backup-Pryvanta.ps1 -Destination E:\PryvantaBackups -Zip
 
 # Put a full backup back (a backup folder or a .zip)
-powershell -ExecutionPolicy Bypass -File .\Backup-Monize.ps1 -Restore E:\MonizeBackups\Monize-backup-20261114-210000.zip
+powershell -ExecutionPolicy Bypass -File .\Backup-Pryvanta.ps1 -Restore E:\PryvantaBackups\Pryvanta-backup-20261114-210000.zip
 ```
 
-- Each backup is a new folder or `.zip` named `Monize-backup-<date>-<time>`, holding a `monize-backup.json` that records when, from which folder, and with which Pryvanta version it was made.
+- Each backup is a new folder or `.zip` named `Pryvanta-backup-<date>-<time>`, holding a `pryvanta-backup.json` that records when, from which folder, and with which Pryvanta version it was made.
 - Pryvanta is closed while the copy runs, usually a minute or two.
 - The destination cannot be inside the data folder. Use another drive.
-- A restore never deletes your current data: it renames the data folder to `Monize.before-restore-<date>-<time>` first and tells you where it is. Delete that folder once the restored Pryvanta works.
+- A restore never deletes your current data: it renames the data folder to `Pryvanta.before-restore-<date>-<time>` first and tells you where it is. Delete that folder once the restored Pryvanta works.
 - A restore refuses a backup made under another Windows account or on another PC, because Pryvanta could not unlock it there.
 - After a restore, sign in again.
 - A backup made by an older version restores and is updated to the installed version's database on the next start. Restoring a backup from a newer version onto an older Pryvanta may not start; update first.
-- It finds a moved data folder by itself. `-DataDir` names the data folder and `-MonizeExe` the installed `Monize.exe` when either is somewhere unusual, and `-NoRestart` leaves Pryvanta closed afterwards. `Get-Help .\Backup-Monize.ps1 -Full` lists everything.
+- It finds a moved data folder by itself. `-DataDir` names the data folder and `-PryvantaExe` the installed `Pryvanta.exe` when either is somewhere unusual, and `-NoRestart` leaves Pryvanta closed afterwards. `Get-Help .\Backup-Pryvanta.ps1 -Full` lists everything.
 
-To run it on a schedule, create a task in **Task Scheduler** that runs `powershell.exe` with the arguments `-ExecutionPolicy Bypass -File "C:\Users\<you>\Documents\Monize\Backup-Monize.ps1" -Destination E:\MonizeBackups -Zip`, at a time you are usually not using Pryvanta. Delete old backups yourself: the script never deletes one.
+To run it on a schedule, create a task in **Task Scheduler** that runs `powershell.exe` with the arguments `-ExecutionPolicy Bypass -File "C:\Users\<you>\Documents\Pryvanta\Backup-Pryvanta.ps1" -Destination E:\PryvantaBackups -Zip`, at a time you are usually not using Pryvanta. Delete old backups yourself: the script never deletes one.
 
 ### Advanced: Using the Database Directly
 
@@ -258,7 +258,7 @@ Pryvanta has no code signing certificate. A Windows installer built from the [Pr
 | *"This step failed: ... not done within ..."* on the first start | Click **Retry**. The first start after installing can be slow while antivirus software scans the new files. |
 | *"Pryvanta has a new address"* | Another program took the port Pryvanta used. Pryvanta moved to a free one and keeps it from now on; update any bookmarks and AI client settings. |
 | Pryvanta does not start after the data folder was moved | The drive holding it is not connected. Connect it and start Pryvanta again. |
-| A phone cannot open `https://monize.local:3382` | Try the IP address the **Set up another device** window lists: some phones and networks do not resolve `.local` names. If no address opens, check that the phone is on the same network as the PC (not a guest network), that Windows has the network set to **Private** (Settings > Network & internet), and that Pryvanta is allowed through the firewall on private networks. |
+| A phone cannot open `https://pryvanta.local:3382` | Try the IP address the **Set up another device** window lists: some phones and networks do not resolve `.local` names. If no address opens, check that the phone is on the same network as the PC (not a guest network), that Windows has the network set to **Private** (Settings > Network & internet), and that Pryvanta is allowed through the firewall on private networks. |
 | The phone says the connection is not private or not secure | The phone does not trust Pryvanta's certificate yet: install it as in [Setting Up a Device](#setting-up-a-device). On an iPhone, also turn it on under **Certificate Trust Settings**; in Firefox on Android, also turn on **Use third party CA certificates**. |
 | Pryvanta opens on the phone, but the padlock still says not secure | The browser was let past a certificate warning before the certificate was installed, and remembers it. Clear all of that browser's data (on Android: **Settings > Apps >** the browser **> Storage > Clear storage**) and open the address again. |
 | Anything else | **View logs** in the tray menu. When you report a problem, include `main.log` and `backend.log` from the logs folder. |

@@ -128,8 +128,8 @@ describe('HelpMenu', () => {
 
   describe('the desktop app menu', () => {
     afterEach(() => {
-      delete window.__MONIZE_SHELL__;
-      delete window.__MONIZE_SHELL_MENU__;
+      delete window.__PRYVANTA_SHELL__;
+      delete window.__PRYVANTA_SHELL_MENU__;
     });
 
     it('is not offered in a browser', () => {
@@ -139,8 +139,8 @@ describe('HelpMenu', () => {
 
     it('asks the shell to show its menu, and closes the Help menu', () => {
       const open = vi.fn();
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.22.0' };
-      window.__MONIZE_SHELL_MENU__ = { open };
+      window.__PRYVANTA_SHELL__ = { kind: 'electron', version: '1.22.0' };
+      window.__PRYVANTA_SHELL_MENU__ = { open };
       openMenu();
       fireEvent.click(screen.getByText('Desktop app menu'));
       expect(open).toHaveBeenCalledTimes(1);
@@ -148,7 +148,7 @@ describe('HelpMenu', () => {
     });
 
     it('is not offered by a shell whose preload has no menu bridge', () => {
-      window.__MONIZE_SHELL__ = { kind: 'electron', version: '1.20.0' };
+      window.__PRYVANTA_SHELL__ = { kind: 'electron', version: '1.20.0' };
       openMenu();
       expect(screen.queryByText('Desktop app menu')).not.toBeInTheDocument();
     });

@@ -16,7 +16,7 @@ describe("LocalStorageProvider", () => {
     ({ get: () => dir }) as unknown as ConfigService;
 
   beforeEach(async () => {
-    baseDir = await fs.mkdtemp(join(tmpdir(), "monize-attach-"));
+    baseDir = await fs.mkdtemp(join(tmpdir(), "pryvanta-attach-"));
     provider = new LocalStorageProvider(configFor(baseDir));
   });
 
@@ -224,11 +224,11 @@ describe("LocalStorageProvider.locate", () => {
     const provider = new LocalStorageProvider(
       configWith({
         ATTACHMENT_CONTAINER_DIR: "/data/attachments",
-        ATTACHMENT_HOST_DIR: "./monize/attachments/",
+        ATTACHMENT_HOST_DIR: "./pryvanta/attachments/",
       }),
     );
     expect(provider.locate(KEY)).toEqual({
-      path: `./monize/attachments/ab/cd/${KEY}`,
+      path: `./pryvanta/attachments/ab/cd/${KEY}`,
       pathKind: "host",
     });
   });
@@ -240,21 +240,21 @@ describe("LocalStorageProvider.locate", () => {
     const provider = new LocalStorageProvider(
       configWith({
         ATTACHMENT_CONTAINER_DIR: "/data/attachments",
-        ATTACHMENT_HOST_DIR: "./monize/attachments",
+        ATTACHMENT_HOST_DIR: "./pryvanta/attachments",
       }),
     );
     expect(provider.locate(KEY)).toEqual({
-      path: `./monize/attachments/ab/cd/${KEY}`,
+      path: `./pryvanta/attachments/ab/cd/${KEY}`,
       pathKind: "host",
     });
   });
 
   it("keeps a Windows host folder's separator", () => {
     const provider = new LocalStorageProvider(
-      configWith({ ATTACHMENT_HOST_DIR: "C:\\monize\\attachments\\" }),
+      configWith({ ATTACHMENT_HOST_DIR: "C:\\pryvanta\\attachments\\" }),
     );
     expect(provider.locate(KEY)).toEqual({
-      path: `C:\\monize\\attachments\\ab\\cd\\${KEY}`,
+      path: `C:\\pryvanta\\attachments\\ab\\cd\\${KEY}`,
       pathKind: "host",
     });
   });

@@ -8,10 +8,10 @@ import {
   timedOut,
 } from "./postgres.fake";
 
-const HOME = "/home/first last/.local/share/Monize";
+const HOME = "/home/first last/.local/share/Pryvanta";
 const DATA = `${HOME}/pgdata`;
 const PW_FILE = `${HOME}/pgdata.initdb-password`;
-const MARKER = `${DATA}/monize.initialized`;
+const MARKER = `${DATA}/pryvanta.initialized`;
 const SETTINGS =
   "-c listen_addresses=127.0.0.1 -c port=5433 -c unix_socket_directories= -c timezone=UTC -c log_timezone=UTC -c log_checkpoints=off";
 
@@ -32,7 +32,7 @@ function initializedWorld(): FakeWorld {
   const world = createWorld();
   world.files.set(`${DATA}/PG_VERSION`, "18\n");
   world.files.set(MARKER, "2026-11-01T09:00:00.000Z\n");
-  world.databases.add("monize");
+  world.databases.add("pryvanta");
   return world;
 }
 
@@ -47,7 +47,7 @@ describe("createPostgresRunner: first run", () => {
     expect(initdb.attended).toBe(true);
     expect(initdb.args).toEqual([
       `--pgdata=${DATA}`,
-      "--username=monize",
+      "--username=pryvanta",
       `--pwfile=${PW_FILE}`,
       "--auth=scram-sha-256",
       "--encoding=UTF8",
@@ -76,7 +76,7 @@ describe("createPostgresRunner: first run", () => {
       {
         host: "127.0.0.1",
         port: 5433,
-        user: "monize",
+        user: "pryvanta",
         password: PASSWORD,
         database: "postgres",
         connectTimeoutMs: 5000,
@@ -85,9 +85,9 @@ describe("createPostgresRunner: first run", () => {
     expect(world.queries).toEqual([
       "SELECT 1",
       "SELECT 1 FROM pg_database WHERE datname = $1",
-      'CREATE DATABASE "monize" OWNER "monize"',
+      'CREATE DATABASE "pryvanta" OWNER "pryvanta"',
     ]);
-    expect(world.databases.has("monize")).toBe(true);
+    expect(world.databases.has("pryvanta")).toBe(true);
     expect(world.statuses).toEqual(["initializing", "starting", "ready"]);
   });
 
@@ -143,12 +143,12 @@ describe("createPostgresRunner: first run", () => {
   it("appends .exe and keeps Windows paths with spaces as single arguments", async () => {
     const world = createWorld("win32");
     await runnerIn(world).start();
-    const home = "C:\\Users\\First Last\\AppData\\Local\\Monize";
+    const home = "C:\\Users\\First Last\\AppData\\Local\\Pryvanta";
     const [initdb, start] = world.calls;
     expect(initdb.binary).toBe("initdb.exe");
     expect(initdb.args.slice(0, 3)).toEqual([
       `--pgdata=${home}\\pgdata`,
-      "--username=monize",
+      "--username=pryvanta",
       `--pwfile=${home}\\pgdata.initdb-password`,
     ]);
     expect(start.binary).toBe("pg_ctl.exe");
@@ -182,9 +182,11 @@ describe("createPostgresRunner: later runs", () => {
 
   it("creates the database when an earlier run died before creating it", async () => {
     const world = initializedWorld();
-    world.databases.delete("monize");
+    world.databases.delete("pryvanta");
     await runnerIn(world).start();
-    expect(world.queries).toContain('CREATE DATABASE "monize" OWNER "monize"');
+    expect(world.queries).toContain(
+      'CREATE DATABASE "pryvanta" OWNER "pryvanta"',
+    );
   });
 });
 
@@ -267,7 +269,7 @@ describe("createPostgresRunner: the password stays secret", () => {
       "the driver reports it",
       (world: FakeWorld) => {
         world.on.connect = () =>
-          pgError("28P01", `password "${PASSWORD}" rejected for monize`);
+          pgError("28P01", `password "${PASSWORD}" rejected for pryvanta`);
       },
     ],
     [
@@ -312,7 +314,7 @@ describe("createPostgresRunner: options", () => {
     ["a port out of range", { port: 70000 }, "port"],
     ["a fractional port", { port: 5433.5 }, "port"],
     ["a database name needing quotes", { database: 'mon"ize' }, "database"],
-    ["an upper-case superuser", { superuser: "Monize" }, "superuser"],
+    ["an upper-case superuser", { superuser: "Pryvanta" }, "superuser"],
     ["an empty password", { password: "" }, "password"],
     ["a two-line password", { password: "one\ntwo" }, "password"],
     ["a relative data directory", { dataDir: "pgdata" }, "data directory"],

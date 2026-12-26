@@ -7,7 +7,7 @@ import { readFileTail, readSourceTail } from "./log-tail";
 describe("log tail", () => {
   let dir: string;
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), "monize-log-tail-"));
+    dir = mkdtempSync(join(tmpdir(), "pryvanta-log-tail-"));
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 

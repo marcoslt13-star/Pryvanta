@@ -731,7 +731,7 @@ describe("BankSyncWriterService", () => {
       wroteNothing();
     });
 
-    it("refuses when the Monize account is gone", async () => {
+    it("refuses when the Pryvanta account is gone", async () => {
       accountRepo.findOne.mockResolvedValue(null);
       await expect(service.write(input([row()]))).rejects.toBeInstanceOf(
         ConflictException,

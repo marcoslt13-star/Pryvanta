@@ -50,7 +50,7 @@ describe("McpRecentTransactionsResource", () => {
   it("should register the resource", () => {
     expect(server.registerResource).toHaveBeenCalledWith(
       "recent-transactions",
-      "monize://recent-transactions",
+      "pryvanta://recent-transactions",
       expect.any(Object),
       expect.any(Function),
     );
@@ -58,13 +58,13 @@ describe("McpRecentTransactionsResource", () => {
 
   it("should return error when no user context", async () => {
     ctx.setUser(undefined);
-    const result = await handler("monize://recent-transactions", ctx);
+    const result = await handler("pryvanta://recent-transactions", ctx);
     expect(result.contents[0].text).toContain("Error");
   });
 
   it("should return error when scope check fails", async () => {
     ctx.setUser({ userId: "u1", scopes: "write" });
-    const result = await handler("monize://recent-transactions", ctx);
+    const result = await handler("pryvanta://recent-transactions", ctx);
     expect(result.contents[0].text).toContain("Insufficient scope");
   });
 
@@ -82,7 +82,7 @@ describe("McpRecentTransactionsResource", () => {
 
       await requestContextStorage.run(
         { userId: "u1", timezone: "Pacific/Kiritimati" },
-        () => handler("monize://recent-transactions", ctx),
+        () => handler("pryvanta://recent-transactions", ctx),
       );
 
       const args = transactionsService.findAll.mock.calls[0];
@@ -123,7 +123,7 @@ describe("McpRecentTransactionsResource", () => {
       missingRatePairs: [],
     });
 
-    const result = await handler("monize://recent-transactions", ctx);
+    const result = await handler("pryvanta://recent-transactions", ctx);
     const parsed = JSON.parse(result.contents[0].text);
     // The converted totals win over the summary's per-currency sums.
     expect(parsed.summary.totalExpenses).toBe(3000);
@@ -164,7 +164,7 @@ describe("McpRecentTransactionsResource", () => {
     });
     analyticsService.getSummary.mockResolvedValue({});
 
-    const result = await handler("monize://recent-transactions", ctx);
+    const result = await handler("pryvanta://recent-transactions", ctx);
     const parsed = JSON.parse(result.contents[0].text);
     expect(parsed.recentTransactions).toHaveLength(3);
     const groceries = parsed.recentTransactions.find(
@@ -223,7 +223,7 @@ describe("McpRecentTransactionsResource", () => {
     });
     analyticsService.getSummary.mockResolvedValue({});
 
-    const result = await handler("monize://recent-transactions", ctx);
+    const result = await handler("pryvanta://recent-transactions", ctx);
     const rows = JSON.parse(result.contents[0].text).recentTransactions;
     expect(
       rows.map((r: any) => [r.amount, r.categoryType, r.isTransfer]),
@@ -245,7 +245,7 @@ describe("McpRecentTransactionsResource", () => {
       totalExpenses: 0,
     });
 
-    await handler("monize://recent-transactions", ctx);
+    await handler("pryvanta://recent-transactions", ctx);
 
     // 10th positional arg is excludeInvestmentLinked.
     const args = analyticsService.getSummary.mock.calls[0];
@@ -260,7 +260,7 @@ describe("McpRecentTransactionsResource", () => {
     });
     analyticsService.getSummary.mockResolvedValue({});
 
-    await handler("monize://recent-transactions", ctx);
+    await handler("pryvanta://recent-transactions", ctx);
 
     expect(analyticsService.getSummary.mock.calls[0][13]).toEqual({
       excludeAssetValueChanges: true,

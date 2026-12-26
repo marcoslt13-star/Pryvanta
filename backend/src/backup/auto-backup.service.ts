@@ -49,6 +49,7 @@ import {
   BACKUP_FILE_PREFIX,
   BackupTier,
   classifyBackupFileName,
+  retentionSlot,
   isEncryptedBackupFileName,
   PARTIAL_TIER_NAME,
 } from "./backup-file-names";
@@ -237,7 +238,7 @@ export interface StoredBackup {
   modifiedAt: string;
   /** Size in bytes. */
   size: number;
-  /** True for an encrypted Monize envelope, which needs its password to restore. */
+  /** True for an encrypted Pryvanta envelope, which needs its password to restore. */
   encrypted: boolean;
   /**
    * The newest off-machine copy status per destination for this artifact, as an
@@ -325,7 +326,7 @@ interface BackupFile {
  *
  * **Layout.** Each user's backups live in their own folder under the configured
  * base, fanned out by user id exactly the way attachment bytes are:
- * `<BACKUP_CONTAINER_DIR>/<ab>/<cd>/<userId>/monize-backup-daily-<date>.json.gz`
+ * `<BACKUP_CONTAINER_DIR>/<ab>/<cd>/<userId>/pryvanta-backup-daily-<date>.json.gz`
  * (see `common/shard-path.util.ts`). The filenames carry only a tier and a
  * date, so a flat shared folder gave every user the same name for the same day
  * -- whoever ran last overwrote the others, and one user's retention pass
@@ -2398,8 +2399,12 @@ export class AutoBackupService {
       const sorted = owned
         .filter((f) => f.tier === tier)
         .sort((a, b) => b.date.getTime() - a.date.getTime());
-      for (let i = limit; i < sorted.length; i++) {
-        const { entry } = sorted[i];
+      const slots = [
+        ...new Set(sorted.map((f) => retentionSlot(f.entry.name))),
+      ];
+      const expired = new Set(slots.slice(limit));
+      for (const { entry } of sorted) {
+        if (!expired.has(retentionSlot(entry.name))) continue;
         try {
           await this.store.remove(location, entry);
           this.logger.log(`Retention: deleted old backup ${entry.name}`);

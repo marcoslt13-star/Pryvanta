@@ -7,7 +7,7 @@ import {
 } from './push';
 
 /**
- * When Monize may ask for notifications, and what it can honestly offer.
+ * When Pryvanta may ask for notifications, and what it can honestly offer.
  *
  * The whole point is that this is a DECISION, not a page-load side effect: the
  * browser prompt is always behind a click, so this function decides only which
@@ -97,7 +97,7 @@ describe('the prompt dismissal', () => {
 
     expect(pushPromptDismissed('user-1', 'enable')).toBe(true);
     // Waving away the offer says nothing about wanting to know, later, that the
-    // browser has started blocking Monize.
+    // browser has started blocking Pryvanta.
     expect(pushPromptDismissed('user-1', 'blocked')).toBe(false);
   });
 

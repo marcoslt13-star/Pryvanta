@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SignPath artifact configuration "monize-installer": the NSIS installer.
-  SignPath cannot open an NSIS payload, so the Monize.exe inside it is signed
-  first, through monize-exe. The GitHub artifact is a zip holding the one
+  SignPath artifact configuration "pryvanta-installer": the NSIS installer.
+  SignPath cannot open an NSIS payload, so the Pryvanta.exe inside it is signed
+  first, through pryvanta-exe. The GitHub artifact is a zip holding the one
   Pryvanta-Setup-<version>.exe. Paste this into the SignPath project as an
-  artifact configuration with the slug monize-installer.
+  artifact configuration with the slug pryvanta-installer.
 -->
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
   <zip-file>

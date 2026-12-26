@@ -56,7 +56,7 @@ describe("backup store configuration", () => {
 
   describe("the s3 store's configuration", () => {
     const configured = {
-      BACKUP_STORE_S3_BUCKET: "monize-store",
+      BACKUP_STORE_S3_BUCKET: "pryvanta-store",
       BACKUP_STORE_S3_PREFIX: "backups",
       BACKUP_STORE_S3_REGION: "eu-west-2",
       BACKUP_STORE_S3_ENDPOINT: "http://minio:9000",
@@ -67,7 +67,7 @@ describe("backup store configuration", () => {
 
     it("reads every variable, normalising the prefix to one trailing slash", () => {
       expect(resolveBackupStoreS3Config(get(configured))).toEqual({
-        bucket: "monize-store",
+        bucket: "pryvanta-store",
         prefix: "backups/",
         region: "eu-west-2",
         endpoint: "http://minio:9000",
@@ -86,7 +86,7 @@ describe("backup store configuration", () => {
     it("falls back to the default credential chain rather than signing with half a key pair", () => {
       const config = resolveBackupStoreS3Config(
         get({
-          BACKUP_STORE_S3_BUCKET: "monize-store",
+          BACKUP_STORE_S3_BUCKET: "pryvanta-store",
           BACKUP_STORE_S3_ACCESS_KEY_ID: "key",
         }),
       );
@@ -98,7 +98,7 @@ describe("backup store configuration", () => {
       expect(
         resolveBackupStoreS3Config(
           get({
-            BACKUP_STORE_S3_BUCKET: "monize-store",
+            BACKUP_STORE_S3_BUCKET: "pryvanta-store",
             BACKUP_STORE_S3_FORCE_PATH_STYLE: "TRUE",
           }),
         ).forcePathStyle,
@@ -129,7 +129,7 @@ describe("backup store configuration", () => {
       // bucket.
       expect(() =>
         resolveBackupStoreS3Config(
-          get({ BACKUP_S3_BUCKET: "monize-offsite", BACKUP_S3_PREFIX: "x/" }),
+          get({ BACKUP_S3_BUCKET: "pryvanta-offsite", BACKUP_S3_PREFIX: "x/" }),
         ),
       ).toThrow(/BACKUP_STORE_S3_BUCKET must be set/);
     });
@@ -139,7 +139,7 @@ describe("backup store configuration", () => {
     const store = (
       overrides: Partial<BackupStoreS3Config> = {},
     ): BackupStoreS3Config => ({
-      bucket: "monize-store",
+      bucket: "pryvanta-store",
       prefix: "backups/",
       forcePathStyle: false,
       deadlineMs: 300000,
@@ -149,7 +149,7 @@ describe("backup store configuration", () => {
     it("accepts two different buckets", () => {
       expect(
         sharesLocation(store(), {
-          bucket: "monize-offsite",
+          bucket: "pryvanta-offsite",
           prefix: "backups/",
         }),
       ).toBe(false);
@@ -158,7 +158,7 @@ describe("backup store configuration", () => {
     it("accepts the same bucket name on two different endpoints", () => {
       expect(
         sharesLocation(store({ endpoint: "http://minio:9000" }), {
-          bucket: "monize-store",
+          bucket: "pryvanta-store",
           prefix: "backups/",
         }),
       ).toBe(false);
@@ -166,14 +166,17 @@ describe("backup store configuration", () => {
 
     it("refuses the same bucket and prefix", () => {
       expect(
-        sharesLocation(store(), { bucket: "monize-store", prefix: "backups/" }),
+        sharesLocation(store(), {
+          bucket: "pryvanta-store",
+          prefix: "backups/",
+        }),
       ).toBe(true);
     });
 
     it("refuses a trailing-slash difference, which is not a difference", () => {
       expect(
         sharesLocation(store({ prefix: "backups" }), {
-          bucket: "monize-store",
+          bucket: "pryvanta-store",
           prefix: "backups///",
         }),
       ).toBe(true);
@@ -183,13 +186,13 @@ describe("backup store configuration", () => {
       // `backups/` and `backups/store/` are not separate failure domains.
       expect(
         sharesLocation(store({ prefix: "backups/store/" }), {
-          bucket: "monize-store",
+          bucket: "pryvanta-store",
           prefix: "backups/",
         }),
       ).toBe(true);
       expect(
         sharesLocation(store({ prefix: "backups/" }), {
-          bucket: "monize-store",
+          bucket: "pryvanta-store",
           prefix: "backups/offsite/",
         }),
       ).toBe(true);
@@ -198,7 +201,7 @@ describe("backup store configuration", () => {
     it("refuses the bucket root against any prefix, which contains everything", () => {
       expect(
         sharesLocation(store({ prefix: undefined }), {
-          bucket: "monize-store",
+          bucket: "pryvanta-store",
           prefix: "offsite/",
         }),
       ).toBe(true);
@@ -209,7 +212,7 @@ describe("backup store configuration", () => {
       // is what makes the containment test a prefix test.
       expect(
         sharesLocation(store({ prefix: "backups/" }), {
-          bucket: "monize-store",
+          bucket: "pryvanta-store",
           prefix: "backups-old/",
         }),
       ).toBe(false);
@@ -222,7 +225,7 @@ describe("backup store configuration", () => {
     it("refuses at the boot, naming both locations", () => {
       expect(() =>
         assertStoreAndOffsiteDiffer(store(), {
-          bucket: "monize-store",
+          bucket: "pryvanta-store",
           prefix: "backups/",
         }),
       ).toThrow(/INV-BACKUP-007/);

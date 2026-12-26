@@ -1,5 +1,5 @@
 /**
- * How to run a turn that serves a prompt from the Monize web chat.
+ * How to run a turn that serves a prompt from the Pryvanta web chat.
  *
  * This used to live in the server `instructions` and in the three relay tool
  * descriptions, so every MCP client -- Claude Desktop, an IDE agent, anything
@@ -20,7 +20,7 @@ export const RELAY_TURN_GUIDANCE = [
   "- Always finish with post_response, even after the last confirmation card: say that every batch has been sent, ask the user to review and approve the cards, and tell them you are waiting. A card is a pending approval, not a reply.",
   "",
   "Entity links: markdown links with these URIs render as in-app links in the web chat, and nowhere else.",
-  "- [Name](monize://account/<id>), monize://payee/<id>, monize://category/<id>, monize://transaction/<id>, monize://security/<securityId>, monize://scheduled/<id>",
+  "- [Name](pryvanta://account/<id>), pryvanta://payee/<id>, pryvanta://category/<id>, pryvanta://transaction/<id>, pryvanta://security/<securityId>, pryvanta://scheduled/<id>",
   "- Use securityId from get_portfolio_summary holdings (not the ticker) and the id from list_upcoming_bills items. Only ids copied verbatim from a tool result in this conversation; never construct one. A row with no id (an aggregated 'Other', 'Uncategorized', a free-text payee) is mentioned as plain text.",
-  "- Never print a raw monize:// URI: always give the link a human-readable label. Do not link brokerage accounts.",
+  "- Never print a raw pryvanta:// URI: always give the link a human-readable label. Do not link brokerage accounts.",
 ].join("\n");

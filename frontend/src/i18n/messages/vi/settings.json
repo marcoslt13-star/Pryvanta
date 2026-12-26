@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "{amount} tính đến {date}",
       "balanceNotReported": "Ngân hàng không báo cáo",
       "balanceNotSynced": "Chưa đồng bộ",
-      "monizeBalance": "Số dư Pryvanta",
+      "pryvantaBalance": "Số dư Pryvanta",
       "difference": "Chênh lệch",
       "differenceHelp": "Số dư ngân hàng là số dư mà ngân hàng đã báo cáo vào ngày được hiển thị. Số dư này có thể bao gồm các giao dịch ngân hàng chưa ghi sổ, hoặc được ghi sổ sau ngày đó, vì vậy chênh lệch nhỏ giữa các lần đồng bộ là bình thường.",
-      "differenceHidden": "Số dư ngân hàng tính bằng {bankCurrency} còn tài khoản Pryvanta tính bằng {monizeCurrency}, nên không hiển thị chênh lệch.",
+      "differenceHidden": "Số dư ngân hàng tính bằng {bankCurrency} còn tài khoản Pryvanta tính bằng {pryvantaCurrency}, nên không hiển thị chênh lệch.",
       "deletedNote": "Giao dịch bạn xóa trong Pryvanta sẽ không được nhập lại ở lần đồng bộ sau, nên dòng đã xóa vẫn được giữ là đã xóa.",
       "createNew": "Tạo tài khoản mới",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "Ngân hàng báo cáo tài khoản này là thẻ, nhưng loại của {account} là {type}, không phải {creditCard}. Giao dịch của thẻ sẽ bị nhập vào loại tài khoản sai.",
-      "monizeCard": "Loại của {account} là {creditCard}, nhưng ngân hàng báo cáo tài khoản này là: {bankType}. Hãy kiểm tra xem đây có đúng là tài khoản ngân hàng không.",
+      "pryvantaCard": "Loại của {account} là {creditCard}, nhưng ngân hàng báo cáo tài khoản này là: {bankType}. Hãy kiểm tra xem đây có đúng là tài khoản ngân hàng không.",
       "confirm": "Tôi hiểu, vẫn liên kết các tài khoản"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "Đang nhập...",
       "importFailed": "Không thể nhập các giao dịch",
       "planChanged": "Dữ liệu của ngân hàng đã thay đổi kể từ bản xem trước này, nên chưa có gì được nhập. Bản xem trước đã được đọc lại: hãy kiểm tra và nhập lần nữa.",
-      "monizeBalance": "Số dư Pryvanta hiện tại",
+      "pryvantaBalance": "Số dư Pryvanta hiện tại",
       "balanceAfter": "Số dư Pryvanta sau khi nhập",
       "bankBalance": "Số dư ngân hàng",
       "bankBalanceAsOf": "{amount} tính đến {date}",
       "bankBalanceNotReported": "Ngân hàng không báo cáo",
       "difference": "Chênh lệch sau khi nhập",
       "differenceHelp": "Số dư ngân hàng trừ số dư Pryvanta sau khi nhập. Bằng không nghĩa là hai số khớp nhau. Số dư ngân hàng có thể gồm các giao dịch ngân hàng chưa ghi sổ, nên chênh lệch nhỏ là bình thường.",
-      "differenceHidden": "Số dư ngân hàng tính bằng {bankCurrency} còn tài khoản Pryvanta tính bằng {monizeCurrency}, nên không hiển thị chênh lệch.",
+      "differenceHidden": "Số dư ngân hàng tính bằng {bankCurrency} còn tài khoản Pryvanta tính bằng {pryvantaCurrency}, nên không hiển thị chênh lệch.",
       "filterLabel": "Hiển thị giao dịch",
       "filter": {
         "all": "Tất cả",

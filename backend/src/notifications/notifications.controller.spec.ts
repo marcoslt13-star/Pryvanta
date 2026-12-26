@@ -52,7 +52,7 @@ describe("NotificationsController", () => {
               opts?: { lang?: string; defaultValue?: string },
             ) =>
               opts?.lang === "fr" && key === "emails.test.subject"
-                ? "Monize Test Email (fr)"
+                ? "Pryvanta Test Email (fr)"
                 : (opts?.defaultValue ?? key),
           },
         },
@@ -120,7 +120,7 @@ describe("NotificationsController", () => {
       });
       expect(mockEmailService.sendMail).toHaveBeenCalledWith(
         "test@example.com",
-        "Monize Test Email (fr)",
+        "Pryvanta Test Email (fr)",
         expect.any(String),
       );
     });

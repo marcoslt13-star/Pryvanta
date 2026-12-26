@@ -97,8 +97,8 @@ function render(view: SplashViewData): void {
 }
 
 function start(): void {
-  const bridge = (window as unknown as { monizeSplash?: SplashBridge })
-    .monizeSplash;
+  const bridge = (window as unknown as { pryvantaSplash?: SplashBridge })
+    .pryvantaSplash;
   if (bridge === undefined) return;
   byId("retry").addEventListener("click", () => bridge.retry());
   byId("quit").addEventListener("click", () => bridge.quit());

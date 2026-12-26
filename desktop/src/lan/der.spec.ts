@@ -61,7 +61,7 @@ describe("der", () => {
     expect(hex(ipBytes("::ffff:192.168.1.2"))).toBe(
       "00000000000000000000ffffc0a80102",
     );
-    expect(() => ipBytes("monize.local")).toThrow(RangeError);
+    expect(() => ipBytes("pryvanta.local")).toThrow(RangeError);
   });
 
   it("builds netmasks from prefix lengths", () => {

@@ -15,7 +15,7 @@ import { kmySyncStoredId } from "./kmy-sync-keys";
 /** Ids per statement. */
 const IDS_PER_QUERY = 5000;
 
-/** kind -> KMyMoney id -> Monize id: the entities a sync file mapped (6.4). */
+/** kind -> KMyMoney id -> Pryvanta id: the entities a sync file mapped (6.4). */
 export type KmySyncEntityMap = ReadonlyMap<
   KmySyncEntityKind,
   ReadonlyMap<string, string>

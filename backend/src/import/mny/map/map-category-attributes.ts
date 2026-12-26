@@ -29,7 +29,7 @@ const CATEGORY_ABBREVIATION_MAX_LENGTH = 20;
 /**
  * The category dialog's other settings -- group, Mark as, abbreviation,
  * comment, Include on Tax Reports and the tax form, line and copy -- mapped
- * for every Money category that becomes a Monize category
+ * for every Money category that becomes a Pryvanta category
  * (`docs/specs/category-tax-groups.md` section 10.2). Pure: the groups,
  * forms and lines to create come back as lists, keyed so a writer can
  * find-or-create each once and resolve the keys on the categories to ids.
@@ -194,7 +194,7 @@ export interface CategoryAttributesInput {
   readonly reference: MnyReferenceData;
   readonly categories: MappedCategories;
   /**
-   * The Monize type each mapped category will have. Defaults to its
+   * The Pryvanta type each mapped category will have. Defaults to its
    * `isIncome` flag; a writer that reuses an existing (say Transfer) category
    * passes the type it found.
    */

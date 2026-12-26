@@ -36,7 +36,7 @@ describe("McpHttpController", () => {
     };
 
     configService = {
-      get: jest.fn().mockReturnValue("https://app.monize.test"),
+      get: jest.fn().mockReturnValue("https://app.pryvanta.test"),
     };
 
     const { manager, dataSource } = createScopedDbMocks([]);
@@ -512,7 +512,7 @@ describe("McpHttpController", () => {
     it("accepts OAuth bearer tokens validated by the provider", async () => {
       oauthProviderService.validateAccessToken.mockResolvedValue({
         userId: "33333333-3333-4333-8333-333333333333",
-        scopes: "monize:read",
+        scopes: "pryvanta:read",
       });
 
       const req = {
@@ -1543,7 +1543,7 @@ describe("McpHttpController", () => {
       });
       const body = { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} };
       const response = await transport.handleRequest(
-        new Request("https://app.monize.test/api/v1/mcp", {
+        new Request("https://app.pryvanta.test/api/v1/mcp", {
           method: "POST",
           headers: {
             accept: "application/json, text/event-stream",

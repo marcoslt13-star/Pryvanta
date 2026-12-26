@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 <#
 .SYNOPSIS
-Installs the Monize Windows installer, runs the installed application, and
+Installs the Pryvanta Windows installer, runs the installed application, and
 uninstalls it again, failing on the first thing that is not as documented.
 
 .DESCRIPTION
@@ -11,26 +11,26 @@ hand. In order:
 
   1. The installer and its uninstaller ask for no elevation (their manifests
      say asInvoker), and a silent install (/S) lands in the per-user default,
-     %LOCALAPPDATA%\Programs\Monize, registered under HKCU only.
-  2. Monize.exe starts with MONIZE_DATA_DIR set to a fresh folder and
-     MONIZE_INSECURE_SECRETS=1; the frontend answers /api/v1/health/live and
+     %LOCALAPPDATA%\Programs\Pryvanta, registered under HKCU only.
+  2. Pryvanta.exe starts with PRYVANTA_DATA_DIR set to a fresh folder and
+     PRYVANTA_INSECURE_SECRETS=1; the frontend answers /api/v1/health/live and
      then /api/v1/health/ready (which goes through to the backend and the
      database); config.json holds the expected ports and DPAPI-wrapped
      secrets; a user registers, reads the accounts list and their profile
      with the session cookies, and is refused without them.
   3. Everything the installation runs listens on 127.0.0.1 only (plan D4).
-  4. `Monize.exe --quit` (same MONIZE_DATA_DIR) exits 0, leaves no process
+  4. `Pryvanta.exe --quit` (same PRYVANTA_DATA_DIR) exits 0, leaves no process
      from the installation folder, and PostgreSQL's postmaster.pid is gone.
   5. A relaunch keeps the ports in config.json and the user can sign in.
-  6. Killing the main Monize.exe hard ends the backend and the frontend by
+  6. Killing the main Pryvanta.exe hard ends the backend and the frontend by
      themselves and frees their ports while postgres.exe survives; the next
      launch stops that server, comes back on the same ports, and quits.
-  7. A silent install into %LOCALAPPDATA%\Monize (/S /D=...) is refused.
+  7. A silent install into %LOCALAPPDATA%\Pryvanta (/S /D=...) is refused.
   8. A silent uninstall keeps the data directory; `--remove-data` removes
-     %LOCALAPPDATA%\Monize, checked only when this run created that folder.
-     A %LOCALAPPDATA%\Monize that existed before the run is never removed.
+     %LOCALAPPDATA%\Pryvanta, checked only when this run created that folder.
+     A %LOCALAPPDATA%\Pryvanta that existed before the run is never removed.
 
-It refuses to start when Monize is already installed for the current user.
+It refuses to start when Pryvanta is already installed for the current user.
 On a failure it prints every exit code it collected, the tail of every file
 under the data directory's logs and the processes still running from the
 installation, stops whatever it started, uninstalls what it installed, keeps
@@ -41,7 +41,7 @@ The Pryvanta-Setup-<version>.exe to test. Default: the newest one in
 desktop\release.
 
 .PARAMETER DataDir
-The MONIZE_DATA_DIR to run the application with. It must not exist yet, or be
+The PRYVANTA_DATA_DIR to run the application with. It must not exist yet, or be
 empty. Default: a new folder under the temp directory. Removed after a pass.
 
 .PARAMETER FrontendPort
@@ -179,7 +179,7 @@ function Wait-Until {
             return
         }
         if ($null -ne $Watch -and $Watch.HasExited) {
-            throw "Monize.exe (pid $($Watch.Id)) exited with $($Watch.ExitCode) while waiting for: $What"
+            throw "Pryvanta.exe (pid $($Watch.Id)) exited with $($Watch.ExitCode) while waiting for: $What"
         }
         Start-Sleep -Milliseconds 500
     }
@@ -316,11 +316,11 @@ function Show-FailureReport {
 # Stops everything this run started and removes what it installed. Never
 # throws: it runs after a failure, whose message matters more.
 function Invoke-Cleanup {
-    $exe = Join-Path $script:InstallDir 'Monize.exe'
+    $exe = Join-Path $script:InstallDir 'Pryvanta.exe'
     try {
         $running = @($script:Started | Where-Object { -not $_.HasExited })
         if ($running.Count -gt 0 -and (Test-Path -LiteralPath $exe)) {
-            $null = Invoke-Executable -FilePath $exe -Arguments '--quit' -TimeoutSeconds $QuitTimeoutSeconds -Label 'cleanup: Monize.exe --quit' -Environment $script:AppEnvironment
+            $null = Invoke-Executable -FilePath $exe -Arguments '--quit' -TimeoutSeconds $QuitTimeoutSeconds -Label 'cleanup: Pryvanta.exe --quit' -Environment $script:AppEnvironment
         }
     }
     catch {
@@ -335,7 +335,7 @@ function Invoke-Cleanup {
         foreach ($leftover in (Get-InstallProcess $script:InstallDir)) {
             Stop-Process -Id $leftover.ProcessId -Force -ErrorAction SilentlyContinue
         }
-        $uninstaller = Join-Path $script:InstallDir 'Uninstall Monize.exe'
+        $uninstaller = Join-Path $script:InstallDir 'Uninstall Pryvanta.exe'
         if (Test-Path -LiteralPath $uninstaller) {
             try {
                 $null = Invoke-Executable -FilePath $uninstaller -Arguments "/currentuser /S _?=$script:InstallDir" -TimeoutSeconds $InstallerTimeoutSeconds -Label 'cleanup: uninstall'
@@ -350,7 +350,7 @@ function Invoke-Cleanup {
 
 # --- Steps -----------------------------------------------------------------
 
-function Invoke-MonizeLaunch {
+function Invoke-PryvantaLaunch {
     $info = [System.Diagnostics.ProcessStartInfo]::new($script:Exe)
     $info.UseShellExecute = $false
     $info.WorkingDirectory = $script:InstallDir
@@ -360,7 +360,7 @@ function Invoke-MonizeLaunch {
     }
     $process = [System.Diagnostics.Process]::Start($info)
     $script:Started.Add($process)
-    Write-Detail "Monize.exe started, pid $($process.Id)"
+    Write-Detail "Pryvanta.exe started, pid $($process.Id)"
     return $process
 }
 
@@ -409,11 +409,11 @@ function Assert-Profile([string] $Origin, [Microsoft.PowerShell.Commands.WebRequ
 }
 
 function Invoke-Quit([string] $When) {
-    $code = Invoke-Executable -FilePath $script:Exe -Arguments '--quit' -TimeoutSeconds $QuitTimeoutSeconds -Label "Monize.exe --quit ($When)" -Environment $script:AppEnvironment
-    Assert-True ($code -eq 0) "Monize.exe --quit ($When) exited with $code (3 means it gave up waiting for the running shell)"
+    $code = Invoke-Executable -FilePath $script:Exe -Arguments '--quit' -TimeoutSeconds $QuitTimeoutSeconds -Label "Pryvanta.exe --quit ($When)" -Environment $script:AppEnvironment
+    Assert-True ($code -eq 0) "Pryvanta.exe --quit ($When) exited with $code (3 means it gave up waiting for the running shell)"
     foreach ($process in $script:Started) {
         if (-not $process.HasExited) {
-            Assert-True ($process.WaitForExit(10000)) "Monize.exe pid $($process.Id) is still running after --quit returned"
+            Assert-True ($process.WaitForExit(10000)) "Pryvanta.exe pid $($process.Id) is still running after --quit returned"
         }
     }
     try {
@@ -448,9 +448,9 @@ function Assert-LoopbackOnly($Ports) {
 function Assert-RlsEnforced([string] $When) {
     $log = Join-Path (Join-Path $DataDir 'logs') 'backend.log'
     Assert-True (Test-Path -LiteralPath $log) "no backend log at $log ($When)"
-    $verified = @(Select-String -LiteralPath $log -SimpleMatch -Pattern 'RLS_MODE=enforce verified: connected as \"monize_app\"')
-    Assert-True ($verified.Count -gt 0) "the backend did not report row-level security enforced as monize_app ($When)"
-    Write-Detail "row-level security enforced as monize_app ($($verified.Count) boot(s) logged)"
+    $verified = @(Select-String -LiteralPath $log -SimpleMatch -Pattern 'RLS_MODE=enforce verified: connected as \"pryvanta_app\"')
+    Assert-True ($verified.Count -gt 0) "the backend did not report row-level security enforced as pryvanta_app ($When)"
+    Write-Detail "row-level security enforced as pryvanta_app ($($verified.Count) boot(s) logged)"
 }
 
 function Assert-DataIntact([string] $When) {
@@ -459,7 +459,7 @@ function Assert-DataIntact([string] $When) {
 }
 
 function Invoke-Uninstall([string] $Switches, [string] $Label) {
-    $uninstaller = Join-Path $script:InstallDir 'Uninstall Monize.exe'
+    $uninstaller = Join-Path $script:InstallDir 'Uninstall Pryvanta.exe'
     Assert-True (Test-Path -LiteralPath $uninstaller) "$uninstaller is missing"
     # The switches of the HKCU entry's QuietUninstallString, plus _?=, which
     # keeps the uninstaller from copying itself to %TEMP% and returning at
@@ -504,19 +504,19 @@ if ($Installer -eq '') {
 }
 $Installer = (Resolve-Path -LiteralPath $Installer).ProviderPath
 
-$script:InstallDir = Join-Path $env:LOCALAPPDATA 'Programs\Monize'
-$script:Exe = Join-Path $script:InstallDir 'Monize.exe'
-$script:UninstallCommand = '"' + (Join-Path $script:InstallDir 'Uninstall Monize.exe') + '"'
-$DefaultDataDir = Join-Path $env:LOCALAPPDATA 'Monize'
+$script:InstallDir = Join-Path $env:LOCALAPPDATA 'Programs\Pryvanta'
+$script:Exe = Join-Path $script:InstallDir 'Pryvanta.exe'
+$script:UninstallCommand = '"' + (Join-Path $script:InstallDir 'Uninstall Pryvanta.exe') + '"'
+$DefaultDataDir = Join-Path $env:LOCALAPPDATA 'Pryvanta'
 $DefaultDataPreexisted = Test-Path -LiteralPath $DefaultDataDir
 
 if ((Test-Path -LiteralPath $script:InstallDir) -or @(Get-UninstallEntry $UserUninstallRoot).Count -gt 0) {
-    Write-Host "Monize is already installed for this user ($script:InstallDir). This script installs and uninstalls it; uninstall it first."
+    Write-Host "Pryvanta is already installed for this user ($script:InstallDir). This script installs and uninstalls it; uninstall it first."
     exit 2
 }
 
 if ($DataDir -eq '') {
-    $DataDir = Join-Path ([System.IO.Path]::GetTempPath()) "monize smoke $([System.Guid]::NewGuid().ToString('N').Substring(0, 8))"
+    $DataDir = Join-Path ([System.IO.Path]::GetTempPath()) "pryvanta smoke $([System.Guid]::NewGuid().ToString('N').Substring(0, 8))"
 }
 $DataDir = [System.IO.Path]::GetFullPath($DataDir)
 if (Test-Path -LiteralPath $DataDir) {
@@ -526,8 +526,8 @@ if (Test-Path -LiteralPath $DataDir) {
     }
 }
 $script:AppEnvironment = @{
-    MONIZE_DATA_DIR         = $DataDir
-    MONIZE_INSECURE_SECRETS = '1'
+    PRYVANTA_DATA_DIR         = $DataDir
+    PRYVANTA_INSECURE_SECRETS = '1'
 }
 
 Write-Host "Installer:      $Installer"
@@ -546,7 +546,7 @@ try {
     Write-Step 'Silent install into the per-user default'
     Invoke-Install 'install (/S)'
     foreach ($relative in @(
-            'Uninstall Monize.exe',
+            'Uninstall Pryvanta.exe',
             'resources\backend\dist\main.js',
             'resources\frontend\server.js',
             'resources\postgres\bin\postgres.exe',
@@ -559,18 +559,18 @@ try {
     }
     $webp = @(Get-ChildItem -LiteralPath (Join-Path $script:InstallDir 'resources\backend\help\images') -Filter '*.webp' -File -ErrorAction SilentlyContinue)
     Assert-True ($webp.Count -gt 0) 'the installation carries no WebP help screenshots (was cwebp on PATH when it was staged?)'
-    $uninstallerLevels = @(Get-ExecutionLevel (Join-Path $script:InstallDir 'Uninstall Monize.exe'))
+    $uninstallerLevels = @(Get-ExecutionLevel (Join-Path $script:InstallDir 'Uninstall Pryvanta.exe'))
     Assert-True (($uninstallerLevels.Count -eq 1) -and ($uninstallerLevels[0] -eq 'asInvoker')) "the uninstaller's manifest requests '$($uninstallerLevels -join ', ')', expected asInvoker"
     $entries = @(Get-UninstallEntry $UserUninstallRoot)
-    Assert-True ($entries.Count -eq 1) "expected one HKCU uninstall entry named Monize, found $($entries.Count)"
+    Assert-True ($entries.Count -eq 1) "expected one HKCU uninstall entry named Pryvanta, found $($entries.Count)"
     $uninstallString = Get-UninstallValue $entries[0] 'UninstallString'
     Assert-True ($uninstallString.StartsWith($script:UninstallCommand, [System.StringComparison]::OrdinalIgnoreCase)) "the HKCU uninstall entry's UninstallString is '$uninstallString', expected it to start with $script:UninstallCommand"
     foreach ($root in $MachineUninstallRoots) {
-        Assert-True (@(Get-UninstallEntry $root).Count -eq 0) "a per-machine uninstall entry named Monize exists under $root"
+        Assert-True (@(Get-UninstallEntry $root).Count -eq 0) "a per-machine uninstall entry named Pryvanta exists under $root"
     }
 
     Write-Step 'First launch'
-    $main = Invoke-MonizeLaunch
+    $main = Invoke-PryvantaLaunch
     $ports = Wait-Ready $main
     Assert-PersistedPort $ports 'first launch'
     $origin = "http://127.0.0.1:$($ports.frontend)"
@@ -601,14 +601,14 @@ try {
     Write-Step 'The backend runs as the runtime role with row-level security enforced'
     Assert-RlsEnforced 'first launch'
 
-    Write-Step 'Quit with Monize.exe --quit'
+    Write-Step 'Quit with Pryvanta.exe --quit'
     Invoke-Quit 'first launch'
     foreach ($port in @($ports.frontend, $ports.backend, $ports.postgres)) {
         Assert-True (@(Get-ListeningPid $port).Count -eq 0) "port $port is still listening after --quit"
     }
 
     Write-Step 'Relaunch: same ports, the same user signs in'
-    $main = Invoke-MonizeLaunch
+    $main = Invoke-PryvantaLaunch
     $relaunchPorts = Wait-Ready $main
     Assert-PersistedPort $relaunchPorts 'relaunch'
     $session = Invoke-SignIn -Origin $origin -Email $email -Password $password
@@ -626,15 +626,15 @@ try {
     Assert-True ($children -notcontains $main.Id) 'the main process itself owns the backend or frontend port'
     Write-Detail "main $($main.Id), backend $($backendPids[0]), frontend $($frontendPids[0]), postgres $postmaster"
     Stop-Process -Id $main.Id -Force
-    Assert-True ($main.WaitForExit(10000)) "Monize.exe pid $($main.Id) survived Stop-Process -Force"
+    Assert-True ($main.WaitForExit(10000)) "Pryvanta.exe pid $($main.Id) survived Stop-Process -Force"
     Wait-Until -What 'the backend and frontend exited and freed their ports' -TimeoutSeconds $OrphanExitSeconds -Condition {
         @($children | Where-Object { Test-ProcessAlive $_ }).Count -eq 0 -and
         @(Get-ListeningPid $relaunchPorts.backend).Count -eq 0 -and
         @(Get-ListeningPid $relaunchPorts.frontend).Count -eq 0
     }
     try {
-        Wait-Until -What 'no Monize.exe left in the installation folder' -TimeoutSeconds $SettleSeconds -Condition {
-            @(Get-InstallProcess $script:InstallDir | Where-Object { $_.Name -ieq 'Monize.exe' }).Count -eq 0
+        Wait-Until -What 'no Pryvanta.exe left in the installation folder' -TimeoutSeconds $SettleSeconds -Condition {
+            @(Get-InstallProcess $script:InstallDir | Where-Object { $_.Name -ieq 'Pryvanta.exe' }).Count -eq 0
         }
     }
     catch {
@@ -644,7 +644,7 @@ try {
     Assert-True (@(Get-ListeningPid $relaunchPorts.postgres) -contains $postmaster) "postgres.exe pid $postmaster stopped listening on $($relaunchPorts.postgres)"
 
     Write-Step 'Relaunch after the kill: the leftover server is stopped, same ports'
-    $main = Invoke-MonizeLaunch
+    $main = Invoke-PryvantaLaunch
     $recoveredPorts = Wait-Ready $main
     Assert-PersistedPort $recoveredPorts 'relaunch after the kill'
     Assert-True (-not (Test-SameProcess $postmaster $postmasterStart)) "the leftover postgres.exe pid $postmaster is still running after the relaunch"
@@ -656,10 +656,10 @@ try {
     $refused = @("$DefaultDataDir\smoke-refusal")
     if (-not $DefaultDataPreexisted) { $refused = @($DefaultDataDir) + $refused }
     foreach ($target in $refused) {
-        $existedBefore = Test-Path -LiteralPath (Join-Path $target 'Monize.exe')
+        $existedBefore = Test-Path -LiteralPath (Join-Path $target 'Pryvanta.exe')
         $code = Invoke-Executable -FilePath $Installer -Arguments "/S /D=$target" -TimeoutSeconds $InstallerTimeoutSeconds -Label "install (/S /D=$target)"
         Assert-True ($code -ne 0) "a silent install into $target exited 0"
-        Assert-True ($existedBefore -or -not (Test-Path -LiteralPath (Join-Path $target 'Monize.exe'))) "a refused install still wrote $target\Monize.exe"
+        Assert-True ($existedBefore -or -not (Test-Path -LiteralPath (Join-Path $target 'Pryvanta.exe'))) "a refused install still wrote $target\Pryvanta.exe"
     }
     Assert-True (Test-Path -LiteralPath $script:Exe) 'a refused install removed the existing installation'
     $entries = @(Get-UninstallEntry $UserUninstallRoot)
@@ -686,7 +686,7 @@ try {
         Set-Content -LiteralPath (Join-Path $DefaultDataDir 'smoke-marker.txt') -Value 'created by desktop/scripts/smoke-install.ps1'
         Invoke-Uninstall '/currentuser /S --remove-data' 'uninstall (/currentuser /S --remove-data)'
         Assert-True (-not (Test-Path -LiteralPath $DefaultDataDir)) "uninstall --remove-data left $DefaultDataDir behind"
-        Assert-DataIntact 'after uninstall --remove-data (MONIZE_DATA_DIR is never removed)'
+        Assert-DataIntact 'after uninstall --remove-data (PRYVANTA_DATA_DIR is never removed)'
     }
 
     Write-Host ''

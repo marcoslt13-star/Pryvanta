@@ -115,7 +115,7 @@ import { applyKmySyncUpdates } from "../kmy/sync/kmy-sync-update";
 import { KmySyncResult, summarizeKmySync } from "../kmy/sync/kmy-sync-summary";
 
 /**
- * Runs a `.mny` import: staged bytes in, Monize rows and a verification report
+ * Runs a `.mny` import: staged bytes in, Pryvanta rows and a verification report
  * out.
  *
  * The whole **write** is one transaction, so a failure *before it commits*
@@ -542,7 +542,7 @@ export class MnyImportService {
           detail: `delta ${account.delta}`,
         })),
       // The mapper's own LOT check compares against its replay; this one
-      // compares against what Monize actually ended up holding, which is the
+      // compares against what Pryvanta actually ended up holding, which is the
       // number the user sees in their portfolio.
       ...holdings
         .filter((holding) => !holding.matches)
@@ -711,7 +711,7 @@ export class MnyImportService {
       // KMyMoney: the mode, the gate, the entity maps, the locks and the
       // classification, before the first write (docs/specs/kmymoney-sync.md
       // 6). `file` is what the writers write: the mapped entities and the
-      // groups already in Monize taken out. A Money file is written whole.
+      // groups already in Pryvanta taken out. A Money file is written whole.
       const kmy: KmySyncSession | null =
         parsed.sourceFormat === "kmy"
           ? await prepareKmySync(manager, userId, parsed)
@@ -797,7 +797,7 @@ export class MnyImportService {
         ...(parsed.moneyPlaces ? { moneyPlaces: parsed.moneyPlaces } : {}),
       });
 
-      // KMyMoney sync: the groups KMyMoney changed and Monize did not, in
+      // KMyMoney sync: the groups KMyMoney changed and Pryvanta did not, in
       // place, under the locks `prepareKmySync` took (spec 6.2).
       const updated = kmy
         ? await applyKmySyncUpdates(manager, kmy.plans, {
@@ -1095,7 +1095,7 @@ export class MnyImportService {
     });
   }
 
-  /** Money `hcat` -> Monize category id, through the mapper's full names. */
+  /** Money `hcat` -> Pryvanta category id, through the mapper's full names. */
   private categoryIdsByHandle(
     parsed: MnyParsedFile,
     idByFullName: ReadonlyMap<string, string>,
@@ -1110,7 +1110,7 @@ export class MnyImportService {
     );
   }
 
-  /** Money `hpay` -> Monize payee id, through the mapper's names. */
+  /** Money `hpay` -> Pryvanta payee id, through the mapper's names. */
   private payeeIdsByHandle(
     parsed: MnyParsedFile,
     idByName: ReadonlyMap<string, string>,
@@ -1198,7 +1198,7 @@ export class MnyImportService {
   }
 
   /**
-   * Compares what Monize now holds against Money's open tax lots.
+   * Compares what Pryvanta now holds against Money's open tax lots.
    *
    * The mapper already cross-checked its own replay against the lots; this is
    * the reading that matters to the user, because it is what their portfolio

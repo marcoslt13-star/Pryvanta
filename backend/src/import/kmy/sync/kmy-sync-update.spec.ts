@@ -113,7 +113,7 @@ describe("applyKmySyncUpdates (spec 6.2)", () => {
     expect(
       fake.repositories.get("TransactionTag")?.insert,
     ).toHaveBeenCalledWith([{ transactionId: "t-1", tagId: "tag-3" }]);
-    // The rules pass sees the Monize row.
+    // The rules pass sees the Pryvanta row.
     expect(result.rows[0].id).toBe("t-1");
     expect([...result.affectedAccountIds]).toEqual(["acc-1"]);
   });

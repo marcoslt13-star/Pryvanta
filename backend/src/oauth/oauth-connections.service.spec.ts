@@ -14,7 +14,7 @@ jest.mock("./postgres.adapter", () => ({
 }));
 
 const USER = "11111111-1111-1111-1111-111111111111";
-const RESOURCE = "https://monize.test/api/v1/mcp";
+const RESOURCE = "https://pryvanta.test/api/v1/mcp";
 const findGrants = findGrantsForAccount as jest.MockedFunction<
   typeof findGrantsForAccount
 >;
@@ -29,7 +29,7 @@ function grant(overrides: Partial<AccountGrantRow> = {}): AccountGrantRow {
       accountId: USER,
       clientId: "client-1",
       iat: 1_800_000_000,
-      resources: { [RESOURCE]: "monize:read monize:write" },
+      resources: { [RESOURCE]: "pryvanta:read pryvanta:write" },
     },
     expiresAt: new Date("2027-01-15T00:00:00.000Z"),
     lastUsedAt: new Date("2027-01-02T03:04:05.000Z"),
@@ -154,8 +154,8 @@ describe("OAuthConnectionsService", () => {
           clientId: "client-1",
           iat: "soon",
           resources: {
-            [RESOURCE]: "openid monize:read",
-            "https://other.test": "monize:write",
+            [RESOURCE]: "openid pryvanta:read",
+            "https://other.test": "pryvanta:write",
           },
         },
         expiresAt: null,

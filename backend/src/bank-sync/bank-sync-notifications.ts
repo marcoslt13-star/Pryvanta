@@ -208,14 +208,14 @@ export interface BankSyncImportedFacts extends BankConnectionFacts {
   /** How many bank accounts of the connection synced. */
   accounts: number;
   /**
-   * The Monize accounts the notice opens the Transactions page on: the ones the
+   * The Pryvanta accounts the notice opens the Transactions page on: the ones the
    * sync imported into, else every one it synced (`importedAccountIds`).
    */
   accountIds: readonly string[];
 }
 
 /**
- * The Monize accounts an import notice is about: those a synced bank account
+ * The Pryvanta accounts an import notice is about: those a synced bank account
  * imported into, else, when nothing was imported, every one that synced. Each
  * once, in the order the sync reached them.
  */
@@ -374,7 +374,7 @@ export function notificationAccountLabel(
 
 /**
  * The failure code a notification carries. A provider that rejects the
- * application credentials (`unauthorized`) and credentials Monize cannot read
+ * application credentials (`unauthorized`) and credentials Pryvanta cannot read
  * (`credentials`) are one repair for the reader, so they are one code.
  */
 export function notificationFailureCode(code: string): string {

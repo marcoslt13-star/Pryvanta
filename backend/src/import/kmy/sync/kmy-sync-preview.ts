@@ -31,7 +31,7 @@ export function previewKmySync(
 /**
  * The account options a sync parses with (docs/specs/kmymoney-sync.md 6.4): an
  * account this file's earlier imports mapped is always included, whatever the
- * wizard sent or `importClosedAccounts` says, and in the Monize account's
+ * wizard sent or `importClosedAccounts` says, and in the Pryvanta account's
  * currency, so its new rows carry the currency of the account they land in
  * (a currency code is derived from the account). Null when nothing changes.
  */

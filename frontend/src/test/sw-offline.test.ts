@@ -64,7 +64,7 @@ function loadServiceWorker(fetchImpl: (request: unknown) => Promise<unknown>): H
   });
   vm.runInContext(swSource, context);
 
-  const dispatchNavigation = (url = 'https://monize.test/dashboard') => {
+  const dispatchNavigation = (url = 'https://pryvanta.test/dashboard') => {
     let captured: Promise<Response> | undefined;
     const event = {
       request: { method: 'GET', mode: 'navigate', url },
@@ -226,7 +226,7 @@ describe('service worker navigation fallback', () => {
       request: {
         method: 'GET',
         mode: 'cors',
-        url: 'https://monize.test/api/v1/accounts',
+        url: 'https://pryvanta.test/api/v1/accounts',
       },
       respondWith: () => {
         intercepted = true;

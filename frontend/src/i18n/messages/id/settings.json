@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "{amount} per {date}",
       "balanceNotReported": "Tidak dilaporkan oleh bank",
       "balanceNotSynced": "Belum disinkronkan",
-      "monizeBalance": "Saldo Pryvanta",
+      "pryvantaBalance": "Saldo Pryvanta",
       "difference": "Selisih",
       "differenceHelp": "Saldo bank adalah saldo yang dilaporkan bank pada tanggal yang ditampilkan. Saldo ini dapat mencakup transaksi yang belum dibukukan bank, atau dibukukan setelah tanggal tersebut, sehingga selisih kecil di antara sinkronisasi adalah hal yang wajar.",
-      "differenceHidden": "Saldo bank dalam {bankCurrency} dan akun Pryvanta dalam {monizeCurrency}, sehingga selisih tidak ditampilkan.",
+      "differenceHidden": "Saldo bank dalam {bankCurrency} dan akun Pryvanta dalam {pryvantaCurrency}, sehingga selisih tidak ditampilkan.",
       "deletedNote": "Transaksi yang Anda hapus di Pryvanta tidak diimpor lagi oleh sinkronisasi berikutnya, sehingga baris yang dihapus tetap terhapus.",
       "createNew": "Buat akun baru",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "Bank melaporkan akun ini sebagai kartu, tetapi jenis {account} adalah {type}, bukan {creditCard}. Transaksi kartu akan diimpor ke jenis akun yang salah.",
-      "monizeCard": "Jenis {account} adalah {creditCard}, tetapi bank melaporkan akun ini sebagai: {bankType}. Pastikan ini rekening bank yang benar.",
+      "pryvantaCard": "Jenis {account} adalah {creditCard}, tetapi bank melaporkan akun ini sebagai: {bankType}. Pastikan ini rekening bank yang benar.",
       "confirm": "Saya mengerti, tautkan akun ini tetap"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "Mengimpor...",
       "importFailed": "Transaksi tidak dapat diimpor",
       "planChanged": "Data bank berubah sejak pratinjau ini, sehingga tidak ada yang diimpor. Pratinjau dibaca ulang: periksa dan impor sekali lagi.",
-      "monizeBalance": "Saldo Pryvanta sekarang",
+      "pryvantaBalance": "Saldo Pryvanta sekarang",
       "balanceAfter": "Saldo Pryvanta setelah impor",
       "bankBalance": "Saldo bank",
       "bankBalanceAsOf": "{amount} per {date}",
       "bankBalanceNotReported": "Tidak dilaporkan oleh bank",
       "difference": "Selisih setelah impor",
       "differenceHelp": "Saldo bank dikurangi saldo Pryvanta setelah impor. Nol berarti keduanya sama. Saldo bank dapat mencakup transaksi yang belum dibukukan bank, jadi selisih kecil itu normal.",
-      "differenceHidden": "Saldo bank dalam {bankCurrency} dan akun Pryvanta dalam {monizeCurrency}, sehingga selisih tidak ditampilkan.",
+      "differenceHidden": "Saldo bank dalam {bankCurrency} dan akun Pryvanta dalam {pryvantaCurrency}, sehingga selisih tidak ditampilkan.",
       "filterLabel": "Tampilkan transaksi",
       "filter": {
         "all": "Semua",

@@ -512,7 +512,7 @@
     "step3": "Mulai loop agen agar Claude mendengarkan kueri dari Pryvanta:",
     "loopPrompt": "Loop forever: call get_next_prompt; if hasPrompt is false, call it again; otherwise handle the request with the Pryvanta tools and call post_response with the answer; then repeat.",
     "codexHeading": "Atau gunakan Codex",
-    "codexNote": "Tambahkan ini ke ~/.codex/config.toml, atur MONIZE_TOKEN ke token Anda, lalu jalankan codex dan tempel perintah di atas.",
+    "codexNote": "Tambahkan ini ke ~/.codex/config.toml, atur PRYVANTA_TOKEN ke token Anda, lalu jalankan codex dan tempel perintah di atas.",
     "copy": "Salin",
     "copied": "Disalin ke papan klip"
   }

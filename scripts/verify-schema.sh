@@ -30,11 +30,11 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PG_IMAGE="${PG_IMAGE:-mirror.gcr.io/library/postgres:18-alpine@sha256:b6972e1115a4ff8eba5d7f7d19184926d1e16d7d1136ae1e1a7ebf286da0f015}"
 PG_PASSWORD="verify_schema_pw"
-CONTAINER="monize-verify-schema-$$"
+CONTAINER="pryvanta-verify-schema-$$"
 
 cleanup() {
   docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
-  rm -f /tmp/monize-schema-dump.sql /tmp/monize-migrations-dump.sql
+  rm -f /tmp/pryvanta-schema-dump.sql /tmp/pryvanta-migrations-dump.sql
 }
 trap cleanup EXIT
 
@@ -116,9 +116,9 @@ DUMP_OPTS=(--schema-only --no-comments --no-owner --no-privileges --no-tablespac
 
 echo "Dumping schemas..."
 docker exec -e PGPASSWORD="$PG_PASSWORD" "$CONTAINER" \
-  pg_dump "${DUMP_OPTS[@]}" -U postgres db_schema > /tmp/monize-schema-dump.sql
+  pg_dump "${DUMP_OPTS[@]}" -U postgres db_schema > /tmp/pryvanta-schema-dump.sql
 docker exec -e PGPASSWORD="$PG_PASSWORD" "$CONTAINER" \
-  pg_dump "${DUMP_OPTS[@]}" -U postgres db_migrations > /tmp/monize-migrations-dump.sql
+  pg_dump "${DUMP_OPTS[@]}" -U postgres db_migrations > /tmp/pryvanta-migrations-dump.sql
 
 # Normalize: strip pg_dump headers, SET statements, comments, blank lines,
 # and the per-run \restrict/\unrestrict tokens pg_dump adds for security
@@ -136,7 +136,7 @@ normalize() {
     "$1"
 }
 
-if diff -u <(normalize /tmp/monize-schema-dump.sql) <(normalize /tmp/monize-migrations-dump.sql) > /tmp/monize-schema-diff.txt; then
+if diff -u <(normalize /tmp/pryvanta-schema-dump.sql) <(normalize /tmp/pryvanta-migrations-dump.sql) > /tmp/pryvanta-schema-diff.txt; then
   # Deliberately precise about what was proven. Both databases start from the
   # current schema.sql (older migrations were rolled into it), so this shows the
   # retained migrations are no-ops when replayed on top of it -- which is also how
@@ -152,7 +152,7 @@ echo "FAIL: replaying the migrations on top of schema.sql changes the schema"
 echo
 echo "Diff (schema.sql <-> migrations applied to fresh db):"
 echo "-----------------------------------------------------"
-cat /tmp/monize-schema-diff.txt
+cat /tmp/pryvanta-schema-diff.txt
 echo "-----------------------------------------------------"
 echo
 echo "Fix: update database/schema.sql to match the migrations,"

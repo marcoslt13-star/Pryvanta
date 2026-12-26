@@ -4,13 +4,13 @@
 
 # Also the AppUserModelID the shell sets at run time: src/shell/app-id.ts holds
 # the same string and src/shell/app-id.spec.ts fails when the two differ.
-appId: com.monize.desktop
+appId: com.pryvanta.desktop
 productName: Pryvanta
 copyright: Copyright (C) Monize contributors. Licensed under AGPL-3.0-only.
 
 # electron-builder writes the description into the installer's (and the
 # uninstaller's) FileDescription, which is the name Task Manager shows for the
-# running setup. Monize.exe's own FileDescription is productName, so this
+# running setup. Pryvanta.exe's own FileDescription is productName, so this
 # changes only the setup programs. The template also puts the description on
 # the shortcuts and in "Installed apps"; build/installer.nsh redefines it there.
 # src/packaging.spec.ts holds this value.
@@ -57,7 +57,7 @@ extraResources:
 # there is nothing to rebuild against Electron's headers.
 npmRebuild: false
 
-# electron-builder signs nothing itself. CI signs Monize.exe and the
+# electron-builder signs nothing itself. CI signs Pryvanta.exe and the
 # installer through SignPath after electron-builder has run, and rebuilds the
 # installer in between (README.md, "Code signing"). A local build stays
 # unsigned, so this stays false.
@@ -74,13 +74,12 @@ compression: normal
 protocols:
   - name: Pryvanta
     schemes:
-      - monize
+      - pryvanta
 
 win:
-  # The file names keep the old one: Monize.exe, and with it the install folder
-  # (electron-builder takes both from here), so an existing installation is
-  # updated in place and finds its data.
-  executableName: Monize
+  # Also names the install folder (electron-builder takes both from here), so
+  # changing it stops an existing installation being updated in place.
+  executableName: Pryvanta
   target:
     - target: nsis
       arch:
@@ -104,8 +103,8 @@ nsis:
   createDesktopShortcut: true
   createStartMenuShortcut: true
   runAfterFinish: true
-  # electron-builder's own switch removes %APPDATA%\Monize (roaming), never
-  # %LOCALAPPDATA%\Monize, and only for one-click installers; it stays off so
+  # electron-builder's own switch removes %APPDATA%\Pryvanta (roaming), never
+  # %LOCALAPPDATA%\Pryvanta, and only for one-click installers; it stays off so
   # that the "Remove my data" choice in build/installer.nsh is the only thing
   # that deletes anything the person owns.
   deleteAppDataOnUninstall: false

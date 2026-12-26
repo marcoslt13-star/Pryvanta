@@ -1,4 +1,4 @@
-; Monize's additions to electron-builder's NSIS installer and uninstaller.
+; Pryvanta's additions to electron-builder's NSIS installer and uninstaller.
 ;
 ; electron-builder includes this file ahead of its own template
 ; (node_modules/app-builder-lib/templates/nsis/) and inserts the macros below
@@ -35,10 +35,10 @@
 
 ; The folder under %LOCALAPPDATA% that holds the person's data. It is
 ; APP_DIR_NAME in src/app-paths.ts; src/packaging.spec.ts holds the two equal.
-!define MONIZE_DATA_DIR_NAME "Monize"
+!define PRYVANTA_DATA_DIR_NAME "Pryvanta"
 
 ; Silent uninstall (/S) keeps the data unless this switch is given.
-!define MONIZE_REMOVE_DATA_SWITCH "--remove-data"
+!define PRYVANTA_REMOVE_DATA_SWITCH "--remove-data"
 
 ; "Move data folder" (src/move/) records where the data went in a file beside
 ; the default data folder: <default data folder>-location.ini, an INI file in
@@ -46,14 +46,14 @@
 ; its journal beside it. src/packaging.spec.ts holds these names, and the
 ; names of what the application creates in a data folder, equal to the
 ; application's own.
-!define MONIZE_LOCATION_SUFFIX "-location.ini"
-!define MONIZE_JOURNAL_SUFFIX "-move.json"
-!define MONIZE_LOCATION_SECTION "location"
-; What makes a folder a Monize data folder: its config.json and, in its
+!define PRYVANTA_LOCATION_SUFFIX "-location.ini"
+!define PRYVANTA_JOURNAL_SUFFIX "-move.json"
+!define PRYVANTA_LOCATION_SECTION "location"
+; What makes a folder a Pryvanta data folder: its config.json and, in its
 ; database folder, the marker the application writes once initdb has finished.
-!define MONIZE_INIT_MARKER "monize.initialized"
+!define PRYVANTA_INIT_MARKER "pryvanta.initialized"
 
-; electron-builder passes the package description ("Monize Setup", set in
+; electron-builder passes the package description ("Pryvanta Setup", set in
 ; electron-builder.yml so that Task Manager names the running setup that) as
 ; APP_DESCRIPTION, and the template also uses it as the shortcuts' comment and
 ; the "Installed apps" comment. Those describe the application, not the setup.
@@ -63,44 +63,44 @@
 !define APP_DESCRIPTION "Pryvanta"
 
 !define UNINSTALL_SECTION_NAME "Remove Pryvanta"
-!define MONIZE_TXT_REMOVE_DATA "Remove my data (%LOCALAPPDATA%\${MONIZE_DATA_DIR_NAME}, or the folder it was moved to)"
+!define PRYVANTA_TXT_REMOVE_DATA "Remove my data (%LOCALAPPDATA%\${PRYVANTA_DATA_DIR_NAME}, or the folder it was moved to)"
 
 !define MUI_DIRECTORYPAGE_TEXT_TOP "Setup will install $(^NameDA) in the following folder. Choose a new or empty folder: the folder that holds your Pryvanta data cannot be used. $_CLICK"
 
-!define MONIZE_TXT_DIR_IS_DATA "Pryvanta cannot be installed in:$\r$\n$INSTDIR$\r$\n$\r$\nThat folder is, contains, or is inside the folder where Pryvanta keeps your data:$\r$\n$monizeDataDirHit$\r$\n$\r$\nUpdating or uninstalling Pryvanta deletes everything in its installation folder, so your data would be lost. Run Setup again and choose another folder."
-!define MONIZE_TXT_DIR_NOT_EMPTY "Pryvanta cannot be installed in:$\r$\n$INSTDIR$\r$\n$\r$\nThat folder already contains other files. Updating or uninstalling Pryvanta deletes everything in its installation folder. Run Setup again and choose a new or empty folder."
-!define MONIZE_TXT_UNINSTALL_HOLDS_DATA "Nothing was removed.$\r$\n$\r$\nThe installation folder holds Pryvanta's data:$\r$\n$INSTDIR$\r$\n$\r$\nRemoving the application would delete that data. Copy the folder somewhere safe, then delete it by hand."
-!define MONIZE_TXT_PER_USER_ONLY "Pryvanta installs for the current user only; /allusers is not supported."
-; The installer's details list (monizeShowDetails, customInstall).
-!define MONIZE_TXT_CHECKING "Checking the installation folder and closing Pryvanta if it is running..."
-!define MONIZE_TXT_UNPACKING "Copying files... this will take some time."
-!define MONIZE_TXT_INSTALLED "Pryvanta is installed."
+!define PRYVANTA_TXT_DIR_IS_DATA "Pryvanta cannot be installed in:$\r$\n$INSTDIR$\r$\n$\r$\nThat folder is, contains, or is inside the folder where Pryvanta keeps your data:$\r$\n$pryvantaDataDirHit$\r$\n$\r$\nUpdating or uninstalling Pryvanta deletes everything in its installation folder, so your data would be lost. Run Setup again and choose another folder."
+!define PRYVANTA_TXT_DIR_NOT_EMPTY "Pryvanta cannot be installed in:$\r$\n$INSTDIR$\r$\n$\r$\nThat folder already contains other files. Updating or uninstalling Pryvanta deletes everything in its installation folder. Run Setup again and choose a new or empty folder."
+!define PRYVANTA_TXT_UNINSTALL_HOLDS_DATA "Nothing was removed.$\r$\n$\r$\nThe installation folder holds Pryvanta's data:$\r$\n$INSTDIR$\r$\n$\r$\nRemoving the application would delete that data. Copy the folder somewhere safe, then delete it by hand."
+!define PRYVANTA_TXT_PER_USER_ONLY "Pryvanta installs for the current user only; /allusers is not supported."
+; The installer's details list (pryvantaShowDetails, customInstall).
+!define PRYVANTA_TXT_CHECKING "Checking the installation folder and closing Pryvanta if it is running..."
+!define PRYVANTA_TXT_UNPACKING "Copying files... this will take some time."
+!define PRYVANTA_TXT_INSTALLED "Pryvanta is installed."
 
 ; ---------------------------------------------------------------------------
 ; Settings
 ; ---------------------------------------------------------------------------
 
-; How long `Monize.exe --quit` may take. The application gives up waiting for
+; How long `Pryvanta.exe --quit` may take. The application gives up waiting for
 ; itself after 120 seconds (QUIT_WAIT_MS in src/shell/quit-wait.ts); this is
 ; the installer's own bound in case the process never returns.
-!define MONIZE_QUIT_TIMEOUT_MS 130000
+!define PRYVANTA_QUIT_TIMEOUT_MS 130000
 ; After that, how many one-second looks to give helper processes that are
 ; still on their way out before anything is terminated.
-!define MONIZE_SETTLE_TRIES 5
+!define PRYVANTA_SETTLE_TRIES 5
 ; And how many rounds of terminating before the person is asked to step in.
-!define MONIZE_KILL_TRIES 5
+!define PRYVANTA_KILL_TRIES 5
 
 !ifdef BUILD_UNINSTALLER
-  !define MONIZE_UN "un."
+  !define PRYVANTA_UN "un."
 !else
-  !define MONIZE_UN ""
+  !define PRYVANTA_UN ""
 !endif
 
-Var monizeDataDir     ; %LOCALAPPDATA%\Monize as the application resolves it
-Var monizeDataDirAlt  ; the same from Windows' own folder table, when it differs
-Var monizeDataDirMoved ; where "Move data folder" put the data, when it did
-Var monizeDataDirPrev  ; the copy that move left behind, until it is deleted
-Var monizeDataDirHit  ; set by MonizeRelationToData: the data folder it found
+Var pryvantaDataDir     ; %LOCALAPPDATA%\Pryvanta as the application resolves it
+Var pryvantaDataDirAlt  ; the same from Windows' own folder table, when it differs
+Var pryvantaDataDirMoved ; where "Move data folder" put the data, when it did
+Var pryvantaDataDirPrev  ; the copy that move left behind, until it is deleted
+Var pryvantaDataDirHit  ; set by PryvantaRelationToData: the data folder it found
 Var pid               ; this process; electron-builder's KILL_PROCESS spares it
 
 ; ---------------------------------------------------------------------------
@@ -110,7 +110,7 @@ Var pid               ; this process; electron-builder's KILL_PROCESS spares it
 ; Stack: path -> the same path in one comparable form: absolute, no "..",
 ; forward slashes or trailing backslash, and with long names for as much of it
 ; as exists, so that an 8.3 alias of a folder compares equal to its real name.
-Function ${MONIZE_UN}MonizeNormalizePath
+Function ${PRYVANTA_UN}PryvantaNormalizePath
   Exch $0
   Push $1
   Push $2
@@ -169,25 +169,25 @@ Function ${MONIZE_UN}MonizeNormalizePath
 FunctionEnd
 
 ; Stack: a default data folder (normalised; may be empty). Reads the pointer
-; beside it into $monizeDataDirMoved and $monizeDataDirPrev, unless an earlier
+; beside it into $pryvantaDataDirMoved and $pryvantaDataDirPrev, unless an earlier
 ; call already found one. A missing file or key leaves them empty.
-Function ${MONIZE_UN}MonizeReadLocation
+Function ${PRYVANTA_UN}PryvantaReadLocation
   Exch $0
   Push $1
   ${If} $0 != ""
-  ${AndIf} $monizeDataDirMoved == ""
-  ${AndIf} ${FileExists} "$0${MONIZE_LOCATION_SUFFIX}"
-    ReadINIStr $1 "$0${MONIZE_LOCATION_SUFFIX}" "${MONIZE_LOCATION_SECTION}" "dataDir"
+  ${AndIf} $pryvantaDataDirMoved == ""
+  ${AndIf} ${FileExists} "$0${PRYVANTA_LOCATION_SUFFIX}"
+    ReadINIStr $1 "$0${PRYVANTA_LOCATION_SUFFIX}" "${PRYVANTA_LOCATION_SECTION}" "dataDir"
     ${If} $1 != ""
       Push $1
-      Call ${MONIZE_UN}MonizeNormalizePath
-      Pop $monizeDataDirMoved
+      Call ${PRYVANTA_UN}PryvantaNormalizePath
+      Pop $pryvantaDataDirMoved
     ${EndIf}
-    ReadINIStr $1 "$0${MONIZE_LOCATION_SUFFIX}" "${MONIZE_LOCATION_SECTION}" "previousDataDir"
+    ReadINIStr $1 "$0${PRYVANTA_LOCATION_SUFFIX}" "${PRYVANTA_LOCATION_SECTION}" "previousDataDir"
     ${If} $1 != ""
       Push $1
-      Call ${MONIZE_UN}MonizeNormalizePath
-      Pop $monizeDataDirPrev
+      Call ${PRYVANTA_UN}PryvantaNormalizePath
+      Pop $pryvantaDataDirPrev
     ${EndIf}
     ClearErrors
   ${EndIf}
@@ -195,26 +195,26 @@ Function ${MONIZE_UN}MonizeReadLocation
   Pop $0
 FunctionEnd
 
-; Sets $monizeDataDir and $monizeDataDirAlt. The application reads the
+; Sets $pryvantaDataDir and $pryvantaDataDirAlt. The application reads the
 ; LOCALAPPDATA environment variable (src/app-paths.ts), so that is the first
 ; answer; Windows' own answer for the current user is kept as a second one
 ; when the two differ. Both are empty when neither is known. Also sets
-; $monizeDataDirMoved and $monizeDataDirPrev from the pointer that "Move data
+; $pryvantaDataDirMoved and $pryvantaDataDirPrev from the pointer that "Move data
 ; folder" leaves beside the default folder; both are empty for an install
 ; that never moved its data.
-Function ${MONIZE_UN}MonizeFindDataDir
+Function ${PRYVANTA_UN}PryvantaFindDataDir
   Push $0
   Push $1
-  StrCpy $monizeDataDir ""
-  StrCpy $monizeDataDirAlt ""
-  StrCpy $monizeDataDirMoved ""
-  StrCpy $monizeDataDirPrev ""
+  StrCpy $pryvantaDataDir ""
+  StrCpy $pryvantaDataDirAlt ""
+  StrCpy $pryvantaDataDirMoved ""
+  StrCpy $pryvantaDataDirPrev ""
 
   ReadEnvStr $0 LOCALAPPDATA
   ${If} $0 != ""
-    Push "$0\${MONIZE_DATA_DIR_NAME}"
-    Call ${MONIZE_UN}MonizeNormalizePath
-    Pop $monizeDataDir
+    Push "$0\${PRYVANTA_DATA_DIR_NAME}"
+    Call ${PRYVANTA_UN}PryvantaNormalizePath
+    Pop $pryvantaDataDir
   ${EndIf}
 
   ; CSIDL_LOCAL_APPDATA, whatever SetShellVarContext says
@@ -222,20 +222,20 @@ Function ${MONIZE_UN}MonizeFindDataDir
   System::Call 'shell32::SHGetFolderPathW(p 0, i 0x1c, p 0, i 0, w .r0) i .r1'
   ${If} $1 == 0
   ${AndIf} $0 != ""
-    Push "$0\${MONIZE_DATA_DIR_NAME}"
-    Call ${MONIZE_UN}MonizeNormalizePath
+    Push "$0\${PRYVANTA_DATA_DIR_NAME}"
+    Call ${PRYVANTA_UN}PryvantaNormalizePath
     Pop $0
-    ${If} $monizeDataDir == ""
-      StrCpy $monizeDataDir $0
-    ${ElseIf} $monizeDataDir != $0
-      StrCpy $monizeDataDirAlt $0
+    ${If} $pryvantaDataDir == ""
+      StrCpy $pryvantaDataDir $0
+    ${ElseIf} $pryvantaDataDir != $0
+      StrCpy $pryvantaDataDirAlt $0
     ${EndIf}
   ${EndIf}
 
-  Push $monizeDataDir
-  Call ${MONIZE_UN}MonizeReadLocation
-  Push $monizeDataDirAlt
-  Call ${MONIZE_UN}MonizeReadLocation
+  Push $pryvantaDataDir
+  Call ${PRYVANTA_UN}PryvantaReadLocation
+  Push $pryvantaDataDirAlt
+  Call ${PRYVANTA_UN}PryvantaReadLocation
 
   Pop $1
   Pop $0
@@ -244,7 +244,7 @@ FunctionEnd
 ; Stack: A, B (both normalised; B on top) -> how folder A stands to folder B:
 ; "same", "inside" (A is under B), "contains" (B is under A) or "" (apart, or
 ; either is unknown). Names compare without regard to case, as Windows does.
-Function ${MONIZE_UN}MonizeRelation
+Function ${PRYVANTA_UN}PryvantaRelation
   Exch $1
   Exch
   Exch $0
@@ -258,7 +258,7 @@ Function ${MONIZE_UN}MonizeRelation
     ${If} $0 == $1
       StrCpy $4 "same"
     ${Else}
-      ; compare whole names: "C:\a\Monize" is not inside "C:\a\Mon"
+      ; compare whole names: "C:\a\Pryvanta" is not inside "C:\a\Mon"
       StrCpy $2 $0 1 -1
       ${If} $2 != "\"
         StrCpy $0 "$0\"
@@ -284,7 +284,7 @@ Function ${MONIZE_UN}MonizeRelation
   ; The stack holds, from the top: $4, $3, $2, the caller's $0, the caller's
   ; $1. Both registers go back to the caller as they were, and the answer is
   ; left on the stack. (Restoring them crosswise, as this once did, made
-  ; every comparison after the first in MonizeRelationToData compare the
+  ; every comparison after the first in PryvantaRelationToData compare the
   ; wrong folder.)
   StrCpy $0 $4
   Pop $4
@@ -295,53 +295,53 @@ Function ${MONIZE_UN}MonizeRelation
   Pop $1
 FunctionEnd
 
-; In MonizeRelationToData: $0 = the folder, $1 = the answer so far. Tries one
+; In PryvantaRelationToData: $0 = the folder, $1 = the answer so far. Tries one
 ; more data folder while there is no answer yet.
-!macro monizeTryRelation CANDIDATE
+!macro pryvantaTryRelation CANDIDATE
   ${If} $1 == ""
     Push $0
     Push ${CANDIDATE}
-    Call ${MONIZE_UN}MonizeRelation
+    Call ${PRYVANTA_UN}PryvantaRelation
     Pop $1
     ${If} $1 != ""
-      StrCpy $monizeDataDirHit ${CANDIDATE}
+      StrCpy $pryvantaDataDirHit ${CANDIDATE}
     ${EndIf}
   ${EndIf}
 !macroend
 
 ; Stack: folder -> how it stands to a folder that holds the person's data, as
-; MonizeRelation says: the default data folder (either answer for it), the
+; PryvantaRelation says: the default data folder (either answer for it), the
 ; folder the data was moved to, or the copy a move left behind. Sets
-; $monizeDataDirHit to the one it found, and the variables MonizeFindDataDir
+; $pryvantaDataDirHit to the one it found, and the variables PryvantaFindDataDir
 ; sets.
-Function ${MONIZE_UN}MonizeRelationToData
+Function ${PRYVANTA_UN}PryvantaRelationToData
   Exch $0
   Push $1
-  Call ${MONIZE_UN}MonizeFindDataDir
+  Call ${PRYVANTA_UN}PryvantaFindDataDir
   Push $0
-  Call ${MONIZE_UN}MonizeNormalizePath
+  Call ${PRYVANTA_UN}PryvantaNormalizePath
   Pop $0
-  StrCpy $monizeDataDirHit ""
+  StrCpy $pryvantaDataDirHit ""
   StrCpy $1 ""
-  !insertmacro monizeTryRelation $monizeDataDir
-  !insertmacro monizeTryRelation $monizeDataDirAlt
-  !insertmacro monizeTryRelation $monizeDataDirMoved
-  !insertmacro monizeTryRelation $monizeDataDirPrev
+  !insertmacro pryvantaTryRelation $pryvantaDataDir
+  !insertmacro pryvantaTryRelation $pryvantaDataDirAlt
+  !insertmacro pryvantaTryRelation $pryvantaDataDirMoved
+  !insertmacro pryvantaTryRelation $pryvantaDataDirPrev
   StrCpy $0 $1
   Pop $1
   Exch $0
 FunctionEnd
 
 ; ---------------------------------------------------------------------------
-; Installer: where Monize may be installed
+; Installer: where Pryvanta may be installed
 ; ---------------------------------------------------------------------------
 
 !ifndef BUILD_UNINSTALLER
 
-; Stack: folder -> why Monize must not be installed there: "data", "notempty"
+; Stack: folder -> why Pryvanta must not be installed there: "data", "notempty"
 ; or "" when it may.
 ;
-; "data": the folder is, contains, or is inside %LOCALAPPDATA%\Monize, or
+; "data": the folder is, contains, or is inside %LOCALAPPDATA%\Pryvanta, or
 ; the folder the data was moved to, or the copy a move left behind. The
 ; uninstaller deletes the installation folder with everything in it, on every
 ; update as well as on an uninstall, so this is the one way the installer
@@ -349,11 +349,11 @@ FunctionEnd
 ; product name to whatever is chosen, so choosing %LOCALAPPDATA% itself yields
 ; exactly the data folder.
 ;
-; "notempty": the folder exists, holds something, and is not a Monize
+; "notempty": the folder exists, holds something, and is not a Pryvanta
 ; installation. The same deletion would take those files with it; and a data
 ; folder reached under another name (a junction, a mapped drive) is refused
 ; here by its contents.
-Function MonizeInstDirProblem
+Function PryvantaInstDirProblem
   Exch $0
   Push $1
   Push $2
@@ -361,7 +361,7 @@ Function MonizeInstDirProblem
 
   StrCpy $3 ""
   Push $0
-  Call MonizeRelationToData
+  Call PryvantaRelationToData
   Pop $1
   ${If} $1 != ""
     StrCpy $3 "data"
@@ -389,10 +389,10 @@ Function MonizeInstDirProblem
   Exch $0
 FunctionEnd
 
-!macro monizeDefineVerifyInstDir
+!macro pryvantaDefineVerifyInstDir
   ; Runs each time the folder on the directory page changes; Abort greys out
   ; Next. The page's own text says which folders are refused. This is a
-  ; convenience: the check that decides is monizeRefuseBadInstDir, which also
+  ; convenience: the check that decides is pryvantaRefuseBadInstDir, which also
   ; covers a silent install and /D=.
   Function .onVerifyInstDir
     Push $0
@@ -405,7 +405,7 @@ FunctionEnd
       StrCpy $1 "$1\${APP_FILENAME}"
     ${EndIf}
     Push $1
-    Call MonizeInstDirProblem
+    Call PryvantaInstDirProblem
     Pop $0
     ${If} $0 != ""
       Pop $1
@@ -417,16 +417,16 @@ FunctionEnd
   FunctionEnd
 !macroend
 
-!macro monizeRefuseBadInstDir
+!macro pryvantaRefuseBadInstDir
   Push $INSTDIR
-  Call MonizeInstDirProblem
+  Call PryvantaInstDirProblem
   Pop $R0
   ${If} $R0 == "data"
-    MessageBox MB_OK|MB_ICONSTOP "${MONIZE_TXT_DIR_IS_DATA}" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "${PRYVANTA_TXT_DIR_IS_DATA}" /SD IDOK
     SetErrorLevel 2
     Quit
   ${ElseIf} $R0 == "notempty"
-    MessageBox MB_OK|MB_ICONSTOP "${MONIZE_TXT_DIR_NOT_EMPTY}" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "${PRYVANTA_TXT_DIR_NOT_EMPTY}" /SD IDOK
     SetErrorLevel 2
     Quit
   ${EndIf}
@@ -437,72 +437,72 @@ FunctionEnd
 ; runs right after that (customCheckAppRunning is the section's first hook)
 ; and turns it back on, so the list carries the template's own lines
 ; ("Extract: app-64.7z", the shortcuts) and the ones below.
-!macro monizeShowDetails
+!macro pryvantaShowDetails
   ${IfNot} ${Silent}
     SetDetailsPrint both
   ${EndIf}
-  DetailPrint "${MONIZE_TXT_CHECKING}"
+  DetailPrint "${PRYVANTA_TXT_CHECKING}"
 !macroend
 
 !endif ; installer
 
 ; ---------------------------------------------------------------------------
-; Both: stop a running Monize before its files are touched
+; Both: stop a running Pryvanta before its files are touched
 ; ---------------------------------------------------------------------------
 
-; Nothing here needs to know where the data folder is: `Monize.exe --quit`
-; resolves it as every launch does (MONIZE_DATA_DIR, the pointer of a moved
+; Nothing here needs to know where the data folder is: `Pryvanta.exe --quit`
+; resolves it as every launch does (PRYVANTA_DATA_DIR, the pointer of a moved
 ; folder, the default), so it reaches the running application, and a
 ; PostgreSQL left behind, wherever the data was moved to.
 ;
-; First the clean way: `Monize.exe --quit` asks the running application to
+; First the clean way: `Pryvanta.exe --quit` asks the running application to
 ; stop its frontend, backend and PostgreSQL, and returns when that process has
-; gone; when none is running it shuts down a PostgreSQL that a killed Monize
+; gone; when none is running it shuts down a PostgreSQL that a killed Pryvanta
 ; left behind (src/electron-main.ts). Then electron-builder's own machinery
 ; as the fallback: FIND_PROCESS and KILL_PROCESS look for, and terminate, the
 ; processes whose executable is under $INSTDIR (through PowerShell; without
-; PowerShell they go by the image name Monize.exe for the current user).
+; PowerShell they go by the image name Pryvanta.exe for the current user).
 ; Terminating is a crash stop for PostgreSQL, which recovers from it on the
 ; next start, so it comes last and, in an interactive run, only after asking.
-!macro monizeStopRunningApp
+!macro pryvantaStopRunningApp
   System::Call 'kernel32::GetCurrentProcessId() i .s'
   Pop $pid
 
   ${If} ${FileExists} "$INSTDIR\${APP_EXECUTABLE_FILENAME}"
     DetailPrint "$(appClosing)"
-    nsExec::Exec /TIMEOUT=${MONIZE_QUIT_TIMEOUT_MS} '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --quit'
+    nsExec::Exec /TIMEOUT=${PRYVANTA_QUIT_TIMEOUT_MS} '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --quit'
     Pop $R0 ; its exit code, "timeout" or "error": the look below decides
   ${EndIf}
 
   !insertmacro IS_POWERSHELL_AVAILABLE
   StrCpy $R1 0
-  monize_look:
+  pryvanta_look:
     !insertmacro FIND_PROCESS "${APP_EXECUTABLE_FILENAME}" $R0
     ${If} $R0 == 0
       IntOp $R1 $R1 + 1
-      ${If} $R1 <= ${MONIZE_SETTLE_TRIES}
+      ${If} $R1 <= ${PRYVANTA_SETTLE_TRIES}
         Sleep 1000
-        Goto monize_look
+        Goto pryvanta_look
       ${EndIf}
-      IntOp $R2 ${MONIZE_SETTLE_TRIES} + 1
+      IntOp $R2 ${PRYVANTA_SETTLE_TRIES} + 1
       ${If} $R1 == $R2
       ${AndIfNot} ${isUpdated}
-        MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "$(appRunning)" /SD IDOK IDOK monize_terminate
+        MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "$(appRunning)" /SD IDOK IDOK pryvanta_terminate
         SetErrorLevel 2
         Quit
       ${EndIf}
-      monize_terminate:
-      IntOp $R2 ${MONIZE_SETTLE_TRIES} + ${MONIZE_KILL_TRIES}
+      pryvanta_terminate:
+      IntOp $R2 ${PRYVANTA_SETTLE_TRIES} + ${PRYVANTA_KILL_TRIES}
       ${If} $R1 > $R2
-        MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDCANCEL IDRETRY monize_again
+        MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDCANCEL IDRETRY pryvanta_again
         SetErrorLevel 2
         Quit
-        monize_again:
-        IntOp $R1 ${MONIZE_SETTLE_TRIES} + 1
+        pryvanta_again:
+        IntOp $R1 ${PRYVANTA_SETTLE_TRIES} + 1
       ${EndIf}
       !insertmacro KILL_PROCESS "${APP_EXECUTABLE_FILENAME}" 1
       Sleep 1000
-      Goto monize_look
+      Goto pryvanta_look
     ${EndIf}
 !macroend
 
@@ -512,11 +512,11 @@ FunctionEnd
 
 !macro customHeader
   !ifndef BUILD_UNINSTALLER
-    !insertmacro monizeDefineVerifyInstDir
+    !insertmacro pryvantaDefineVerifyInstDir
     ; The template's common.nsh says `nevershow`; this comes after it, and
     ; the last one wins. With tens of thousands of files and no visible
     ; progress, the installer looked stalled for minutes: the list shows
-    ; what it is doing, and monizeShowDetails says what the long quiet
+    ; what it is doing, and pryvantaShowDetails says what the long quiet
     ; stretch is.
     ShowInstDetails show
   !endif
@@ -526,7 +526,7 @@ FunctionEnd
   ; A per-machine install runs elevated, possibly as another account, whose
   ; %LOCALAPPDATA% is not the one that holds the person's data.
   ${If} $installMode == "all"
-    MessageBox MB_OK|MB_ICONSTOP "${MONIZE_TXT_PER_USER_ONLY}" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "${PRYVANTA_TXT_PER_USER_ONLY}" /SD IDOK
     SetErrorLevel 2
     Quit
   ${EndIf}
@@ -538,17 +538,17 @@ FunctionEnd
 
 !macro customCheckAppRunning
   !ifndef BUILD_UNINSTALLER
-    !insertmacro monizeShowDetails
-    !insertmacro monizeRefuseBadInstDir
+    !insertmacro pryvantaShowDetails
+    !insertmacro pryvantaRefuseBadInstDir
   !endif
-  !insertmacro monizeStopRunningApp
+  !insertmacro pryvantaStopRunningApp
   !ifndef BUILD_UNINSTALLER
-    DetailPrint "${MONIZE_TXT_UNPACKING}"
+    DetailPrint "${PRYVANTA_TXT_UNPACKING}"
   !endif
 !macroend
 
 !macro customInstall
-  DetailPrint "${MONIZE_TXT_INSTALLED}"
+  DetailPrint "${PRYVANTA_TXT_INSTALLED}"
 !macroend
 
 !macro customUnInstall
@@ -558,24 +558,24 @@ FunctionEnd
   ; under another name. The installer treats this exit code as a failed
   ; uninstall and stops, so an update fails safe as well.
   Push $INSTDIR
-  Call un.MonizeRelationToData
+  Call un.PryvantaRelationToData
   Pop $R0
   ${If} $R0 == "same"
   ${OrIf} $R0 == "contains"
   ${OrIf} ${FileExists} "$INSTDIR\pgdata\PG_VERSION"
-    MessageBox MB_OK|MB_ICONSTOP "${MONIZE_TXT_UNINSTALL_HOLDS_DATA}" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "${PRYVANTA_TXT_UNINSTALL_HOLDS_DATA}" /SD IDOK
     SetErrorLevel 2
     Quit
   ${EndIf}
 
   ${IfNot} ${isUpdated}
-    ; The application registers monize:// itself on first run. Remove the
+    ; The application registers pryvanta:// itself on first run. Remove the
     ; registration when it points at the executable being removed.
-    ReadRegStr $R0 HKCU "Software\Classes\monize\shell\open\command" ""
+    ReadRegStr $R0 HKCU "Software\Classes\pryvanta\shell\open\command" ""
     StrLen $R1 '"$INSTDIR\${APP_EXECUTABLE_FILENAME}"'
     StrCpy $R2 $R0 $R1
     ${If} $R2 == '"$INSTDIR\${APP_EXECUTABLE_FILENAME}"'
-      DeleteRegKey HKCU "Software\Classes\monize"
+      DeleteRegKey HKCU "Software\Classes\pryvanta"
     ${EndIf}
 
     ; The copy of the installer that electron-builder keeps for updates.
@@ -597,21 +597,21 @@ FunctionEnd
   ; The checkbox: an optional section, unticked (/o), on the uninstaller's
   ; components page. NSIS runs it only when it is ticked, and never in a
   ; silent run, where nothing can tick it.
-  Section /o "un.${MONIZE_TXT_REMOVE_DATA}"
-    Call un.MonizeRemoveData
+  Section /o "un.${PRYVANTA_TXT_REMOVE_DATA}"
+    Call un.PryvantaRemoveData
   SectionEnd
 
   ; A silent uninstall keeps the data unless it is run with --remove-data.
-  Section "-un.MonizeRemoveDataSwitch"
+  Section "-un.PryvantaRemoveDataSwitch"
     ${GetParameters} $R0
     ClearErrors
-    ${GetOptions} $R0 "${MONIZE_REMOVE_DATA_SWITCH}" $R1
+    ${GetOptions} $R0 "${PRYVANTA_REMOVE_DATA_SWITCH}" $R1
     ${IfNot} ${Errors}
-      Call un.MonizeRemoveData
+      Call un.PryvantaRemoveData
     ${EndIf}
   SectionEnd
 
-  Function un.MonizeRemoveData
+  Function un.PryvantaRemoveData
     ; An update runs the old uninstaller; it must never remove data, whatever
     ; else it was asked.
     ${If} ${isUpdated}
@@ -619,25 +619,25 @@ FunctionEnd
     ${EndIf}
     Push $0
     Push $1
-    Call un.MonizeFindDataDir
-    Push $monizeDataDir
-    Call un.MonizeRemoveDataFolder
-    Push $monizeDataDirAlt
-    Call un.MonizeRemoveDataFolder
+    Call un.PryvantaFindDataDir
+    Push $pryvantaDataDir
+    Call un.PryvantaRemoveDataFolder
+    Push $pryvantaDataDirAlt
+    Call un.PryvantaRemoveDataFolder
     ; A data folder that was moved, and the copy the move left behind.
-    Push $monizeDataDirMoved
-    Call un.MonizeRemoveMovedFolder
-    Push $monizeDataDirPrev
-    Call un.MonizeRemoveMovedFolder
+    Push $pryvantaDataDirMoved
+    Call un.PryvantaRemoveMovedFolder
+    Push $pryvantaDataDirPrev
+    Call un.PryvantaRemoveMovedFolder
     ; With the data gone, the record of where it was goes too: left behind,
     ; it would stop a later installation from starting.
-    ${If} $monizeDataDir != ""
-      Delete "$monizeDataDir${MONIZE_LOCATION_SUFFIX}"
-      Delete "$monizeDataDir${MONIZE_JOURNAL_SUFFIX}"
+    ${If} $pryvantaDataDir != ""
+      Delete "$pryvantaDataDir${PRYVANTA_LOCATION_SUFFIX}"
+      Delete "$pryvantaDataDir${PRYVANTA_JOURNAL_SUFFIX}"
     ${EndIf}
-    ${If} $monizeDataDirAlt != ""
-      Delete "$monizeDataDirAlt${MONIZE_LOCATION_SUFFIX}"
-      Delete "$monizeDataDirAlt${MONIZE_JOURNAL_SUFFIX}"
+    ${If} $pryvantaDataDirAlt != ""
+      Delete "$pryvantaDataDirAlt${PRYVANTA_LOCATION_SUFFIX}"
+      Delete "$pryvantaDataDirAlt${PRYVANTA_JOURNAL_SUFFIX}"
     ${EndIf}
     Pop $1
     Pop $0
@@ -649,13 +649,13 @@ FunctionEnd
   ; in src/move/layout.ts): a file the person put there stays, and the folder
   ; with it. The two things that identify the folder go last, so a deletion
   ; that is interrupted can be repeated. Does nothing for anything else.
-  Function un.MonizeRemoveMovedFolder
+  Function un.PryvantaRemoveMovedFolder
     Exch $0
     Push $1
     StrLen $1 $0
     ${If} $1 > 3
     ${AndIf} ${FileExists} "$0\config.json"
-    ${AndIf} ${FileExists} "$0\pgdata\${MONIZE_INIT_MARKER}"
+    ${AndIf} ${FileExists} "$0\pgdata\${PRYVANTA_INIT_MARKER}"
       SetOutPath $TEMP
       RMDir /r "$0\backups"
       RMDir /r "$0\attachments"
@@ -674,16 +674,16 @@ FunctionEnd
   FunctionEnd
 
   ; Stack: folder. Deletes it when it is a folder of the expected name below
-  ; a drive and a parent ("X:\a\Monize" at the least), and does nothing for
+  ; a drive and a parent ("X:\a\Pryvanta" at the least), and does nothing for
   ; anything else, an empty string included.
-  Function un.MonizeRemoveDataFolder
+  Function un.PryvantaRemoveDataFolder
     Exch $0
     Push $1
     Push $2
-    StrLen $1 "\${MONIZE_DATA_DIR_NAME}"
+    StrLen $1 "\${PRYVANTA_DATA_DIR_NAME}"
     StrCpy $2 $0 "" -$1
     StrLen $1 $0
-    ${If} $2 == "\${MONIZE_DATA_DIR_NAME}"
+    ${If} $2 == "\${PRYVANTA_DATA_DIR_NAME}"
     ${AndIf} $1 > 12
     ${AndIf} ${FileExists} "$0\*.*"
       SetOutPath $TEMP

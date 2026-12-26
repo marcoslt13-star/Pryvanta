@@ -16,7 +16,7 @@ function sync(overrides: Partial<KmySyncResult> = {}): KmySyncResult {
     counts: { new: 1, updated: 1, unchanged: 1, conflicts: 1, deletedInKmy: 1 },
     conflicts: [
       {
-        reason: 'changedInMonize',
+        reason: 'changedInPryvanta',
         date: '2026-11-05',
         accountName: 'Chequing',
         amount: -121,
@@ -55,7 +55,7 @@ describe('KmySyncPanel', () => {
     expect(screen.getByText('Deleted in KMyMoney', { selector: 'div' })).toBeInTheDocument();
   });
 
-  it('lists each kept transaction with what Monize and KMyMoney now have', () => {
+  it('lists each kept transaction with what Pryvanta and KMyMoney now have', () => {
     render(<KmySyncPanel sync={sync()} variant="preview" />);
 
     expect(
@@ -68,7 +68,7 @@ describe('KmySyncPanel', () => {
     ).toBeInTheDocument();
   });
 
-  it('leaves an unknown Monize amount blank rather than zero', () => {
+  it('leaves an unknown Pryvanta amount blank rather than zero', () => {
     render(
       <KmySyncPanel
         sync={sync({
@@ -115,7 +115,7 @@ describe('KmySyncPanel', () => {
       />,
     );
     expect(screen.getByText(/This is not the KMyMoney file you synced on/)).toBeInTheDocument();
-    // A first import shows no sync counts: nothing is in Monize yet.
+    // A first import shows no sync counts: nothing is in Pryvanta yet.
     expect(screen.queryByText('Unchanged')).not.toBeInTheDocument();
   });
 
@@ -141,10 +141,10 @@ describe('KmySyncPanel', () => {
       <KmySyncPanel
         sync={sync({
           openingBalanceDiffers: [
-            { accountName: 'Savings', kmyAmount: 100, monizeAmount: 50, currencyCode: 'CAD' },
+            { accountName: 'Savings', kmyAmount: 100, pryvantaAmount: 50, currencyCode: 'CAD' },
           ],
           schedulesBehind: [
-            { name: 'Rent', kmyNextDueDate: '2026-12-01', monizeNextDueDate: '2026-11-01' },
+            { name: 'Rent', kmyNextDueDate: '2026-12-01', pryvantaNextDueDate: '2026-11-01' },
           ],
         })}
         variant="result"

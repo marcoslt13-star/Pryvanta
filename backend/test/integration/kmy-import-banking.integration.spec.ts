@@ -379,7 +379,7 @@ describe("kmy import: banking builder files (integration)", () => {
     expect(await balanceOf("Savings")).toBe(1150);
   });
 
-  it("writes a split row's foreign transfer leg in the shape Monize's own split writes, both directions (spec 5.6.4.1)", async () => {
+  it("writes a split row's foreign transfer leg in the shape Pryvanta's own split writes, both directions (spec 5.6.4.1)", async () => {
     // Commodity EUR. 2024-02-01: EUR Savings receives 100 = 33 USD from
     // Checking (worth 30 EUR) + 70 Salary. 2024-03-01: EUR Savings pays 100 =
     // 33 USD into Checking (30 EUR) + 70 Groceries.

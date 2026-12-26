@@ -24,7 +24,7 @@ function recordingT(): { t: typeof englishEmailT; keys: string[] } {
 
 describe("backupOffsiteCopyTemplate", () => {
   const data = {
-    filename: "monize-backup-daily-2026-09-14.mzbe",
+    filename: "pryvanta-backup-daily-2026-09-14.mzbe",
     sizeBytes: 3 * MIB + Math.round(0.5 * MIB),
     digest: "a".repeat(64),
     tier: "daily" as const,
@@ -34,7 +34,7 @@ describe("backupOffsiteCopyTemplate", () => {
   it("says what the mail is, that it is encrypted, and how to restore it", () => {
     const { subject, html } = backupOffsiteCopyTemplate(englishEmailT, data);
 
-    expect(subject).toContain("monize-backup-daily-2026-09-14.mzbe");
+    expect(subject).toContain("pryvanta-backup-daily-2026-09-14.mzbe");
     expect(html).toContain("Your Pryvanta backup is attached");
     expect(html).not.toContain("Monize");
     expect(html).toContain("the automatic daily backup");
@@ -118,7 +118,7 @@ describe("backupOffsiteCopyTemplate", () => {
 
 describe("backupOffsiteTooLargeTemplate", () => {
   const data = {
-    filename: "monize-backup-daily-2026-09-14.mzbe",
+    filename: "pryvanta-backup-daily-2026-09-14.mzbe",
     sizeBytes: 31 * MIB,
     maxBytes: 20 * MIB,
     digest: "b".repeat(64),
@@ -132,7 +132,7 @@ describe("backupOffsiteTooLargeTemplate", () => {
     );
 
     expect(subject).toContain("was too large to email");
-    expect(subject).toContain("monize-backup-daily-2026-09-14.mzbe");
+    expect(subject).toContain("pryvanta-backup-daily-2026-09-14.mzbe");
     expect(html).toContain("Your Pryvanta backup was not emailed");
     expect(html).not.toContain("Monize");
     expect(html).toContain("31.0 MiB");

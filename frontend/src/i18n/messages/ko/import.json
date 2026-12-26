@@ -760,9 +760,9 @@
     "deletedExplainer": "이 거래는 더 이상 KMyMoney 파일에 없습니다. Pryvanta는 이 거래를 유지하므로, 삭제해야 한다면 직접 삭제하세요.",
     "listTruncated": "{total}개 중 처음 {shown}개를 표시합니다.",
     "reason": {
-      "deletedInMonize": "Pryvanta에서 삭제됨",
-      "changedInMonize": "Pryvanta에서 편집됨",
-      "reconciledInMonize": "Pryvanta에서 조정됨",
+      "deletedInPryvanta": "Pryvanta에서 삭제됨",
+      "changedInPryvanta": "Pryvanta에서 편집됨",
+      "reconciledInPryvanta": "Pryvanta에서 조정됨",
       "investmentChanged": "투자 거래",
       "shapeChanged": "분할 또는 계정 변경됨",
       "deletedInKmy": "KMyMoney에서 삭제됨"
@@ -771,15 +771,15 @@
       "date": "날짜",
       "account": "계정",
       "payee": "거래처",
-      "monize": "Pryvanta 내용",
+      "pryvanta": "Pryvanta 내용",
       "kmy": "KMyMoney 내용",
       "reason": "사유"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "차이가 나는 기초 잔액",
-    "openingBalance": "{account}: KMyMoney에서는 {kmyAmount}, Pryvanta에서는 {monizeAmount}입니다. Pryvanta는 자체 값을 유지합니다.",
+    "openingBalance": "{account}: KMyMoney에서는 {kmyAmount}, Pryvanta에서는 {pryvantaAmount}입니다. Pryvanta는 자체 값을 유지합니다.",
     "schedulesHeading": "KMyMoney보다 뒤처진 예약된 거래",
-    "scheduleBehind": "{name}: 다음 예정일이 KMyMoney에서는 {kmyDate}, Pryvanta에서는 {monizeDate}입니다. KMyMoney에서 이미 입력한 회차는 기록하지 마세요.",
+    "scheduleBehind": "{name}: 다음 예정일이 KMyMoney에서는 {kmyDate}, Pryvanta에서는 {pryvantaDate}입니다. KMyMoney에서 이미 입력한 회차는 기록하지 마세요.",
     "mappedAccount": "KMyMoney와 동기화됨: 항상 이 계좌의 통화로 가져옵니다.",
     "resultHeading": "동기화 결과",
     "verificationNote": "Pryvanta의 내용대로 유지한 거래나 KMyMoney에서 삭제된 후에도 유지한 거래는 아래 잔액 확인에서 정당한 차이입니다."

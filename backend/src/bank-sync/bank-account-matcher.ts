@@ -1,11 +1,11 @@
 import { accountNumberMatchesIdentifier } from "./bank-account-identifier";
 
 /**
- * Matching bank accounts to Monize accounts by account number (spec section
+ * Matching bank accounts to Pryvanta accounts by account number (spec section
  * 5a). Pure: no database, no provider; the service reads both sides and links
  * what this returns.
  *
- * A Monize account is a candidate for a bank account when it is open, not an
+ * A Pryvanta account is a candidate for a bank account when it is open, not an
  * investment brokerage account, not a CRYPTO wallet (no bank holds a coin;
  * `docs/specs/crypto-accounts.md` decision 7), not linked to another bank
  * account, and in the
@@ -24,7 +24,7 @@ export interface MatchableBankAccount {
   currencyCode: string | null;
 }
 
-/** One of the caller's own Monize accounts. */
+/** One of the caller's own Pryvanta accounts. */
 export interface MatchableAccount {
   id: string;
   accountNumber: string | null;
@@ -61,7 +61,7 @@ function isCandidate(
  * Compare every bank account with an identifier against the accounts. The
  * output follows the input order of both lists.
  *
- * A Monize account that is the single match of two bank accounts cannot be
+ * A Pryvanta account that is the single match of two bank accounts cannot be
  * linked to both (the link is one-to-one), and nothing says which is right, so
  * both are returned as suggestions instead of the first one winning by order.
  */

@@ -10,7 +10,7 @@ import { useAuthStore } from '@/store/authStore';
 import type { User } from '@/types/auth';
 import { BankSyncRegistrationValues } from './BankSyncRegistrationValues';
 
-const REDIRECT = 'https://monize.example/settings/bank-sync/callback';
+const REDIRECT = 'https://pryvanta.example/settings/bank-sync/callback';
 const EMAIL = 'owner@example.test';
 
 const user = (over: Partial<User> = {}): User => ({

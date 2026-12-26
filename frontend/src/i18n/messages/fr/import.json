@@ -760,9 +760,9 @@
     "deletedExplainer": "Ces transactions ne figurent plus dans le fichier KMyMoney. Pryvanta les conserve ; supprimez-les à la main si elles doivent disparaître.",
     "listTruncated": "Affichage des {shown} premières sur {total}.",
     "reason": {
-      "deletedInMonize": "Supprimée dans Pryvanta",
-      "changedInMonize": "Modifiée dans Pryvanta",
-      "reconciledInMonize": "Rapprochée dans Pryvanta",
+      "deletedInPryvanta": "Supprimée dans Pryvanta",
+      "changedInPryvanta": "Modifiée dans Pryvanta",
+      "reconciledInPryvanta": "Rapprochée dans Pryvanta",
       "investmentChanged": "Transaction d'investissement",
       "shapeChanged": "Ventilation ou compte modifié",
       "deletedInKmy": "Supprimée dans KMyMoney"
@@ -771,15 +771,15 @@
       "date": "Date",
       "account": "Compte",
       "payee": "Bénéficiaire",
-      "monize": "Dans Pryvanta",
+      "pryvanta": "Dans Pryvanta",
       "kmy": "Dans KMyMoney",
       "reason": "Motif"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Soldes d'ouverture différents",
-    "openingBalance": "{account} : {kmyAmount} dans KMyMoney, {monizeAmount} dans Pryvanta. Pryvanta conserve le sien.",
+    "openingBalance": "{account} : {kmyAmount} dans KMyMoney, {pryvantaAmount} dans Pryvanta. Pryvanta conserve le sien.",
     "schedulesHeading": "Transactions planifiées en retard sur KMyMoney",
-    "scheduleBehind": "{name} : prochaine échéance le {kmyDate} dans KMyMoney, le {monizeDate} dans Pryvanta. Ne saisissez pas une occurrence que KMyMoney a déjà enregistrée.",
+    "scheduleBehind": "{name} : prochaine échéance le {kmyDate} dans KMyMoney, le {pryvantaDate} dans Pryvanta. Ne saisissez pas une occurrence que KMyMoney a déjà enregistrée.",
     "mappedAccount": "Synchronisé avec KMyMoney : toujours importé, dans la devise de ce compte.",
     "resultHeading": "Ce qu'a fait la synchronisation",
     "verificationNote": "Une transaction conservée telle qu'elle est dans Pryvanta, ou conservée après sa suppression dans KMyMoney, est un écart légitime dans la vérification des soldes ci-dessous."

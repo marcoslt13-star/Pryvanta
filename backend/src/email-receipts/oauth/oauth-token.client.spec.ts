@@ -10,14 +10,14 @@ const VERIFIER = "verifier-SECRET-verifier-SECRET-verifier-SECRET";
 const REFRESH = "refresh-token-SECRET";
 const ACCESS = "access-token-SECRET";
 const REDIRECT =
-  "https://monize.example.com/settings/email-receipts/oauth-callback";
+  "https://pryvanta.example.com/settings/email-receipts/oauth-callback";
 
 const ALL_SECRETS = [CLIENT_SECRET, CODE, VERIFIER, REFRESH, ACCESS];
 
 function makeClient(env: Record<string, string> = {}) {
   const config = new EmailReceiptOAuthConfig(
     new ConfigService({
-      PUBLIC_APP_URL: "https://monize.example.com",
+      PUBLIC_APP_URL: "https://pryvanta.example.com",
       EMAIL_RECEIPTS_GOOGLE_CLIENT_ID: CLIENT_ID,
       EMAIL_RECEIPTS_GOOGLE_CLIENT_SECRET: CLIENT_SECRET,
       EMAIL_RECEIPTS_MICROSOFT_CLIENT_ID: CLIENT_ID,

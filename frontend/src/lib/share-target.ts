@@ -5,7 +5,7 @@ import {
 } from '@/types/attachment';
 
 /**
- * The Web Share Target: the one place that says what an installed Monize PWA
+ * The Web Share Target: the one place that says what an installed Pryvanta PWA
  * accepts from the OS share sheet, where a share lands, and what bounds the
  * stash it lands in.
  *
@@ -33,7 +33,7 @@ export const SHARE_CACHE_NAME = 'pryvanta-share-v1';
 export const SHARE_KEY_PREFIX = '/__pryvanta/share/';
 
 /** Header carrying the original filename on a stored file's Response. */
-export const SHARE_NAME_HEADER = 'X-Monize-Share-Name';
+export const SHARE_NAME_HEADER = 'X-Pryvanta-Share-Name';
 
 // ---------------------------------------------------------------------------
 // Limits (plan section 3.2). The server remains the authority -- these bound
@@ -233,7 +233,7 @@ export function shareFileKey(id: string, position: number): string {
 export function shareBundleIdFromIndexKey(url: string): string | null {
   let pathname: string;
   try {
-    pathname = new URL(url, 'https://monize.invalid').pathname;
+    pathname = new URL(url, 'https://pryvanta.invalid').pathname;
   } catch {
     return null;
   }

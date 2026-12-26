@@ -83,7 +83,7 @@ describe("Money 2000 action codes", () => {
     expect(mapInvestmentAction(act, "money2000")).toBeNull();
   });
 
-  // Issue #2975: one Monize action for each Money activity.
+  // Issue #2975: one Pryvanta action for each Money activity.
   it("gives every Money 2000 activity an action of its own", () => {
     const mapped = Object.values(MONEY2000_ACTION).map((act) =>
       mapInvestmentAction(act, "money2000"),

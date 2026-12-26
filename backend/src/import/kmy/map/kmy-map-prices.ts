@@ -47,7 +47,7 @@ export interface KmyPriceMapping {
 
 /**
  * The file's currency-to-currency prices as a lookup (spec 5.7.3, 5.9), under
- * Monize's own rule for "the rate for a date" (INV-FX-001): `resolveFxRate`
+ * Pryvanta's own rule for "the rate for a date" (INV-FX-001): `resolveFxRate`
  * picks the observation -- the newest on or before the date, within
  * `FX_MAX_RATE_AGE_DAYS`, either direction, a tie to the direct pair -- and the
  * exact rational stored for that direction and date is the answer. The

@@ -125,7 +125,7 @@ function answered(heard: readonly Packet[], name: string): string[] {
 }
 
 describe("startMdns", () => {
-  it("claims monize.local on a quiet network and answers for it", async () => {
+  it("claims pryvanta.local on a quiet network and answers for it", async () => {
     const network = new Network();
     const responder = await startMdns({
       transport: network.attach(["192.168.1.23", "192.168.1.23/24"]),
@@ -134,14 +134,14 @@ describe("startMdns", () => {
       log: () => undefined,
       timing: FAST,
     });
-    expect(responder.label).toBe("monize");
+    expect(responder.label).toBe("pryvanta");
     const device = phone(network, "192.168.1.50", "192.168.1.50/24");
-    await device.ask("monize.local");
-    expect(answered(device.heard, "monize.local")).toContain("192.168.1.23");
+    await device.ask("pryvanta.local");
+    expect(answered(device.heard, "pryvanta.local")).toContain("192.168.1.23");
     await responder.close();
   });
 
-  it("takes monize-2 when another PC already holds monize", async () => {
+  it("takes pryvanta-2 when another PC already holds pryvanta", async () => {
     const network = new Network();
     const log: string[] = [];
     const first = await startMdns({
@@ -158,9 +158,9 @@ describe("startMdns", () => {
       log: (line) => log.push(line),
       timing: FAST,
     });
-    expect(first.label).toBe("monize");
-    expect(second.label).toBe("monize-2");
-    expect(log).toContain("mDNS: monize.local is taken on this network.");
+    expect(first.label).toBe("pryvanta");
+    expect(second.label).toBe("pryvanta-2");
+    expect(log).toContain("mDNS: pryvanta.local is taken on this network.");
     await second.close();
     await first.close();
   });
@@ -169,12 +169,12 @@ describe("startMdns", () => {
     const network = new Network();
     const responder = await startMdns({
       transport: network.attach(["192.168.1.23", "192.168.1.23/24"]),
-      candidates: mdnsCandidates("monize-3"),
+      candidates: mdnsCandidates("pryvanta-3"),
       addresses: adapters(["192.168.1.23", "192.168.1.23/24"]),
       log: () => undefined,
       timing: FAST,
     });
-    expect(responder.label).toBe("monize-3");
+    expect(responder.label).toBe("pryvanta-3");
     await responder.close();
   });
 
@@ -185,7 +185,7 @@ describe("startMdns", () => {
         ["192.168.1.23", "192.168.1.23/24"],
         ["172.29.80.1", "172.29.80.1/20"],
       ),
-      candidates: ["monize"],
+      candidates: ["pryvanta"],
       addresses: adapters(
         ["192.168.1.23", "192.168.1.23/24"],
         ["172.29.80.1", "172.29.80.1/20"],
@@ -196,13 +196,13 @@ describe("startMdns", () => {
     const wifi = phone(network, "192.168.1.50", "192.168.1.50/24");
     const wsl = phone(network, "172.29.80.9", "172.29.80.9/20");
     const stranger = phone(network, "10.9.9.9", "10.9.9.9/8");
-    await wifi.ask("monize.local");
-    await wsl.ask("monize.local");
-    await stranger.ask("monize.local");
-    expect(new Set(answered(wifi.heard, "monize.local"))).toEqual(
+    await wifi.ask("pryvanta.local");
+    await wsl.ask("pryvanta.local");
+    await stranger.ask("pryvanta.local");
+    expect(new Set(answered(wifi.heard, "pryvanta.local"))).toEqual(
       new Set(["192.168.1.23"]),
     );
-    expect(new Set(answered(wsl.heard, "monize.local"))).toEqual(
+    expect(new Set(answered(wsl.heard, "pryvanta.local"))).toEqual(
       new Set(["172.29.80.1"]),
     );
     expect(stranger.heard).toEqual([]);
@@ -214,7 +214,7 @@ describe("startMdns", () => {
     const transport = network.attach(["192.168.1.23", "192.168.1.23/24"]);
     const responder = await startMdns({
       transport,
-      candidates: ["monize"],
+      candidates: ["pryvanta"],
       addresses: adapters(["192.168.1.23", "192.168.1.23/24"]),
       log: () => undefined,
       timing: FAST,
@@ -224,7 +224,7 @@ describe("startMdns", () => {
     const before = transport.sent.length;
     const device = phone(network, "192.168.1.50", "192.168.1.50/24");
     await device.ask("printer.local");
-    await device.ask("monize.local", TYPE.AAAA);
+    await device.ask("pryvanta.local", TYPE.AAAA);
     const junk = network.attach(["192.168.1.51", "192.168.1.51/24"]);
     await junk.send(
       Buffer.from([1, 2, 3]),
@@ -233,7 +233,7 @@ describe("startMdns", () => {
     );
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(transport.sent.length).toBe(before);
-    await device.ask("monize.local");
+    await device.ask("pryvanta.local");
     expect(transport.sent.length).toBe(before + 1);
     await responder.close();
   });
@@ -243,7 +243,7 @@ describe("startMdns", () => {
     const transport = network.attach(["192.168.1.23", "192.168.1.23/24"]);
     const responder = await startMdns({
       transport,
-      candidates: ["monize"],
+      candidates: ["pryvanta"],
       addresses: adapters(["192.168.1.23", "192.168.1.23/24"]),
       log: () => undefined,
       timing: FAST,
@@ -259,7 +259,7 @@ describe("startMdns", () => {
     const network = new Network();
     const holder = await startMdns({
       transport: network.attach(["192.168.1.23", "192.168.1.23/24"]),
-      candidates: ["monize"],
+      candidates: ["pryvanta"],
       addresses: adapters(["192.168.1.23", "192.168.1.23/24"]),
       log: () => undefined,
       timing: FAST,
@@ -267,7 +267,7 @@ describe("startMdns", () => {
     await expect(
       startMdns({
         transport: network.attach(["192.168.1.24", "192.168.1.24/24"]),
-        candidates: ["monize"],
+        candidates: ["pryvanta"],
         addresses: adapters(["192.168.1.24", "192.168.1.24/24"]),
         log: () => undefined,
         timing: FAST,
@@ -296,7 +296,7 @@ describe("over a real UDP socket", () => {
     const transport = await udpTransport({ port: 0 });
     const responder = await startMdns({
       transport,
-      candidates: ["monize"],
+      candidates: ["pryvanta"],
       addresses: adapters(["127.0.0.1", "127.0.0.1/8"]),
       log: () => undefined,
       timing: FAST,
@@ -311,7 +311,7 @@ describe("over a real UDP socket", () => {
         id: 4242,
         isResponse: false,
         questions: [
-          { name: "MONIZE.local", type: TYPE.A, unicastResponse: false },
+          { name: "PRYVANTA.local", type: TYPE.A, unicastResponse: false },
         ],
       }),
       transport.port,
@@ -319,7 +319,7 @@ describe("over a real UDP socket", () => {
     );
     const packet = await reply;
     expect(packet.id).toBe(4242);
-    expect(packet.questions[0]?.name).toBe("monize.local");
+    expect(packet.questions[0]?.name).toBe("pryvanta.local");
     expect(packet.answers.map(aAddress)).toEqual(["127.0.0.1"]);
     client.close();
     await responder.close();
@@ -342,12 +342,12 @@ describe("the claim's conflict rules", () => {
     };
     const responder = await startMdns({
       transport,
-      candidates: ["monize"],
+      candidates: ["pryvanta"],
       addresses: adapters(["192.168.1.23", "192.168.1.23/24"]),
       log: () => undefined,
       timing: FAST,
     });
-    expect(responder.label).toBe("monize");
+    expect(responder.label).toBe("pryvanta");
     await responder.close();
   });
 
@@ -356,9 +356,9 @@ describe("the claim's conflict rules", () => {
       encodePacket({
         isResponse: false,
         questions: [
-          { name: "monize.local", type: TYPE.ANY, unicastResponse: true },
+          { name: "pryvanta.local", type: TYPE.ANY, unicastResponse: true },
         ],
-        authorities: [aRecord("monize.local", "192.168.1.23", 120)],
+        authorities: [aRecord("pryvanta.local", "192.168.1.23", 120)],
       }),
     );
     expect(probe.questions[0]?.unicastResponse).toBe(true);

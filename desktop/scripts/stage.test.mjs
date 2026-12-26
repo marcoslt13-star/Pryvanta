@@ -26,7 +26,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const realManifest = path.join(here, "..", "staging-manifest.json");
 
 function tmp() {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "monize-stage-test-"));
+  return fs.mkdtempSync(path.join(os.tmpdir(), "pryvanta-stage-test-"));
 }
 function write(root, rel, content = rel) {
   const file = path.join(root, rel);

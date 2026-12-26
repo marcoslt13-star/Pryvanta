@@ -16,7 +16,7 @@ export type { QuoteTableField };
  * "table on a website" quote source Portfolio Performance users know.
  *
  * Nothing here is configured per site. The table is found by its header row
- * (a date column and a closing-price column, named in any language Monize
+ * (a date column and a closing-price column, named in any language Pryvanta
  * is translated into; `html-table-quote.headers.ts`), and the date and number
  * formats are inferred from the cells themselves, so the same parser reads `02.11.26` / `3.609,23 €` (ariva.de)
  * and `Monday, November 02, 2026` / `95.69` (markets.ft.com).

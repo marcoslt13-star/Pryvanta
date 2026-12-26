@@ -1,7 +1,7 @@
 import { Check, Column, Entity, PrimaryColumn } from "typeorm";
 
 /**
- * This deployment's OIDC signing identity: one JWKS per Monize instance, not
+ * This deployment's OIDC signing identity: one JWKS per Pryvanta instance, not
  * one per process.
  *
  * Without it `oidc-provider` mints a development key pair at boot, so every

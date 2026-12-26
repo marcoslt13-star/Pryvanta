@@ -760,9 +760,9 @@
     "deletedExplainer": "Цих транзакцій більше немає у файлі KMyMoney. Pryvanta їх зберігає; видаліть їх вручну, якщо вони більше не потрібні.",
     "listTruncated": "Показано перші {shown} із {total}.",
     "reason": {
-      "deletedInMonize": "Видалено в Pryvanta",
-      "changedInMonize": "Змінено в Pryvanta",
-      "reconciledInMonize": "Звірено в Pryvanta",
+      "deletedInPryvanta": "Видалено в Pryvanta",
+      "changedInPryvanta": "Змінено в Pryvanta",
+      "reconciledInPryvanta": "Звірено в Pryvanta",
       "investmentChanged": "Інвестиційна транзакція",
       "shapeChanged": "Змінено розподіл або рахунок",
       "deletedInKmy": "Видалено в KMyMoney"
@@ -771,15 +771,15 @@
       "date": "Дата",
       "account": "Рахунок",
       "payee": "Отримувач",
-      "monize": "У Pryvanta",
+      "pryvanta": "У Pryvanta",
       "kmy": "У KMyMoney",
       "reason": "Причина"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Початкові баланси, що відрізняються",
-    "openingBalance": "{account}: {kmyAmount} у KMyMoney, {monizeAmount} у Pryvanta. Pryvanta зберігає власний.",
+    "openingBalance": "{account}: {kmyAmount} у KMyMoney, {pryvantaAmount} у Pryvanta. Pryvanta зберігає власний.",
     "schedulesHeading": "Заплановані операції, що відстають від KMyMoney",
-    "scheduleBehind": "{name}: наступний термін {kmyDate} у KMyMoney, {monizeDate} у Pryvanta. Не проводьте платіж, який KMyMoney уже вніс.",
+    "scheduleBehind": "{name}: наступний термін {kmyDate} у KMyMoney, {pryvantaDate} у Pryvanta. Не проводьте платіж, який KMyMoney уже вніс.",
     "mappedAccount": "Синхронізовано з KMyMoney: завжди імпортується, у валюті цього рахунку.",
     "resultHeading": "Що зробила синхронізація",
     "verificationNote": "Транзакція, залишена такою, як у Pryvanta, або збережена після видалення в KMyMoney, дає допустиму розбіжність у перевірці балансів нижче."

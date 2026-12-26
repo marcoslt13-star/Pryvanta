@@ -20,7 +20,7 @@ vi.mock('@/lib/bank-sync', () => ({
   },
 }));
 
-const REDIRECT = 'https://monize.example/settings/bank-sync/callback';
+const REDIRECT = 'https://pryvanta.example/settings/bank-sync/callback';
 
 const status = (over: Partial<BankSyncStatus> = {}): BankSyncStatus => ({
   encryptionAvailable: true,
@@ -95,13 +95,13 @@ describe('BankSyncCredentialsCard', () => {
       'A "Production" application accepts only an https redirect URL. This one uses http, so it works only with a "Sandbox" application. Set PUBLIC_APP_URL to the https address of Pryvanta.';
 
     it('warns that an http redirect URL works only with a Sandbox application', () => {
-      renderCard(status({ redirectUrl: 'http://monize.example/settings/bank-sync/callback' }));
+      renderCard(status({ redirectUrl: 'http://pryvanta.example/settings/bank-sync/callback' }));
 
       expect(screen.getByText(WARNING)).toBeInTheDocument();
     });
 
     it('reads the scheme case-insensitively', () => {
-      renderCard(status({ redirectUrl: 'HTTP://monize.example/settings/bank-sync/callback' }));
+      renderCard(status({ redirectUrl: 'HTTP://pryvanta.example/settings/bank-sync/callback' }));
 
       expect(screen.getByText(WARNING)).toBeInTheDocument();
     });
@@ -113,7 +113,7 @@ describe('BankSyncCredentialsCard', () => {
     });
 
     it('does not mistake an https URL that merely contains http:// for an http one', () => {
-      renderCard(status({ redirectUrl: 'https://monize.example/?next=http://elsewhere' }));
+      renderCard(status({ redirectUrl: 'https://pryvanta.example/?next=http://elsewhere' }));
 
       expect(screen.queryByText(WARNING)).toBeNull();
     });

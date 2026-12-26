@@ -74,7 +74,7 @@ function headerPattern({
 }
 
 /**
- * Header words per field, best rank first, in every language Monize is
+ * Header words per field, best rank first, in every language Pryvanta is
  * translated into. A header is trimmed, lower-cased and matched from its
  * start, so "Schluss (EUR)" and "Close*" both match, while "Adj Close" and
  * "調整後終値" (adjusted close) do not. Where two columns match the same field,

@@ -206,7 +206,7 @@ describe("createShellController", () => {
   it("opens a deep link that arrived before the window, on the app origin", async () => {
     const runtime = fakeRuntime();
     const { ui, controller } = setup(runtime);
-    controller.deepLink("monize://open/accounts");
+    controller.deepLink("pryvanta://open/accounts");
     const booted = controller.boot();
     await tick();
     await runtime.settleStart({ outcome: "ready" });
@@ -221,8 +221,8 @@ describe("createShellController", () => {
     await tick();
     await runtime.settleStart({ outcome: "ready" });
     await booted;
-    controller.deepLink("monize://open/reports?range=ytd");
-    controller.deepLink("monize://open//evil.example/");
+    controller.deepLink("pryvanta://open/reports?range=ytd");
+    controller.deepLink("pryvanta://open//evil.example/");
     expect(ui.events.slice(-2)).toEqual([
       `navigate:${FAKE_ORIGIN}/reports?range=ytd`,
       "focus",
@@ -233,7 +233,7 @@ describe("createShellController", () => {
   it("opens the origin when the pending deep link is refused", async () => {
     const runtime = fakeRuntime();
     const { ui, controller } = setup(runtime);
-    controller.deepLink("monize://elsewhere/accounts");
+    controller.deepLink("pryvanta://elsewhere/accounts");
     const booted = controller.boot();
     await tick();
     await runtime.settleStart({ outcome: "ready" });

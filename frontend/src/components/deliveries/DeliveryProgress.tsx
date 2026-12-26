@@ -28,7 +28,7 @@ interface DeliveryProgressProps {
  * Delivery tracking in the transaction edit form (docs/specs/delivery-tracking.md
  * section 10): one stepper per package, its tracking number and carrier, an
  * event list with a remove action per event, and "Update status" and "Stop
- * tracking" per package. It shows only what Monize detected: a transaction with
+ * tracking" per package. It shows only what Pryvanta detected: a transaction with
  * no delivery renders nothing (no empty state, no loading placeholder), so the
  * form looks as it always did until a package is matched to it. It loads and
  * changes deliveries through `deliveriesApi` itself, so the form holds no

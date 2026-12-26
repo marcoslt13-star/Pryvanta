@@ -114,7 +114,7 @@ async function createFirstRun(
     throw new Error("Secret generation returned the same value twice.");
   }
   // Wrap before touching the disk, so a refusal (no OS encryption and no
-  // MONIZE_INSECURE_SECRETS) leaves no half-created install behind.
+  // PRYVANTA_INSECURE_SECRETS) leaves no half-created install behind.
   const stored = wrapAll(secrets, policy);
   const { ports } = await resolvePorts(null, probe);
   await ensureDataDirs(paths);

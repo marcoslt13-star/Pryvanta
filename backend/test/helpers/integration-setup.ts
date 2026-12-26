@@ -438,7 +438,7 @@ export async function createTestUserDirect(
  * the other's job. `owner` builds the schema, installs the policies and the
  * enable, and seeds -- it is the table owner, so RLS never filters it, which is
  * what makes a fixture writable at all. The module's own connection is the
- * unprivileged `monize_app` role, exactly as `RLS_MODE=enforce` configures the
+ * unprivileged `pryvanta_app` role, exactly as `RLS_MODE=enforce` configures the
  * runtime, so every service call through `withScopedDb` is filtered by the same
  * policies that ship.
  *

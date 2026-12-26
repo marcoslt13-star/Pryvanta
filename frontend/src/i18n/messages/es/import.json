@@ -760,9 +760,9 @@
     "deletedExplainer": "Estas transacciones ya no están en el archivo de KMyMoney. Pryvanta las conserva; elimínelas a mano si deben desaparecer.",
     "listTruncated": "Se muestran las primeras {shown} de {total}.",
     "reason": {
-      "deletedInMonize": "Eliminada en Pryvanta",
-      "changedInMonize": "Editada en Pryvanta",
-      "reconciledInMonize": "Conciliada en Pryvanta",
+      "deletedInPryvanta": "Eliminada en Pryvanta",
+      "changedInPryvanta": "Editada en Pryvanta",
+      "reconciledInPryvanta": "Conciliada en Pryvanta",
       "investmentChanged": "Transacción de inversión",
       "shapeChanged": "Cambió el desglose o la cuenta",
       "deletedInKmy": "Eliminada en KMyMoney"
@@ -771,15 +771,15 @@
       "date": "Fecha",
       "account": "Cuenta",
       "payee": "Beneficiario",
-      "monize": "En Pryvanta",
+      "pryvanta": "En Pryvanta",
       "kmy": "En KMyMoney",
       "reason": "Motivo"
     },
     "kmyNow": "{date}, {amount}",
     "openingBalancesHeading": "Saldos iniciales que difieren",
-    "openingBalance": "{account}: {kmyAmount} en KMyMoney, {monizeAmount} en Pryvanta. Pryvanta conserva el suyo.",
+    "openingBalance": "{account}: {kmyAmount} en KMyMoney, {pryvantaAmount} en Pryvanta. Pryvanta conserva el suyo.",
     "schedulesHeading": "Transacciones planificadas por detrás de KMyMoney",
-    "scheduleBehind": "{name}: próximo vencimiento el {kmyDate} en KMyMoney y el {monizeDate} en Pryvanta. No registre una ocurrencia que KMyMoney ya haya introducido.",
+    "scheduleBehind": "{name}: próximo vencimiento el {kmyDate} en KMyMoney y el {pryvantaDate} en Pryvanta. No registre una ocurrencia que KMyMoney ya haya introducido.",
     "mappedAccount": "Sincronizada con KMyMoney: se importa siempre, en la moneda de esta cuenta.",
     "resultHeading": "Qué hizo la sincronización",
     "verificationNote": "Una transacción que se mantiene como está en Pryvanta, o que se conserva después de que KMyMoney la eliminara, es una diferencia legítima en la comprobación de saldos de abajo."

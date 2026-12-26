@@ -56,7 +56,7 @@ describe("Backup restore staging of external attachment objects (integration)", 
   const PASSWORD = "TestPassword123!";
 
   beforeAll(async () => {
-    baseDir = mkdtempSync(join(tmpdir(), "monize-restore-staging-"));
+    baseDir = mkdtempSync(join(tmpdir(), "pryvanta-restore-staging-"));
     process.env.ATTACHMENT_CONTAINER_DIR = baseDir;
     module = await Test.createTestingModule({
       imports: [

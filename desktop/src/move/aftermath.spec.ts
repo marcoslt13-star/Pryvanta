@@ -147,7 +147,7 @@ describe("after a move", () => {
       expect(snapshot(fixture.source)).toMatchObject(original);
     });
 
-    it("deletes what Monize created, the folder with it, and stops offering", async () => {
+    it("deletes what Pryvanta created, the folder with it, and stops offering", async () => {
       const confirmed = await confirmMove(deps(), pointer());
       expect(await removeOldCopy(deps(), confirmed)).toEqual({
         kind: "removed",

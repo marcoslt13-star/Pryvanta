@@ -217,7 +217,7 @@ GOOGLE_PLACES_MONTHLY_CAP=1000   # optional, default 1000
 <h3 id="the-list">The list<a class="hlink" href="#the-list" aria-label="Link to this section">#</a></h3>
 <p>Each row shows the file&#x27;s name, its size, when it was uploaded, what it is attached to and where it is stored. Filter the list by what files are attached to, search by filename, and sort by name, size or upload date.</p>
 <p>The <strong>Path</strong> column says where each file is stored. Only an administrator sees the file&#x27;s actual location; everyone else sees the kind of storage (<strong>Database</strong>, <strong>Local folder</strong> or <strong>S3 object storage</strong>) without the path. For an administrator, the column depends on how the server stores attachments:</p>
-<div class="table-wrap"><table><thead><tr><th>Storage</th><th>What an administrator sees</th></tr></thead><tbody><tr><td>Database (the default)</td><td><em>Stored in the database</em>. The file has no path of its own.</td></tr><tr><td>Local folder</td><td>The file&#x27;s path on the host, labelled <strong>Host path</strong>, under the folder named by <code>ATTACHMENT_HOST_DIR</code> (shown as written, so a relative folder such as <code>./monize/attachments</code> is relative to the folder holding your docker-compose file). If that variable does not reach the backend, the path is labelled <strong>Container path</strong>: the path inside the Pryvanta container, under <code>ATTACHMENT_CONTAINER_DIR</code>.</td></tr><tr><td>S3 object storage</td><td>The object&#x27;s address, <code>s3://bucket/key</code>.</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Storage</th><th>What an administrator sees</th></tr></thead><tbody><tr><td>Database (the default)</td><td><em>Stored in the database</em>. The file has no path of its own.</td></tr><tr><td>Local folder</td><td>The file&#x27;s path on the host, labelled <strong>Host path</strong>, under the folder named by <code>ATTACHMENT_HOST_DIR</code> (shown as written, so a relative folder such as <code>./pryvanta/attachments</code> is relative to the folder holding your docker-compose file). If that variable does not reach the backend, the path is labelled <strong>Container path</strong>: the path inside the Pryvanta container, under <code>ATTACHMENT_CONTAINER_DIR</code>.</td></tr><tr><td>S3 object storage</td><td>The object&#x27;s address, <code>s3://bucket/key</code>.</td></tr></tbody></table></div>
 <p>Files written by Pryvanta versions that kept every file directly in the attachments folder are still found there, not in the two-level subfolders the path shows.</p>
 <h3 id="actions">Actions<a class="hlink" href="#actions" aria-label="Link to this section">#</a></h3>
 <p>Each row&#x27;s actions sit at its right-hand end. At the Compact and Dense row sizes they are icons, every one shown; at Normal they are labelled buttons, and those that do not fit are under the row&#x27;s <strong>More actions</strong> menu. On a phone, press and hold a row (or right-click it) for the same actions.</p>
@@ -465,9 +465,9 @@ GOOGLE_PLACES_MONTHLY_CAP=1000   # optional, default 1000
 <h3 id="configuration-1">Configuration<a class="hlink" href="#configuration-1" aria-label="Link to this section">#</a></h3>
 <p>OIDC is configured via environment variables:</p>
 <pre><code class="language-bash">OIDC_ISSUER_URL=https://your-identity-provider.com   # the provider&#x27;s base URL, not its .well-known URL
-OIDC_CLIENT_ID=monize
+OIDC_CLIENT_ID=pryvanta
 OIDC_CLIENT_SECRET=your-client-secret
-OIDC_CALLBACK_URL=https://monize.example.com/api/v1/auth/oidc/callback
+OIDC_CALLBACK_URL=https://pryvanta.example.com/api/v1/auth/oidc/callback
 </code></pre>
 <p>When OIDC is configured, a <strong>Sign in with SSO</strong> button appears on the login page (and <strong>Sign up with SSO</strong> on the registration page). Set <code>OIDC_PROVIDER_NAME</code> to name your provider on those buttons instead: <code>OIDC_PROVIDER_NAME=Pocket-ID</code> shows <strong>Sign in with Pocket-ID</strong>.</p>
 <figure><img src="/docs/images/oidc-login.png" alt="OIDC Login" width="903" height="688" loading="lazy" decoding="async"/><figcaption>OIDC Login</figcaption></figure>
@@ -501,7 +501,7 @@ OIDC_CALLBACK_URL=https://monize.example.com/api/v1/auth/oidc/callback
 </ul>
 <h3 id="using-a-token-with-the-rest-api">Using a Token with the REST API<a class="hlink" href="#using-a-token-with-the-rest-api" aria-label="Link to this section">#</a></h3>
 <p>A token also signs a script in to the REST API, with no interactive sign-in. This works the same whether your account uses a password, a password with two-factor authentication, or single sign-on or a passkey. Send the token as a bearer header:</p>
-<pre><code class="language-bash">curl -H &quot;Authorization: Bearer pat_...&quot; https://monize.example.com/api/v1/portfolio/summary
+<pre><code class="language-bash">curl -H &quot;Authorization: Bearer pat_...&quot; https://pryvanta.example.com/api/v1/portfolio/summary
 </code></pre>
 <ul>
 <li>A <strong>Read</strong> token can fetch data (GET requests). A <strong>Write</strong> token can create, change and delete (POST, PUT, PATCH, DELETE). A few POST requests only calculate an answer, such as a search or a preview, and work with <strong>Read</strong>.</li>

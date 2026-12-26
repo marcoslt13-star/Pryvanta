@@ -24,7 +24,7 @@ import { cardOf, docShot, openDocsSession, theme } from "./capture";
 //
 // Showcase data, created through the API the first time and left alone after
 // that (every test runs once per theme):
-//  - Jordan Lee, a full Monize user of their own (registered, with one account
+//  - Jordan Lee, a full Pryvanta user of their own (registered, with one account
 //    of their own), with whom the demo user shares Vacation Fund jointly,
 //    Mastercard read-only, and the Bills, Budgets and Reports
 //    sections.
@@ -33,14 +33,14 @@ import { cardOf, docShot, openDocsSession, theme } from "./capture";
 // The pictures open dialogs and close them again; nothing is saved from the UI.
 
 const JORDAN = {
-  email: "jordan.lee@monize.example",
+  email: "jordan.lee@pryvanta.example",
   password: E2E_DEFAULT_PASSWORD,
   firstName: "Jordan",
   lastName: "Lee",
 };
 const JORDAN_ACCOUNT = "Jordan's Chequing";
 const PRIYA = {
-  email: "priya.shah@monize.example",
+  email: "priya.shah@pryvanta.example",
   password: E2E_DEFAULT_PASSWORD,
   firstName: "Priya",
   lastName: "Shah",
@@ -229,7 +229,7 @@ test("shared-access-add", async () => {
   const dialog = page.getByRole("dialog");
   await dialog
     .getByPlaceholder("Delegate email")
-    .fill("alex.kim@monize.example");
+    .fill("alex.kim@pryvanta.example");
   await dialog.getByPlaceholder("First name (optional)").fill("Alex");
   await dialog.getByPlaceholder("Last name (optional)").fill("Kim");
   await expect(dialog.getByPlaceholder("Set a password")).toBeVisible({
@@ -244,10 +244,10 @@ test("shared-access-add-existing", async () => {
   await openSharedAccess();
   await page.getByRole("button", { name: "Add delegate" }).click();
   const dialog = page.getByRole("dialog");
-  // Sam Taylor, the instance administrator, already has a Monize login.
+  // Sam Taylor, the instance administrator, already has a Pryvanta login.
   await dialog
     .getByPlaceholder("Delegate email")
-    .fill("sam.taylor@monize.example");
+    .fill("sam.taylor@pryvanta.example");
   await expect(
     dialog.getByText("This person already has a Pryvanta login"),
   ).toBeVisible({

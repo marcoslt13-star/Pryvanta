@@ -20,7 +20,7 @@ export type RelayAttachmentKind = "image" | "pdf" | "text";
  * Replaces the per-process `Map` in `relay-attachment.store.ts`, which made the
  * reverse relay a single-process feature in its least obvious place: the
  * browser uploads to whichever replica served the POST and the agent reads the
- * `monize-attachment://` resource through whichever replica served its MCP
+ * `pryvanta-attachment://` resource through whichever replica served its MCP
  * request.
  *
  * Deliberately not `ATTACHMENT_STORAGE_PROVIDER`: its `database` implementation

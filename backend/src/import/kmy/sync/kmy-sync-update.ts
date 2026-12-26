@@ -22,7 +22,7 @@ import {
 import type { KmySyncUpdatePlan } from "./kmy-sync-shape";
 
 /**
- * In-place updates of the groups KMyMoney changed and Monize did not
+ * In-place updates of the groups KMyMoney changed and Pryvanta did not
  * (docs/specs/kmymoney-sync.md 6.2), under the locks `lockKmySyncGroups` took.
  *
  * Only the columns 5.3 lets differ are written, with `repo.update` (CONC-008).
@@ -44,7 +44,7 @@ export interface KmySyncUpdateInput extends MnyCategoryInput {
 }
 
 export interface KmySyncUpdated {
-  /** The new mapped rows, carrying the Monize row's id: the rules pass input. */
+  /** The new mapped rows, carrying the Pryvanta row's id: the rules pass input. */
   readonly rows: readonly MappedTransaction[];
   /** Accounts whose balance moved or whose rows changed. */
   readonly affectedAccountIds: ReadonlySet<string>;
@@ -162,7 +162,7 @@ export async function applyKmySyncUpdates(
         );
       }
 
-      // The mapped row as the rules pass sees it: the Monize row it now is.
+      // The mapped row as the rules pass sees it: the Pryvanta row it now is.
       rows.push({
         ...mapped,
         id: db.id,

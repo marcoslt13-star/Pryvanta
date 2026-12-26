@@ -21,14 +21,16 @@ import { basename, dirname, join } from "path";
  * reader sees either the previous artifact or the complete new one.
  *
  * Temporary names start with a dot and carry the pid, so they are invisible to
- * the retention patterns (which anchor on `monize-backup-`) and attributable
+ * the retention patterns (which anchor on the backup prefix) and attributable
  * when one is left behind. `cleanStaleTempFiles` removes leftovers separately
  * from retention, because a crashed write is not a backup and must not count
  * against the number of backups kept.
  */
 
-/** Prefix marking a partial write. Deliberately not `monize-backup-`. */
-const TEMP_PREFIX = ".monize-backup-tmp-";
+/** Prefix marking a partial write. Deliberately not `pryvanta-backup-`. */
+const TEMP_PREFIX = ".pryvanta-backup-tmp-";
+/** Partial writes left behind before the rename are still swept. */
+const LEGACY_TEMP_PREFIX = ".monize-backup-tmp-";
 
 /** How long a temporary file must be untouched before it is considered stale. */
 const STALE_TEMP_AGE_MS = 60 * 60 * 1000;
@@ -198,7 +200,7 @@ export async function copyFileAtomic(
 
 /** True for a name this module would have created. */
 export function isTempBackupName(name: string): boolean {
-  return name.startsWith(TEMP_PREFIX);
+  return name.startsWith(TEMP_PREFIX) || name.startsWith(LEGACY_TEMP_PREFIX);
 }
 
 /**

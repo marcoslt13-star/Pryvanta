@@ -4,7 +4,7 @@ import {
 } from "../../../payees/alias-overlap.util";
 
 /**
- * Spec 5.5.1, collisions between different Monize payees. The KMyMoney mapper
+ * Spec 5.5.1, collisions between different Pryvanta payees. The KMyMoney mapper
  * applies this among the file's own payees (so the preview shows it) and the
  * payee-extras writer applies the same code at commit against the user's
  * existing aliases and payee names, which only the commit can see.
@@ -16,7 +16,7 @@ import {
  */
 
 export interface AliasPayee {
-  /** Identity of the Monize payee: its id, or its lowercased name in a preview. */
+  /** Identity of the Pryvanta payee: its id, or its lowercased name in a preview. */
   readonly owner: string;
   /** The name the warning prints. */
   readonly name: string;

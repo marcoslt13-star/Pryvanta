@@ -53,7 +53,7 @@ export const PG_LISTENER = Symbol("PG_LISTENER");
  * it as a wake-up envelope -- which is why the boot probe below uses
  * `PG_WAKEUP_PROBE_CHANNEL` instead of this one.
  */
-export const PG_WAKEUP_CHANNEL = "monize_wakeups";
+export const PG_WAKEUP_CHANNEL = "pryvanta_wakeups";
 
 /**
  * The channel the boot probe self-tests delivery on.
@@ -65,7 +65,7 @@ export const PG_WAKEUP_CHANNEL = "monize_wakeups";
  * every boot. `LISTEN`/`NOTIFY` delivery does not depend on the channel's
  * name, so a dedicated channel proves the same thing without that side effect.
  */
-export const PG_WAKEUP_PROBE_CHANNEL = "monize_wakeups_probe";
+export const PG_WAKEUP_PROBE_CHANNEL = "pryvanta_wakeups_probe";
 
 /** How long the first connect and its `LISTEN` may take before the boot fails. */
 export const PG_LISTENER_CONNECT_TIMEOUT_MS = 5_000;

@@ -57,7 +57,7 @@ function configure(logger: Logger, forced: boolean): UpdaterPort {
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.allowDowngrade = false;
   autoUpdater.allowPrerelease = followsPrereleases(app.getVersion());
-  // Monize ships a full installer; a web installer is never accepted.
+  // Pryvanta ships a full installer; a web installer is never accepted.
   autoUpdater.disableWebInstaller = true;
   return autoUpdater;
 }

@@ -65,14 +65,14 @@ describe("off-site upload claim (integration)", () => {
   let bytes: Buffer;
   let digest: string;
 
-  const FILENAME = "monize-backup-daily-2026-09-14.mzbe";
+  const FILENAME = "pryvanta-backup-daily-2026-09-14.mzbe";
 
   /** Calls the doubled uploader has seen, so "uploaded once" is checkable. */
   let uploads: string[];
   let uploadOutcome: "uploaded" | "already-present";
 
   const target = (): OffsiteS3Target => ({
-    bucket: "monize-offsite-test",
+    bucket: "pryvanta-offsite-test",
     region: "us-east-1",
     forcePathStyle: false,
     deadlineMs: 300000,
@@ -109,7 +109,7 @@ describe("off-site upload claim (integration)", () => {
   };
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), "monize-offsite-int-"));
+    root = mkdtempSync(join(tmpdir(), "pryvanta-offsite-int-"));
     // The real `local` target over a real directory: the artifact this suite
     // races two claims over is read back through the store that would have
     // written it, not through a stub that always answers with bytes.
@@ -178,7 +178,7 @@ describe("off-site upload claim (integration)", () => {
   beforeEach(async () => {
     await cleanTables(dataSource, ["backup_offsite_uploads"]);
     mkdirSync(folder, { recursive: true });
-    bytes = Buffer.from("encrypted-monize-envelope-bytes");
+    bytes = Buffer.from("encrypted-pryvanta-envelope-bytes");
     digest = createHash("sha256").update(bytes).digest("hex");
     writeFileSync(join(folder, FILENAME), bytes);
     uploads = [];

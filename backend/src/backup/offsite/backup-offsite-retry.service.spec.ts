@@ -39,7 +39,7 @@ const dueRow = (overrides: Record<string, unknown> = {}) => ({
   id: "row-1",
   user_id: USER_A,
   destination: "s3",
-  object_key: `33/33/${USER_A}/monize-backup-daily-2026-09-14-${DIGEST.slice(0, 12)}.mzbe`,
+  object_key: `33/33/${USER_A}/pryvanta-backup-daily-2026-09-14-${DIGEST.slice(0, 12)}.mzbe`,
   tier: "daily",
   digest: DIGEST,
   size_bytes: "4096",
@@ -255,7 +255,7 @@ describe("BackupOffsiteRetryService", () => {
         sizeBytes: 4096,
         location: localLocation(`/data/backups/${USER_A}`),
         // Derived from the key: the row describes a copy, not a run.
-        filename: "monize-backup-daily-2026-09-14.mzbe",
+        filename: "pryvanta-backup-daily-2026-09-14.mzbe",
         origin: "automatic",
       });
     });
@@ -278,7 +278,7 @@ describe("BackupOffsiteRetryService", () => {
       query.mockResolvedValue([
         dueRow({
           destination: "email",
-          object_key: "monize-backup-weekly-2026-09-14.mzbe",
+          object_key: "pryvanta-backup-weekly-2026-09-14.mzbe",
           tier: "weekly",
         }),
       ]);
@@ -287,7 +287,7 @@ describe("BackupOffsiteRetryService", () => {
 
       expect(claimAndPerform.mock.calls[0][0]).toMatchObject({
         destination: "email",
-        filename: "monize-backup-weekly-2026-09-14.mzbe",
+        filename: "pryvanta-backup-weekly-2026-09-14.mzbe",
         tier: "weekly",
       });
     });

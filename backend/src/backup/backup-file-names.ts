@@ -19,23 +19,37 @@ export type BackupTier = "daily" | "weekly" | "monthly" | "partial";
  */
 export const PARTIAL_TIER_NAME = "partial";
 
-export const BACKUP_FILE_PREFIX = "monize-backup-";
+export const BACKUP_FILE_PREFIX = "pryvanta-backup-";
 
-// File extensions: .json.gz for unencrypted, .mzbe for encrypted Monize
+// Names are written with BACKUP_FILE_PREFIX and read with either prefix:
+// artifacts written before the rename are still listed, restored and pruned.
+const RENAMED_PREFIX = "monize-backup-";
+
+/**
+ * The retention slot an artifact occupies. The same tier, date and extension
+ * written under both prefixes is one recovery point, not two.
+ */
+export function retentionSlot(name: string): string {
+  return name.startsWith(RENAMED_PREFIX)
+    ? BACKUP_FILE_PREFIX + name.slice(RENAMED_PREFIX.length)
+    : name;
+}
+
+// File extensions: .json.gz for unencrypted, .mzbe for encrypted Pryvanta
 // backups. Both are matched everywhere a name is classified, so a legacy and an
 // encrypted artifact are enumerated the same way.
 const DAILY_FILE_PATTERN =
-  /^monize-backup-daily-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
+  /^(?:pryvanta|monize)-backup-daily-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
 const WEEKLY_FILE_PATTERN =
-  /^monize-backup-weekly-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
+  /^(?:pryvanta|monize)-backup-weekly-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
 const MONTHLY_FILE_PATTERN =
-  /^monize-backup-monthly-(\d{2}-\d{2})\.(json\.gz|mzbe)$/;
+  /^(?:pryvanta|monize)-backup-monthly-(\d{2}-\d{2})\.(json\.gz|mzbe)$/;
 /**
  * An artifact that could not include every attachment it names. Its own tier,
  * and deliberately not `daily-` -- see `PARTIAL_TIER_NAME`.
  */
 const PARTIAL_FILE_PATTERN =
-  /^monize-backup-partial-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
+  /^(?:pryvanta|monize)-backup-partial-(\d{4}-\d{2}-\d{2})\.(json\.gz|mzbe)$/;
 
 function parseDateString(ds: string): Date | null {
   const date = new Date(ds + "T00:00:00Z");
@@ -87,7 +101,7 @@ export function classifyBackupFileName(
 }
 
 /**
- * Whether an artifact is an encrypted Monize envelope, from its name.
+ * Whether an artifact is an encrypted Pryvanta envelope, from its name.
  *
  * The bytes are authoritative (the envelope's `MZBE` magic), but a listing that
  * has not opened the file has only the name -- and the name is written by the

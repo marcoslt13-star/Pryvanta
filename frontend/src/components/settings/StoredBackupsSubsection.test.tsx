@@ -39,7 +39,7 @@ import { backupApi } from '@/lib/backupApi';
 import toast from 'react-hot-toast';
 
 const daily: StoredBackup = {
-  filename: 'monize-backup-daily-2026-04-15.json.gz',
+  filename: 'pryvanta-backup-daily-2026-04-15.json.gz',
   modifiedAt: '2026-04-15T02:00:00.000Z',
   size: 2048,
   encrypted: false,

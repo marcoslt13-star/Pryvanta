@@ -8,7 +8,7 @@ import type { EmailReceiptOAuthProvider } from "../entities/email-receipt-mailbo
  * validated), and so the access token a connection obtains is only ever sent to
  * the provider's own IMAP host, never to a host a user typed (INV-RECEIPT-004).
  *
- * The scope is what the provider offers for IMAP, not what Monize does with it:
+ * The scope is what the provider offers for IMAP, not what Pryvanta does with it:
  * `https://mail.google.com/` and `IMAP.AccessAsUser.All` both allow writing, and
  * the mailbox is still only read because the IMAP client opens the folder
  * read-only and exposes no write call (INV-RECEIPT-001 holds by the client, not

@@ -76,7 +76,7 @@ export const listAccountsOutput = toolOutput({
   valuationComplete: bool,
   // `provisionalCount` (and `assetsProvisionalCount` /
   // `liabilitiesProvisionalCount`, and each row's own) is how many provisional
-  // transfer amounts -- Monize's estimates until the other account's file is
+  // transfer amounts -- Pryvanta's estimates until the other account's file is
   // imported -- a figure holds. Undeclared like the `known*` subtotals: the
   // tool is at its `tools/list` byte budget, which is shrink-only, and the
   // loose object carries the field whole.
@@ -93,7 +93,7 @@ export const comparePeriodsOutput = toolOutput({
   // a pair has no rate; `knownSubtotal` (per period, undeclared like the
   // portfolio's return diagnostics: the tool is at its `tools/list` budget)
   // is what did convert. These flags are the contract, not decoration. Each
-  // period's `provisionalCount` (how many amounts in its total are Monize's
+  // period's `provisionalCount` (how many amounts in its total are Pryvanta's
   // estimates of a transfer leg awaiting the other account's import) is
   // undeclared for the same budget; the server instructions say what it
   // means once for every tool.
@@ -154,7 +154,7 @@ export const listTransactionsOutput = toolOutput({
   // `knownExpensesSubtotal` carry what did convert (undeclared: the tool is at
   // its `tools/list` budget) and `missingRatePairs` the pairs to repair.
   // `byCurrency` is the unconverted view, each entry in its own currency.
-  // `provisionalCount` (how many amounts in the totals are Monize's estimates
+  // `provisionalCount` (how many amounts in the totals are Pryvanta's estimates
   // of a transfer leg awaiting the other account's import) and a raw row's
   // `amountIsProvisional` are undeclared for the same budget; the server
   // instructions say what they mean once for every tool.
@@ -704,7 +704,7 @@ export const getNextPromptOutput = toolOutput({
   // that never relays does not carry it in every request's tool list.
   guidance: str.optional(),
   history: rows().optional(),
-  // Each ref points at a `monize-attachment://<id>` resource the agent reads.
+  // Each ref points at a `pryvanta-attachment://<id>` resource the agent reads.
   attachments: z.array(looseObject({ id: str, uri: str })).optional(),
 });
 

@@ -6,12 +6,12 @@ import { MnyReferenceData } from "../tables/read-reference";
 import { ancestorsOf } from "./map-reference";
 
 /**
- * Money's classifications mapped onto Monize tags.
+ * Money's classifications mapped onto Pryvanta tags.
  *
  * Money offers two user-named classifications ("Classification 1" and "2":
  * a `CT` row each, `hct` 1 and 2) whose items live in `CAT` beside the
  * categories, told apart by `CAT.hct`. A transaction names at most one item of
- * each in `TRN.lHcls1` / `lHcls2`. Monize has no second categorisation axis,
+ * each in `TRN.lHcls1` / `lHcls2`. Pryvanta has no second categorisation axis,
  * but its tags already carry one by convention: a `key:value` name groups
  * under its key (`tag-key-value.util.ts`). So a classification becomes the
  * key and each item a value -- `Properties:20 Spring Apartment` -- and a

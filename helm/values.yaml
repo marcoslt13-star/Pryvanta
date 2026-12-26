@@ -1,10 +1,10 @@
 # -- Global settings
 global:
   # -- Namespace for all resources
-  namespace: monize
+  namespace: pryvanta
   # -- Application domain name
   domain: yourdomain.com
-  # -- Full application hostname (defaults to monize.<domain>)
+  # -- Full application hostname (defaults to pryvanta.<domain>)
   hostname: ""
   # -- Timezone for all containers
   timezone: ""
@@ -64,7 +64,7 @@ backend:
   # DoNotSchedule is the strict form; use ScheduleAnyway where capacity is tight.
   #
   # The labelSelector must match the labels these pods actually carry --
-  # `app: monize-backend`, which is also the Deployment's own selector. A selector
+  # `app: pryvanta-backend`, which is also the Deployment's own selector. A selector
   # that matches nothing is not a weaker constraint but no constraint at all:
   # it is satisfied by every placement, including all replicas on one node, and
   # neither Kubernetes nor `helm template` reports anything. The chart refuses
@@ -75,7 +75,7 @@ backend:
   #     whenUnsatisfiable: ScheduleAnyway
   #     labelSelector:
   #       matchLabels:
-  #         app: monize-backend
+  #         app: pryvanta-backend
 
   # -- Horizontal pod autoscaling (CPU only)
   #
@@ -334,7 +334,7 @@ backend:
   # NOTE: DATABASE_APP_PASSWORD is a secret -- supply it alongside
   # DATABASE_PASSWORD via extraEnvFrom (secretRef) or extraEnv
   # (valueFrom.secretKeyRef), never here.
-  # On CNPG the owner (DATABASE_USER) has no CREATEROLE, so the monize_app role
+  # On CNPG the owner (DATABASE_USER) has no CREATEROLE, so the pryvanta_app role
   # cannot be created by the app at startup -- provision it with the CNPG
   # DatabaseRole CRD (CloudNativePG 1.30+; see helm/README.md), or the older
   # Cluster `spec.managed.roles` stanza on pre-1.30. Startup then only applies
@@ -343,8 +343,8 @@ backend:
     # off | shadow | enforce
     RLS_MODE: "off"
     # Name of the unprivileged runtime role (must match the CNPG managed role /
-    # DATABASE_APP_PASSWORD secret). Defaults to monize_app when blank.
-    DATABASE_APP_USER: "monize_app"
+    # DATABASE_APP_PASSWORD secret). Defaults to pryvanta_app when blank.
+    DATABASE_APP_USER: "pryvanta_app"
 
   # -- Authentication settings
   auth:
@@ -420,12 +420,12 @@ backend:
   extraVolumes: []
   #   - name: extra-backups
   #     persistentVolumeClaim:
-  #       claimName: nas-monize-backups
+  #       claimName: nas-pryvanta-backups
 
   # -- Additional volume mounts for the backend container
   extraVolumeMounts: []
   #   - name: extra-backups
-  #     mountPath: /mnt/nas/monize
+  #     mountPath: /mnt/nas/pryvanta
 
 # -- Frontend configuration
 frontend:
@@ -478,7 +478,7 @@ frontend:
   # DoNotSchedule is the strict form; use ScheduleAnyway where capacity is tight.
   #
   # The labelSelector must match the labels these pods actually carry --
-  # `app: monize-frontend`, which is also the Deployment's own selector. A selector
+  # `app: pryvanta-frontend`, which is also the Deployment's own selector. A selector
   # that matches nothing is not a weaker constraint but no constraint at all:
   # it is satisfied by every placement, including all replicas on one node, and
   # neither Kubernetes nor `helm template` reports anything. The chart refuses
@@ -489,7 +489,7 @@ frontend:
   #     whenUnsatisfiable: ScheduleAnyway
   #     labelSelector:
   #       matchLabels:
-  #         app: monize-frontend
+  #         app: pryvanta-frontend
 
   # -- Horizontal pod autoscaling (CPU only)
   #
@@ -578,7 +578,7 @@ frontend:
   # -- General application settings
   app:
     NODE_ENV: production
-    # -- INTERNAL_API_URL (defaults to http://monize-backend-service:<backend.service.port>)
+    # -- INTERNAL_API_URL (defaults to http://pryvanta-backend-service:<backend.service.port>)
     INTERNAL_API_URL: ""
     # -- PUBLIC_APP_URL (defaults to https://<hostname>)
     PUBLIC_APP_URL: ""
@@ -621,7 +621,7 @@ mcp:
     # are given; the app's own connect instructions hand out /api/v1/mcp.
     path: /api/v1/mcp
     # -- Name of the affinity cookie the edge sets
-    cookieName: monize-mcp-affinity
+    cookieName: pryvanta-mcp-affinity
 
 # -- Horizontal scaling
 #
@@ -670,9 +670,9 @@ ingress:
   annotations: {}
   # -- TLS configuration
   tls: []
-  #   - secretName: monize-tls
+  #   - secretName: pryvanta-tls
   #     hosts:
-  #       - monize.yourdomain.com
+  #       - pryvanta.yourdomain.com
 
 # -- HTTPRoute configuration (Gateway API)
 httpRoute:

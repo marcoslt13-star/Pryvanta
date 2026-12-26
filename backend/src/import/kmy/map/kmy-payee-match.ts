@@ -2,10 +2,10 @@ import { MnyWarning } from "../../mny/model/mny-warnings";
 import { KmyPayee } from "../model/kmy-raw";
 
 /**
- * Spec 5.5.1: a KMyMoney payee matching rule as Monize alias globs.
+ * Spec 5.5.1: a KMyMoney payee matching rule as Pryvanta alias globs.
  *
  * KMyMoney searches each key as a PCRE2 regular expression in an imported
- * payee text; a Monize alias is a glob (`*` only) over the whole text, case
+ * payee text; a Pryvanta alias is a glob (`*` only) over the whole text, case
  * insensitive. A key becomes an alias only when the two agree on every text:
  * the subset grammar below, then checks 1 to 9. The key is tokenized by hand
  * and never compiled: no RegExp is ever built from file text.
@@ -22,11 +22,11 @@ export type NotImportedReason =
   | "tooLong"
   | "caseFolding";
 
-/** The most characters a Monize alias holds (`payee_aliases.alias VARCHAR(255)`). */
+/** The most characters a Pryvanta alias holds (`payee_aliases.alias VARCHAR(255)`). */
 export const MAX_ALIAS_LENGTH = 255;
 
 export interface AliasCandidate {
-  /** The Monize glob. */
+  /** The Pryvanta glob. */
   readonly glob: string;
   /** The key as written, for warning subjects. */
   readonly key: string;
@@ -39,7 +39,7 @@ export interface PayeeMatchTranslation {
 
 interface Translated {
   readonly glob: string;
-  /** The key holds an escaped `*`: a Monize glob has no escape for it. */
+  /** The key holds an escaped `*`: a Pryvanta glob has no escape for it. */
   readonly literalStar: boolean;
 }
 
@@ -176,14 +176,14 @@ function evaluate(
 /**
  * @param payee the raw payee (its name as written is the pattern source for the
  *   name modes)
- * @param payeeName the payee's trimmed name, the Monize payee it becomes
+ * @param payeeName the payee's trimmed name, the Pryvanta payee it becomes
  */
 export function translatePayeeMatch(
   payee: KmyPayee,
   payeeName: string,
 ): PayeeMatchTranslation {
   const { match } = payee;
-  // KMyMoney matches on the name it has, not the shorter one Monize stores
+  // KMyMoney matches on the name it has, not the shorter one Pryvanta stores
   // (issue #2313): a rename must not invent a broader alias.
   const name = payee.originalName ?? payee.name;
   const caseSensitive = !match.ignoreCase;
@@ -213,7 +213,7 @@ export function translatePayeeMatch(
       );
       break;
     case "nameExact":
-      // Case-sensitive, or nothing to fold: Monize's exact-name tier is the rule.
+      // Case-sensitive, or nothing to fold: Pryvanta's exact-name tier is the rule.
       if (match.ignoreCase && hasCasedLetter(name)) {
         take(
           evaluate(

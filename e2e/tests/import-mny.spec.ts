@@ -1,5 +1,5 @@
-import { join } from 'path';
-import { test, expect } from '../fixtures';
+import { join } from "path";
+import { test, expect } from "../fixtures";
 
 /**
  * The Microsoft Money (`.mny`) import, end to end through the real wizard.
@@ -22,27 +22,24 @@ import { test, expect } from '../fixtures';
  * integration specs, which can assert balances and holdings row by row.
  */
 
-const FIXTURES = join(
-  __dirname,
-  '../../backend/src/import/mny/__fixtures__',
-);
+const FIXTURES = join(__dirname, "../../backend/src/import/mny/__fixtures__");
 
 /** Opens with no password: Money 2001 files derive their key from the header. */
-const MONEY_2001 = join(FIXTURES, 'money2001.mny');
+const MONEY_2001 = join(FIXTURES, "money2001.mny");
 /** Genuinely password protected, with the password jackcess-encrypt records. */
-const MONEY_2008_PWD = join(FIXTURES, 'money2008-pwd.mny');
-const MONEY_2008_PASSWORD = 'Test12345';
+const MONEY_2008_PWD = join(FIXTURES, "money2008-pwd.mny");
+const MONEY_2008_PASSWORD = "Test12345";
 
 /** Decrypt, parse and preview of a whole Money profile is not a 5 s operation. */
 const PARSE_TIMEOUT = 30000;
 /** The import runs as a background job the wizard polls every 1.5 s. */
 const IMPORT_TIMEOUT = 60000;
 
-test.describe('Microsoft Money (.mny) import', () => {
-  test('names .mny among the formats it accepts', async ({
+test.describe("Microsoft Money (.mny) import", () => {
+  test("names .mny among the formats it accepts", async ({
     authedPage: page,
   }) => {
-    await page.goto('/import');
+    await page.goto("/import");
 
     await expect(
       page.getByText(/upload transaction files/i).first(),
@@ -54,16 +51,14 @@ test.describe('Microsoft Money (.mny) import', () => {
     ).toBeVisible();
   });
 
-  test('imports a Money 2001 file end to end', async ({
-    authedPage: page,
-  }) => {
-    await page.goto('/import');
+  test("imports a Money 2001 file end to end", async ({ authedPage: page }) => {
+    await page.goto("/import");
     await page.locator('input[type="file"]').setInputFiles(MONEY_2001);
 
     // Review: the file is understood before anything is written, and the
     // balances shown are the ones the verification report reconciles against.
     await expect(
-      page.getByRole('heading', { name: /review your microsoft money file/i }),
+      page.getByRole("heading", { name: /review your microsoft money file/i }),
     ).toBeVisible({ timeout: PARSE_TIMEOUT });
     await expect(page.getByText(/Money 2000\/2001 format/i)).toBeVisible();
     // Money 2001 predates the BILL table and keeps its series in TRN, so the
@@ -71,22 +66,22 @@ test.describe('Microsoft Money (.mny) import', () => {
     // table; before #2975 it said "has no BILL table" here.
     await expect(page.getByText(/has no BILL table/i)).toHaveCount(0);
 
-    // One Money investment account becomes Monize's linked cash + brokerage
+    // One Money investment account becomes Pryvanta's linked cash + brokerage
     // pair, and the cash side has no Money handle to untick.
     await expect(
-      page.getByText('Investments to Watch - Brokerage'),
+      page.getByText("Investments to Watch - Brokerage"),
     ).toBeVisible();
-    await expect(page.getByText('Investments to Watch - Cash')).toBeVisible();
+    await expect(page.getByText("Investments to Watch - Cash")).toBeVisible();
 
-    await page.getByRole('button', { name: /start import/i }).click();
+    await page.getByRole("button", { name: /start import/i }).click();
 
     // Import runs in the background; the wizard polls the job.
     await expect(
-      page.getByRole('heading', { name: /import finished/i }),
+      page.getByRole("heading", { name: /import finished/i }),
     ).toBeVisible({ timeout: IMPORT_TIMEOUT });
     await expect(page.getByText(/accounts reconcile/i)).toBeVisible();
 
-    await page.getByRole('button', { name: /^done$/i }).click();
+    await page.getByRole("button", { name: /^done$/i }).click();
     await expect(
       page.getByText(/upload transaction files/i).first(),
     ).toBeVisible();
@@ -95,55 +90,55 @@ test.describe('Microsoft Money (.mny) import', () => {
     // stored with their " - Brokerage" / " - Cash" suffixes, but the accounts
     // list folds a linked pair into the one account the user thinks they
     // imported, so what is on screen is the Money account's own name.
-    await page.goto('/accounts');
+    await page.goto("/accounts");
     await expect(
-      page.getByText('Investments to Watch', { exact: true }),
+      page.getByText("Investments to Watch", { exact: true }),
     ).toBeVisible({ timeout: 15000 });
     await expect(
-      page.getByText('Investments to Watch - Brokerage', { exact: true }),
+      page.getByText("Investments to Watch - Brokerage", { exact: true }),
     ).toHaveCount(0);
     await expect(
-      page.getByText('Investments to Watch - Cash', { exact: true }),
+      page.getByText("Investments to Watch - Cash", { exact: true }),
     ).toHaveCount(0);
   });
 
-  test('asks for a password, tells a wrong one apart, then opens the file', async ({
+  test("asks for a password, tells a wrong one apart, then opens the file", async ({
     authedPage: page,
   }) => {
-    await page.goto('/import');
+    await page.goto("/import");
     await page.locator('input[type="file"]').setInputFiles(MONEY_2008_PWD);
 
     // "This file needs a password" -- not an error, so no error copy yet.
-    const dialog = page.getByRole('dialog');
+    const dialog = page.getByRole("dialog");
     await expect(
-      dialog.getByRole('heading', { name: /needs a password/i }),
+      dialog.getByRole("heading", { name: /needs a password/i }),
     ).toBeVisible({ timeout: PARSE_TIMEOUT });
     await expect(dialog.getByText(/did not open the file/i)).toBeHidden();
 
     // A wrong password is a distinct outcome from a missing one: the prompt
     // stays, with wording that says the password was rejected.
-    await dialog.getByLabel(/money file password/i).fill('not-the-password');
-    await dialog.getByRole('button', { name: /open file/i }).click();
+    await dialog.getByLabel(/money file password/i).fill("not-the-password");
+    await dialog.getByRole("button", { name: /open file/i }).click();
     await expect(dialog.getByText(/did not open the file/i)).toBeVisible({
       timeout: PARSE_TIMEOUT,
     });
 
     await dialog.getByLabel(/money file password/i).fill(MONEY_2008_PASSWORD);
-    await dialog.getByRole('button', { name: /open file/i }).click();
+    await dialog.getByRole("button", { name: /open file/i }).click();
 
     await expect(
-      page.getByRole('heading', { name: /review your microsoft money file/i }),
+      page.getByRole("heading", { name: /review your microsoft money file/i }),
     ).toBeVisible({ timeout: PARSE_TIMEOUT });
     await expect(page.getByText(/Money Plus \/ Sunset format/i)).toBeVisible();
   });
 
-  test('refuses a file that is not a Money database', async ({
+  test("refuses a file that is not a Money database", async ({
     authedPage: page,
   }) => {
-    await page.goto('/import');
+    await page.goto("/import");
     await page.locator('input[type="file"]').setInputFiles({
-      name: 'not-really.mny',
-      mimeType: 'application/octet-stream',
+      name: "not-really.mny",
+      mimeType: "application/octet-stream",
       buffer: Buffer.alloc(8192, 0x41),
     });
 

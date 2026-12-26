@@ -13,7 +13,7 @@ import {
 } from "./mny-money2000";
 
 /**
- * Money's investment action codes (`TRN.act`) and the Monize action each maps
+ * Money's investment action codes (`TRN.act`) and the Pryvanta action each maps
  * to. Split out of `mny-model.ts` when Money 97-99 support made the lookups
  * version-dependent; the older numberings' own tables are in `mny-money99.ts`
  * and `mny-money2000.ts`.
@@ -164,7 +164,7 @@ export const MNY_ACTION = {
   /**
    * Money's "Redeem CD/Bond": a fixed-income instrument sold back, optionally
    * carrying accrued interest inside its cash figure. Issue #1149. Mapped to
-   * Monize's REDEEM (a sale in behaviour), and `TRN.amt` wins as the total
+   * Pryvanta's REDEEM (a sale in behaviour), and `TRN.amt` wins as the total
    * (see `totalAmountOf`), so the accrued-interest component is included the
    * same way Money includes it.
    */
@@ -208,7 +208,7 @@ const ACTION_BY_CODE: ReadonlyMap<number, InvestmentAction> = new Map([
   [MNY_ACTION.INTEREST, InvestmentAction.INTEREST],
   [MNY_ACTION.REINVEST_ALT, InvestmentAction.REINVEST],
   [MNY_ACTION.REINVEST, InvestmentAction.REINVEST],
-  // Money's activity vocabulary now exists 1:1 in Monize (issue #1149), so
+  // Money's activity vocabulary now exists 1:1 in Pryvanta (issue #1149), so
   // nothing is collapsed: the income kind -- interest versus short- versus
   // long-term capital gain, paid out versus reinvested -- survives the import
   // for tax reporting. Each of these behaves financially exactly as its base
@@ -332,7 +332,7 @@ const CASH_ONLY_ACTIONS_BY_CODES: Record<
 };
 
 /**
- * The Monize action for a Money `act` code, or null when the code is unknown.
+ * The Pryvanta action for a Money `act` code, or null when the code is unknown.
  * Unknown codes are skipped and counted, never guessed. The table depends on
  * the file's numbering: Money 97-2001 number their actions differently, and
  * their SELL (1) is Money Plus's BUY.
@@ -376,7 +376,7 @@ export function hasInvestmentDetail(
 const NO_SECURITY_TYPES: ReadonlyMap<number, SecurityType> = new Map();
 
 /**
- * The Monize security type for each `SEC.sct` code this numbering is known to
+ * The Pryvanta security type for each `SEC.sct` code this numbering is known to
  * use. Only Money 2000's are measured; the others import with no type.
  */
 export function securityTypesFor(

@@ -4,11 +4,11 @@ metadata:
   name: env-vars-frontend
   namespace: {{ .Values.global.namespace }}
   labels:
-    {{- include "monize.frontend.labels" . | nindent 4 }}
+    {{- include "pryvanta.frontend.labels" . | nindent 4 }}
 data:
   NODE_ENV: {{ .Values.frontend.app.NODE_ENV | quote }}
-  INTERNAL_API_URL: {{ include "monize.internalApiUrl" . | quote }}
-  PUBLIC_APP_URL: {{ .Values.frontend.app.PUBLIC_APP_URL | default (include "monize.publicAppUrl" .) | quote }}
+  INTERNAL_API_URL: {{ include "pryvanta.internalApiUrl" . | quote }}
+  PUBLIC_APP_URL: {{ .Values.frontend.app.PUBLIC_APP_URL | default (include "pryvanta.publicAppUrl" .) | quote }}
   # Sizes the Next proxy's request-body ceiling; must match the backend's limit.
   {{- $mnyImport := .Values.frontend.mnyImport | default dict }}
   MNY_IMPORT_LIMIT_MB: {{ $mnyImport.MNY_IMPORT_LIMIT_MB | default "300" | quote }}

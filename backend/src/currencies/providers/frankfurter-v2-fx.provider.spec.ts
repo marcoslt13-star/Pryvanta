@@ -622,7 +622,7 @@ describe("FrankfurterV2FxProvider", () => {
       },
     );
 
-    it("the compiled-in list is the 219 fiat codes scope=all listed, retired ones included, and covers every code Monize knows", () => {
+    it("the compiled-in list is the 219 fiat codes scope=all listed, retired ones included, and covers every code Pryvanta knows", () => {
       expect(FRANKFURTER_V2_FALLBACK_CURRENCIES).toHaveLength(219);
       expect(new Set(FRANKFURTER_V2_FALLBACK_CURRENCIES).size).toBe(219);
       expect([...FRANKFURTER_V2_FALLBACK_CURRENCIES].sort()).toEqual(

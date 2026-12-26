@@ -23,7 +23,7 @@ import { demoUserExistsOn } from "@/db-demo-check";
  * calls.
  */
 describe("demo seed lifecycle lock (real PostgreSQL)", () => {
-  const DEMO_EMAIL = "demo@monize.com";
+  const DEMO_EMAIL = "demo@pryvanta.net";
 
   let first: Client;
   let second: Client;

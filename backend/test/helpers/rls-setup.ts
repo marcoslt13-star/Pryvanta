@@ -14,7 +14,7 @@ import { installInvestmentCommissionCheck } from "./investment-commission-check"
  *
  * `synchronize: true` builds the schema from entity metadata, which gives the
  * integration suites tables and columns but **none** of the database objects
- * that only exist in SQL: no `monize_app` role, no grants, no RLS helper
+ * that only exist in SQL: no `pryvanta_app` role, no grants, no RLS helper
  * functions, no policies, and no `updated_at` triggers. Every one of those is
  * something the RLS work depends on, so without this step T2's enforcement
  * assertions and C5's restore acceptance would pass vacuously against a
@@ -349,7 +349,7 @@ export async function applyRlsPolicies(
   { includeEnable = false }: { includeEnable?: boolean } = {},
 ): Promise<void> {
   // 1. The role first: the grants below are meaningless without it, and a spec
-  //    doing `SET LOCAL ROLE monize_app` needs it to exist. Never throws on a
+  //    doing `SET LOCAL ROLE pryvanta_app` needs it to exist. Never throws on a
   //    privilege shortfall -- it warns -- so the grant assertion below is what
   //    actually proves it worked.
   await provisionAppRole(dataSource, {

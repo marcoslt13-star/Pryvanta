@@ -1,13 +1,13 @@
 ---
-title: Welcome to Monize Discussions!
+title: Welcome to Pryvanta Discussions!
 labels: []
 ---
 
-## Welcome to Monize Discussions!
+## Welcome to Pryvanta Discussions!
 
-This is the place to connect with other community members, share ideas, and get help with Monize — a personal finance management application.
+This is the place to connect with other community members, share ideas, and get help with Pryvanta — a personal finance management application.
 
-### New to Monize?
+### New to Pryvanta?
 
 The **[user guide](https://github.com/marcoslt13-star/Pryvanta/blob/main/website/docs/index.md)** is the best place to start. It contains installation guides, configuration details, and feature documentation.
 
@@ -27,4 +27,4 @@ Discussions is for general questions, ideas, and community conversation — not 
 - Engage with other community members
 - Be welcoming and open-minded
 
-To get started, comment below with an introduction and tell us what you do with Monize!
+To get started, comment below with an introduction and tell us what you do with Pryvanta!

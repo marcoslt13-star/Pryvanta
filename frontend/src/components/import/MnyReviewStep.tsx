@@ -92,7 +92,7 @@ export function MnyReviewStep({
   const isIncluded = (selection: number | null) =>
     selection === null || !excludedHandles.has(selection);
   // A KMyMoney sync always imports an account an earlier import of this file
-  // mapped, in its Monize currency (docs/specs/kmymoney-sync.md 6.4), so its
+  // mapped, in its Pryvanta currency (docs/specs/kmymoney-sync.md 6.4), so its
   // box shows what will happen rather than offering a choice the server
   // overrides.
   const mappedKeys = new Set(preview.kmySync?.mappedAccountKeys ?? []);
@@ -417,7 +417,7 @@ export function MnyReviewStep({
         </div>
       </div>
 
-      {/* Names longer than Monize stores, each renamed before the import */}
+      {/* Names longer than Pryvanta stores, each renamed before the import */}
       <MnyNameFixesPanel
         nameFixes={preview.nameFixes}
         renames={options.renames}

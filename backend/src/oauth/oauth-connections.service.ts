@@ -22,7 +22,7 @@ export interface ConnectedApp {
   clientKnown: boolean;
   /** Where the client's authorizations go: the origins of its redirect URIs. */
   destinations: string[];
-  /** Granted scopes on the MCP resource, without the `monize:` prefix. */
+  /** Granted scopes on the MCP resource, without the `pryvanta:` prefix. */
   scopes: string[];
   grantedAt: string | null;
   expiresAt: string | null;

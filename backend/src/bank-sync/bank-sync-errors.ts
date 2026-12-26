@@ -50,7 +50,7 @@ export const NEEDS_PREVIEW_CODE = "needs_preview";
 
 /**
  * The machine code of a refusal because a request limit was reached: the
- * provider's or the bank's throttling, or Monize's own SimpleFIN request
+ * provider's or the bank's throttling, or Pryvanta's own SimpleFIN request
  * budget. The body carries `retryAt` when the time of the next request is known.
  */
 export const BANK_SYNC_RATE_LIMITED_CODE = "BANK_SYNC_RATE_LIMITED";
@@ -205,7 +205,7 @@ export function isSyncFailureEntry(
  * `code` is a stable machine code: the provider's error kind
  * (`session_expired`, `rate_limited`, ...), `credentials` when the stored
  * credentials cannot be used, `sync_running` when another sync of the account
- * holds its lease, `refused` for a refusal Monize made itself (a
+ * holds its lease, `refused` for a refusal Pryvanta made itself (a
  * lease held, a closed account, an inactive connection), and `unexpected` for
  * anything else. `message` is translated and bounded, and is
  * built only from text this code controls or that the provider layer promises

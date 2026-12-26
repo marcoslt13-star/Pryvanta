@@ -1,6 +1,9 @@
 import { Logger } from "@nestjs/common";
 import { Client } from "pg";
-import { DEMO_USER_EMAIL } from "./database/demo-credentials";
+import {
+  DEMO_USER_EMAIL,
+  RENAMED_FROM_EMAIL,
+} from "./database/demo-credentials";
 import { acquireDbLifecycleLock } from "./common/db/advisory-locks";
 
 /**
@@ -72,6 +75,12 @@ export async function demoUserExists(): Promise<boolean> {
     // routed through a transaction-mode pooler the lock and the read could land
     // on different server sessions (`common/db/advisory-locks.ts`).
     await acquireDbLifecycleLock(client, (message) => logger.log(message));
+    // A demo seeded before the rename keeps its one account under the new
+    // address; otherwise it would be left behind, never reset, beside a second.
+    await client.query(
+      "UPDATE users SET email = $1 WHERE email = $2 AND NOT EXISTS (SELECT 1 FROM users WHERE email = $1)",
+      [DEMO_USER_EMAIL, RENAMED_FROM_EMAIL],
+    );
     return await demoUserExistsOn(client);
   } finally {
     await client.end();

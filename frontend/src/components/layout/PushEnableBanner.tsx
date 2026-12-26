@@ -32,7 +32,7 @@ import { pushUnavailableShell } from '@/lib/shell';
 const logger = createLogger('PushEnableBanner');
 
 /**
- * The ask Monize was missing.
+ * The ask Pryvanta was missing.
  *
  * Before this, notifications existed only for somebody who went looking:
  * Settings -> Notifications -> Enable on this device, with nothing anywhere

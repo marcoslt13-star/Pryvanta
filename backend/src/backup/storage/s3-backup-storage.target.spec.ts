@@ -44,7 +44,7 @@ import { S3BackupStorageTarget } from "./s3-backup-storage.target";
 import { BackupStoreLocation } from "./backup-storage.interface";
 
 const USER_ID = "22222222-2222-4222-8222-222222222222";
-const ARTIFACT = "monize-backup-daily-2026-09-14.mzbe";
+const ARTIFACT = "pryvanta-backup-daily-2026-09-14.mzbe";
 /** `<prefix><ab>/<cd>/<userId>/`, the local layout in key form. */
 const PREFIX = `backups/22/22/${USER_ID}/`;
 
@@ -62,7 +62,7 @@ const PREFIX = `backups/22/22/${USER_ID}/`;
  */
 describe("S3BackupStorageTarget", () => {
   const ENV: Record<string, string> = {
-    BACKUP_STORE_S3_BUCKET: "monize-store",
+    BACKUP_STORE_S3_BUCKET: "pryvanta-store",
     BACKUP_STORE_S3_PREFIX: "backups/",
     BACKUP_STORE_S3_REGION: "us-east-1",
   };
@@ -86,7 +86,7 @@ describe("S3BackupStorageTarget", () => {
 
   describe("the namespace", () => {
     it("keeps the sharded key layout the local target writes", () => {
-      expect(location.display).toBe(`s3://monize-store/${PREFIX}`);
+      expect(location.display).toBe(`s3://pryvanta-store/${PREFIX}`);
       expect(location.target).toBe("s3");
     });
 
@@ -130,7 +130,7 @@ describe("S3BackupStorageTarget", () => {
     it("ignores a folderPath left over from a local deployment", () => {
       // The column may still hold a container directory. Honouring it would be
       // honouring a path that means nothing in a bucket.
-      expect(target.resolveBase()).toBe("s3://monize-store/backups/");
+      expect(target.resolveBase()).toBe("s3://pryvanta-store/backups/");
     });
   });
 
@@ -144,7 +144,7 @@ describe("S3BackupStorageTarget", () => {
       expect(mockSend.mock.calls[0][0]).toEqual({
         kind: "put",
         input: {
-          Bucket: "monize-store",
+          Bucket: "pryvanta-store",
           Key: `${PREFIX}${ARTIFACT}`,
           Body: bytes,
           ContentLength: bytes.length,
@@ -185,16 +185,16 @@ describe("S3BackupStorageTarget", () => {
       await target.promote(
         location,
         ARTIFACT,
-        "monize-backup-weekly-2026-09-14.mzbe",
+        "pryvanta-backup-weekly-2026-09-14.mzbe",
       );
 
       expect(mockSend).toHaveBeenCalledTimes(1);
       expect(mockSend.mock.calls[0][0]).toEqual({
         kind: "copy",
         input: {
-          Bucket: "monize-store",
-          CopySource: encodeURI(`monize-store/${PREFIX}${ARTIFACT}`),
-          Key: `${PREFIX}monize-backup-weekly-2026-09-14.mzbe`,
+          Bucket: "pryvanta-store",
+          CopySource: encodeURI(`pryvanta-store/${PREFIX}${ARTIFACT}`),
+          Key: `${PREFIX}pryvanta-backup-weekly-2026-09-14.mzbe`,
         },
       });
     });
@@ -279,7 +279,7 @@ describe("S3BackupStorageTarget", () => {
       expect(opened).toEqual({ filename: ARTIFACT, sizeBytes: 8, stream });
       expect(mockSend.mock.calls[0][0]).toEqual({
         kind: "get",
-        input: { Bucket: "monize-store", Key: `${PREFIX}${ARTIFACT}` },
+        input: { Bucket: "pryvanta-store", Key: `${PREFIX}${ARTIFACT}` },
       });
     });
 
@@ -318,7 +318,7 @@ describe("S3BackupStorageTarget", () => {
 
       expect(mockSend.mock.calls[0][0]).toEqual({
         kind: "delete",
-        input: { Bucket: "monize-store", Key: `${PREFIX}${ARTIFACT}` },
+        input: { Bucket: "pryvanta-store", Key: `${PREFIX}${ARTIFACT}` },
       });
     });
   });
@@ -340,7 +340,7 @@ describe("S3BackupStorageTarget", () => {
 
       await expect(target.describeStore(USER_ID)).resolves.toEqual({
         available: true,
-        location: "s3://monize-store/backups/",
+        location: "s3://pryvanta-store/backups/",
         locationSelectable: false,
         artifactCount: 0,
       });
@@ -354,7 +354,7 @@ describe("S3BackupStorageTarget", () => {
 
       expect(capability).toMatchObject({
         available: false,
-        location: "s3://monize-store/backups/",
+        location: "s3://pryvanta-store/backups/",
         locationSelectable: false,
         reason: expect.stringContaining("NoSuchBucket"),
       });
@@ -395,8 +395,8 @@ describe("S3BackupStorageTarget", () => {
 
     it("accepts a store and a destination in two different buckets", async () => {
       const separated = targetFor({
-        BACKUP_STORE_S3_BUCKET: "monize-store",
-        BACKUP_S3_BUCKET: "monize-offsite",
+        BACKUP_STORE_S3_BUCKET: "pryvanta-store",
+        BACKUP_S3_BUCKET: "pryvanta-offsite",
       });
       mockSend.mockResolvedValue({});
 

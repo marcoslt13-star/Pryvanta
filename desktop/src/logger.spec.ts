@@ -42,7 +42,7 @@ describe("logger", () => {
   }
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), "monize-logger-"));
+    dir = mkdtempSync(join(tmpdir(), "pryvanta-logger-"));
     out = [];
   });
 
@@ -195,7 +195,7 @@ describe("logger", () => {
     // URL. A base64url secret needs no percent-encoding, so the logged line
     // still carries it verbatim, which the first assertion pins.
     const connection = new URL("postgres://127.0.0.1:5433");
-    connection.username = "monize";
+    connection.username = "pryvanta";
     connection.password = secret;
     expect(connection.href).toContain(secret);
     logger.error(`connect failed for ${connection.href}`);

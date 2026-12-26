@@ -21,7 +21,12 @@ describe("HelpController", () => {
     version: "1.2.3",
     available: true,
     pages: [
-      { slug: "index", title: "Monize Documentation", summary: "", group: "" },
+      {
+        slug: "index",
+        title: "Pryvanta Documentation",
+        summary: "",
+        group: "",
+      },
       {
         slug: "budgets",
         title: "Budgets",

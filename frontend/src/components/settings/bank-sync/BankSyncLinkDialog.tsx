@@ -20,7 +20,7 @@ interface BankSyncLinkDialogProps {
   bankAccountId: string;
   /** The type the bank reported for it (`CARD`, ...), or null when it stated none. */
   bankType: string | null;
-  /** The Monize account being linked. */
+  /** The Pryvanta account being linked. */
   accountId: string;
   accountName: string;
   accountType: AccountType | undefined;
@@ -56,7 +56,7 @@ type Defaults =
  * "the account is empty" over a lookup that did not answer.
  *
  * **A card in a chequing account needs a tick.** When the bank reports the
- * account as a card and the Monize account is not a credit card (or the other
+ * account as a card and the Pryvanta account is not a credit card (or the other
  * way round), linking waits for an explicit confirmation, because importing a
  * card's rows into the wrong kind of account is the mistake this exists to stop.
  */

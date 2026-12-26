@@ -29,7 +29,7 @@ import { BackupStoreLocation } from "@/backup/storage/backup-storage.interface";
  * a suite that quietly discovers nothing is a suite nobody notices is not running.
  */
 const ENDPOINT = process.env.BACKUP_STORE_S3_TEST_ENDPOINT;
-const BUCKET = process.env.BACKUP_STORE_S3_TEST_BUCKET ?? "monize-store-test";
+const BUCKET = process.env.BACKUP_STORE_S3_TEST_BUCKET ?? "pryvanta-store-test";
 
 describe("s3 backup store", () => {
   it("names the variable that turns the bucket-backed checks on", () => {
@@ -40,8 +40,8 @@ describe("s3 backup store", () => {
 
   (ENDPOINT ? describe : describe.skip)("against a real bucket", () => {
     const USER_ID = "22222222-2222-4222-8222-222222222222";
-    const DAILY = "monize-backup-daily-2026-09-14.mzbe";
-    const WEEKLY = "monize-backup-weekly-2026-09-14.mzbe";
+    const DAILY = "pryvanta-backup-daily-2026-09-14.mzbe";
+    const WEEKLY = "pryvanta-backup-weekly-2026-09-14.mzbe";
 
     let target: S3BackupStorageTarget;
     let location: BackupStoreLocation;
@@ -164,7 +164,7 @@ describe("s3 backup store", () => {
       // retention prunes -- by listing the store and removing the entries past
       // the limit.
       const dailies = [8, 9, 10, 11, 12, 13, 14].map(
-        (day) => `monize-backup-daily-2026-09-${day}.mzbe`,
+        (day) => `pryvanta-backup-daily-2026-09-${day}.mzbe`,
       );
       for (const name of dailies) {
         await target.publish(location, name, Buffer.from(name));

@@ -55,7 +55,7 @@ const GRANT_OPS: { key: GrantOp; labelKey: `ops.${OpName}` }[] = [
   { key: 'canEdit', labelKey: 'ops.edit' },
   { key: 'canDelete', labelKey: 'ops.delete' },
   // Joint: with Read, the account appears natively in the delegate's own
-  // account list. Only offered for delegates with a full Monize account.
+  // account list. Only offered for delegates with a full Pryvanta account.
   { key: 'isJoint', labelKey: 'ops.joint' },
 ];
 
@@ -178,7 +178,7 @@ export function DelegateAccessModal({
   const [draft, setDraft] = useState<Draft>(baseline);
   const [tab, setTab] = useState<Tab>('accounts');
   const [saving, setSaving] = useState(false);
-  // Joint shares require the delegate to be a full Monize account; the
+  // Joint shares require the delegate to be a full Pryvanta account; the
   // server re-checks on save (setGrants rejects otherwise).
   const jointAllowed = !!delegate.delegate.isFullAccount;
 

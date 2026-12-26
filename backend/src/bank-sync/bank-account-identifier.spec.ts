@@ -77,7 +77,7 @@ describe("accountNumberMatchesIdentifier", () => {
   it("strips only a two-letter prefix, and only from the bank's side", () => {
     // A numeric identifier has no country prefix to remove.
     expect(accountNumberMatchesIdentifier("1234", "12345678")).toBe(false);
-    // The Monize number is never stripped: it is compared as typed.
+    // The Pryvanta number is never stripped: it is compared as typed.
     expect(
       accountNumberMatchesIdentifier(IBAN, "61109010140000071219812874"),
     ).toBe(false);

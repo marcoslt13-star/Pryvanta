@@ -14,47 +14,50 @@ import {
 
 const WIN: TargetRules = {
   platform: "win32",
-  source: "C:\\Users\\a\\AppData\\Local\\Monize",
-  defaultDataDir: "C:\\Users\\a\\AppData\\Local\\Monize",
-  installDir: "C:\\Users\\a\\AppData\\Local\\Programs\\Monize",
+  source: "C:\\Users\\a\\AppData\\Local\\Pryvanta",
+  defaultDataDir: "C:\\Users\\a\\AppData\\Local\\Pryvanta",
+  installDir: "C:\\Users\\a\\AppData\\Local\\Programs\\Pryvanta",
 };
 
 describe("relationOf", () => {
   it("compares whole names, and as Windows does", () => {
-    expect(relationOf("C:\\a\\Monize", "c:\\A\\monize\\", "win32")).toBe(
+    expect(relationOf("C:\\a\\Pryvanta", "c:\\A\\pryvanta\\", "win32")).toBe(
       "same",
     );
-    expect(relationOf("C:\\a\\Monize\\x", "C:\\a\\Monize", "win32")).toBe(
+    expect(relationOf("C:\\a\\Pryvanta\\x", "C:\\a\\Pryvanta", "win32")).toBe(
       "inside",
     );
-    expect(relationOf("C:\\a", "C:\\a\\Monize", "win32")).toBe("contains");
-    expect(relationOf("C:\\a\\Monize2", "C:\\a\\Monize", "win32")).toBe(
+    expect(relationOf("C:\\a", "C:\\a\\Pryvanta", "win32")).toBe("contains");
+    expect(relationOf("C:\\a\\Pryvanta2", "C:\\a\\Pryvanta", "win32")).toBe(
       "apart",
     );
-    expect(relationOf("/a/Monize", "/a/monize", "linux")).toBe("apart");
+    expect(relationOf("/a/Pryvanta", "/a/pryvanta", "linux")).toBe("apart");
     expect(relationOf("D:\\x", "D:\\", "win32")).toBe("inside");
   });
 });
 
 describe("checkTargetPath", () => {
   it.each([
-    ["D:\\Monize", null],
-    ["Monize", "not-absolute"],
-    ["\\\\nas\\share\\Monize", "network"],
+    ["D:\\Pryvanta", null],
+    ["Pryvanta", "not-absolute"],
+    ["\\\\nas\\share\\Pryvanta", "network"],
     ["D:\\", "root"],
     ['D:\\My "data"', "unstorable"],
-    ["C:\\Users\\a\\AppData\\Local\\MONIZE", "same"],
-    ["C:\\Users\\a\\AppData\\Local\\Monize\\pgdata\\x", "inside-data"],
+    ["C:\\Users\\a\\AppData\\Local\\PRYVANTA", "same"],
+    ["C:\\Users\\a\\AppData\\Local\\Pryvanta\\pgdata\\x", "inside-data"],
     ["C:\\Users\\a\\AppData\\Local", "inside-data"],
-    ["C:\\Users\\a\\AppData\\Local\\Programs\\Monize\\data", "inside-install"],
-    ["C:\\Users\\a\\AppData\\Local\\Programs\\Monize", "inside-install"],
+    [
+      "C:\\Users\\a\\AppData\\Local\\Programs\\Pryvanta\\data",
+      "inside-install",
+    ],
+    ["C:\\Users\\a\\AppData\\Local\\Programs\\Pryvanta", "inside-install"],
     ["C:\\Users\\a\\AppData\\Local\\Programs", "inside-install"],
   ])("%s -> %s", (target, problem) => {
     expect(checkTargetPath(target, WIN)).toBe(problem);
   });
 
   it("allows moving back to the default folder, and nothing inside it", () => {
-    const moved: TargetRules = { ...WIN, source: "D:\\Monize" };
+    const moved: TargetRules = { ...WIN, source: "D:\\Pryvanta" };
     expect(checkTargetPath(WIN.defaultDataDir, moved)).toBeNull();
     expect(checkTargetPath(`${WIN.defaultDataDir}\\new`, moved)).toBe(
       "inside-default",
@@ -64,12 +67,12 @@ describe("checkTargetPath", () => {
   it("refuses what pg_ctl cannot quote on POSIX", () => {
     const rules: TargetRules = {
       platform: "linux",
-      source: "/home/a/.local/share/Monize",
-      defaultDataDir: "/home/a/.local/share/Monize",
+      source: "/home/a/.local/share/Pryvanta",
+      defaultDataDir: "/home/a/.local/share/Pryvanta",
       installDir: null,
     };
-    expect(checkTargetPath("/mnt/big/Monize", rules)).toBeNull();
-    expect(checkTargetPath("/mnt/$big/Monize", rules)).toBe("unstorable");
+    expect(checkTargetPath("/mnt/big/Pryvanta", rules)).toBeNull();
+    expect(checkTargetPath("/mnt/$big/Pryvanta", rules)).toBe("unstorable");
     expect(checkTargetPath("/", rules)).toBe("root");
   });
 });

@@ -28,7 +28,7 @@ import {
 
 /**
  * Folder automatic backups are written to when BACKUP_CONTAINER_DIR is unset.
- * Monize runs in a container, so this is a container path: mount a host folder
+ * Pryvanta runs in a container, so this is a container path: mount a host folder
  * there (see .env.example and the docker-compose files).
  */
 export const DEFAULT_BACKUP_CONTAINER_DIR = "/data/backups";
@@ -68,7 +68,7 @@ interface LocalBackupStoreLocation extends BackupStoreLocation {
  *
  * **Layout.** Each user's backups live in their own folder under the configured
  * base, fanned out by user id exactly the way attachment bytes are:
- * `<BACKUP_CONTAINER_DIR>/<ab>/<cd>/<userId>/monize-backup-daily-<date>.json.gz`
+ * `<BACKUP_CONTAINER_DIR>/<ab>/<cd>/<userId>/pryvanta-backup-daily-<date>.json.gz`
  * (`common/shard-path.util.ts`). The filenames carry only a tier and a date, so
  * a flat shared folder gave every user the same name for the same day --
  * whoever ran last overwrote the others, and one user's retention pass deleted
@@ -172,7 +172,7 @@ export class LocalBackupStorageTarget implements BackupStorageTarget {
       // folder's syntax unless the same call enables the schedule, and a
       // deployment upgraded from before confinement can already hold an
       // arbitrary path -- so a stored root may be outside BACKUP_ALLOWED_ROOTS.
-      // Probing it first would create and delete a `.monize-write-test-*` file
+      // Probing it first would create and delete a `.pryvanta-write-test-*` file
       // outside the approved volume and then report a configuration available
       // that `resolveLocation` refuses.
       const root = await this.assertAllowedRoot(base);
@@ -655,7 +655,7 @@ export class LocalBackupStorageTarget implements BackupStorageTarget {
     // enabling backups; in the cron it aborts that user's backup.
     const testFile = this.safePath(
       safePath,
-      `.monize-write-test-${randomUUID()}`,
+      `.pryvanta-write-test-${randomUUID()}`,
     );
     try {
       await fs.writeFile(testFile, "");
@@ -685,7 +685,7 @@ export class LocalBackupStorageTarget implements BackupStorageTarget {
  * Join `filename` onto `basePath` and refuse a result outside the base
  * (CWE-22). The boundary is the platform's separator, so on Windows a drive
  * change (`D:\x`), a UNC path or `..\..\Windows` resolves outside
- * `C:\Monize\backups` and is refused exactly as `../../etc` is on POSIX.
+ * `C:\Pryvanta\backups` and is refused exactly as `../../etc` is on POSIX.
  *
  * `pathApi` exists so the win32 semantics can be proven on a Linux runner with
  * `path.win32` (the pattern `common/jest-config.guard.spec.ts` follows); every
@@ -712,7 +712,7 @@ export function safeBackupPath(
 /**
  * Validate a user- or operator-supplied folder path and return its normalized
  * form: absolute on the host platform (`/data/backups` on POSIX,
- * `C:\Monize\backups` on Windows), no `..`, no null bytes, and already in the
+ * `C:\Pryvanta\backups` on Windows), no `..`, no null bytes, and already in the
  * form `resolve` would give it. `pathApi` is injectable for the same reason
  * as in `safeBackupPath`.
  */

@@ -16,7 +16,7 @@ const onPosix = process.platform === "win32" ? it.skip : it;
 
 let dir: string;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "monize desktop spec "));
+  dir = mkdtempSync(join(tmpdir(), "pryvanta desktop spec "));
 });
 afterEach(() => {
   rmSync(dir, { recursive: true, force: true });

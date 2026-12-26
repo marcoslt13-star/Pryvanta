@@ -8,7 +8,7 @@ import type { AccountType } from '@/types/account';
 import { useBankAccountTypeLabel } from './useBankAccountTypeLabel';
 
 /**
- * The warning for a bank account linked to a Monize account of a kind it does
+ * The warning for a bank account linked to a Pryvanta account of a kind it does
  * not look like (a card linked to a chequing account), or null when the two
  * agree or the bank did not say what the account is. One place, so the link
  * dialog and the row show the same sentence for the same mismatch.
@@ -32,8 +32,8 @@ export function useAccountTypeMismatchMessage() {
           creditCard: formatAccountType('CREDIT_CARD', tc),
         });
       }
-      if (mismatch === 'monizeCard') {
-        return t('monizeCard', {
+      if (mismatch === 'pryvantaCard') {
+        return t('pryvantaCard', {
           account: account.name,
           creditCard: formatAccountType('CREDIT_CARD', tc),
           bankType: bankTypeLabel(bankType) ?? '',

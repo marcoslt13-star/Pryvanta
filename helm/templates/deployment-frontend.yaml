@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: monize-frontend
+  name: pryvanta-frontend
   namespace: {{ .Values.global.namespace }}
   labels:
-    {{- include "monize.frontend.labels" . | nindent 4 }}
+    {{- include "pryvanta.frontend.labels" . | nindent 4 }}
     {{- with .Values.frontend.extraLabels }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
@@ -41,7 +41,7 @@ spec:
   revisionHistoryLimit: 2
   selector:
     matchLabels:
-      {{- include "monize.frontend.selectorLabels" . | nindent 6 }}
+      {{- include "pryvanta.frontend.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       {{- /*
@@ -55,7 +55,7 @@ spec:
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap-frontend.yaml") . | sha256sum }}
       labels:
-        {{- include "monize.frontend.labels" . | nindent 8 }}
+        {{- include "pryvanta.frontend.labels" . | nindent 8 }}
         {{- with .Values.frontend.extraLabels }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -70,11 +70,11 @@ spec:
         a constraint that selects nothing is satisfied by every placement and
         reports no error at any layer.
       */}}
-      {{- include "monize.assertSpreadSelectors" (dict
+      {{- include "pryvanta.assertSpreadSelectors" (dict
             "constraints" .
             "podLabels" (merge
               (deepCopy ($.Values.frontend.extraLabels | default dict))
-              (include "monize.frontend.labels" $ | fromYaml))
+              (include "pryvanta.frontend.labels" $ | fromYaml))
             "path" "frontend") }}
       topologySpreadConstraints:
         {{- toYaml . | nindent 8 }}
@@ -85,7 +85,7 @@ spec:
       automountServiceAccountToken: false
       affinity: null
       containers:
-        - name: monize-frontend
+        - name: pryvanta-frontend
           image: "{{ .Values.frontend.image.registry }}/{{ .Values.frontend.image.repository }}:{{ (.Values.frontend.image.tag | default .Chart.AppVersion) }}"
           imagePullPolicy: {{ .Values.frontend.image.pullPolicy }}
           {{- with .Values.frontend.securityContext }}

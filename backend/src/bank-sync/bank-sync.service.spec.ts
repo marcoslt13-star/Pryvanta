@@ -513,7 +513,7 @@ describe("BankSyncService", () => {
           lastRefusedCount: 1,
         });
 
-      it("forgets the last success when the Monize account changes, so the window starts at the cut-off", async () => {
+      it("forgets the last success when the Pryvanta account changes, so the window starts at the cut-off", async () => {
         const row = synced();
         linkRepo.findOne.mockResolvedValue(row);
         accountRepo.findOne.mockResolvedValue(
@@ -954,7 +954,7 @@ describe("BankSyncService", () => {
         nothingAsked();
       });
 
-      it("is 409 when the linked Monize account is gone", async () => {
+      it("is 409 when the linked Pryvanta account is gone", async () => {
         accountRepo.findOne.mockResolvedValue(null);
         await expect(sync()).rejects.toBeInstanceOf(ConflictException);
         nothingAsked();

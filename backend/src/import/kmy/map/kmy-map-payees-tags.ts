@@ -18,7 +18,7 @@ import { AliasCandidate, translatePayeeMatch } from "./kmy-payee-match";
  * handles are the 1-based ordinals the reader assigned. A payee carries its
  * KMyMoney matching rules as alias globs (5.5.1), its default category (5.5.2)
  * and its contact details (5.5.3); `payeeDetailsNotImported` names the details
- * Monize has no field for and the contact fields it could not store.
+ * Pryvanta has no field for and the contact fields it could not store.
  */
 
 export const MAX_TAG_NAME_LENGTH = 100;
@@ -31,7 +31,7 @@ export function tagHandleById(raw: KmyRawFile): ReadonlyMap<string, number> {
   return new Map(raw.tags.map((tag) => [tag.id, tag.ordinal]));
 }
 
-/** Details KMyMoney keeps on a payee that Monize has no field for (spec 5.5). */
+/** Details KMyMoney keeps on a payee that Pryvanta has no field for (spec 5.5). */
 export function unsupportedDetails(payee: KmyPayee): string[] {
   const fields: string[] = [];
   if (payee.reference !== "") {
@@ -59,7 +59,7 @@ interface PayeeGroup {
   }[];
 }
 
-/** Payees of one name ignoring case are one Monize payee: each field is the first one present. */
+/** Payees of one name ignoring case are one Pryvanta payee: each field is the first one present. */
 function mergeContacts(
   contacts: readonly (MappedPayeeContact | null)[],
 ): MappedPayeeContact | null {
@@ -79,7 +79,7 @@ function mergeContacts(
 /**
  * Spec 5.5.1: the collision table among the file's own payees, in payee handle
  * then key order, then the per-payee dedupe and subsumption. Two KMyMoney
- * payees that land on one Monize payee share one alias set.
+ * payees that land on one Pryvanta payee share one alias set.
  */
 function collideAliases(groups: readonly PayeeGroup[]): {
   aliases: ReadonlyMap<string, readonly string[]>;

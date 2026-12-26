@@ -13,7 +13,7 @@
  * measured once from the Money Plus install's `WebCache/tax.tbl` (US, TXF
  * refnums 256-685) and `WebCache/taxCDN.tbl` (Canada, refnums 701-795); they
  * are facts other code and tests rely on, so do not edit them by hand. The
- * `name` column is not Money's text: each name was written for Monize from the
+ * `name` column is not Money's text: each name was written for Pryvanta from the
  * public form line it denotes (IRS forms and schedules for the US, the CRA's
  * T1 return for Canada), so it may differ from Money's caption and from the
  * line's wording in a later tax year. Where a form's own caption is already a

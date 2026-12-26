@@ -43,12 +43,12 @@ FROM mirror.gcr.io/library/node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366
 ARG GIT_SHA
 ARG BUILD_DATE
 ARG VERSION
-LABEL org.opencontainers.image.title="Monize Frontend" \
-      org.opencontainers.image.description="Frontend for Monize, a self-hosted personal finance app" \
-      org.opencontainers.image.source="https://github.com/kenlasko/monize" \
-      org.opencontainers.image.url="https://github.com/kenlasko/monize" \
+LABEL org.opencontainers.image.title="Pryvanta Frontend" \
+      org.opencontainers.image.description="Frontend for Pryvanta, a self-hosted personal finance app" \
+      org.opencontainers.image.source="https://github.com/marcoslt13-star/Pryvanta" \
+      org.opencontainers.image.url="https://github.com/marcoslt13-star/Pryvanta" \
       org.opencontainers.image.authors="https://github.com/marcoslt13-star/Pryvanta" \
-      org.opencontainers.image.vendor="Ken Lasko" \
+      org.opencontainers.image.vendor="marcoslt13-star" \
       org.opencontainers.image.revision="${GIT_SHA}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.version="${VERSION}" 

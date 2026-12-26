@@ -175,7 +175,7 @@ function warrantyFacts(input: TriviaLedgerInput): TriviaFact[] {
 }
 
 /**
- * The facts about the rest of the reader's Monize: where the money went and
+ * The facts about the rest of the reader's Pryvanta: where the money went and
  * came from over the last twelve months, how much they have recorded, and
  * what their warranties cover. As with net worth and investments, a fact
  * exists only when every figure in it is known.

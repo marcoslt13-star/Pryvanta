@@ -2400,7 +2400,7 @@ describe('useImportWizard - a reload during a .mny import (issue #2975)', () => 
   };
   const mnyPreview = {
     stagedFileId: 'staged-1',
-    filename: 'Monize test1.mny',
+    filename: 'Pryvanta test1.mny',
     sizeBytes: 1024,
     era: 'money2001',
     passwordProtected: false,
@@ -2425,7 +2425,7 @@ describe('useImportWizard - a reload during a .mny import (issue #2975)', () => 
     await waitFor(() => expect(rendered.result.current.accounts).toHaveLength(1));
     await act(async () => {
       await rendered.result.current.handleFileSelect(
-        fileEvent([makeFile('Monize test1.mny', 'binary')]),
+        fileEvent([makeFile('Pryvanta test1.mny', 'binary')]),
       );
     });
     await act(async () => {
@@ -2445,7 +2445,7 @@ describe('useImportWizard - a reload during a .mny import (issue #2975)', () => 
     await waitFor(() => expect(result.current.step).toBe('mnyImporting'));
     expect(mockMnyGetJob).toHaveBeenCalledWith(JOB_ID);
     expect(result.current.binary.job?.id).toBe(JOB_ID);
-    expect(result.current.mnyFileName).toBe('Monize test1.mny');
+    expect(result.current.mnyFileName).toBe('Pryvanta test1.mny');
     expect(result.current.binaryBaseCurrency).toBe('EUR');
   });
 

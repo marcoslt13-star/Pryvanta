@@ -199,12 +199,12 @@ export const MONEY2000_SECURITY_TYPE_BY_CODE: ReadonlyMap<
 > = new Map<number, SecurityType>([
   // "Investmentfonds": the reporter's real Pictet fund read as no type.
   [0, "MUTUAL_FUND"],
-  // "Sparbrief": a savings certificate, Monize's GIC.
+  // "Sparbrief": a savings certificate, Pryvanta's GIC.
   [2, "GIC"],
   [3, "STOCK"],
   // "Industrieobligation": a corporate bond.
   [4, "BOND"],
-  // "Mitarbeiteraktienoption": an employee stock option grant, Monize's
+  // "Mitarbeiteraktienoption": an employee stock option grant, Pryvanta's
   // EMPLOYEE_OPTION (`docs/specs/stock-options.md` section 6.5).
   [7, "EMPLOYEE_OPTION"],
 ]);

@@ -135,7 +135,7 @@ AI_DEFAULT_API_KEY=sk-ant-...
 <p>This is the easiest method when your Pryvanta instance is publicly reachable. Tokens are issued through a browser-based consent flow and managed automatically by Claude Desktop -- you never copy or paste a token, and revocation is per-app rather than per-token.</p>
 <p><strong>What you&#x27;ll need:</strong></p>
 <ul>
-<li>Pryvanta running behind a public HTTPS URL (e.g., <code>https://monize.example.com</code>).</li>
+<li>Pryvanta running behind a public HTTPS URL (e.g., <code>https://pryvanta.example.com</code>).</li>
 <li>The <code>PUBLIC_APP_URL</code> environment variable on the backend set to that same URL. The OAuth issuer, MCP resource URL, and consent redirects are all derived from <code>PUBLIC_APP_URL</code>, so it must match exactly what Claude Desktop will see in the browser.</li>
 <li>Claude Desktop signed in to your Pryvanta account in a browser tab on the same machine. The consent flow piggybacks on your existing web session.</li>
 </ul>
@@ -143,9 +143,9 @@ AI_DEFAULT_API_KEY=sk-ant-...
 <ol>
 <li>In Claude Desktop, open <strong>Settings &gt; Connectors</strong>.</li>
 <li>Click <strong>Add custom connector</strong> (or <strong>Add Connector</strong>).</li>
-<li>Enter your Pryvanta URL: <code>https://monize.example.com</code> (no trailing path -- the connector resolves the MCP and OAuth metadata endpoints automatically via <code>/.well-known/oauth-protected-resource</code> and <code>/.well-known/oauth-authorization-server</code>).</li>
+<li>Enter your Pryvanta URL: <code>https://pryvanta.example.com</code> (no trailing path -- the connector resolves the MCP and OAuth metadata endpoints automatically via <code>/.well-known/oauth-protected-resource</code> and <code>/.well-known/oauth-authorization-server</code>).</li>
 <li>Claude Desktop opens your browser to Pryvanta&#x27;s consent screen. Its heading names where the authorization will be sent (for example, <em>claude.ai wants access to your Pryvanta account</em>), and the line below it gives the name the application chose for itself. Anyone can register an application under any name, so check the address, not the name.</li>
-<li>Review the requested scopes (<code>monize:read</code>, <code>monize:write</code>) and click <strong>Allow access</strong>.</li>
+<li>Review the requested scopes (<code>pryvanta:read</code>, <code>pryvanta:write</code>) and click <strong>Allow access</strong>.</li>
 <li>The browser redirects back to Claude Desktop, which stores the access + refresh tokens internally.</li>
 </ol>
 <p>After consent, Claude Desktop automatically refreshes tokens (default access-token lifetime is 1 hour, refresh-token lifetime is 14 days). You can revoke access from either side:</p>
@@ -157,7 +157,7 @@ AI_DEFAULT_API_KEY=sk-ant-...
 <ul>
 <li>All grants are PKCE-protected (S256). The OAuth flow rejects the legacy implicit and password grant types entirely.</li>
 <li>Applications register themselves, so Pryvanta cannot vouch for an application&#x27;s name. Registration refuses a name that claims to be Pryvanta or hides characters that change how it reads, and an application may only receive authorizations over <code>https</code>, or over plain <code>http</code> on the same computer (<code>localhost</code>, <code>127.0.0.1</code>).</li>
-<li>Tokens are audience-bound to your Pryvanta MCP URL. A token issued for <code>https://monize.example.com/api/v1/mcp</code> cannot be replayed against a different Pryvanta instance.</li>
+<li>Tokens are audience-bound to your Pryvanta MCP URL. A token issued for <code>https://pryvanta.example.com/api/v1/mcp</code> cannot be replayed against a different Pryvanta instance.</li>
 <li>Disabling a user in <strong>Admin &gt; User Management</strong> immediately invalidates every existing OAuth access token, refresh token, and grant for that user, in addition to refresh tokens and PATs.</li>
 </ul>
 <h3 id="option-2-personal-access-token--local-bridge">Option 2: Personal Access Token + Local Bridge<a class="hlink" href="#option-2-personal-access-token--local-bridge" aria-label="Link to this section">#</a></h3>
@@ -178,12 +178,12 @@ AI_DEFAULT_API_KEY=sk-ant-...
 <p>Add the following entry under <code>mcpServers</code>. The <code>mcp-remote</code> package (from <code>@modelcontextprotocol</code>) acts as a stdio-to-HTTP bridge, accepting your PAT as an <code>Authorization: Bearer</code> header:</p>
 <pre><code class="language-json">{
   &quot;mcpServers&quot;: {
-    &quot;monize&quot;: {
+    &quot;pryvanta&quot;: {
       &quot;command&quot;: &quot;npx&quot;,
       &quot;args&quot;: [
         &quot;-y&quot;,
         &quot;mcp-remote&quot;,
-        &quot;https://monize.lan/api/v1/mcp&quot;,
+        &quot;https://pryvanta.lan/api/v1/mcp&quot;,
         &quot;--header&quot;,
         &quot;Authorization: Bearer pat_your_token_here&quot;
       ]
@@ -191,7 +191,7 @@ AI_DEFAULT_API_KEY=sk-ant-...
   }
 }
 </code></pre>
-<p>Replace <code>https://monize.lan/api/v1/mcp</code> with your Pryvanta URL (LAN, VPN, tunnel -- whatever your machine can reach) and <code>pat_your_token_here</code> with the token you generated.</p>
+<p>Replace <code>https://pryvanta.lan/api/v1/mcp</code> with your Pryvanta URL (LAN, VPN, tunnel -- whatever your machine can reach) and <code>pat_your_token_here</code> with the token you generated.</p>
 <p><strong>Step 3: Restart Claude Desktop</strong></p>
 <p>Fully quit and relaunch Claude Desktop. The Pryvanta tools should appear in the tool picker once the bridge connects.</p>
 <p><strong>Notes for self-hosted users:</strong></p>
@@ -243,18 +243,18 @@ AI_DEFAULT_API_KEY=sk-ant-...
 <p><strong>Step 2 -- Create an access token.</strong> In <strong>Settings &gt; API Access</strong>, create a Personal Access Token (starts with <code>pat_</code>, shown once). The relay authenticates with the same PAT as any MCP client. Give the agent a token of its own: a token shared with another MCP client sends that client&#x27;s confirmations to the chat too. One token serves your chat at a time, and only the token that picked up a prompt can answer it: while the connected agent is listening or working on a prompt, an agent using any other token of yours receives no prompts. It takes over about 45 seconds after the first agent stops polling, or, if the first agent stopped in the middle of a prompt, once that prompt times out (about 3 minutes).</p>
 <p><strong>Step 3 -- Connect the agent.</strong></p>
 <p>With Claude CLI:</p>
-<pre><code class="language-bash">claude mcp add --transport http monize https://monize.example.com/api/v1/mcp --header &quot;Authorization: Bearer &lt;your-token&gt;&quot;
+<pre><code class="language-bash">claude mcp add --transport http pryvanta https://pryvanta.example.com/api/v1/mcp --header &quot;Authorization: Bearer &lt;your-token&gt;&quot;
 </code></pre>
 <p>Restart Claude with auto-approval so it doesn&#x27;t prompt for every Pryvanta tool call:</p>
-<pre><code class="language-bash">claude --allowedTools &quot;mcp__monize__*&quot;
+<pre><code class="language-bash">claude --allowedTools &quot;mcp__pryvanta__*&quot;
 </code></pre>
-<p>Or with Codex -- add this to <code>~/.codex/config.toml</code>, set <code>MONIZE_TOKEN</code> to your token, then run <code>codex</code>:</p>
-<pre><code class="language-toml">[mcp_servers.monize]
-url = &quot;https://monize.example.com/api/v1/mcp&quot;
-bearer_token_env_var = &quot;MONIZE_TOKEN&quot;
+<p>Or with Codex -- add this to <code>~/.codex/config.toml</code>, set <code>PRYVANTA_TOKEN</code> to your token, then run <code>codex</code>:</p>
+<pre><code class="language-toml">[mcp_servers.pryvanta]
+url = &quot;https://pryvanta.example.com/api/v1/mcp&quot;
+bearer_token_env_var = &quot;PRYVANTA_TOKEN&quot;
 default_tools_approval_mode = &quot;auto&quot;
 </code></pre>
-<p>Replace <code>https://monize.example.com/api/v1/mcp</code> with your own instance URL.</p>
+<p>Replace <code>https://pryvanta.example.com/api/v1/mcp</code> with your own instance URL.</p>
 <p><strong>Step 4 -- Start the agent loop.</strong> Give the agent this instruction so it listens for prompts from Pryvanta:</p>
 <pre><code>Loop forever: call get_next_prompt; if hasPrompt is false, call it again; otherwise handle the request with the Pryvanta tools and call post_response with the answer; then repeat.
 </code></pre>

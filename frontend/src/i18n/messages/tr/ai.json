@@ -512,7 +512,7 @@
     "step3": "Claude'un Pryvanta'dan gelen sorguları dinlemesi için bir aracı döngüsü başlatın:",
     "loopPrompt": "Loop forever: call get_next_prompt; if hasPrompt is false, call it again; otherwise handle the request with the Pryvanta tools and call post_response with the answer; then repeat.",
     "codexHeading": "Veya Codex kullanın",
-    "codexNote": "Bunu ~/.codex/config.toml dosyasına ekleyin, MONIZE_TOKEN değerini belirtecinize ayarlayın, ardından codex'i çalıştırın ve yukarıdaki istemi yapıştırın.",
+    "codexNote": "Bunu ~/.codex/config.toml dosyasına ekleyin, PRYVANTA_TOKEN değerini belirtecinize ayarlayın, ardından codex'i çalıştırın ve yukarıdaki istemi yapıştırın.",
     "copy": "Kopyala",
     "copied": "Panoya kopyalandı"
   }

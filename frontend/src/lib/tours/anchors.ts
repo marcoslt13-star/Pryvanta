@@ -210,7 +210,7 @@ export const TOUR_ANCHORS = {
   retirementPlanKinds: 'retirement-plan-kinds',
   retirementPlanFormActions: 'retirement-plan-form-actions',
 
-  // "Getting the most out of Monize": the Settings page's Payee Lookup section
+  // "Getting the most out of Pryvanta": the Settings page's Payee Lookup section
   // (its wrapper, drawn before the section's settings load, and never in the
   // demo), the Payees page's New Payee button, the payee form's abbreviations
   // field and buttons, and the category form's abbreviation field. The

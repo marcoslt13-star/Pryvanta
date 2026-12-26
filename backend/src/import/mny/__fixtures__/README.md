@@ -30,7 +30,7 @@ codec tests; they contain no real personal financial data.
 `sample-money99.mny` is a Money 99 (Spanish locale) file with fabricated data, built by
 the author of the community converter
 [catrucho/Money-import](https://github.com/catrucho/Money-import) and contributed
-to Monize with their permission. It is the only Jet 3 fixture: banking rows, a
+to Pryvanta with their permission. It is the only Jet 3 fixture: banking rows, a
 split, transfers, a loan with its payment history, scheduled bills, a voided row,
 one row of every investment action Money 99 offers short of interest and short
 sales, and employee stock option events. Money 99's own account list for it is
@@ -75,7 +75,7 @@ Its trades are numbered as Money 99's are, not as Money Plus's
 (`model/mny-money2000.ts`), and the split rewrote the earlier fund purchase in
 place (3.125 at 32.00 became 6.25 at 16.00), as Money 99 does.
 
-`sample-cd-redemption.mny` was purpose-built for Monize with synthetic data and
+`sample-cd-redemption.mny` was purpose-built for Pryvanta with synthetic data and
 contains no personal financial data. Its "Sample 3-month CD" activity is a
 5,000 purchase, three reinvested-interest
 transactions of 20 each, and a 5,061 redemption comprising 5,060 of proceeds
@@ -120,7 +120,7 @@ The five `money20*.mny` files are Apache License 2.0, Copyright the
 jackcess-encrypt authors. See <https://www.apache.org/licenses/LICENSE-2.0>.
 They are retained here under that licence, whose text is in
 [LICENSE-APACHE-2.0.txt](LICENSE-APACHE-2.0.txt). `sample-cd-redemption.mny` is part of
-Monize and is licensed under the repository's AGPL-3.0-only licence, as is
+Pryvanta and is licensed under the repository's AGPL-3.0-only licence, as is
 `sample-money99.mny`, `sample-money99-investments.mny` and
 `sample-moneyplus-options.mny`, contributed for that purpose. `sample-money2000-de.mny` and `sample-money2000-de-investments.mny`
 were attached to issue #2975 by their author for debugging and regression

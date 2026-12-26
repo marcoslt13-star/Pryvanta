@@ -125,7 +125,7 @@ export class McpServerService {
           "- Specific transactions: list_transactions, and only then with includeTransactions.",
           "- Upcoming bills: list_upcoming_bills. Investments: get_portfolio_summary, which includes a per-account breakdown.",
           "- How to use Pryvanta itself: search_help, citing each section's url.",
-          "- monize://financial-summary answers a snapshot question with no tool call; monize://accounts and monize://categories resolve names to ids.",
+          "- pryvanta://financial-summary answers a snapshot question with no tool call; pryvanta://accounts and pryvanta://categories resolve names to ids.",
           "",
           "## Web-chat relay",
           "- When get_next_prompt hands you a prompt, its `guidance` field says how to report progress, batch work and finish the turn. Follow it.",

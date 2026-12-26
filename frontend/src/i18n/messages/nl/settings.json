@@ -1858,10 +1858,10 @@
       "bankBalanceAsOf": "{amount} per {date}",
       "balanceNotReported": "Niet gemeld door de bank",
       "balanceNotSynced": "Nog niet gesynchroniseerd",
-      "monizeBalance": "Pryvanta-saldo",
+      "pryvantaBalance": "Pryvanta-saldo",
       "difference": "Verschil",
       "differenceHelp": "Het banksaldo is wat de bank op de getoonde datum heeft gemeld. Het kan transacties bevatten die de bank nog niet heeft geboekt, of pas na die datum heeft geboekt, dus een klein verschil tussen synchronisaties is normaal.",
-      "differenceHidden": "Het banksaldo staat in {bankCurrency} en de Pryvanta-rekening in {monizeCurrency}, dus er wordt geen verschil getoond.",
+      "differenceHidden": "Het banksaldo staat in {bankCurrency} en de Pryvanta-rekening in {pryvantaCurrency}, dus er wordt geen verschil getoond.",
       "deletedNote": "Een transactie die je in Pryvanta verwijdert, wordt door een latere synchronisatie niet opnieuw geïmporteerd, dus een verwijderde rij blijft verwijderd.",
       "createNew": "Nieuwe rekening maken",
       "suggestedName": "{type} {number}",
@@ -1932,7 +1932,7 @@
     },
     "mismatch": {
       "bankCard": "De bank meldt deze rekening als een kaart, maar het type van {account} is {type}, niet {creditCard}. De transacties van een kaart zouden in het verkeerde soort rekening worden geïmporteerd.",
-      "monizeCard": "Het type van {account} is {creditCard}, maar de bank meldt deze rekening als: {bankType}. Controleer of dit de juiste bankrekening is.",
+      "pryvantaCard": "Het type van {account} is {creditCard}, maar de bank meldt deze rekening als: {bankType}. Controleer of dit de juiste bankrekening is.",
       "confirm": "Ik begrijp het, koppel de rekeningen toch"
     },
     "preview": {
@@ -1946,14 +1946,14 @@
       "importing": "Bezig met importeren...",
       "importFailed": "De transacties konden niet worden geïmporteerd",
       "planChanged": "De gegevens van de bank zijn gewijzigd sinds dit voorbeeld, dus er is niets geïmporteerd. Het voorbeeld is opnieuw gelezen: controleer het en importeer nogmaals.",
-      "monizeBalance": "Pryvanta-saldo nu",
+      "pryvantaBalance": "Pryvanta-saldo nu",
       "balanceAfter": "Pryvanta-saldo na de import",
       "bankBalance": "Banksaldo",
       "bankBalanceAsOf": "{amount} per {date}",
       "bankBalanceNotReported": "Niet gemeld door de bank",
       "difference": "Verschil na de import",
       "differenceHelp": "Het banksaldo min het Pryvanta-saldo na de import. Nul betekent dat beide overeenkomen. Het banksaldo kan transacties bevatten die de bank nog niet heeft geboekt, dus een klein verschil is normaal.",
-      "differenceHidden": "Het banksaldo is in {bankCurrency} en de Pryvanta-rekening in {monizeCurrency}, dus er wordt geen verschil getoond.",
+      "differenceHidden": "Het banksaldo is in {bankCurrency} en de Pryvanta-rekening in {pryvantaCurrency}, dus er wordt geen verschil getoond.",
       "filterLabel": "Transacties tonen",
       "filter": {
         "all": "Alle",

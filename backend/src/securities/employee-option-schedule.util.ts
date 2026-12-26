@@ -3,7 +3,7 @@ import { addMonthsClamped } from "../common/recurrence";
 import { tr } from "../i18n/translate";
 
 /**
- * The vesting schedule of a Monize employee option grant
+ * The vesting schedule of a Pryvanta employee option grant
  * (`docs/specs/stock-options.md` section 8 and section 14, choices 3 and 5),
  * in the shape Money's Employee Stock Option wizard asks for: a first tranche
  * of `firstVestPercent` `firstVestMonths` after the grant date, then tranches
