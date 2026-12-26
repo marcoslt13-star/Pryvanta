@@ -22,7 +22,7 @@ import { accountsApi } from '@/lib/accounts';
 
 const logger = createLogger('useMonteCarloScenarios');
 
-const ACTIVE_ID_KEY = 'monize-monte-carlo-active-id';
+const ACTIVE_ID_KEY = 'pryvanta-monte-carlo-active-id';
 
 export const MAX_COMPARE_SCENARIOS = 4;
 

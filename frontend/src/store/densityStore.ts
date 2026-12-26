@@ -35,7 +35,7 @@ const logger = createLogger('Density');
  * has saved nothing for it, so a new browser, phone or private window does not
  * start every table at the built-in level. A level saved here still wins.
  */
-export const DENSITY_STORAGE_KEY = 'monize-density';
+export const DENSITY_STORAGE_KEY = 'pryvanta-density';
 
 /**
  * Every surface that remembers a density of its own.
@@ -105,18 +105,18 @@ export const DENSITY_VIEWS: readonly DensityView[] = [
  * forward, which is what issue #1193 was reported against.
  */
 export const LEGACY_DENSITY_KEYS: Readonly<Record<string, DensityView>> = {
-  'monize-transactions-density': 'transactions',
+  'pryvanta-transactions-density': 'transactions',
   'accounts.filter.density': 'accounts',
-  'monize-investments-density': 'investments',
-  'monize-securities-density': 'securities',
-  'monize-payees-density': 'payees',
-  'monize-categories-density': 'categories',
-  'monize-tags-density': 'tags',
-  'monize-currencies-density': 'currencies',
-  'monize-institutions-density': 'institutions',
-  'monize-reports-density': 'reports',
-  'monize-category-detail-density': 'categoryDetail',
-  'monize-payee-detail-density': 'payeeDetail',
+  'pryvanta-investments-density': 'investments',
+  'pryvanta-securities-density': 'securities',
+  'pryvanta-payees-density': 'payees',
+  'pryvanta-categories-density': 'categories',
+  'pryvanta-tags-density': 'tags',
+  'pryvanta-currencies-density': 'currencies',
+  'pryvanta-institutions-density': 'institutions',
+  'pryvanta-reports-density': 'reports',
+  'pryvanta-category-detail-density': 'categoryDetail',
+  'pryvanta-payee-detail-density': 'payeeDetail',
 };
 
 export const DEFAULT_DENSITY: DensityLevel = BUILT_IN_VIEW_DEFAULTS.density;

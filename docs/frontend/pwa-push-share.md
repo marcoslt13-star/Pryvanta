@@ -6,7 +6,7 @@ Paths beginning with `src/` or `scripts/`, and layer configuration filenames, ar
 
 ## A push subscription belongs to an account; `localStorage` belongs to an origin
 
-`monize.push.registeredEndpoint` records the endpoint this browser registered
+`pryvanta.push.registeredEndpoint` records the endpoint this browser registered
 **and whose registration it was** (`rememberRegisteredEndpoint(userId,
 fingerprint)`), because two people share one browser profile: with the owner
 missing, the second account signing in saw a subscription it had no server row
@@ -209,7 +209,7 @@ in either surface: iOS spends the click's transient activation on the first
 suspension, so the request has to be the first thing the handler does -- written
 `async () => { setBusy(true); await enable() }` it asks for a permission the user
 is then told they did not grant, with no prompt ever shown. And the dismissal is
-remembered per account **and** per kind (`monize.push.promptDismissed`): the
+remembered per account **and** per kind (`pryvanta.push.promptDismissed`): the
 account for the reason the registered-endpoint marker carries one, and the kind
 because waving away the offer says nothing about wanting to know, later, that the
 browser has started blocking Monize.

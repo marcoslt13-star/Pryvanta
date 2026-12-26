@@ -84,8 +84,8 @@ export function UserManagementTable({
   const t = useTranslations('admin');
   const { formatDate } = useDateFormat();
   const timeFormat = usePreferencesStore((s) => s.preferences?.timeFormat) || '24h';
-  const [sortField, setSortField] = useLocalStorage<AdminUserSortField>('monize-admin-users-sort-field', 'name');
-  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('monize-admin-users-sort-dir', 'asc');
+  const [sortField, setSortField] = useLocalStorage<AdminUserSortField>('pryvanta-admin-users-sort-field', 'name');
+  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('pryvanta-admin-users-sort-dir', 'asc');
   const { density } = useDensityPreference('adminUsers');
   const { cellPadding, headerPadding } = useTableDensity(density);
   // On a phone at Normal density each user is one wrapped card, as on the

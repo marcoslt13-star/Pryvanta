@@ -25,7 +25,7 @@ import {
  * Only these three values persist. The corners, the rotation and which page is
  * on screen belong to one photo and are never carried to the next.
  */
-export const SCAN_SETTINGS_STORAGE_KEY = 'monize-scan-settings';
+export const SCAN_SETTINGS_STORAGE_KEY = 'pryvanta-scan-settings';
 
 interface ScanSettingsState {
   style: ScanStyle;

@@ -39,7 +39,7 @@ export type SortDirection = 'asc' | 'desc';
 
 /**
  * A stored sort field this list can still draw a control for. The sort is
- * remembered in local storage (`monize-tags-sort-field`), and a value an older
+ * remembered in local storage (`pryvanta-tags-sort-field`), and a value an older
  * build wrote (`createdAt`, which no header ever offered) would otherwise
  * leave the list in an order no button names.
  */

@@ -70,8 +70,8 @@ type ChartDataItem = ChartDatum & {
   percentage?: number | null;
 };
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-income-by-source-accounts';
-const INCLUDE_TRANSFERS_STORAGE_KEY = 'monize-reports-income-by-source-include-transfers';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-income-by-source-accounts';
+const INCLUDE_TRANSFERS_STORAGE_KEY = 'pryvanta-reports-income-by-source-include-transfers';
 
 /**
  * One column of the data table, and the record the two header rows are built

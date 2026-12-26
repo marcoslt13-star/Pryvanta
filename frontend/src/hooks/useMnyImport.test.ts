@@ -765,8 +765,8 @@ describe('useMnyImport', () => {
     });
 
     it('clears saved filters once the server accepts a wipe, keeping display settings (#3063)', async () => {
-      window.localStorage.setItem('monize-bills-payee-ids', '["old-payee"]');
-      window.localStorage.setItem('monize-theme', '"dark"');
+      window.localStorage.setItem('pryvanta-bills-payee-ids', '["old-payee"]');
+      window.localStorage.setItem('pryvanta-theme', '"dark"');
       const { result } = renderHook(() => useMnyImport());
       await act(async () => {
         await result.current.upload(file);
@@ -777,12 +777,12 @@ describe('useMnyImport', () => {
         await result.current.start('hunter2');
       });
 
-      expect(window.localStorage.getItem('monize-bills-payee-ids')).toBeNull();
-      expect(window.localStorage.getItem('monize-theme')).toBe('"dark"');
+      expect(window.localStorage.getItem('pryvanta-bills-payee-ids')).toBeNull();
+      expect(window.localStorage.getItem('pryvanta-theme')).toBe('"dark"');
     });
 
     it('leaves saved filters alone when the wipe was refused or not asked for', async () => {
-      window.localStorage.setItem('monize-bills-payee-ids', '["kept"]');
+      window.localStorage.setItem('pryvanta-bills-payee-ids', '["kept"]');
       mockedApi.start.mockRejectedValueOnce(
         apiError('mnyImportAlreadyRunning', 'Already running'),
       );
@@ -794,14 +794,14 @@ describe('useMnyImport', () => {
       await act(async () => {
         await result.current.start('hunter2');
       });
-      expect(window.localStorage.getItem('monize-bills-payee-ids')).toBe('["kept"]');
+      expect(window.localStorage.getItem('pryvanta-bills-payee-ids')).toBe('["kept"]');
 
       act(() => result.current.setOption('wipeExistingData', false));
       await act(async () => {
         await result.current.start();
       });
-      expect(window.localStorage.getItem('monize-bills-payee-ids')).toBe('["kept"]');
-      window.localStorage.removeItem('monize-bills-payee-ids');
+      expect(window.localStorage.getItem('pryvanta-bills-payee-ids')).toBe('["kept"]');
+      window.localStorage.removeItem('pryvanta-bills-payee-ids');
     });
 
     it('still wipes on a retry when the first start never reached the server', async () => {

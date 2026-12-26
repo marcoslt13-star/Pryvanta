@@ -17,7 +17,7 @@ const logger = createLogger('WeakJwtSecretBanner');
  * no zustand store persists it (`src/store/persisted-storage.guard.test.ts`
  * governs those).
  */
-export const WEAK_JWT_SECRET_BANNER_DISMISSED_KEY = 'monize:weak-jwt-secret-banner-dismissed';
+export const WEAK_JWT_SECRET_BANNER_DISMISSED_KEY = 'pryvanta:weak-jwt-secret-banner-dismissed';
 
 function readDismissed(): boolean {
   try {

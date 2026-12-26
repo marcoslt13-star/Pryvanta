@@ -2440,7 +2440,7 @@ describe('TransactionsPage', () => {
 
       expect(screen.queryByTestId('chart-balance-history')).not.toBeInTheDocument();
       expect(screen.getByTestId('chart-collapsed-strip')).toHaveTextContent('Chart hidden');
-      expect(window.localStorage.getItem('monize-transactions-chart-collapsed')).toBe('true');
+      expect(window.localStorage.getItem('pryvanta-transactions-chart-collapsed')).toBe('true');
 
       await act(async () => {
         fireEvent.click(screen.getByRole('button', { name: 'Show chart' }));
@@ -2448,7 +2448,7 @@ describe('TransactionsPage', () => {
 
       expect(screen.getByTestId('chart-balance-history')).toBeInTheDocument();
       expect(screen.queryByTestId('chart-collapsed-strip')).not.toBeInTheDocument();
-      expect(window.localStorage.getItem('monize-transactions-chart-collapsed')).toBe('false');
+      expect(window.localStorage.getItem('pryvanta-transactions-chart-collapsed')).toBe('false');
     });
 
     it('offers the fold on the zero-balances banner too', async () => {
@@ -2488,7 +2488,7 @@ describe('TransactionsPage', () => {
 
     it("keeps this browser's choice over the account's default", async () => {
       mockPreferences.value = { defaultCurrency: 'USD', viewDefaults: { chartCollapsed: true } };
-      window.localStorage.setItem('monize-transactions-chart-collapsed', 'false');
+      window.localStorage.setItem('pryvanta-transactions-chart-collapsed', 'false');
 
       render(<TransactionsPage />);
 
@@ -2542,7 +2542,7 @@ describe('TransactionsPage', () => {
       expect(widgetColumn()).toHaveAttribute('aria-hidden', 'false');
       expect(screen.queryByTestId('account-info-bar')).not.toBeInTheDocument();
       // Folding the chart touched nothing of the widget's own state.
-      expect(window.localStorage.getItem('monize-transactions-account-widget-collapsed')).toBeNull();
+      expect(window.localStorage.getItem('pryvanta-transactions-account-widget-collapsed')).toBeNull();
 
       fireEvent.click(screen.getByRole('button', { name: 'Show chart' }));
 
@@ -2566,7 +2566,7 @@ describe('TransactionsPage', () => {
         expect(widgetColumn()).toHaveAttribute('aria-hidden', 'true');
         // The same element: the fold hid the widget rather than remounting it.
         expect(screen.getByText('Current Balance')).toBe(widgetBefore);
-        expect(window.localStorage.getItem('monize-transactions-account-widget-collapsed')).toBeNull();
+        expect(window.localStorage.getItem('pryvanta-transactions-account-widget-collapsed')).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Show chart' }));
 
@@ -2604,9 +2604,9 @@ describe('TransactionsPage', () => {
 
       fireEvent.click(screen.getByRole('button', { name: 'Show account info' }));
 
-      expect(window.localStorage.getItem('monize-transactions-account-widget-collapsed')).toBe('false');
+      expect(window.localStorage.getItem('pryvanta-transactions-account-widget-collapsed')).toBe('false');
       // The chart stays folded: on a phone the two fold independently.
-      expect(window.localStorage.getItem('monize-transactions-chart-collapsed')).toBeNull();
+      expect(window.localStorage.getItem('pryvanta-transactions-chart-collapsed')).toBeNull();
       expect(screen.getByTestId('chart-collapsed-strip')).toBeInTheDocument();
       expect(widgetColumn()).toHaveAttribute('aria-hidden', 'false');
       expect(screen.queryByTestId('account-info-bar')).not.toBeInTheDocument();
@@ -2626,9 +2626,9 @@ describe('TransactionsPage', () => {
 
         expect(screen.queryByTestId('chart-collapsed-strip')).not.toBeInTheDocument();
         expect(screen.queryByTestId('account-info-bar')).not.toBeInTheDocument();
-        expect(window.localStorage.getItem('monize-transactions-chart-collapsed')).toBe('false');
+        expect(window.localStorage.getItem('pryvanta-transactions-chart-collapsed')).toBe('false');
         // The widget was open all along, so no choice is recorded for it.
-        expect(window.localStorage.getItem('monize-transactions-account-widget-collapsed')).toBeNull();
+        expect(window.localStorage.getItem('pryvanta-transactions-account-widget-collapsed')).toBeNull();
       } finally {
         restore();
       }
@@ -2738,7 +2738,7 @@ describe('TransactionsPage', () => {
 
         fireEvent.click(within(floating()).getByRole('button', { name: 'Show account info' }));
 
-        expect(window.localStorage.getItem('monize-transactions-account-widget-collapsed')).toBe('false');
+        expect(window.localStorage.getItem('pryvanta-transactions-account-widget-collapsed')).toBe('false');
         expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
       });
 
@@ -2778,14 +2778,14 @@ describe('TransactionsPage', () => {
       expect(bar).toHaveTextContent('Checking');
       expect(bar).toHaveTextContent('$5000.00');
       expect(screen.queryByTestId('chart-collapsed-strip')).not.toBeInTheDocument();
-      expect(window.localStorage.getItem('monize-transactions-account-widget-collapsed')).toBe('true');
+      expect(window.localStorage.getItem('pryvanta-transactions-account-widget-collapsed')).toBe('true');
 
       fireEvent.click(within(bar).getByRole('button', { name: 'Show account info' }));
 
       expect(screen.queryByTestId('account-info-bar')).not.toBeInTheDocument();
-      expect(window.localStorage.getItem('monize-transactions-account-widget-collapsed')).toBe('false');
+      expect(window.localStorage.getItem('pryvanta-transactions-account-widget-collapsed')).toBe('false');
       // The chart was never folded, so nothing is written for it.
-      expect(window.localStorage.getItem('monize-transactions-chart-collapsed')).toBeNull();
+      expect(window.localStorage.getItem('pryvanta-transactions-chart-collapsed')).toBeNull();
     });
 
     it("starts the info widget folded on the account's widget default", async () => {

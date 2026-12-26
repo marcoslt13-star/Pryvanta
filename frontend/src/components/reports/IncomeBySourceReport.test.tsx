@@ -276,7 +276,7 @@ describe("IncomeBySourceReport", () => {
 
   it("navigates to transactions page on category legend click", async () => {
     mockGetAllAccounts.mockResolvedValue([{ id: 'acct-a', name: 'Checking', accountType: 'CHEQUING' }]);
-    localStorage.setItem('monize-reports-income-by-source-accounts', JSON.stringify(['acct-a']));
+    localStorage.setItem('pryvanta-reports-income-by-source-accounts', JSON.stringify(['acct-a']));
     mockGetIncomeBySource.mockResolvedValue({
       data: [
         { categoryId: "cat-1", categoryName: "Salary", total: 5000, color: "" },

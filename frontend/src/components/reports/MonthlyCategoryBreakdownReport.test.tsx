@@ -630,7 +630,7 @@ describe('MonthlyCategoryBreakdownReport', () => {
       cleanup();
       mockExportToPdf.mockClear();
       window.localStorage.setItem(
-        'monize-reports-monthly-category-breakdown-collapsed-groups', '["transfer"]',
+        'pryvanta-reports-monthly-category-breakdown-collapsed-groups', '["transfer"]',
       );
       const folded = await exportPdf(transferCategoriesResponse);
       expect(printedLines(folded.texts)).toEqual(screenLines());
@@ -647,7 +647,7 @@ describe('MonthlyCategoryBreakdownReport', () => {
       cleanup();
       mockExportToPdf.mockClear();
       window.localStorage.setItem(
-        'monize-reports-monthly-category-breakdown-deviations', 'false',
+        'pryvanta-reports-monthly-category-breakdown-deviations', 'false',
       );
       const plain = await exportPdf();
       expect(
@@ -657,10 +657,10 @@ describe('MonthlyCategoryBreakdownReport', () => {
 
     it('follows Summary only, folded groups and percentages', async () => {
       window.localStorage.setItem(
-        'monize-reports-monthly-category-breakdown-collapsed-groups', '["expense"]',
+        'pryvanta-reports-monthly-category-breakdown-collapsed-groups', '["expense"]',
       );
       window.localStorage.setItem(
-        'monize-reports-monthly-category-breakdown-percentages', 'true',
+        'pryvanta-reports-monthly-category-breakdown-percentages', 'true',
       );
       const folded = await exportPdf();
       const names = folded.texts.map((row) => row[0]);
@@ -673,7 +673,7 @@ describe('MonthlyCategoryBreakdownReport', () => {
       cleanup();
       mockExportToPdf.mockClear();
       window.localStorage.setItem(
-        'monize-reports-monthly-category-breakdown-summary-only', 'true',
+        'pryvanta-reports-monthly-category-breakdown-summary-only', 'true',
       );
       const summary = await exportPdf();
       expect(summary.texts[0][0]).toBe('Summary');
@@ -1302,7 +1302,7 @@ describe('MonthlyCategoryBreakdownReport', () => {
       expect(
         JSON.parse(
           window.localStorage.getItem(
-            'monize-reports-monthly-category-breakdown-name-offset',
+            'pryvanta-reports-monthly-category-breakdown-name-offset',
           ) as string,
         ),
       ).toBe(30);

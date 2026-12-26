@@ -11,7 +11,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
  * Browser-local, as a folded Settings section is: a fact about the screen. It
  * holds plan ids, years and booleans, never a name or a figure.
  */
-export const RETIREMENT_PLAN_YEARS_STORAGE_KEY = 'monize-retirement-plan-years';
+export const RETIREMENT_PLAN_YEARS_STORAGE_KEY = 'pryvanta-retirement-plan-years';
 
 /** Plan id -> tax year -> open. */
 type YearChoices = Record<string, Record<string, boolean>>;

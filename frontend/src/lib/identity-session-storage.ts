@@ -22,7 +22,7 @@ const logger = createLogger('IdentitySessionStorage');
  * key carries the identity (`buildIntradayCacheKey`); this prefix is what
  * `clearAllIntradayCache` sweeps.
  */
-export const INTRADAY_CACHE_PREFIX = 'monize-intraday|';
+export const INTRADAY_CACHE_PREFIX = 'pryvanta-intraday|';
 
 /**
  * Fixed sessionStorage keys that remember a value from one account's data (an

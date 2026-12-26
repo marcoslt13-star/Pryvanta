@@ -467,7 +467,7 @@ function serialize(doc: Document): string {
 }
 
 /** The id of the style element the frame's focus rules live in, so a focus change rewrites only that. */
-export const FOCUS_STYLE_ID = 'monize-mark-focus';
+export const FOCUS_STYLE_ID = 'pryvanta-mark-focus';
 
 /** The fill of a field's marks while it is not focused (a cool blue), and while it is (amber). */
 const BASE_RULES = [

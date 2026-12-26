@@ -73,28 +73,28 @@ import { provisionalCountOf } from '@/lib/provisional-amount';
 
 // The storage keys keep the report's original id so a reader's choices survive
 // the rename to Monthly & Yearly Breakdown.
-const RANGE_STORAGE_KEY = 'monize-reports-monthly-category-breakdown-range';
+const RANGE_STORAGE_KEY = 'pryvanta-reports-monthly-category-breakdown-range';
 const YEARLY_RANGE_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-yearly-range';
-const PERIOD_STORAGE_KEY = 'monize-reports-monthly-category-breakdown-period';
+  'pryvanta-reports-monthly-category-breakdown-yearly-range';
+const PERIOD_STORAGE_KEY = 'pryvanta-reports-monthly-category-breakdown-period';
 const PERCENTAGES_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-percentages';
+  'pryvanta-reports-monthly-category-breakdown-percentages';
 const DEVIATIONS_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-deviations';
+  'pryvanta-reports-monthly-category-breakdown-deviations';
 const SORT_COLUMN_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-sort-column';
+  'pryvanta-reports-monthly-category-breakdown-sort-column';
 const SORT_DIR_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-sort-dir';
+  'pryvanta-reports-monthly-category-breakdown-sort-dir';
 const INCLUDE_CURRENT_MONTH_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-include-current-month';
+  'pryvanta-reports-monthly-category-breakdown-include-current-month';
 const INCLUDE_CURRENT_YEAR_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-include-current-year';
+  'pryvanta-reports-monthly-category-breakdown-include-current-year';
 const NAME_OFFSET_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-name-offset';
+  'pryvanta-reports-monthly-category-breakdown-name-offset';
 const SUMMARY_ONLY_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-summary-only';
+  'pryvanta-reports-monthly-category-breakdown-summary-only';
 const COLLAPSED_GROUPS_STORAGE_KEY =
-  'monize-reports-monthly-category-breakdown-collapsed-groups';
+  'pryvanta-reports-monthly-category-breakdown-collapsed-groups';
 
 /**
  * The window presets per column width. A yearly preset of N years is N whole

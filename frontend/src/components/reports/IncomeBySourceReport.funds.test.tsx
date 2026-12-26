@@ -310,7 +310,7 @@ describe("IncomeBySourceReport funding view", () => {
       { id: "11111111-1111-4111-8111-111111111111", name: "Checking", accountType: "CHEQUING", isClosed: false },
     ]);
     window.localStorage.setItem(
-      "monize-reports-income-by-source-accounts",
+      "pryvanta-reports-income-by-source-accounts",
       JSON.stringify(["11111111-1111-4111-8111-111111111111"]),
     );
     mockGetIncomeVsExpenses.mockResolvedValue(funding([bucket()]));

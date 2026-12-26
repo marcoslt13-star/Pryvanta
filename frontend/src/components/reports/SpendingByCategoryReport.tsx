@@ -155,8 +155,8 @@ function SpendingCategoryTooltip({ active, payload, formatDetail }: SpendingCate
   );
 }
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-spending-by-category-accounts';
-const INCLUDE_TRANSFERS_STORAGE_KEY = 'monize-reports-spending-by-category-include-transfers';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-spending-by-category-accounts';
+const INCLUDE_TRANSFERS_STORAGE_KEY = 'pryvanta-reports-spending-by-category-include-transfers';
 
 export function SpendingByCategoryReport() {
   const t = useTranslations('reports');

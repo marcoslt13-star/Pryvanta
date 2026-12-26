@@ -141,7 +141,7 @@ describe('service worker navigation fallback', () => {
     });
 
     await harness.dispatchMessage({
-      type: 'monize-offline-strings',
+      type: 'pryvanta-offline-strings',
       payload: {
         lang: 'fr',
         dir: 'ltr',
@@ -169,7 +169,7 @@ describe('service worker navigation fallback', () => {
     });
 
     await harness.dispatchMessage({
-      type: 'monize-offline-strings',
+      type: 'pryvanta-offline-strings',
       payload: {
         theme: 'dark',
         background: 'rgb(39, 23, 1)',
@@ -187,7 +187,7 @@ describe('service worker navigation fallback', () => {
     });
 
     await harness.dispatchMessage({
-      type: 'monize-offline-strings',
+      type: 'pryvanta-offline-strings',
       payload: {
         theme: 'dark',
         background: '}body{background:url(javascript:x)',
@@ -210,7 +210,7 @@ describe('service worker navigation fallback', () => {
 
     await harness.dispatchMessage({ type: 'something-else' });
     await harness.dispatchMessage({
-      type: 'monize-offline-strings',
+      type: 'pryvanta-offline-strings',
       payload: { title: { evil: true }, message: 42 },
     });
 

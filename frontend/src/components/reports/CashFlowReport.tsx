@@ -57,8 +57,8 @@ import { flowBarStack } from "@/lib/tagged-flow-stack";
 import { CHART_GRID_PROPS } from '@/lib/chart-style';
 import { CARD_CLASS } from '@/components/ui/Card';
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-cash-flow-accounts';
-const INCLUDE_TRANSFERS_STORAGE_KEY = 'monize-reports-cash-flow-stack-tagged';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-cash-flow-accounts';
+const INCLUDE_TRANSFERS_STORAGE_KEY = 'pryvanta-reports-cash-flow-stack-tagged';
 
 // Same account list Income vs Expenses offers: an investment account's cash
 // legs are excluded from these reports by linkage.

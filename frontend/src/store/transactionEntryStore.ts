@@ -12,7 +12,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
  * agree. Inline is the default, as Microsoft Money's register opened without
  * its forms. docs/specs/money-transaction-entry.md, section 3.
  */
-export const TRANSACTION_ENTRY_STORAGE_KEY = 'monize-transaction-entry';
+export const TRANSACTION_ENTRY_STORAGE_KEY = 'pryvanta-transaction-entry';
 
 export type TransactionEntryMode = 'inline' | 'form';
 

@@ -56,11 +56,11 @@ describe('BootSplash', () => {
     const { container } = render(<BootSplash bootTheme={null} strings={strings} />);
     const css = container.querySelector('style')?.textContent ?? '';
     const motion = css.slice(css.indexOf('(prefers-reduced-motion: no-preference)'));
-    expect(motion).toContain('monize-boot-logo-in');
-    expect(motion).toContain('monize-boot-halo');
+    expect(motion).toContain('pryvanta-boot-logo-in');
+    expect(motion).toContain('pryvanta-boot-halo');
     // Outside that block the logo is plainly visible, with no animation to wait on.
     expect(css.slice(0, css.indexOf('(prefers-reduced-motion: no-preference)'))).not.toMatch(
-      /animation:\s*monize-boot-(logo|halo)/,
+      /animation:\s*pryvanta-boot-(logo|halo)/,
     );
     expect(css).toContain('var(--color-blue-500');
   });

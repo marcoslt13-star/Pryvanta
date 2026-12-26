@@ -132,14 +132,14 @@ describe('authStore', () => {
 
     it('clears persisted AI chat history so it does not leak across accounts', () => {
       window.localStorage.setItem(
-        'monize:ai-chat-messages',
+        'pryvanta:ai-chat-messages',
         JSON.stringify([{ id: '1', role: 'user', content: 'private' }]),
       );
 
       useAuthStore.getState().logout();
 
       expect(
-        window.localStorage.getItem('monize:ai-chat-messages'),
+        window.localStorage.getItem('pryvanta:ai-chat-messages'),
       ).toBeNull();
     });
 

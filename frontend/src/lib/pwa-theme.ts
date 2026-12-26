@@ -11,9 +11,9 @@ import { isColorTheme, type ColorTheme } from './color-themes';
 // The mode cookie carries the *resolved* theme (light|dark), never 'system':
 // the consumers cannot evaluate a media query at manifest-generation time,
 // and the resolved value is what actually painted last.
-export const RESOLVED_THEME_COOKIE = 'monize-resolved-theme';
-export const COLOR_THEME_COOKIE = 'monize-color-theme';
-export const UI_STYLE_COOKIE = 'monize-ui-style';
+export const RESOLVED_THEME_COOKIE = 'pryvanta-resolved-theme';
+export const COLOR_THEME_COOKIE = 'pryvanta-color-theme';
+export const UI_STYLE_COOKIE = 'pryvanta-ui-style';
 
 export type ResolvedTheme = 'light' | 'dark';
 

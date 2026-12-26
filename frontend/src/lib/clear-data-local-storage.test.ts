@@ -17,16 +17,16 @@ describe('clearDataLocalStorage', () => {
 
   it('drops every filter and remembered value that can name a wiped record (#3063)', () => {
     const doomed = [
-      'monize-bills-payee-ids',
-      'monize-bills-category-ids',
-      'monize-bills-filter-type',
+      'pryvanta-bills-payee-ids',
+      'pryvanta-bills-category-ids',
+      'pryvanta-bills-filter-type',
       'transactions.filter.payeeIds',
       'accounts.filter.search',
-      'monize-reports-cash-flow-accounts',
-      'monize-favourite-reports',
-      'monize-last-transaction-date',
-      'monize:ai-chat-messages',
-      'monize:monte-carlo-results',
+      'pryvanta-reports-cash-flow-accounts',
+      'pryvanta-favourite-reports',
+      'pryvanta-last-transaction-date',
+      'pryvanta:ai-chat-messages',
+      'pryvanta:monte-carlo-results',
       'dashboard.topMovers.filter',
       'securityDetail:range:abc',
     ];
@@ -40,17 +40,17 @@ describe('clearDataLocalStorage', () => {
   it('keeps display settings and session keys', () => {
     const kept = [
       'auth-storage',
-      'monize-preferences',
-      'monize:logout-incomplete',
-      'monize-theme',
-      'monize-color-theme',
-      'monize-density',
-      'monize-transactions-density',
-      'monize-hidden-columns',
-      'monize-payees-sort-field',
-      'monize-payees-sort-dir',
-      'monize-transactions-chart-collapsed',
-      'monize-bills-filters-expanded',
+      'pryvanta-preferences',
+      'pryvanta:logout-incomplete',
+      'pryvanta-theme',
+      'pryvanta-color-theme',
+      'pryvanta-density',
+      'pryvanta-transactions-density',
+      'pryvanta-hidden-columns',
+      'pryvanta-payees-sort-field',
+      'pryvanta-payees-sort-dir',
+      'pryvanta-transactions-chart-collapsed',
+      'pryvanta-bills-filters-expanded',
       'accounts.filter.sortField',
     ];
     kept.forEach((key) => window.localStorage.setItem(key, '"x"'));
@@ -66,7 +66,7 @@ describe('clearDataLocalStorage', () => {
   });
 
   it('treats a filter as data, not display', () => {
-    expect(isKeptAfterDataWipe('monize-bills-payee-ids')).toBe(false);
-    expect(isKeptAfterDataWipe('monize-tags-density')).toBe(true);
+    expect(isKeptAfterDataWipe('pryvanta-bills-payee-ids')).toBe(false);
+    expect(isKeptAfterDataWipe('pryvanta-tags-density')).toBe(true);
   });
 });

@@ -69,8 +69,8 @@ function CategoriesContent() {
   // Group ids, plus NO_GROUP_FILTER for categories in no group; empty means all.
   const [groupFilter, setGroupFilter] = useState<string[]>([]);
   const [showGroupsDialog, setShowGroupsDialog] = useState(false);
-  const [sortField, setSortField] = useLocalStorage<SortField>('monize-categories-sort-field', 'name');
-  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('monize-categories-sort-dir', 'asc');
+  const [sortField, setSortField] = useLocalStorage<SortField>('pryvanta-categories-sort-field', 'name');
+  const [sortDirection, setSortDirection] = useLocalStorage<SortDirection>('pryvanta-categories-sort-dir', 'asc');
   const { showForm, editingItem, openCreate, openEdit, close, isEditing, modalProps, setFormDirty, unsavedChangesDialog, formSubmitRef } = useFormModal<Category>();
 
   // The mount load: the state already says loading.

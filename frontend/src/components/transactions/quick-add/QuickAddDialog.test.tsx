@@ -274,11 +274,11 @@ describe('QuickAddDialog', () => {
     const { input } = await renderDialog();
     await typeLine(input, '84.37 loblaws', qaPaymentReading({ date: qaField('2026-11-17') }));
     await pressEnter(input, true);
-    expect(rememberTransactionDate).toHaveBeenCalledWith('monize-last-transaction-date', '2026-11-17');
+    expect(rememberTransactionDate).toHaveBeenCalledWith('pryvanta-last-transaction-date', '2026-11-17');
 
     await typeLine(input, '500 chequing to savings', qaTransferReading({ date: qaField('2026-11-18') }));
     await pressEnter(input, true);
-    expect(rememberTransactionDate).toHaveBeenLastCalledWith('monize-last-transaction-date', '2026-11-18');
+    expect(rememberTransactionDate).toHaveBeenLastCalledWith('pryvanta-last-transaction-date', '2026-11-18');
   });
 
   it('saves a deposit as positive', async () => {

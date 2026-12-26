@@ -21,10 +21,10 @@ export type TransactionsPanel = 'chart' | 'accountWidget' | 'payeeWidget' | 'cat
  * means this browser has made no choice and the account default applies.
  */
 export const TRANSACTIONS_PANEL_STORAGE_KEYS: Readonly<Record<TransactionsPanel, string>> = {
-  chart: 'monize-transactions-chart-collapsed',
-  accountWidget: 'monize-transactions-account-widget-collapsed',
-  payeeWidget: 'monize-transactions-payee-widget-collapsed',
-  categoryWidget: 'monize-transactions-category-widget-collapsed',
+  chart: 'pryvanta-transactions-chart-collapsed',
+  accountWidget: 'pryvanta-transactions-account-widget-collapsed',
+  payeeWidget: 'pryvanta-transactions-payee-widget-collapsed',
+  categoryWidget: 'pryvanta-transactions-category-widget-collapsed',
 };
 
 /**

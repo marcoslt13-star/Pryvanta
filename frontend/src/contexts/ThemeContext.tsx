@@ -26,9 +26,9 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const THEME_KEY = 'monize-theme';
-const COLOR_THEME_KEY = 'monize-color-theme';
-const UI_STYLE_KEY = 'monize-ui-style';
+const THEME_KEY = 'pryvanta-theme';
+const COLOR_THEME_KEY = 'pryvanta-color-theme';
+const UI_STYLE_KEY = 'pryvanta-ui-style';
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('system');

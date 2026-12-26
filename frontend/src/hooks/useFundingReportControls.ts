@@ -15,8 +15,8 @@ export interface FundingReportControls {
  * takes the funding view (`docs/specs/report-tag-key-breakdown.md` section 11.2)
  * as one unit: the report passes its window, reads `scope.selectedAccountIds`
  * and, while `filter.active`, the tag key and value into its own request, and hands the whole object to the two components that
- * draw it. The persisted choices are keyed `monize-reports-<reportKey>-accounts`
- * and `monize-reports-<reportKey>-include-transfers`.
+ * draw it. The persisted choices are keyed `pryvanta-reports-<reportKey>-accounts`
+ * and `pryvanta-reports-<reportKey>-include-transfers`.
  */
 export function useFundingReportControls(params: {
   reportKey: string;
@@ -27,11 +27,11 @@ export function useFundingReportControls(params: {
   /** The funding answer's period width; the report's own columns'. Defaults to month. */
   bucket?: 'month' | 'year';
 }): FundingReportControls {
-  const scope = useReportAccountScope(`monize-reports-${params.reportKey}-accounts`);
+  const scope = useReportAccountScope(`pryvanta-reports-${params.reportKey}-accounts`);
   // A chosen value filters the report's own rows (spec 11.5.1) and picks whose
   // transfers the funding view shows; the empty choice is "All values".
   const filter = useTaggedFundsFilter(
-    `monize-reports-${params.reportKey}-include-transfers`,
+    `pryvanta-reports-${params.reportKey}-include-transfers`,
   );
   const funding = useTaggedFunding({
     enabled: params.enabled && filter.include,

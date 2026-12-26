@@ -18,7 +18,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
  * phone and a desktop signed into the same account need not agree. Nothing
  * here identifies anybody -- it is one boolean per named section.
  */
-export const SETTINGS_SECTION_STORAGE_KEY = 'monize-settings-sections';
+export const SETTINGS_SECTION_STORAGE_KEY = 'pryvanta-settings-sections';
 
 /** A Settings section that can be folded away. */
 export type SettingsSectionId = 'push';

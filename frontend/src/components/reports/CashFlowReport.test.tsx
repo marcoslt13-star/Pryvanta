@@ -319,7 +319,7 @@ describe("CashFlowReport", () => {
 
   it("navigates on outflow category click", async () => {
     mockGetAllAccounts.mockResolvedValue([{ id: 'acct-a', name: 'Checking', accountType: 'CHEQUING' }]);
-    localStorage.setItem('monize-reports-cash-flow-accounts', JSON.stringify(['acct-a']));
+    localStorage.setItem('pryvanta-reports-cash-flow-accounts', JSON.stringify(['acct-a']));
     mockGetCashFlow.mockResolvedValue({
       data: [],
       totals: { income: 0, expenses: 2000, net: -2000, knownIncome: 0, knownExpenses: 2000, knownNet: -2000 },
@@ -738,7 +738,7 @@ describe("CashFlowReport", () => {
 
     it("reopens on the accounts the user last chose", async () => {
       window.localStorage.setItem(
-        "monize-reports-cash-flow-accounts",
+        "pryvanta-reports-cash-flow-accounts",
         JSON.stringify(["acct-checking"]),
       );
       render(<CashFlowReport />);
@@ -751,7 +751,7 @@ describe("CashFlowReport", () => {
   });
 
   describe("tagged-flow series and stacking", () => {
-    const STACK_KEY = "monize-reports-cash-flow-stack-tagged";
+    const STACK_KEY = "pryvanta-reports-cash-flow-stack-tagged";
     const switchName = { name: "Include tagged transfers" };
     const jan = { period: "2024-07", periodStart: "2024-07-01", periodEnd: "2024-07-31", income: 5000, expenses: 3000, net: 2000 };
     const totals = { income: 5000, expenses: 3000, net: 2000, knownIncome: 5000, knownExpenses: 3000, knownNet: 2000 };

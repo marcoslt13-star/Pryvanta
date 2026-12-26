@@ -125,7 +125,7 @@ async function postTokenRefresh(): Promise<boolean> {
 // the cookie the holder's response already rotated. Without the Web Locks API
 // the per-tab single flight below still applies, and the server's short
 // rotation grace answers the second tab.
-const TOKEN_REFRESH_LOCK = 'monize-token-refresh';
+const TOKEN_REFRESH_LOCK = 'pryvanta-token-refresh';
 
 async function attemptTokenRefresh(): Promise<boolean> {
   const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined;

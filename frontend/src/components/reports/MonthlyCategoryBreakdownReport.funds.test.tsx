@@ -280,7 +280,7 @@ describe('MonthlyCategoryBreakdownReport funding view', () => {
   });
 
   it('shows the Balance block per year in the yearly view: 6,279 + 4,516 - 8,586 = 2,209', async () => {
-    window.localStorage.setItem('monize-reports-monthly-category-breakdown-period', '"year"');
+    window.localStorage.setItem('pryvanta-reports-monthly-category-breakdown-period', '"year"');
     mockGetMonthly.mockResolvedValue(SPENT_MONTHLY);
     // Asked for years, the server answers one period per year, its months
     // folded before it is read (issue #2413).
@@ -449,7 +449,7 @@ describe('MonthlyCategoryBreakdownReport funding view', () => {
       { id: ACCOUNT, name: 'Checking', accountType: 'CHEQUING', isClosed: false },
     ]);
     window.localStorage.setItem(
-      'monize-reports-monthly-category-breakdown-accounts',
+      'pryvanta-reports-monthly-category-breakdown-accounts',
       JSON.stringify([ACCOUNT]),
     );
     mockGetIncomeVsExpenses.mockResolvedValue(funding());
@@ -494,7 +494,7 @@ describe('MonthlyCategoryBreakdownReport funding view', () => {
       { id: 'other', name: 'Savings', accountType: 'SAVINGS', isClosed: false },
     ]);
     window.localStorage.setItem(
-      'monize-reports-monthly-category-breakdown-accounts',
+      'pryvanta-reports-monthly-category-breakdown-accounts',
       JSON.stringify([ACCOUNT]),
     );
     await renderReport();
@@ -507,7 +507,7 @@ describe('MonthlyCategoryBreakdownReport funding view', () => {
   it('still says the PDF is filtered when the account list did not load', async () => {
     mockGetAllAccounts.mockRejectedValue(new Error('500'));
     window.localStorage.setItem(
-      'monize-reports-monthly-category-breakdown-accounts',
+      'pryvanta-reports-monthly-category-breakdown-accounts',
       JSON.stringify([ACCOUNT]),
     );
     await renderReport();

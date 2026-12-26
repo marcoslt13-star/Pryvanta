@@ -118,7 +118,7 @@ vi.mock('@/hooks/useLocalStorage', async () => {
         },
         [key],
       );
-      if (key === 'monize-reports-portfolio-value-series-mode') {
+      if (key === 'pryvanta-reports-portfolio-value-series-mode') {
         return [mockSeriesMode, vi.fn()];
       }
       return [value, persist];
@@ -682,7 +682,7 @@ describe('PortfolioValueReport', () => {
       expect(mockSetDateRange).toHaveBeenCalledWith('custom');
       expect(mockSetEndDate).toHaveBeenCalledWith(financialTodayYmd(undefined));
       expect(mockSetStartDate).not.toHaveBeenCalled();
-      expect(mockStoredValues.has('monize-reports-portfolio-value-range')).toBe(false);
+      expect(mockStoredValues.has('pryvanta-reports-portfolio-value-range')).toBe(false);
     });
 
     it('keeps a To date the reader already chose', async () => {
@@ -699,7 +699,7 @@ describe('PortfolioValueReport', () => {
       act(() => {
         lastSelectorProps().onChange('1y');
       });
-      expect(mockStoredValues.get('monize-reports-portfolio-value-range')).toBe('1y');
+      expect(mockStoredValues.get('pryvanta-reports-portfolio-value-range')).toBe('1y');
     });
 
     it('draws a window of up to a year from daily closes over exactly its dates', async () => {
@@ -880,13 +880,13 @@ describe('PortfolioValueReport', () => {
     await act(async () => { vi.advanceTimersByTime(350); });
 
     await waitFor(() => {
-      expect(mockStoredValues.get('monize-reports-portfolio-value-accounts')).toEqual(['acc-1']);
+      expect(mockStoredValues.get('pryvanta-reports-portfolio-value-accounts')).toEqual(['acc-1']);
     });
     vi.useRealTimers();
   });
 
   it('restores the persisted account selection on mount', async () => {
-    mockStoredValues.set('monize-reports-portfolio-value-accounts', ['acc-2']);
+    mockStoredValues.set('pryvanta-reports-portfolio-value-accounts', ['acc-2']);
     mockGetInvestmentsSampled.mockResolvedValue([{ date: '2024-06-01', value: 50000 }]);
     mockGetPortfolioSummary.mockResolvedValue(emptyPortfolio);
     mockGetInvestmentAccounts.mockResolvedValue([
@@ -902,11 +902,11 @@ describe('PortfolioValueReport', () => {
     });
     expect(mockGetPortfolioSummary).toHaveBeenCalledWith(['acc-2']);
     // The stored selection is left alone when the account still exists.
-    expect(mockStoredValues.get('monize-reports-portfolio-value-accounts')).toEqual(['acc-2']);
+    expect(mockStoredValues.get('pryvanta-reports-portfolio-value-accounts')).toEqual(['acc-2']);
   });
 
   it('drops persisted account IDs that no longer exist', async () => {
-    mockStoredValues.set('monize-reports-portfolio-value-accounts', ['acc-1', 'gone']);
+    mockStoredValues.set('pryvanta-reports-portfolio-value-accounts', ['acc-1', 'gone']);
     mockGetInvestmentsSampled.mockResolvedValue([{ date: '2024-06-01', value: 50000 }]);
     mockGetPortfolioSummary.mockResolvedValue(emptyPortfolio);
     mockGetInvestmentAccounts.mockResolvedValue([
@@ -915,7 +915,7 @@ describe('PortfolioValueReport', () => {
     render(<PortfolioValueReport />);
 
     await waitFor(() => {
-      expect(mockStoredValues.get('monize-reports-portfolio-value-accounts')).toEqual(['acc-1']);
+      expect(mockStoredValues.get('pryvanta-reports-portfolio-value-accounts')).toEqual(['acc-1']);
     });
     await waitFor(() => {
       expect(mockGetInvestmentsSampled).toHaveBeenCalledWith(

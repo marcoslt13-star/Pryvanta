@@ -118,7 +118,7 @@ function InvestmentsContent() {
   // An AI write (e.g. an investment transaction from the chat bubble) mutates
   // the same data as an undo/redo, so refresh the same way.
   useOnAiAction(refreshAfterWrite);
-  const [transactionView, setTransactionView] = useLocalStorage<InvestmentTransactionView>('monize-investments-transaction-view', 'brokerage');
+  const [transactionView, setTransactionView] = useLocalStorage<InvestmentTransactionView>('pryvanta-investments-transaction-view', 'brokerage');
   const { view, setView } = useViewMode('investments');
   const financialToday = useFinancialToday();
   const weekStartsOn = (usePreferencesStore((s) => s.preferences?.weekStartsOn) ?? 1) as 0 | 1 | 2 | 3 | 4 | 5 | 6;

@@ -416,7 +416,7 @@ describe("MailboxImportCard", () => {
   it("splits a large mbox in the browser and sums the parts under the file name", async () => {
     const msg = (n: number) =>
       `From s${n}@x Mon\nSubject: ${n}\n\n${"b".repeat(9 * 1024 * 1024)}\n\n`;
-    const big = new File([msg(1), msg(2), msg(3), msg(4)], "monize.mbox");
+    const big = new File([msg(1), msg(2), msg(3), msg(4)], "pryvanta.mbox");
     expect(big.size).toBeGreaterThan(PART_MAX_BYTES);
     api.importFiles.mockImplementation(async (sent: File[]) =>
       result({
@@ -432,12 +432,12 @@ describe("MailboxImportCard", () => {
     expect(api.importFiles).toHaveBeenCalledTimes(2);
     const sent = api.importFiles.mock.calls.map((call) => call[0] as File[]);
     expect(sent.map((files) => files.map((f) => f.name))).toEqual([
-      ["monize-1.mbox"],
-      ["monize-2.mbox"],
+      ["pryvanta-1.mbox"],
+      ["pryvanta-2.mbox"],
     ]);
     expect(sent.flat().every((f) => f.size <= PART_MAX_BYTES)).toBe(true);
     expect(
-      screen.getByText("monize.mbox: 4 stored, 0 duplicates, 0 skipped"),
+      screen.getByText("pryvanta.mbox: 4 stored, 0 duplicates, 0 skipped"),
     ).toBeInTheDocument();
     expect(screen.queryByText(/were not sent/)).not.toBeInTheDocument();
   });

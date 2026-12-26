@@ -80,7 +80,7 @@ function ReportsContent() {
   const isMobile = useIsMobile();
   const uiStyle = useUiStyle();
   const standardLayout = uiStyle === 'standard';
-  const [categoryFilter, setCategoryFilter] = useLocalStorage<ReportCategory | 'all'>('monize-reports-category', 'all');
+  const [categoryFilter, setCategoryFilter] = useLocalStorage<ReportCategory | 'all'>('pryvanta-reports-category', 'all');
   // `?category=` overrides the remembered filter for this visit, so a link can
   // guarantee a given report is on screen whatever the user last filtered by
   // (a guided tour pointing at one uses this). Applied once per param value via
@@ -146,12 +146,12 @@ function ReportsContent() {
 
   // One-time migration: move localStorage favourites to backend
   useEffect(() => {
-    const stored = localStorage.getItem('monize-favourite-reports');
+    const stored = localStorage.getItem('pryvanta-favourite-reports');
     if (!stored || !preferences) return;
     try {
       const ids = JSON.parse(stored) as string[];
       if (!Array.isArray(ids) || ids.length === 0) {
-        localStorage.removeItem('monize-favourite-reports');
+        localStorage.removeItem('pryvanta-favourite-reports');
         return;
       }
       // Fetch latest from server to merge correctly with other devices
@@ -161,12 +161,12 @@ function ReportsContent() {
         updateStorePreferences({ favouriteReportIds: merged });
         return userSettingsApi.updatePreferences({ favouriteReportIds: merged });
       }).then(() => {
-        localStorage.removeItem('monize-favourite-reports');
+        localStorage.removeItem('pryvanta-favourite-reports');
       }).catch((error) => {
         logger.error('Failed to migrate favourite reports:', error);
       });
     } catch {
-      localStorage.removeItem('monize-favourite-reports');
+      localStorage.removeItem('pryvanta-favourite-reports');
     }
   }, [preferences !== null]); // eslint-disable-line react-hooks/exhaustive-deps
 

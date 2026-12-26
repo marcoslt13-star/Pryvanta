@@ -74,7 +74,7 @@ export type SortDirection = 'asc' | 'desc';
 /**
  * Every field this list sorts by, in the tier header's order. The phone's slim
  * control header renders all of them: the chosen field is persisted
- * (`monize-categories-sort-field`, on the Categories page) and Type and Count
+ * (`pryvanta-categories-sort-field`, on the Categories page) and Type and Count
  * are hidden at phone width in the tier table, so a header offering fewer
  * would strand a phone on a sort order it can neither see nor undo. A `Record`
  * keyed by the union, so a fourth sort field is a type error until it is given
@@ -108,7 +108,7 @@ const SORT_FIELDS: readonly SortField[] = (
 /** How the list files its rows: one tree, or one tree per category group. */
 export type CategoryGroupBy = 'none' | 'group';
 const GROUP_BY_VALUES: readonly CategoryGroupBy[] = ['none', 'group'];
-const GROUP_BY_STORAGE_KEY = 'monize-categories-group-by';
+const GROUP_BY_STORAGE_KEY = 'pryvanta-categories-group-by';
 
 type CategoryColumn = HideableColumn<'categories'>;
 

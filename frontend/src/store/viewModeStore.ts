@@ -12,7 +12,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
  * not a URL parameter either -- a shared link should open the page, not impose
  * the sender's reading habit on the recipient.
  */
-export const VIEW_MODE_STORAGE_KEY = 'monize-view-mode';
+export const VIEW_MODE_STORAGE_KEY = 'pryvanta-view-mode';
 
 /**
  * A screen that offers the Table / Calendar switch. Bills & Deposits calls its

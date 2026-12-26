@@ -28,10 +28,10 @@ describe('useTransactionsPanelCollapsed', () => {
 
   it('keeps the widget keys the page has always used, so saved states survive', () => {
     expect(TRANSACTIONS_PANEL_STORAGE_KEYS).toEqual({
-      chart: 'monize-transactions-chart-collapsed',
-      accountWidget: 'monize-transactions-account-widget-collapsed',
-      payeeWidget: 'monize-transactions-payee-widget-collapsed',
-      categoryWidget: 'monize-transactions-category-widget-collapsed',
+      chart: 'pryvanta-transactions-chart-collapsed',
+      accountWidget: 'pryvanta-transactions-account-widget-collapsed',
+      payeeWidget: 'pryvanta-transactions-payee-widget-collapsed',
+      categoryWidget: 'pryvanta-transactions-category-widget-collapsed',
     });
   });
 
@@ -53,7 +53,7 @@ describe('useTransactionsPanelCollapsed', () => {
 
   it("keeps this browser's choice over the account default", () => {
     setAccountDefaults({ chartCollapsed: true });
-    window.localStorage.setItem('monize-transactions-chart-collapsed', 'false');
+    window.localStorage.setItem('pryvanta-transactions-chart-collapsed', 'false');
     expect(renderHook(() => useTransactionsPanelCollapsed('chart')).result.current[0]).toBe(false);
   });
 
@@ -63,14 +63,14 @@ describe('useTransactionsPanelCollapsed', () => {
     act(() => result.current[1](true));
 
     expect(result.current[0]).toBe(true);
-    expect(window.localStorage.getItem('monize-transactions-chart-collapsed')).toBe('true');
+    expect(window.localStorage.getItem('pryvanta-transactions-chart-collapsed')).toBe('true');
   });
 
   it('reads a hand-edited entry that is not a boolean as no choice', () => {
     // The account default is true so the result can only come from it: the
     // built-in is false, and the string itself is not a boolean.
     setAccountDefaults({ chartCollapsed: true });
-    window.localStorage.setItem('monize-transactions-chart-collapsed', '"no"');
+    window.localStorage.setItem('pryvanta-transactions-chart-collapsed', '"no"');
     expect(renderHook(() => useTransactionsPanelCollapsed('chart')).result.current[0]).toBe(true);
   });
 

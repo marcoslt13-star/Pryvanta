@@ -195,7 +195,7 @@ function DividendIncomeTooltip({ active, payload, label, fmtValue }: DividendInc
   return null;
 }
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-dividend-income-accounts';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-dividend-income-accounts';
 
 // Today's header cell, unchanged. Kept local -- PHONE_HEADER_CLASS/CAPTION_CLASS/
 // CellLabel are shared, but a table's own header stays per-report because track

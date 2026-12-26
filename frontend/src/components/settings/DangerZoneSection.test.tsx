@@ -325,8 +325,8 @@ describe('DangerZoneSection', () => {
     });
 
     it('clears saved filters after the data is deleted, keeping display settings (#3063)', async () => {
-      window.localStorage.setItem('monize-bills-payee-ids', '["old-payee"]');
-      window.localStorage.setItem('monize-theme', '"dark"');
+      window.localStorage.setItem('pryvanta-bills-payee-ids', '["old-payee"]');
+      window.localStorage.setItem('pryvanta-theme', '"dark"');
       (userSettingsApi.deleteData as ReturnType<typeof vi.fn>).mockResolvedValue({ deleted: { payees: 1 } });
 
       render(<DangerZoneSection user={localUser} />);
@@ -335,14 +335,14 @@ describe('DangerZoneSection', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Confirm Delete Data' }));
 
       await waitFor(() => {
-        expect(window.localStorage.getItem('monize-bills-payee-ids')).toBeNull();
+        expect(window.localStorage.getItem('pryvanta-bills-payee-ids')).toBeNull();
       });
-      expect(window.localStorage.getItem('monize-theme')).toBe('"dark"');
-      window.localStorage.removeItem('monize-theme');
+      expect(window.localStorage.getItem('pryvanta-theme')).toBe('"dark"');
+      window.localStorage.removeItem('pryvanta-theme');
     });
 
     it('keeps saved filters when deleting data fails', async () => {
-      window.localStorage.setItem('monize-bills-payee-ids', '["kept"]');
+      window.localStorage.setItem('pryvanta-bills-payee-ids', '["kept"]');
       (userSettingsApi.deleteData as ReturnType<typeof vi.fn>).mockRejectedValue(new Error('nope'));
 
       render(<DangerZoneSection user={localUser} />);
@@ -351,8 +351,8 @@ describe('DangerZoneSection', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Confirm Delete Data' }));
 
       await waitFor(() => expect(toast.error).toHaveBeenCalled());
-      expect(window.localStorage.getItem('monize-bills-payee-ids')).toBe('["kept"]');
-      window.localStorage.removeItem('monize-bills-payee-ids');
+      expect(window.localStorage.getItem('pryvanta-bills-payee-ids')).toBe('["kept"]');
+      window.localStorage.removeItem('pryvanta-bills-payee-ids');
     });
 
     it('hides data delete form when Cancel is clicked', () => {

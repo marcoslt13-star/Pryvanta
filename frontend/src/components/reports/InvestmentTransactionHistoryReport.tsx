@@ -59,7 +59,7 @@ const logger = createLogger('InvestmentTransactionHistoryReport');
 
 const MAX_PAGES = 50;
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-investment-transactions-accounts';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-investment-transactions-accounts';
 
 /** What the table lists: the pages that were fetched, and whether that was all. */
 interface TransactionPage {

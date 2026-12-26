@@ -82,9 +82,9 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { CHART_GRID_PROPS } from '@/lib/chart-style';
 import { CARD_CLASS } from '@/components/ui/Card';
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-income-vs-expenses-accounts';
-const INCLUDE_TRANSFERS_STORAGE_KEY = 'monize-reports-income-vs-expenses-stack-tagged';
-const INCLUDE_REALIZED_STORAGE_KEY = 'monize-reports-income-vs-expenses-include-realized';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-income-vs-expenses-accounts';
+const INCLUDE_TRANSFERS_STORAGE_KEY = 'pryvanta-reports-income-vs-expenses-stack-tagged';
+const INCLUDE_REALIZED_STORAGE_KEY = 'pryvanta-reports-income-vs-expenses-include-realized';
 
 // Same account list the dashboard's Income vs Expenses widget offers: an
 // investment account's cash legs are excluded from the report by linkage.

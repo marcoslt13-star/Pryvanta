@@ -171,8 +171,8 @@ describe('HelpMarkdown: images', () => {
   const DARK_SRC = '/api/v1/help/images/budget-dashboard?v=1.2.3-a';
   const LIGHT_SRC = '/api/v1/help/images/budget-dashboard.light?v=1.2.3-b';
 
-  beforeEach(() => localStorage.setItem('monize-theme', 'dark'));
-  afterEach(() => localStorage.removeItem('monize-theme'));
+  beforeEach(() => localStorage.setItem('pryvanta-theme', 'dark'));
+  afterEach(() => localStorage.removeItem('pryvanta-theme'));
 
   it('shows the bundled picture with its size, lazily, then its caption and no online link', () => {
     const { container } = renderMarkdown(md, { toc, images: BOTH });
@@ -191,7 +191,7 @@ describe('HelpMarkdown: images', () => {
   });
 
   it('shows the light twin in the light theme, with its own size', () => {
-    localStorage.setItem('monize-theme', 'light');
+    localStorage.setItem('pryvanta-theme', 'light');
     renderMarkdown(md, { toc, images: BOTH });
     const img = screen.getByRole('img', { name: 'The budget dashboard' });
     expect(img).toHaveAttribute('src', LIGHT_SRC);
@@ -199,7 +199,7 @@ describe('HelpMarkdown: images', () => {
   });
 
   it('shows the dark picture in the light theme when there is no light twin', () => {
-    localStorage.setItem('monize-theme', 'light');
+    localStorage.setItem('pryvanta-theme', 'light');
     renderMarkdown(md, { toc, images: DARK_ONLY });
     const img = screen.getByRole('img', { name: 'The budget dashboard' });
     expect(img).toHaveAttribute('src', '/api/v1/help/images/budget-dashboard?v=1.2.3-c');

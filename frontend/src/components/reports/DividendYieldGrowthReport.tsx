@@ -117,7 +117,7 @@ const HEADER_CLASS =
 const MONEY_CELL =
   'p-0 text-right text-xs whitespace-nowrap sm:table-cell sm:px-4 sm:py-3 sm:text-sm';
 
-const ACCOUNTS_STORAGE_KEY = 'monize-reports-dividend-yield-growth-accounts';
+const ACCOUNTS_STORAGE_KEY = 'pryvanta-reports-dividend-yield-growth-accounts';
 
 export function DividendYieldGrowthReport() {
   const t = useTranslations('reports');

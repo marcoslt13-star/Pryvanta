@@ -18,7 +18,7 @@ export const AUTH_BRAND_SLIDES = [
 ] as const;
 
 /** The index of the slide shown last. A cookie: localStorage is pinned before login. */
-export const AUTH_BRAND_SLIDE_COOKIE = 'monize-auth-slide';
+export const AUTH_BRAND_SLIDE_COOKIE = 'pryvanta-auth-slide';
 
 /** How soon after a panel goes away a new one still counts as the same visit. */
 const SAME_VISIT_MS = 1000;
