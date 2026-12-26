@@ -267,7 +267,7 @@ step("the four extensions schema.sql needs can be created", async () => {
   const [used] = await sql(
     `SELECT uuid_generate_v4() IS NOT NULL AS uuid,
             length(digest('pryvanta', 'sha256')) AS digest,
-            similarity('pryvanta', 'monise') > 0 AS trigram`,
+            similarity('pryvanta', 'pryvanda') > 0 AS trigram`,
   );
   assert.deepEqual(used, { uuid: true, digest: 32, trigram: true });
   await sql(
