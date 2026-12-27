@@ -1066,5 +1066,34 @@
     "skip": "Ignorer cette occurrence",
     "notOwn": "Cette planification appartient au titulaire du compte. Seul le titulaire peut la modifier, depuis sa page Factures et dépôts.",
     "loadFailed": "Impossible d'ouvrir le paiement planifié. Réessayez."
+  },
+  "receipt": {
+    "button": "Lire un reçu",
+    "title": "Lire un reçu",
+    "choose": "Choisir une photo",
+    "cancel": "Annuler",
+    "sentTo": "Choisissez une photo du ticket de carte. Elle est envoyée à {provider} pour être lue.",
+    "sent": "Choisissez une photo du ticket de carte. Elle est envoyée à votre fournisseur d'IA pour être lue.",
+    "notConfigured": "La lecture d'un reçu nécessite un fournisseur d'IA.",
+    "settingsLink": "Ouvrir les réglages de l'IA",
+    "reading": "Lecture du reçu. Cela peut prendre quelques minutes.",
+    "unreadable": "Le reçu n'a pas pu être lu.",
+    "failed": "Le reçu n'a pas pu être lu.",
+    "badFile": "Choisissez une photo JPEG, PNG ou WebP de 5 Mo au maximum.",
+    "retry": "Essayer une autre photo",
+    "manual": "Saisir à la main",
+    "notice": {
+      "check": "Rempli à partir du reçu. Vérifiez avant d'enregistrer.",
+      "noDate": "La date n'a pas été lue : vérifiez le champ de date.",
+      "noMerchant": "Le nom du commerce n'a pas été lu.",
+      "noCurrency": "La devise n'a pas été lue : vérifiez le montant.",
+      "unknownCard": "La carte se terminant par {card} n'a pas encore de compte : choisissez-en un.",
+      "noAccount": "Choisissez le compte.",
+      "duplicate": "Une transaction avec ce compte, cette date et ce montant existe déjà."
+    },
+    "takePhoto": "Prendre la photo",
+    "usePhoto": "Utiliser la photo",
+    "again": "Reprendre",
+    "noCamera": "Impossible d'ouvrir la caméra. Autorisez-la dans le navigateur ou choisissez un fichier."
   }
 }

@@ -1066,5 +1066,34 @@
     "skip": "Ignorar esta ocorrência",
     "notOwn": "Este agendamento pertence ao titular da conta. Só o titular o pode alterar, a partir da sua página Faturas e depósitos.",
     "loadFailed": "Não foi possível abrir o pagamento agendado. Tente novamente."
+  },
+  "receipt": {
+    "button": "Ler recibo",
+    "title": "Ler recibo",
+    "choose": "Escolher foto",
+    "cancel": "Cancelar",
+    "sentTo": "Escolha uma foto do talão do cartão. É enviada a {provider} para ser lida.",
+    "sent": "Escolha uma foto do talão do cartão. É enviada ao seu fornecedor de IA para ser lida.",
+    "notConfigured": "Para ler um recibo é necessário um fornecedor de IA.",
+    "settingsLink": "Abrir as definições de IA",
+    "reading": "A ler o recibo. Pode demorar alguns minutos.",
+    "unreadable": "Não foi possível ler o recibo.",
+    "failed": "Não foi possível ler o recibo.",
+    "badFile": "Escolha uma foto JPEG, PNG ou WebP até 5 MB.",
+    "retry": "Tentar outra foto",
+    "manual": "Lançar manualmente",
+    "notice": {
+      "check": "Preenchido a partir do recibo. Confirme antes de guardar.",
+      "noDate": "A data não foi lida: verifique o campo da data.",
+      "noMerchant": "O nome do estabelecimento não foi lido.",
+      "noCurrency": "A moeda não foi lida: verifique o valor.",
+      "unknownCard": "O cartão com final {card} ainda não tem conta: escolha uma.",
+      "noAccount": "Escolha a conta.",
+      "duplicate": "Já existe uma transação com esta conta, data e valor."
+    },
+    "takePhoto": "Tirar foto",
+    "usePhoto": "Usar foto",
+    "again": "Repetir",
+    "noCamera": "Não foi possível abrir a câmara. Permita o acesso no navegador ou escolha um ficheiro."
   }
 }

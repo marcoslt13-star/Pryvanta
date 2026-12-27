@@ -1066,5 +1066,34 @@
     "skip": "Omitir esta ocurrencia",
     "notOwn": "Esta programación pertenece al titular de la cuenta. Solo el titular puede cambiarla, desde su página de Facturas y depósitos.",
     "loadFailed": "No se pudo abrir el pago programado. Inténtelo de nuevo."
+  },
+  "receipt": {
+    "button": "Leer recibo",
+    "title": "Leer recibo",
+    "choose": "Elegir foto",
+    "cancel": "Cancelar",
+    "sentTo": "Elija una foto del comprobante de la tarjeta. Se envía a {provider} para leerla.",
+    "sent": "Elija una foto del comprobante de la tarjeta. Se envía a su proveedor de IA para leerla.",
+    "notConfigured": "Para leer un recibo se necesita un proveedor de IA.",
+    "settingsLink": "Abrir los ajustes de IA",
+    "reading": "Leyendo el recibo. Puede tardar unos minutos.",
+    "unreadable": "No se pudo leer el recibo.",
+    "failed": "No se pudo leer el recibo.",
+    "badFile": "Elija una foto JPEG, PNG o WebP de hasta 5 MB.",
+    "retry": "Probar otra foto",
+    "manual": "Introducir manualmente",
+    "notice": {
+      "check": "Rellenado a partir del recibo. Revíselo antes de guardar.",
+      "noDate": "No se leyó la fecha: revise el campo de fecha.",
+      "noMerchant": "No se leyó el nombre del comercio.",
+      "noCurrency": "No se leyó la moneda: revise el importe.",
+      "unknownCard": "La tarjeta terminada en {card} aún no tiene cuenta: elija una.",
+      "noAccount": "Elija la cuenta.",
+      "duplicate": "Ya existe una transacción con esta cuenta, fecha e importe."
+    },
+    "takePhoto": "Hacer foto",
+    "usePhoto": "Usar foto",
+    "again": "Repetir",
+    "noCamera": "No se pudo abrir la cámara. Permítala en el navegador o elija un archivo."
   }
 }

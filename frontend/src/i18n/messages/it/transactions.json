@@ -1066,5 +1066,34 @@
     "skip": "Salta questa occorrenza",
     "notOwn": "Questa pianificazione appartiene al titolare del conto. Solo il titolare può modificarla, dalla propria pagina Fatture & Versamenti.",
     "loadFailed": "Impossibile aprire il pagamento pianificato. Riprova."
+  },
+  "receipt": {
+    "button": "Leggi ricevuta",
+    "title": "Leggi ricevuta",
+    "choose": "Scegli foto",
+    "cancel": "Annulla",
+    "sentTo": "Scegli una foto della ricevuta della carta. Viene inviata a {provider} per la lettura.",
+    "sent": "Scegli una foto della ricevuta della carta. Viene inviata al tuo fornitore di IA per la lettura.",
+    "notConfigured": "Per leggere una ricevuta serve un fornitore di IA.",
+    "settingsLink": "Apri le impostazioni IA",
+    "reading": "Lettura della ricevuta. Può richiedere alcuni minuti.",
+    "unreadable": "Impossibile leggere la ricevuta.",
+    "failed": "Impossibile leggere la ricevuta.",
+    "badFile": "Scegli una foto JPEG, PNG o WebP fino a 5 MB.",
+    "retry": "Prova un'altra foto",
+    "manual": "Inserisci manualmente",
+    "notice": {
+      "check": "Compilato dalla ricevuta. Controlla prima di salvare.",
+      "noDate": "La data non è stata letta: controlla il campo data.",
+      "noMerchant": "Il nome del negozio non è stato letto.",
+      "noCurrency": "La valuta non è stata letta: controlla l'importo.",
+      "unknownCard": "La carta che termina con {card} non ha ancora un conto: scegline uno.",
+      "noAccount": "Scegli il conto.",
+      "duplicate": "Esiste già una transazione con questo conto, data e importo."
+    },
+    "takePhoto": "Scatta foto",
+    "usePhoto": "Usa foto",
+    "again": "Ripeti",
+    "noCamera": "Impossibile aprire la fotocamera. Consentila nel browser o scegli un file."
   }
 }

@@ -195,7 +195,8 @@
     "attachmentCorrupt": "Không thể đọc một tệp đính kèm hoặc nó không phải là loại tệp như đã khai báo.",
     "attachmentsTooLarge": "Các tệp đính kèm vượt quá giới hạn tổng kích thước.",
     "attachmentRefExpired": "Tệp đính kèm không còn khả dụng. Vui lòng tải tệp lên lại và hỏi lại.",
-    "modelNoImageSupport": "Mô hình AI đã chọn không thể đọc hình ảnh hoặc PDF. Hãy xóa tệp đính kèm và hỏi bằng văn bản, hoặc chuyển sang một mô hình hỗ trợ hình ảnh trong Cài đặt AI."
+    "modelNoImageSupport": "Mô hình AI đã chọn không thể đọc hình ảnh hoặc PDF. Hãy xóa tệp đính kèm và hỏi bằng văn bản, hoặc chuyển sang một mô hình hỗ trợ hình ảnh trong Cài đặt AI.",
+    "receiptNotImage": "Biên lai phải là ảnh (JPEG, PNG hoặc WebP)."
   },
   "aiReview": {
     "notFound": "Không tìm thấy yêu cầu xem xét AI có ID {{ id }}",

@@ -1066,5 +1066,34 @@
     "skip": "Bu tekrarı atla",
     "notOwn": "Bu plan hesabın sahibine aittir. Yalnızca hesap sahibi kendi Faturalar ve Mevduatlar sayfasından değiştirebilir.",
     "loadFailed": "Planlı ödeme açılamadı. Yeniden deneyin."
+  },
+  "receipt": {
+    "button": "Fiş oku",
+    "title": "Fiş oku",
+    "choose": "Fotoğraf seç",
+    "cancel": "İptal",
+    "sentTo": "Kart fişinin fotoğrafını seçin. Okunmak üzere {provider} hizmetine gönderilir.",
+    "sent": "Kart fişinin fotoğrafını seçin. Okunmak üzere yapay zekâ sağlayıcınıza gönderilir.",
+    "notConfigured": "Fiş okumak için bir yapay zekâ sağlayıcısı gerekir.",
+    "settingsLink": "Yapay zekâ ayarlarını aç",
+    "reading": "Fiş okunuyor. Birkaç dakika sürebilir.",
+    "unreadable": "Fiş okunamadı.",
+    "failed": "Fiş okunamadı.",
+    "badFile": "En fazla 5 MB boyutunda JPEG, PNG veya WebP fotoğraf seçin.",
+    "retry": "Başka fotoğraf dene",
+    "manual": "Elle gir",
+    "notice": {
+      "check": "Fişten dolduruldu. Kaydetmeden önce kontrol edin.",
+      "noDate": "Tarih okunamadı: tarih alanını kontrol edin.",
+      "noMerchant": "İşyeri adı okunamadı.",
+      "noCurrency": "Para birimi okunamadı: tutarı kontrol edin.",
+      "unknownCard": "Sonu {card} olan kartın henüz hesabı yok: bir hesap seçin.",
+      "noAccount": "Hesabı seçin.",
+      "duplicate": "Bu hesap, tarih ve tutarla bir işlem zaten var."
+    },
+    "takePhoto": "Fotoğraf çek",
+    "usePhoto": "Fotoğrafı kullan",
+    "again": "Yeniden çek",
+    "noCamera": "Kamera açılamadı. Tarayıcıda izin verin veya bir dosya seçin."
   }
 }

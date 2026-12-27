@@ -195,7 +195,8 @@
     "attachmentCorrupt": "Impossibile leggere un allegato oppure non è del tipo di file dichiarato.",
     "attachmentsTooLarge": "Gli allegati superano il limite di dimensione totale.",
     "attachmentRefExpired": "Il file allegato non è più disponibile. Caricalo di nuovo e ripeti la richiesta.",
-    "modelNoImageSupport": "Il modello IA selezionato non può leggere immagini o PDF. Rimuovi l'allegato e chiedi in formato testo, oppure passa a un modello con supporto visivo nelle impostazioni IA."
+    "modelNoImageSupport": "Il modello IA selezionato non può leggere immagini o PDF. Rimuovi l'allegato e chiedi in formato testo, oppure passa a un modello con supporto visivo nelle impostazioni IA.",
+    "receiptNotImage": "La ricevuta deve essere una foto (JPEG, PNG o WebP)."
   },
   "aiReview": {
     "notFound": "Richiesta di revisione IA con ID {{ id }} non trovata",

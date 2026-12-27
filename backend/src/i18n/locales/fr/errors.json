@@ -195,7 +195,8 @@
     "attachmentCorrupt": "Une pièce jointe n'a pas pu être lue ou n'est pas du type de fichier qu'elle prétend être.",
     "attachmentsTooLarge": "Les pièces jointes dépassent la limite de taille totale.",
     "attachmentRefExpired": "Le fichier joint n'est plus disponible. Veuillez le téléverser à nouveau et redemander.",
-    "modelNoImageSupport": "Le modèle d'IA sélectionné ne peut pas lire les images ni les PDF. Supprimez la pièce jointe et posez votre question par texte, ou passez à un modèle prenant en charge la vision dans les Paramètres IA."
+    "modelNoImageSupport": "Le modèle d'IA sélectionné ne peut pas lire les images ni les PDF. Supprimez la pièce jointe et posez votre question par texte, ou passez à un modèle prenant en charge la vision dans les Paramètres IA.",
+    "receiptNotImage": "Le reçu doit être une photo (JPEG, PNG ou WebP)."
   },
   "aiReview": {
     "notFound": "Demande de revue IA avec l'ID {{ id }} introuvable",

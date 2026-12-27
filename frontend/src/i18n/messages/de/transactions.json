@@ -1066,5 +1066,34 @@
     "skip": "Diese Ausführung überspringen",
     "notOwn": "Dieser Zeitplan gehört dem Inhaber des Kontos. Nur er kann ihn ändern, auf seiner Seite Rechnungen & Einzahlungen.",
     "loadFailed": "Die geplante Zahlung konnte nicht geöffnet werden. Versuchen Sie es erneut."
+  },
+  "receipt": {
+    "button": "Beleg lesen",
+    "title": "Beleg lesen",
+    "choose": "Foto wählen",
+    "cancel": "Abbrechen",
+    "sentTo": "Wählen Sie ein Foto des Kartenbelegs. Es wird zum Lesen an {provider} gesendet.",
+    "sent": "Wählen Sie ein Foto des Kartenbelegs. Es wird zum Lesen an Ihren KI-Anbieter gesendet.",
+    "notConfigured": "Zum Lesen eines Belegs ist ein KI-Anbieter erforderlich.",
+    "settingsLink": "KI-Einstellungen öffnen",
+    "reading": "Der Beleg wird gelesen. Das kann einige Minuten dauern.",
+    "unreadable": "Der Beleg konnte nicht gelesen werden.",
+    "failed": "Der Beleg konnte nicht gelesen werden.",
+    "badFile": "Wählen Sie ein JPEG-, PNG- oder WebP-Foto mit höchstens 5 MB.",
+    "retry": "Anderes Foto versuchen",
+    "manual": "Manuell erfassen",
+    "notice": {
+      "check": "Aus dem Beleg ausgefüllt. Vor dem Speichern prüfen.",
+      "noDate": "Das Datum wurde nicht gelesen: Prüfen Sie das Datumsfeld.",
+      "noMerchant": "Der Name des Geschäfts wurde nicht gelesen.",
+      "noCurrency": "Die Währung wurde nicht gelesen: Prüfen Sie den Betrag.",
+      "unknownCard": "Die Karte mit den Endziffern {card} hat noch kein Konto: Wählen Sie eines.",
+      "noAccount": "Wählen Sie das Konto.",
+      "duplicate": "Eine Buchung mit diesem Konto, Datum und Betrag ist bereits vorhanden."
+    },
+    "takePhoto": "Foto aufnehmen",
+    "usePhoto": "Foto verwenden",
+    "again": "Neu aufnehmen",
+    "noCamera": "Die Kamera konnte nicht geöffnet werden. Erlauben Sie sie im Browser oder wählen Sie eine Datei."
   }
 }

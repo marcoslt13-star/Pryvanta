@@ -1066,5 +1066,34 @@
     "skip": "略過此次發生",
     "notOwn": "此排程屬於帳戶擁有者。只有擁有者可以在其帳單與存款頁面中變更。",
     "loadFailed": "無法開啟排程付款。請重試。"
+  },
+  "receipt": {
+    "button": "讀取收據",
+    "title": "讀取收據",
+    "choose": "選擇照片",
+    "cancel": "取消",
+    "sentTo": "請選擇刷卡簽單的照片。照片會傳送給 {provider} 辨識。",
+    "sent": "請選擇刷卡簽單的照片。照片會傳送給您的 AI 供應商辨識。",
+    "notConfigured": "讀取收據需要 AI 供應商。",
+    "settingsLink": "開啟 AI 設定",
+    "reading": "正在讀取收據，可能需要幾分鐘。",
+    "unreadable": "無法讀取收據。",
+    "failed": "無法讀取收據。",
+    "badFile": "請選擇不超過 5 MB 的 JPEG、PNG 或 WebP 照片。",
+    "retry": "換一張照片",
+    "manual": "手動輸入",
+    "notice": {
+      "check": "已依收據填寫，請於儲存前核對。",
+      "noDate": "未讀到日期：請檢查日期欄。",
+      "noMerchant": "未讀到商家名稱。",
+      "noCurrency": "未讀到幣別：請檢查金額。",
+      "unknownCard": "末四碼 {card} 的卡片尚未對應帳戶：請選擇一個。",
+      "noAccount": "請選擇帳戶。",
+      "duplicate": "已有帳戶、日期與金額相同的交易。"
+    },
+    "takePhoto": "拍照",
+    "usePhoto": "使用照片",
+    "again": "重拍",
+    "noCamera": "無法開啟相機。請在瀏覽器中允許存取，或選擇檔案。"
   }
 }
