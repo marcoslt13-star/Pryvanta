@@ -50,6 +50,20 @@ export function ledgerMovementPredicate(alias = "t"): string {
 export const LEDGER_MOVEMENT_PREDICATE = ledgerMovementPredicate();
 
 /**
+ * The date a row is on a card's statement by: an installment's own
+ * `statement_close_date`, every other row's `transaction_date`
+ * (docs/specs/credit-card-installments.md sections 5 and 7.2). The one
+ * spelling every comparison of a row with a statement boundary reads, so an
+ * ordinary row reads exactly what it read before. An installment's statement
+ * date is before its due date (the row's CHECK), so a bound on this date
+ * holds every row a bound on `transaction_date` holds.
+ */
+export function statementDateSql(alias = "t"): string {
+  const col = alias ? `${alias}.` : "";
+  return `COALESCE(${col}statement_close_date, ${col}transaction_date)`;
+}
+
+/**
  * The join a balance sums over, bounded at `asOfDateParam`.
  *
  * @param asOfDateParam the placeholder holding the as-of date (e.g. `"$2"`).
@@ -58,13 +72,28 @@ export const LEDGER_MOVEMENT_PREDICATE = ledgerMovementPredicate();
 export function ledgerBalanceJoin(
   asOfDateParam: string,
   extra: string[] = [],
+  { boundedBy = "transactionDate" }: LedgerJoinBound = {},
 ): string {
+  const bounded =
+    boundedBy === "statementDate"
+      ? statementDateSql("t")
+      : "t.transaction_date";
   return [
     `LEFT JOIN transactions t ON t.account_id = a.id`,
     `  AND ${LEDGER_MOVEMENT_PREDICATE}`,
     ...extra.map((clause) => `  AND ${clause}`),
-    `  AND t.transaction_date <= ${asOfDateParam}`,
+    `  AND ${bounded} <= ${asOfDateParam}`,
   ].join("\n");
+}
+
+/**
+ * Which date bounds a `ledgerBalanceJoin`. `statementDate` reaches the rows a
+ * statement holds before their due date (an installment), for a read that
+ * filters each figure at its own date; the balance itself stays a sum over
+ * `transaction_date` (`ledgerBalanceAsOfExpression`).
+ */
+export interface LedgerJoinBound {
+  boundedBy?: "transactionDate" | "statementDate";
 }
 
 /** The summed expression itself, aliased as `balance`. */

@@ -50,9 +50,9 @@ export interface TransferDestinationFacts {
 export type TransferFloorPlan =
   | {
       mode: "statement";
-      /** The newest settlement date strictly before today: the closed statement. */
+      /** The newest settlement date on or before today: the closed statement. */
       lastSettlement: string;
-      /** The first settlement date on or after today: the open cycle's close. */
+      /** The first settlement date after today: the open cycle's close. */
       openSettlement: string;
       /** The settlement after the open one. */
       followingSettlement: string;
@@ -93,6 +93,14 @@ export interface TransferDestinationLedger {
    * balance does not hold it yet.
    */
   creditsAfterToday: number;
+  /**
+   * The installments of a purchase dated after today whose statement closes on
+   * or before the open settlement, <= 0; 0 when the plan reads no statement.
+   * A charge on a closed or the open statement is owed before its due date,
+   * which today's balance does not reach yet
+   * (docs/specs/credit-card-installments.md section 7.2).
+   */
+  installmentsOnOpenStatements: number;
 }
 
 /**
@@ -127,15 +135,16 @@ export function hasStatementCycle(
 
 /**
  * The settlement dates around `today` for a card settling on `settlementDay`.
- * The settlement day is the last day of its cycle, so a cycle closing today is
- * still open: its rows are dated on or before today. Unless
- * `statementClosedToday`: the person has reconciled the statement settling
- * today, so it is the closed one and the next cycle is open.
+ * The settlement day is the first day of the next cycle, the rule the
+ * statement panel and the installment plan use
+ * (docs/specs/credit-card-installments.md section 2): on that day the
+ * statement settling today is the closed one and the next cycle is open. A
+ * cycle holds the rows dated from `lastSettlement` up to the day before
+ * `openSettlement`.
  */
 export function settlementDatesAround(
   settlementDay: number,
   today: string,
-  statementClosedToday = false,
 ): {
   lastSettlement: string;
   openSettlement: string;
@@ -143,7 +152,7 @@ export function settlementDatesAround(
 } {
   const around = computeStatementCycle(settlementDay, null, today);
   const current =
-    statementClosedToday && around.nextSettlementDate === today
+    around.nextSettlementDate === today
       ? computeStatementCycle(settlementDay, null, addDaysYMD(today, 1))
       : around;
   const following = computeStatementCycle(
@@ -169,7 +178,6 @@ export function transferFloorPlan(
   destination: TransferDestinationFacts | null,
   frequency: FrequencyType,
   today: string,
-  statementClosedToday = false,
 ): TransferFloorPlan {
   if (destination && INSTALLMENT_DEBT_TYPES.has(destination.accountType)) {
     return { mode: "none" };
@@ -182,7 +190,6 @@ export function transferFloorPlan(
     const dates = settlementDatesAround(
       destination.statementSettlementDay,
       today,
-      statementClosedToday,
     );
     const cycleDays = daysBetweenYMD(
       dates.lastSettlement,
@@ -224,19 +231,28 @@ export function transferBalanceFloors(
   decimals: number,
 ): EstimateBalanceFloor[] {
   if (plan.mode === "none") return [];
-  const owedToday = Math.max(
-    0,
-    roundMoney(-ledger.balanceToday - ledger.creditsAfterToday, decimals),
-  );
   if (plan.mode === "balance" || ledger.balanceAtLastSettlement === null) {
     return [
       {
         after: addDaysYMD(nextOccurrenceDueDate, -1),
         through: nextOccurrenceDueDate,
-        owed: owedToday,
+        owed: Math.max(
+          0,
+          roundMoney(-ledger.balanceToday - ledger.creditsAfterToday, decimals),
+        ),
       },
     ];
   }
+  // Statement mode: what is owed today counts an installment on a closed or
+  // the open statement before its due date, once (section 7.2).
+  const owedToday = Math.max(
+    0,
+    roundMoney(
+      -(ledger.balanceToday + ledger.installmentsOnOpenStatements) -
+        ledger.creditsAfterToday,
+      decimals,
+    ),
+  );
   const statementOwed = Math.max(
     0,
     roundMoney(

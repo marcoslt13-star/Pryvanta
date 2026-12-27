@@ -27,14 +27,8 @@ describe("transfer-estimate-floor", () => {
     ledger: TransferDestinationLedger,
     dueDate: string,
     nextOccurrenceDueDate = "2026-11-26",
-    statementClosedToday = false,
   ): number => {
-    const plan = transferFloorPlan(
-      card,
-      "MONTHLY",
-      today,
-      statementClosedToday,
-    );
+    const plan = transferFloorPlan(card, "MONTHLY", today);
     const floors = transferBalanceFloors(
       plan,
       ledger,
@@ -51,6 +45,7 @@ describe("transfer-estimate-floor", () => {
       balanceAtLastSettlement: -1000,
       creditsSinceLastSettlement: 1000,
       creditsAfterToday: 0,
+      installmentsOnOpenStatements: 0,
     });
     // The Nov 5 statement owed 2700.
     const afterNovemberClose = (balanceToday: number, credits = 0) => ({
@@ -58,6 +53,7 @@ describe("transfer-estimate-floor", () => {
       balanceAtLastSettlement: -2700,
       creditsSinceLastSettlement: credits,
       creditsAfterToday: 0,
+      installmentsOnOpenStatements: 0,
     });
 
     it.each([
@@ -69,7 +65,6 @@ describe("transfer-estimate-floor", () => {
       ["2026-10-30", -1900, -2287.1], // 1900 + 2000 x 6/31
       ["2026-11-02", -2100, -2293.55], // 2100 + 2000 x 3/31
       ["2026-11-04", -2500, -2564.52], // 2500 + 2000 x 1/31
-      ["2026-11-05", -2700, -2700], // the cycle closes at the end of today
     ])(
       "on %s with the card at %d, the Nov 26 payment is %d",
       (today, balance, expected) => {
@@ -78,6 +73,12 @@ describe("transfer-estimate-floor", () => {
         ).toBe(expected);
       },
     );
+
+    it("reads the statement as closed on the closing day itself", () => {
+      expect(
+        estimateOn("2026-11-05", afterNovemberClose(-2700), "2026-11-26"),
+      ).toBe(-2700);
+    });
 
     it.each([
       // date, balance, credits since Nov 5, Nov 26 bill, Dec 26 bill
@@ -140,6 +141,7 @@ describe("transfer-estimate-floor", () => {
         balanceAtLastSettlement: -2700,
         creditsSinceLastSettlement: 2700,
         creditsAfterToday: 2700,
+        installmentsOnOpenStatements: 0,
       };
       expect(estimateOn("2026-11-19", ledger, "2026-12-26", "2026-12-26")).toBe(
         -3166.67,
@@ -154,12 +156,12 @@ describe("transfer-estimate-floor", () => {
     });
 
     it("places the cycle by the settlement dates around today", () => {
-      expect(transferFloorPlan(card, "MONTHLY", "2026-11-05")).toEqual({
+      expect(transferFloorPlan(card, "MONTHLY", "2026-11-04")).toEqual({
         mode: "statement",
         lastSettlement: "2026-10-05",
         openSettlement: "2026-11-05",
         followingSettlement: "2026-12-05",
-        openCycleRemaining: 0,
+        openCycleRemaining: 1 / 31,
       });
       expect(transferFloorPlan(card, "MONTHLY", "2026-11-06")).toEqual({
         mode: "statement",
@@ -180,10 +182,11 @@ describe("transfer-estimate-floor", () => {
         balanceAtLastSettlement: -4429.42,
         creditsSinceLastSettlement: 0,
         creditsAfterToday: 0,
+        installmentsOnOpenStatements: 0,
       };
 
-      it("closes the statement today, so the next cycle is the open one", () => {
-        expect(transferFloorPlan(card, "MONTHLY", "2026-12-05", true)).toEqual({
+      it("opens the next cycle on the closing day", () => {
+        expect(transferFloorPlan(card, "MONTHLY", "2026-12-05")).toEqual({
           mode: "statement",
           lastSettlement: "2026-12-05",
           openSettlement: "2027-01-05",
@@ -192,50 +195,27 @@ describe("transfer-estimate-floor", () => {
         });
       });
 
-      it("ignores the flag on any other day", () => {
-        expect(transferFloorPlan(card, "MONTHLY", "2026-12-04", true)).toEqual(
-          transferFloorPlan(card, "MONTHLY", "2026-12-04"),
-        );
-      });
-
       it("prices the payment of the reconciled statement at its balance", () => {
         expect(
-          estimateOn(
-            "2026-12-05",
-            reconciledToday,
-            "2026-12-28",
-            "2026-12-28",
-            true,
-          ),
+          estimateOn("2026-12-05", reconciledToday, "2026-12-28", "2026-12-28"),
         ).toBe(-4429.42);
       });
 
       it("prices the payment after it at the new charge plus a whole baseline", () => {
         expect(
-          estimateOn(
-            "2026-12-05",
-            reconciledToday,
-            "2027-01-26",
-            "2026-12-28",
-            true,
-          ),
+          estimateOn("2026-12-05", reconciledToday, "2027-01-26", "2026-12-28"),
         ).toBe(-13423.76);
       });
 
-      it("without the reconciliation, today's cycle is still open and holds the charge", () => {
-        // The Nov 5 statement is paid; everything owed is the Dec 28 payment's.
-        const unreconciled = {
-          balanceToday: -15853.18,
-          balanceAtLastSettlement: -3000,
-          creditsSinceLastSettlement: 3000,
-          creditsAfterToday: 0,
-        };
+      it("without the reconciliation, the day's charge is still on the next statement", () => {
+        // The ledger reads the statement as the rows dated before Dec 5.
+        const unreconciled = { ...reconciledToday };
         expect(
           estimateOn("2026-12-05", unreconciled, "2026-12-28", "2026-12-28"),
-        ).toBe(-15853.18);
+        ).toBe(-4429.42);
         expect(
           estimateOn("2026-12-05", unreconciled, "2027-01-26", "2026-12-28"),
-        ).toBe(BASELINE);
+        ).toBe(-13423.76);
       });
     });
 
@@ -290,6 +270,7 @@ describe("transfer-estimate-floor", () => {
           balanceAtLastSettlement: null,
           creditsSinceLastSettlement: 0,
           creditsAfterToday: 0,
+          installmentsOnOpenStatements: 0,
         },
         "2026-11-26",
         4,
@@ -314,6 +295,7 @@ describe("transfer-estimate-floor", () => {
           balanceAtLastSettlement: null,
           creditsSinceLastSettlement: 0,
           creditsAfterToday: 0,
+          installmentsOnOpenStatements: 0,
         },
         "2026-10-26",
         4,
@@ -340,6 +322,7 @@ describe("transfer-estimate-floor", () => {
               balanceAtLastSettlement: null,
               creditsSinceLastSettlement: 0,
               creditsAfterToday: 0,
+              installmentsOnOpenStatements: 0,
             },
             "2026-11-26",
             4,
@@ -356,6 +339,7 @@ describe("transfer-estimate-floor", () => {
           balanceAtLastSettlement: null,
           creditsSinceLastSettlement: 0,
           creditsAfterToday: 0,
+          installmentsOnOpenStatements: 0,
         },
         "2026-11-26",
         4,
@@ -421,5 +405,97 @@ describe("transfer-estimate-floor", () => {
         applyBalanceFloor(-2000, { ...open, owed: 2600, cycleRemaining: 0 }, 2),
       ).toEqual({ amount: -2600, raised: true, projected: false });
     });
+  });
+});
+
+/**
+ * docs/specs/credit-card-installments.md section 7.3. Closing 4, due 14.
+ * Unreconciled: a single purchase of -1,000.00 on 2026-10-20, and on
+ * 2026-10-10 a purchase of -1,200.00 in 3 (-400.00 each, due 2026-11-14,
+ * 2026-12-14 and 2027-01-14, on the statements closing 2026-11-04,
+ * 2026-12-04 and 2027-01-04). The ledger each column reads is written out;
+ * `transfer-estimate-ledger` is what reads the right one.
+ */
+describe("transferBalanceFloors over an installment purchase (spec 7.3)", () => {
+  const card = {
+    accountType: "CREDIT_CARD",
+    statementSettlementDay: 4,
+    statementDueDay: 14,
+  };
+  const owedOf = (today: string, ledger: TransferDestinationLedger) =>
+    transferBalanceFloors(
+      transferFloorPlan(card, "MONTHLY", today),
+      ledger,
+      "2026-11-14",
+      2,
+    ).map((f) => [f.through, f.owed]);
+
+  it("on 2026-11-10 asks 1,400.00 for the closed statement and 400.00 for the open one", () => {
+    const sectionSevenTwo: TransferDestinationLedger = {
+      balanceToday: -1000,
+      // by statement date: the purchase and installment 1
+      balanceAtLastSettlement: -1400,
+      creditsSinceLastSettlement: 0,
+      creditsAfterToday: 0,
+      // installments 1 and 2, dated after today, on the closed and open statements
+      installmentsOnOpenStatements: -800,
+    };
+    expect(owedOf("2026-11-10", sectionSevenTwo)).toEqual([
+      ["2026-12-04", 1400],
+      ["2027-01-04", 400],
+    ]);
+
+    // Today's code read the closed statement by transaction date and no
+    // installment ahead of today: 1,000.00 and 0.00.
+    const todaysCode: TransferDestinationLedger = {
+      ...sectionSevenTwo,
+      balanceAtLastSettlement: -1000,
+      installmentsOnOpenStatements: 0,
+    };
+    expect(owedOf("2026-11-10", todaysCode)).toEqual([
+      ["2026-12-04", 1000],
+      ["2027-01-04", 0],
+    ]);
+  });
+
+  it("on 2026-11-20, after a 1,400.00 payment dated 2026-11-14, asks 0.00 and 400.00", () => {
+    const sectionSevenTwo: TransferDestinationLedger = {
+      // -1,000 - 400 (installment 1, now due) + 1,400
+      balanceToday: 0,
+      balanceAtLastSettlement: -1400,
+      creditsSinceLastSettlement: 1400,
+      creditsAfterToday: 0,
+      // installment 2, dated 2026-12-14, on the open statement
+      installmentsOnOpenStatements: -400,
+    };
+    expect(owedOf("2026-11-20", sectionSevenTwo)).toEqual([
+      ["2026-12-04", 0],
+      ["2027-01-04", 400],
+    ]);
+    const todaysCode: TransferDestinationLedger = {
+      ...sectionSevenTwo,
+      balanceAtLastSettlement: -1000,
+      installmentsOnOpenStatements: 0,
+    };
+    expect(owedOf("2026-11-20", todaysCode)).toEqual([
+      ["2026-12-04", 0],
+      ["2027-01-04", 0],
+    ]);
+  });
+
+  it("leaves balance mode as it was: installments ahead are not owed today there", () => {
+    const floors = transferBalanceFloors(
+      { mode: "balance" },
+      {
+        balanceToday: -1000,
+        balanceAtLastSettlement: null,
+        creditsSinceLastSettlement: 0,
+        creditsAfterToday: 0,
+        installmentsOnOpenStatements: -800,
+      },
+      "2026-11-14",
+      2,
+    );
+    expect(floors.map((f) => f.owed)).toEqual([1000]);
   });
 });

@@ -51,6 +51,8 @@ import { registerRangeReadsLines } from "./register-range.util";
 import { applyPayeeFilter } from "./payee-filter";
 import { Tag } from "../tags/entities/tag.entity";
 import { onlyBalanceAffecting } from "./balance-affecting.util";
+import { assertStatementDatesScope } from "./statement-dates-scope";
+import { statementDateSql } from "../common/ledger-balance.sql";
 import { tagFilterExistsSql } from "./tag-key-filter.util";
 import { RecurringCharge, detectFrequency } from "./recurring-charges.util";
 import {
@@ -1060,7 +1062,13 @@ export class TransactionAnalyticsService {
       tagIds,
       includeUnreconciledBeforeStart,
       jointAccountIds,
+      statementDates,
     } = filters;
+    // The date a row is compared with the window by: its statement date on a
+    // card's statement read (`statementDates`), its own date otherwise.
+    const rowDate = statementDates
+      ? statementDateSql('"transaction"')
+      : "transaction.transactionDate";
 
     const queryBuilder = m
       .getRepository(Transaction)
@@ -1138,7 +1146,7 @@ export class TransactionAnalyticsService {
         // status predates the status column and counts as unreconciled.
         queryBuilder.andWhere(
           new Brackets((qb) => {
-            qb.where("transaction.transactionDate >= :startDate", {
+            qb.where(`${rowDate} >= :startDate`, {
               startDate,
             }).orWhere(
               "(transaction.status IS NULL OR transaction.status NOT IN ('RECONCILED', 'VOID'))",
@@ -1146,14 +1154,14 @@ export class TransactionAnalyticsService {
           }),
         );
       } else {
-        queryBuilder.andWhere("transaction.transactionDate >= :startDate", {
+        queryBuilder.andWhere(`${rowDate} >= :startDate`, {
           startDate,
         });
       }
     }
 
     if (endDate) {
-      queryBuilder.andWhere("transaction.transactionDate <= :endDate", {
+      queryBuilder.andWhere(`${rowDate} <= :endDate`, {
         endDate,
       });
     }
@@ -1299,10 +1307,15 @@ export class TransactionAnalyticsService {
       limit?: number;
       includeUnreconciledBeforeStart?: boolean;
       jointAccountIds?: string[];
+      /** Compare each row's statement date with the window: one card only. */
+      statementDates?: boolean;
     },
   ): Promise<Array<GroupedTotalRow>> {
     const read = await withScopedDb(this.dataSource, async (m) => {
       const { groupBy, limit, ...filters } = params;
+      if (filters.statementDates) {
+        await assertStatementDatesScope(m, filters.accountIds);
+      }
 
       const reporting = await resolveUserDefaultCurrency(
         this.dataSource,
@@ -3750,6 +3763,12 @@ interface AnalyticsReadFilters {
   tagIds?: string[];
   includeUnreconciledBeforeStart?: boolean;
   jointAccountIds?: string[];
+  /**
+   * Compare each row's statement date (`statementDateSql`) with the window
+   * instead of its own date: a card's statement panel
+   * (docs/specs/credit-card-installments.md section 7.2).
+   */
+  statementDates?: boolean;
 }
 
 /** One (key, currency) row of a grouped analytics read. */

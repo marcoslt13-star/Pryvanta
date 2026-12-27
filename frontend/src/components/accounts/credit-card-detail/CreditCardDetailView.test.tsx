@@ -152,6 +152,21 @@ describe('CreditCardDetailView', () => {
     );
   });
 
+  it('counts the breakdown by statement date', async () => {
+    await renderView();
+    await waitFor(() => expect(screen.getByText('Groceries')).toBeInTheDocument());
+    expect(mockGetGroupedTotals).toHaveBeenCalledWith(
+      expect.objectContaining({ statementDates: true }),
+    );
+  });
+
+  it('does not ask for statement dates on the calendar-month fallback', async () => {
+    mockGetStatementCycle.mockRejectedValue({ response: { status: 400 } });
+    await renderView();
+    await waitFor(() => expect(mockGetGroupedTotals).toHaveBeenCalled());
+    expect(mockGetGroupedTotals.mock.calls[0][0]).not.toHaveProperty('statementDates');
+  });
+
   it('shows YTD interest and fees', async () => {
     await renderView();
     await waitFor(() => expect(screen.getByText('3 charges')).toBeInTheDocument());

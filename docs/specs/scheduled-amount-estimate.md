@@ -307,14 +307,14 @@ it pays although today's balance does not hold it yet. A charge dated later is
 not owed yet.
 
 **Statement mode**: a `MONTHLY` transfer into a `CREDIT_CARD` whose statement
-settlement day and due day are both set. The settlement day is the last day of
-its cycle, so a cycle closing today is still open. With `S` the newest
-settlement date before today, `S'` the first on or after today and `S''` the
-one after:
+settlement day and due day are both set. The settlement day is the first day of
+the next cycle (`docs/specs/credit-card-installments.md` section 2), so on
+that day the statement settling is closed. With `S` the newest settlement date
+on or before today, `S'` the first after today and `S''` the one after:
 
 | Occurrence due | Pays | Raised to |
 | --- | --- | --- |
-| after `S`, on or before `S'` | the closed statement | its remainder: owed at `S` less the credits (payments, refunds) dated after `S`, later dates included |
+| after `S`, on or before `S'` | the closed statement | its remainder: owed at `S` less the credits (payments, refunds) dated on or after `S`, later dates included |
 | after `S'`, on or before `S''` | the open cycle | its run-rate: owed today less that remainder, plus the baseline times the share of the cycle still to run |
 | any other | | not raised |
 
@@ -344,19 +344,15 @@ instead of from the calendar (`loadTransferDestinations`):
   among those rows. A row entered after reconciling is the open cycle's,
   whatever its date: a charge dated on the settlement day, or one dated
   earlier that the statement did not hold.
-- reconciling the statement that settles **today** closes it today
-  (`statementClosedToday`): `S` is today, `S'` the next settlement and
-  `remaining` is 1. Without the reconciliation the cycle closing today stays
-  open until tomorrow, as above.
+- reconciling the statement that settles today changes only where its balance
+  is read from: it is the closed statement either way.
 
 A statement reconciled under another date (the 4th for a card settling on the
 5th) is not recognised and is read from the calendar.
 
-The settlement day is read as the account form describes it, the last day of
-the cycle: a row dated on it is on the statement that closes that day, as in
-the issue's Nov 5 row. (`computeStatementCycle`'s `cycleStart`/`cycleEnd`
-labels place it at the start of the next cycle; only its settlement dates are
-used here.)
+A row dated on the settlement day is on the next statement, as on the card's
+statement panel and in the installment plan. Unreconciled, the statement
+settled at the rows whose statement date is before `S`.
 
 So the grace period between a statement's close and its due date is covered:
 until the payment posts, the closed statement's amount is pending, and the open
@@ -391,7 +387,7 @@ is a case of `transfer-estimate-floor.spec.ts`:
 | --- | --- | --- | --- | --- |
 | Oct 26 | 1200 (Oct statement paid) | 2000 | | 1200 + 2000 x 10/31 = 1845.16, under the baseline |
 | Nov 02 | 2100 | 2293.55 | | 2100 + 2000 x 3/31 |
-| Nov 05 | 2700 | 2700 | | the cycle closes at the end of the day: nothing left to project |
+| Nov 05 | 2700 | 2700 | | the statement closed today |
 | Nov 10 | 3000 | 2700 | 2000 | the closed statement; 300 + 2000 x 25/30 = 1966.67, under the baseline |
 | Nov 19 | 4800 | 2700 | 3166.67 | 2100 beyond the pending 2700, plus 2000 x 16/30 |
 | Nov 26 | 2300 (paid 2700) | posted | 2900 | the statement's remainder is zero; 2300 + 2000 x 9/30 |
@@ -401,11 +397,10 @@ A payment made by hand after the close counts against the closed statement: on
 Nov 19 with 1000 paid, Nov 26 is the baseline (1700 left) and Dec 26 is
 3100 + 2000 x 16/30 = 4166.67.
 
-Reconciled on the settlement day: on Dec 5 the statement settling that day
-(4429.42) is reconciled and an 11423.76 charge is entered afterwards, dated
-Dec 5. The Dec 28 payment is 4429.42, the reconciled statement; the Jan 26
-payment is 11423.76 + 2000 x 31/31 = 13423.76. Without the reconciliation
-the Dec 28 payment is the whole 15853.18 and Jan 26 the baseline.
+On the settlement day: on Dec 5 the statement settling that day (4429.42) is
+closed, and an 11423.76 charge dated Dec 5 is on the next one. The Dec 28
+payment is 4429.42 and the Jan 26 payment 11423.76 + 2000 x 31/31 = 13423.76,
+reconciled or not.
 
 ### 10.4 Where it is read
 

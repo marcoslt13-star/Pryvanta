@@ -111,6 +111,10 @@ export function CreditCardDetailView({ account, onEditLimit }: CreditCardDetailV
             // been reconciled -- they usually cleared late but still count
             // toward this cycle's spending.
             includeUnreconciledBeforeStart: true,
+            // An installment is dated on its due date, after its statement
+            // closes; the cycle counts it by the statement it is on. The
+            // calendar-month fallback has no statement to count by.
+            ...(cycleData && { statementDates: true }),
           })
           .catch((error) => {
             logger.error('Failed to load spending breakdown:', error);

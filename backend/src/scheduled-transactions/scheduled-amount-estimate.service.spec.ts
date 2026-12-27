@@ -359,10 +359,13 @@ describe("ScheduledAmountEstimateService", () => {
         ["2026-11-05"],
         [false],
         "RECONCILED",
+        ["2026-12-05"],
       ]);
-      expect(balanceSql).toContain("GREATEST($3::date, d.settled_on)");
       expect(balanceSql).toContain(
-        "FILTER (WHERE t.transaction_date <= d.settled_on)",
+        "GREATEST($3::date, d.settled_on, d.open_settlement)",
+      );
+      expect(balanceSql).toContain(
+        "FILTER (WHERE COALESCE(t.statement_close_date, t.transaction_date) < d.settled_on)",
       );
       expect(balanceSql).toContain("'VOID'");
       const credits = manager.query.mock.calls.find(([sql]) =>
@@ -569,6 +572,7 @@ describe("ScheduledAmountEstimateService", () => {
         ["2026-11-05"],
         [true],
         "RECONCILED",
+        ["2026-12-05"],
       ]);
       const credits = manager.query.mock.calls.find(([sql]) =>
         String(sql).includes("AS credits_since"),
@@ -612,10 +616,10 @@ describe("ScheduledAmountEstimateService", () => {
       expect(balances[1][3]).toEqual(["2026-11-05"]);
     });
 
-    it("leaves the cycle settling today open while its statement is not reconciled", async () => {
+    it("reads the statement settling today as closed before it is reconciled", async () => {
+      // The 5000 charged today is on the next statement.
       ledger({
-        balances: { [NOV_19]: -7700, "2026-10-05": -1000 },
-        credits: 1000,
+        balances: { [NOV_19]: -7700, "2026-11-05": -2700 },
       });
 
       const estimate = await service.estimateFor(
@@ -624,8 +628,8 @@ describe("ScheduledAmountEstimateService", () => {
         "2026-11-05",
       );
 
-      expect(estimatedAmountFor(estimate, "2026-11-26")).toBe(-7700);
-      expect(estimatedAmountFor(estimate, "2026-12-26")).toBe(-2000);
+      expect(estimatedAmountFor(estimate, "2026-11-26")).toBe(-2700);
+      expect(estimatedAmountFor(estimate, "2026-12-26")).toBe(-7000);
     });
 
     it("builds a transfer's basis from the schedule, at where an override moved its next occurrence", () => {

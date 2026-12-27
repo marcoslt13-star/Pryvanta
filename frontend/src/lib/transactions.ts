@@ -394,6 +394,11 @@ export const transactionsApi = {
      * charges from the previous cycle still show as owed.
      */
     includeUnreconciledBeforeStart?: boolean;
+    /**
+     * Compare each row's statement date with the window, so an installment
+     * counts on the statement it is on. One credit card account only.
+     */
+    statementDates?: boolean;
   }): Promise<GroupedTotal[]> => {
     const apiParams = {
       ...buildFilterParams(params),
@@ -405,6 +410,7 @@ export const transactionsApi = {
       amountTo: params.amountTo,
       limit: params.limit,
       includeUnreconciledBeforeStart: params.includeUnreconciledBeforeStart,
+      statementDates: params.statementDates,
     };
 
     const response = await apiClient.get<GroupedTotal[]>('/transactions/grouped-totals', {
