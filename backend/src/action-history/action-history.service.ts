@@ -636,6 +636,8 @@ export interface RecordActionParams {
     | "delete"
     | "bulk_update"
     | "bulk_delete"
+    // A credit card purchase written as its installments (`undoBulkCreate`).
+    | "bulk_create"
     // A scheduled occurrence posted (scheduled-posting-undo.ts).
     | "post";
   beforeData?: Record<string, any> | null;
@@ -764,6 +766,7 @@ const ALLOWED_COLUMNS: Record<string, Set<string>> = {
     "interest_rate",
     "statement_due_day",
     "statement_settlement_day",
+    "installment_interval_days",
     "is_closed",
     "closed_date",
     "is_favourite",
@@ -986,6 +989,35 @@ function trackHistoryWrite<T>(work: Promise<T>): Promise<T> {
   // `finally` keeps the returned promise's own settlement untouched, so a
   // caller that does await this still sees the original result or rejection.
   return work.finally(() => pendingHistoryWrites.delete(work));
+}
+
+/**
+ * Puts a restored row back in its installment group, from the `installment` a
+ * snapshot of an installment carries (`snapshotTransaction`). One statement,
+ * so the row's CHECK holds.
+ */
+async function restoreInstallmentColumns(
+  manager: EntityManager,
+  userId: string,
+  snapshot: Record<string, any>,
+): Promise<void> {
+  const installment = snapshot.installment;
+  if (!installment || typeof installment !== "object") return;
+  await manager.query(
+    `UPDATE transactions
+        SET installment_group_id = $3, installment_number = $4,
+            installment_count = $5, purchase_date = $6, statement_close_date = $7
+      WHERE id = $1 AND user_id = $2`,
+    [
+      snapshot.id,
+      userId,
+      installment.groupId,
+      installment.number,
+      installment.count,
+      installment.purchaseDate,
+      installment.statementCloseDate,
+    ],
+  );
 }
 
 @Injectable()
@@ -1412,6 +1444,20 @@ export class ActionHistoryService {
     // before anything is written, as a structural rule run's redo is.
     if (action.entityType === "transaction" && action.action === "create") {
       assertTransactionCreateRedoable(action);
+    }
+    // An installment purchase's entry holds its row ids only: refused like a
+    // transfer create, before anything is written.
+    if (
+      action.entityType === "bulk_transaction" &&
+      action.action === "bulk_create"
+    ) {
+      throw new ConflictException({
+        message: tr(
+          "errors.actionHistory.redoInstallmentCreateNotSupported",
+          "This purchase was entered in installments, so it cannot be redone. Enter it again instead",
+        ),
+        errorCode: "REDO_INSTALLMENT_CREATE_NOT_SUPPORTED",
+      });
     }
     // A transfer create's snapshot holds leg ids only, so its redo would
     // re-create nothing yet report success: refused like a create with legs.
@@ -2050,6 +2096,7 @@ export class ActionHistoryService {
         before.amountIsProvisional ?? false,
       ],
     );
+    await restoreInstallmentColumns(manager, action.userId, before);
 
     // Re-insert splits
     if (Array.isArray(before.splits) && before.splits.length > 0) {
@@ -2874,6 +2921,8 @@ export class ActionHistoryService {
         return this.undoBulkDelete(action, manager);
       case "bulk_update":
         return this.undoBulkUpdate(action, manager);
+      case "bulk_create":
+        return this.undoBulkCreate(action, manager);
       default:
         throw new ConflictException(
           tr(
@@ -2883,6 +2932,37 @@ export class ActionHistoryService {
           ),
         );
     }
+  }
+
+  /**
+   * The undo of one create that wrote several rows (a credit card installment
+   * purchase, docs/specs/credit-card-installments.md section 8): each row is
+   * removed exactly as the undo of its own create removes it
+   * (`undoTransactionCreate`: its lock, the reconciled check, its balance through
+   * `deletionBalanceEffect`), in ascending id order. A reconciled row refuses
+   * the undo and, the whole undo being one transaction, nothing is removed. A
+   * row already gone is skipped.
+   */
+  private async undoBulkCreate(
+    action: ActionHistory,
+    manager: EntityManager,
+  ): Promise<MovedAccountId[]> {
+    const recorded: unknown[] = Array.isArray(action.afterData?.transactionIds)
+      ? action.afterData.transactionIds
+      : [];
+    const ids = recorded
+      .filter((id): id is string => typeof id === "string")
+      .sort();
+    const moved = new Set<MovedAccountId>();
+    for (const id of ids) {
+      for (const accountId of await this.undoTransactionCreate(
+        { ...action, entityId: id },
+        manager,
+      )) {
+        moved.add(accountId);
+      }
+    }
+    return [...moved];
   }
 
   private async undoBulkDelete(
@@ -2931,6 +3011,7 @@ export class ActionHistoryService {
           txData.amountIsProvisional ?? false,
         ],
       );
+      await restoreInstallmentColumns(manager, action.userId, txData);
       accountIds.add(txData.accountId);
     }
 

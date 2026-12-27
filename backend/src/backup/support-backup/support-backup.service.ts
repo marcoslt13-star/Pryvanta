@@ -10,7 +10,12 @@ import { BackupService } from "../backup.service";
 import { tr } from "../../i18n/translate";
 import { encryptBackup } from "../backup-crypto.util";
 import { applyJsonbHandler } from "./support-backup-jsonb";
-import { collectRowIdRemap, deepRemapIds } from "../backup-id-remap.util";
+import {
+  collectRemintedIdRemap,
+  collectRowIdRemap,
+  deepRemapIds,
+} from "../backup-id-remap.util";
+import { RESTORE_REMINTED_ID_COLUMNS } from "../restore-references";
 import {
   dedupeMaskedText,
   scrubDanglingRefs,
@@ -666,6 +671,12 @@ export class SupportBackupService {
     for (const rows of Object.values(tables)) {
       collectRowIdRemap(rows, remap, randomUUID);
     }
+    collectRemintedIdRemap(
+      tables,
+      RESTORE_REMINTED_ID_COLUMNS,
+      remap,
+      randomUUID,
+    );
     const result: TableMap = {};
     for (const [table, rows] of Object.entries(tables)) {
       result[table] = rows.map(

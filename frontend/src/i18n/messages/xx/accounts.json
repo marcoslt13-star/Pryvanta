@@ -217,7 +217,10 @@
     "statementSettlementDayPlaceholder": "[XX-e.g. 25-XX]",
     "fxFeeTitle": "[XX-Foreign Currency Conversion Fee (optional)-XX]",
     "jointSharedWith": "[XX-Joint account shared with {count, plural, one {# person} other {# people}}-XX]",
-    "jointManage": "[XX-Manage sharing-XX]"
+    "jointManage": "[XX-Manage sharing-XX]",
+    "installmentIntervalDays": "[XX-Installments charged every (days)-XX]",
+    "installmentIntervalDaysPlaceholder": "[XX-Monthly statement-XX]",
+    "installmentIntervalDaysHelp": "[XX-Leave empty for a card with a monthly statement. Fill in 30 for a card such as Klarna that charges every 30 days.-XX]"
   },
   "exportModal": {
     "title": "[XX-Export {name}-XX]",

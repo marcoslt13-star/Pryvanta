@@ -16,7 +16,10 @@ import {
   structuralTargetIds,
 } from "./rule-target-accounts";
 import { TransactionRule } from "./transaction-rule.entity";
-import { TransactionRulesApplierService } from "./transaction-rules-applier.service";
+import {
+  installmentContext,
+  TransactionRulesApplierService,
+} from "./transaction-rules-applier.service";
 
 jest.mock("../transactions/convert-to-transfer", () => ({
   convertRowToTransfer: jest.fn().mockResolvedValue({
@@ -89,6 +92,8 @@ function harness(
     accountType?: string;
     interestBookingMode?: string;
   }>,
+  /** The row `applyToNew` reads back; a plain card purchase by default. */
+  found: Transaction = row(),
 ) {
   const accountFind = jest.fn(
     async (opts: { where: { id: { value: string[] } } }) =>
@@ -106,23 +111,24 @@ function harness(
     // The shared category-owner lock `applyToNew` takes first.
     query: jest.fn().mockResolvedValue([]),
     find: jest.fn(async (entity: unknown) =>
-      entity === Transaction ? [row()] : entity === TransactionTag ? [] : [],
+      entity === Transaction ? [found] : entity === TransactionTag ? [] : [],
     ),
     findOne: jest.fn().mockResolvedValue(null),
     update: jest.fn().mockResolvedValue({ affected: 1 }),
     insert: jest.fn().mockResolvedValue({}),
   };
+  const enqueue = jest.fn().mockResolvedValue({ alreadyQueued: [] });
   const service = new TransactionRulesApplierService(
     {
       addTransactionTags: jest.fn(),
       removeTransactionTags: jest.fn(),
     } as unknown as TagsService,
-    { enqueue: jest.fn() } as unknown as AiReviewRequestsService,
+    { enqueue } as unknown as AiReviewRequestsService,
     { resolveByName: jest.fn() } as unknown as PayeesService,
     {} as never,
     {} as never,
   );
-  return { m: m as never, mock: m, accountFind, service };
+  return { m: m as never, mock: m, accountFind, service, enqueue };
 }
 
 const input = {
@@ -263,6 +269,62 @@ describe("the applier plans structural actions with the owner's accounts", () =>
     expect(convertRowToTransfer).not.toHaveBeenCalled();
   });
 
+  it("applyToNew on an installment skips the conversion with the installment's reason and writes no counterpart", async () => {
+    (convertRowToTransfer as jest.Mock).mockClear();
+    const h = harness([{ id: LOAN, currencyCode: "PLN" }]);
+    const [applied] = await h.service.applyToNew(h.m, USER, [TX], "create", {
+      rules: [rule([CONVERT])],
+      installmentNumberById: new Map([[TX, 1]]),
+    });
+    expect(applied.effects.changes.structure).toBeUndefined();
+    expect(applied.effects.trace[0].skipped).toEqual([
+      {
+        type: "convert_to_transfer",
+        reason: "structural_not_allowed_for_installment",
+      },
+    ]);
+    expect(applied.affectedAccountIds).toEqual([]);
+    expect(convertRowToTransfer).not.toHaveBeenCalled();
+  });
+
+  it("applyToNew on a stored installment row (an import over it) skips the conversion without being told its number", async () => {
+    (convertRowToTransfer as jest.Mock).mockClear();
+    const h = harness(
+      [{ id: LOAN, currencyCode: "PLN" }],
+      row({ installmentNumber: 2, installmentGroupId: uuid(31) }),
+    );
+    const [applied] = await h.service.applyToNew(h.m, USER, [TX], "import", {
+      rules: [rule([CONVERT])],
+    });
+    expect(applied.effects.trace[0].skipped).toEqual([
+      {
+        type: "convert_to_transfer",
+        reason: "structural_not_allowed_for_installment",
+      },
+    ]);
+    expect(convertRowToTransfer).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [1, 1],
+    [2, 0],
+  ])(
+    "applyToNew on installment %i queues %i AI review request(s)",
+    async (k, queued) => {
+      const h = harness([]);
+      const review = {
+        type: "request_ai_review",
+        instruction: "Check the merchant",
+      } as RuleAction;
+      const [applied] = await h.service.applyToNew(h.m, USER, [TX], "create", {
+        rules: [rule([review])],
+        installmentNumberById: new Map([[TX, k]]),
+      });
+      expect(h.enqueue).toHaveBeenCalledTimes(queued);
+      expect(applied.effects.aiReviewRequests).toHaveLength(queued);
+    },
+  );
+
   it("applyToNew refuses an account the owner does not have open", async () => {
     const h = harness([]);
     const [applied] = await h.service.applyToNew(h.m, USER, [TX], "create", {
@@ -355,5 +417,13 @@ describe("the applier plans structural actions with the owner's accounts", () =>
     const labels = await h.service.labelsFor(h.m, USER, effects, []);
     expect(labels.accounts).toEqual({ [LOAN]: "Loan account" });
     expect(labels.categories).toEqual({ [CAT]: "Interest" });
+  });
+});
+
+describe("installmentContext", () => {
+  it("names the number of an installment row and nothing for any other row", () => {
+    expect(installmentContext(3)).toEqual({ installmentNumber: 3 });
+    expect(installmentContext(null)).toEqual({});
+    expect(installmentContext(undefined)).toEqual({});
   });
 });

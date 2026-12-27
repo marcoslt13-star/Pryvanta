@@ -636,6 +636,28 @@
       "transferAccount": "Transferência : {account}",
       "more": "Mais",
       "moreTitle": "Abrir o formulário completo da transação para este registo"
+    },
+    "installments": {
+      "count": "Número de prestações",
+      "help": "Pode alterar cada data e valor abaixo. A última parcela fica com os cêntimos.",
+      "needsPurchase": "As prestações são para compras: escolha uma categoria de despesa ou introduza um valor negativo.",
+      "statementDaysMissing": "<link>Indique o dia de fecho e o dia de vencimento do cartão</link> para registar uma compra em prestações.",
+      "foreignUnsupported": "As prestações só estão disponíveis para valores na moeda do cartão, não em {currency}.",
+      "firstCharge": "Primeira cobrança",
+      "everyDays": "Este cartão cobra a cada {days} dias.",
+      "planLabel": "Prestações",
+      "loading": "A calcular as prestações...",
+      "previewFailed": "Não foi possível calcular as prestações.",
+      "retry": "Tentar novamente",
+      "summary": "{count} prestações de {amount}, a primeira em {firstDate}, total {total}",
+      "rowNumber": "{number} de {count}",
+      "rowDate": "Data da prestação {number}",
+      "rowAmount": "Valor da prestação {number}",
+      "sumIncomplete": "Preencha todos os valores.",
+      "sumMatches": "Soma das prestações: {sum}",
+      "sumDiffers": "Soma das prestações: {sum}, diferença de {difference} em relação ao total.",
+      "notReady": "As prestações ainda não estão prontas: confirme as datas e se a soma é igual ao total.",
+      "created": "Compra guardada em {count} prestações"
     }
   },
   "splitEditor": {

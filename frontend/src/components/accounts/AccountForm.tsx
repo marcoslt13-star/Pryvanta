@@ -173,6 +173,7 @@ const buildAccountSchema = (
   // Credit card statement fields
   statementDueDay: optionalNumberWithRange(1, 31),
   statementSettlementDay: optionalNumberWithRange(1, 31),
+  installmentIntervalDays: optionalNumberWithRange(7, 90),
   // Loan-specific fields
   paymentAmount: optionalNumber,
   paymentFrequency: optionalEnum(paymentFrequencies),
@@ -493,6 +494,7 @@ export function AccountForm({
           isTaxAdvantaged: account.isTaxAdvantaged === true,
           statementDueDay: account.statementDueDay || undefined,
           statementSettlementDay: account.statementSettlementDay || undefined,
+          installmentIntervalDays: account.installmentIntervalDays || undefined,
           paymentAmount: account.paymentAmount
             ? Math.round(Number(account.paymentAmount) * 100) / 100
             : undefined,
@@ -1441,6 +1443,26 @@ export function AccountForm({
               />
             </div>
           </div>
+          <Controller
+            name="installmentIntervalDays"
+            control={control}
+            render={({ field }) => (
+              <NumericInput
+                label={t('form.installmentIntervalDays')}
+                decimalPlaces={0}
+                min={7}
+                max={90}
+                placeholder={t('form.installmentIntervalDaysPlaceholder')}
+                error={errors.installmentIntervalDays?.message}
+                value={field.value}
+                onChange={field.onChange}
+                name={field.name}
+                onBlur={field.onBlur}
+                ref={field.ref}
+              />
+            )}
+          />
+          <p className="text-xs text-gray-500 dark:text-gray-400">{t('form.installmentIntervalDaysHelp')}</p>
         </div>
       )}
 

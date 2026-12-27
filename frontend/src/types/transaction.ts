@@ -176,6 +176,16 @@ export interface Transaction {
   tags?: Tag[];
   createdAt: string;
   updatedAt: string;
+  /**
+   * A credit card installment purchase (docs/specs/credit-card-installments.md):
+   * `transactionDate` is when the installment is paid. All null on an ordinary
+   * row; never sent on a create or update.
+   */
+  installmentGroupId?: string | null;
+  installmentNumber?: number | null;
+  installmentCount?: number | null;
+  purchaseDate?: string | null;
+  statementCloseDate?: string | null;
 }
 
 export interface CreateSplitData {

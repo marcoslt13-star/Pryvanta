@@ -92,6 +92,17 @@ export type RuleActionSkipReason =
    * (spec section 4, `structuralNotAllowed`).
    */
   | "structural_not_allowed_for_actor"
+  /**
+   * A structural action on an installment of a credit card purchase
+   * (docs/specs/credit-card-installments.md section 8, decision 5): a rule
+   * changes only descriptive data on an installment.
+   */
+  | "structural_not_allowed_for_installment"
+  /**
+   * `request_ai_review` on installment 2 to N of a purchase: one purchase asks
+   * for one review, on its first installment (decision 10).
+   */
+  | "ai_review_first_installment_only"
   /** A structural action the row cannot take (spec section 4). */
   | StructuralRefusal;
 
@@ -133,6 +144,14 @@ export interface RulePlanContext {
    * joint grant, never from a request field.
    */
   readonly structuralNotAllowed?: boolean;
+  /**
+   * The row is installment k of a credit card purchase, being created
+   * (docs/specs/credit-card-installments.md section 8). Structural actions are
+   * skipped (`structural_not_allowed_for_installment`), and `request_ai_review`
+   * runs on installment 1 only (`ai_review_first_installment_only`). Set by the
+   * installment create, never from a request field.
+   */
+  readonly installmentNumber?: number;
   /**
    * The category plus its ancestors for every category a rule may set, so a
    * later rule's `inSubtree` sees an earlier rule's category. The planner does
@@ -512,6 +531,9 @@ function structural(
   if (input.context.structuralNotAllowed === true) {
     return skip(state, action, "structural_not_allowed_for_actor");
   }
+  if (input.context.installmentNumber !== undefined) {
+    return skip(state, action, "structural_not_allowed_for_installment");
+  }
   if (action.type === "settle_loan_installment") {
     return settleLoan(state, action, input);
   }
@@ -889,6 +911,16 @@ export function planRuleEffects(
     const skipped: RuleSkippedAction[] = [];
     for (const action of rule.actions) {
       if (!isLedgerAction(action)) {
+        if (
+          context.installmentNumber !== undefined &&
+          context.installmentNumber > 1
+        ) {
+          skipped.push({
+            type: action.type,
+            reason: "ai_review_first_installment_only",
+          });
+          continue;
+        }
         aiReviewRequests.push({
           ruleId: rule.id,
           instruction: action.instruction,

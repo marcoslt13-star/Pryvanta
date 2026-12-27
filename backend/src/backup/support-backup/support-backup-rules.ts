@@ -218,6 +218,7 @@ export const RULES: Record<string, TableRules> = {
     fx_fee_percent: keep, // public foreign-transaction fee rate
     statement_due_day: keep,
     statement_settlement_day: keep,
+    installment_interval_days: keep,
     is_closed: keep,
     closed_date: keep,
     low_balance_threshold: scale, // a money figure, scaled like every amount
@@ -308,6 +309,11 @@ export const RULES: Record<string, TableRules> = {
   },
   transactions: {
     shared_expense_posting_id: drop,
+    installment_group_id: keep, // a group id, re-minted like a row id
+    installment_number: keep,
+    installment_count: keep,
+    purchase_date: keep, // a date, kept like transaction_date
+    statement_close_date: keep,
     id: keep,
     user_id: keep,
     account_id: keep,

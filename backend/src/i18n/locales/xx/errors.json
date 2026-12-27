@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "[XX-A posted scheduled transaction cannot be redone. Post it again from Bills & Deposits instead-XX]",
     "scheduledPostingUndoLaterOccurrence": "[XX-A later occurrence of this scheduled transaction has been posted since, so this posting cannot be undone. Undo or delete the later one first-XX]",
     "scheduledPostingUndoCursorMoved": "[XX-This scheduled transaction has moved on since this posting (an occurrence was skipped or its next date changed), so the posting cannot be undone. Delete the posted transaction instead-XX]",
-    "scheduledPostingUndoReferenceGone": "[XX-Something this scheduled transaction used (an account, a security or a currency) has been deleted since, so the posting cannot be undone. Delete the posted transaction instead-XX]"
+    "scheduledPostingUndoReferenceGone": "[XX-Something this scheduled transaction used (an account, a security or a currency) has been deleted since, so the posting cannot be undone. Delete the posted transaction instead-XX]",
+    "redoInstallmentCreateNotSupported": "[XX-This purchase was entered in installments, so it cannot be redone. Enter it again instead-XX]"
   },
   "admin": {
     "passwordOrInviteNotBoth": "[XX-Provide either a password or an email invite, not both.-XX]",
@@ -1400,5 +1401,15 @@
       "securities": "[XX-securities-XX]",
       "retirementPlanKinds": "[XX-retirement plan contribution kinds-XX]"
     }
+  },
+  "installments": {
+    "accountNotCard": "[XX-Only a credit card purchase can be paid in installments-XX]",
+    "statementDaysMissing": "[XX-Set the card's statement closing day and payment due day before entering a purchase in installments-XX]",
+    "notAPurchase": "[XX-Only a purchase (a negative amount) can be paid in installments-XX]",
+    "countInvalid": "[XX-A purchase is paid in 2 to 99 installments, listed in order, one per installment-XX]",
+    "sumMismatch": "[XX-The installments do not add up to the purchase's total-XX]",
+    "amountInvalid": "[XX-Each installment must be a negative amount with no more decimal places than the currency has-XX]",
+    "dateBeforeStatement": "[XX-An installment must be dated after the closing of the statement the purchase is on, and never before the purchase-XX]",
+    "structuralEdit": "[XX-An installment of a purchase cannot be moved to another account, turned into a transfer or split. Edit the purchase instead-XX]"
   }
 }

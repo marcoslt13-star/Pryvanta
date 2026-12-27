@@ -24,6 +24,15 @@ The three buttons at the top of the form choose what you are entering: a **Trans
 
 4. Click **Create Transaction**. The arrow beside it offers **Create Transaction & New**, which saves and starts another, keeping the account and date.
 
+### Paying a Card Purchase in Installments
+
+A new purchase on your own credit card has a **Number of installments** field below the amount. Leave it at 1 for a single payment. Enter 2 or more for a purchase in installments: Pryvanta lists each installment's date and amount, the last one taking the leftover cents, and you can change any of them as long as they add up to the total.
+
+- On a card with a monthly statement, the card needs its **Due Date** and **Settlement Date** ([Accounts](accounts.md#optional-fields)). Each installment is dated on a due date, and a purchase made on the closing day falls on the next statement.
+- On a card that charges every few days (such as Klarna, every 30), set **Installments charged every (days)** on the card and choose the **First charge** date.
+
+Each installment is its own transaction on its date, so it counts in that month's figures. The field is not offered for split transactions, transfers, joint cards or amounts in a currency other than the card's.
+
 ### Entering Transactions in the MS Money Style
 
 In the [MS Money UI style](settings-and-security.md#theme-and-colour-theme), on a computer, transactions are entered the way Microsoft Money entered them. The **Transaction Form** button beside **Top Line Only** and **All Details** chooses how, and your browser remembers the choice.

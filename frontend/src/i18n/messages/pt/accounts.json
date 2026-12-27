@@ -217,7 +217,10 @@
       "openingBalance": "Saldo inicial de numerário",
       "accountNumber": "Número da conta de numerário (opcional)",
       "descriptionField": "Descrição do numerário (opcional)"
-    }
+    },
+    "installmentIntervalDays": "Prestações cobradas a cada (dias)",
+    "installmentIntervalDaysPlaceholder": "Extrato mensal",
+    "installmentIntervalDaysHelp": "Deixe vazio para um cartão com extrato mensal. Preencha 30 para um cartão como o Klarna, que cobra a cada 30 dias."
   },
   "exportModal": {
     "title": "Exportar {name}",

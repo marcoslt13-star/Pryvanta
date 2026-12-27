@@ -636,6 +636,28 @@
       "transferAccount": "Transfer : {account}",
       "more": "More",
       "moreTitle": "Open the full transaction form for this entry"
+    },
+    "installments": {
+      "count": "Number of installments",
+      "help": "Each date and amount can be changed below. The last installment absorbs the cents.",
+      "needsPurchase": "Installments are for a purchase: pick an expense category or enter a negative amount.",
+      "statementDaysMissing": "<link>Set the card's closing day and due day</link> to enter a purchase in installments.",
+      "foreignUnsupported": "Installments are only available for amounts in the card's own currency, not {currency}.",
+      "firstCharge": "First charge",
+      "everyDays": "This card charges every {days} days.",
+      "planLabel": "Installments",
+      "loading": "Calculating installments...",
+      "previewFailed": "The installments could not be calculated.",
+      "retry": "Try again",
+      "summary": "{count} installments of {amount}, first on {firstDate}, total {total}",
+      "rowNumber": "{number} of {count}",
+      "rowDate": "Date of installment {number}",
+      "rowAmount": "Amount of installment {number}",
+      "sumIncomplete": "Fill in every amount.",
+      "sumMatches": "Sum of installments: {sum}",
+      "sumDiffers": "Sum of installments: {sum}, {difference} away from the total.",
+      "notReady": "The installments are not ready yet: check the dates and that they add up to the total.",
+      "created": "Purchase saved in {count} installments"
     }
   },
   "splitEditor": {

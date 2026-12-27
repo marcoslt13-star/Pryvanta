@@ -123,6 +123,7 @@ describe("NetWorthService", () => {
     isTaxAdvantaged: false,
     statementDueDay: null,
     statementSettlementDay: null,
+    installmentIntervalDays: null,
     paymentAmount: null,
     extraPaymentAmount: null,
     paymentFrequency: null,

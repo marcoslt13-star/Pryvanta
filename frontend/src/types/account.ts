@@ -168,6 +168,7 @@ export interface Account {
   // Credit card statement fields
   statementDueDay: number | null;
   statementSettlementDay: number | null;
+  installmentIntervalDays?: number | null;
   // Loan-specific fields. Mortgages persist their (possibly accelerated or
   // semi-monthly) cadence in this same column, so the stored value may be a
   // MortgagePaymentFrequency, not only a loan PaymentFrequency.
@@ -320,6 +321,7 @@ export interface CreateAccountData {
   // Credit card statement fields
   statementDueDay?: number | null;
   statementSettlementDay?: number | null;
+  installmentIntervalDays?: number | null;
   // Loan-specific fields
   paymentAmount?: number;
   paymentFrequency?: PaymentFrequency;

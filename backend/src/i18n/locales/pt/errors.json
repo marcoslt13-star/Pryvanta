@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Uma transação agendada lançada não pode ser refeita. Lance-a novamente em Faturas e depósitos",
     "scheduledPostingUndoLaterOccurrence": "Uma ocorrência posterior desta transação agendada foi lançada entretanto, pelo que este lançamento não pode ser anulado. Anule ou elimine primeiro a posterior",
     "scheduledPostingUndoCursorMoved": "Esta transação agendada avançou desde este lançamento (uma ocorrência foi ignorada ou a próxima data mudou), pelo que o lançamento não pode ser anulado. Elimine antes a transação lançada",
-    "scheduledPostingUndoReferenceGone": "Algo que esta transação agendada utilizava (uma conta, um título ou uma moeda) foi eliminado entretanto, pelo que o lançamento não pode ser anulado. Elimine antes a transação lançada"
+    "scheduledPostingUndoReferenceGone": "Algo que esta transação agendada utilizava (uma conta, um título ou uma moeda) foi eliminado entretanto, pelo que o lançamento não pode ser anulado. Elimine antes a transação lançada",
+    "redoInstallmentCreateNotSupported": "Esta compra foi registada em prestações e não pode ser refeita. Registe-a novamente"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Forneça uma palavra-passe ou um convite por e-mail, não ambos.",
@@ -1400,5 +1401,15 @@
       "securities": "títulos",
       "retirementPlanKinds": "tipos de contribuição de planos de reforma"
     }
+  },
+  "installments": {
+    "accountNotCard": "Só uma compra no cartão de crédito pode ser paga em prestações",
+    "statementDaysMissing": "Indique o dia de fecho e o dia de vencimento do cartão antes de registar uma compra em prestações",
+    "notAPurchase": "Só uma compra (valor negativo) pode ser paga em prestações",
+    "countInvalid": "Uma compra é paga em 2 a 99 prestações, por ordem, uma por cada prestação",
+    "sumMismatch": "A soma das prestações não é igual ao total da compra",
+    "amountInvalid": "Cada prestação tem de ser um valor negativo, sem mais casas decimais do que a moeda tem",
+    "dateBeforeStatement": "A data da prestação tem de ser posterior ao fecho do extrato da compra e nunca anterior à compra",
+    "structuralEdit": "Uma prestação não pode ser movida para outra conta, passar a transferência ou ser dividida. Edite a compra"
   }
 }

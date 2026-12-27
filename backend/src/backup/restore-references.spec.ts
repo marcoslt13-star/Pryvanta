@@ -12,6 +12,7 @@ import {
   CATALOG_ON_SEVERED,
   CATALOG_REFERENCE_COLUMNS,
   RESTORE_HISTORICAL_ID_COLUMNS,
+  RESTORE_REMINTED_ID_COLUMNS,
   NON_UUID_ID_TABLES,
   OWN_UNEXPORTED_REFERENCE_COLUMNS,
   remapRestoreRow,
@@ -19,6 +20,7 @@ import {
   RESTORE_REFERENCE_COLUMNS,
   SEVERED_WHEN_UNRESOLVED,
 } from "./restore-references";
+import { collectRemintedIdRemap } from "./backup-id-remap.util";
 import {
   parseForeignKeys,
   parseTableColumns,
@@ -330,6 +332,7 @@ describe("RESTORE_REFERENCE_COLUMNS against database/schema.sql", () => {
           CATALOG_REFERENCE_COLUMNS[table]?.[name] === undefined &&
           OWN_UNEXPORTED_REFERENCE_COLUMNS[table]?.[name] === undefined &&
           !RESTORE_HISTORICAL_ID_COLUMNS[table]?.includes(name) &&
+          !RESTORE_REMINTED_ID_COLUMNS[table]?.includes(name) &&
           RESTORE_PRINCIPAL_COLUMNS[table]?.[name] === undefined &&
           !RESTORE_CLEARED_COLUMNS[table]?.includes(name)
         ) {
@@ -746,5 +749,30 @@ describe("remapRestoreRow", () => {
     expect(remapped.id).toBe(SCHEDULE);
     // The input row is not modified.
     expect(row.splits[0]).toEqual({ transferAccountId: ACCOUNT.toUpperCase() });
+  });
+});
+
+describe("installment group ids", () => {
+  it("gives each group one fresh id shared by its rows", () => {
+    const group = randomUUID();
+    const other = randomUUID();
+    const data = {
+      transactions: [
+        { installment_group_id: group },
+        { installment_group_id: group },
+        { installment_group_id: other },
+        { installment_group_id: null },
+      ],
+    };
+    const remap = new Map<string, string>();
+    collectRemintedIdRemap(
+      data,
+      RESTORE_REMINTED_ID_COLUMNS,
+      remap,
+      randomUUID,
+    );
+    expect(remap.size).toBe(2);
+    expect(remap.get(group)).not.toBe(group);
+    expect(remap.get(group)).not.toBe(remap.get(other));
   });
 });

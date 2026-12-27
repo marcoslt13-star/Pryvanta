@@ -217,7 +217,10 @@
       "openingBalance": "Saldo inicial de caixa",
       "accountNumber": "Número da conta de caixa (opcional)",
       "descriptionField": "Descrição do caixa (opcional)"
-    }
+    },
+    "installmentIntervalDays": "Parcelas cobradas a cada (dias)",
+    "installmentIntervalDaysPlaceholder": "Fatura mensal",
+    "installmentIntervalDaysHelp": "Deixe vazio para um cartão com fatura mensal. Preencha 30 para um cartão como o Klarna, que cobra a cada 30 dias."
   },
   "exportModal": {
     "title": "Exportar {name}",

@@ -555,6 +555,7 @@ export class AccountsService {
     if (accountData.accountType !== AccountType.CREDIT_CARD) {
       delete accountData.statementDueDay;
       delete accountData.statementSettlementDay;
+      delete accountData.installmentIntervalDays;
     }
 
     // Only a mortgage takes a requested type; a request naming none is the
@@ -1595,10 +1596,14 @@ export class AccountsService {
           if (updateAccountDto.statementSettlementDay !== undefined)
             account.statementSettlementDay =
               updateAccountDto.statementSettlementDay;
+          if (updateAccountDto.installmentIntervalDays !== undefined)
+            account.installmentIntervalDays =
+              updateAccountDto.installmentIntervalDays;
         } else {
           // Clear statement fields if account type is changed away from credit card
           account.statementDueDay = null;
           account.statementSettlementDay = null;
+          account.installmentIntervalDays = null;
         }
         if (updateAccountDto.paymentAmount !== undefined)
           account.paymentAmount = updateAccountDto.paymentAmount;

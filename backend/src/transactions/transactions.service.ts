@@ -255,6 +255,10 @@ import {
   roundFxRate,
 } from "../common/fx-entry.util";
 import { registerRangeReadsLines } from "./register-range.util";
+import {
+  assertNoInstallmentStructuralEdit,
+  checkInstallmentEdit,
+} from "./installments/installment-edit.util";
 
 export interface CreateTransactionOptions {
   createPayeeIfMissing?: boolean;
@@ -298,6 +302,23 @@ export interface CreateTransactionOptions {
     securityIds: Set<string>;
     settledScheduleIds: Set<string>;
   };
+  /**
+   * Set by the installment create only (`InstallmentsService`), never read
+   * from a request: the row is one installment of a credit card purchase
+   * (docs/specs/credit-card-installments.md section 5). The rules run on it
+   * with descriptive actions only (section 8).
+   */
+  installment?: InstallmentRowFacts;
+}
+
+/** The installment columns of one row of a credit card purchase. */
+export interface InstallmentRowFacts {
+  readonly groupId: string;
+  readonly number: number;
+  readonly count: number;
+  readonly purchaseDate: string;
+  /** Null on a card that charges every N days. */
+  readonly statementCloseDate: string | null;
 }
 
 /**
@@ -982,6 +1003,15 @@ export class TransactionsService {
             : transactionData.exchangeRate || 1,
           originalAmount: fx.originalAmount,
           originalCurrencyCode: fx.originalCurrencyCode,
+          ...(options?.installment
+            ? {
+                installmentGroupId: options.installment.groupId,
+                installmentNumber: options.installment.number,
+                installmentCount: options.installment.count,
+                purchaseDate: options.installment.purchaseDate,
+                statementCloseDate: options.installment.statementCloseDate,
+              }
+            : {}),
         });
 
         const savedTransaction = await m.save(transaction);
@@ -1033,6 +1063,13 @@ export class TransactionsService {
             payeeTextById: new Map([[savedTransaction.id, payeeText]]),
             structuralNotAllowed: options?.actorIsNotOwner === true,
             fromScheduledPosting: options?.fromScheduledPosting === true,
+            ...(options?.installment
+              ? {
+                  installmentNumberById: new Map([
+                    [savedTransaction.id, options.installment.number],
+                  ]),
+                }
+              : {}),
           },
         );
         // A structural action (convert to transfer, split) credits another
@@ -1531,6 +1568,26 @@ export class TransactionsService {
       }
     };
     await assertCashLegEdit(input.amount);
+    // The card refuses what update() will refuse for an installment, through
+    // the same judgement (checkInstallmentEdit).
+    await withScopedDb(this.dataSource, (m) =>
+      checkInstallmentEdit(
+        m,
+        userId,
+        {
+          id: transactionId,
+          accountId: existing.accountId,
+          transactionDate: String(existing.transactionDate).slice(0, 10),
+        },
+        {
+          transactionDate: input.transactionDate,
+          addsSplits:
+            input.splitLines !== undefined
+              ? input.splitLines.length > 0
+              : input.splitsAccompany === true,
+        },
+      ),
+    );
 
     if (existing.isSplit && !input.splitsAccompany) {
       if (input.categoryId !== undefined) {
@@ -4350,6 +4407,16 @@ export class TransactionsService {
       // Strict reconciled lock, against the LOCKED row and before any write:
       // an edit refused here must not already have happened.
       await assertReconciledRowsMutable(m, userId, [locked]);
+      // An installment keeps its account, takes no split, and a new date is
+      // placed on its statement or refused, before any write.
+      const installmentEdit = await checkInstallmentEdit(m, userId, locked, {
+        accountId: updateData.accountId,
+        transactionDate:
+          updateData.transactionDate === undefined
+            ? undefined
+            : String(updateData.transactionDate),
+        addsSplits: Array.isArray(splits) && splits.length > 0,
+      });
       // The category is the person's and fits this row, read under the lock:
       // a Transfer category goes only on a transfer (INV-CATEGORY-001).
       if (writesCategory && updateData.categoryId) {
@@ -4722,6 +4789,13 @@ export class TransactionsService {
       if (splits && splits.length > 0) {
         transactionUpdateData.categoryId = null;
         transactionUpdateData.isSplit = true;
+      }
+
+      // Written with the date, in one statement: the row's CHECK holds its
+      // statement before its date.
+      if (installmentEdit.statementCloseDate !== undefined) {
+        transactionUpdateData.statementCloseDate =
+          installmentEdit.statementCloseDate;
       }
 
       if (Object.keys(transactionUpdateData).length > 0) {
@@ -5713,6 +5787,7 @@ export class TransactionsService {
     splits: CreateTransactionSplitDto[],
   ) {
     const transaction = await this.findOne(userId, transactionId);
+    if (splits.length > 0) assertNoInstallmentStructuralEdit(transaction);
     return this.splitService.updateSplits(transaction, splits, userId);
   }
 
@@ -5722,6 +5797,7 @@ export class TransactionsService {
     splitDto: CreateTransactionSplitDto,
   ) {
     const transaction = await this.findOne(userId, transactionId);
+    assertNoInstallmentStructuralEdit(transaction);
     return this.splitService.addSplit(transaction, splitDto, userId);
   }
 
@@ -6364,6 +6440,18 @@ export class TransactionsService {
           : {}),
       })),
       tagIds: tx.tags?.map((t) => t.id),
+      // An installment: an undo of its delete puts it back in its group.
+      ...(tx.installmentGroupId
+        ? {
+            installment: {
+              groupId: tx.installmentGroupId,
+              number: tx.installmentNumber,
+              count: tx.installmentCount,
+              purchaseDate: tx.purchaseDate,
+              statementCloseDate: tx.statementCloseDate,
+            },
+          }
+        : {}),
     };
   }
 

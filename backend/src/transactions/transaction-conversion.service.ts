@@ -44,6 +44,7 @@ import {
   investmentCashLegLockedError,
   isInvestmentCashLeg,
 } from "./void-status-transition.util";
+import { assertNoInstallmentStructuralEdit } from "./installments/installment-edit.util";
 
 /**
  * Converts an existing row between a transaction (plain or split) and one leg
@@ -93,6 +94,9 @@ export class TransactionConversionService {
     if (transaction.isTransfer || transaction.linkedTransactionId) {
       throw alreadyATransfer();
     }
+    // An installment of a purchase stays a card purchase
+    // (docs/specs/credit-card-installments.md section 8).
+    assertNoInstallmentStructuralEdit(transaction);
     const side: "from" | "to" =
       dto.toAccountId === transaction.accountId ? "to" : "from";
 

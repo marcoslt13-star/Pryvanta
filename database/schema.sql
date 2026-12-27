@@ -192,6 +192,7 @@ CREATE TABLE accounts (
     -- so fresh installs and upgraded installs produce the same constraint set)
     statement_due_day INTEGER, -- day of month payment is due (credit cards only)
     statement_settlement_day INTEGER, -- last day of billing cycle (credit cards only)
+    installment_interval_days SMALLINT, -- card that charges a purchase every N days, without a monthly statement
     is_closed BOOLEAN DEFAULT false,
     closed_date DATE,
     -- Balance-threshold alerts (migration 187; docs/specs/balance-threshold-notifications.md).
@@ -250,6 +251,9 @@ CREATE TABLE accounts (
       CHECK (statement_due_day IS NULL OR (statement_due_day >= 1 AND statement_due_day <= 31)),
     CONSTRAINT chk_statement_settlement_day
       CHECK (statement_settlement_day IS NULL OR (statement_settlement_day >= 1 AND statement_settlement_day <= 31)),
+    CONSTRAINT chk_accounts_installment_interval_days
+      CHECK (installment_interval_days IS NULL
+        OR (account_type = 'CREDIT_CARD' AND installment_interval_days BETWEEN 7 AND 90)),
     CONSTRAINT chk_statement_due_day_cc_only
       CHECK (account_type = 'CREDIT_CARD' OR statement_due_day IS NULL),
     CONSTRAINT chk_statement_settlement_day_cc_only
@@ -649,11 +653,49 @@ CREATE TABLE transactions (
     external_id VARCHAR(255), -- caller-supplied idempotency key for an API create; unique per account (below)
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    amount_is_provisional BOOLEAN NOT NULL DEFAULT false -- the importer's estimate for a cross-currency transfer leg, until the other account's file confirms it
+    amount_is_provisional BOOLEAN NOT NULL DEFAULT false, -- the importer's estimate for a cross-currency transfer leg, until the other account's file confirms it
+    -- Credit card installment purchase (docs/specs/credit-card-installments.md):
+    -- the group, this row's number k, the count N, the date of the purchase and,
+    -- on a card with a monthly statement, the last day of its statement's cycle.
+    installment_group_id UUID,
+    installment_number SMALLINT,
+    installment_count SMALLINT,
+    purchase_date DATE,
+    statement_close_date DATE,
+    CONSTRAINT chk_transactions_installment CHECK (
+      (installment_group_id IS NULL AND installment_number IS NULL
+        AND installment_count IS NULL AND purchase_date IS NULL
+        AND statement_close_date IS NULL)
+      OR (installment_group_id IS NOT NULL AND installment_number IS NOT NULL
+        AND installment_count IS NOT NULL AND purchase_date IS NOT NULL
+        AND installment_count BETWEEN 2 AND 99
+        AND installment_number BETWEEN 1 AND installment_count
+        AND purchase_date <= transaction_date
+        AND (statement_close_date IS NULL
+          OR (purchase_date <= statement_close_date
+            AND statement_close_date < transaction_date)))
+    )
 );
 
 COMMENT ON COLUMN transactions.amount_is_provisional IS
   'The amount is the importer''s estimate for the other account''s leg of a cross-currency transfer, not yet confirmed by that account''s own file or by the reader. The only source of truth for the state (docs/future-plans/provisional-amounts.md).';
+
+COMMENT ON COLUMN accounts.installment_interval_days IS
+  'Set on a credit card that charges a purchase every N days instead of on a monthly statement.';
+COMMENT ON COLUMN transactions.installment_group_id IS
+  'The installment purchase this row is one installment of; shared by its rows (docs/specs/credit-card-installments.md).';
+COMMENT ON COLUMN transactions.purchase_date IS
+  'The date the installment purchase was made; transaction_date is the date the installment is paid.';
+COMMENT ON COLUMN transactions.statement_close_date IS
+  'The last day of the cycle of the card statement this installment is on; statement surfaces read COALESCE(statement_close_date, transaction_date).';
+
+-- One row per (group, number): a retried installment create meets the index.
+CREATE UNIQUE INDEX idx_transactions_installment_group_number
+  ON transactions(installment_group_id, installment_number)
+  WHERE installment_group_id IS NOT NULL;
+CREATE INDEX idx_transactions_installment_pending
+  ON transactions(account_id, transaction_date)
+  WHERE installment_group_id IS NOT NULL;
 
 CREATE INDEX idx_transactions_user ON transactions(user_id);
 CREATE INDEX idx_transactions_account ON transactions(account_id);

@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Uma transação agendada lançada não pode ser refeita. Lance-a novamente em Faturas e depósitos",
     "scheduledPostingUndoLaterOccurrence": "Uma ocorrência posterior desta transação agendada foi lançada desde então, por isso este lançamento não pode ser desfeito. Desfaça ou exclua a posterior primeiro",
     "scheduledPostingUndoCursorMoved": "Esta transação agendada avançou desde este lançamento (uma ocorrência foi pulada ou a próxima data mudou), por isso o lançamento não pode ser desfeito. Exclua a transação lançada em vez disso",
-    "scheduledPostingUndoReferenceGone": "Algo que esta transação agendada usava (uma conta, um título ou uma moeda) foi excluído desde então, por isso o lançamento não pode ser desfeito. Exclua a transação lançada em vez disso"
+    "scheduledPostingUndoReferenceGone": "Algo que esta transação agendada usava (uma conta, um título ou uma moeda) foi excluído desde então, por isso o lançamento não pode ser desfeito. Exclua a transação lançada em vez disso",
+    "redoInstallmentCreateNotSupported": "Esta compra foi lançada em parcelas e não pode ser refeita. Lance-a novamente"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Forneça uma senha ou um convite por e-mail, não ambos.",
@@ -1400,5 +1401,15 @@
       "securities": "valores mobiliários",
       "retirementPlanKinds": "tipos de contribuição de planos de aposentadoria"
     }
+  },
+  "installments": {
+    "accountNotCard": "Só uma compra no cartão de crédito pode ser parcelada",
+    "statementDaysMissing": "Informe o dia de fechamento e o de vencimento do cartão antes de lançar uma compra parcelada",
+    "notAPurchase": "Só uma compra (valor negativo) pode ser parcelada",
+    "countInvalid": "Uma compra é paga em 2 a 99 parcelas, listadas em ordem, uma por parcela",
+    "sumMismatch": "A soma das parcelas não é igual ao total da compra",
+    "amountInvalid": "Cada parcela deve ser um valor negativo, sem mais casas decimais do que a moeda tem",
+    "dateBeforeStatement": "A data da parcela deve ser posterior ao fechamento da fatura da compra e nunca anterior à compra",
+    "structuralEdit": "Uma parcela não pode ser movida para outra conta, virar transferência ou ser dividida. Edite a compra"
   }
 }

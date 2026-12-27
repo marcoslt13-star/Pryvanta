@@ -33,6 +33,7 @@ import {
 } from "../common/db/locks";
 import { markSuperseded } from "../common/db/delete-audit";
 import { assertNothingLeftBehind, movedRowCreateDto } from "./joint-move.util";
+import { assertNoInstallmentStructuralEdit } from "./installments/installment-edit.util";
 
 /** An open account shared with the caller as joint, found by its name. */
 export interface JointAccountMatch {
@@ -263,6 +264,9 @@ export class JointRegisterService {
       transactionId,
     );
     this.assertPlainRow(own, transactionId);
+    // A move is a change of account (docs/specs/credit-card-installments.md
+    // section 8): an installment keeps its card.
+    assertNoInstallmentStructuralEdit(own);
     const access = await this.jointAccounts.jointAccessFor(
       realUserId,
       targetAccountId,

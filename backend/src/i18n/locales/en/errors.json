@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "A posted scheduled transaction cannot be redone. Post it again from Bills & Deposits instead",
     "scheduledPostingUndoLaterOccurrence": "A later occurrence of this scheduled transaction has been posted since, so this posting cannot be undone. Undo or delete the later one first",
     "scheduledPostingUndoCursorMoved": "This scheduled transaction has moved on since this posting (an occurrence was skipped or its next date changed), so the posting cannot be undone. Delete the posted transaction instead",
-    "scheduledPostingUndoReferenceGone": "Something this scheduled transaction used (an account, a security or a currency) has been deleted since, so the posting cannot be undone. Delete the posted transaction instead"
+    "scheduledPostingUndoReferenceGone": "Something this scheduled transaction used (an account, a security or a currency) has been deleted since, so the posting cannot be undone. Delete the posted transaction instead",
+    "redoInstallmentCreateNotSupported": "This purchase was entered in installments, so it cannot be redone. Enter it again instead"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Provide either a password or an email invite, not both.",
@@ -1400,5 +1401,15 @@
       "securities": "securities",
       "retirementPlanKinds": "retirement plan contribution kinds"
     }
+  },
+  "installments": {
+    "accountNotCard": "Only a credit card purchase can be paid in installments",
+    "statementDaysMissing": "Set the card's statement closing day and payment due day before entering a purchase in installments",
+    "notAPurchase": "Only a purchase (a negative amount) can be paid in installments",
+    "countInvalid": "A purchase is paid in 2 to 99 installments, listed in order, one per installment",
+    "sumMismatch": "The installments do not add up to the purchase's total",
+    "amountInvalid": "Each installment must be a negative amount with no more decimal places than the currency has",
+    "dateBeforeStatement": "An installment must be dated after the closing of the statement the purchase is on, and never before the purchase",
+    "structuralEdit": "An installment of a purchase cannot be moved to another account, turned into a transfer or split. Edit the purchase instead"
   }
 }

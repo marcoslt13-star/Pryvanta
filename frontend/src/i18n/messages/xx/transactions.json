@@ -636,6 +636,28 @@
       "transferAccount": "[XX-Transfer : {account}-XX]",
       "more": "[XX-More-XX]",
       "moreTitle": "[XX-Open the full transaction form for this entry-XX]"
+    },
+    "installments": {
+      "count": "[XX-Number of installments-XX]",
+      "help": "[XX-Each date and amount can be changed below. The last installment absorbs the cents.-XX]",
+      "needsPurchase": "[XX-Installments are for a purchase: pick an expense category or enter a negative amount.-XX]",
+      "statementDaysMissing": "[XX-<link>Set the card's closing day and due day</link> to enter a purchase in installments.-XX]",
+      "foreignUnsupported": "[XX-Installments are only available for amounts in the card's own currency, not {currency}.-XX]",
+      "firstCharge": "[XX-First charge-XX]",
+      "everyDays": "[XX-This card charges every {days} days.-XX]",
+      "planLabel": "[XX-Installments-XX]",
+      "loading": "[XX-Calculating installments...-XX]",
+      "previewFailed": "[XX-The installments could not be calculated.-XX]",
+      "retry": "[XX-Try again-XX]",
+      "summary": "[XX-{count} installments of {amount}, first on {firstDate}, total {total}-XX]",
+      "rowNumber": "[XX-{number} of {count}-XX]",
+      "rowDate": "[XX-Date of installment {number}-XX]",
+      "rowAmount": "[XX-Amount of installment {number}-XX]",
+      "sumIncomplete": "[XX-Fill in every amount.-XX]",
+      "sumMatches": "[XX-Sum of installments: {sum}-XX]",
+      "sumDiffers": "[XX-Sum of installments: {sum}, {difference} away from the total.-XX]",
+      "notReady": "[XX-The installments are not ready yet: check the dates and that they add up to the total.-XX]",
+      "created": "[XX-Purchase saved in {count} installments-XX]"
     }
   },
   "splitEditor": {

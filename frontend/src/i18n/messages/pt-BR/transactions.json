@@ -636,6 +636,28 @@
       "transferAccount": "Transferência : {account}",
       "more": "Mais",
       "moreTitle": "Abrir o formulário completo da transação para este lançamento"
+    },
+    "installments": {
+      "count": "Número de parcelas",
+      "help": "Você pode mudar cada data e valor abaixo. A última parcela fica com os centavos.",
+      "needsPurchase": "O parcelamento é para compras: escolha uma categoria de despesa ou digite um valor negativo.",
+      "statementDaysMissing": "<link>Informe o dia de fechamento e o de vencimento do cartão</link> para lançar uma compra parcelada.",
+      "foreignUnsupported": "O parcelamento só está disponível para valores na moeda do cartão, não em {currency}.",
+      "firstCharge": "Primeira cobrança",
+      "everyDays": "Este cartão cobra a cada {days} dias.",
+      "planLabel": "Parcelas",
+      "loading": "Calculando as parcelas...",
+      "previewFailed": "Não foi possível calcular as parcelas.",
+      "retry": "Tentar novamente",
+      "summary": "{count} parcelas de {amount}, a primeira em {firstDate}, total {total}",
+      "rowNumber": "{number} de {count}",
+      "rowDate": "Data da parcela {number}",
+      "rowAmount": "Valor da parcela {number}",
+      "sumIncomplete": "Preencha todos os valores.",
+      "sumMatches": "Soma das parcelas: {sum}",
+      "sumDiffers": "Soma das parcelas: {sum}, diferença de {difference} em relação ao total.",
+      "notReady": "As parcelas ainda não estão prontas: confira as datas e se a soma é igual ao total.",
+      "created": "Compra salva em {count} parcelas"
     }
   },
   "splitEditor": {
