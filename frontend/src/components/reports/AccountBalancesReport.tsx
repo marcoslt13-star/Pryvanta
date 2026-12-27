@@ -44,7 +44,7 @@ import {
 import { EmptyState } from '@/components/ui/EmptyState';
 import { CHART_TOOLTIP_CLASS } from '@/lib/chart-style';
 import { CARD_CLASS } from '@/components/ui/Card';
-import { getDecimalPlacesForCurrency, roundMoney } from '@/lib/format';
+import { getDecimalPlacesForCurrency, moneyDecimalsForCurrency, roundMoney, sumMoney } from '@/lib/format';
 
 const ACCOUNT_TYPE_KEYS = [
   'CHEQUING',
@@ -432,19 +432,39 @@ export function AccountBalancesReport() {
     return clauses.join(' ');
   }, [approximation, t]);
 
+  /** Installments still to come on the measured date, per account (signed). */
+  const pendingByAccount = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const row of response?.balances.accounts ?? []) {
+      if (row.pendingInstallments) map.set(row.accountId, row.pendingInstallments);
+    }
+    return map;
+  }, [response]);
+
   // Assets and liabilities are decided per account, not per group -- grouping by
   // institution puts both in the same box, and the summary cards must still
   // separate them.
   const totals = useMemo(() => {
+    // Net worth's value of an account: its balance plus what is still to come
+    // on an installment purchase already made (INV-INSTALLMENT-005).
+    const netWorthValue = (entry: (typeof visibleAccounts)[number]) => {
+      const pending = pendingByAccount.get(entry.primary.id);
+      return entry.combinedValue === null || !pending
+        ? entry.combinedValue
+        : sumMoney(
+            [entry.combinedValue, pending],
+            moneyDecimalsForCurrency(entry.primary.currencyCode),
+          );
+    };
     const split = (liabilities: boolean) =>
       sumConverted(
         visibleAccounts.filter(
           (entry) =>
-            isOwedBalance(entry.primary.accountType, entry.combinedValue) === liabilities,
+            isOwedBalance(entry.primary.accountType, netWorthValue(entry)) === liabilities,
         ),
         // An unknown value has no currency to blame, so it is excluded by count
         // -- `sumConverted` treats a non-finite component exactly that way.
-        (entry) => entry.combinedValue ?? Number.NaN,
+        (entry) => netWorthValue(entry) ?? Number.NaN,
         (entry) => entry.primary.currencyCode,
         convertToDisplay,
         displayPlaces,
@@ -467,7 +487,7 @@ export function AccountBalancesReport() {
       displayPlaces,
     );
     return { assets, liabilities, netWorth, all };
-  }, [visibleAccounts, convertToDisplay, displayPlaces]);
+  }, [visibleAccounts, pendingByAccount, convertToDisplay, displayPlaces]);
 
   const groupTotal = useCallback(
     (entries: LogicalAccount[]) =>

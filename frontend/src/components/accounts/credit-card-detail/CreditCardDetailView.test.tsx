@@ -54,6 +54,8 @@ function makeAccount(overrides: Partial<Account> = {}): Account {
     currencyCode: 'CAD',
     currentBalance: -1200,
     creditLimit: 5000,
+    availableCredit: 3800,
+    pendingInstallmentsTotal: 0,
     interestRate: 19.99,
     ...overrides,
   } as Account;

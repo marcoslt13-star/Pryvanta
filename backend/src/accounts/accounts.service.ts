@@ -78,6 +78,11 @@ import {
   stripPairSuffix,
 } from "./account-name.util";
 import { todayInTimezone, todayYMD } from "../common/date-utils";
+import {
+  CreditFigures,
+  creditFiguresOf,
+  loadPendingInstallmentSums,
+} from "./available-credit.util";
 import { addMonthsClamped, ensureYMD } from "../common/recurrence";
 import { getUsersByEffectiveTimezone } from "../common/users-by-timezone.util";
 import { stripAccountIdsFromWidgetConfig } from "../users/widget-config-merge";
@@ -200,6 +205,17 @@ export interface LlmAccountRow {
   valuationComplete: boolean;
   currentBalance: number;
   creditLimit: number | null;
+  /**
+   * The credit card installments still to come, signed, in the account's
+   * currency; 0 when none (docs/specs/credit-card-installments.md, section 6).
+   */
+  pendingInstallmentsTotal: number;
+  /**
+   * `creditLimit + currentBalance + pendingInstallmentsTotal`, signed: negative
+   * when the card is over its recorded limit or that limit is out of date.
+   * Null when the account has no limit, which is unknown, not zero.
+   */
+  availableCredit: number | null;
   interestRate: number | null;
   currency: string;
   /**
@@ -746,7 +762,7 @@ export class AccountsService {
       lastReconciledDate?: string | null;
       unreconciledCount?: number;
       provisionalCount?: number;
-    })[]
+    } & CreditFigures)[]
   > {
     return withScopedDb(this.dataSource, async (m) => {
       const queryBuilder = m
@@ -865,6 +881,13 @@ export class AccountsService {
       // so dated on or before today. A future-dated leg is in
       // `futureTransactionsSum`, not in the balance this counts for.
       const provisional = await loadProvisionalCounts(m, accountIds, [today]);
+      // The installments still to come, against the same `today` as the
+      // live balance above (available credit, spec section 6).
+      const pendingSums = await loadPendingInstallmentSums(
+        m,
+        accountIds,
+        today,
+      );
 
       // Each account's sums are in its own currency, rounded at its precision.
       const places = await loadCurrencyPlacesForRead(
@@ -905,19 +928,27 @@ export class AccountsService {
           roundMoney(Number(row.currentBalance), decimalsOf.get(row.accountId)),
         );
 
-      return accounts.map((account) => ({
-        ...account,
-        currentBalance:
-          currentBalanceMap.get(account.id) ?? account.currentBalance,
-        canDelete:
-          !(txCountMap.get(account.id) || 0) &&
-          !(invTxCountMap.get(account.id) || 0) &&
-          !(scheduleCountMap.get(account.id) || 0),
-        futureTransactionsSum: futureSumMap.get(account.id) ?? 0,
-        lastReconciledDate: lastReconciledMap.get(account.id) ?? null,
-        unreconciledCount: unreconciledCountMap.get(account.id) ?? 0,
-        provisionalCount: provisional.of(account.id, today),
-      }));
+      return accounts.map((account) => {
+        const currentBalance =
+          currentBalanceMap.get(account.id) ?? account.currentBalance;
+        return {
+          ...account,
+          currentBalance,
+          ...creditFiguresOf(
+            { creditLimit: account.creditLimit, currentBalance },
+            pendingSums.get(account.id),
+            decimalsOf.get(account.id),
+          ),
+          canDelete:
+            !(txCountMap.get(account.id) || 0) &&
+            !(invTxCountMap.get(account.id) || 0) &&
+            !(scheduleCountMap.get(account.id) || 0),
+          futureTransactionsSum: futureSumMap.get(account.id) ?? 0,
+          lastReconciledDate: lastReconciledMap.get(account.id) ?? null,
+          unreconciledCount: unreconciledCountMap.get(account.id) ?? 0,
+          provisionalCount: provisional.of(account.id, today),
+        };
+      });
     });
   }
 
@@ -1220,6 +1251,29 @@ export class AccountsService {
     }
 
     return account;
+  }
+
+  /**
+   * The account as `GET /accounts/:id` shows it: the row `findAll` lists, so
+   * the detail and the list agree on the live balance and on the credit
+   * figures (available credit, spec section 6). `findOne` stays the plain
+   * entity the service's own writes load.
+   */
+  async findOneForRead(
+    userId: string,
+    id: string,
+  ): Promise<Awaited<ReturnType<AccountsService["findAll"]>>[number]> {
+    const row = (await this.findAll(userId, true)).find((a) => a.id === id);
+    if (!row) {
+      throw new NotFoundException(
+        tr(
+          "errors.accounts.accountWithIdNotFound",
+          `Account with ID ${id} not found`,
+          { id },
+        ),
+      );
+    }
+    return row;
   }
 
   /**
@@ -2824,6 +2878,8 @@ export class AccountsService {
           : (marketValueOf(a)?.valuationComplete ?? true),
         currentBalance,
         creditLimit: a.creditLimit ?? null,
+        pendingInstallmentsTotal: a.pendingInstallmentsTotal,
+        availableCredit: a.availableCredit,
         interestRate: a.interestRate ?? null,
         currency: a.currencyCode,
         // An unknown balance has no converted figure either, and names no

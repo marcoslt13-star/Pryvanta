@@ -225,6 +225,37 @@ describe("JointAccountsService", () => {
       expect(row.excludeFromNetWorth).toBe(false);
     });
 
+    it("reads a joint card's installments still to come and returns available credit (spec section 6)", async () => {
+      grantsRepo.find.mockResolvedValue([grant()]);
+      accountsRepo.find.mockResolvedValue([
+        { ...chequing, accountType: "CREDIT_CARD", creditLimit: 5000 } as never,
+      ]);
+      manager.query.mockImplementation((sql: string) => {
+        if (sql.includes('as "pending"')) {
+          return Promise.resolve([{ accountId: ACCOUNT_ID, pending: "-800" }]);
+        }
+        if (sql.includes("futureSum")) {
+          return Promise.resolve([
+            { accountId: ACCOUNT_ID, futureSum: "-800" },
+          ]);
+        }
+        return Promise.resolve([
+          { accountId: ACCOUNT_ID, currentBalance: "-1400" },
+        ]);
+      });
+
+      const [row] = await service.jointAccountsFor(GRANTEE);
+
+      expect(row.pendingInstallmentsTotal).toBe(-800);
+      expect(row.availableCredit).toBe(2800);
+      const [sql, params] = (manager.query.mock.calls as unknown[][]).find(
+        ([q]) => String(q).includes('as "pending"'),
+      )!;
+      expect(sql).toContain("installment_group_id IS NOT NULL");
+      expect(sql).toContain("t.transaction_date > $2");
+      expect(params).toEqual([[ACCOUNT_ID], todayYMD()]);
+    });
+
     it("counts the provisional legs inside a joint row's current balance, as on an owned row", async () => {
       grantsRepo.find.mockResolvedValue([grant()]);
       accountsRepo.find.mockResolvedValue([chequing]);

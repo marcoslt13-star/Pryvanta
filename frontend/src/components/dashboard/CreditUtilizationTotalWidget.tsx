@@ -115,9 +115,15 @@ export function CreditUtilizationTotalWidget({
         // generic "no cards" empty state as if there were nothing to warn about.
         <WidgetMessage>
           {tCommon('partialTotal.explanation', {
-            count: totals.excludedCount,
+            count: totals.excludedCount - totals.unknownAccounts.length,
             displayCurrency,
             currencies: totals.missingCurrencies.join(', '),
+          })}
+        </WidgetMessage>
+      ) : totals.limit === 0 && totals.unknownAccounts.length > 0 ? (
+        <WidgetMessage>
+          {t('creditUtilizationTotal.unknownAccountsNote', {
+            accounts: totals.unknownAccounts.join(', '),
           })}
         </WidgetMessage>
       ) : totals.limit === 0 ? (
@@ -175,6 +181,13 @@ export function CreditUtilizationTotalWidget({
               </div>
             ))}
           </div>
+          {totals.unknownAccounts.length > 0 && (
+            <p className="mt-2 text-xs text-amber-600 dark:text-amber-400">
+              {t('creditUtilizationTotal.unknownAccountsNote', {
+                accounts: totals.unknownAccounts.join(', '),
+              })}
+            </p>
+          )}
           {totals.missingCurrencies.length > 0 && (
             // A card with no rate to the display currency is excluded from the
             // used/limit/available figures and the utilisation percentage, so
@@ -182,7 +195,7 @@ export function CreditUtilizationTotalWidget({
             // would have worsened.
             <p className="mt-2 text-xs text-amber-600 dark:text-amber-400" data-testid="partial-note">
               {tCommon('partialTotal.explanation', {
-                count: totals.excludedCount,
+                count: totals.excludedCount - totals.unknownAccounts.length,
                 displayCurrency,
                 currencies: totals.missingCurrencies.join(', '),
               })}

@@ -50,6 +50,7 @@ describe("AccountsController", () => {
       previewLoanAmortization: jest.fn(),
       previewMortgageAmortization: jest.fn(),
       findOne: jest.fn(),
+      findOneForRead: jest.fn(),
       getBalance: jest.fn(),
       getInvestmentAccountPair: jest.fn(),
       update: jest.fn(),
@@ -427,20 +428,20 @@ describe("AccountsController", () => {
   });
 
   describe("findOne()", () => {
-    it("delegates to accountsService.findOne with userId and id", async () => {
-      mockAccountsService.findOne!.mockResolvedValue("account");
+    it("delegates to accountsService.findOneForRead with userId and id", async () => {
+      mockAccountsService.findOneForRead!.mockResolvedValue("account");
 
       const result = await controller.findOne(mockReq, "account-1");
 
       expect(result).toBe("account");
-      expect(mockAccountsService.findOne).toHaveBeenCalledWith(
+      expect(mockAccountsService.findOneForRead).toHaveBeenCalledWith(
         "user-1",
         "account-1",
       );
     });
 
     it("overlays the delegate's own favourite when acting", async () => {
-      mockAccountsService.findOne!.mockResolvedValue({
+      mockAccountsService.findOneForRead!.mockResolvedValue({
         id: "a1",
         isFavourite: true,
         favouriteSortOrder: 9,

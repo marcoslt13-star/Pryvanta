@@ -431,7 +431,9 @@
     "tooltipUsed": "Used",
     "tooltipAvailable": "Available",
     "pdfTitle": "Credit Utilization",
-    "noRate": "No rate"
+    "noRate": "No rate",
+    "availableUnknown": "Not reported",
+    "unknownAccountsNote": "Left out of the totals: the available credit of {accounts} was not reported. Reload the page to read it again."
   },
   "currencyExposure": {
     "empty": "No investment holdings found. Add securities to see currency exposure.",

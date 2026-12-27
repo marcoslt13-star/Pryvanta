@@ -27,6 +27,9 @@ const creditCard = (id: string, balance: number): Account =>
     currencyCode: 'USD',
     currentBalance: balance,
     creditLimit: 1000,
+    // What the server returns (INV-CREDIT-001): limit + balance, nothing pending.
+    availableCredit: 1000 + balance,
+    pendingInstallmentsTotal: 0,
     isClosed: false,
   }) as unknown as Account;
 

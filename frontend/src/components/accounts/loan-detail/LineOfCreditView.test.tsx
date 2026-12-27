@@ -38,6 +38,8 @@ function makeAccount(overrides: Partial<Account> = {}): Account {
     openingBalance: 0,
     currentBalance: -3000,
     creditLimit: 10000,
+    availableCredit: 7000,
+    pendingInstallmentsTotal: 0,
     mortgageType: 'ANNUITY',
     ...overrides,
   } as Account;

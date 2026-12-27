@@ -83,7 +83,8 @@
     "show": "[XX-Show account info-XX]",
     "nextInstallment": "[XX-Next Installment-XX]",
     "finalPayment": "[XX-Final Payment-XX]",
-    "amountDueOn": "[XX-{amount}, due {date}-XX]"
+    "amountDueOn": "[XX-{amount}, due {date}-XX]",
+    "availableCredit": "[XX-Available Credit-XX]"
   },
   "page": {
     "title": "[XX-Transactions-XX]",

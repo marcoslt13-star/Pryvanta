@@ -24,7 +24,7 @@ Pryvanta supports 11 account types:
 
 ### Account Type Details
 
-**Credit Card** accounts include a credit limit and optional statement dates (the payment due day and the settlement day of the billing cycle). The available credit is the credit limit minus the current balance.
+**Credit Card** accounts include a credit limit and optional statement dates (the payment due day and the settlement day of the billing cycle). The available credit is the credit limit, less the current balance owed, less the [installments](transactions.md#paying-a-card-purchase-in-installments) still to come. A negative figure means the card is over its recorded limit, or that limit is out of date.
 
 **Loan and Mortgage** accounts are debt accounts with a dedicated payment setup, so Pryvanta can split each payment into principal and interest, show an amortization schedule, and project your payoff. Mortgages add a mortgage type, a rate-fixed term, and an amortization period. See [Loan and Mortgage Setup](#loan-and-mortgage-setup).
 

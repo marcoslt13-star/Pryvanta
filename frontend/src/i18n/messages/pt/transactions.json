@@ -83,7 +83,8 @@
     "show": "Mostrar informações da conta",
     "nextInstallment": "Próxima prestação",
     "finalPayment": "Pagamento final",
-    "amountDueOn": "{amount}, vence a {date}"
+    "amountDueOn": "{amount}, vence a {date}",
+    "availableCredit": "Crédito disponível"
   },
   "page": {
     "title": "Transações",

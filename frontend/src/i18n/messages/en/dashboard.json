@@ -707,13 +707,15 @@
     "empty": "No credit accounts with a limit set.",
     "utilization": "Utilization",
     "used": "Used",
-    "noRate": "unavailable (no {currency} rate)"
+    "noRate": "unavailable (no {currency} rate)",
+    "availableUnknown": "Not reported"
   },
   "creditUtilizationTotal": {
     "title": "Total Credit Utilization",
     "empty": "No credit accounts with a limit set.",
     "used": "Used",
-    "available": "Available"
+    "available": "Available",
+    "unknownAccountsNote": "Left out of the totals: the available credit of {accounts} was not reported. Reload the page to read it again."
   },
   "sectorWeightings": {
     "title": "Sector Allocation",

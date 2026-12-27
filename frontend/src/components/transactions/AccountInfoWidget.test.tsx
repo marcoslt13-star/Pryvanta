@@ -279,6 +279,35 @@ describe('AccountInfoWidget', () => {
     expect(screen.getByText('Closed')).toBeInTheDocument();
   });
 
+  it("shows an open card's available credit from the server, installments to come included", () => {
+    render(
+      <AccountInfoWidget
+        account={makeAccount({
+          accountType: 'CREDIT_CARD',
+          creditLimit: 5000,
+          currentBalance: -1000,
+          availableCredit: 2800,
+          pendingInstallmentsTotal: -1200,
+        })}
+        onEdit={vi.fn()} onCollapse={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('Available Credit')).toBeInTheDocument();
+    expect(screen.getByText('CAD 2800.00')).toBeInTheDocument();
+  });
+
+  it('shows an unreported available credit as not available, never zero', () => {
+    render(
+      <AccountInfoWidget
+        account={makeAccount({ accountType: 'CREDIT_CARD', creditLimit: 5000, currentBalance: -1000 })}
+        onEdit={vi.fn()} onCollapse={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('Available Credit')).toBeInTheDocument();
+    expect(screen.queryByText('CAD 0.00')).not.toBeInTheDocument();
+    expect(screen.queryByText('CAD 4000.00')).not.toBeInTheDocument();
+  });
+
   it('masks a non-credit-card account number to its last four digits', () => {
     render(
       <AccountInfoWidget

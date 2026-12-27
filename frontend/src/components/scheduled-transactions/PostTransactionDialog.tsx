@@ -67,8 +67,10 @@ import {
   FIAT_MONEY_DECIMALS,
   MONEY_SCALE,
   moneyDecimalsForCurrency,
+  sumMoney,
 } from '@/lib/format';
 import { exchangeRatesApi } from '@/lib/exchange-rates';
+import { availableCreditOf } from '@/lib/credit-utilization';
 import { getErrorMessage } from '@/lib/errors';
 import { createLogger } from '@/lib/logger';
 import { useNumberFormat } from '@/hooks/useNumberFormat';
@@ -92,13 +94,24 @@ function isLiabilityAccount(account: Account): boolean {
   return LIABILITY_TYPES.has(account.accountType);
 }
 
-/** Returns true when a projected balance should trigger a warning for the given account. */
-function shouldWarnBalance(account: Account, projectedBalance: number): boolean {
+/**
+ * Returns true when posting should trigger a warning for the given account.
+ * An asset account warns when its projected balance goes negative. A liability
+ * with a credit limit warns when its available credit after this posting is
+ * negative: the server's figure, which already counts the installments still to
+ * come, plus the amount posted to it (spec section 6.2, INV-CREDIT-001). An
+ * unknown available credit gives no warning rather than one from a guess.
+ */
+function shouldWarnBalance(
+  account: Account,
+  projectedBalance: number,
+  postedDelta: number,
+): boolean {
   if (isLiabilityAccount(account)) {
-    // Liability accounts: only warn if the balance exceeds the credit limit (if set)
     if (account.creditLimit != null && account.creditLimit > 0) {
-      // Balance is negative, credit limit is positive — warn when balance is more negative than -creditLimit
-      return projectedBalance < -account.creditLimit;
+      const available = availableCreditOf(account);
+      if (available === null) return false;
+      return sumMoney([available, postedDelta], moneyDecimalsForCurrency(account.currencyCode)) < 0;
     }
     // No credit limit set — no warning for liability accounts
     return false;
@@ -1215,8 +1228,8 @@ export function PostTransactionDialog({
       {/* Balance warning — for asset accounts: below zero; for liability accounts: over credit limit */}
       {(() => {
         if (!projectedBalances) return null;
-        const sourceWarn = sourceAccount && projectedBalances.sourceAfter != null && shouldWarnBalance(sourceAccount, projectedBalances.sourceAfter);
-        const transferWarn = transferAccount && projectedBalances.transferAfter != null && shouldWarnBalance(transferAccount, projectedBalances.transferAfter);
+        const sourceWarn = sourceAccount && projectedBalances.sourceAfter != null && shouldWarnBalance(sourceAccount, projectedBalances.sourceAfter, effectivePostAmount);
+        const transferWarn = transferAccount && projectedBalances.transferAfter != null && shouldWarnBalance(transferAccount, projectedBalances.transferAfter, -effectivePostAmount);
         if (!sourceWarn && !transferWarn) return null;
 
         const conditionLabel = (account: Account) =>

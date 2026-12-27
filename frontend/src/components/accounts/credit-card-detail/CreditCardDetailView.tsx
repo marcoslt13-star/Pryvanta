@@ -36,6 +36,8 @@ const NO_FAILURES = { cycle: false, spending: false, interest: false, balances: 
 
 interface CreditCardDetailViewProps {
   account: Account;
+  /** Opens the account's edit form, offered beside a negative available credit. */
+  onEditLimit?: () => void;
 }
 
 /**
@@ -44,7 +46,7 @@ interface CreditCardDetailViewProps {
  * calculator. Loads its own analytics (the statement cycle is unavailable until
  * a settlement day is configured, in which case the panel shows a hint).
  */
-export function CreditCardDetailView({ account }: CreditCardDetailViewProps) {
+export function CreditCardDetailView({ account, onEditLimit }: CreditCardDetailViewProps) {
   const t = useTranslations('accountDetail-creditCard');
   const router = useRouter();
   const currency = account.currencyCode;
@@ -180,7 +182,7 @@ export function CreditCardDetailView({ account }: CreditCardDetailViewProps) {
 
   return (
     <div className="space-y-6">
-      <CreditCardSummaryCards account={account} />
+      <CreditCardSummaryCards account={account} onEditLimit={onEditLimit} />
 
       <StatementPanel cycle={cycle} isLoading={isLoading} loadFailed={failed.cycle} onRetry={retry} />
 

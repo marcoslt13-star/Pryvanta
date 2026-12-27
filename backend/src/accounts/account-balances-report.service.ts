@@ -99,6 +99,13 @@ export interface AccountBalanceAsOf {
    * account came to exist.
    */
   existsAsOf: boolean;
+  /**
+   * Installments of purchases made on or before `asOfDate` and dated after it,
+   * signed, in the account's currency, APART from `balance`: the report's
+   * assets, liabilities and net worth count them (INV-INSTALLMENT-005).
+   * Present only when not zero.
+   */
+  pendingInstallments?: number;
 }
 
 export interface AccountBalancesAsOfResponse {
@@ -330,13 +337,21 @@ export class AccountBalancesReportService {
       account_type: string;
       account_sub_type: string | null;
       date_acquired: string | null;
+      pending_installments?: string | null;
     }> = await this.scopedQuery(
       `SELECT id, currency_code, account_type, account_sub_type,
-              date_acquired::text AS date_acquired
+              date_acquired::text AS date_acquired,
+              (SELECT SUM(t.amount)
+                 FROM transactions t
+                WHERE t.account_id = accounts.id
+                  AND t.installment_group_id IS NOT NULL
+                  AND t.purchase_date <= $4::DATE
+                  AND t.transaction_date > $4::DATE
+                  AND ${LEDGER_MOVEMENT_PREDICATE}) AS pending_installments
          FROM accounts
         WHERE (user_id = $1 OR id = ANY($2::UUID[]))
           AND ($3::UUID[] IS NULL OR id = ANY($3::UUID[]))`,
-      [userId, jointAccountIds, restriction],
+      [userId, jointAccountIds, restriction, asOfDate],
     );
 
     if (accounts.length === 0) return empty;
@@ -453,6 +468,9 @@ export class AccountBalancesReportService {
         const provisionalCount = existsAsOf
           ? provisional.of(a.id, asOfDate)
           : 0;
+        const pending = Number(a.pending_installments ?? 0);
+        const withPending =
+          pending !== 0 ? { pendingInstallments: pending } : {};
         const valuation = marketValues.get(a.id);
         // A row that holds no securities has no market value to report -- that
         // is "does not apply", which is why the completeness flag stays true
@@ -473,6 +491,7 @@ export class AccountBalancesReportService {
             approximatedPriceCount: 0,
             approximatedRatePairs: [],
             existsAsOf,
+            ...withPending,
           };
         }
         return {
@@ -482,6 +501,7 @@ export class AccountBalancesReportService {
           provisionalCount,
           ...valuation,
           existsAsOf,
+          ...withPending,
         };
       }),
     };

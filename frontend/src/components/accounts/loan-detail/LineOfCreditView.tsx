@@ -5,7 +5,13 @@ import { useTranslations } from 'next-intl';
 import { accountsApi } from '@/lib/accounts';
 import { DailyBalancePoint, computeBalanceSummary } from '@/lib/balance-history';
 import { getDecimalPlacesForCurrency } from '@/lib/format';
-import { utilizationColour } from '@/lib/credit-utilization';
+import {
+  availableCreditOf,
+  creditUtilizationPercentOf,
+  utilizationColour,
+} from '@/lib/credit-utilization';
+import { clamp } from '@/lib/clamp';
+import { OverLimitNotice } from '@/components/accounts/shared/OverLimitNotice';
 import { BalanceHistoryChart } from '@/components/transactions/BalanceHistoryChart';
 import { useNumberFormat } from '@/hooks/useNumberFormat';
 import { useCurrencyDecimalsVersion } from '@/hooks/useCurrencyDecimalsVersion';
@@ -30,6 +36,7 @@ interface LineOfCreditViewProps {
  */
 export function LineOfCreditView({ account }: LineOfCreditViewProps) {
   const t = useTranslations('accounts');
+  const tc = useTranslations('accountDetail-creditCard');
   const { formatCurrency, formatPercent } = useNumberFormat();
   const currency = account.currencyCode;
 
@@ -76,8 +83,9 @@ export function LineOfCreditView({ account }: LineOfCreditViewProps) {
   const used = Math.abs(Number(account.currentBalance) || 0);
   const limit = Number(account.creditLimit) || 0;
   const hasLimit = limit > 0;
-  const available = Math.max(0, limit - used);
-  const utilizationPercent = hasLimit ? (used / limit) * 100 : 0;
+  // The server's figure, signed: over the limit reads negative (INV-CREDIT-001).
+  const available = hasLimit ? availableCreditOf(account) : null;
+  const utilizationPercent = hasLimit ? creditUtilizationPercentOf(account) : null;
 
   // The registry's version is a dep: a coin's places can arrive after the series.
   const registryVersion = useCurrencyDecimalsVersion();
@@ -112,8 +120,18 @@ export function LineOfCreditView({ account }: LineOfCreditViewProps) {
             />
             <SummaryCard
               label={t('loanDetail.lineOfCredit.available')}
-              value={formatCurrency(available, currency)}
-              valueClass="text-green-600 dark:text-green-400"
+              value={
+                available === null ? (
+                  <UnknownAmount reasonText={tc('summary.availableUnknown')} />
+                ) : (
+                  formatCurrency(available, currency)
+                )
+              }
+              valueClass={
+                available !== null && available < 0
+                  ? 'text-red-600 dark:text-red-400'
+                  : 'text-green-600 dark:text-green-400'
+              }
             />
           </>
         ) : (
@@ -136,7 +154,7 @@ export function LineOfCreditView({ account }: LineOfCreditViewProps) {
             }
           />
         )}
-        {hasLimit && (
+        {utilizationPercent !== null && (
           <div className={`${CARD_CLASS} p-4`}>
             <div className="text-sm text-gray-500 dark:text-gray-400">
               {t('loanDetail.lineOfCredit.utilization')}
@@ -148,7 +166,7 @@ export function LineOfCreditView({ account }: LineOfCreditViewProps) {
               <div
                 className="h-full rounded-full"
                 style={{
-                  width: `${Math.min(100, utilizationPercent)}%`,
+                  width: `${clamp(utilizationPercent, 0, 100)}%`,
                   backgroundColor: utilizationColour(utilizationPercent),
                 }}
               />
@@ -156,6 +174,7 @@ export function LineOfCreditView({ account }: LineOfCreditViewProps) {
           </div>
         )}
       </div>
+      {available !== null && available < 0 && <OverLimitNotice />}
 
       <div className={`${CARD_CLASS} px-2 py-4 sm:p-6`}>
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 px-4 sm:px-0">

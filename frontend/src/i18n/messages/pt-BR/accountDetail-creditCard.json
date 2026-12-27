@@ -5,7 +5,9 @@
     "availableCredit": "Crédito Disponível",
     "utilization": "Utilização",
     "interestRate": "Taxa de Juros",
-    "notSet": "Não definido"
+    "notSet": "Não definido",
+    "availableUnknown": "O crédito disponível não foi informado para esta conta. Recarregue a página para ler novamente",
+    "pendingInstallmentsNote": "Já descontados {amount} em parcelas a vencer"
   },
   "statement": {
     "title": "Ciclo de Fatura Atual",
@@ -73,5 +75,9 @@
     "toastFailed": "Falha ao enviar o pagamento",
     "fillRequired": "Escolha um valor, uma conta de origem e uma data"
   },
-  "loadFailed": "Falha ao carregar os detalhes do cartão de crédito"
+  "loadFailed": "Falha ao carregar os detalhes do cartão de crédito",
+  "overLimit": {
+    "body": "O crédito disponível está negativo. Ou o cartão passou do limite cadastrado, ou esse limite está desatualizado (o banco aumentou e a conta não foi editada).",
+    "editLimit": "Editar o limite de crédito"
+  }
 }
