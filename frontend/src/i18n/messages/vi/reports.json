@@ -431,7 +431,9 @@
     "tooltipUsed": "Đã dùng",
     "tooltipAvailable": "Khả dụng",
     "pdfTitle": "Mức sử dụng tín dụng",
-    "noRate": "Không có tỷ giá"
+    "noRate": "Không có tỷ giá",
+    "availableUnknown": "Chưa được báo",
+    "unknownAccountsNote": "Không tính vào tổng: hạn mức khả dụng của {accounts} chưa được báo. Tải lại trang để đọc lại."
   },
   "currencyExposure": {
     "empty": "Không tìm thấy vị thế đầu tư. Thêm chứng khoán để xem rủi ro tiền tệ.",

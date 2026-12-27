@@ -5,7 +5,9 @@
     "availableCredit": "Crédit disponible",
     "utilization": "Utilisation",
     "interestRate": "Taux d'intérêt",
-    "notSet": "Non défini"
+    "notSet": "Non défini",
+    "availableUnknown": "Le crédit disponible n'a pas été communiqué pour ce compte. Rechargez la page pour le relire",
+    "pendingInstallmentsNote": "Après {amount} d'échéances à venir"
   },
   "statement": {
     "title": "Cycle de facturation courant",
@@ -73,5 +75,9 @@
     "toastFailed": "Échec de l'envoi du paiement",
     "fillRequired": "Choisissez un montant, un compte de financement et une date"
   },
-  "loadFailed": "Échec du chargement des détails de la carte de crédit"
+  "loadFailed": "Échec du chargement des détails de la carte de crédit",
+  "overLimit": {
+    "body": "Le crédit disponible est négatif. Soit la carte dépasse le plafond enregistré, soit ce plafond n'est plus à jour (la banque l'a relevé et le compte n'a pas été modifié).",
+    "editLimit": "Modifier le plafond de crédit"
+  }
 }

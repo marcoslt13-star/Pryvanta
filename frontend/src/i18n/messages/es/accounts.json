@@ -115,7 +115,8 @@
     "neverReconciled": "Nunca",
     "lastReconciledOn": "Conciliada el {date}",
     "neverReconciledCard": "Nunca conciliada",
-    "unreconciledCard": "{count, plural, one {{formatted} sin conciliar} other {{formatted} sin conciliar}}"
+    "unreconciledCard": "{count, plural, one {{formatted} sin conciliar} other {{formatted} sin conciliar}}",
+    "available": "Disponible: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Corretaje",
@@ -217,7 +218,10 @@
       "openingBalance": "Saldo inicial de efectivo",
       "accountNumber": "Número de cuenta de efectivo (opcional)",
       "descriptionField": "Descripción del efectivo (opcional)"
-    }
+    },
+    "installmentIntervalDays": "Cuotas cobradas cada (días)",
+    "installmentIntervalDaysPlaceholder": "Extracto mensual",
+    "installmentIntervalDaysHelp": "Déjalo vacío para una tarjeta con extracto mensual. Pon 30 para una tarjeta como Klarna que cobra cada 30 días."
   },
   "exportModal": {
     "title": "Exportar {name}",

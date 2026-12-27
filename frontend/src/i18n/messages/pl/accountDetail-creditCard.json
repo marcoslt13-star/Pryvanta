@@ -5,7 +5,9 @@
     "availableCredit": "Dostępny kredyt",
     "utilization": "Wykorzystanie",
     "interestRate": "Oprocentowanie",
-    "notSet": "Nie ustawiono"
+    "notSet": "Nie ustawiono",
+    "availableUnknown": "Nie podano dostępnego kredytu dla tego konta. Odśwież stronę, aby odczytać go ponownie",
+    "pendingInstallmentsNote": "Po {amount} w ratach, które dopiero nadejdą"
   },
   "statement": {
     "title": "Bieżący cykl rozliczeniowy",
@@ -73,5 +75,9 @@
     "toastFailed": "Nie udało się przesłać płatności",
     "fillRequired": "Wybierz kwotę, konto źródłowe i datę"
   },
-  "loadFailed": "Nie udało się załadować szczegółów karty kredytowej"
+  "loadFailed": "Nie udało się załadować szczegółów karty kredytowej",
+  "overLimit": {
+    "body": "Dostępny kredyt jest ujemny. Albo karta przekroczyła zapisany limit, albo limit jest nieaktualny (bank go podniósł, a konta nie zmieniono).",
+    "editLimit": "Edytuj limit kredytowy"
+  }
 }

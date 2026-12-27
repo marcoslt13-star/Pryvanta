@@ -83,7 +83,8 @@
     "show": "Kontoinformationen anzeigen",
     "nextInstallment": "Nächste Rate",
     "finalPayment": "Schlusszahlung",
-    "amountDueOn": "{amount}, fällig am {date}"
+    "amountDueOn": "{amount}, fällig am {date}",
+    "availableCredit": "Verfügbarer Kredit"
   },
   "page": {
     "title": "Buchungen",
@@ -251,6 +252,14 @@
       "allDetails": "Alle Details",
       "transactionForm": "Buchungsformular",
       "transactionFormHelp": "Buchungen in einem Formular neben dem Register erfassen statt im Register selbst"
+    },
+    "installments": {
+      "deleteTitle": "Rate löschen",
+      "deleteMessage": "Dies ist Rate {number} von {count} eines Kaufs. Was möchten Sie löschen?",
+      "onlyThis": "Nur diese Rate",
+      "wholePurchase": "Den gesamten Kauf (alle Raten)",
+      "cancel": "Abbrechen",
+      "groupDeleted": "{deleted, plural, one {# Rate gelöscht} other {# Raten gelöscht}}{kept, plural, =0 {} one {; # abgeglichene Rate behalten} other {; # abgeglichene Raten behalten}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "Überweisung : {account}",
       "more": "Mehr",
       "moreTitle": "Das vollständige Buchungsformular für diesen Eintrag öffnen"
+    },
+    "installments": {
+      "count": "Anzahl der Raten",
+      "help": "Jedes Datum und jeder Betrag kann unten geändert werden. Die letzte Rate nimmt die Cent-Differenz auf.",
+      "needsPurchase": "Raten gelten für einen Kauf: Wählen Sie eine Ausgabenkategorie oder geben Sie einen negativen Betrag ein.",
+      "statementDaysMissing": "<link>Legen Sie Abschlusstag und Fälligkeitstag der Karte fest</link>, um einen Ratenkauf zu erfassen.",
+      "foreignUnsupported": "Raten sind nur für Beträge in der Währung der Karte möglich, nicht in {currency}.",
+      "firstCharge": "Erste Abbuchung",
+      "everyDays": "Diese Karte bucht alle {days} Tage ab.",
+      "planLabel": "Raten",
+      "loading": "Raten werden berechnet...",
+      "previewFailed": "Die Raten konnten nicht berechnet werden.",
+      "retry": "Erneut versuchen",
+      "summary": "{count} Raten zu {amount}, erste am {firstDate}, gesamt {total}",
+      "rowNumber": "{number} von {count}",
+      "rowDate": "Datum der Rate {number}",
+      "rowAmount": "Betrag der Rate {number}",
+      "sumIncomplete": "Füllen Sie alle Beträge aus.",
+      "sumMatches": "Summe der Raten: {sum}",
+      "sumDiffers": "Summe der Raten: {sum}, {difference} Abweichung vom Gesamtbetrag.",
+      "notReady": "Die Raten sind noch nicht bereit: Prüfen Sie die Daten und ob sie zusammen den Gesamtbetrag ergeben.",
+      "created": "Kauf in {count} Raten gespeichert"
     }
   },
   "splitEditor": {

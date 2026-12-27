@@ -83,7 +83,8 @@
     "show": "顯示科目資訊",
     "nextInstallment": "下期還款",
     "finalPayment": "最後一期還款",
-    "amountDueOn": "{amount}，到期日 {date}"
+    "amountDueOn": "{amount}，到期日 {date}",
+    "availableCredit": "可用額度"
   },
   "page": {
     "title": "交易",
@@ -251,6 +252,14 @@
       "allDetails": "全部詳細資訊",
       "transactionForm": "交易表單",
       "transactionFormHelp": "在登記簿旁的表單中輸入交易，而不是直接在登記簿中輸入"
+    },
+    "installments": {
+      "deleteTitle": "刪除分期",
+      "deleteMessage": "這是一筆消費的第 {number} 期，共 {count} 期。要刪除什麼？",
+      "onlyThis": "僅此一期",
+      "wholePurchase": "整筆消費（所有分期）",
+      "cancel": "取消",
+      "groupDeleted": "{deleted, plural, other {已刪除 # 期}}{kept, plural, =0 {} other {；保留 # 期已對帳}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "轉帳：{account}",
       "more": "更多",
       "moreTitle": "為此項目開啟完整的交易表單"
+    },
+    "installments": {
+      "count": "分期期數",
+      "help": "下方可修改每一期的日期與金額。尾差計入最後一期。",
+      "needsPurchase": "分期僅適用於消費：請選擇支出類別或輸入負數金額。",
+      "statementDaysMissing": "請先<link>設定信用卡的結帳日與繳款日</link>，再輸入分期消費。",
+      "foreignUnsupported": "分期僅適用於卡片本幣金額，不支援 {currency}。",
+      "firstCharge": "首次扣款",
+      "everyDays": "此卡每 {days} 天扣款一次。",
+      "planLabel": "分期",
+      "loading": "正在計算分期...",
+      "previewFailed": "無法計算分期。",
+      "retry": "重試",
+      "summary": "{count} 期，每期 {amount}，首期 {firstDate}，合計 {total}",
+      "rowNumber": "第 {number} / {count} 期",
+      "rowDate": "第 {number} 期日期",
+      "rowAmount": "第 {number} 期金額",
+      "sumIncomplete": "請填寫所有金額。",
+      "sumMatches": "分期合計：{sum}",
+      "sumDiffers": "分期合計：{sum}，與總額相差 {difference}。",
+      "notReady": "分期尚未就緒：請檢查日期，以及合計是否等於總額。",
+      "created": "已分 {count} 期儲存消費"
     }
   },
   "splitEditor": {

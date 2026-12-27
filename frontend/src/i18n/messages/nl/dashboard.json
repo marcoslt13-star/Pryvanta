@@ -707,13 +707,15 @@
     "empty": "Geen kredietrekeningen met een ingestelde limiet.",
     "utilization": "Benutting",
     "used": "Gebruikt",
-    "noRate": "niet beschikbaar (geen {currency}-koers)"
+    "noRate": "niet beschikbaar (geen {currency}-koers)",
+    "availableUnknown": "Niet gemeld"
   },
   "creditUtilizationTotal": {
     "title": "Totale benutting",
     "empty": "Geen kredietrekeningen met een ingestelde limiet.",
     "used": "Gebruikt",
-    "available": "Beschikbaar"
+    "available": "Beschikbaar",
+    "unknownAccountsNote": "Niet in de totalen opgenomen: het beschikbare krediet van {accounts} is niet gemeld. Herlaad de pagina om het opnieuw te lezen."
   },
   "sectorWeightings": {
     "title": "Sectorallocatie",

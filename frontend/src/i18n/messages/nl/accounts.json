@@ -115,7 +115,8 @@
     "neverReconciled": "Nooit",
     "lastReconciledOn": "Afgestemd op {date}",
     "neverReconciledCard": "Nooit afgestemd",
-    "unreconciledCard": "{count, plural, one {{formatted} niet afgestemd} other {{formatted} niet afgestemd}}"
+    "unreconciledCard": "{count, plural, one {{formatted} niet afgestemd} other {{formatted} niet afgestemd}}",
+    "available": "Beschikbaar: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Effectenrekening",
@@ -217,7 +218,10 @@
       "openingBalance": "Beginsaldo contanten",
       "accountNumber": "Rekeningnummer contanten (optioneel)",
       "descriptionField": "Omschrijving contanten (optioneel)"
-    }
+    },
+    "installmentIntervalDays": "Termijnen geïnd om de (dagen)",
+    "installmentIntervalDaysPlaceholder": "Maandelijks afschrift",
+    "installmentIntervalDaysHelp": "Laat leeg voor een kaart met maandafschrift. Vul 30 in voor een kaart zoals Klarna die elke 30 dagen int."
   },
   "exportModal": {
     "title": "{name} exporteren",

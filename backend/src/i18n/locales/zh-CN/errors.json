@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "已过账的计划交易无法重做。请改为在账单与存款中重新过账",
     "scheduledPostingUndoLaterOccurrence": "此计划交易的后续一期已在此后过账，因此无法撤销此次过账。请先撤销或删除后续那一期",
     "scheduledPostingUndoCursorMoved": "此计划交易在此次过账后已向前推进（跳过了某一期或更改了下一日期），因此无法撤销此次过账。请改为删除已过账的交易",
-    "scheduledPostingUndoReferenceGone": "此计划交易使用的某项内容（账户、证券或货币）此后已被删除，因此无法撤销此次过账。请改为删除已过账的交易"
+    "scheduledPostingUndoReferenceGone": "此计划交易使用的某项内容（账户、证券或货币）此后已被删除，因此无法撤销此次过账。请改为删除已过账的交易",
+    "redoInstallmentCreateNotSupported": "该消费以分期录入，无法重做。请重新录入"
   },
   "admin": {
     "passwordOrInviteNotBoth": "请提供密码或邮件邀请之一，不能同时提供。",
@@ -1167,7 +1168,8 @@
     "splitTransferTargetAmountRequiresTransfer": "只有拆分中的转账才能带有收到金额",
     "splitIdNotOnTransaction": "splitId {{ splitId }} 不是此交易的拆分行。请重新读取该交易的拆分行并使用其 splitId 值。",
     "splitIdRepeated": "splitId {{ splitId }} 被多行指定。每个现有行只能被延续一次。",
-    "splitTagCarryAmbiguous": "无法确定每个重新发送的行延续的是哪一个现有拆分行，且这些行带有标签。请按读取到的交易拆分行，为每个重新发送的行提供其所延续行的 splitId。"
+    "splitTagCarryAmbiguous": "无法确定每个重新发送的行延续的是哪一个现有拆分行，且这些行带有标签。请按读取到的交易拆分行，为每个重新发送的行提供其所延续行的 splitId。",
+    "statementDatesNeedOneCard": "账单日期只能针对一个信用卡账户读取"
   },
   "users": {
     "userNotFound": "未找到用户",
@@ -1400,5 +1402,16 @@
       "securities": "证券",
       "retirementPlanKinds": "退休计划缴款类型"
     }
+  },
+  "installments": {
+    "accountNotCard": "只有信用卡消费可以分期",
+    "statementDaysMissing": "录入分期消费前，请先设置信用卡的账单日和还款日",
+    "notAPurchase": "只有消费（负数金额）可以分期",
+    "countInvalid": "消费分为 2 到 99 期，按顺序列出，每期一项",
+    "sumMismatch": "分期合计与消费总额不一致",
+    "amountInvalid": "每期必须为负数，小数位数不得超过该币种",
+    "dateBeforeStatement": "分期日期必须晚于该消费所在账单的结账日，且不得早于消费日期",
+    "structuralEdit": "分期不能移到其他账户、改为转账或拆分。请改为编辑整笔消费",
+    "groupNotFound": "未找到分期消费"
   }
 }

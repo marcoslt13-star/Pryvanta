@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "게시된 예약 거래는 다시 실행할 수 없습니다. 대신 청구서 및 입금에서 다시 게시하세요",
     "scheduledPostingUndoLaterOccurrence": "이후 이 예약 거래의 나중 회차가 게시되었으므로 이 게시를 실행 취소할 수 없습니다. 먼저 나중 회차를 실행 취소하거나 삭제하세요",
     "scheduledPostingUndoCursorMoved": "이 게시 이후 예약 거래가 진행되었으므로(회차를 건너뛰었거나 다음 날짜가 변경됨) 게시를 실행 취소할 수 없습니다. 대신 게시된 거래를 삭제하세요",
-    "scheduledPostingUndoReferenceGone": "이 예약 거래가 사용하던 항목(계좌, 증권 또는 통화)이 이후 삭제되었으므로 게시를 실행 취소할 수 없습니다. 대신 게시된 거래를 삭제하세요"
+    "scheduledPostingUndoReferenceGone": "이 예약 거래가 사용하던 항목(계좌, 증권 또는 통화)이 이후 삭제되었으므로 게시를 실행 취소할 수 없습니다. 대신 게시된 거래를 삭제하세요",
+    "redoInstallmentCreateNotSupported": "이 구매는 할부로 입력되어 다시 실행할 수 없습니다. 다시 입력하세요"
   },
   "admin": {
     "passwordOrInviteNotBoth": "비밀번호 또는 이메일 초대 중 하나만 제공하세요. 둘 다는 안 됩니다.",
@@ -1167,7 +1168,8 @@
     "splitTransferTargetAmountRequiresTransfer": "수령 금액은 분할 내 이체에만 지정할 수 있습니다",
     "splitIdNotOnTransaction": "splitId {{ splitId }}은(는) 이 거래의 분할 항목이 아닙니다. 거래의 분할 항목을 다시 읽고 해당 splitId 값을 사용하세요.",
     "splitIdRepeated": "splitId {{ splitId }}이(가) 여러 줄에 지정되었습니다. 기존 각 항목은 한 번만 이어받을 수 있습니다.",
-    "splitTagCarryAmbiguous": "다시 보낸 각 줄이 어느 기존 분할 줄을 이어받는지 모호하며, 해당 줄에는 태그가 있습니다. 다시 보내는 각 줄에 이어받는 줄의 splitId를 거래의 분할 줄을 읽은 그대로 지정하세요."
+    "splitTagCarryAmbiguous": "다시 보낸 각 줄이 어느 기존 분할 줄을 이어받는지 모호하며, 해당 줄에는 태그가 있습니다. 다시 보내는 각 줄에 이어받는 줄의 splitId를 거래의 분할 줄을 읽은 그대로 지정하세요.",
+    "statementDatesNeedOneCard": "명세서 날짜는 신용카드 계좌 하나에 대해서만 읽을 수 있습니다"
   },
   "users": {
     "userNotFound": "사용자를 찾을 수 없습니다",
@@ -1400,5 +1402,16 @@
       "securities": "증권",
       "retirementPlanKinds": "은퇴 플랜 납입 유형"
     }
+  },
+  "installments": {
+    "accountNotCard": "신용카드 구매만 할부로 결제할 수 있습니다",
+    "statementDaysMissing": "할부 구매를 입력하기 전에 카드의 마감일과 결제일을 설정하세요",
+    "notAPurchase": "구매(음수 금액)만 할부로 결제할 수 있습니다",
+    "countInvalid": "구매는 2~99회 할부로, 순서대로 회차당 하나씩 지정합니다",
+    "sumMismatch": "할부 합계가 구매 총액과 일치하지 않습니다",
+    "amountInvalid": "각 할부는 통화의 소수 자릿수를 넘지 않는 음수 금액이어야 합니다",
+    "dateBeforeStatement": "할부 날짜는 구매가 포함된 명세서 마감 이후여야 하며 구매일보다 빠를 수 없습니다",
+    "structuralEdit": "할부는 다른 계좌로 옮기거나 이체로 바꾸거나 나눌 수 없습니다. 대신 구매를 편집하세요",
+    "groupNotFound": "할부 구매를 찾을 수 없습니다"
   }
 }

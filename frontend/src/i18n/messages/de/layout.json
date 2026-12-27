@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "{action}-Transaktion gelöscht",
       "transferredSecurity": "Wertpapier zwischen Konten übertragen",
       "updatedSecurityTransfer": "Wertpapierübertragung aktualisiert",
-      "ranTransactionRule": "Regel „{name}“ auf {count, plural, one {# Buchung} other {# Buchungen}} angewendet"
+      "ranTransactionRule": "Regel „{name}“ auf {count, plural, one {# Buchung} other {# Buchungen}} angewendet",
+      "createdInstallmentPurchase": "Kauf in {count} Raten erfasst: {payee} {amount}",
+      "deletedInstallmentPurchase": "{count} Raten eines Kaufs gelöscht"
     },
     "undonePrefix": "Rückgängig gemacht: {description}",
     "redonePrefix": "Wiederholt: {description}",

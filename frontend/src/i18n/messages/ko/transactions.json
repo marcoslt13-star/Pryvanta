@@ -83,7 +83,8 @@
     "show": "계정 정보 표시",
     "nextInstallment": "다음 할부금",
     "finalPayment": "최종 납입금",
-    "amountDueOn": "{amount}, 기일 {date}"
+    "amountDueOn": "{amount}, 기일 {date}",
+    "availableCredit": "사용 가능 한도"
   },
   "page": {
     "title": "거래",
@@ -251,6 +252,14 @@
       "allDetails": "모든 세부 정보",
       "transactionForm": "거래 양식",
       "transactionFormHelp": "거래를 등록부 안이 아니라 등록부 옆의 양식에서 입력합니다"
+    },
+    "installments": {
+      "deleteTitle": "할부 삭제",
+      "deleteMessage": "구매의 할부 {count}회 중 {number}회차입니다. 무엇을 삭제할까요?",
+      "onlyThis": "이 회차만",
+      "wholePurchase": "구매 전체(모든 할부)",
+      "cancel": "취소",
+      "groupDeleted": "{deleted, plural, other {할부 #건 삭제됨}}{kept, plural, =0 {} other {, 대사된 #건 유지}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "이체 : {account}",
       "more": "더 보기",
       "moreTitle": "이 항목의 전체 거래 양식 열기"
+    },
+    "installments": {
+      "count": "할부 횟수",
+      "help": "아래에서 각 날짜와 금액을 바꿀 수 있습니다. 마지막 회차가 자투리 금액을 흡수합니다.",
+      "needsPurchase": "할부는 구매에만 가능합니다. 지출 분류를 선택하거나 음수 금액을 입력하세요.",
+      "statementDaysMissing": "할부 구매를 입력하려면 <link>카드의 마감일과 결제일을 설정</link>하세요.",
+      "foreignUnsupported": "할부는 카드 통화 금액에만 가능하며 {currency}에는 사용할 수 없습니다.",
+      "firstCharge": "첫 청구일",
+      "everyDays": "이 카드는 {days}일마다 청구합니다.",
+      "planLabel": "할부",
+      "loading": "할부 계산 중...",
+      "previewFailed": "할부를 계산할 수 없습니다.",
+      "retry": "다시 시도",
+      "summary": "{amount}씩 {count}회, 첫 회 {firstDate}, 총 {total}",
+      "rowNumber": "{count}회 중 {number}회",
+      "rowDate": "{number}회차 날짜",
+      "rowAmount": "{number}회차 금액",
+      "sumIncomplete": "모든 금액을 입력하세요.",
+      "sumMatches": "할부 합계: {sum}",
+      "sumDiffers": "할부 합계: {sum}, 총액과 {difference} 차이.",
+      "notReady": "할부가 아직 준비되지 않았습니다. 날짜와 합계가 총액과 맞는지 확인하세요.",
+      "created": "{count}회 할부로 구매를 저장했습니다"
     }
   },
   "splitEditor": {

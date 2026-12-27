@@ -115,7 +115,8 @@
     "neverReconciled": "Никогда",
     "lastReconciledOn": "Согласовано {date}",
     "neverReconciledCard": "Ни разу не согласовано",
-    "unreconciledCard": "{count, plural, one {{formatted} не согласована} few {{formatted} не согласованы} many {{formatted} не согласовано} other {{formatted} не согласовано}}"
+    "unreconciledCard": "{count, plural, one {{formatted} не согласована} few {{formatted} не согласованы} many {{formatted} не согласовано} other {{formatted} не согласовано}}",
+    "available": "Доступно: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Брокерский",
@@ -217,7 +218,10 @@
       "openingBalance": "Начальный остаток денежных средств",
       "accountNumber": "Номер денежного счёта (необязательно)",
       "descriptionField": "Описание денежного счёта (необязательно)"
-    }
+    },
+    "installmentIntervalDays": "Платежи списываются каждые (дней)",
+    "installmentIntervalDaysPlaceholder": "Ежемесячная выписка",
+    "installmentIntervalDaysHelp": "Оставьте пустым для карты с ежемесячной выпиской. Укажите 30 для карты вроде Klarna, списывающей каждые 30 дней."
   },
   "exportModal": {
     "title": "Экспорт {name}",

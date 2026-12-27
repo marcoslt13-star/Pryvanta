@@ -115,7 +115,8 @@
     "neverReconciled": "없음",
     "lastReconciledOn": "{date} 조정됨",
     "neverReconciledCard": "조정한 적 없음",
-    "unreconciledCard": "{count, plural, other {미조정 {formatted}건}}"
+    "unreconciledCard": "{count, plural, other {미조정 {formatted}건}}",
+    "available": "사용 가능: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "증권사",
@@ -217,7 +218,10 @@
       "openingBalance": "현금 기초 잔액",
       "accountNumber": "현금 계좌 번호 (선택 사항)",
       "descriptionField": "현금 설명 (선택 사항)"
-    }
+    },
+    "installmentIntervalDays": "할부 청구 주기(일)",
+    "installmentIntervalDaysPlaceholder": "월간 명세서",
+    "installmentIntervalDaysHelp": "월간 명세서 카드는 비워 두세요. Klarna처럼 30일마다 청구하는 카드는 30을 입력하세요."
   },
   "exportModal": {
     "title": "{name} 내보내기",

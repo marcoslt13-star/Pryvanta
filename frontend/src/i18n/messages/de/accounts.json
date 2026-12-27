@@ -115,7 +115,8 @@
     "neverReconciled": "Nie",
     "lastReconciledOn": "Abgeglichen am {date}",
     "neverReconciledCard": "Nie abgeglichen",
-    "unreconciledCard": "{count, plural, one {{formatted} nicht abgeglichen} other {{formatted} nicht abgeglichen}}"
+    "unreconciledCard": "{count, plural, one {{formatted} nicht abgeglichen} other {{formatted} nicht abgeglichen}}",
+    "available": "Verfügbar: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Brokerage",
@@ -217,7 +218,10 @@
       "openingBalance": "Anfangssaldo Bargeld",
       "accountNumber": "Kontonummer Bargeld (optional)",
       "descriptionField": "Beschreibung Bargeld (optional)"
-    }
+    },
+    "installmentIntervalDays": "Raten werden abgebucht alle (Tage)",
+    "installmentIntervalDaysPlaceholder": "Monatliche Abrechnung",
+    "installmentIntervalDaysHelp": "Für eine Karte mit monatlicher Abrechnung leer lassen. Für eine Karte wie Klarna, die alle 30 Tage abbucht, 30 eintragen."
   },
   "exportModal": {
     "title": "{name} exportieren",

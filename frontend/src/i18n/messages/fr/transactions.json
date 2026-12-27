@@ -83,7 +83,8 @@
     "show": "Afficher les informations du compte",
     "nextInstallment": "Prochaine échéance",
     "finalPayment": "Paiement final",
-    "amountDueOn": "{amount}, dû le {date}"
+    "amountDueOn": "{amount}, dû le {date}",
+    "availableCredit": "Crédit disponible"
   },
   "page": {
     "title": "Transactions",
@@ -251,6 +252,14 @@
       "allDetails": "Tous les détails",
       "transactionForm": "Formulaire de transaction",
       "transactionFormHelp": "Saisir les transactions dans un formulaire à côté du registre plutôt que dans le registre lui-même"
+    },
+    "installments": {
+      "deleteTitle": "Supprimer une échéance",
+      "deleteMessage": "Ceci est l'échéance {number} sur {count} d'un achat. Que voulez-vous supprimer ?",
+      "onlyThis": "Seulement cette échéance",
+      "wholePurchase": "L'achat entier (toutes les échéances)",
+      "cancel": "Annuler",
+      "groupDeleted": "{deleted, plural, one {# échéance supprimée} other {# échéances supprimées}}{kept, plural, =0 {} one {; # échéance rapprochée conservée} other {; # échéances rapprochées conservées}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "Virement : {account}",
       "more": "Plus",
       "moreTitle": "Ouvrir le formulaire complet de la transaction pour cette saisie"
+    },
+    "installments": {
+      "count": "Nombre d'échéances",
+      "help": "Chaque date et montant peut être modifié ci-dessous. La dernière échéance absorbe les centimes.",
+      "needsPurchase": "Les échéances concernent un achat : choisissez une catégorie de dépense ou saisissez un montant négatif.",
+      "statementDaysMissing": "<link>Indiquez le jour de clôture et le jour d'échéance de la carte</link> pour saisir un achat en plusieurs fois.",
+      "foreignUnsupported": "Les échéances ne sont possibles que pour des montants dans la devise de la carte, pas en {currency}.",
+      "firstCharge": "Premier prélèvement",
+      "everyDays": "Cette carte prélève tous les {days} jours.",
+      "planLabel": "Échéances",
+      "loading": "Calcul des échéances...",
+      "previewFailed": "Impossible de calculer les échéances.",
+      "retry": "Réessayer",
+      "summary": "{count} échéances de {amount}, la première le {firstDate}, total {total}",
+      "rowNumber": "{number} sur {count}",
+      "rowDate": "Date de l'échéance {number}",
+      "rowAmount": "Montant de l'échéance {number}",
+      "sumIncomplete": "Renseignez tous les montants.",
+      "sumMatches": "Somme des échéances : {sum}",
+      "sumDiffers": "Somme des échéances : {sum}, écart de {difference} avec le total.",
+      "notReady": "Les échéances ne sont pas prêtes : vérifiez les dates et que leur somme égale le total.",
+      "created": "Achat enregistré en {count} échéances"
     }
   },
   "splitEditor": {

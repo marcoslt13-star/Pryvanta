@@ -83,7 +83,8 @@
     "show": "Mostrar información de cuenta",
     "nextInstallment": "Próxima cuota",
     "finalPayment": "Pago final",
-    "amountDueOn": "{amount}, vence el {date}"
+    "amountDueOn": "{amount}, vence el {date}",
+    "availableCredit": "Crédito disponible"
   },
   "page": {
     "title": "Transacciones",
@@ -251,6 +252,14 @@
       "allDetails": "Todos los detalles",
       "transactionForm": "Formulario de transacción",
       "transactionFormHelp": "Introducir transacciones en un formulario junto al registro, en lugar de en el propio registro"
+    },
+    "installments": {
+      "deleteTitle": "Eliminar cuota",
+      "deleteMessage": "Esta es la cuota {number} de {count} de una compra. ¿Qué quieres eliminar?",
+      "onlyThis": "Solo esta cuota",
+      "wholePurchase": "La compra completa (todas las cuotas)",
+      "cancel": "Cancelar",
+      "groupDeleted": "{deleted, plural, one {# cuota eliminada} other {# cuotas eliminadas}}{kept, plural, =0 {} one {; # cuota conciliada conservada} other {; # cuotas conciliadas conservadas}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "Transferencia : {account}",
       "more": "Más",
       "moreTitle": "Abrir el formulario completo de la transacción para esta entrada"
+    },
+    "installments": {
+      "count": "Número de cuotas",
+      "help": "Cada fecha e importe se puede cambiar abajo. La última cuota absorbe los céntimos.",
+      "needsPurchase": "Las cuotas son para una compra: elige una categoría de gasto o introduce un importe negativo.",
+      "statementDaysMissing": "<link>Indica el día de cierre y el día de vencimiento de la tarjeta</link> para registrar una compra en cuotas.",
+      "foreignUnsupported": "Las cuotas solo están disponibles para importes en la moneda de la tarjeta, no en {currency}.",
+      "firstCharge": "Primer cargo",
+      "everyDays": "Esta tarjeta cobra cada {days} días.",
+      "planLabel": "Cuotas",
+      "loading": "Calculando cuotas...",
+      "previewFailed": "No se pudieron calcular las cuotas.",
+      "retry": "Reintentar",
+      "summary": "{count} cuotas de {amount}, la primera el {firstDate}, total {total}",
+      "rowNumber": "{number} de {count}",
+      "rowDate": "Fecha de la cuota {number}",
+      "rowAmount": "Importe de la cuota {number}",
+      "sumIncomplete": "Rellena todos los importes.",
+      "sumMatches": "Suma de las cuotas: {sum}",
+      "sumDiffers": "Suma de las cuotas: {sum}, a {difference} del total.",
+      "notReady": "Las cuotas aún no están listas: revisa las fechas y que sumen el total.",
+      "created": "Compra guardada en {count} cuotas"
     }
   },
   "splitEditor": {

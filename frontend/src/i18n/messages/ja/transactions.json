@@ -83,7 +83,8 @@
     "show": "口座情報を表示",
     "nextInstallment": "次回の返済額",
     "finalPayment": "最終返済額",
-    "amountDueOn": "{amount}（期日 {date}）"
+    "amountDueOn": "{amount}（期日 {date}）",
+    "availableCredit": "利用可能枠"
   },
   "page": {
     "title": "取引",
@@ -251,6 +252,14 @@
       "allDetails": "すべての詳細",
       "transactionForm": "取引フォーム",
       "transactionFormHelp": "取引を登録簿の中ではなく、その横のフォームで入力します"
+    },
+    "installments": {
+      "deleteTitle": "分割払いを削除",
+      "deleteMessage": "これは購入の{count}回払いのうち{number}回目です。何を削除しますか？",
+      "onlyThis": "この回のみ",
+      "wholePurchase": "購入全体（すべての回）",
+      "cancel": "キャンセル",
+      "groupDeleted": "{deleted, plural, other {#件の分割払いを削除しました}}{kept, plural, =0 {} other {（照合済みの#件は保持）}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "振替 : {account}",
       "more": "詳細",
       "moreTitle": "この入力の取引フォーム全体を開く"
+    },
+    "installments": {
+      "count": "分割回数",
+      "help": "各日付と金額は下で変更できます。端数は最終回に加算されます。",
+      "needsPurchase": "分割払いは購入が対象です。支出カテゴリを選ぶか、マイナスの金額を入力してください。",
+      "statementDaysMissing": "分割払いの購入を入力するには、<link>カードの締め日と支払日を設定してください</link>。",
+      "foreignUnsupported": "分割払いはカードの通貨の金額のみ利用できます（{currency} は不可）。",
+      "firstCharge": "初回請求",
+      "everyDays": "このカードは{days}日ごとに請求します。",
+      "planLabel": "分割払い",
+      "loading": "分割払いを計算中...",
+      "previewFailed": "分割払いを計算できませんでした。",
+      "retry": "再試行",
+      "summary": "{amount} の{count}回払い、初回 {firstDate}、合計 {total}",
+      "rowNumber": "{count}回中{number}回目",
+      "rowDate": "{number}回目の日付",
+      "rowAmount": "{number}回目の金額",
+      "sumIncomplete": "すべての金額を入力してください。",
+      "sumMatches": "分割払いの合計: {sum}",
+      "sumDiffers": "分割払いの合計: {sum}、総額との差 {difference}。",
+      "notReady": "分割払いの準備ができていません。日付と合計が総額に一致するか確認してください。",
+      "created": "{count}回払いで購入を保存しました"
     }
   },
   "splitEditor": {

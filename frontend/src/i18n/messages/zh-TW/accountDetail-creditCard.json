@@ -5,7 +5,9 @@
     "availableCredit": "可用額度",
     "utilization": "使用率",
     "interestRate": "利率",
-    "notSet": "未設定"
+    "notSet": "未設定",
+    "availableUnknown": "未回傳此帳戶的可用額度。請重新整理頁面再讀取",
+    "pendingInstallmentsNote": "扣除尚未到期的分期 {amount} 後"
   },
   "statement": {
     "title": "本期對帳單週期",
@@ -73,5 +75,9 @@
     "toastFailed": "提交付款失敗",
     "fillRequired": "請選擇金額、付款科目和日期"
   },
-  "loadFailed": "載入信用卡詳情失敗"
+  "loadFailed": "載入信用卡詳情失敗",
+  "overLimit": {
+    "body": "可用額度為負數。可能是此卡已超過記錄的額度，或記錄的額度已過時（銀行已提高而帳戶未修改）。",
+    "editLimit": "編輯信用額度"
+  }
 }

@@ -431,7 +431,9 @@
     "tooltipUsed": "已使用",
     "tooltipAvailable": "可用",
     "pdfTitle": "信用使用率",
-    "noRate": "無匯率"
+    "noRate": "無匯率",
+    "availableUnknown": "未回傳",
+    "unknownAccountsNote": "未計入合計：未回傳 {accounts} 的可用額度。請重新整理頁面再讀取。"
   },
   "currencyExposure": {
     "empty": "找不到投資持倉。請新增證券以查看貨幣曝險。",

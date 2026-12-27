@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "Transaksi {action} dihapus",
       "transferredSecurity": "Sekuritas dipindahkan antar akun",
       "updatedSecurityTransfer": "Transfer sekuritas diperbarui",
-      "ranTransactionRule": "Aturan “{name}” dijalankan pada {count, plural, other {# transaksi}}"
+      "ranTransactionRule": "Aturan “{name}” dijalankan pada {count, plural, other {# transaksi}}",
+      "createdInstallmentPurchase": "Membuat pembelian dalam {count} cicilan: {payee} {amount}",
+      "deletedInstallmentPurchase": "Menghapus {count} cicilan dari sebuah pembelian"
     },
     "undonePrefix": "Dibatalkan: {description}",
     "redonePrefix": "Diulangi: {description}",

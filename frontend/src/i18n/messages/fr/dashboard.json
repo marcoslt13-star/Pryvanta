@@ -707,13 +707,15 @@
     "empty": "Aucun compte de crédit avec une limite définie.",
     "utilization": "Utilisation",
     "used": "Utilisé",
-    "noRate": "indisponible (pas de taux {currency})"
+    "noRate": "indisponible (pas de taux {currency})",
+    "availableUnknown": "Non communiqué"
   },
   "creditUtilizationTotal": {
     "title": "Utilisation totale du crédit",
     "empty": "Aucun compte de crédit avec une limite définie.",
     "used": "Utilisé",
-    "available": "Disponible"
+    "available": "Disponible",
+    "unknownAccountsNote": "Exclu des totaux : le crédit disponible de {accounts} n'a pas été communiqué. Rechargez la page pour le relire."
   },
   "sectorWeightings": {
     "title": "Répartition sectorielle",

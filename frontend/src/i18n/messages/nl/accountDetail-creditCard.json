@@ -5,7 +5,9 @@
     "availableCredit": "Beschikbaar krediet",
     "utilization": "Benutting",
     "interestRate": "Rentepercentage",
-    "notSet": "Niet ingesteld"
+    "notSet": "Niet ingesteld",
+    "availableUnknown": "Het beschikbare krediet is voor deze rekening niet gemeld. Herlaad de pagina om het opnieuw te lezen",
+    "pendingInstallmentsNote": "Na {amount} aan nog komende termijnen"
   },
   "statement": {
     "title": "Huidige afschriftperiode",
@@ -73,5 +75,9 @@
     "toastFailed": "Verzenden van betaling mislukt",
     "fillRequired": "Kies een bedrag, een betaalrekening en een datum"
   },
-  "loadFailed": "Laden van creditcardgegevens mislukt"
+  "loadFailed": "Laden van creditcardgegevens mislukt",
+  "overLimit": {
+    "body": "Het beschikbare krediet is negatief. Of de kaart zit boven de vastgelegde limiet, of die limiet is verouderd (de bank heeft hem verhoogd en de rekening is niet aangepast).",
+    "editLimit": "Kredietlimiet bewerken"
+  }
 }

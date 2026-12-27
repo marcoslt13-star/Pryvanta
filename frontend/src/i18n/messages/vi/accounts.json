@@ -115,7 +115,8 @@
     "neverReconciled": "Chưa bao giờ",
     "lastReconciledOn": "Đã đối soát ngày {date}",
     "neverReconciledCard": "Chưa từng đối soát",
-    "unreconciledCard": "{count, plural, other {{formatted} chưa đối soát}}"
+    "unreconciledCard": "{count, plural, other {{formatted} chưa đối soát}}",
+    "available": "Khả dụng: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Môi giới",
@@ -217,7 +218,10 @@
       "openingBalance": "Số dư đầu kỳ tiền mặt",
       "accountNumber": "Số tài khoản tiền mặt (tùy chọn)",
       "descriptionField": "Mô tả tiền mặt (tùy chọn)"
-    }
+    },
+    "installmentIntervalDays": "Kỳ góp được thu mỗi (ngày)",
+    "installmentIntervalDaysPlaceholder": "Sao kê hằng tháng",
+    "installmentIntervalDaysHelp": "Để trống cho thẻ sao kê hằng tháng. Nhập 30 cho thẻ như Klarna thu mỗi 30 ngày."
   },
   "exportModal": {
     "title": "Xuất {name}",

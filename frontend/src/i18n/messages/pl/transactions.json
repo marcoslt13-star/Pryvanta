@@ -83,7 +83,8 @@
     "show": "Pokaż informacje o koncie",
     "nextInstallment": "Następna rata",
     "finalPayment": "Płatność końcowa",
-    "amountDueOn": "{amount}, termin {date}"
+    "amountDueOn": "{amount}, termin {date}",
+    "availableCredit": "Dostępny kredyt"
   },
   "page": {
     "title": "Transakcje",
@@ -251,6 +252,14 @@
       "allDetails": "Wszystkie szczegóły",
       "transactionForm": "Formularz transakcji",
       "transactionFormHelp": "Wprowadzaj transakcje w formularzu obok rejestru zamiast w samym rejestrze"
+    },
+    "installments": {
+      "deleteTitle": "Usuń ratę",
+      "deleteMessage": "To jest rata {number} z {count} zakupu. Co chcesz usunąć?",
+      "onlyThis": "Tylko tę ratę",
+      "wholePurchase": "Cały zakup (wszystkie raty)",
+      "cancel": "Anuluj",
+      "groupDeleted": "{deleted, plural, one {Usunięto # ratę} few {Usunięto # raty} many {Usunięto # rat} other {Usunięto # raty}}{kept, plural, =0 {} one {; zachowano # uzgodnioną ratę} few {; zachowano # uzgodnione raty} many {; zachowano # uzgodnionych rat} other {; zachowano # uzgodnionej raty}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "Przelew : {account}",
       "more": "Więcej",
       "moreTitle": "Otwórz pełny formularz transakcji dla tego wpisu"
+    },
+    "installments": {
+      "count": "Liczba rat",
+      "help": "Każdą datę i kwotę można zmienić poniżej. Ostatnia rata przejmuje grosze.",
+      "needsPurchase": "Raty dotyczą zakupu: wybierz kategorię wydatku lub wpisz kwotę ujemną.",
+      "statementDaysMissing": "<link>Ustaw dzień zamknięcia i dzień płatności karty</link>, aby wprowadzić zakup na raty.",
+      "foreignUnsupported": "Raty są dostępne tylko dla kwot w walucie karty, nie w {currency}.",
+      "firstCharge": "Pierwsza płatność",
+      "everyDays": "Ta karta pobiera co {days} dni.",
+      "planLabel": "Raty",
+      "loading": "Obliczanie rat...",
+      "previewFailed": "Nie udało się obliczyć rat.",
+      "retry": "Spróbuj ponownie",
+      "summary": "{count} rat po {amount}, pierwsza {firstDate}, łącznie {total}",
+      "rowNumber": "{number} z {count}",
+      "rowDate": "Data raty {number}",
+      "rowAmount": "Kwota raty {number}",
+      "sumIncomplete": "Uzupełnij wszystkie kwoty.",
+      "sumMatches": "Suma rat: {sum}",
+      "sumDiffers": "Suma rat: {sum}, różnica {difference} względem kwoty.",
+      "notReady": "Raty nie są jeszcze gotowe: sprawdź daty i czy sumują się do kwoty.",
+      "created": "Zakup zapisany w {count} ratach"
     }
   },
   "splitEditor": {

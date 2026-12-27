@@ -115,7 +115,8 @@
     "neverReconciled": "Jamais",
     "lastReconciledOn": "Rapproché le {date}",
     "neverReconciledCard": "Jamais rapproché",
-    "unreconciledCard": "{count, plural, one {{formatted} non rapprochée} other {{formatted} non rapprochées}}"
+    "unreconciledCard": "{count, plural, one {{formatted} non rapprochée} other {{formatted} non rapprochées}}",
+    "available": "Disponible : {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Courtage",
@@ -217,7 +218,10 @@
       "openingBalance": "Solde initial des liquidités",
       "accountNumber": "Numéro du compte de liquidités (facultatif)",
       "descriptionField": "Description des liquidités (facultatif)"
-    }
+    },
+    "installmentIntervalDays": "Échéances prélevées tous les (jours)",
+    "installmentIntervalDaysPlaceholder": "Relevé mensuel",
+    "installmentIntervalDaysHelp": "Laissez vide pour une carte à relevé mensuel. Saisissez 30 pour une carte comme Klarna qui prélève tous les 30 jours."
   },
   "exportModal": {
     "title": "Exporter {name}",

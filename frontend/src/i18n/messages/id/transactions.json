@@ -83,7 +83,8 @@
     "show": "Tampilkan info akun",
     "nextInstallment": "Angsuran Berikutnya",
     "finalPayment": "Pembayaran Akhir",
-    "amountDueOn": "{amount}, jatuh tempo {date}"
+    "amountDueOn": "{amount}, jatuh tempo {date}",
+    "availableCredit": "Kredit Tersedia"
   },
   "page": {
     "title": "Transaksi",
@@ -251,6 +252,14 @@
       "allDetails": "Semua detail",
       "transactionForm": "Formulir Transaksi",
       "transactionFormHelp": "Masukkan transaksi di formulir di samping register, bukan di register itu sendiri"
+    },
+    "installments": {
+      "deleteTitle": "Hapus cicilan",
+      "deleteMessage": "Ini cicilan {number} dari {count} sebuah pembelian. Apa yang ingin Anda hapus?",
+      "onlyThis": "Hanya cicilan ini",
+      "wholePurchase": "Seluruh pembelian (semua cicilan)",
+      "cancel": "Batal",
+      "groupDeleted": "{deleted, plural, other {# cicilan dihapus}}{kept, plural, =0 {} other {; # cicilan yang sudah direkonsiliasi dipertahankan}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "Transfer : {account}",
       "more": "Lainnya",
       "moreTitle": "Buka formulir transaksi lengkap untuk entri ini"
+    },
+    "installments": {
+      "count": "Jumlah cicilan",
+      "help": "Setiap tanggal dan jumlah dapat diubah di bawah. Cicilan terakhir menampung sisa sen.",
+      "needsPurchase": "Cicilan untuk pembelian: pilih kategori pengeluaran atau masukkan jumlah negatif.",
+      "statementDaysMissing": "<link>Atur tanggal tutup buku dan jatuh tempo kartu</link> untuk memasukkan pembelian cicilan.",
+      "foreignUnsupported": "Cicilan hanya tersedia untuk jumlah dalam mata uang kartu, bukan {currency}.",
+      "firstCharge": "Tagihan pertama",
+      "everyDays": "Kartu ini menagih setiap {days} hari.",
+      "planLabel": "Cicilan",
+      "loading": "Menghitung cicilan...",
+      "previewFailed": "Cicilan tidak dapat dihitung.",
+      "retry": "Coba lagi",
+      "summary": "{count} cicilan sebesar {amount}, pertama {firstDate}, total {total}",
+      "rowNumber": "{number} dari {count}",
+      "rowDate": "Tanggal cicilan {number}",
+      "rowAmount": "Jumlah cicilan {number}",
+      "sumIncomplete": "Isi semua jumlah.",
+      "sumMatches": "Total cicilan: {sum}",
+      "sumDiffers": "Total cicilan: {sum}, selisih {difference} dari total.",
+      "notReady": "Cicilan belum siap: periksa tanggal dan pastikan jumlahnya sama dengan total.",
+      "created": "Pembelian disimpan dalam {count} cicilan"
     }
   },
   "splitEditor": {

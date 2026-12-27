@@ -707,13 +707,15 @@
     "empty": "한도가 설정된 신용 계정이 없습니다.",
     "utilization": "활용도",
     "used": "사용액",
-    "noRate": "사용 불가 ({currency} 환율 없음)"
+    "noRate": "사용 불가 ({currency} 환율 없음)",
+    "availableUnknown": "보고되지 않음"
   },
   "creditUtilizationTotal": {
     "title": "총 신용 활용도",
     "empty": "한도가 설정된 신용 계정이 없습니다.",
     "used": "사용액",
-    "available": "가용 한도"
+    "available": "가용 한도",
+    "unknownAccountsNote": "합계에서 제외됨: {accounts}의 사용 가능 한도가 보고되지 않았습니다. 페이지를 새로고침해 다시 읽으세요."
   },
   "sectorWeightings": {
     "title": "섹터 배분",

@@ -83,7 +83,8 @@
     "show": "Mostra info conto",
     "nextInstallment": "Prossima rata",
     "finalPayment": "Pagamento finale",
-    "amountDueOn": "{amount}, scade il {date}"
+    "amountDueOn": "{amount}, scade il {date}",
+    "availableCredit": "Credito disponibile"
   },
   "page": {
     "title": "Transazioni",
@@ -251,6 +252,14 @@
       "allDetails": "Tutti i dettagli",
       "transactionForm": "Modulo transazione",
       "transactionFormHelp": "Inserisci le transazioni in un modulo accanto al registro, anziché nel registro stesso"
+    },
+    "installments": {
+      "deleteTitle": "Elimina rata",
+      "deleteMessage": "Questa è la rata {number} di {count} di un acquisto. Cosa vuoi eliminare?",
+      "onlyThis": "Solo questa rata",
+      "wholePurchase": "L'intero acquisto (tutte le rate)",
+      "cancel": "Annulla",
+      "groupDeleted": "{deleted, plural, one {# rata eliminata} other {# rate eliminate}}{kept, plural, =0 {} one {; # rata riconciliata mantenuta} other {; # rate riconciliate mantenute}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "Trasferimento : {account}",
       "more": "Altro",
       "moreTitle": "Apri il modulo completo della transazione per questa voce"
+    },
+    "installments": {
+      "count": "Numero di rate",
+      "help": "Ogni data e importo si può cambiare qui sotto. L'ultima rata assorbe i centesimi.",
+      "needsPurchase": "Le rate riguardano un acquisto: scegli una categoria di spesa o inserisci un importo negativo.",
+      "statementDaysMissing": "<link>Imposta il giorno di chiusura e di scadenza della carta</link> per inserire un acquisto a rate.",
+      "foreignUnsupported": "Le rate sono disponibili solo per importi nella valuta della carta, non in {currency}.",
+      "firstCharge": "Primo addebito",
+      "everyDays": "Questa carta addebita ogni {days} giorni.",
+      "planLabel": "Rate",
+      "loading": "Calcolo delle rate...",
+      "previewFailed": "Impossibile calcolare le rate.",
+      "retry": "Riprova",
+      "summary": "{count} rate da {amount}, la prima il {firstDate}, totale {total}",
+      "rowNumber": "{number} di {count}",
+      "rowDate": "Data della rata {number}",
+      "rowAmount": "Importo della rata {number}",
+      "sumIncomplete": "Compila tutti gli importi.",
+      "sumMatches": "Somma delle rate: {sum}",
+      "sumDiffers": "Somma delle rate: {sum}, scarto di {difference} dal totale.",
+      "notReady": "Le rate non sono pronte: controlla le date e che la somma sia pari al totale.",
+      "created": "Acquisto salvato in {count} rate"
     }
   },
   "splitEditor": {

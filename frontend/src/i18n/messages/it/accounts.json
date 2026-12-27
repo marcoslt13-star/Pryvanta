@@ -115,7 +115,8 @@
     "neverReconciled": "Mai",
     "lastReconciledOn": "Riconciliato il {date}",
     "neverReconciledCard": "Mai riconciliato",
-    "unreconciledCard": "{count, plural, one {{formatted} non riconciliata} other {{formatted} non riconciliate}}"
+    "unreconciledCard": "{count, plural, one {{formatted} non riconciliata} other {{formatted} non riconciliate}}",
+    "available": "Disponibile: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Intermediazione",
@@ -217,7 +218,10 @@
       "openingBalance": "Saldo iniziale liquidità",
       "accountNumber": "Numero conto liquidità (facoltativo)",
       "descriptionField": "Descrizione liquidità (facoltativo)"
-    }
+    },
+    "installmentIntervalDays": "Rate addebitate ogni (giorni)",
+    "installmentIntervalDaysPlaceholder": "Estratto mensile",
+    "installmentIntervalDaysHelp": "Lascia vuoto per una carta con estratto mensile. Inserisci 30 per una carta come Klarna che addebita ogni 30 giorni."
   },
   "exportModal": {
     "title": "Esporta {name}",

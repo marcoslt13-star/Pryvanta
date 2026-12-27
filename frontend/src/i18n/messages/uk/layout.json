@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "Видалено транзакцію {action}",
       "transferredSecurity": "Переведено цінні папери між рахунками",
       "updatedSecurityTransfer": "Оновлено переказ цінних паперів",
-      "ranTransactionRule": "{count, plural, one {Правило «{name}» запущено для # транзакції} few {Правило «{name}» запущено для # транзакцій} many {Правило «{name}» запущено для # транзакцій} other {Правило «{name}» запущено для # транзакцій}}"
+      "ranTransactionRule": "{count, plural, one {Правило «{name}» запущено для # транзакції} few {Правило «{name}» запущено для # транзакцій} many {Правило «{name}» запущено для # транзакцій} other {Правило «{name}» запущено для # транзакцій}}",
+      "createdInstallmentPurchase": "Створено покупку частинами, платежів {count}: {payee} {amount}",
+      "deletedInstallmentPurchase": "Видалено платежів за покупкою: {count}"
     },
     "undonePrefix": "Скасовано: {description}",
     "redonePrefix": "Повторено: {description}",

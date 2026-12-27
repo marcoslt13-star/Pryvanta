@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Een geboekte geplande transactie kan niet opnieuw worden uitgevoerd. Boek deze in plaats daarvan opnieuw vanuit Facturen & stortingen",
     "scheduledPostingUndoLaterOccurrence": "Er is sindsdien een latere keer van deze geplande transactie geboekt, dus deze boeking kan niet ongedaan worden gemaakt. Maak eerst de latere ongedaan of verwijder die",
     "scheduledPostingUndoCursorMoved": "Deze geplande transactie is sinds deze boeking verder gegaan (een keer is overgeslagen of de volgende datum is gewijzigd), dus de boeking kan niet ongedaan worden gemaakt. Verwijder in plaats daarvan de geboekte transactie",
-    "scheduledPostingUndoReferenceGone": "Iets dat deze geplande transactie gebruikte (een rekening, een effect of een valuta) is sindsdien verwijderd, dus de boeking kan niet ongedaan worden gemaakt. Verwijder in plaats daarvan de geboekte transactie"
+    "scheduledPostingUndoReferenceGone": "Iets dat deze geplande transactie gebruikte (een rekening, een effect of een valuta) is sindsdien verwijderd, dus de boeking kan niet ongedaan worden gemaakt. Verwijder in plaats daarvan de geboekte transactie",
+    "redoInstallmentCreateNotSupported": "Deze aankoop is in termijnen ingevoerd en kan niet opnieuw worden uitgevoerd. Voer hem opnieuw in"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Geef een wachtwoord of een e-mailuitnodiging op, niet beide.",
@@ -1167,7 +1168,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Alleen een overboeking in een splitsing kan een ontvangen bedrag hebben",
     "splitIdNotOnTransaction": "splitId {{ splitId }} is geen splitsregel van deze transactie. Lees de splitsregels van de transactie opnieuw en gebruik hun splitId-waarden.",
     "splitIdRepeated": "splitId {{ splitId }} wordt door meer dan één regel genoemd. Elke bestaande regel kan maar één keer worden voortgezet.",
-    "splitTagCarryAmbiguous": "Het is onduidelijk welke bestaande splitsingsregel elke opnieuw verzonden regel voortzet, en de regels hebben tags. Geef elke opnieuw verzonden regel de splitId van de regel die hij voortzet, zoals de splitsingsregels van de transactie zijn gelezen."
+    "splitTagCarryAmbiguous": "Het is onduidelijk welke bestaande splitsingsregel elke opnieuw verzonden regel voortzet, en de regels hebben tags. Geef elke opnieuw verzonden regel de splitId van de regel die hij voortzet, zoals de splitsingsregels van de transactie zijn gelezen.",
+    "statementDatesNeedOneCard": "Afschriftdatums kunnen alleen voor precies één creditcardrekening worden gelezen"
   },
   "users": {
     "userNotFound": "Gebruiker niet gevonden",
@@ -1400,5 +1402,16 @@
       "securities": "effecten",
       "retirementPlanKinds": "bijdragetypen van pensioenplannen"
     }
+  },
+  "installments": {
+    "accountNotCard": "Alleen een creditcardaankoop kan in termijnen worden betaald",
+    "statementDaysMissing": "Stel de afsluitdag en vervaldag van de kaart in voordat u een aankoop in termijnen invoert",
+    "notAPurchase": "Alleen een aankoop (negatief bedrag) kan in termijnen worden betaald",
+    "countInvalid": "Een aankoop wordt in 2 tot 99 termijnen betaald, op volgorde, één per termijn",
+    "sumMismatch": "De termijnen tellen niet op tot het totaal van de aankoop",
+    "amountInvalid": "Elke termijn moet een negatief bedrag zijn met niet meer decimalen dan de valuta heeft",
+    "dateBeforeStatement": "Een termijn moet na de afsluiting van het afschrift van de aankoop gedateerd zijn en nooit vóór de aankoop",
+    "structuralEdit": "Een termijn kan niet naar een andere rekening worden verplaatst, in een overboeking worden omgezet of gesplitst. Bewerk in plaats daarvan de aankoop",
+    "groupNotFound": "Aankoop in termijnen niet gevonden"
   }
 }

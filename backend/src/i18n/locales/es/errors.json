@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Una transacción programada registrada no se puede rehacer. Vuelva a registrarla desde Facturas y depósitos",
     "scheduledPostingUndoLaterOccurrence": "Desde entonces se ha registrado una ocurrencia posterior de esta transacción programada, por lo que este registro no se puede deshacer. Deshaga o elimine primero la posterior",
     "scheduledPostingUndoCursorMoved": "Esta transacción programada ha avanzado desde este registro (se omitió una ocurrencia o cambió su próxima fecha), por lo que el registro no se puede deshacer. Elimine la transacción registrada en su lugar",
-    "scheduledPostingUndoReferenceGone": "Algo que usaba esta transacción programada (una cuenta, un valor o una moneda) se ha eliminado desde entonces, por lo que el registro no se puede deshacer. Elimine la transacción registrada en su lugar"
+    "scheduledPostingUndoReferenceGone": "Algo que usaba esta transacción programada (una cuenta, un valor o una moneda) se ha eliminado desde entonces, por lo que el registro no se puede deshacer. Elimine la transacción registrada en su lugar",
+    "redoInstallmentCreateNotSupported": "Esta compra se registró en cuotas y no se puede rehacer. Vuelve a registrarla"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Proporciona una contraseña o una invitación por correo, no ambas.",
@@ -1167,7 +1168,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Solo una transferencia dentro de una división puede llevar una cantidad recibida",
     "splitIdNotOnTransaction": "splitId {{ splitId }} no es una línea de división de esta transacción. Vuelve a leer las líneas de división de la transacción y usa sus valores de splitId.",
     "splitIdRepeated": "splitId {{ splitId }} aparece en más de una línea. Cada línea existente solo se puede continuar una vez.",
-    "splitTagCarryAmbiguous": "No está claro qué línea de división existente continúa cada línea reenviada, y las líneas tienen etiquetas. Indique en cada línea reenviada el splitId de la línea que continúa, tal como se leyeron las líneas de división de la transacción."
+    "splitTagCarryAmbiguous": "No está claro qué línea de división existente continúa cada línea reenviada, y las líneas tienen etiquetas. Indique en cada línea reenviada el splitId de la línea que continúa, tal como se leyeron las líneas de división de la transacción.",
+    "statementDatesNeedOneCard": "Las fechas de extracto solo se pueden leer para exactamente una cuenta de tarjeta de crédito"
   },
   "users": {
     "userNotFound": "Usuario no encontrado",
@@ -1400,5 +1402,16 @@
       "securities": "valores",
       "retirementPlanKinds": "tipos de aportación de planes de jubilación"
     }
+  },
+  "installments": {
+    "accountNotCard": "Solo una compra con tarjeta de crédito puede pagarse en cuotas",
+    "statementDaysMissing": "Indica el día de cierre y el día de vencimiento de la tarjeta antes de registrar una compra en cuotas",
+    "notAPurchase": "Solo una compra (importe negativo) puede pagarse en cuotas",
+    "countInvalid": "Una compra se paga en 2 a 99 cuotas, listadas en orden, una por cuota",
+    "sumMismatch": "Las cuotas no suman el total de la compra",
+    "amountInvalid": "Cada cuota debe ser un importe negativo sin más decimales de los que tiene la moneda",
+    "dateBeforeStatement": "Una cuota debe tener fecha posterior al cierre del extracto de la compra y nunca anterior a la compra",
+    "structuralEdit": "Una cuota no puede moverse a otra cuenta, convertirse en transferencia ni dividirse. Edita la compra",
+    "groupNotFound": "Compra en cuotas no encontrada"
   }
 }

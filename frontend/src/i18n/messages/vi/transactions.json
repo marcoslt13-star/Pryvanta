@@ -83,7 +83,8 @@
     "show": "Hiển thị thông tin tài khoản",
     "nextInstallment": "Kỳ trả góp tiếp theo",
     "finalPayment": "Khoản thanh toán cuối",
-    "amountDueOn": "{amount}, đến hạn {date}"
+    "amountDueOn": "{amount}, đến hạn {date}",
+    "availableCredit": "Hạn mức khả dụng"
   },
   "page": {
     "title": "Giao tác",
@@ -251,6 +252,14 @@
       "allDetails": "Tất cả chi tiết",
       "transactionForm": "Biểu mẫu giao tác",
       "transactionFormHelp": "Nhập giao tác trong biểu mẫu bên cạnh sổ, thay vì ngay trong sổ"
+    },
+    "installments": {
+      "deleteTitle": "Xóa kỳ góp",
+      "deleteMessage": "Đây là kỳ {number} trên {count} của một giao dịch mua. Bạn muốn xóa gì?",
+      "onlyThis": "Chỉ kỳ này",
+      "wholePurchase": "Toàn bộ giao dịch mua (tất cả các kỳ)",
+      "cancel": "Hủy",
+      "groupDeleted": "{deleted, plural, other {Đã xóa # kỳ góp}}{kept, plural, =0 {} other {; giữ lại # kỳ đã đối soát}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "Chuyển khoản : {account}",
       "more": "Thêm",
       "moreTitle": "Mở biểu mẫu giao tác đầy đủ cho mục này"
+    },
+    "installments": {
+      "count": "Số kỳ góp",
+      "help": "Có thể sửa từng ngày và số tiền bên dưới. Kỳ cuối nhận phần lẻ.",
+      "needsPurchase": "Trả góp dành cho giao dịch mua: chọn danh mục chi hoặc nhập số âm.",
+      "statementDaysMissing": "<link>Đặt ngày chốt sao kê và ngày đến hạn của thẻ</link> để nhập giao dịch mua trả góp.",
+      "foreignUnsupported": "Trả góp chỉ áp dụng cho số tiền theo đơn vị tiền của thẻ, không phải {currency}.",
+      "firstCharge": "Lần thu đầu tiên",
+      "everyDays": "Thẻ này thu mỗi {days} ngày.",
+      "planLabel": "Các kỳ góp",
+      "loading": "Đang tính các kỳ góp...",
+      "previewFailed": "Không thể tính các kỳ góp.",
+      "retry": "Thử lại",
+      "summary": "{count} kỳ, mỗi kỳ {amount}, kỳ đầu {firstDate}, tổng {total}",
+      "rowNumber": "{number} trên {count}",
+      "rowDate": "Ngày của kỳ {number}",
+      "rowAmount": "Số tiền của kỳ {number}",
+      "sumIncomplete": "Nhập đầy đủ mọi số tiền.",
+      "sumMatches": "Tổng các kỳ: {sum}",
+      "sumDiffers": "Tổng các kỳ: {sum}, lệch {difference} so với tổng.",
+      "notReady": "Các kỳ góp chưa sẵn sàng: kiểm tra ngày và tổng phải khớp.",
+      "created": "Đã lưu giao dịch mua trả góp {count} kỳ"
     }
   },
   "splitEditor": {

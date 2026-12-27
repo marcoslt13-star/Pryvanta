@@ -83,7 +83,8 @@
     "show": "खाते की जानकारी दिखाएं",
     "nextInstallment": "अगली किस्त",
     "finalPayment": "अंतिम भुगतान",
-    "amountDueOn": "{amount}, देय {date}"
+    "amountDueOn": "{amount}, देय {date}",
+    "availableCredit": "उपलब्ध क्रेडिट"
   },
   "page": {
     "title": "लेन-देन",
@@ -251,6 +252,14 @@
       "allDetails": "सभी विवरण",
       "transactionForm": "लेन-देन फ़ॉर्म",
       "transactionFormHelp": "लेन-देन को रजिस्टर में नहीं, बल्कि उसके बगल में एक फ़ॉर्म में दर्ज करें"
+    },
+    "installments": {
+      "deleteTitle": "किस्त हटाएँ",
+      "deleteMessage": "यह एक खरीद की {count} में से {number} किस्त है। आप क्या हटाना चाहते हैं?",
+      "onlyThis": "केवल यह किस्त",
+      "wholePurchase": "पूरी खरीद (सभी किस्तें)",
+      "cancel": "रद्द करें",
+      "groupDeleted": "{deleted, plural, one {# किस्त हटाई गई} other {# किस्तें हटाई गईं}}{kept, plural, =0 {} one {; # मिलान की गई किस्त रखी गई} other {; # मिलान की गई किस्तें रखी गईं}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "ट्रांसफर : {account}",
       "more": "और",
       "moreTitle": "इस प्रविष्टि के लिए पूरा लेन-देन फ़ॉर्म खोलें"
+    },
+    "installments": {
+      "count": "किस्तों की संख्या",
+      "help": "हर तारीख और राशि नीचे बदली जा सकती है। बची हुई पाई आखिरी किस्त में जुड़ती है।",
+      "needsPurchase": "किस्तें खरीद के लिए हैं: खर्च श्रेणी चुनें या ऋणात्मक राशि भरें।",
+      "statementDaysMissing": "किस्तों में खरीद दर्ज करने के लिए <link>कार्ड का क्लोज़िंग दिन और देय दिन सेट करें</link>।",
+      "foreignUnsupported": "किस्तें केवल कार्ड की अपनी मुद्रा की राशि पर उपलब्ध हैं, {currency} पर नहीं।",
+      "firstCharge": "पहली कटौती",
+      "everyDays": "यह कार्ड हर {days} दिन में राशि लेता है।",
+      "planLabel": "किस्तें",
+      "loading": "किस्तें गिनी जा रही हैं...",
+      "previewFailed": "किस्तें नहीं गिनी जा सकीं।",
+      "retry": "फिर कोशिश करें",
+      "summary": "{amount} की {count} किस्तें, पहली {firstDate} को, कुल {total}",
+      "rowNumber": "{count} में से {number}",
+      "rowDate": "किस्त {number} की तारीख",
+      "rowAmount": "किस्त {number} की राशि",
+      "sumIncomplete": "सभी राशियाँ भरें।",
+      "sumMatches": "किस्तों का योग: {sum}",
+      "sumDiffers": "किस्तों का योग: {sum}, कुल से {difference} का अंतर।",
+      "notReady": "किस्तें अभी तैयार नहीं हैं: तारीखें जाँचें और देखें कि योग कुल के बराबर हो।",
+      "created": "खरीद {count} किस्तों में सहेजी गई"
     }
   },
   "splitEditor": {

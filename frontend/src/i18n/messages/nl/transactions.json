@@ -83,7 +83,8 @@
     "show": "Rekeninginfo tonen",
     "nextInstallment": "Volgende termijn",
     "finalPayment": "Slotbetaling",
-    "amountDueOn": "{amount}, vervalt op {date}"
+    "amountDueOn": "{amount}, vervalt op {date}",
+    "availableCredit": "Beschikbaar krediet"
   },
   "page": {
     "title": "Transacties",
@@ -251,6 +252,14 @@
       "allDetails": "Alle details",
       "transactionForm": "Transactieformulier",
       "transactionFormHelp": "Voer transacties in een formulier naast het register in, in plaats van in het register zelf"
+    },
+    "installments": {
+      "deleteTitle": "Termijn verwijderen",
+      "deleteMessage": "Dit is termijn {number} van {count} van een aankoop. Wat wilt u verwijderen?",
+      "onlyThis": "Alleen deze termijn",
+      "wholePurchase": "De hele aankoop (alle termijnen)",
+      "cancel": "Annuleren",
+      "groupDeleted": "{deleted, plural, one {# termijn verwijderd} other {# termijnen verwijderd}}{kept, plural, =0 {} one {; # afgestemde termijn behouden} other {; # afgestemde termijnen behouden}}"
     }
   },
   "row": {
@@ -636,6 +645,28 @@
       "transferAccount": "Overboeking : {account}",
       "more": "Meer",
       "moreTitle": "Het volledige transactieformulier voor deze invoer openen"
+    },
+    "installments": {
+      "count": "Aantal termijnen",
+      "help": "Elke datum en elk bedrag kan hieronder worden gewijzigd. De laatste termijn vangt de centen op.",
+      "needsPurchase": "Termijnen zijn voor een aankoop: kies een uitgavencategorie of voer een negatief bedrag in.",
+      "statementDaysMissing": "<link>Stel de afsluitdag en vervaldag van de kaart in</link> om een aankoop in termijnen in te voeren.",
+      "foreignUnsupported": "Termijnen zijn alleen mogelijk voor bedragen in de valuta van de kaart, niet in {currency}.",
+      "firstCharge": "Eerste incasso",
+      "everyDays": "Deze kaart int elke {days} dagen.",
+      "planLabel": "Termijnen",
+      "loading": "Termijnen berekenen...",
+      "previewFailed": "De termijnen konden niet worden berekend.",
+      "retry": "Opnieuw proberen",
+      "summary": "{count} termijnen van {amount}, eerste op {firstDate}, totaal {total}",
+      "rowNumber": "{number} van {count}",
+      "rowDate": "Datum van termijn {number}",
+      "rowAmount": "Bedrag van termijn {number}",
+      "sumIncomplete": "Vul alle bedragen in.",
+      "sumMatches": "Som van de termijnen: {sum}",
+      "sumDiffers": "Som van de termijnen: {sum}, {difference} verschil met het totaal.",
+      "notReady": "De termijnen zijn nog niet klaar: controleer de data en of ze samen het totaal vormen.",
+      "created": "Aankoop opgeslagen in {count} termijnen"
     }
   },
   "splitEditor": {

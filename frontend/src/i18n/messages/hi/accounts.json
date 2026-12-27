@@ -115,7 +115,8 @@
     "neverReconciled": "कभी नहीं",
     "lastReconciledOn": "{date} को मिलान किया गया",
     "neverReconciledCard": "कभी मिलान नहीं किया गया",
-    "unreconciledCard": "{count, plural, one {{formatted} असमाधानित} other {{formatted} असमाधानित}}"
+    "unreconciledCard": "{count, plural, one {{formatted} असमाधानित} other {{formatted} असमाधानित}}",
+    "available": "उपलब्ध: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "ब्रोकरेज",
@@ -217,7 +218,10 @@
       "openingBalance": "नकद प्रारंभिक शेष",
       "accountNumber": "नकद खाता संख्या (वैकल्पिक)",
       "descriptionField": "नकद विवरण (वैकल्पिक)"
-    }
+    },
+    "installmentIntervalDays": "किस्तें हर (दिन) ली जाती हैं",
+    "installmentIntervalDaysPlaceholder": "मासिक स्टेटमेंट",
+    "installmentIntervalDaysHelp": "मासिक स्टेटमेंट वाले कार्ड के लिए खाली छोड़ें। Klarna जैसे हर 30 दिन में लेने वाले कार्ड के लिए 30 भरें।"
   },
   "exportModal": {
     "title": "{name} निर्यात करें",

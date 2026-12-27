@@ -431,7 +431,9 @@
     "tooltipUsed": "Genutzt",
     "tooltipAvailable": "Verfügbar",
     "pdfTitle": "Kreditauslastung",
-    "noRate": "Kein Kurs"
+    "noRate": "Kein Kurs",
+    "availableUnknown": "Nicht gemeldet",
+    "unknownAccountsNote": "Nicht in den Summen enthalten: Der verfügbare Kredit von {accounts} wurde nicht gemeldet. Laden Sie die Seite neu, um ihn erneut abzurufen."
   },
   "currencyExposure": {
     "empty": "Keine Anlagebestände gefunden. Fügen Sie Wertpapiere hinzu, um das Währungsrisiko zu sehen.",

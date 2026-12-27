@@ -707,13 +707,15 @@
     "empty": "Brak kont kredytowych z ustawionym limitem.",
     "utilization": "Wykorzystanie",
     "used": "Wykorzystano",
-    "noRate": "niedostępne (brak kursu {currency})"
+    "noRate": "niedostępne (brak kursu {currency})",
+    "availableUnknown": "Nie podano"
   },
   "creditUtilizationTotal": {
     "title": "Całkowite wykorzystanie",
     "empty": "Brak kont kredytowych z ustawionym limitem.",
     "used": "Wykorzystano",
-    "available": "Dostępne"
+    "available": "Dostępne",
+    "unknownAccountsNote": "Pominięto w sumach: nie podano dostępnego kredytu dla {accounts}. Odśwież stronę, aby odczytać go ponownie."
   },
   "sectorWeightings": {
     "title": "Alokacja sektorowa",

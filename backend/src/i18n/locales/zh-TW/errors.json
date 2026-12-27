@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "已過帳的排程交易無法重做。請改為在帳單與存款中重新過帳",
     "scheduledPostingUndoLaterOccurrence": "此排程交易的後續一期已在此後過帳，因此無法復原此次過帳。請先復原或刪除後續那一期",
     "scheduledPostingUndoCursorMoved": "此排程交易在此次過帳後已向前推進（略過了某一期或變更了下一日期），因此無法復原此次過帳。請改為刪除已過帳的交易",
-    "scheduledPostingUndoReferenceGone": "此排程交易使用的某項內容（帳戶、證券或貨幣）此後已被刪除，因此無法復原此次過帳。請改為刪除已過帳的交易"
+    "scheduledPostingUndoReferenceGone": "此排程交易使用的某項內容（帳戶、證券或貨幣）此後已被刪除，因此無法復原此次過帳。請改為刪除已過帳的交易",
+    "redoInstallmentCreateNotSupported": "此消費以分期輸入，無法重做。請重新輸入"
   },
   "admin": {
     "passwordOrInviteNotBoth": "請提供密碼或電子郵件邀請，不能兩者同時提供。",
@@ -1167,7 +1168,8 @@
     "splitTransferTargetAmountRequiresTransfer": "只有拆分中的轉帳才能帶有收到金額",
     "splitIdNotOnTransaction": "splitId {{ splitId }} 不是此交易的拆分行。請重新讀取該交易的拆分行並使用其 splitId 值。",
     "splitIdRepeated": "splitId {{ splitId }} 被多行指定。每個現有行只能被延續一次。",
-    "splitTagCarryAmbiguous": "無法確定每個重新傳送的列延續的是哪一個現有拆分列，且這些列帶有標籤。請依讀取到的交易拆分列，為每個重新傳送的列提供其所延續列的 splitId。"
+    "splitTagCarryAmbiguous": "無法確定每個重新傳送的列延續的是哪一個現有拆分列，且這些列帶有標籤。請依讀取到的交易拆分列，為每個重新傳送的列提供其所延續列的 splitId。",
+    "statementDatesNeedOneCard": "帳單日期只能針對一個信用卡帳戶讀取"
   },
   "users": {
     "userNotFound": "找不到使用者",
@@ -1400,5 +1402,16 @@
       "securities": "證券",
       "retirementPlanKinds": "退休計畫提撥類型"
     }
+  },
+  "installments": {
+    "accountNotCard": "只有信用卡消費可以分期",
+    "statementDaysMissing": "輸入分期消費前，請先設定信用卡的結帳日與繳款日",
+    "notAPurchase": "只有消費（負數金額）可以分期",
+    "countInvalid": "消費分為 2 到 99 期，依序列出，每期一項",
+    "sumMismatch": "分期合計與消費總額不符",
+    "amountInvalid": "每期必須為負數，小數位數不得超過該幣別",
+    "dateBeforeStatement": "分期日期必須晚於該消費所在帳單的結帳日，且不得早於消費日期",
+    "structuralEdit": "分期不能移到其他帳戶、改為轉帳或分割。請改為編輯整筆消費",
+    "groupNotFound": "找不到分期消費"
   }
 }

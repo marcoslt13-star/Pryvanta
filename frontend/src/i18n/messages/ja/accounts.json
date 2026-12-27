@@ -115,7 +115,8 @@
     "neverReconciled": "未照合",
     "lastReconciledOn": "{date} に照合済み",
     "neverReconciledCard": "未照合",
-    "unreconciledCard": "{count, plural, other {未照合 {formatted} 件}}"
+    "unreconciledCard": "{count, plural, other {未照合 {formatted} 件}}",
+    "available": "利用可能: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "証券口座",
@@ -217,7 +218,10 @@
       "openingBalance": "現金の期首残高",
       "accountNumber": "現金口座番号 (任意)",
       "descriptionField": "現金の説明 (任意)"
-    }
+    },
+    "installmentIntervalDays": "分割払いの請求間隔（日）",
+    "installmentIntervalDaysPlaceholder": "毎月の明細",
+    "installmentIntervalDaysHelp": "毎月明細が出るカードは空欄にします。Klarna のように30日ごとに請求するカードは30を入力します。"
   },
   "exportModal": {
     "title": "{name} をエクスポート",

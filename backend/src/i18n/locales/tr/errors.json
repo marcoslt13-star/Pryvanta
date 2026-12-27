@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Kaydedilmiş zamanlanmış bir işlem yinelenemez. Bunun yerine Faturalar ve Mevduatlar sayfasından yeniden kaydedin",
     "scheduledPostingUndoLaterOccurrence": "Bu zamanlanmış işlemin daha sonraki bir tekrarı o zamandan beri kaydedildi, bu nedenle bu kayıt geri alınamaz. Önce sonrakini geri alın veya silin",
     "scheduledPostingUndoCursorMoved": "Bu zamanlanmış işlem bu kayıttan sonra ilerledi (bir tekrar atlandı veya sonraki tarihi değişti), bu nedenle kayıt geri alınamaz. Bunun yerine kaydedilen işlemi silin",
-    "scheduledPostingUndoReferenceGone": "Bu zamanlanmış işlemin kullandığı bir şey (bir hesap, bir menkul kıymet veya bir para birimi) o zamandan beri silindi, bu nedenle kayıt geri alınamaz. Bunun yerine kaydedilen işlemi silin"
+    "scheduledPostingUndoReferenceGone": "Bu zamanlanmış işlemin kullandığı bir şey (bir hesap, bir menkul kıymet veya bir para birimi) o zamandan beri silindi, bu nedenle kayıt geri alınamaz. Bunun yerine kaydedilen işlemi silin",
+    "redoInstallmentCreateNotSupported": "Bu alışveriş taksitli girildiği için yinelenemez. Yeniden girin"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Şifre veya e-posta daveti sağlayın, ikisini birden değil.",
@@ -1167,7 +1168,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Yalnızca bölmedeki bir transfer alınan tutar taşıyabilir",
     "splitIdNotOnTransaction": "splitId {{ splitId }} bu işlemin bir bölme satırı değil. İşlemin bölme satırlarını yeniden okuyun ve splitId değerlerini kullanın.",
     "splitIdRepeated": "splitId {{ splitId }} birden fazla satırda belirtilmiş. Mevcut her satır yalnızca bir kez sürdürülebilir.",
-    "splitTagCarryAmbiguous": "Yeniden gönderilen her satırın hangi mevcut bölme satırını devam ettirdiği belirsiz ve satırların etiketleri var. Yeniden gönderilen her satıra, işlemin bölme satırları okunduğu haliyle, devam ettirdiği satırın splitId değerini verin."
+    "splitTagCarryAmbiguous": "Yeniden gönderilen her satırın hangi mevcut bölme satırını devam ettirdiği belirsiz ve satırların etiketleri var. Yeniden gönderilen her satıra, işlemin bölme satırları okunduğu haliyle, devam ettirdiği satırın splitId değerini verin.",
+    "statementDatesNeedOneCard": "Ekstre tarihleri yalnızca tam olarak bir kredi kartı hesabı için okunabilir"
   },
   "users": {
     "userNotFound": "Kullanıcı bulunamadı",
@@ -1400,5 +1402,16 @@
       "securities": "menkul kıymet",
       "retirementPlanKinds": "emeklilik planı katkı türleri"
     }
+  },
+  "installments": {
+    "accountNotCard": "Yalnızca kredi kartı alışverişi taksitle ödenebilir",
+    "statementDaysMissing": "Taksitli alışveriş girmeden önce kartın hesap kesim gününü ve son ödeme gününü ayarlayın",
+    "notAPurchase": "Yalnızca bir alışveriş (eksi tutar) taksitle ödenebilir",
+    "countInvalid": "Bir alışveriş 2 ile 99 taksitte, sırayla, her taksit için bir satır olarak ödenir",
+    "sumMismatch": "Taksitlerin toplamı alışveriş tutarını vermiyor",
+    "amountInvalid": "Her taksit, para biriminden fazla ondalık basamağı olmayan eksi bir tutar olmalıdır",
+    "dateBeforeStatement": "Taksit, alışverişin ekstre kesiminden sonraki bir tarihte olmalı ve asla alışverişten önce olmamalıdır",
+    "structuralEdit": "Taksit başka hesaba taşınamaz, transfere dönüştürülemez veya bölünemez. Bunun yerine alışverişi düzenleyin",
+    "groupNotFound": "Taksitli alışveriş bulunamadı"
   }
 }

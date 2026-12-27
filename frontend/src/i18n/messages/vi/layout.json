@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "Đã xóa giao dịch {action}",
       "transferredSecurity": "Đã chuyển chứng khoán giữa các tài khoản",
       "updatedSecurityTransfer": "Đã cập nhật chuyển khoản chứng khoán",
-      "ranTransactionRule": "Đã chạy quy tắc “{name}” trên {count, plural, other {# giao dịch}}"
+      "ranTransactionRule": "Đã chạy quy tắc “{name}” trên {count, plural, other {# giao dịch}}",
+      "createdInstallmentPurchase": "Đã tạo giao dịch mua trả góp {count} kỳ: {payee} {amount}",
+      "deletedInstallmentPurchase": "Đã xóa {count} kỳ góp của một giao dịch mua"
     },
     "undonePrefix": "Đã hoàn tác: {description}",
     "redonePrefix": "Đã làm lại: {description}",

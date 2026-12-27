@@ -5,7 +5,9 @@
     "availableCredit": "Kullanılabilir Kredi",
     "utilization": "Kullanım Oranı",
     "interestRate": "Faiz Oranı",
-    "notSet": "Ayarlanmadı"
+    "notSet": "Ayarlanmadı",
+    "availableUnknown": "Bu hesap için kullanılabilir limit bildirilmedi. Yeniden okumak için sayfayı yenileyin",
+    "pendingInstallmentsNote": "Gelecek {amount} taksit düşüldükten sonra"
   },
   "statement": {
     "title": "Güncel Ekstre Dönemi",
@@ -73,5 +75,9 @@
     "toastFailed": "Ödeme gönderilemedi",
     "fillRequired": "Bir tutar, kaynak hesap ve tarih seçin"
   },
-  "loadFailed": "Kredi kartı ayrıntıları yüklenemedi"
+  "loadFailed": "Kredi kartı ayrıntıları yüklenemedi",
+  "overLimit": {
+    "body": "Kullanılabilir limit eksi. Ya kart kayıtlı limiti aştı ya da o limit güncel değil (banka yükseltti ve hesap düzenlenmedi).",
+    "editLimit": "Kredi limitini düzenle"
+  }
 }

@@ -707,13 +707,15 @@
     "empty": "Keine Kreditkonten mit festgelegtem Limit.",
     "utilization": "Auslastung",
     "used": "Genutzt",
-    "noRate": "nicht verfügbar (kein {currency}-Kurs)"
+    "noRate": "nicht verfügbar (kein {currency}-Kurs)",
+    "availableUnknown": "Nicht gemeldet"
   },
   "creditUtilizationTotal": {
     "title": "Gesamte Kreditauslastung",
     "empty": "Keine Kreditkonten mit festgelegtem Limit.",
     "used": "Genutzt",
-    "available": "Verfügbar"
+    "available": "Verfügbar",
+    "unknownAccountsNote": "Nicht in den Summen enthalten: Der verfügbare Kredit von {accounts} wurde nicht gemeldet. Laden Sie die Seite neu, um ihn erneut abzurufen."
   },
   "sectorWeightings": {
     "title": "Sektorallokation",
