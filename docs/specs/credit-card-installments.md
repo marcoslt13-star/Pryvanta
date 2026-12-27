@@ -307,9 +307,12 @@ into the card to what its statement owes. They are the only backend callers of
 panel's spending breakdown and its link into the register are the frontend's
 two reads of the cycle window
 (`frontend/src/components/accounts/credit-card-detail/CreditCardDetailView.tsx`).
-Budgets, balances, the register's order, reports and the forecast keep
-`transaction_date` by design: the due date is when an installment is paid,
-which is what the budget is meant to show.
+Balances, the register's order, reports and the forecast keep
+`transaction_date` by design: the due date is when an installment is paid. A
+budget counts every card purchase on the day it is paid: a purchase with no
+installments counts on its statement's due date (`budgetDateSql`,
+`backend/src/budgets/budget-card-date.sql.ts`), its exchange rate still that of
+the purchase date.
 
 ### 7.1 What the code does today (read 2026-12-12)
 

@@ -1,3 +1,4 @@
+import { budgetDateGroupColumns, budgetDateSql } from "./budget-card-date.sql";
 import type { ObjectLiteral, Repository, SelectQueryBuilder } from "typeorm";
 import { categoryTypeIs } from "../categories/category-type.util";
 import { Transaction } from "../transactions/entities/transaction.entity";
@@ -125,6 +126,8 @@ export async function readFloatRows(
   } = input;
   const claimed = [...input.claimedCategoryIds];
   const dateExpr = "TO_CHAR(t.transaction_date, 'YYYY-MM-DD')";
+  const budgetDateExpr = `TO_CHAR(${budgetDateSql("t")}, 'YYYY-MM-DD')`;
+  const budgetDateColumns = budgetDateGroupColumns("t");
   const rows: SpendingRow[] = [];
   // The budget's excluded accounts and the own-rate columns, as every line's
   // read applies them.
@@ -148,6 +151,7 @@ export async function readFloatRows(
     .select("COALESCE(t.category_id::text, '')", "key")
     .addSelect("t.currency_code", "currencyCode")
     .addSelect(dateExpr, "txDate")
+    .addSelect(budgetDateExpr, "budgetDate")
     .addSelect(
       `COALESCE(SUM(t.amount) FILTER (WHERE NOT (${wholeUncategorized} AND t.amount > 0)), 0)`,
       "total",
@@ -157,8 +161,8 @@ export async function readFloatRows(
       "skippedInflows",
     )
     .where("t.user_id = :userId", { userId })
-    .andWhere("t.transaction_date >= :periodStart", { periodStart })
-    .andWhere("t.transaction_date <= :periodEnd", { periodEnd })
+    .andWhere(`${budgetDateSql("t")} >= :periodStart`, { periodStart })
+    .andWhere(`${budgetDateSql("t")} <= :periodEnd`, { periodEnd })
     .andWhere("t.status != :void", { void: "VOID" })
     .andWhere("t.is_split = false")
     .andWhere(investmentLinkedTransactionExclusion("t"))
@@ -169,7 +173,10 @@ export async function readFloatRows(
     )
     .groupBy("t.category_id")
     .addGroupBy("t.currency_code")
-    .addGroupBy("t.transaction_date");
+    .addGroupBy("t.transaction_date")
+    .addGroupBy(budgetDateColumns[0])
+    .addGroupBy(budgetDateColumns[1])
+    .addGroupBy(budgetDateColumns[2]);
   if (paceThrough) wholeQb.addSelect("SUM(-LEAST(t.amount, 0))", "purchases");
   rows.push(...(await scoped(wholeQb).getRawMany()));
 
@@ -181,6 +188,7 @@ export async function readFloatRows(
     .select("COALESCE(s.category_id::text, '')", "key")
     .addSelect("t.currency_code", "currencyCode")
     .addSelect(dateExpr, "txDate")
+    .addSelect(budgetDateExpr, "budgetDate")
     .addSelect(
       `COALESCE(SUM(s.amount) FILTER (WHERE NOT (${splitUncategorized} AND s.amount > 0)), 0)`,
       "total",
@@ -190,8 +198,8 @@ export async function readFloatRows(
       "skippedInflows",
     )
     .where("t.user_id = :userId", { userId })
-    .andWhere("t.transaction_date >= :periodStart", { periodStart })
-    .andWhere("t.transaction_date <= :periodEnd", { periodEnd })
+    .andWhere(`${budgetDateSql("t")} >= :periodStart`, { periodStart })
+    .andWhere(`${budgetDateSql("t")} <= :periodEnd`, { periodEnd })
     .andWhere("t.status != :void", { void: "VOID" })
     .andWhere(investmentLinkedSplitExclusion("s"))
     .andWhere(assetValueChangeExclusionSql("t", "s"))
@@ -201,7 +209,10 @@ export async function readFloatRows(
     )
     .groupBy("s.category_id")
     .addGroupBy("t.currency_code")
-    .addGroupBy("t.transaction_date");
+    .addGroupBy("t.transaction_date")
+    .addGroupBy(budgetDateColumns[0])
+    .addGroupBy(budgetDateColumns[1])
+    .addGroupBy(budgetDateColumns[2]);
   if (paceThrough) splitQb.addSelect("SUM(-LEAST(s.amount, 0))", "purchases");
   rows.push(...(await scoped(splitQb).getRawMany()));
 
