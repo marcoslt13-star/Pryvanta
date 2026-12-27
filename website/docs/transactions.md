@@ -141,6 +141,12 @@ Click an attachment to preview it inside Pryvanta, in a window as tall as your s
 
 The register has an **Attachments** column with the count, and the **Attachments** filter (**Any**, **Yes**, **No**) finds the transactions still missing a receipt. Beside the attachments, **Add warranty** records a [warranty](warranties.md) for the purchase.
 
+### Read a Receipt Photo
+
+**Read receipt** fills a new transaction from a photo of a card payment slip. A phone opens its camera; a computer shows the webcam, or you can choose a JPEG, PNG or WebP file of up to 5 MB. The photo is sent to your AI provider, which needs a model that reads images (set it in **Settings**, **AI**).
+
+The usual form opens with the date, amount, payee, account and category that could be read, and the photo attached. Check it and press **Save**: nothing is written before that. A field that could not be read is left for you to fill in. Once saved, Pryvanta remembers which account the card belongs to and the shop's printed name.
+
 ---
 
 ## Quick Add

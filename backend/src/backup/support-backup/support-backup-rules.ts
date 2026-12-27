@@ -218,6 +218,7 @@ export const RULES: Record<string, TableRules> = {
     fx_fee_percent: keep, // public foreign-transaction fee rate
     statement_due_day: keep,
     statement_settlement_day: keep,
+    card_last_digits: drop,
     is_closed: keep,
     closed_date: keep,
     low_balance_threshold: scale, // a money figure, scaled like every amount

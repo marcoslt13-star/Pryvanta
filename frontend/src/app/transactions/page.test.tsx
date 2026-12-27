@@ -5176,7 +5176,10 @@ describe('TransactionsPage Quick Add', () => {
     const desktopOnly = screen.getByTestId('page-header-primary-action');
     expect(within(desktopOnly).getByRole('button', { name: 'Quick Add' })).toBeInTheDocument();
     expect(within(desktopOnly).getByText('+ New Transaction')).toBeInTheDocument();
-    expect(screen.queryByTestId('page-header-actions')).not.toBeInTheDocument();
+    // The slot drawn at every width holds Read receipt, never Quick Add.
+    const everyWidth = within(screen.getByTestId('page-header-actions'));
+    expect(everyWidth.getByRole('button', { name: 'Read receipt' })).toBeInTheDocument();
+    expect(everyWidth.queryByRole('button', { name: 'Quick Add' })).not.toBeInTheDocument();
   });
 
   describe('Back to report (issue #3061)', () => {
@@ -5194,10 +5197,9 @@ describe('TransactionsPage Quick Add', () => {
       expect(back.compareDocumentPosition(quickAdd) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
-    it('draws no button, and no action row, on a visit no report drilled into', async () => {
+    it('draws no way back on a visit no report drilled into', async () => {
       await renderPage();
       expect(screen.queryByRole('button', { name: 'Back to report' })).not.toBeInTheDocument();
-      expect(screen.queryByTestId('page-header-actions')).not.toBeInTheDocument();
     });
   });
 

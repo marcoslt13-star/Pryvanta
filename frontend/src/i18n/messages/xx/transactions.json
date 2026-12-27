@@ -1066,5 +1066,34 @@
     "skip": "[XX-Skip this occurrence-XX]",
     "notOwn": "[XX-This schedule belongs to the account's owner. Only they can change it, from their Bills & Deposits page.-XX]",
     "loadFailed": "[XX-The scheduled payment could not be opened. Try again.-XX]"
+  },
+  "receipt": {
+    "button": "[XX-Read receipt-XX]",
+    "title": "[XX-Read receipt-XX]",
+    "choose": "[XX-Choose photo-XX]",
+    "cancel": "[XX-Cancel-XX]",
+    "sentTo": "[XX-Choose a photo of the card receipt. It is sent to {provider} to be read.-XX]",
+    "sent": "[XX-Choose a photo of the card receipt. It is sent to your AI provider to be read.-XX]",
+    "notConfigured": "[XX-Reading a receipt needs an AI provider.-XX]",
+    "settingsLink": "[XX-Open AI settings-XX]",
+    "reading": "[XX-Reading the receipt. This can take a few minutes.-XX]",
+    "unreadable": "[XX-The receipt could not be read.-XX]",
+    "failed": "[XX-The receipt could not be read.-XX]",
+    "badFile": "[XX-Choose a JPEG, PNG or WebP photo of up to 5 MB.-XX]",
+    "retry": "[XX-Try another photo-XX]",
+    "manual": "[XX-Enter manually-XX]",
+    "notice": {
+      "check": "[XX-Filled in from the receipt. Check it before saving.-XX]",
+      "noDate": "[XX-The date was not read: check the date field.-XX]",
+      "noMerchant": "[XX-The shop name was not read.-XX]",
+      "noCurrency": "[XX-The currency was not read: check the amount.-XX]",
+      "unknownCard": "[XX-Card ending {card} has no account yet: choose one.-XX]",
+      "noAccount": "[XX-Choose the account.-XX]",
+      "duplicate": "[XX-A transaction with this account, date and amount already exists.-XX]"
+    },
+    "takePhoto": "[XX-Take photo-XX]",
+    "usePhoto": "[XX-Use photo-XX]",
+    "again": "[XX-Retake-XX]",
+    "noCamera": "[XX-The camera could not be opened. Allow it in the browser, or choose a file.-XX]"
   }
 }

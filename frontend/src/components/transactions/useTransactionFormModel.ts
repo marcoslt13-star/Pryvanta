@@ -263,6 +263,8 @@ export interface TransactionFormProps {
    * transaction shows no Warranties line.
    */
   onAddWarrantyAfterCreate?: (created: Transaction) => void;
+  /** Told the row a create wrote, before whatever the form does next. */
+  onCreated?: (created: Transaction) => void;
   /** Continue with the saved bank row; the host closes its modal before navigating. */
   onShareAfterCreate?: (created: Transaction) => void;
   /**
@@ -313,7 +315,7 @@ type TransactionMode = 'normal' | 'split' | 'transfer';
  * from this one model, so a save obeys the same rules whichever layout made it
  * (docs/specs/money-transaction-entry.md, section 2).
  */
-export function useTransactionFormModel({ transaction, duplicateFrom, defaultAccountId, defaultCategoryId, defaultDate, defaultPayee, draft, onSuccess, onDirtyChange, submitRef, onCreateAnother, initialStagedFiles, onAddWarranty, onAddWarrantyAfterCreate, onShareAfterCreate }: TransactionFormFieldsProps) {
+export function useTransactionFormModel({ transaction, duplicateFrom, defaultAccountId, defaultCategoryId, defaultDate, defaultPayee, draft, onSuccess, onDirtyChange, submitRef, onCreateAnother, initialStagedFiles, onAddWarranty, onAddWarrantyAfterCreate, onShareAfterCreate, onCreated }: TransactionFormFieldsProps) {
   const t = useTranslations('transactions');
   const th = useTranslations('help');
   const sharedT = useTranslations('sharedExpenses');
@@ -1943,6 +1945,7 @@ export function useTransactionFormModel({ transaction, duplicateFrom, defaultAcc
         // Remember the entry currency so the next new transaction pre-selects it
         // ('' when the account currency was used, which clears the stickiness).
         rememberTransactionCurrency(isForeign ? entryCurrency : '');
+        onCreated?.(created);
         await uploadStagedAttachments(created.id);
         finishAfterCreate(data.accountId, created, then);
       }
