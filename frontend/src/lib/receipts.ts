@@ -13,6 +13,8 @@ export interface ReceiptReading {
   payeeId: string | null;
   payeeName: string | null;
   accountId: string | null;
+  description: string | null;
+  tagIds: string[];
   possibleDuplicate: boolean;
 }
 

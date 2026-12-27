@@ -34,6 +34,8 @@ export function receiptDraft(
     ...(reading.payeeId ? { payeeId: reading.payeeId } : {}),
     ...(reading.payeeName ? { payeeName: reading.payeeName } : {}),
     ...(reading.categoryId ? { categoryId: reading.categoryId } : {}),
+    ...(reading.description ? { description: reading.description } : {}),
+    ...(reading.tagIds.length > 0 ? { tagIds: reading.tagIds } : {}),
     ...(signed === undefined
       ? {}
       : foreign

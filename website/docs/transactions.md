@@ -145,7 +145,7 @@ The register has an **Attachments** column with the count, and the **Attachments
 
 **Read receipt** fills a new transaction from a photo of a card payment slip. A phone opens its camera; a computer shows the webcam, or you can choose a JPEG, PNG or WebP file of up to 5 MB. The photo is sent to your AI provider, which needs a model that reads images (set it in **Settings**, **AI**).
 
-The usual form opens with the date, amount, payee, account and category that could be read, and the photo attached. Check it and press **Save**: nothing is written before that. A field that could not be read is left for you to fill in. Once saved, Pryvanta remembers which account the card belongs to and the shop's printed name.
+The usual form opens with the date, amount, payee, account and category that could be read, and the photo attached. Check it and press **Save**: nothing is written before that. For a shop you have paid before, the new entry repeats your last one there (account, category, tags and description); only the date and the amount come from the photo, and a card already linked to another account wins. A split is not repeated, because its line amounts change from one purchase to the next. A field that could not be read is left for you to fill in. Once saved, Pryvanta remembers which account the card belongs to and the shop's printed name.
 
 ---
 

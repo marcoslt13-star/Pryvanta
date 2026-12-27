@@ -18,6 +18,8 @@ const reading: ReceiptReading = {
   payeeId: null,
   payeeName: 'MEDITERRANEAMENTE',
   accountId: 'a1',
+  description: null,
+  tagIds: [],
   possibleDuplicate: false,
 };
 
@@ -31,6 +33,15 @@ describe('receiptDraft', () => {
       categoryId: 'c1',
       amount: -41.3,
     });
+  });
+
+  it("carries the last entry's description and tags", () => {
+    const draft = receiptDraft(
+      { ...reading, description: 'Weekly shop', tagIds: ['g1'] },
+      accounts,
+      'EUR',
+    );
+    expect(draft).toMatchObject({ description: 'Weekly shop', tagIds: ['g1'] });
   });
 
   it('keeps a refund positive', () => {

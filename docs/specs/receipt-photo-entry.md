@@ -33,6 +33,7 @@ person confirms or corrects it. Nothing is written before Save.
 | Payee | the existing payee of that name, else the name as read |
 | Account | the account linked to the card's last four digits, else that of the payee's last entry |
 | Category | the payee's last entry, else its default, else the model's pick among the user's categories |
+| Description, tags | the payee's last entry, else left empty |
 
 ## Rules
 
@@ -57,5 +58,5 @@ person confirms or corrects it. Nothing is written before Save.
 
 ## Not in phase 1
 
-Saving without confirmation, tag suggestions, matching a scheduled occurrence,
+Saving without confirmation, matching a scheduled occurrence,
 several receipts at once, PDF input and itemised invoices.

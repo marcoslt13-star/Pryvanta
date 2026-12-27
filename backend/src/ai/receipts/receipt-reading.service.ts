@@ -28,6 +28,9 @@ export interface ReceiptReadResult extends ReceiptReading {
   payeeId: string | null;
   payeeName: string | null;
   accountId: string | null;
+  /** From the payee's last entry; null and empty without one. */
+  description: string | null;
+  tagIds: string[];
   possibleDuplicate: boolean;
 }
 
@@ -179,8 +182,9 @@ export class ReceiptReadingService {
   }
 
   /**
-   * A known payee brings the category and account of its last entry, so a
-   * correction made once holds; the card read on this receipt wins over that.
+   * A known payee brings its last entry again, all but the date and the amount
+   * (and the reference number, which belongs to one purchase), so a correction
+   * made once holds; the card read on this receipt wins over that account.
    */
   private async resolve(
     userId: string,
@@ -218,6 +222,12 @@ export class ReceiptReadingService {
             .getOne()
         : null;
 
+      const tagged = last
+        ? await m
+            .getRepository(Transaction)
+            .findOne({ where: { id: last.id, userId }, relations: ["tags"] })
+        : null;
+
       const accountId = byCard?.id ?? last?.accountId ?? null;
       return {
         ...reading,
@@ -226,6 +236,8 @@ export class ReceiptReadingService {
         categoryId:
           last?.categoryId ?? payee?.defaultCategoryId ?? reading.categoryId,
         accountId,
+        description: last?.description ?? null,
+        tagIds: tagged?.tags?.map((tag) => tag.id) ?? [],
         possibleDuplicate: await this.hasSameEntry(
           m,
           userId,

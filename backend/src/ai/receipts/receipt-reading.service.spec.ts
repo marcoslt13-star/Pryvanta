@@ -95,4 +95,69 @@ describe("ReceiptReadingService", () => {
 
     expect(manager.query).not.toHaveBeenCalled();
   });
+
+  const slip = JSON.stringify({
+    date: "2026-12-27",
+    total: "41.30",
+    merchant: "SHOP ALVOR",
+  });
+  const lastEntryQuery = (row: unknown) => ({
+    innerJoin: jest.fn().mockReturnThis(),
+    where: jest.fn().mockReturnThis(),
+    andWhere: jest.fn().mockReturnThis(),
+    orderBy: jest.fn().mockReturnThis(),
+    addOrderBy: jest.fn().mockReturnThis(),
+    limit: jest.fn().mockReturnThis(),
+    getOne: jest.fn().mockResolvedValue(row),
+    getCount: jest.fn().mockResolvedValue(0),
+  });
+
+  it("repeats the known payee's last entry, all but date and amount", async () => {
+    aiService.complete.mockResolvedValue({ content: slip });
+    payees.resolveByName.mockResolvedValue({ id: "p1", name: "Shop" });
+    manager.getRepository.mockReturnValue({
+      ...repo,
+      createQueryBuilder: jest.fn(() =>
+        lastEntryQuery({
+          id: "t0",
+          accountId: "a1",
+          categoryId: "c1",
+          description: "Weekly shop",
+          referenceNumber: "123",
+          amount: -9,
+          transactionDate: "2026-01-02",
+        }),
+      ),
+    });
+    repo.findOne.mockResolvedValue({ tags: [{ id: "g1" }, { id: "g2" }] });
+
+    const response = await service.read("u1", photo);
+
+    expect(response).toMatchObject({
+      ok: true,
+      receipt: {
+        date: "2026-12-27",
+        amount: 41.3,
+        payeeId: "p1",
+        accountId: "a1",
+        categoryId: "c1",
+        description: "Weekly shop",
+        tagIds: ["g1", "g2"],
+      },
+    });
+    expect(response).not.toHaveProperty("receipt.referenceNumber");
+    expect(repo.findOne).toHaveBeenCalledWith({
+      where: { id: "t0", userId: "u1" },
+      relations: ["tags"],
+    });
+  });
+
+  it("proposes no description or tags for a payee not seen before", async () => {
+    aiService.complete.mockResolvedValue({ content: slip });
+    payees.resolveByName.mockResolvedValue(null);
+
+    await expect(service.read("u1", photo)).resolves.toMatchObject({
+      receipt: { description: null, tagIds: [] },
+    });
+  });
 });
