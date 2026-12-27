@@ -378,6 +378,21 @@ describe('AccountRow', () => {
       expect(screen.getByText('Limit: $5000.00')).toBeInTheDocument();
     });
 
+    it('shows the available credit under the limit, installments to come included', () => {
+      const props = createDefaultProps({
+        density: 'normal',
+        account: createAccount({
+          accountType: 'CREDIT_CARD',
+          currentBalance: -500,
+          creditLimit: 5000,
+          availableCredit: 4000,
+        }),
+      });
+      renderAccountRow(props);
+
+      expect(screen.getByText('Available: $4000.00')).toBeInTheDocument();
+    });
+
     it('does not display credit limit in dense density', () => {
       const props = createDefaultProps({
         density: 'dense',

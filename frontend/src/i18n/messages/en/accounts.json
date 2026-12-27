@@ -84,6 +84,7 @@
     "combinedUnknownValuation": "Some holdings in this account could not be converted into your reporting currency, so its total cannot be worked out. Add the missing exchange rate on the Currencies page.",
     "combinedUnknownNoPortfolio": "Holdings could not be loaded, so this account's total cannot be worked out",
     "limit": "Limit: {amount}",
+    "available": "Available: {amount}",
     "pairedWith": "Paired with {name}",
     "subtypeBrokerage": "Brokerage",
     "subtypeInvCash": "Inv. Cash",

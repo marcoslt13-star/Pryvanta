@@ -84,6 +84,7 @@
     "combinedUnknownValuation": "Algumas posições desta conta não puderam ser convertidas para a sua moeda de relatório, então o total não pode ser calculado. Adicione a taxa de câmbio que falta na página Moedas.",
     "combinedUnknownNoPortfolio": "Não foi possível carregar as posições, então o total desta conta não pode ser calculado",
     "limit": "Limite: {amount}",
+    "available": "Disponível: {amount}",
     "pairedWith": "Associada com {name}",
     "subtypeBrokerage": "Corretagem",
     "subtypeInvCash": "Numerário Inv.",

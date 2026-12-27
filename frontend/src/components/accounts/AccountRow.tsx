@@ -24,6 +24,7 @@ import { ProvisionalMark } from '@/components/ui/ProvisionalMark';
 import { sumProvisionalCounts } from '@/lib/provisional-amount';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useNumberFormat } from '@/hooks/useNumberFormat';
+import { availableCreditOf } from '@/lib/credit-utilization';
 import { ACCOUNT_COLUMN_TIER, ACCOUNT_NAME_CELL_FLEX } from './account-list-columns';
 
 export interface AccountActionLabels {
@@ -496,6 +497,9 @@ export const AccountRow = memo(function AccountRow({
   const unreconciledCount = unreconciledCountOf(account, logical);
   // Every figure in the row is in the account's own currency, named when that
   // is not the reader's. `Number` because a decimal column can arrive as text.
+  // The server's figure, which counts the installments still to come; null
+  // (unknown, or a closed card with none reported) shows no line.
+  const availableCredit = account.isClosed ? null : availableCreditOf(account);
   const formatInAccountCurrency = (amount: number) =>
     withCurrencyCode(
       formatCurrencyBase(Number(amount), account.currencyCode),
@@ -661,6 +665,17 @@ export const AccountRow = memo(function AccountRow({
               {density !== 'dense' && account.creditLimit && (
                 <div className="text-xs text-gray-500 dark:text-gray-400">
                   {t('row.limit', { amount: formatInAccountCurrency(account.creditLimit) })}
+                </div>
+              )}
+              {density !== 'dense' && account.creditLimit && availableCredit !== null && (
+                <div
+                  className={`text-xs ${
+                    availableCredit < 0
+                      ? 'text-red-600 dark:text-red-400'
+                      : 'text-gray-500 dark:text-gray-400'
+                  }`}
+                >
+                  {t('row.available', { amount: formatInAccountCurrency(availableCredit) })}
                 </div>
               )}
             </>
