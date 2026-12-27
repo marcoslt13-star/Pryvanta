@@ -14,6 +14,7 @@ import {
   ModelVerificationResult,
 } from "./ai-provider.interface";
 import {
+  carriesBinary,
   contentToPlainText,
   isContentBlocks,
   unsupportedAttachmentNote,
@@ -138,10 +139,17 @@ export class OpenAiProvider implements AiProvider {
       { role: "system", content: systemPrompt },
       ...messages
         .filter((m) => m.role === "user" || m.role === "assistant")
-        .map((m) => ({
-          role: m.role as "user" | "assistant",
-          content: contentToPlainText(m.content),
-        })),
+        .map((m) =>
+          m.role === "user" && carriesBinary(m.content)
+            ? {
+                role: "user" as const,
+                content: this.mapUserContent(m.content),
+              }
+            : {
+                role: m.role as "user" | "assistant",
+                content: contentToPlainText(m.content),
+              },
+        ),
     ];
   }
 
