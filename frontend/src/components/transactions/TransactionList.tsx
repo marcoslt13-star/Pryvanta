@@ -14,6 +14,8 @@ import { investmentsApi } from '@/lib/investments';
 import { getErrorMessage } from '@/lib/errors';
 import { offerUnsplitForRefusal } from '@/store/unsplitCashLegStore';
 import { splitTransferParent } from '@/lib/split-transfer-leg';
+import { installmentsApi } from '@/lib/installments';
+import { InstallmentDeleteDialog } from './InstallmentDeleteDialog';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ListTopToolbar, LIST_TOOLBAR_BUTTON_CLASS } from '@/components/ui/ListTopToolbar';
 import { ColumnChooserMenu, type ColumnChooserItem } from '@/components/ui/ColumnChooserMenu';
@@ -536,9 +538,39 @@ export function TransactionList({
     setActionSheet({ isOpen: false, transaction: null });
   }, []);
 
+  // An installment's delete asks first whether it is for that row or for the
+  // whole purchase.
+  const [installmentDelete, setInstallmentDelete] = useState<Transaction | null>(null);
+
   const handleDeleteClick = useCallback((transaction: Transaction) => {
+    if (transaction.installmentGroupId) {
+      setInstallmentDelete(transaction);
+      return;
+    }
     setDeleteConfirm({ isOpen: true, transaction });
   }, []);
+
+  /** Every unreconciled installment of the purchase; reconciled ones are kept. */
+  const deleteInstallmentGroup = useCallback(async () => {
+    const transaction = installmentDelete;
+    if (!transaction?.installmentGroupId) return;
+    setInstallmentDelete(null);
+    setDeletingId(transaction.id);
+    try {
+      const result = await installmentsApi.deleteGroup(transaction.installmentGroupId);
+      toast.success(
+        t('list.installments.groupDeleted', {
+          deleted: result.deleted,
+          kept: result.keptReconciled,
+        }),
+      );
+      onRefresh?.();
+    } catch (error) {
+      toast.error(getErrorMessage(error, t('list.delete.error')));
+    } finally {
+      setDeletingId(null);
+    }
+  }, [installmentDelete, onRefresh, t]);
 
   const handleDeleteConfirm = useCallback(async () => {
     const transaction = deleteConfirm.transaction;
@@ -1641,6 +1673,16 @@ export function TransactionList({
       />
 
       {/* Delete Confirmation Dialog */}
+      <InstallmentDeleteDialog
+        transaction={installmentDelete}
+        onChooseOne={() => {
+          setDeleteConfirm({ isOpen: true, transaction: installmentDelete });
+          setInstallmentDelete(null);
+        }}
+        onChooseAll={() => void deleteInstallmentGroup()}
+        onCancel={() => setInstallmentDelete(null)}
+      />
+
       <ConfirmDialog
         isOpen={deleteConfirm.isOpen}
         title={

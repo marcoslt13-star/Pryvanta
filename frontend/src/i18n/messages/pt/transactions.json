@@ -252,6 +252,14 @@
       "allDetails": "Todos os detalhes",
       "transactionForm": "Formulário de transação",
       "transactionFormHelp": "Introduzir transações num formulário ao lado do registo, em vez de no próprio registo"
+    },
+    "installments": {
+      "deleteTitle": "Eliminar prestação",
+      "deleteMessage": "Esta é a prestação {number} de {count} de uma compra. O que pretende eliminar?",
+      "onlyThis": "Só esta prestação",
+      "wholePurchase": "A compra inteira (todas as prestações)",
+      "cancel": "Cancelar",
+      "groupDeleted": "{deleted, plural, one {# prestação eliminada} other {# prestações eliminadas}}{kept, plural, =0 {} one {; # prestação reconciliada mantida} other {; # prestações reconciliadas mantidas}}"
     }
   },
   "row": {

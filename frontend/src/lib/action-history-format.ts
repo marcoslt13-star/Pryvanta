@@ -9,6 +9,7 @@ import type { ActionHistoryItem } from './action-history';
 export const KNOWN_DESCRIPTION_KEYS = new Set<string>([
   'createdAccount', 'updatedAccount', 'deletedAccount',
   'createdInstallmentPurchase',
+  'deletedInstallmentPurchase',
   'createdBudget', 'updatedBudget', 'deletedBudget',
   'createdCategory', 'updatedCategory', 'deletedCategory',
   'createdInstitution', 'updatedInstitution', 'deletedInstitution',

@@ -31,7 +31,7 @@ A new purchase on your own credit card has a **Number of installments** field be
 - On a card with a monthly statement, the card needs its **Due Date** and **Settlement Date** ([Accounts](accounts.md#optional-fields)). Each installment is dated on a due date, and a purchase made on the closing day falls on the next statement.
 - On a card that charges every few days (such as Klarna, every 30), set **Installments charged every (days)** on the card and choose the **First charge** date.
 
-Each installment is its own transaction on its date, so it counts in that month's figures. The whole purchase comes off the card's available credit at once, and what is still to come counts in net worth liabilities. The field is not offered for split transactions, transfers, joint cards or amounts in a currency other than the card's.
+Each installment is its own transaction on its date, so it counts in that month's figures. The whole purchase comes off the card's available credit at once, and what is still to come counts in net worth liabilities. Deleting an installment asks whether to delete only that one or the whole purchase; reconciled installments are always kept, and **Undo** puts the purchase back. The field is not offered for split transactions, transfers, joint cards or amounts in a currency other than the card's.
 
 ### Entering Transactions in the MS Money Style
 

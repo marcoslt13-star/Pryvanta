@@ -10,10 +10,11 @@ import {
   loadCurrencyPlaces,
   loadCurrencyPlacesForRead,
 } from "../../common/currency-places.util";
+import { lockTransactionRows } from "../../common/db/locks";
 import { withScopedDb } from "../../common/db/scoped-db";
 import { decimalPlacesFor } from "../../common/format-currency.util";
 import { tr } from "../../i18n/translate";
-import { Transaction } from "../entities/transaction.entity";
+import { Transaction, TransactionStatus } from "../entities/transaction.entity";
 import { TransactionsService } from "../transactions.service";
 import {
   CreateInstallmentsDto,
@@ -46,6 +47,11 @@ export interface InstallmentCreateResult {
   readonly created: boolean;
   /** The group's rows, installment 1 first. */
   readonly transactions: readonly Transaction[];
+}
+
+export interface InstallmentGroupDeleteResult {
+  readonly deleted: number;
+  readonly keptReconciled: number;
 }
 
 interface DeferredRecompute {
@@ -163,6 +169,73 @@ export class InstallmentsService {
       await this.recordGroupCreate(userId, dto, transactions);
     }
     return { groupId: dto.groupId, created: written.created, transactions };
+  }
+
+  /**
+   * Spec 8, "Delete the group": every installment that is not RECONCILED is
+   * removed through the single-row delete, inside one transaction that has
+   * locked the group's rows first. A reconciled installment is kept. One
+   * `bulk_delete` entry, so one undo puts the purchase back; the derived
+   * recompute runs after the commit (INV-CACHE-001).
+   */
+  async deleteGroup(
+    userId: string,
+    groupId: string,
+  ): Promise<InstallmentGroupDeleteResult> {
+    const deferred: DeferredRecompute = {
+      accountIds: new Set<string>(),
+      securityIds: new Set<string>(),
+      settledScheduleIds: new Set<string>(),
+    };
+    const outcome = await withScopedDb(this.dataSource, async (m) => {
+      const ids = await installmentGroupRowIds(m, userId, groupId);
+      if (ids.length === 0) {
+        throw new NotFoundException(
+          tr(
+            "errors.installments.groupNotFound",
+            "Purchase in installments not found",
+          ),
+        );
+      }
+      const locked = await lockTransactionRows(m, ids, userId);
+      const targets = [...locked.values()]
+        .filter((row) => row.status !== TransactionStatus.RECONCILED)
+        .map((row) => row.id);
+      const snapshots: Record<string, unknown>[] = [];
+      for (const id of targets) {
+        snapshots.push(
+          this.transactionsService.snapshotTransaction(
+            await this.transactionsService.findOne(userId, id),
+          ),
+        );
+        await this.transactionsService.remove(userId, id, {
+          recordHistory: false,
+          deferDerivedRecompute: deferred,
+        });
+      }
+      return { snapshots, keptReconciled: ids.length - targets.length };
+    });
+
+    if (outcome.snapshots.length > 0) {
+      await this.transactionsService.dispatchDeferredRecompute(
+        userId,
+        deferred,
+      );
+      // Awaited: a quick Undo must find this entry, not an older one.
+      await this.actionHistoryService.record(userId, {
+        entityType: "bulk_transaction",
+        entityId: null,
+        action: "bulk_delete",
+        beforeData: { transactions: outcome.snapshots },
+        description: `Deleted ${outcome.snapshots.length} installments of a purchase`,
+        descriptionKey: "deletedInstallmentPurchase",
+        descriptionParams: { count: outcome.snapshots.length },
+      });
+    }
+    return {
+      deleted: outcome.snapshots.length,
+      keptReconciled: outcome.keptReconciled,
+    };
   }
 
   private async writeGroup(

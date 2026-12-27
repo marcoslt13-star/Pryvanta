@@ -4,6 +4,10 @@ import {
 } from "@nestjs/common";
 import { QueryFailedError } from "typeorm";
 
+jest.mock("../../common/db/locks", () => ({
+  ...jest.requireActual("../../common/db/locks"),
+  lockTransactionRows: jest.fn(),
+}));
 jest.mock("../../common/db/scoped-db", () =>
   jest
     .requireActual("../../test-helpers/scoped-db-testing")
@@ -19,6 +23,7 @@ jest.mock("../../common/currency-places.util", () => ({
   loadCurrencyPlacesForRead: jest.fn(),
 }));
 
+import { lockTransactionRows } from "../../common/db/locks";
 import { createScopedDbMocks } from "../../test-helpers/scoped-db-testing";
 import { Account, AccountType } from "../../accounts/entities/account.entity";
 import {
@@ -88,6 +93,8 @@ function harness(account: Account | null = card(), existing: string[] = []) {
       currencyCode: "BRL",
     })),
     dispatchDeferredRecompute: jest.fn().mockResolvedValue(undefined),
+    snapshotTransaction: jest.fn((row: { id: string }) => ({ id: row.id })),
+    remove: jest.fn().mockResolvedValue([]),
   };
   const history = { record: jest.fn().mockResolvedValue(null) };
   const service = new InstallmentsService(
@@ -502,5 +509,44 @@ describe("InstallmentsService.create (spec 8)", () => {
       "installment_account_not_card",
     );
     expect(h.transactions.create).not.toHaveBeenCalled();
+  });
+});
+
+describe("InstallmentsService.deleteGroup", () => {
+  const lockedAs = (statuses: Record<string, string>) =>
+    (lockTransactionRows as jest.Mock).mockResolvedValue(
+      new Map(
+        Object.entries(statuses).map(([id, status]) => [id, { id, status }]),
+      ),
+    );
+
+  it("removes every installment in one entry and keeps the reconciled ones", async () => {
+    const h = harness(card(), ["a", "b", "c"]);
+    lockedAs({ a: "RECONCILED", b: "UNRECONCILED", c: "CLEARED" });
+    await expect(h.service.deleteGroup(USER, GROUP)).resolves.toEqual({
+      deleted: 2,
+      keptReconciled: 1,
+    });
+    expect(h.transactions.remove.mock.calls.map((call) => call[1])).toEqual([
+      "b",
+      "c",
+    ]);
+    expect(h.transactions.dispatchDeferredRecompute).toHaveBeenCalledTimes(1);
+    expect(h.history.record).toHaveBeenCalledWith(
+      USER,
+      expect.objectContaining({
+        action: "bulk_delete",
+        beforeData: { transactions: [{ id: "b" }, { id: "c" }] },
+        descriptionKey: "deletedInstallmentPurchase",
+      }),
+    );
+  });
+
+  it("answers 404 for a purchase the user does not hold, removing nothing", async () => {
+    const h = harness();
+    await expect(h.service.deleteGroup(USER, GROUP)).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
+    expect(h.transactions.remove).not.toHaveBeenCalled();
   });
 });

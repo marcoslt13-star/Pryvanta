@@ -1,6 +1,9 @@
 import {
   Body,
   Controller,
+  Delete,
+  Param,
+  ParseUUIDPipe,
   HttpCode,
   HttpStatus,
   Post,
@@ -24,6 +27,7 @@ import {
 import {
   InstallmentCreateResult,
   InstallmentPreview,
+  InstallmentGroupDeleteResult,
   InstallmentsService,
 } from "./installments.service";
 
@@ -81,5 +85,19 @@ export class InstallmentsController {
     const result = await this.installments.create(req.user.id, dto);
     if (!result.created) res.status(HttpStatus.OK);
     return result;
+  }
+
+  @Delete(":groupId")
+  @ApiOperation({
+    summary:
+      "Delete every installment of a purchase that is not reconciled; reconciled ones are kept",
+  })
+  @ApiResponse({ status: 200, description: "How many were deleted and kept" })
+  @ApiResponse({ status: 404, description: "Purchase not found" })
+  deleteGroup(
+    @Request() req,
+    @Param("groupId", ParseUUIDPipe) groupId: string,
+  ): Promise<InstallmentGroupDeleteResult> {
+    return this.installments.deleteGroup(req.user.id, groupId);
   }
 }

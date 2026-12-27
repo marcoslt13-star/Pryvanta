@@ -89,7 +89,21 @@ export interface InstallmentCreateResult {
   transactions: Transaction[];
 }
 
+export interface InstallmentGroupDeleteResult {
+  deleted: number;
+  keptReconciled: number;
+}
+
 export const installmentsApi = {
+  /** Every unreconciled installment of the purchase; reconciled ones are kept. */
+  deleteGroup: async (groupId: string): Promise<InstallmentGroupDeleteResult> => {
+    const response = await apiClient.delete<InstallmentGroupDeleteResult>(
+      `/transactions/installments/${groupId}`,
+    );
+    invalidateBalanceCaches();
+    return response.data;
+  },
+
   /**
    * The plan. Writes nothing; it invalidates the balance caches only because
    * the balance-cache guard holds every POST to it, and a needless refetch is

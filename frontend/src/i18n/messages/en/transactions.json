@@ -252,6 +252,14 @@
       "allDetails": "All Details",
       "transactionForm": "Transaction Form",
       "transactionFormHelp": "Enter transactions in a form beside the register, rather than in the register itself"
+    },
+    "installments": {
+      "deleteTitle": "Delete an installment",
+      "deleteMessage": "This is installment {number} of {count} of a purchase. What do you want to delete?",
+      "onlyThis": "Only this installment",
+      "wholePurchase": "The whole purchase (all installments)",
+      "cancel": "Cancel",
+      "groupDeleted": "{deleted, plural, one {# installment deleted} other {# installments deleted}}{kept, plural, =0 {} one {; # reconciled installment kept} other {; # reconciled installments kept}}"
     }
   },
   "row": {

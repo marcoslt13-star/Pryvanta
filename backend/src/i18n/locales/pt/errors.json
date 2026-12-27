@@ -1410,6 +1410,7 @@
     "sumMismatch": "A soma das prestações não é igual ao total da compra",
     "amountInvalid": "Cada prestação tem de ser um valor negativo, sem mais casas decimais do que a moeda tem",
     "dateBeforeStatement": "A data da prestação tem de ser posterior ao fecho do extrato da compra e nunca anterior à compra",
-    "structuralEdit": "Uma prestação não pode ser movida para outra conta, passar a transferência ou ser dividida. Edite a compra"
+    "structuralEdit": "Uma prestação não pode ser movida para outra conta, passar a transferência ou ser dividida. Edite a compra",
+    "groupNotFound": "Compra em prestações não encontrada"
   }
 }

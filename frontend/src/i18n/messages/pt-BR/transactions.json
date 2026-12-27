@@ -252,6 +252,14 @@
       "allDetails": "Todos os detalhes",
       "transactionForm": "Formulário de transação",
       "transactionFormHelp": "Insira transações em um formulário ao lado do registro, em vez de no próprio registro"
+    },
+    "installments": {
+      "deleteTitle": "Excluir parcela",
+      "deleteMessage": "Esta é a parcela {number} de {count} de uma compra. O que você quer excluir?",
+      "onlyThis": "Só esta parcela",
+      "wholePurchase": "A compra inteira (todas as parcelas)",
+      "cancel": "Cancelar",
+      "groupDeleted": "{deleted, plural, one {# parcela excluída} other {# parcelas excluídas}}{kept, plural, =0 {} one {; # parcela conciliada mantida} other {; # parcelas conciliadas mantidas}}"
     }
   },
   "row": {

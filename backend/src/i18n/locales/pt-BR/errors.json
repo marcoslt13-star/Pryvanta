@@ -1410,6 +1410,7 @@
     "sumMismatch": "A soma das parcelas não é igual ao total da compra",
     "amountInvalid": "Cada parcela deve ser um valor negativo, sem mais casas decimais do que a moeda tem",
     "dateBeforeStatement": "A data da parcela deve ser posterior ao fechamento da fatura da compra e nunca anterior à compra",
-    "structuralEdit": "Uma parcela não pode ser movida para outra conta, virar transferência ou ser dividida. Edite a compra"
+    "structuralEdit": "Uma parcela não pode ser movida para outra conta, virar transferência ou ser dividida. Edite a compra",
+    "groupNotFound": "Compra parcelada não encontrada"
   }
 }

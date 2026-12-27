@@ -1410,6 +1410,7 @@
     "sumMismatch": "The installments do not add up to the purchase's total",
     "amountInvalid": "Each installment must be a negative amount with no more decimal places than the currency has",
     "dateBeforeStatement": "An installment must be dated after the closing of the statement the purchase is on, and never before the purchase",
-    "structuralEdit": "An installment of a purchase cannot be moved to another account, turned into a transfer or split. Edit the purchase instead"
+    "structuralEdit": "An installment of a purchase cannot be moved to another account, turned into a transfer or split. Edit the purchase instead",
+    "groupNotFound": "Purchase in installments not found"
   }
 }
