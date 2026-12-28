@@ -1830,6 +1830,11 @@ export class ActionHistoryService {
       }
     }
     if (restoreStatus) updateFields.status = before.status;
+    // An installment's statement moves with its date, so it returns with it, in
+    // the one write: the row's CHECK holds the statement before the date.
+    if (before.installment && "transactionDate" in before) {
+      updateFields.statementCloseDate = before.installment.statementCloseDate;
+    }
 
     if (Object.keys(updateFields).length > 0) {
       await manager.update(Transaction, action.entityId, updateFields);

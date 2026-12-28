@@ -950,6 +950,30 @@ describe("ActionHistoryService", () => {
         .filter(([entity]: any[]) => entity === Transaction)
         .flatMap(([, , fields]: any[]) => Object.keys(fields));
 
+    it("returns an installment to its statement with its date, in one write", async () => {
+      const at = (transactionDate: string, statementCloseDate: string) => ({
+        status: "UNRECONCILED",
+        transactionDate,
+        installment: { statementCloseDate },
+      });
+      arrangeRow(
+        editAction(
+          at("2026-11-14", "2026-11-03"),
+          at("2026-12-14", "2026-12-03"),
+        ),
+        "UNRECONCILED",
+      );
+      await service.undo(userId);
+      expect(mockQueryRunner.manager.update).toHaveBeenCalledWith(
+        Transaction,
+        "tx-1",
+        expect.objectContaining({
+          transactionDate: "2026-11-14",
+          statementCloseDate: "2026-11-03",
+        }),
+      );
+    });
+
     it("leaves a VOID done after an edit that did not change the status", async () => {
       arrangeRow(
         editAction(
