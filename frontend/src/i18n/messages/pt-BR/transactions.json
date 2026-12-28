@@ -394,6 +394,10 @@
       "all": "O que o fundo flexível do orçamento conta",
       "row": "O que o fundo flexível do orçamento conta: {name}",
       "oneRow": "Uma categoria do que o fundo flexível do orçamento conta"
+    },
+    "dateBasis": {
+      "budget": "Datas como no orçamento: o dia em que cada compra é paga",
+      "statement": "Datas pela fatura do cartão"
     }
   },
   "bulk": {

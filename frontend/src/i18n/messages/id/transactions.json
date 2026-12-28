@@ -394,6 +394,10 @@
       "all": "Yang dihitung dana fleksibel anggaran",
       "row": "Yang dihitung dana fleksibel anggaran: {name}",
       "oneRow": "Satu kategori dari yang dihitung dana fleksibel anggaran"
+    },
+    "dateBasis": {
+      "budget": "Tanggal menurut anggaran: hari setiap pembelian dibayar",
+      "statement": "Tanggal menurut tagihan kartu"
     }
   },
   "bulk": {

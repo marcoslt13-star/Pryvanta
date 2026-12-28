@@ -394,6 +394,10 @@
       "all": "Lo que cuenta el fondo flexible del presupuesto",
       "row": "Lo que cuenta el fondo flexible del presupuesto: {name}",
       "oneRow": "Una categoría de lo que cuenta el fondo flexible del presupuesto"
+    },
+    "dateBasis": {
+      "budget": "Fechas según el presupuesto: el día en que se paga cada compra",
+      "statement": "Fechas según el estado de cuenta"
     }
   },
   "bulk": {

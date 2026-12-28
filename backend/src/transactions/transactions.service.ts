@@ -1,4 +1,4 @@
-import { statementDateSql } from "../common/ledger-balance.sql";
+import { RegisterDateBasis, registerDateSql } from "./register-date-basis";
 import { assertStatementDatesScope } from "./statement-dates-scope";
 import {
   IncomeExpenseSide,
@@ -392,6 +392,8 @@ export interface RegisterRowFilters extends RegisterRowNarrowing {
    * (`statementDateSql`): a card's cycle, one credit card account only.
    */
   statementDates?: boolean;
+  /** The date window is compared with the day each row counts on in a budget. */
+  budgetDates?: boolean;
 }
 
 /**
@@ -454,6 +456,7 @@ export interface RegisterExportListing {
   jointAccountIds: string[];
   externalId?: string;
   statementDates?: boolean;
+  budgetDates?: boolean;
 }
 
 export interface PaginatedTransactions extends PaginatedResult<TransactionWithInvestmentLink> {
@@ -2515,6 +2518,7 @@ export class TransactionsService {
     budgetFloat?: FloatRegisterFilter,
     excludePayeeIds?: string[],
     statementDates?: boolean,
+    budgetDates?: boolean,
   ): Promise<PaginatedTransactions> {
     // A page number for one row is counted by comparing that row against the
     // register's order, and only the date order has a comparison to make here
@@ -2570,6 +2574,7 @@ export class TransactionsService {
       externalId,
       includeInvestmentBrokerage,
       statementDates,
+      budgetDates,
     };
 
     // The whole listing -- main query, target-page lookup, running-balance
@@ -2658,7 +2663,7 @@ export class TransactionsService {
         ...data.map((row) => moneyDecimalsForCode(places, row.currencyCode)),
       );
 
-      if (statementDates) {
+      if (statementDates || budgetDates) {
         // Every seed below sums by `transaction_date`, which is not how these
         // rows were chosen, so no running balance is stated on this read.
       } else if (sortBy !== "date") {
@@ -2812,9 +2817,7 @@ export class TransactionsService {
       });
     }
 
-    const rowDate = filters.statementDates
-      ? statementDateSql('"transaction"')
-      : "transaction.transactionDate";
+    const rowDate = registerDateSql(filters, '"transaction"');
     if (startDate) {
       queryBuilder.andWhere(`${rowDate} >= :startDate`, { startDate });
     }
@@ -2935,6 +2938,7 @@ export class TransactionsService {
       reportSide: listing.reportSide,
       includeInvestmentBrokerage: listing.includeInvestmentBrokerage,
       statementDates: listing.statementDates,
+      budgetDates: listing.budgetDates,
     };
     if (listing.statementDates) {
       await assertStatementDatesScope(m, listing.accountIds);
@@ -3733,9 +3737,7 @@ export class TransactionsService {
       qb.andWhere("bf.accountId = :bfAccountId", { bfAccountId: accountId });
     }
 
-    const bfRowDate = filters.statementDates
-      ? statementDateSql("bf")
-      : "bf.transactionDate";
+    const bfRowDate = registerDateSql(filters, "bf");
     if (filters.startDate) {
       qb.andWhere(`${bfRowDate} >= :bfStartDate`, {
         bfStartDate: filters.startDate,
@@ -5764,6 +5766,7 @@ export class TransactionsService {
     withInvestmentPostings = false,
     budgetFloat?: FloatRegisterFilter,
     excludePayeeIds?: string[],
+    dateBasis: RegisterDateBasis = {},
   ) {
     return this.analyticsService.getMonthlyTotals(
       userId,
@@ -5778,7 +5781,7 @@ export class TransactionsService {
       tagIds,
       jointAccountIds,
       reportSide,
-      { withInvestmentPostings, budgetFloat, excludePayeeIds },
+      { withInvestmentPostings, budgetFloat, excludePayeeIds, ...dateBasis },
     );
   }
 

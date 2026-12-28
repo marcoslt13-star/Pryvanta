@@ -180,7 +180,8 @@ export function CreditCardDetailView({ account, onEditLimit }: CreditCardDetailV
   const handleCategorySelect = (categoryId: string | null) => {
     router.push(
       `/transactions?accountId=${account.id}&categoryId=${categoryId ?? 'uncategorized'}` +
-        `&startDate=${spendingRange.start}&endDate=${spendingRange.end}`,
+        `&startDate=${spendingRange.start}&endDate=${spendingRange.end}` +
+        (cycle ? '&statementDates=true' : ''),
     );
   };
 

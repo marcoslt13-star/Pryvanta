@@ -1,3 +1,4 @@
+import { registerDateSql } from "./register-date-basis";
 import {
   floatRegisterPostingSql,
   resolveFloatRegisterScope,
@@ -2621,14 +2622,15 @@ export class TransactionBulkUpdateService {
       });
     }
 
+    const rowDate = registerDateSql(filters, '"transaction"');
     if (filters.startDate) {
-      queryBuilder.andWhere("transaction.transactionDate >= :startDate", {
+      queryBuilder.andWhere(`${rowDate} >= :startDate`, {
         startDate: filters.startDate,
       });
     }
 
     if (filters.endDate) {
-      queryBuilder.andWhere("transaction.transactionDate <= :endDate", {
+      queryBuilder.andWhere(`${rowDate} <= :endDate`, {
         endDate: filters.endDate,
       });
     }

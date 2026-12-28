@@ -52,7 +52,7 @@ import { applyPayeeFilter } from "./payee-filter";
 import { Tag } from "../tags/entities/tag.entity";
 import { onlyBalanceAffecting } from "./balance-affecting.util";
 import { assertStatementDatesScope } from "./statement-dates-scope";
-import { statementDateSql } from "../common/ledger-balance.sql";
+import { registerDateSql } from "./register-date-basis";
 import { tagFilterExistsSql } from "./tag-key-filter.util";
 import { RecurringCharge, detectFrequency } from "./recurring-charges.util";
 import {
@@ -1063,12 +1063,14 @@ export class TransactionAnalyticsService {
       includeUnreconciledBeforeStart,
       jointAccountIds,
       statementDates,
+      budgetDates,
     } = filters;
     // The date a row is compared with the window by: its statement date on a
     // card's statement read (`statementDates`), its own date otherwise.
-    const rowDate = statementDates
-      ? statementDateSql('"transaction"')
-      : "transaction.transactionDate";
+    const rowDate = registerDateSql(
+      { statementDates, budgetDates },
+      '"transaction"',
+    );
 
     const queryBuilder = m
       .getRepository(Transaction)
@@ -1684,12 +1686,17 @@ export class TransactionAnalyticsService {
       withInvestmentPostings = false,
       budgetFloat,
       excludePayeeIds,
+      budgetDates,
+      statementDates,
     }: {
       withInvestmentPostings?: boolean;
       /** As the register's: only what one budget's float counts. */
       budgetFloat?: FloatRegisterFilter;
       /** As the register's: hide these payees, keep rows with none. */
       excludePayeeIds?: string[];
+      /** As the register's: which date the window is compared with. */
+      budgetDates?: boolean;
+      statementDates?: boolean;
     } = {},
   ): Promise<
     Array<{
@@ -1714,7 +1721,10 @@ export class TransactionAnalyticsService {
       // switches to daily balances otherwise). Like the summary, it counts
       // both sides of every transfer, a split's transfer line included
       // (issue #2337).
+      if (statementDates) await assertStatementDatesScope(m, accountIds);
       const queryBuilder = await this.createFilteredAnalyticsQuery(m, userId, {
+        budgetDates,
+        statementDates,
         accountIds,
         startDate,
         endDate,
@@ -3769,6 +3779,8 @@ interface AnalyticsReadFilters {
    * (docs/specs/credit-card-installments.md section 7.2).
    */
   statementDates?: boolean;
+  /** Compare the day each row counts on in a budget with the window. */
+  budgetDates?: boolean;
 }
 
 /** One (key, currency) row of a grouped analytics read. */

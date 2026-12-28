@@ -394,6 +394,10 @@
       "all": "[XX-What the budget's float counts-XX]",
       "row": "[XX-What the budget's float counts: {name}-XX]",
       "oneRow": "[XX-One category of what the budget's float counts-XX]"
+    },
+    "dateBasis": {
+      "budget": "[XX-Dates as the budget counts them: the day each purchase is paid-XX]",
+      "statement": "[XX-Dates by card statement-XX]"
     }
   },
   "bulk": {

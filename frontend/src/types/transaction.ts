@@ -649,6 +649,8 @@ export interface BulkReconcileResult {
 export type TagKeyOp = 'hasValue' | 'noValue' | 'contains' | 'notContains';
 
 export interface BulkUpdateFilters {
+  budgetDates?: boolean;
+  statementDates?: boolean;
   accountIds?: string[];
   startDate?: string;
   endDate?: string;

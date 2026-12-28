@@ -394,6 +394,10 @@
       "all": "Những gì quỹ linh hoạt của ngân sách tính",
       "row": "Những gì quỹ linh hoạt của ngân sách tính: {name}",
       "oneRow": "Một danh mục trong những gì quỹ linh hoạt của ngân sách tính"
+    },
+    "dateBasis": {
+      "budget": "Ngày theo ngân sách: ngày thanh toán từng khoản mua",
+      "statement": "Ngày theo sao kê thẻ"
     }
   },
   "bulk": {

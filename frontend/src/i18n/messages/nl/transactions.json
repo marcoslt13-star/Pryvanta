@@ -394,6 +394,10 @@
       "all": "Wat het vrije budget van het budget telt",
       "row": "Wat het vrije budget van het budget telt: {name}",
       "oneRow": "Eén categorie van wat het vrije budget van het budget telt"
+    },
+    "dateBasis": {
+      "budget": "Datums volgens het budget: de dag waarop elke aankoop wordt betaald",
+      "statement": "Datums volgens het kaartafschrift"
     }
   },
   "bulk": {

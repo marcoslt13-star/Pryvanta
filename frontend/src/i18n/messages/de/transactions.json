@@ -394,6 +394,10 @@
       "all": "Was der Puffer des Budgets zählt",
       "row": "Was der Puffer des Budgets zählt: {name}",
       "oneRow": "Eine Kategorie dessen, was der Puffer des Budgets zählt"
+    },
+    "dateBasis": {
+      "budget": "Daten wie im Budget: am Tag der Bezahlung",
+      "statement": "Daten nach Kartenabrechnung"
     }
   },
   "bulk": {

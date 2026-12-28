@@ -235,6 +235,7 @@ interface RawRegisterFilters {
   sortDirection?: string;
   externalId?: string;
   statementDates?: boolean;
+  budgetDates?: boolean;
 }
 
 /** The register's filters parsed, with the scope the query runs in. */
@@ -262,6 +263,7 @@ interface RegisterListing {
   jointAccountIds: string[];
   externalId?: string;
   statementDates?: boolean;
+  budgetDates?: boolean;
 }
 
 /**
@@ -270,6 +272,12 @@ interface RegisterListing {
  */
 function RegisterFilterApiQueries() {
   return applyDecorators(
+    ApiQuery({
+      name: "budgetDates",
+      required: false,
+      description:
+        "When true, compare the day each transaction counts on in a budget with the date window. No running balance is returned",
+    }),
     ApiQuery({
       name: "statementDates",
       required: false,
@@ -647,6 +655,8 @@ export class TransactionsController {
     @Query("excludePayeeIds") excludePayeeIds?: string,
     @Query("statementDates", new ParseBoolPipe({ optional: true }))
     statementDates?: boolean,
+    @Query("budgetDates", new ParseBoolPipe({ optional: true }))
+    budgetDates?: boolean,
   ) {
     // Validate pagination parameters
     if (page !== undefined) {
@@ -713,6 +723,7 @@ export class TransactionsController {
       floatBudgetId,
       floatCategoryId,
       ...(statementDates ? { statementDates: true } : {}),
+      ...(budgetDates ? { budgetDates: true } : {}),
     });
     if (listing === null) {
       // The same page and page size a listing with rows would report.
@@ -784,6 +795,8 @@ export class TransactionsController {
     @Query("statementDates", new ParseBoolPipe({ optional: true }))
     statementDates?: boolean,
     @Query("excludePayeeIds") excludePayeeIds?: string,
+    @Query("budgetDates", new ParseBoolPipe({ optional: true }))
+    budgetDates?: boolean,
   ): Promise<{ data: TransactionExportRow[] }> {
     const listing = await this.resolveRegisterListing(req, {
       accountId,
@@ -813,6 +826,7 @@ export class TransactionsController {
       floatBudgetId,
       floatCategoryId,
       ...(statementDates ? { statementDates: true } : {}),
+      ...(budgetDates ? { budgetDates: true } : {}),
     });
     if (listing === null) return { data: [] };
 
@@ -954,6 +968,7 @@ export class TransactionsController {
       reportSide: raw.reportSide,
       budgetFloat,
       ...(raw.statementDates ? { statementDates: true } : {}),
+      ...(raw.budgetDates ? { budgetDates: true } : {}),
     };
   }
 
@@ -990,7 +1005,11 @@ export class TransactionsController {
       listing.budgetFloat,
       listing.excludePayeeIds,
       // Last and only when asked for, like the grouped totals' own flag.
-      ...(listing.statementDates ? ([true] as const) : []),
+      ...(listing.budgetDates
+        ? ([listing.statementDates === true, true] as const)
+        : listing.statementDates
+          ? ([true] as const)
+          : []),
     );
   }
 
@@ -1615,6 +1634,10 @@ export class TransactionsController {
     @Query("floatBudgetId") floatBudgetId?: string,
     @Query("floatCategoryId") floatCategoryId?: string,
     @Query("excludePayeeIds") excludePayeeIds?: string,
+    @Query("budgetDates", new ParseBoolPipe({ optional: true }))
+    budgetDates?: boolean,
+    @Query("statementDates", new ParseBoolPipe({ optional: true }))
+    statementDates?: boolean,
   ) {
     validateDateParam(startDate, "startDate");
     validateDateParam(endDate, "endDate");
@@ -1685,6 +1708,9 @@ export class TransactionsController {
       investmentPostings === true,
       budgetFloat,
       parseUuids(assertStringParam(excludePayeeIds, "excludePayeeIds")),
+      ...(budgetDates || statementDates
+        ? [{ budgetDates, statementDates }]
+        : []),
     );
   }
 

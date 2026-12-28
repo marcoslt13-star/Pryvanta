@@ -422,9 +422,15 @@ function TransactionsContent() {
     [filters.filterPayeeIds, filters.filterPayeeExclude],
   );
 
+  // A statement date is one card's: with another selection the server refuses
+  // it, so the list reads the rows' own dates.
+  const dateBasis =
+    filters.dateBasis === 'statement' && accountIdsForQuery?.length !== 1 ? undefined : filters.dateBasis;
+
   const calendarFilters = useMemo(
     () => ({
       accountIds: accountIdsForQuery,
+      dateBasis,
       reportSide: filters.reportSide,
       budgetFloat: filters.budgetFloat,
       categoryIds: filters.filterCategoryIds.length > 0 ? filters.filterCategoryIds : undefined,
@@ -450,6 +456,7 @@ function TransactionsContent() {
       accountIdsForQuery,
       filters.reportSide,
       filters.budgetFloat,
+      dateBasis,
       filters.filterCategoryIds,
       payeeQuery,
       filters.filterTagIds,
@@ -715,6 +722,7 @@ function TransactionsContent() {
           ? transactionsApi.getMonthlyTotals({
               reportSide: filters.reportSide,
               budgetFloat: filters.budgetFloat,
+              dateBasis,
               accountIds: accountIdsForQuery,
               startDate: filters.filterStartDate || undefined,
               endDate: filters.filterEndDate || undefined,
@@ -2535,6 +2543,14 @@ function TransactionsContent() {
             </button>
           </div>
         )}
+        {dateBasis && (
+          <div className="mb-2 flex items-center gap-2 text-sm">
+            <span>{t(`filter.dateBasis.${dateBasis}`)}</span>
+            <button type="button" className="underline" onClick={() => { filters.setCurrentPage(1); filters.setDateBasis(undefined); }}>
+              {tc('multiSelect.clear')}
+            </button>
+          </div>
+        )}
         {filters.reportSide && (
           <div className="mb-2 flex items-center gap-2 text-sm">
             <span>{tr('page.names.income-vs-expenses')} · {tr(filters.reportSide === 'income' ? 'incomeVsExpenses.colIncome' : 'incomeVsExpenses.colExpenses')}</span>
@@ -2694,7 +2710,7 @@ function TransactionsContent() {
           <TransactionsCalendarView
             accounts={accounts}
             scheduledTransactions={scheduledTransactions}
-            filters={calendarFilters}
+            filters={{ ...calendarFilters, dateBasis: undefined }}
             scopeAccountIds={accountIdsForQuery ?? []}
             weekStartsOn={weekStartsOn}
             today={financialToday}

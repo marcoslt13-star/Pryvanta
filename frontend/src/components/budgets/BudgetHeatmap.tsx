@@ -132,7 +132,7 @@ export function BudgetHeatmap({
     const dateStr = format(date, 'yyyy-MM-dd');
     // Set active accounts filter before navigating
     localStorage.setItem('transactions.filter.accountStatus', JSON.stringify('active'));
-    router.push(`/transactions?startDate=${dateStr}&endDate=${dateStr}`);
+    router.push(`/transactions?startDate=${dateStr}&endDate=${dateStr}&budgetDates=true`);
   }, [router]);
 
   return (

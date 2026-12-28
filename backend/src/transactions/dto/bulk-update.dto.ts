@@ -99,6 +99,21 @@ export const MAX_FILTER_IDS = Math.floor((16 * 1024) / 37);
  * this omits widens the command past the rows the person saw and confirmed.
  */
 export class BulkUpdateFilterDto extends RegisterNarrowingFiltersDto {
+  @ApiPropertyOptional({
+    description:
+      "Compare the day each row counts on in a budget with the dates",
+  })
+  @IsOptional()
+  @IsBoolean()
+  budgetDates?: boolean;
+
+  @ApiPropertyOptional({
+    description: "Compare each row's card statement date with the dates",
+  })
+  @IsOptional()
+  @IsBoolean()
+  statementDates?: boolean;
+
   // With no account filter the register sends every visible account.
   @ApiPropertyOptional({ description: "Filter by account IDs" })
   @IsOptional()

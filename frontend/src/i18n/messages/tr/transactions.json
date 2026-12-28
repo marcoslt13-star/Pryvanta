@@ -394,6 +394,10 @@
       "all": "Bütçenin serbest bütçesinin saydıkları",
       "row": "Bütçenin serbest bütçesinin saydıkları: {name}",
       "oneRow": "Bütçenin serbest bütçesinin saydıklarından bir kategori"
+    },
+    "dateBasis": {
+      "budget": "Bütçeye göre tarihler: her alışverişin ödendiği gün",
+      "statement": "Kart ekstresine göre tarihler"
     }
   },
   "bulk": {

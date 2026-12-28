@@ -394,6 +394,10 @@
       "all": "Ce que compte la réserve flexible du budget",
       "row": "Ce que compte la réserve flexible du budget : {name}",
       "oneRow": "Une catégorie de ce que compte la réserve flexible du budget"
+    },
+    "dateBasis": {
+      "budget": "Dates comme dans le budget : le jour du paiement de chaque achat",
+      "statement": "Dates selon le relevé de carte"
     }
   },
   "bulk": {

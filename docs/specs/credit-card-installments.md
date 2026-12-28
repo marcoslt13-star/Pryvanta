@@ -314,6 +314,9 @@ installments counts on its statement's due date (`budgetDateSql`,
 `backend/src/budgets/budget-card-date.sql.ts`), its exchange rate still that of
 the purchase date.
 
+A link from a budget figure into the register passes `budgetDates=true`, so
+the list compares the same date the figure counted (`registerDateSql`).
+
 ### 7.1 What the code does today (read 2026-12-12)
 
 **Statement panel** (`backend/src/accounts/statement-cycle.service.ts` and the
