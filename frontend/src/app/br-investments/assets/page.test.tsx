@@ -76,7 +76,7 @@ describe('BrAssetsPage', () => {
       fireEvent.click(screen.getByText('Investment fund'));
     });
     await change('Fund name *', 'Fundo Z');
-    await change('Fund or class CNPJ *', '11.222.333/0001-81');
+    await change('Fund or class CNPJ', '11.222.333/0001-81');
     await change('Quotation (days) *', '0');
     await change('Payment after quotation (days) *', '1');
     await click('Create Security');

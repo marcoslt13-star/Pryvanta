@@ -67,8 +67,8 @@ panel says which discounts will apply to the net gain.
 |---|---|---|
 | Tesouro Direto | Title kind* (yield base and semiannual coupon), conversion date+ (RendA+, Educa+), maturity*, contracted rate*, broker fee kind, broker fee value+ | Distributor, ISIN, issue date, nominal value, reference document, note |
 | CDB, LCI, LCA | Product*, issuer*, issue date+ (LCI, LCA), maturity*, rate form*, rate*, interest payment*, first interest date+, liquidity*, grace end date+ | Distributor, issuer registry number, code, issue date (CDB), day count, IPCA reference+, FGC, guarantee, reference document, note |
-| CRA | Securitiser*, debtor, issue number*, series*, issue date*, maturity*, rate form*, rate*, interest payment*, first interest date+, principal repayment, instalments+ | Code, ISIN, distributor, nominal value, day count, IPCA reference+, guarantee, trustee, registry number, reference document, note |
-| Fund | Name*, registry number*, category*, structure*, class name+, tax classification, come-cotas, quotation days*, settlement days* | Administrator, manager, distributor, ANBIMA code, benchmark, risk rating, administration and performance fees (informative: already in the quota), start date, currency, reference document, note |
+| CRA | Securitiser*, debtor, issue number, series, issue date*, maturity*, rate form*, rate*, interest payment*, first interest date+, principal repayment, instalments+ | Code, ISIN, distributor, nominal value, day count, IPCA reference+, guarantee, trustee, registry number, reference document, note |
+| Fund | Name*, registry number, category*, structure*, class name+, tax classification, come-cotas, quotation days*, settlement days* | Administrator, manager, distributor, ANBIMA code, benchmark, risk rating, administration and performance fees (informative: already in the quota), start date, currency, reference document, note |
 
 An unconfirmed choice is stored as `null` and shown as "to confirm". It is
 never replaced by a default.

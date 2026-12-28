@@ -97,13 +97,12 @@ describe("one schema per product", () => {
       "a value for no broker fee",
       { ...treasury, brokerFeeKind: "NONE", brokerFeeValue: 1 },
     ],
-    ["CRA without series", { ...cra, series: " " }],
     [
       "instalments without their dates",
       { ...cra, principalRepayment: "INSTALLMENTS" },
     ],
     ["a class without its name", { ...fund, fundStructure: "CLASS" }],
-    ["a fund without registry", { ...fund, fundRegistryNumber: null }],
+    ["a fund with a wrong registry", { ...fund, fundRegistryNumber: "123" }],
   ])("refuses %s", async (_label, body) => {
     await expect(run(body)).rejects.toThrow(BadRequestException);
   });
@@ -155,5 +154,15 @@ describe("the stored row", () => {
   ])("refuses %s", async (_label, body) => {
     const input = await run(body);
     expect(() => toBrAssetColumns(input)).toThrow(BadRequestException);
+  });
+
+  it.each([
+    [
+      "CRA without issue number or series",
+      { ...cra, issueNumber: null, series: null },
+    ],
+    ["a fund without registry", { ...fund, fundRegistryNumber: null }],
+  ])("takes %s", async (_label, body) => {
+    await expect(run(body)).resolves.toBeDefined();
   });
 });

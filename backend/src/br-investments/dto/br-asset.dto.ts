@@ -309,11 +309,11 @@ export class BrCraAssetDto extends BrAssetBaseDto {
   @OptionalText(255)
   debtorName?: string | null;
 
-  @RequiredText(40)
-  issueNumber: string;
+  @OptionalText(40)
+  issueNumber?: string | null;
 
-  @RequiredText(40)
-  series: string;
+  @OptionalText(40)
+  series?: string | null;
 
   @ApiProperty()
   @IsCalendarDate()
@@ -378,9 +378,10 @@ export class BrCraAssetDto extends BrAssetBaseDto {
 
 /** Investment funds. */
 export class BrFundAssetDto extends BrAssetBaseDto {
-  @ApiProperty()
+  @ApiPropertyOptional()
+  @IsOptional()
   @IsCnpj()
-  fundRegistryNumber: string;
+  fundRegistryNumber?: string | null;
 
   @RequiredChoice(BR_FUND_CATEGORIES)
   fundCategory: BrFundCategory;

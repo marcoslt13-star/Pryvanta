@@ -201,8 +201,8 @@ const FORMS: Record<
         fields: [
           text('issuerName', 255, { required: true, label: 'securitiser', hint: 'securitiser' }),
           text('debtorName', 255, { hint: 'debtor' }),
-          text('issueNumber', 40, { required: true }),
-          text('series', 40, { required: true }),
+          text('issueNumber', 40),
+          text('series', 40),
           date('issueDate', { required: true, hint: 'exemption' }),
           date('maturityDate', { required: true }),
         ],
@@ -246,7 +246,7 @@ const FORMS: Record<
         key: 'fund',
         fields: [
           text('name', 255, { required: true, label: 'fundName', hint: 'fundName', wide: true }),
-          text('fundRegistryNumber', 18, { required: true, ...CNPJ }),
+          text('fundRegistryNumber', 18, CNPJ),
           required('fundCategory', BR_FUND_CATEGORIES),
           required('fundStructure', BR_FUND_STRUCTURES),
           ...(v.fundStructure !== 'NONE'
