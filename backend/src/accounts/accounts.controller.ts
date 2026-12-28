@@ -750,9 +750,9 @@ export class AccountsController {
   @AllowDelegate()
   @DelegatedAccountParam("id")
   async findOne(@Request() req, @Param("id", ParseUUIDPipe) id: string) {
-    let account: Awaited<ReturnType<AccountsService["findOne"]>>;
+    let account: Awaited<ReturnType<AccountsService["findOneForRead"]>>;
     try {
-      account = await this.accountsService.findOne(req.user.id, id);
+      account = await this.accountsService.findOneForRead(req.user.id, id);
     } catch (err) {
       // Own context: an owner-scoped miss may be a joint account shared to
       // the caller; jointAccessFor re-raises the same 404 shape otherwise.

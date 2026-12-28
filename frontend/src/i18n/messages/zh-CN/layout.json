@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "已删除 {action} 交易",
       "transferredSecurity": "已在账户间转移证券",
       "updatedSecurityTransfer": "已更新证券转移",
-      "ranTransactionRule": "已在 {count, plural, other {# 笔交易}}上运行规则“{name}”"
+      "ranTransactionRule": "已在 {count, plural, other {# 笔交易}}上运行规则“{name}”",
+      "createdInstallmentPurchase": "创建了 {count} 期分期消费：{payee} {amount}",
+      "deletedInstallmentPurchase": "删除了一笔消费的 {count} 期分期"
     },
     "undonePrefix": "已撤销：{description}",
     "redonePrefix": "已重做：{description}",

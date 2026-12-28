@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Uma transação agendada lançada não pode ser refeita. Lance-a novamente em Faturas e depósitos",
     "scheduledPostingUndoLaterOccurrence": "Uma ocorrência posterior desta transação agendada foi lançada desde então, por isso este lançamento não pode ser desfeito. Desfaça ou exclua a posterior primeiro",
     "scheduledPostingUndoCursorMoved": "Esta transação agendada avançou desde este lançamento (uma ocorrência foi pulada ou a próxima data mudou), por isso o lançamento não pode ser desfeito. Exclua a transação lançada em vez disso",
-    "scheduledPostingUndoReferenceGone": "Algo que esta transação agendada usava (uma conta, um título ou uma moeda) foi excluído desde então, por isso o lançamento não pode ser desfeito. Exclua a transação lançada em vez disso"
+    "scheduledPostingUndoReferenceGone": "Algo que esta transação agendada usava (uma conta, um título ou uma moeda) foi excluído desde então, por isso o lançamento não pode ser desfeito. Exclua a transação lançada em vez disso",
+    "redoInstallmentCreateNotSupported": "Esta compra foi lançada em parcelas e não pode ser refeita. Lance-a novamente"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Forneça uma senha ou um convite por e-mail, não ambos.",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "Não foi possível ler um anexo ou ele não é o tipo de arquivo que afirma ser.",
     "attachmentsTooLarge": "Os anexos excedem o limite de tamanho total.",
     "attachmentRefExpired": "O arquivo anexado não está mais disponível. Envie-o novamente e pergunte de novo.",
-    "modelNoImageSupport": "O modelo de IA selecionado não consegue ler imagens nem PDFs. Remova o anexo e faça a pergunta por texto, ou mude para um modelo com capacidade de visão nas Configurações de IA."
+    "modelNoImageSupport": "O modelo de IA selecionado não consegue ler imagens nem PDFs. Remova o anexo e faça a pergunta por texto, ou mude para um modelo com capacidade de visão nas Configurações de IA.",
+    "receiptNotImage": "O recibo precisa ser uma foto (JPEG, PNG ou WebP)."
   },
   "aiReview": {
     "notFound": "Solicitação de revisão de IA com ID {{ id }} não encontrada",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Somente uma transferência dentro de uma divisão pode ter um valor recebido",
     "splitIdNotOnTransaction": "splitId {{ splitId }} não é uma linha de divisão desta transação. Leia novamente as linhas de divisão da transação e use os valores de splitId delas.",
     "splitIdRepeated": "splitId {{ splitId }} é indicado por mais de uma linha. Cada linha existente só pode ser continuada uma vez.",
-    "splitTagCarryAmbiguous": "Não está claro qual linha de divisão existente cada linha reenviada continua, e as linhas têm tags. Informe em cada linha reenviada o splitId da linha que ela continua, como as linhas de divisão da transação foram lidas."
+    "splitTagCarryAmbiguous": "Não está claro qual linha de divisão existente cada linha reenviada continua, e as linhas têm tags. Informe em cada linha reenviada o splitId da linha que ela continua, como as linhas de divisão da transação foram lidas.",
+    "statementDatesNeedOneCard": "As datas de fatura só podem ser lidas para exatamente uma conta de cartão de crédito"
   },
   "users": {
     "userNotFound": "Usuário não encontrado",
@@ -1400,5 +1403,16 @@
       "securities": "valores mobiliários",
       "retirementPlanKinds": "tipos de contribuição de planos de aposentadoria"
     }
+  },
+  "installments": {
+    "accountNotCard": "Só uma compra no cartão de crédito pode ser parcelada",
+    "statementDaysMissing": "Informe o dia de fechamento e o de vencimento do cartão antes de lançar uma compra parcelada",
+    "notAPurchase": "Só uma compra (valor negativo) pode ser parcelada",
+    "countInvalid": "Uma compra é paga em 2 a 99 parcelas, listadas em ordem, uma por parcela",
+    "sumMismatch": "A soma das parcelas não é igual ao total da compra",
+    "amountInvalid": "Cada parcela deve ser um valor negativo, sem mais casas decimais do que a moeda tem",
+    "dateBeforeStatement": "A data da parcela deve ser posterior ao fechamento da fatura da compra e nunca anterior à compra",
+    "structuralEdit": "Uma parcela não pode ser movida para outra conta, virar transferência ou ser dividida. Edite a compra",
+    "groupNotFound": "Compra parcelada não encontrada"
   }
 }

@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Transaksi terjadwal yang sudah diposting tidak dapat diulang. Posting lagi dari Tagihan & Setoran sebagai gantinya",
     "scheduledPostingUndoLaterOccurrence": "Kejadian berikutnya dari transaksi terjadwal ini telah diposting sejak itu, sehingga posting ini tidak dapat dibatalkan. Batalkan atau hapus yang berikutnya terlebih dahulu",
     "scheduledPostingUndoCursorMoved": "Transaksi terjadwal ini telah bergerak maju sejak posting ini (sebuah kejadian dilewati atau tanggal berikutnya diubah), sehingga posting tidak dapat dibatalkan. Hapus transaksi yang diposting sebagai gantinya",
-    "scheduledPostingUndoReferenceGone": "Sesuatu yang digunakan transaksi terjadwal ini (akun, sekuritas, atau mata uang) telah dihapus sejak itu, sehingga posting tidak dapat dibatalkan. Hapus transaksi yang diposting sebagai gantinya"
+    "scheduledPostingUndoReferenceGone": "Sesuatu yang digunakan transaksi terjadwal ini (akun, sekuritas, atau mata uang) telah dihapus sejak itu, sehingga posting tidak dapat dibatalkan. Hapus transaksi yang diposting sebagai gantinya",
+    "redoInstallmentCreateNotSupported": "Pembelian ini dimasukkan sebagai cicilan sehingga tidak dapat diulang. Masukkan lagi"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Berikan kata sandi atau undangan email, tidak keduanya.",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "Sebuah lampiran tidak dapat dibaca atau bukan tipe file seperti yang diklaim.",
     "attachmentsTooLarge": "Lampiran melebihi batas ukuran total.",
     "attachmentRefExpired": "File yang dilampirkan sudah tidak tersedia. Silakan unggah ulang lalu tanyakan lagi.",
-    "modelNoImageSupport": "Model AI yang dipilih tidak dapat membaca gambar atau PDF. Hapus lampiran dan tanyakan dalam teks, atau beralih ke model yang mendukung visi di Pengaturan AI."
+    "modelNoImageSupport": "Model AI yang dipilih tidak dapat membaca gambar atau PDF. Hapus lampiran dan tanyakan dalam teks, atau beralih ke model yang mendukung visi di Pengaturan AI.",
+    "receiptNotImage": "Struk harus berupa foto (JPEG, PNG, atau WebP)."
   },
   "aiReview": {
     "notFound": "Permintaan tinjauan AI dengan ID {{ id }} tidak ditemukan",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Hanya transfer dalam pemisahan yang dapat memiliki jumlah diterima",
     "splitIdNotOnTransaction": "splitId {{ splitId }} bukan baris pemisahan transaksi ini. Baca ulang baris pemisahan transaksi dan gunakan nilai splitId-nya.",
     "splitIdRepeated": "splitId {{ splitId }} disebut oleh lebih dari satu baris. Setiap baris yang ada hanya dapat dilanjutkan sekali.",
-    "splitTagCarryAmbiguous": "Tidak jelas baris pemisahan yang ada mana yang dilanjutkan oleh setiap baris yang dikirim ulang, dan baris-baris itu memiliki tag. Berikan setiap baris yang dikirim ulang splitId dari baris yang dilanjutkannya, sebagaimana baris pemisahan transaksi dibaca."
+    "splitTagCarryAmbiguous": "Tidak jelas baris pemisahan yang ada mana yang dilanjutkan oleh setiap baris yang dikirim ulang, dan baris-baris itu memiliki tag. Berikan setiap baris yang dikirim ulang splitId dari baris yang dilanjutkannya, sebagaimana baris pemisahan transaksi dibaca.",
+    "statementDatesNeedOneCard": "Tanggal tagihan hanya dapat dibaca untuk tepat satu akun kartu kredit"
   },
   "users": {
     "userNotFound": "Pengguna tidak ditemukan",
@@ -1400,5 +1403,16 @@
       "securities": "sekuritas",
       "retirementPlanKinds": "jenis kontribusi rencana pensiun"
     }
+  },
+  "installments": {
+    "accountNotCard": "Hanya pembelian kartu kredit yang dapat dicicil",
+    "statementDaysMissing": "Atur tanggal tutup buku dan jatuh tempo kartu sebelum memasukkan pembelian cicilan",
+    "notAPurchase": "Hanya pembelian (jumlah negatif) yang dapat dicicil",
+    "countInvalid": "Pembelian dibayar dalam 2 sampai 99 cicilan, berurutan, satu per cicilan",
+    "sumMismatch": "Jumlah cicilan tidak sama dengan total pembelian",
+    "amountInvalid": "Setiap cicilan harus jumlah negatif dengan desimal tidak melebihi mata uang",
+    "dateBeforeStatement": "Cicilan harus bertanggal setelah tutup buku tagihan pembelian dan tidak boleh sebelum pembelian",
+    "structuralEdit": "Cicilan tidak dapat dipindahkan ke akun lain, dijadikan transfer, atau dipecah. Ubah pembeliannya",
+    "groupNotFound": "Pembelian cicilan tidak ditemukan"
   }
 }

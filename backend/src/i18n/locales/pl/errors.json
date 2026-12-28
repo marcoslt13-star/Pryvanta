@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Zaksięgowanej zaplanowanej transakcji nie można ponowić. Zamiast tego zaksięguj ją ponownie w sekcji Rachunki i wpłaty",
     "scheduledPostingUndoLaterOccurrence": "Od tego czasu zaksięgowano późniejsze wystąpienie tej zaplanowanej transakcji, więc tego księgowania nie można cofnąć. Najpierw cofnij lub usuń późniejsze",
     "scheduledPostingUndoCursorMoved": "Ta zaplanowana transakcja przesunęła się od tego księgowania (pominięto wystąpienie lub zmieniono jej następną datę), więc księgowania nie można cofnąć. Zamiast tego usuń zaksięgowaną transakcję",
-    "scheduledPostingUndoReferenceGone": "Coś, czego używała ta zaplanowana transakcja (konto, papier wartościowy lub waluta), zostało od tego czasu usunięte, więc księgowania nie można cofnąć. Zamiast tego usuń zaksięgowaną transakcję"
+    "scheduledPostingUndoReferenceGone": "Coś, czego używała ta zaplanowana transakcja (konto, papier wartościowy lub waluta), zostało od tego czasu usunięte, więc księgowania nie można cofnąć. Zamiast tego usuń zaksięgowaną transakcję",
+    "redoInstallmentCreateNotSupported": "Ten zakup wprowadzono na raty i nie można go ponowić. Wprowadź go jeszcze raz"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Podaj hasło albo zaproszenie e-mail, ale nie oba naraz.",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "Nie udało się odczytać załącznika lub nie jest on plikiem typu, za jaki się podaje.",
     "attachmentsTooLarge": "Załączniki przekraczają łączny limit rozmiaru.",
     "attachmentRefExpired": "Załączony plik nie jest już dostępny. Prześlij go ponownie i zapytaj jeszcze raz.",
-    "modelNoImageSupport": "Wybrany model AI nie potrafi odczytywać obrazów ani plików PDF. Usuń załącznik i zadaj pytanie tekstem albo przełącz się na model obsługujący obrazy w Ustawieniach AI."
+    "modelNoImageSupport": "Wybrany model AI nie potrafi odczytywać obrazów ani plików PDF. Usuń załącznik i zadaj pytanie tekstem albo przełącz się na model obsługujący obrazy w Ustawieniach AI.",
+    "receiptNotImage": "Paragon musi być zdjęciem (JPEG, PNG lub WebP)."
   },
   "aiReview": {
     "notFound": "Nie znaleziono wniosku o przegląd AI o ID {{ id }}",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Tylko przelew w podziale może mieć kwotę otrzymaną",
     "splitIdNotOnTransaction": "splitId {{ splitId }} nie jest linią podziału tej transakcji. Odczytaj ponownie linie podziału transakcji i użyj ich wartości splitId.",
     "splitIdRepeated": "splitId {{ splitId }} jest wskazany przez więcej niż jedną linię. Każdą istniejącą linię można kontynuować tylko raz.",
-    "splitTagCarryAmbiguous": "Nie wiadomo, który istniejący wiersz podziału kontynuuje każdy ponownie wysłany wiersz, a wiersze mają tagi. Podaj w każdym ponownie wysłanym wierszu splitId wiersza, który kontynuuje, tak jak odczytano wiersze podziału transakcji."
+    "splitTagCarryAmbiguous": "Nie wiadomo, który istniejący wiersz podziału kontynuuje każdy ponownie wysłany wiersz, a wiersze mają tagi. Podaj w każdym ponownie wysłanym wierszu splitId wiersza, który kontynuuje, tak jak odczytano wiersze podziału transakcji.",
+    "statementDatesNeedOneCard": "Daty wyciągu można odczytać tylko dla dokładnie jednego konta karty kredytowej"
   },
   "users": {
     "userNotFound": "Nie znaleziono użytkownika",
@@ -1400,5 +1403,16 @@
       "securities": "papiery wartościowe",
       "retirementPlanKinds": "rodzaje wpłat planów emerytalnych"
     }
+  },
+  "installments": {
+    "accountNotCard": "Na raty można płacić tylko zakup kartą kredytową",
+    "statementDaysMissing": "Ustaw dzień zamknięcia wyciągu i dzień płatności karty przed wprowadzeniem zakupu na raty",
+    "notAPurchase": "Na raty można płacić tylko zakup (kwotę ujemną)",
+    "countInvalid": "Zakup płaci się w 2 do 99 ratach, wymienionych po kolei, po jednej na ratę",
+    "sumMismatch": "Raty nie sumują się do kwoty zakupu",
+    "amountInvalid": "Każda rata musi być kwotą ujemną o liczbie miejsc po przecinku nie większej niż w walucie",
+    "dateBeforeStatement": "Rata musi mieć datę po zamknięciu wyciągu z zakupem i nigdy przed zakupem",
+    "structuralEdit": "Raty nie można przenieść na inne konto, zamienić w przelew ani podzielić. Edytuj zakup",
+    "groupNotFound": "Nie znaleziono zakupu na raty"
   }
 }

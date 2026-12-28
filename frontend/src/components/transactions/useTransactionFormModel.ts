@@ -9,6 +9,9 @@ import type { MoneyInlineColumns } from './variants/inline-entry';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import toast from 'react-hot-toast';
+import { installmentFieldState, installmentsApi } from '@/lib/installments';
+import { useInstallmentPlan } from '@/hooks/useInstallmentPlan';
+import { newClientId } from '@/lib/client-id';
 import { SplitRow, createEmptySplits, toSplitRows, toCreateSplitData } from './SplitEditor';
 import { splitTotalSigningCategoryId } from './split-rows';
 import { crossCurrencyTransferTarget, receivedAmountToSend } from './split-transfer-currency';
@@ -263,6 +266,8 @@ export interface TransactionFormProps {
    * transaction shows no Warranties line.
    */
   onAddWarrantyAfterCreate?: (created: Transaction) => void;
+  /** Told the row a create wrote, before whatever the form does next. */
+  onCreated?: (created: Transaction) => void;
   /** Continue with the saved bank row; the host closes its modal before navigating. */
   onShareAfterCreate?: (created: Transaction) => void;
   /**
@@ -313,7 +318,7 @@ type TransactionMode = 'normal' | 'split' | 'transfer';
  * from this one model, so a save obeys the same rules whichever layout made it
  * (docs/specs/money-transaction-entry.md, section 2).
  */
-export function useTransactionFormModel({ transaction, duplicateFrom, defaultAccountId, defaultCategoryId, defaultDate, defaultPayee, draft, onSuccess, onDirtyChange, submitRef, onCreateAnother, initialStagedFiles, onAddWarranty, onAddWarrantyAfterCreate, onShareAfterCreate }: TransactionFormFieldsProps) {
+export function useTransactionFormModel({ transaction, duplicateFrom, defaultAccountId, defaultCategoryId, defaultDate, defaultPayee, draft, onSuccess, onDirtyChange, submitRef, onCreateAnother, initialStagedFiles, onAddWarranty, onAddWarrantyAfterCreate, onShareAfterCreate, onCreated }: TransactionFormFieldsProps) {
   const t = useTranslations('transactions');
   const th = useTranslations('help');
   const sharedT = useTranslations('sharedExpenses');
@@ -672,6 +677,41 @@ export function useTransactionFormModel({ transaction, duplicateFrom, defaultAcc
     mode !== 'transfer' &&
     !!entryCurrency &&
     entryCurrency.toUpperCase() !== accountCurrency.toUpperCase();
+
+  // A card purchase in installments (docs/specs/credit-card-installments.md
+  // section 10). The group id is chosen once per form, so a retried save writes
+  // one group.
+  const [installmentCount, setInstallmentCount] = useState(1);
+  const [firstChargeDate, setFirstChargeDate] = useState('');
+  const installmentGroupId = useRef<string | null>(null);
+  const installmentState = installmentFieldState({
+    isNew: !transaction,
+    mode,
+    isForeign,
+    account: selectedAccount,
+  });
+  const installmentPlan = useInstallmentPlan({
+    active: installmentState === 'enabled',
+    accountId: watchedAccountId,
+    purchaseDate: watchedDate,
+    amount: watchedAmount,
+    count: installmentCount,
+    currencyCode: accountCurrency,
+    firstChargeDate: selectedAccount?.installmentIntervalDays ? firstChargeDate : '',
+  });
+  const installments = {
+    state: installmentState,
+    accountId: watchedAccountId,
+    currencyCode: isForeign ? entryCurrency : accountCurrency,
+    amount: watchedAmount,
+    purchaseDate: watchedDate,
+    intervalDays: selectedAccount?.installmentIntervalDays ?? null,
+    count: installmentCount,
+    setCount: setInstallmentCount,
+    firstChargeDate,
+    setFirstChargeDate,
+    plan: installmentPlan,
+  };
 
   // Auto-set currencyCode from the selected account, and pre-fill the
   // asset value change category when an ASSET account is selected.
@@ -1933,6 +1973,36 @@ export function useTransactionFormModel({ transaction, duplicateFrom, defaultAcc
           toast.success(t('form.toasts.transactionUpdated'));
         }
         onSuccess?.();
+      } else if (installmentState === 'enabled' && installmentCount > 1) {
+        if (!(data.amount < 0)) {
+          toast.error(t('form.installments.needsPurchase'));
+          return;
+        }
+        if (!installmentPlan.confirmable || !installmentPlan.rows) {
+          toast.error(t('form.installments.notReady'));
+          return;
+        }
+        installmentGroupId.current ??= newClientId();
+        const result = await installmentsApi.create({
+          groupId: installmentGroupId.current,
+          accountId: data.accountId,
+          purchaseDate: data.transactionDate,
+          amount: data.amount,
+          count: installmentCount,
+          ...(selectedAccount?.installmentIntervalDays && firstChargeDate ? { firstChargeDate } : {}),
+          ...(data.payeeId ? { payeeId: data.payeeId } : {}),
+          ...(data.payeeName ? { payeeName: data.payeeName } : {}),
+          ...(data.categoryId ? { categoryId: data.categoryId } : {}),
+          ...(data.description ? { description: data.description } : {}),
+          ...(data.referenceNumber ? { referenceNumber: data.referenceNumber } : {}),
+          ...(selectedTagIds.length > 0 ? { tagIds: selectedTagIds } : {}),
+          installments: installmentPlan.rows,
+        });
+        const created = result.transactions[0];
+        toast.success(t('form.installments.created', { count: result.transactions.length }));
+        rememberTransactionDate(LAST_TRANSACTION_DATE_KEY, data.transactionDate);
+        await uploadStagedAttachments(created.id);
+        finishAfterCreate(data.accountId, created, then);
       } else {
         const created = await transactionsApi.create({
           ...payload,
@@ -1943,6 +2013,7 @@ export function useTransactionFormModel({ transaction, duplicateFrom, defaultAcc
         // Remember the entry currency so the next new transaction pre-selects it
         // ('' when the account currency was used, which clears the stickiness).
         rememberTransactionCurrency(isForeign ? entryCurrency : '');
+        onCreated?.(created);
         await uploadStagedAttachments(created.id);
         finishAfterCreate(data.accountId, created, then);
       }
@@ -2183,6 +2254,7 @@ export function useTransactionFormModel({ transaction, duplicateFrom, defaultAcc
     showTagForm,
     setShowTagForm,
     handleTagCreate,
+    installments,
     reconciledConfirmData,
     setReconciledConfirmData,
     counterpartConfirmData,

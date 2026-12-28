@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "{action} लेनदेन हटाया गया",
       "transferredSecurity": "खातों के बीच प्रतिभूति स्थानांतरित की गई",
       "updatedSecurityTransfer": "प्रतिभूति स्थानांतरण अपडेट हुआ",
-      "ranTransactionRule": "नियम “{name}” को {count, plural, one {# लेनदेन} other {# लेनदेन}} पर चलाया गया"
+      "ranTransactionRule": "नियम “{name}” को {count, plural, one {# लेनदेन} other {# लेनदेन}} पर चलाया गया",
+      "createdInstallmentPurchase": "{count} किस्तों में खरीद बनाई: {payee} {amount}",
+      "deletedInstallmentPurchase": "एक खरीद की {count} किस्तें हटाईं"
     },
     "undonePrefix": "पूर्ववत: {description}",
     "redonePrefix": "फिर से किया: {description}",

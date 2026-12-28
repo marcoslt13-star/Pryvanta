@@ -83,7 +83,8 @@
     "show": "Show account info",
     "nextInstallment": "Next Installment",
     "finalPayment": "Final Payment",
-    "amountDueOn": "{amount}, due {date}"
+    "amountDueOn": "{amount}, due {date}",
+    "availableCredit": "Available Credit"
   },
   "page": {
     "title": "Transactions",
@@ -251,6 +252,14 @@
       "allDetails": "All Details",
       "transactionForm": "Transaction Form",
       "transactionFormHelp": "Enter transactions in a form beside the register, rather than in the register itself"
+    },
+    "installments": {
+      "deleteTitle": "Delete an installment",
+      "deleteMessage": "This is installment {number} of {count} of a purchase. What do you want to delete?",
+      "onlyThis": "Only this installment",
+      "wholePurchase": "The whole purchase (all installments)",
+      "cancel": "Cancel",
+      "groupDeleted": "{deleted, plural, one {# installment deleted} other {# installments deleted}}{kept, plural, =0 {} one {; # reconciled installment kept} other {; # reconciled installments kept}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "What the budget's float counts",
       "row": "What the budget's float counts: {name}",
       "oneRow": "One category of what the budget's float counts"
+    },
+    "dateBasis": {
+      "budget": "Dates as the budget counts them: the day each purchase is paid",
+      "statement": "Dates by card statement"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Transfer : {account}",
       "more": "More",
       "moreTitle": "Open the full transaction form for this entry"
+    },
+    "installments": {
+      "count": "Number of installments",
+      "help": "Each date and amount can be changed below. The last installment absorbs the cents.",
+      "needsPurchase": "Installments are for a purchase: pick an expense category or enter a negative amount.",
+      "statementDaysMissing": "<link>Set the card's closing day and due day</link> to enter a purchase in installments.",
+      "foreignUnsupported": "Installments are only available for amounts in the card's own currency, not {currency}.",
+      "firstCharge": "First charge",
+      "everyDays": "This card charges every {days} days.",
+      "planLabel": "Installments",
+      "loading": "Calculating installments...",
+      "previewFailed": "The installments could not be calculated.",
+      "retry": "Try again",
+      "summary": "{count} installments of {amount}, first on {firstDate}, total {total}",
+      "rowNumber": "{number} of {count}",
+      "rowDate": "Date of installment {number}",
+      "rowAmount": "Amount of installment {number}",
+      "sumIncomplete": "Fill in every amount.",
+      "sumMatches": "Sum of installments: {sum}",
+      "sumDiffers": "Sum of installments: {sum}, {difference} away from the total.",
+      "notReady": "The installments are not ready yet: check the dates and that they add up to the total.",
+      "created": "Purchase saved in {count} installments"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Skip this occurrence",
     "notOwn": "This schedule belongs to the account's owner. Only they can change it, from their Bills & Deposits page.",
     "loadFailed": "The scheduled payment could not be opened. Try again."
+  },
+  "receipt": {
+    "button": "Read receipt",
+    "title": "Read receipt",
+    "choose": "Choose photo",
+    "cancel": "Cancel",
+    "sentTo": "Choose a photo of the card receipt. It is sent to {provider} to be read.",
+    "sent": "Choose a photo of the card receipt. It is sent to your AI provider to be read.",
+    "notConfigured": "Reading a receipt needs an AI provider.",
+    "settingsLink": "Open AI settings",
+    "reading": "Reading the receipt. This can take a few minutes.",
+    "unreadable": "The receipt could not be read.",
+    "failed": "The receipt could not be read.",
+    "badFile": "Choose a JPEG, PNG or WebP photo of up to 5 MB.",
+    "retry": "Try another photo",
+    "manual": "Enter manually",
+    "notice": {
+      "check": "Filled in from the receipt. Check it before saving.",
+      "noDate": "The date was not read: check the date field.",
+      "noMerchant": "The shop name was not read.",
+      "noCurrency": "The currency was not read: check the amount.",
+      "unknownCard": "Card ending {card} has no account yet: choose one.",
+      "noAccount": "Choose the account.",
+      "duplicate": "A transaction with this account, date and amount already exists."
+    },
+    "takePhoto": "Take photo",
+    "usePhoto": "Use photo",
+    "again": "Retake",
+    "noCamera": "The camera could not be opened. Allow it in the browser, or choose a file."
   }
 }

@@ -707,13 +707,15 @@
     "empty": "没有设置额度的信用账户。",
     "utilization": "使用率",
     "used": "已用",
-    "noRate": "不可用（无 {currency} 汇率）"
+    "noRate": "不可用（无 {currency} 汇率）",
+    "availableUnknown": "未返回"
   },
   "creditUtilizationTotal": {
     "title": "总信用额度使用率",
     "empty": "没有设置额度的信用账户。",
     "used": "已用",
-    "available": "可用"
+    "available": "可用",
+    "unknownAccountsNote": "未计入合计：未返回 {accounts} 的可用额度。请刷新页面重新读取。"
   },
   "sectorWeightings": {
     "title": "行业配置",

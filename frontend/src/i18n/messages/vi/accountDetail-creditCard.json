@@ -5,7 +5,9 @@
     "availableCredit": "Tín dụng khả dụng",
     "utilization": "Mức sử dụng",
     "interestRate": "Lãi suất",
-    "notSet": "Chưa đặt"
+    "notSet": "Chưa đặt",
+    "availableUnknown": "Hạn mức khả dụng của tài khoản này chưa được báo. Tải lại trang để đọc lại",
+    "pendingInstallmentsNote": "Sau khi trừ {amount} tiền trả góp còn lại"
   },
   "statement": {
     "title": "Chu kỳ sao kê hiện tại",
@@ -73,5 +75,9 @@
     "toastFailed": "Không thể gửi thanh toán",
     "fillRequired": "Chọn số tiền, một tài khoản thanh toán và một ngày"
   },
-  "loadFailed": "Không thể tải chi tiết thẻ tín dụng"
+  "loadFailed": "Không thể tải chi tiết thẻ tín dụng",
+  "overLimit": {
+    "body": "Hạn mức khả dụng đang âm. Thẻ đã vượt hạn mức đã ghi, hoặc hạn mức đó đã cũ (ngân hàng đã nâng mà tài khoản chưa sửa).",
+    "editLimit": "Sửa hạn mức tín dụng"
+  }
 }

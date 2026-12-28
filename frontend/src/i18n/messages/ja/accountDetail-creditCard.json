@@ -5,7 +5,9 @@
     "availableCredit": "利用可能枠",
     "utilization": "利用率",
     "interestRate": "金利",
-    "notSet": "未設定"
+    "notSet": "未設定",
+    "availableUnknown": "この口座の利用可能枠は報告されませんでした。ページを再読み込みしてください",
+    "pendingInstallmentsNote": "今後の分割払い {amount} を差し引いた後"
   },
   "statement": {
     "title": "現在の請求サイクル",
@@ -73,5 +75,9 @@
     "toastFailed": "支払いの送信に失敗しました",
     "fillRequired": "金額、支払元口座、日付を選択してください"
   },
-  "loadFailed": "クレジットカードの詳細の読み込みに失敗しました"
+  "loadFailed": "クレジットカードの詳細の読み込みに失敗しました",
+  "overLimit": {
+    "body": "利用可能枠がマイナスです。カードが登録上の限度額を超えているか、限度額が古いままです（銀行が引き上げたのに口座が更新されていません）。",
+    "editLimit": "利用限度額を編集"
+  }
 }

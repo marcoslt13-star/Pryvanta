@@ -192,6 +192,7 @@ export function AccountFormModal({
           'interestRate',
           'statementDueDay',
           'statementSettlementDay',
+          'installmentIntervalDays',
         ] as const) {
           if (!(key in data)) continue;
           const v = cleanedData[key];

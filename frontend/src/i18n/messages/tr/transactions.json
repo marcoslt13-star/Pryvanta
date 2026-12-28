@@ -83,7 +83,8 @@
     "show": "Hesap bilgisini göster",
     "nextInstallment": "Sonraki Taksit",
     "finalPayment": "Son Ödeme",
-    "amountDueOn": "{amount}, vade {date}"
+    "amountDueOn": "{amount}, vade {date}",
+    "availableCredit": "Kullanılabilir limit"
   },
   "page": {
     "title": "İşlemler",
@@ -251,6 +252,14 @@
       "allDetails": "Tüm ayrıntılar",
       "transactionForm": "İşlem Formu",
       "transactionFormHelp": "İşlemleri kaydın içinde değil, yanındaki bir formda girin"
+    },
+    "installments": {
+      "deleteTitle": "Taksiti sil",
+      "deleteMessage": "Bu, bir alışverişin {count} taksitinden {number}. taksiti. Neyi silmek istiyorsunuz?",
+      "onlyThis": "Yalnızca bu taksit",
+      "wholePurchase": "Alışverişin tamamı (tüm taksitler)",
+      "cancel": "İptal",
+      "groupDeleted": "{deleted, plural, one {# taksit silindi} other {# taksit silindi}}{kept, plural, =0 {} one {; # mutabık taksit korundu} other {; # mutabık taksit korundu}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "Bütçenin serbest bütçesinin saydıkları",
       "row": "Bütçenin serbest bütçesinin saydıkları: {name}",
       "oneRow": "Bütçenin serbest bütçesinin saydıklarından bir kategori"
+    },
+    "dateBasis": {
+      "budget": "Bütçeye göre tarihler: her alışverişin ödendiği gün",
+      "statement": "Kart ekstresine göre tarihler"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Transfer : {account}",
       "more": "Diğer",
       "moreTitle": "Bu giriş için tam işlem formunu aç"
+    },
+    "installments": {
+      "count": "Taksit sayısı",
+      "help": "Her tarih ve tutar aşağıda değiştirilebilir. Kuruş farkı son taksite eklenir.",
+      "needsPurchase": "Taksit bir alışveriş içindir: bir gider kategorisi seçin veya eksi tutar girin.",
+      "statementDaysMissing": "Taksitli alışveriş girmek için <link>kartın hesap kesim gününü ve son ödeme gününü ayarlayın</link>.",
+      "foreignUnsupported": "Taksit yalnızca kartın para birimindeki tutarlar için kullanılabilir, {currency} için değil.",
+      "firstCharge": "İlk çekim",
+      "everyDays": "Bu kart {days} günde bir çekim yapar.",
+      "planLabel": "Taksitler",
+      "loading": "Taksitler hesaplanıyor...",
+      "previewFailed": "Taksitler hesaplanamadı.",
+      "retry": "Yeniden dene",
+      "summary": "{amount} tutarında {count} taksit, ilki {firstDate}, toplam {total}",
+      "rowNumber": "{number} / {count}",
+      "rowDate": "{number}. taksitin tarihi",
+      "rowAmount": "{number}. taksitin tutarı",
+      "sumIncomplete": "Tüm tutarları doldurun.",
+      "sumMatches": "Taksit toplamı: {sum}",
+      "sumDiffers": "Taksit toplamı: {sum}, toplamdan fark {difference}.",
+      "notReady": "Taksitler henüz hazır değil: tarihleri ve toplamın tutup tutmadığını kontrol edin.",
+      "created": "Alışveriş {count} taksitle kaydedildi"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Bu tekrarı atla",
     "notOwn": "Bu plan hesabın sahibine aittir. Yalnızca hesap sahibi kendi Faturalar ve Mevduatlar sayfasından değiştirebilir.",
     "loadFailed": "Planlı ödeme açılamadı. Yeniden deneyin."
+  },
+  "receipt": {
+    "button": "Fiş oku",
+    "title": "Fiş oku",
+    "choose": "Fotoğraf seç",
+    "cancel": "İptal",
+    "sentTo": "Kart fişinin fotoğrafını seçin. Okunmak üzere {provider} hizmetine gönderilir.",
+    "sent": "Kart fişinin fotoğrafını seçin. Okunmak üzere yapay zekâ sağlayıcınıza gönderilir.",
+    "notConfigured": "Fiş okumak için bir yapay zekâ sağlayıcısı gerekir.",
+    "settingsLink": "Yapay zekâ ayarlarını aç",
+    "reading": "Fiş okunuyor. Birkaç dakika sürebilir.",
+    "unreadable": "Fiş okunamadı.",
+    "failed": "Fiş okunamadı.",
+    "badFile": "En fazla 5 MB boyutunda JPEG, PNG veya WebP fotoğraf seçin.",
+    "retry": "Başka fotoğraf dene",
+    "manual": "Elle gir",
+    "notice": {
+      "check": "Fişten dolduruldu. Kaydetmeden önce kontrol edin.",
+      "noDate": "Tarih okunamadı: tarih alanını kontrol edin.",
+      "noMerchant": "İşyeri adı okunamadı.",
+      "noCurrency": "Para birimi okunamadı: tutarı kontrol edin.",
+      "unknownCard": "Sonu {card} olan kartın henüz hesabı yok: bir hesap seçin.",
+      "noAccount": "Hesabı seçin.",
+      "duplicate": "Bu hesap, tarih ve tutarla bir işlem zaten var."
+    },
+    "takePhoto": "Fotoğraf çek",
+    "usePhoto": "Fotoğrafı kullan",
+    "again": "Yeniden çek",
+    "noCamera": "Kamera açılamadı. Tarayıcıda izin verin veya bir dosya seçin."
   }
 }

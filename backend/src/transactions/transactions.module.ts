@@ -31,6 +31,8 @@ import { DelegationModule } from "../delegation/delegation.module";
 import { TransactionRulesModule } from "../transaction-rules/transaction-rules.module";
 import { CurrenciesModule } from "../currencies/currencies.module";
 import { DeliveriesModule } from "../deliveries/deliveries.module";
+import { InstallmentsService } from "./installments/installments.service";
+import { InstallmentsController } from "./installments/installments.controller";
 
 @Module({
   imports: [
@@ -67,6 +69,7 @@ import { DeliveriesModule } from "../deliveries/deliveries.module";
     DeliveriesModule,
   ],
   providers: [
+    InstallmentsService,
     TransactionsService,
     TransactionSplitService,
     TransactionTransferService,
@@ -85,6 +88,7 @@ import { DeliveriesModule } from "../deliveries/deliveries.module";
   controllers: [
     QuickAddController,
     DeletedTransactionsController,
+    InstallmentsController,
     TransactionsController,
   ],
   exports: [

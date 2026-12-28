@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "Transacción de {action} eliminada",
       "transferredSecurity": "Valor transferido entre cuentas",
       "updatedSecurityTransfer": "Transferencia de valores actualizada",
-      "ranTransactionRule": "Se ejecutó la regla «{name}» en {count, plural, one {# transacción} other {# transacciones}}"
+      "ranTransactionRule": "Se ejecutó la regla «{name}» en {count, plural, one {# transacción} other {# transacciones}}",
+      "createdInstallmentPurchase": "Compra creada en {count} cuotas: {payee} {amount}",
+      "deletedInstallmentPurchase": "Se eliminaron {count} cuotas de una compra"
     },
     "undonePrefix": "Deshecho: {description}",
     "redonePrefix": "Rehecho: {description}",

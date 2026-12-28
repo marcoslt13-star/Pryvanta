@@ -83,7 +83,8 @@
     "show": "Mostrar informações da conta",
     "nextInstallment": "Próxima prestação",
     "finalPayment": "Pagamento final",
-    "amountDueOn": "{amount}, vence a {date}"
+    "amountDueOn": "{amount}, vence a {date}",
+    "availableCredit": "Crédito disponível"
   },
   "page": {
     "title": "Transações",
@@ -251,6 +252,14 @@
       "allDetails": "Todos os detalhes",
       "transactionForm": "Formulário de transação",
       "transactionFormHelp": "Introduzir transações num formulário ao lado do registo, em vez de no próprio registo"
+    },
+    "installments": {
+      "deleteTitle": "Eliminar prestação",
+      "deleteMessage": "Esta é a prestação {number} de {count} de uma compra. O que pretende eliminar?",
+      "onlyThis": "Só esta prestação",
+      "wholePurchase": "A compra inteira (todas as prestações)",
+      "cancel": "Cancelar",
+      "groupDeleted": "{deleted, plural, one {# prestação eliminada} other {# prestações eliminadas}}{kept, plural, =0 {} one {; # prestação reconciliada mantida} other {; # prestações reconciliadas mantidas}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "O que o fundo flexível do orçamento conta",
       "row": "O que o fundo flexível do orçamento conta: {name}",
       "oneRow": "Uma categoria do que o fundo flexível do orçamento conta"
+    },
+    "dateBasis": {
+      "budget": "Datas como no orçamento: o dia em que cada compra é paga",
+      "statement": "Datas pela fatura do cartão"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Transferência : {account}",
       "more": "Mais",
       "moreTitle": "Abrir o formulário completo da transação para este registo"
+    },
+    "installments": {
+      "count": "Número de prestações",
+      "help": "Pode alterar cada data e valor abaixo. A última parcela fica com os cêntimos.",
+      "needsPurchase": "As prestações são para compras: escolha uma categoria de despesa ou introduza um valor negativo.",
+      "statementDaysMissing": "<link>Indique o dia de fecho e o dia de vencimento do cartão</link> para registar uma compra em prestações.",
+      "foreignUnsupported": "As prestações só estão disponíveis para valores na moeda do cartão, não em {currency}.",
+      "firstCharge": "Primeira cobrança",
+      "everyDays": "Este cartão cobra a cada {days} dias.",
+      "planLabel": "Prestações",
+      "loading": "A calcular as prestações...",
+      "previewFailed": "Não foi possível calcular as prestações.",
+      "retry": "Tentar novamente",
+      "summary": "{count} prestações de {amount}, a primeira em {firstDate}, total {total}",
+      "rowNumber": "{number} de {count}",
+      "rowDate": "Data da prestação {number}",
+      "rowAmount": "Valor da prestação {number}",
+      "sumIncomplete": "Preencha todos os valores.",
+      "sumMatches": "Soma das prestações: {sum}",
+      "sumDiffers": "Soma das prestações: {sum}, diferença de {difference} em relação ao total.",
+      "notReady": "As prestações ainda não estão prontas: confirme as datas e se a soma é igual ao total.",
+      "created": "Compra guardada em {count} prestações"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Ignorar esta ocorrência",
     "notOwn": "Este agendamento pertence ao titular da conta. Só o titular o pode alterar, a partir da sua página Faturas e depósitos.",
     "loadFailed": "Não foi possível abrir o pagamento agendado. Tente novamente."
+  },
+  "receipt": {
+    "button": "Ler recibo",
+    "title": "Ler recibo",
+    "choose": "Escolher foto",
+    "cancel": "Cancelar",
+    "sentTo": "Escolha uma foto do talão do cartão. É enviada a {provider} para ser lida.",
+    "sent": "Escolha uma foto do talão do cartão. É enviada ao seu fornecedor de IA para ser lida.",
+    "notConfigured": "Para ler um recibo é necessário um fornecedor de IA.",
+    "settingsLink": "Abrir as definições de IA",
+    "reading": "A ler o recibo. Pode demorar alguns minutos.",
+    "unreadable": "Não foi possível ler o recibo.",
+    "failed": "Não foi possível ler o recibo.",
+    "badFile": "Escolha uma foto JPEG, PNG ou WebP até 5 MB.",
+    "retry": "Tentar outra foto",
+    "manual": "Lançar manualmente",
+    "notice": {
+      "check": "Preenchido a partir do recibo. Confirme antes de guardar.",
+      "noDate": "A data não foi lida: verifique o campo da data.",
+      "noMerchant": "O nome do estabelecimento não foi lido.",
+      "noCurrency": "A moeda não foi lida: verifique o valor.",
+      "unknownCard": "O cartão com final {card} ainda não tem conta: escolha uma.",
+      "noAccount": "Escolha a conta.",
+      "duplicate": "Já existe uma transação com esta conta, data e valor."
+    },
+    "takePhoto": "Tirar foto",
+    "usePhoto": "Usar foto",
+    "again": "Repetir",
+    "noCamera": "Não foi possível abrir a câmara. Permita o acesso no navegador ou escolha um ficheiro."
   }
 }

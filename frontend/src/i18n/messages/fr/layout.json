@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "Transaction {action} supprimée",
       "transferredSecurity": "Titre transféré entre comptes",
       "updatedSecurityTransfer": "Transfert de titres mis à jour",
-      "ranTransactionRule": "Règle « {name} » exécutée sur {count, plural, one {# transaction} other {# transactions}}"
+      "ranTransactionRule": "Règle « {name} » exécutée sur {count, plural, one {# transaction} other {# transactions}}",
+      "createdInstallmentPurchase": "Achat créé en {count} échéances : {payee} {amount}",
+      "deletedInstallmentPurchase": "{count} échéances d'un achat supprimées"
     },
     "undonePrefix": "Annulé : {description}",
     "redonePrefix": "Rétabli : {description}",

@@ -197,6 +197,21 @@ export function CreditUtilizationReport() {
       ? t('creditUtilization.noRate')
       : formatCurrency(value, displayCurrency);
 
+  /**
+   * A row's used or available figure: unknown for want of a rate (its limit is
+   * unknown too) or because the account's available credit was not reported.
+   */
+  const fmtRowFigure = (row: { limit: number | null }, value: number | null): string =>
+    value !== null
+      ? formatCurrency(value, displayCurrency)
+      : row.limit === null
+        ? t('creditUtilization.noRate')
+        : t('creditUtilization.availableUnknown');
+  const fmtRowPercent = (row: { utilizationPercent: number | null }): string =>
+    row.utilizationPercent === null
+      ? t('creditUtilization.availableUnknown')
+      : formatPercent(row.utilizationPercent, 1);
+
   const totals = useMemo(() => computeCreditTotals(rows), [rows]);
 
   // The partial-total marker the money summary cards share.
@@ -269,9 +284,9 @@ export function CreditUtilizationReport() {
       r.name,
       accountTypeLabel(r.accountType),
       fmtOrUnknown(r.limit),
-      fmtOrUnknown(r.used),
-      fmtOrUnknown(r.available),
-      formatPercent(r.utilizationPercent, 1),
+      fmtRowFigure(r, r.used),
+      fmtRowFigure(r, r.available),
+      fmtRowPercent(r),
     ]);
     // A card with no rate is excluded from the totals, so the PDF marks them
     // partial rather than printing a subtotal as the whole.
@@ -410,10 +425,17 @@ export function CreditUtilizationReport() {
           </p>
         </div>
       </div>
+      {totals.unknownAccounts.length > 0 && (
+        <p className="text-xs text-amber-600 dark:text-amber-400">
+          {t('creditUtilization.unknownAccountsNote', {
+            accounts: totals.unknownAccounts.join(', '),
+          })}
+        </p>
+      )}
       {totals.missingCurrencies.length > 0 && (
         <p className="text-xs text-amber-600 dark:text-amber-400">
           {tCommon('partialTotal.explanation', {
-            count: totals.excludedCount,
+            count: totals.excludedCount - totals.unknownAccounts.length,
             displayCurrency,
             currencies: totals.missingCurrencies.join(', '),
           })}
@@ -460,13 +482,13 @@ export function CreditUtilizationReport() {
                           <div className={CHART_TOOLTIP_CLASS}>
                             <p className="font-medium text-gray-900 dark:text-gray-100">{row.name}</p>
                             <p className="text-sm text-gray-600 dark:text-gray-400">
-                              {t('creditUtilization.tooltipUtilization')}: {formatPercent(row.utilizationPercent, 1)}
+                              {t('creditUtilization.tooltipUtilization')}: {fmtRowPercent(row)}
                             </p>
                             <p className="text-sm text-gray-600 dark:text-gray-400">
-                              {t('creditUtilization.tooltipUsed')}: {fmtOrUnknown(row.used)}
+                              {t('creditUtilization.tooltipUsed')}: {fmtRowFigure(row, row.used)}
                             </p>
                             <p className="text-sm text-gray-600 dark:text-gray-400">
-                              {t('creditUtilization.tooltipAvailable')}: {fmtOrUnknown(row.available)}
+                              {t('creditUtilization.tooltipAvailable')}: {fmtRowFigure(row, row.available)}
                             </p>
                           </div>
                         );
@@ -679,20 +701,20 @@ export function CreditUtilizationReport() {
                   </td>
                   <td role="cell" className={`col-start-3 col-span-2 row-start-2 text-gray-600 dark:text-gray-400 ${FIGURE_CELL}`}>
                     <CellLabel className={CAPTION_CLASS}>{columns.used.label}</CellLabel>
-                    {fmtOrUnknown(row.used)}
+                    {fmtRowFigure(row, row.used)}
                   </td>
                   {/* Available ends line 2, beside Used: three amounts on one
                       line, two tracks each (see `FIGURE_CELL` for what fits). */}
                   <td role="cell" className={`col-start-5 col-span-2 row-start-2 text-gray-600 dark:text-gray-400 ${FIGURE_CELL}`}>
                     <CellLabel className={CAPTION_CLASS}>{columns.available.label}</CellLabel>
-                    {fmtOrUnknown(row.available)}
+                    {fmtRowFigure(row, row.available)}
                   </td>
                   {/* Utilization is the headline: it takes the right of line 1
                       beside the account, because it is what the row is read
                       for. Its threshold colouring is unchanged. */}
                   <td role="cell" className={`col-start-4 col-span-3 row-start-1 font-medium ${FIGURE_CELL}`} style={{ color: utilizationColour(row.utilizationPercent) }}>
                     <CellLabel className={CAPTION_CLASS}>{columns.utilization.label}</CellLabel>
-                    {formatPercent(row.utilizationPercent, 1)}
+                    {fmtRowPercent(row)}
                   </td>
                 </tr>
               ))}

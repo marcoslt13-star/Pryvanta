@@ -84,6 +84,7 @@
     "combinedUnknownValuation": "[XX-Some holdings in this account could not be converted into your reporting currency, so its total cannot be worked out. Add the missing exchange rate on the Currencies page.-XX]",
     "combinedUnknownNoPortfolio": "[XX-Holdings could not be loaded, so this account's total cannot be worked out-XX]",
     "limit": "[XX-Limit: {amount}-XX]",
+    "available": "[XX-Available: {amount}-XX]",
     "pairedWith": "[XX-Paired with {name}-XX]",
     "subtypeBrokerage": "[XX-Brokerage-XX]",
     "subtypeInvCash": "[XX-Inv. Cash-XX]",
@@ -217,7 +218,10 @@
     "statementSettlementDayPlaceholder": "[XX-e.g. 25-XX]",
     "fxFeeTitle": "[XX-Foreign Currency Conversion Fee (optional)-XX]",
     "jointSharedWith": "[XX-Joint account shared with {count, plural, one {# person} other {# people}}-XX]",
-    "jointManage": "[XX-Manage sharing-XX]"
+    "jointManage": "[XX-Manage sharing-XX]",
+    "installmentIntervalDays": "[XX-Installments charged every (days)-XX]",
+    "installmentIntervalDaysPlaceholder": "[XX-Monthly statement-XX]",
+    "installmentIntervalDaysHelp": "[XX-Leave empty for a card with a monthly statement. Fill in 30 for a card such as Klarna that charges every 30 days.-XX]"
   },
   "exportModal": {
     "title": "[XX-Export {name}-XX]",

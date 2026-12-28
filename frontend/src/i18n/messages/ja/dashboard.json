@@ -707,13 +707,15 @@
     "empty": "限度額が設定されたクレジット口座がありません。",
     "utilization": "使用率",
     "used": "使用額",
-    "noRate": "利用不可（{currency} のレートなし）"
+    "noRate": "利用不可（{currency} のレートなし）",
+    "availableUnknown": "報告なし"
   },
   "creditUtilizationTotal": {
     "title": "合計使用率",
     "empty": "限度額が設定されたクレジット口座がありません。",
     "used": "使用額",
-    "available": "利用可能額"
+    "available": "利用可能額",
+    "unknownAccountsNote": "合計から除外: {accounts} の利用可能枠は報告されませんでした。ページを再読み込みしてください。"
   },
   "sectorWeightings": {
     "title": "セクター配分",

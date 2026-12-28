@@ -1,3 +1,5 @@
+import { RegisterDateBasis, registerDateSql } from "./register-date-basis";
+import { assertStatementDatesScope } from "./statement-dates-scope";
 import {
   IncomeExpenseSide,
   registerIncomeExpensePosting,
@@ -255,6 +257,10 @@ import {
   roundFxRate,
 } from "../common/fx-entry.util";
 import { registerRangeReadsLines } from "./register-range.util";
+import {
+  assertNoInstallmentStructuralEdit,
+  checkInstallmentEdit,
+} from "./installments/installment-edit.util";
 
 export interface CreateTransactionOptions {
   createPayeeIfMissing?: boolean;
@@ -298,6 +304,23 @@ export interface CreateTransactionOptions {
     securityIds: Set<string>;
     settledScheduleIds: Set<string>;
   };
+  /**
+   * Set by the installment create only (`InstallmentsService`), never read
+   * from a request: the row is one installment of a credit card purchase
+   * (docs/specs/credit-card-installments.md section 5). The rules run on it
+   * with descriptive actions only (section 8).
+   */
+  installment?: InstallmentRowFacts;
+}
+
+/** The installment columns of one row of a credit card purchase. */
+export interface InstallmentRowFacts {
+  readonly groupId: string;
+  readonly number: number;
+  readonly count: number;
+  readonly purchaseDate: string;
+  /** Null on a card that charges every N days. */
+  readonly statementCloseDate: string | null;
 }
 
 /**
@@ -364,6 +387,13 @@ export interface RegisterRowFilters extends RegisterRowNarrowing {
   externalId: string | undefined;
   /** False -- the register's default -- hides investment brokerage accounts. */
   includeInvestmentBrokerage: boolean;
+  /**
+   * The date window is compared with each row's statement date
+   * (`statementDateSql`): a card's cycle, one credit card account only.
+   */
+  statementDates?: boolean;
+  /** The date window is compared with the day each row counts on in a budget. */
+  budgetDates?: boolean;
 }
 
 /**
@@ -425,6 +455,8 @@ export interface RegisterExportListing {
   hasAttachments?: boolean;
   jointAccountIds: string[];
   externalId?: string;
+  statementDates?: boolean;
+  budgetDates?: boolean;
 }
 
 export interface PaginatedTransactions extends PaginatedResult<TransactionWithInvestmentLink> {
@@ -982,6 +1014,15 @@ export class TransactionsService {
             : transactionData.exchangeRate || 1,
           originalAmount: fx.originalAmount,
           originalCurrencyCode: fx.originalCurrencyCode,
+          ...(options?.installment
+            ? {
+                installmentGroupId: options.installment.groupId,
+                installmentNumber: options.installment.number,
+                installmentCount: options.installment.count,
+                purchaseDate: options.installment.purchaseDate,
+                statementCloseDate: options.installment.statementCloseDate,
+              }
+            : {}),
         });
 
         const savedTransaction = await m.save(transaction);
@@ -1033,6 +1074,13 @@ export class TransactionsService {
             payeeTextById: new Map([[savedTransaction.id, payeeText]]),
             structuralNotAllowed: options?.actorIsNotOwner === true,
             fromScheduledPosting: options?.fromScheduledPosting === true,
+            ...(options?.installment
+              ? {
+                  installmentNumberById: new Map([
+                    [savedTransaction.id, options.installment.number],
+                  ]),
+                }
+              : {}),
           },
         );
         // A structural action (convert to transfer, split) credits another
@@ -1531,6 +1579,26 @@ export class TransactionsService {
       }
     };
     await assertCashLegEdit(input.amount);
+    // The card refuses what update() will refuse for an installment, through
+    // the same judgement (checkInstallmentEdit).
+    await withScopedDb(this.dataSource, (m) =>
+      checkInstallmentEdit(
+        m,
+        userId,
+        {
+          id: transactionId,
+          accountId: existing.accountId,
+          transactionDate: String(existing.transactionDate).slice(0, 10),
+        },
+        {
+          transactionDate: input.transactionDate,
+          addsSplits:
+            input.splitLines !== undefined
+              ? input.splitLines.length > 0
+              : input.splitsAccompany === true,
+        },
+      ),
+    );
 
     if (existing.isSplit && !input.splitsAccompany) {
       if (input.categoryId !== undefined) {
@@ -2449,6 +2517,8 @@ export class TransactionsService {
     reportSide?: IncomeExpenseSide,
     budgetFloat?: FloatRegisterFilter,
     excludePayeeIds?: string[],
+    statementDates?: boolean,
+    budgetDates?: boolean,
   ): Promise<PaginatedTransactions> {
     // A page number for one row is counted by comparing that row against the
     // register's order, and only the date order has a comparison to make here
@@ -2503,12 +2573,16 @@ export class TransactionsService {
       tagKeyFilter,
       externalId,
       includeInvestmentBrokerage,
+      statementDates,
+      budgetDates,
     };
 
     // The whole listing -- main query, target-page lookup, running-balance
     // math, and investment/attachment enrichment -- is one read block on a
     // single withScopedDb manager.
     return withScopedDb(this.dataSource, async (m) => {
+      if (statementDates) await assertStatementDatesScope(m, accountIds);
+
       const queryBuilder = await this.buildRegisterListingQuery(
         m,
         userId,
@@ -2589,7 +2663,10 @@ export class TransactionsService {
         ...data.map((row) => moneyDecimalsForCode(places, row.currencyCode)),
       );
 
-      if (sortBy !== "date") {
+      if (statementDates || budgetDates) {
+        // Every seed below sums by `transaction_date`, which is not how these
+        // rows were chosen, so no running balance is stated on this read.
+      } else if (sortBy !== "date") {
         // A running balance is a figure about the row above, so it means
         // nothing beside a register ordered by payee or amount. It is withheld
         // rather than computed-and-ignored (three queries saved), and the flag
@@ -2740,16 +2817,13 @@ export class TransactionsService {
       });
     }
 
+    const rowDate = registerDateSql(filters, '"transaction"');
     if (startDate) {
-      queryBuilder.andWhere("transaction.transactionDate >= :startDate", {
-        startDate,
-      });
+      queryBuilder.andWhere(`${rowDate} >= :startDate`, { startDate });
     }
 
     if (endDate) {
-      queryBuilder.andWhere("transaction.transactionDate <= :endDate", {
-        endDate,
-      });
+      queryBuilder.andWhere(`${rowDate} <= :endDate`, { endDate });
     }
 
     if (categoryIds && categoryIds.length > 0) {
@@ -2863,7 +2937,12 @@ export class TransactionsService {
       externalId: listing.externalId,
       reportSide: listing.reportSide,
       includeInvestmentBrokerage: listing.includeInvestmentBrokerage,
+      statementDates: listing.statementDates,
+      budgetDates: listing.budgetDates,
     };
+    if (listing.statementDates) {
+      await assertStatementDatesScope(m, listing.accountIds);
+    }
     return this.buildRegisterListingQuery(
       m,
       userId,
@@ -3658,13 +3737,14 @@ export class TransactionsService {
       qb.andWhere("bf.accountId = :bfAccountId", { bfAccountId: accountId });
     }
 
+    const bfRowDate = registerDateSql(filters, "bf");
     if (filters.startDate) {
-      qb.andWhere("bf.transactionDate >= :bfStartDate", {
+      qb.andWhere(`${bfRowDate} >= :bfStartDate`, {
         bfStartDate: filters.startDate,
       });
     }
     if (filters.endDate) {
-      qb.andWhere("bf.transactionDate <= :bfEndDate", {
+      qb.andWhere(`${bfRowDate} <= :bfEndDate`, {
         bfEndDate: filters.endDate,
       });
     }
@@ -4350,6 +4430,16 @@ export class TransactionsService {
       // Strict reconciled lock, against the LOCKED row and before any write:
       // an edit refused here must not already have happened.
       await assertReconciledRowsMutable(m, userId, [locked]);
+      // An installment keeps its account, takes no split, and a new date is
+      // placed on its statement or refused, before any write.
+      const installmentEdit = await checkInstallmentEdit(m, userId, locked, {
+        accountId: updateData.accountId,
+        transactionDate:
+          updateData.transactionDate === undefined
+            ? undefined
+            : String(updateData.transactionDate),
+        addsSplits: Array.isArray(splits) && splits.length > 0,
+      });
       // The category is the person's and fits this row, read under the lock:
       // a Transfer category goes only on a transfer (INV-CATEGORY-001).
       if (writesCategory && updateData.categoryId) {
@@ -4722,6 +4812,13 @@ export class TransactionsService {
       if (splits && splits.length > 0) {
         transactionUpdateData.categoryId = null;
         transactionUpdateData.isSplit = true;
+      }
+
+      // Written with the date, in one statement: the row's CHECK holds its
+      // statement before its date.
+      if (installmentEdit.statementCloseDate !== undefined) {
+        transactionUpdateData.statementCloseDate =
+          installmentEdit.statementCloseDate;
       }
 
       if (Object.keys(transactionUpdateData).length > 0) {
@@ -5604,6 +5701,7 @@ export class TransactionsService {
       limit?: number;
       includeUnreconciledBeforeStart?: boolean;
       jointAccountIds?: string[];
+      statementDates?: boolean;
     },
   ) {
     return this.analyticsService.getGroupedTotals(userId, params);
@@ -5668,6 +5766,7 @@ export class TransactionsService {
     withInvestmentPostings = false,
     budgetFloat?: FloatRegisterFilter,
     excludePayeeIds?: string[],
+    dateBasis: RegisterDateBasis = {},
   ) {
     return this.analyticsService.getMonthlyTotals(
       userId,
@@ -5682,7 +5781,7 @@ export class TransactionsService {
       tagIds,
       jointAccountIds,
       reportSide,
-      { withInvestmentPostings, budgetFloat, excludePayeeIds },
+      { withInvestmentPostings, budgetFloat, excludePayeeIds, ...dateBasis },
     );
   }
 
@@ -5713,6 +5812,7 @@ export class TransactionsService {
     splits: CreateTransactionSplitDto[],
   ) {
     const transaction = await this.findOne(userId, transactionId);
+    if (splits.length > 0) assertNoInstallmentStructuralEdit(transaction);
     return this.splitService.updateSplits(transaction, splits, userId);
   }
 
@@ -5722,6 +5822,7 @@ export class TransactionsService {
     splitDto: CreateTransactionSplitDto,
   ) {
     const transaction = await this.findOne(userId, transactionId);
+    assertNoInstallmentStructuralEdit(transaction);
     return this.splitService.addSplit(transaction, splitDto, userId);
   }
 
@@ -6364,6 +6465,18 @@ export class TransactionsService {
           : {}),
       })),
       tagIds: tx.tags?.map((t) => t.id),
+      // An installment: an undo of its delete puts it back in its group.
+      ...(tx.installmentGroupId
+        ? {
+            installment: {
+              groupId: tx.installmentGroupId,
+              number: tx.installmentNumber,
+              count: tx.installmentCount,
+              purchaseDate: tx.purchaseDate,
+              statementCloseDate: tx.statementCloseDate,
+            },
+          }
+        : {}),
     };
   }
 

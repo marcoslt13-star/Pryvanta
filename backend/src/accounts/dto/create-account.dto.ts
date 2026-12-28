@@ -3,6 +3,7 @@ import {
   IsEnum,
   IsOptional,
   IsNumber,
+  IsInt,
   IsPositive,
   IsBoolean,
   MaxLength,
@@ -220,6 +221,18 @@ export class CreateAccountDto {
   @Min(1)
   @Max(31)
   statementSettlementDay?: number;
+
+  @ApiPropertyOptional({
+    example: 30,
+    nullable: true,
+    description:
+      "Credit cards only: the card charges a purchase every N days instead of on a monthly statement; null for a monthly statement",
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(7)
+  @Max(90)
+  installmentIntervalDays?: number | null;
 
   @ApiPropertyOptional({
     example: true,

@@ -115,7 +115,8 @@
     "neverReconciled": "从未",
     "lastReconciledOn": "已对账至 {date}",
     "neverReconciledCard": "从未对账",
-    "unreconciledCard": "{count, plural, other {{formatted} 笔未对账}}"
+    "unreconciledCard": "{count, plural, other {{formatted} 笔未对账}}",
+    "available": "可用：{amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "券商账户",
@@ -217,7 +218,10 @@
       "openingBalance": "现金期初余额",
       "accountNumber": "现金账号（可选）",
       "descriptionField": "现金说明（可选）"
-    }
+    },
+    "installmentIntervalDays": "分期扣款间隔（天）",
+    "installmentIntervalDaysPlaceholder": "按月账单",
+    "installmentIntervalDaysHelp": "按月出账单的卡请留空。像 Klarna 这样每 30 天扣款的卡请填 30。"
   },
   "exportModal": {
     "title": "导出 {name}",

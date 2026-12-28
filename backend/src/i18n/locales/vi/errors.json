@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Không thể làm lại giao dịch định kỳ đã đăng. Thay vào đó, hãy đăng lại từ Hóa đơn & Tiền gửi",
     "scheduledPostingUndoLaterOccurrence": "Một lần sau của giao dịch định kỳ này đã được đăng kể từ đó, vì vậy không thể hoàn tác lần đăng này. Hãy hoàn tác hoặc xóa lần sau trước",
     "scheduledPostingUndoCursorMoved": "Giao dịch định kỳ này đã tiến lên kể từ lần đăng này (một lần đã bị bỏ qua hoặc ngày tiếp theo đã thay đổi), vì vậy không thể hoàn tác lần đăng. Thay vào đó, hãy xóa giao dịch đã đăng",
-    "scheduledPostingUndoReferenceGone": "Một thứ mà giao dịch định kỳ này sử dụng (tài khoản, chứng khoán hoặc tiền tệ) đã bị xóa kể từ đó, vì vậy không thể hoàn tác lần đăng. Thay vào đó, hãy xóa giao dịch đã đăng"
+    "scheduledPostingUndoReferenceGone": "Một thứ mà giao dịch định kỳ này sử dụng (tài khoản, chứng khoán hoặc tiền tệ) đã bị xóa kể từ đó, vì vậy không thể hoàn tác lần đăng. Thay vào đó, hãy xóa giao dịch đã đăng",
+    "redoInstallmentCreateNotSupported": "Giao dịch mua này được nhập trả góp nên không thể làm lại. Hãy nhập lại"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Chỉ cung cấp mật khẩu hoặc lời mời qua email, không cả hai.",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "Không thể đọc một tệp đính kèm hoặc nó không phải là loại tệp như đã khai báo.",
     "attachmentsTooLarge": "Các tệp đính kèm vượt quá giới hạn tổng kích thước.",
     "attachmentRefExpired": "Tệp đính kèm không còn khả dụng. Vui lòng tải tệp lên lại và hỏi lại.",
-    "modelNoImageSupport": "Mô hình AI đã chọn không thể đọc hình ảnh hoặc PDF. Hãy xóa tệp đính kèm và hỏi bằng văn bản, hoặc chuyển sang một mô hình hỗ trợ hình ảnh trong Cài đặt AI."
+    "modelNoImageSupport": "Mô hình AI đã chọn không thể đọc hình ảnh hoặc PDF. Hãy xóa tệp đính kèm và hỏi bằng văn bản, hoặc chuyển sang một mô hình hỗ trợ hình ảnh trong Cài đặt AI.",
+    "receiptNotImage": "Biên lai phải là ảnh (JPEG, PNG hoặc WebP)."
   },
   "aiReview": {
     "notFound": "Không tìm thấy yêu cầu xem xét AI có ID {{ id }}",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Chỉ giao dịch chuyển khoản trong phần tách mới có thể có số tiền nhận",
     "splitIdNotOnTransaction": "splitId {{ splitId }} không phải là dòng chia của giao dịch này. Hãy đọc lại các dòng chia của giao dịch và dùng giá trị splitId của chúng.",
     "splitIdRepeated": "splitId {{ splitId }} được nêu ở nhiều hơn một dòng. Mỗi dòng hiện có chỉ được tiếp nối một lần.",
-    "splitTagCarryAmbiguous": "Không rõ mỗi dòng gửi lại tiếp nối dòng chia hiện có nào, và các dòng đó mang thẻ. Hãy ghi cho mỗi dòng gửi lại splitId của dòng mà nó tiếp nối, như khi các dòng chia của giao dịch được đọc."
+    "splitTagCarryAmbiguous": "Không rõ mỗi dòng gửi lại tiếp nối dòng chia hiện có nào, và các dòng đó mang thẻ. Hãy ghi cho mỗi dòng gửi lại splitId của dòng mà nó tiếp nối, như khi các dòng chia của giao dịch được đọc.",
+    "statementDatesNeedOneCard": "Chỉ có thể đọc ngày sao kê cho đúng một tài khoản thẻ tín dụng"
   },
   "users": {
     "userNotFound": "Không tìm thấy người dùng",
@@ -1400,5 +1403,16 @@
       "securities": "chứng khoán",
       "retirementPlanKinds": "loại đóng góp kế hoạch hưu trí"
     }
+  },
+  "installments": {
+    "accountNotCard": "Chỉ giao dịch mua bằng thẻ tín dụng mới được trả góp",
+    "statementDaysMissing": "Đặt ngày chốt sao kê và ngày đến hạn của thẻ trước khi nhập giao dịch trả góp",
+    "notAPurchase": "Chỉ giao dịch mua (số âm) mới được trả góp",
+    "countInvalid": "Giao dịch mua được trả trong 2 đến 99 kỳ, liệt kê theo thứ tự, mỗi kỳ một dòng",
+    "sumMismatch": "Tổng các kỳ không bằng tổng giao dịch mua",
+    "amountInvalid": "Mỗi kỳ phải là số âm với số chữ số thập phân không vượt quá đơn vị tiền",
+    "dateBeforeStatement": "Kỳ góp phải có ngày sau ngày chốt sao kê của giao dịch và không bao giờ trước ngày mua",
+    "structuralEdit": "Không thể chuyển kỳ góp sang tài khoản khác, đổi thành chuyển khoản hoặc tách. Hãy sửa giao dịch mua",
+    "groupNotFound": "Không tìm thấy giao dịch mua trả góp"
   }
 }

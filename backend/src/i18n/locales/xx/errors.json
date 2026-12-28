@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "[XX-A posted scheduled transaction cannot be redone. Post it again from Bills & Deposits instead-XX]",
     "scheduledPostingUndoLaterOccurrence": "[XX-A later occurrence of this scheduled transaction has been posted since, so this posting cannot be undone. Undo or delete the later one first-XX]",
     "scheduledPostingUndoCursorMoved": "[XX-This scheduled transaction has moved on since this posting (an occurrence was skipped or its next date changed), so the posting cannot be undone. Delete the posted transaction instead-XX]",
-    "scheduledPostingUndoReferenceGone": "[XX-Something this scheduled transaction used (an account, a security or a currency) has been deleted since, so the posting cannot be undone. Delete the posted transaction instead-XX]"
+    "scheduledPostingUndoReferenceGone": "[XX-Something this scheduled transaction used (an account, a security or a currency) has been deleted since, so the posting cannot be undone. Delete the posted transaction instead-XX]",
+    "redoInstallmentCreateNotSupported": "[XX-This purchase was entered in installments, so it cannot be redone. Enter it again instead-XX]"
   },
   "admin": {
     "passwordOrInviteNotBoth": "[XX-Provide either a password or an email invite, not both.-XX]",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "[XX-An attachment could not be read or is not the file type it claims to be.-XX]",
     "attachmentsTooLarge": "[XX-The attachments exceed the total size limit.-XX]",
     "attachmentRefExpired": "[XX-The attached file is no longer available. Please re-upload it and ask again.-XX]",
-    "modelNoImageSupport": "[XX-The selected AI model can't read images or PDFs. Remove the attachment and ask in text, or switch to a vision-capable model in AI Settings.-XX]"
+    "modelNoImageSupport": "[XX-The selected AI model can't read images or PDFs. Remove the attachment and ask in text, or switch to a vision-capable model in AI Settings.-XX]",
+    "receiptNotImage": "[XX-A receipt must be a photo (JPEG, PNG or WebP).-XX]"
   },
   "aiReview": {
     "notFound": "[XX-AI review request with ID {{ id }} not found-XX]",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "[XX-Only a transfer split can carry a received amount-XX]",
     "splitIdNotOnTransaction": "[XX-splitId {{ splitId }} is not a split line of this transaction. Read the transaction's split lines again and use their splitId values.-XX]",
     "splitIdRepeated": "[XX-splitId {{ splitId }} is named by more than one line. Each existing line can be continued once.-XX]",
-    "splitTagCarryAmbiguous": "[XX-Which existing split line each resent line continues is ambiguous, and the lines carry tags. Give each resent line the splitId of the line it continues, as the transaction's split lines were read.-XX]"
+    "splitTagCarryAmbiguous": "[XX-Which existing split line each resent line continues is ambiguous, and the lines carry tags. Give each resent line the splitId of the line it continues, as the transaction's split lines were read.-XX]",
+    "statementDatesNeedOneCard": "[XX-Statement dates can only be read for exactly one credit card account-XX]"
   },
   "users": {
     "userNotFound": "[XX-User not found-XX]",
@@ -1400,5 +1403,16 @@
       "securities": "[XX-securities-XX]",
       "retirementPlanKinds": "[XX-retirement plan contribution kinds-XX]"
     }
+  },
+  "installments": {
+    "accountNotCard": "[XX-Only a credit card purchase can be paid in installments-XX]",
+    "statementDaysMissing": "[XX-Set the card's statement closing day and payment due day before entering a purchase in installments-XX]",
+    "notAPurchase": "[XX-Only a purchase (a negative amount) can be paid in installments-XX]",
+    "countInvalid": "[XX-A purchase is paid in 2 to 99 installments, listed in order, one per installment-XX]",
+    "sumMismatch": "[XX-The installments do not add up to the purchase's total-XX]",
+    "amountInvalid": "[XX-Each installment must be a negative amount with no more decimal places than the currency has-XX]",
+    "dateBeforeStatement": "[XX-An installment must be dated after the closing of the statement the purchase is on, and never before the purchase-XX]",
+    "structuralEdit": "[XX-An installment of a purchase cannot be moved to another account, turned into a transfer or split. Edit the purchase instead-XX]",
+    "groupNotFound": "[XX-Purchase in installments not found-XX]"
   }
 }

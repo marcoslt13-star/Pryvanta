@@ -403,7 +403,7 @@ describe('BudgetDetailPage', () => {
       JSON.stringify('active'),
     );
     expect(mockPush).toHaveBeenCalledWith(
-      '/transactions?startDate=2026-02-01&endDate=2026-02-28&categoryIds=cat-groceries',
+      '/transactions?startDate=2026-02-01&endDate=2026-02-28&categoryIds=cat-groceries&budgetDates=true',
     );
   });
 

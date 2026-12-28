@@ -45,7 +45,10 @@ import { tr } from "../i18n/translate";
 import { gemConfigFingerprint } from "../strategies/gem-signal.service";
 import { GemStrategy } from "../strategies/entities/gem-strategy.entity";
 import { GemStrategyAsset } from "../strategies/entities/gem-strategy-asset.entity";
-import { collectRowIdRemap } from "./backup-id-remap.util";
+import {
+  collectRemintedIdRemap,
+  collectRowIdRemap,
+} from "./backup-id-remap.util";
 import {
   BackupDecryptionError,
   decryptBackup,
@@ -79,6 +82,7 @@ import {
   remapRestoreRow,
   RESTORE_HISTORICAL_JSON_COLUMNS,
   resolveRestoreReferences,
+  RESTORE_REMINTED_ID_COLUMNS,
 } from "./restore-references";
 import {
   BACKUP_VERSION,
@@ -1142,6 +1146,12 @@ export class BackupRestoreService {
       if (table === "currencies" || !Array.isArray(rows)) continue;
       collectRowIdRemap(rows, remap, randomUUID);
     }
+    collectRemintedIdRemap(
+      data,
+      RESTORE_REMINTED_ID_COLUMNS,
+      remap,
+      randomUUID,
+    );
     return remap;
   }
 

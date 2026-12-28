@@ -84,6 +84,7 @@ describe("StatementCycleService", () => {
       expect(dataSource.query).toHaveBeenCalledWith(expect.any(String), [
         "cc-1",
         "user-1",
+        "2024-07-10",
       ]);
       // The statement balance sums reconciled transactions, not a date cutoff.
       const sql = dataSource.query.mock.calls[0][0] as string;

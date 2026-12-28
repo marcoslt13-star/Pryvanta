@@ -402,7 +402,19 @@ function AccountDetailContent() {
         >
           <div className="space-y-6">
             {detailView === 'creditCard' ? (
-              <CreditCardDetailView account={account} />
+              <CreditCardDetailView
+                account={account}
+                // The limit is in the edit form, offered on the same terms as
+                // the header's Edit: a closed or joint account is not edited here.
+                onEditLimit={
+                  account.isClosed || account.isJoint
+                    ? undefined
+                    : () => {
+                        setPreselectedMortgageType(undefined);
+                        accountModal.openEdit(account);
+                      }
+                }
+              />
             ) : detailView === 'banking' ? (
               <BankingDetailView account={account} />
             ) : detailView === 'investment' ? (

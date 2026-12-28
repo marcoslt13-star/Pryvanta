@@ -80,6 +80,8 @@ const cadAccounts = [
     currencyCode: 'CAD',
     currentBalance: -500,
     creditLimit: 5000,
+    availableCredit: 4500,
+    pendingInstallmentsTotal: 0,
     isClosed: false,
   },
   {
@@ -90,6 +92,8 @@ const cadAccounts = [
     currencyCode: 'CAD',
     currentBalance: -6000,
     creditLimit: 10000,
+    availableCredit: 4000,
+    pendingInstallmentsTotal: 0,
     isClosed: false,
   },
 ];
@@ -105,6 +109,8 @@ const mixedAccounts = [
     currencyCode: 'USD',
     currentBalance: -1000,
     creditLimit: 4000,
+    availableCredit: 3000,
+    pendingInstallmentsTotal: 0,
     isClosed: false,
   },
 ];

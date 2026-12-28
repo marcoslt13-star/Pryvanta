@@ -108,6 +108,8 @@
     },
     "descriptions": {
       "createdAccount": "Conta \"{name}\" criada",
+      "createdInstallmentPurchase": "Criou uma compra em {count} prestações: {payee} {amount}",
+      "deletedInstallmentPurchase": "Eliminou {count} prestações de uma compra",
       "updatedAccount": "Conta \"{name}\" atualizada",
       "deletedAccount": "Conta \"{name}\" eliminada",
       "createdBudget": "Orçamento \"{name}\" criado",

@@ -5,7 +5,9 @@
     "availableCredit": "Kredit Tersedia",
     "utilization": "Pemanfaatan",
     "interestRate": "Suku Bunga",
-    "notSet": "Belum diatur"
+    "notSet": "Belum diatur",
+    "availableUnknown": "Kredit tersedia untuk akun ini tidak dilaporkan. Muat ulang halaman untuk membacanya lagi",
+    "pendingInstallmentsNote": "Setelah {amount} cicilan yang masih akan datang"
   },
   "statement": {
     "title": "Siklus Laporan Saat Ini",
@@ -73,5 +75,9 @@
     "toastFailed": "Gagal mengirim pembayaran",
     "fillRequired": "Pilih jumlah, akun pendanaan, dan tanggal"
   },
-  "loadFailed": "Gagal memuat detail kartu kredit"
+  "loadFailed": "Gagal memuat detail kartu kredit",
+  "overLimit": {
+    "body": "Kredit tersedia negatif. Kartu melewati batas yang tercatat, atau batas itu sudah usang (bank menaikkannya dan akun belum diubah).",
+    "editLimit": "Ubah batas kredit"
+  }
 }

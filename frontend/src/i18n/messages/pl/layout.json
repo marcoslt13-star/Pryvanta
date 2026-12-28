@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "Usunięto transakcję {action}",
       "transferredSecurity": "Przeniesiono papier wartościowy między kontami",
       "updatedSecurityTransfer": "Zaktualizowano transfer papierów wartościowych",
-      "ranTransactionRule": "Uruchomiono regułę „{name}” dla {count, plural, one {# transakcji} few {# transakcji} many {# transakcji} other {# transakcji}}"
+      "ranTransactionRule": "Uruchomiono regułę „{name}” dla {count, plural, one {# transakcji} few {# transakcji} many {# transakcji} other {# transakcji}}",
+      "createdInstallmentPurchase": "Utworzono zakup w {count} ratach: {payee} {amount}",
+      "deletedInstallmentPurchase": "Usunięto {count} rat zakupu"
     },
     "undonePrefix": "Cofnięto: {description}",
     "redonePrefix": "Ponowiono: {description}",

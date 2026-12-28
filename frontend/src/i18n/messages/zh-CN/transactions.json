@@ -83,7 +83,8 @@
     "show": "显示账户信息",
     "nextInstallment": "下期还款",
     "finalPayment": "最后一期还款",
-    "amountDueOn": "{amount}，到期日 {date}"
+    "amountDueOn": "{amount}，到期日 {date}",
+    "availableCredit": "可用额度"
   },
   "page": {
     "title": "交易",
@@ -251,6 +252,14 @@
       "allDetails": "全部详细信息",
       "transactionForm": "交易表单",
       "transactionFormHelp": "在登记簿旁边的表单中输入交易，而不是直接在登记簿中输入"
+    },
+    "installments": {
+      "deleteTitle": "删除分期",
+      "deleteMessage": "这是一笔消费的第 {number} 期，共 {count} 期。要删除什么？",
+      "onlyThis": "仅此一期",
+      "wholePurchase": "整笔消费（全部分期）",
+      "cancel": "取消",
+      "groupDeleted": "{deleted, plural, other {已删除 # 期}}{kept, plural, =0 {} other {；保留 # 期已对账}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "预算机动额度计入的内容",
       "row": "预算机动额度计入的内容：{name}",
       "oneRow": "预算机动额度计入内容中的一个类别"
+    },
+    "dateBasis": {
+      "budget": "按预算日期：每笔消费的付款日",
+      "statement": "按信用卡账单日期"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "转账：{account}",
       "more": "更多",
       "moreTitle": "为此条目打开完整的交易表单"
+    },
+    "installments": {
+      "count": "分期期数",
+      "help": "下面可以修改每一期的日期和金额。尾差计入最后一期。",
+      "needsPurchase": "分期仅适用于消费：请选择支出类别或输入负数金额。",
+      "statementDaysMissing": "请先<link>设置信用卡的账单日和还款日</link>，再录入分期消费。",
+      "foreignUnsupported": "分期仅适用于卡本币金额，不支持 {currency}。",
+      "firstCharge": "首次扣款",
+      "everyDays": "此卡每 {days} 天扣款一次。",
+      "planLabel": "分期",
+      "loading": "正在计算分期...",
+      "previewFailed": "无法计算分期。",
+      "retry": "重试",
+      "summary": "{count} 期，每期 {amount}，首期 {firstDate}，合计 {total}",
+      "rowNumber": "第 {number} / {count} 期",
+      "rowDate": "第 {number} 期日期",
+      "rowAmount": "第 {number} 期金额",
+      "sumIncomplete": "请填写所有金额。",
+      "sumMatches": "分期合计：{sum}",
+      "sumDiffers": "分期合计：{sum}，与总额相差 {difference}。",
+      "notReady": "分期尚未就绪：请检查日期以及合计是否等于总额。",
+      "created": "已按 {count} 期保存消费"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "跳过此次发生",
     "notOwn": "此计划属于账户所有者。只有所有者可以在其账单与存款页面中更改。",
     "loadFailed": "无法打开计划付款。请重试。"
+  },
+  "receipt": {
+    "button": "读取小票",
+    "title": "读取小票",
+    "choose": "选择照片",
+    "cancel": "取消",
+    "sentTo": "请选择刷卡小票的照片。照片会发送给 {provider} 进行识别。",
+    "sent": "请选择刷卡小票的照片。照片会发送给您的 AI 服务商进行识别。",
+    "notConfigured": "读取小票需要 AI 服务商。",
+    "settingsLink": "打开 AI 设置",
+    "reading": "正在读取小票，可能需要几分钟。",
+    "unreadable": "无法读取小票。",
+    "failed": "无法读取小票。",
+    "badFile": "请选择不超过 5 MB 的 JPEG、PNG 或 WebP 照片。",
+    "retry": "换一张照片",
+    "manual": "手动录入",
+    "notice": {
+      "check": "已根据小票填写，请在保存前核对。",
+      "noDate": "未读到日期：请检查日期栏。",
+      "noMerchant": "未读到商户名称。",
+      "noCurrency": "未读到币种：请检查金额。",
+      "unknownCard": "尾号 {card} 的卡尚未关联账户：请选择一个。",
+      "noAccount": "请选择账户。",
+      "duplicate": "已存在账户、日期和金额相同的交易。"
+    },
+    "takePhoto": "拍照",
+    "usePhoto": "使用照片",
+    "again": "重拍",
+    "noCamera": "无法打开摄像头。请在浏览器中允许访问，或选择文件。"
   }
 }

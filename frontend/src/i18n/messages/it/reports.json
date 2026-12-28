@@ -431,7 +431,9 @@
     "tooltipUsed": "Utilizzato",
     "tooltipAvailable": "Disponibile",
     "pdfTitle": "Utilizzo del credito",
-    "noRate": "Nessun tasso"
+    "noRate": "Nessun tasso",
+    "availableUnknown": "Non comunicato",
+    "unknownAccountsNote": "Escluso dai totali: il credito disponibile di {accounts} non è stato comunicato. Ricarica la pagina per leggerlo di nuovo."
   },
   "currencyExposure": {
     "empty": "Nessuna posizione in investimenti trovata. Aggiungi titoli per vedere l'esposizione valutaria.",

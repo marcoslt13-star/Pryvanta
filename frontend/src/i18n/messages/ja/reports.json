@@ -431,7 +431,9 @@
     "tooltipUsed": "使用額",
     "tooltipAvailable": "利用可能額",
     "pdfTitle": "クレジット使用率",
-    "noRate": "レートなし"
+    "noRate": "レートなし",
+    "availableUnknown": "報告なし",
+    "unknownAccountsNote": "合計から除外: {accounts} の利用可能枠は報告されませんでした。ページを再読み込みしてください。"
   },
   "currencyExposure": {
     "empty": "投資保有銘柄が見つかりません。通貨エクスポージャーを確認するには有価証券を追加してください。",

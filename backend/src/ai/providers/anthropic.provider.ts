@@ -15,7 +15,11 @@ import {
   ModelVerificationResult,
 } from "./ai-provider.interface";
 import { anthropicTemperatureField } from "./anthropic-sampling.util";
-import { contentToPlainText, isContentBlocks } from "./content-blocks.util";
+import {
+  carriesBinary,
+  contentToPlainText,
+  isContentBlocks,
+} from "./content-blocks.util";
 import { providerFetch } from "./long-running-fetch";
 import { longOutputOptions } from "./provider-call-budget";
 import { unverifiedModelReason } from "./model-verification.util";
@@ -159,7 +163,12 @@ export class AnthropicProvider implements AiProvider {
       .filter((m) => m.role === "user" || m.role === "assistant")
       .map((m) => ({
         role: m.role as "user" | "assistant",
-        content: contentToPlainText(m.content),
+        // A photo or PDF has to reach the model: only all-text content is
+        // flattened.
+        content:
+          m.role === "user" && carriesBinary(m.content)
+            ? this.mapUserContent(m.content)
+            : contentToPlainText(m.content),
       }));
   }
 

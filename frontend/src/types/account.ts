@@ -155,6 +155,17 @@ export interface Account {
   openingBalance: number;
   currentBalance: number;
   creditLimit: number | null;
+  /**
+   * The credit still available, as the server works it out (INV-CREDIT-001):
+   * `creditLimit + currentBalance + pendingInstallmentsTotal`, signed, so a
+   * card over its limit reads negative. `null` when the account has no
+   * positive limit. Optional only so fixtures that build an `Account` without
+   * it still type-check: absent is unknown, never zero. Read it through
+   * `availableCreditOf` (`lib/credit-utilization.ts`), never recompute it.
+   */
+  availableCredit?: number | null;
+  /** The installments of the account's purchases not yet due (negative, or 0). */
+  pendingInstallmentsTotal?: number;
   interestRate: number | null;
   lowBalanceThreshold?: number | null;
   highBalanceThreshold?: number | null;
@@ -168,6 +179,7 @@ export interface Account {
   // Credit card statement fields
   statementDueDay: number | null;
   statementSettlementDay: number | null;
+  installmentIntervalDays?: number | null;
   // Loan-specific fields. Mortgages persist their (possibly accelerated or
   // semi-monthly) cadence in this same column, so the stored value may be a
   // MortgagePaymentFrequency, not only a loan PaymentFrequency.
@@ -320,6 +332,7 @@ export interface CreateAccountData {
   // Credit card statement fields
   statementDueDay?: number | null;
   statementSettlementDay?: number | null;
+  installmentIntervalDays?: number | null;
   // Loan-specific fields
   paymentAmount?: number;
   paymentFrequency?: PaymentFrequency;
@@ -685,6 +698,8 @@ export interface AccountBalanceAsOf {
    * rather than one that stood on it. Read as `?? []`.
    */
   approximatedRatePairs: string[];
+  /** Signed installments still to come on the date, apart from `balance`; absent with none. */
+  pendingInstallments?: number;
   /**
    * Whether the account existed at the as-of date.
    *

@@ -633,7 +633,6 @@ export class ScheduledAmountEstimateService {
             destination.facts,
             basis.transfer.frequency,
             today,
-            destination.statementClosedToday,
           );
           const owedIn = moneyDecimalsForCode(places, destination.currencyCode);
           for (const raw of transferBalanceFloors(

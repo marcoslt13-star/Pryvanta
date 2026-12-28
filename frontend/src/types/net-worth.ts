@@ -4,6 +4,11 @@ export interface MonthlyNetWorth {
   month: string; // "2023-01-01"
   assets: number;
   liabilities: number;
+  /**
+   * The part of `liabilities` that is credit card installments still to come
+   * (INV-INSTALLMENT-005). Absent from an older backend mid-deploy.
+   */
+  pendingInstallments?: number;
   netWorth: number;
   /**
    * False when a component of this month could not be converted into the

@@ -1,3 +1,4 @@
+import { dateBasisParams, type DateBasis } from '@/lib/date-basis';
 import { budgetFloatParams, type BudgetFloatFilter } from '@/lib/budget-float-filter';
 import apiClient from './api';
 import type { TransactionSortField } from './transaction-sort';
@@ -87,6 +88,7 @@ export type IncomeExpenseSide = 'income' | 'expense';
 export interface TransactionsGetAllParams {
   reportSide?: IncomeExpenseSide;
   budgetFloat?: BudgetFloatFilter;
+  dateBasis?: DateBasis;
   accountId?: string;
   accountIds?: string[];
   startDate?: string;
@@ -136,6 +138,7 @@ function buildRegisterFilterParams(params?: TransactionsRegisterFilterParams) {
     ...buildFilterParams(params),
     reportSide: params?.reportSide,
     ...budgetFloatParams(params?.budgetFloat),
+    ...dateBasisParams(params?.dateBasis),
     startDate: params?.startDate,
     endDate: params?.endDate,
     search: params?.search,
@@ -394,6 +397,11 @@ export const transactionsApi = {
      * charges from the previous cycle still show as owed.
      */
     includeUnreconciledBeforeStart?: boolean;
+    /**
+     * Compare each row's statement date with the window, so an installment
+     * counts on the statement it is on. One credit card account only.
+     */
+    statementDates?: boolean;
   }): Promise<GroupedTotal[]> => {
     const apiParams = {
       ...buildFilterParams(params),
@@ -405,6 +413,7 @@ export const transactionsApi = {
       amountTo: params.amountTo,
       limit: params.limit,
       includeUnreconciledBeforeStart: params.includeUnreconciledBeforeStart,
+      statementDates: params.statementDates,
     };
 
     const response = await apiClient.get<GroupedTotal[]>('/transactions/grouped-totals', {
@@ -483,6 +492,7 @@ export const transactionsApi = {
   getMonthlyTotals: async (params?: {
     reportSide?: IncomeExpenseSide;
     budgetFloat?: BudgetFloatFilter;
+    dateBasis?: DateBasis;
     accountIds?: string[];
     startDate?: string;
     endDate?: string;
@@ -500,6 +510,7 @@ export const transactionsApi = {
       ...buildFilterParams(params),
       reportSide: params?.reportSide,
       ...budgetFloatParams(params?.budgetFloat),
+      ...dateBasisParams(params?.dateBasis),
       startDate: params?.startDate,
       endDate: params?.endDate,
       search: params?.search,

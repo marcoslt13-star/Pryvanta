@@ -2700,6 +2700,50 @@ describe("AccountsService", () => {
       expect(result[0]).toHaveProperty("canDelete");
     });
 
+    it("reads the installments still to come and returns available credit (spec section 6)", async () => {
+      const getMany = jest.fn().mockResolvedValue([
+        { ...mockAccount, creditLimit: 5000 },
+        { ...mockAccount, id: "account-2", creditLimit: null },
+      ]);
+      accountsRepository.createQueryBuilder.mockReturnValue({
+        where: jest.fn().mockReturnThis(),
+        andWhere: jest.fn().mockReturnThis(),
+        orderBy: jest.fn().mockReturnThis(),
+        getMany,
+      });
+      mockQueryRunner.query.mockImplementation(async (sql: string) => {
+        if (sql.includes('as "currentBalance"')) {
+          return [
+            { accountId: mockAccount.id, currentBalance: "-1400" },
+            { accountId: "account-2", currentBalance: "-50" },
+          ];
+        }
+        if (sql.includes('as "pending"')) {
+          return [{ accountId: mockAccount.id, pending: "-800" }];
+        }
+        return [];
+      });
+
+      const result = await service.findAll("user-1");
+
+      expect(
+        result.map((a) => [a.pendingInstallmentsTotal, a.availableCredit]),
+      ).toEqual([
+        [-800, 2800],
+        [0, null],
+      ]);
+      const [sql, params] = (
+        mockQueryRunner.query.mock.calls as unknown[][]
+      ).find(([q]) => String(q).includes('as "pending"'))!;
+      expect(sql).toContain("installment_group_id IS NOT NULL");
+      expect(sql).toContain("t.transaction_date > $2");
+      expect(sql).toContain(ledgerMovementPredicate());
+      expect(params).toEqual([
+        [mockAccount.id, "account-2"],
+        expect.any(String),
+      ]);
+    });
+
     it("marks an account a scheduled transaction names as not deletable (#2028)", async () => {
       const getMany = jest
         .fn()

@@ -264,6 +264,8 @@ function BudgetDetailContent() {
         startDate: summary.periodStart,
         endDate: summary.periodEnd,
         categoryIds: categoryFilterId,
+        // The period's figure counts each purchase on the day it is paid.
+        budgetDates: 'true',
       });
       router.push(`/transactions?${params.toString()}`);
     },

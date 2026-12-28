@@ -108,6 +108,8 @@
     },
     "descriptions": {
       "createdAccount": "Created account \"{name}\"",
+      "createdInstallmentPurchase": "Created a purchase in {count} installments: {payee} {amount}",
+      "deletedInstallmentPurchase": "Deleted {count} installments of a purchase",
       "updatedAccount": "Updated account \"{name}\"",
       "deletedAccount": "Deleted account \"{name}\"",
       "createdBudget": "Created budget \"{name}\"",

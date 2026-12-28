@@ -5,7 +5,9 @@
     "availableCredit": "Credito disponibile",
     "utilization": "Utilizzo",
     "interestRate": "Tasso d'interesse",
-    "notSet": "Non impostato"
+    "notSet": "Non impostato",
+    "availableUnknown": "Il credito disponibile non è stato comunicato per questo conto. Ricarica la pagina per leggerlo di nuovo",
+    "pendingInstallmentsNote": "Dopo {amount} di rate ancora da pagare"
   },
   "statement": {
     "title": "Ciclo di fatturazione corrente",
@@ -73,5 +75,9 @@
     "toastFailed": "Impossibile inviare il pagamento",
     "fillRequired": "Scegli un importo, un conto di provenienza e una data"
   },
-  "loadFailed": "Impossibile caricare i dettagli della carta di credito"
+  "loadFailed": "Impossibile caricare i dettagli della carta di credito",
+  "overLimit": {
+    "body": "Il credito disponibile è negativo. O la carta ha superato il limite registrato, o il limite non è aggiornato (la banca lo ha alzato e il conto non è stato modificato).",
+    "editLimit": "Modifica il limite di credito"
+  }
 }

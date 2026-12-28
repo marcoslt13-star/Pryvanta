@@ -2,14 +2,17 @@ import { describe, it, expect } from 'vitest';
 import { Account } from '@/types/account';
 import { chartColors } from '@/lib/chart-colors';
 import {
+  availableCreditOf,
+  creditUsedOf,
+  creditUtilizationPercentOf,
   isCreditAccount,
   utilizationColour,
   computeCreditRows,
   computeCreditTotals,
 } from './credit-utilization';
 
-const account = (overrides: Partial<Account>): Account =>
-  ({
+const account = (overrides: Partial<Account>): Account => {
+  const fields = {
     id: 'a1',
     name: 'Card',
     accountType: 'CREDIT_CARD',
@@ -19,7 +22,18 @@ const account = (overrides: Partial<Account>): Account =>
     creditLimit: 2000,
     isClosed: false,
     ...overrides,
-  }) as unknown as Account;
+  };
+  // What the server returns (INV-CREDIT-001): limit + balance with nothing
+  // pending, null without a positive limit; a test may override either.
+  return {
+    availableCredit:
+      fields.creditLimit != null && fields.creditLimit > 0
+        ? fields.creditLimit + fields.currentBalance
+        : null,
+    pendingInstallmentsTotal: 0,
+    ...fields,
+  } as unknown as Account;
+};
 
 // Identity converter for tests (no FX).
 const noConvert = (v: number) => v;
@@ -121,6 +135,7 @@ describe('computeCreditTotals', () => {
       utilizationPercent: 30,
       missingCurrencies: [],
       excludedCount: 0,
+      unknownAccounts: [],
     });
   });
 
@@ -163,6 +178,7 @@ describe('computeCreditTotals', () => {
       utilizationPercent: 0,
       missingCurrencies: [],
       excludedCount: 0,
+      unknownAccounts: [],
     });
   });
 
@@ -202,5 +218,72 @@ describe('computeCreditTotals', () => {
     expect(rows[0].utilizationPercent).toBe(90);
     expect(rows[0].limit).toBeNull();
     expect(rows[0].used).toBeNull();
+  });
+});
+
+describe('availableCreditOf (INV-CREDIT-001)', () => {
+  it("reads an open card's server figure, which counts the installments still to come", () => {
+    // Spec section 6.1, 2026-10-10: limit 5,000, balance -1,000, -1,200 pending.
+    const card = account({
+      creditLimit: 5000,
+      currentBalance: -1000,
+      availableCredit: 2800,
+      pendingInstallmentsTotal: -1200,
+    });
+    expect(availableCreditOf(card)).toBe(2800);
+    expect(creditUsedOf(card)).toBe(2200);
+    expect(creditUtilizationPercentOf(card)).toBe(44);
+  });
+
+  it('keeps a negative figure negative', () => {
+    const card = account({ availableCredit: -250 });
+    expect(availableCreditOf(card)).toBe(-250);
+    expect(creditUsedOf(card)).toBe(2250);
+  });
+
+  it('is unknown, never zero, when the response lacks it', () => {
+    const card = account({ availableCredit: undefined });
+    expect(availableCreditOf(card)).toBeNull();
+    expect(creditUsedOf(card)).toBeNull();
+    expect(creditUtilizationPercentOf(card)).toBeNull();
+  });
+
+  it('reads a closed card as what it owes, installments included, not its old limit', () => {
+    const card = account({
+      isClosed: true,
+      creditLimit: 5000,
+      currentBalance: -250,
+      availableCredit: 4350,
+      pendingInstallmentsTotal: -400,
+    });
+    expect(availableCreditOf(card)).toBe(-650);
+    expect(creditUsedOf(card)).toBe(650);
+    expect(creditUtilizationPercentOf(card)).toBe(100);
+  });
+
+  it('rows and totals read the server figure, and leave out and name an account without it', () => {
+    const rows = computeCreditRows(
+      [
+        account({ id: 'a', name: 'Pending', creditLimit: 1000, currentBalance: -100, availableCredit: 500, pendingInstallmentsTotal: -400 }),
+        account({ id: 'b', name: 'Unknown', creditLimit: 1000, currentBalance: -100, availableCredit: undefined }),
+      ],
+      noConvert,
+      'USD',
+    );
+    expect(rows[0]).toMatchObject({ limit: 1000, used: 500, available: 500, utilizationPercent: 50 });
+    expect(rows[1]).toMatchObject({ limit: 1000, used: null, available: null, utilizationPercent: null });
+    const totals = computeCreditTotals(rows);
+    expect(totals).toMatchObject({
+      limit: 1000,
+      used: 500,
+      available: 500,
+      excludedCount: 1,
+      missingCurrencies: [],
+      unknownAccounts: ['Unknown'],
+    });
+  });
+
+  it('draws an unknown utilization neutral, never as the low green', () => {
+    expect(utilizationColour(null)).toBe(chartColors.axis);
   });
 });

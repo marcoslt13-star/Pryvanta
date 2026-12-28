@@ -5,7 +5,9 @@
     "availableCredit": "사용 가능 한도",
     "utilization": "사용률",
     "interestRate": "이자율",
-    "notSet": "설정 안 됨"
+    "notSet": "설정 안 됨",
+    "availableUnknown": "이 계좌의 사용 가능 한도가 보고되지 않았습니다. 페이지를 새로고침해 다시 읽으세요",
+    "pendingInstallmentsNote": "앞으로 남은 할부 {amount} 반영 후"
   },
   "statement": {
     "title": "현재 청구 주기",
@@ -73,5 +75,9 @@
     "toastFailed": "결제를 제출하지 못했습니다",
     "fillRequired": "금액, 출금 계정, 날짜를 선택하세요"
   },
-  "loadFailed": "신용카드 상세 정보를 불러오지 못했습니다"
+  "loadFailed": "신용카드 상세 정보를 불러오지 못했습니다",
+  "overLimit": {
+    "body": "사용 가능 한도가 음수입니다. 카드가 기록된 한도를 초과했거나 한도가 오래된 값입니다(은행이 올렸지만 계좌를 수정하지 않음).",
+    "editLimit": "신용 한도 편집"
+  }
 }

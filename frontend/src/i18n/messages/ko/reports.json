@@ -431,7 +431,9 @@
     "tooltipUsed": "사용액",
     "tooltipAvailable": "가용 한도",
     "pdfTitle": "신용 활용도",
-    "noRate": "환율 없음"
+    "noRate": "환율 없음",
+    "availableUnknown": "보고되지 않음",
+    "unknownAccountsNote": "합계에서 제외됨: {accounts}의 사용 가능 한도가 보고되지 않았습니다. 페이지를 새로고침해 다시 읽으세요."
   },
   "currencyExposure": {
     "empty": "투자 보유 항목을 찾을 수 없습니다. 통화 노출을 보려면 유가증권을 추가하세요.",

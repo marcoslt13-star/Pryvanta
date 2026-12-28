@@ -69,6 +69,35 @@ export function collectRowIdRemap(
 }
 
 /**
+ * Gives each distinct value of a group-id column one fresh id, so every row of
+ * the group is rewritten to the same one. A value already mapped keeps its
+ * mapping. `tables` holds the columns as `table -> columns`.
+ */
+export function collectRemintedIdRemap(
+  data: object,
+  tables: Readonly<Record<string, readonly string[]>>,
+  remap: Map<string, string>,
+  freshId: () => string,
+): void {
+  for (const [table, columns] of Object.entries(tables)) {
+    const rows = (data as Record<string, unknown>)[table];
+    if (!Array.isArray(rows)) continue;
+    for (const row of rows as Record<string, unknown>[]) {
+      for (const column of columns) {
+        const value = row?.[column];
+        if (
+          typeof value === "string" &&
+          UUID_REGEX.test(value) &&
+          !remap.has(value)
+        ) {
+          remap.set(value, freshId());
+        }
+      }
+    }
+  }
+}
+
+/**
  * Recursively rewrites any string that matches a remapped id. Recurses into
  * arrays and plain objects (e.g. JSONB columns) so ids nested inside JSON are
  * remapped too. Because the remap only contains genuine backup primary keys

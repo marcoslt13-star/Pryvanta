@@ -139,6 +139,23 @@ export class Account {
   @Column({ type: "integer", name: "statement_settlement_day", nullable: true })
   statementSettlementDay: number | null;
 
+  /** Set on a card that charges a purchase every N days (installments spec 3.3). */
+  @Column({
+    type: "smallint",
+    name: "installment_interval_days",
+    nullable: true,
+  })
+  installmentIntervalDays: number | null;
+
+  /** Last four digits of the cards that pay from this account, learned from receipts. */
+  @Column({
+    type: "text",
+    name: "card_last_digits",
+    array: true,
+    nullable: true,
+  })
+  cardLastDigits?: string[] | null;
+
   @Column({ name: "is_closed", default: false })
   isClosed: boolean;
 

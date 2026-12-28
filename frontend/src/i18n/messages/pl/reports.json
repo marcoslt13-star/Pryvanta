@@ -431,7 +431,9 @@
     "tooltipUsed": "Wykorzystano",
     "tooltipAvailable": "Dostępne",
     "pdfTitle": "Wykorzystanie kredytu",
-    "noRate": "Brak kursu"
+    "noRate": "Brak kursu",
+    "availableUnknown": "Nie podano",
+    "unknownAccountsNote": "Pominięto w sumach: nie podano dostępnego kredytu dla {accounts}. Odśwież stronę, aby odczytać go ponownie."
   },
   "currencyExposure": {
     "empty": "Nie znaleziono pozycji inwestycyjnych. Dodaj papiery wartościowe, aby zobaczyć ekspozycję walutową.",

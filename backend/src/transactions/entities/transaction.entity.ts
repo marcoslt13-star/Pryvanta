@@ -207,6 +207,57 @@ export class Transaction {
   @Column({ name: "amount_is_provisional", default: false })
   amountIsProvisional: boolean;
 
+  /**
+   * A credit card installment purchase (docs/specs/credit-card-installments.md
+   * section 5). The first four are all set or all null; written only by the
+   * installment create, never accepted from a transaction DTO.
+   */
+  @Column({ type: "uuid", name: "installment_group_id", nullable: true })
+  installmentGroupId: string | null;
+
+  @Column({ type: "smallint", name: "installment_number", nullable: true })
+  installmentNumber: number | null;
+
+  @Column({ type: "smallint", name: "installment_count", nullable: true })
+  installmentCount: number | null;
+
+  @Column({
+    type: "date",
+    name: "purchase_date",
+    nullable: true,
+    transformer: {
+      from: (value: string | Date | null): string | null => {
+        if (!value) return null;
+        if (typeof value === "string") return value;
+        const year = value.getFullYear();
+        const month = String(value.getMonth() + 1).padStart(2, "0");
+        const day = String(value.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      },
+      to: (value: string | Date | null): string | Date | null => value,
+    },
+  })
+  purchaseDate: string | null;
+
+  /** Null on a card that charges every N days (spec section 3.3). */
+  @Column({
+    type: "date",
+    name: "statement_close_date",
+    nullable: true,
+    transformer: {
+      from: (value: string | Date | null): string | null => {
+        if (!value) return null;
+        if (typeof value === "string") return value;
+        const year = value.getFullYear();
+        const month = String(value.getMonth() + 1).padStart(2, "0");
+        const day = String(value.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      },
+      to: (value: string | Date | null): string | Date | null => value,
+    },
+  })
+  statementCloseDate: string | null;
+
   @ManyToOne(() => Transaction, { nullable: true, onDelete: "SET NULL" })
   @JoinColumn({ name: "linked_transaction_id" })
   linkedTransaction: Transaction | null;

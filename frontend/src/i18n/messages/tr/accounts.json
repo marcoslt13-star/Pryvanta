@@ -115,7 +115,8 @@
     "neverReconciled": "Hiç",
     "lastReconciledOn": "{date} tarihinde mutabakat yapıldı",
     "neverReconciledCard": "Hiç mutabakat yapılmadı",
-    "unreconciledCard": "{count, plural, other {{formatted} mutabakatsız}}"
+    "unreconciledCard": "{count, plural, other {{formatted} mutabakatsız}}",
+    "available": "Kullanılabilir: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Aracılık",
@@ -217,7 +218,10 @@
       "openingBalance": "Nakit Açılış Bakiyesi",
       "accountNumber": "Nakit Hesap Numarası (isteğe bağlı)",
       "descriptionField": "Nakit Açıklaması (isteğe bağlı)"
-    }
+    },
+    "installmentIntervalDays": "Taksitlerin çekilme aralığı (gün)",
+    "installmentIntervalDaysPlaceholder": "Aylık ekstre",
+    "installmentIntervalDaysHelp": "Aylık ekstreli kartlar için boş bırakın. Klarna gibi 30 günde bir çeken bir kart için 30 yazın."
   },
   "exportModal": {
     "title": "{name} Dışa Aktar",

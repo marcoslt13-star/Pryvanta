@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Une transaction planifiée comptabilisée ne peut pas être rétablie. Comptabilisez-la de nouveau depuis Factures et dépôts",
     "scheduledPostingUndoLaterOccurrence": "Une occurrence ultérieure de cette transaction planifiée a été comptabilisée depuis, cette comptabilisation ne peut donc pas être annulée. Annulez ou supprimez d'abord l'occurrence ultérieure",
     "scheduledPostingUndoCursorMoved": "Cette transaction planifiée a avancé depuis cette comptabilisation (une occurrence a été ignorée ou sa prochaine date a changé), la comptabilisation ne peut donc pas être annulée. Supprimez plutôt la transaction comptabilisée",
-    "scheduledPostingUndoReferenceGone": "Un élément utilisé par cette transaction planifiée (un compte, un titre ou une devise) a été supprimé depuis, la comptabilisation ne peut donc pas être annulée. Supprimez plutôt la transaction comptabilisée"
+    "scheduledPostingUndoReferenceGone": "Un élément utilisé par cette transaction planifiée (un compte, un titre ou une devise) a été supprimé depuis, la comptabilisation ne peut donc pas être annulée. Supprimez plutôt la transaction comptabilisée",
+    "redoInstallmentCreateNotSupported": "Cet achat a été saisi en plusieurs échéances et ne peut pas être rétabli. Saisissez-le à nouveau"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Fournissez soit un mot de passe, soit une invitation par e-mail, mais pas les deux.",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "Une pièce jointe n'a pas pu être lue ou n'est pas du type de fichier qu'elle prétend être.",
     "attachmentsTooLarge": "Les pièces jointes dépassent la limite de taille totale.",
     "attachmentRefExpired": "Le fichier joint n'est plus disponible. Veuillez le téléverser à nouveau et redemander.",
-    "modelNoImageSupport": "Le modèle d'IA sélectionné ne peut pas lire les images ni les PDF. Supprimez la pièce jointe et posez votre question par texte, ou passez à un modèle prenant en charge la vision dans les Paramètres IA."
+    "modelNoImageSupport": "Le modèle d'IA sélectionné ne peut pas lire les images ni les PDF. Supprimez la pièce jointe et posez votre question par texte, ou passez à un modèle prenant en charge la vision dans les Paramètres IA.",
+    "receiptNotImage": "Le reçu doit être une photo (JPEG, PNG ou WebP)."
   },
   "aiReview": {
     "notFound": "Demande de revue IA avec l'ID {{ id }} introuvable",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Seul un virement d'une répartition peut porter un montant reçu",
     "splitIdNotOnTransaction": "splitId {{ splitId }} n'est pas une ligne de ventilation de cette opération. Relisez les lignes de ventilation de l'opération et utilisez leurs valeurs splitId.",
     "splitIdRepeated": "splitId {{ splitId }} est indiqué par plusieurs lignes. Chaque ligne existante ne peut être reprise qu'une fois.",
-    "splitTagCarryAmbiguous": "On ne peut pas savoir quelle ligne de ventilation existante chaque ligne renvoyée prolonge, et les lignes portent des étiquettes. Indiquez pour chaque ligne renvoyée le splitId de la ligne qu'elle prolonge, tel que les lignes de ventilation de la transaction ont été lues."
+    "splitTagCarryAmbiguous": "On ne peut pas savoir quelle ligne de ventilation existante chaque ligne renvoyée prolonge, et les lignes portent des étiquettes. Indiquez pour chaque ligne renvoyée le splitId de la ligne qu'elle prolonge, tel que les lignes de ventilation de la transaction ont été lues.",
+    "statementDatesNeedOneCard": "Les dates de relevé ne peuvent être lues que pour un seul compte de carte de crédit"
   },
   "users": {
     "userNotFound": "Utilisateur introuvable",
@@ -1400,5 +1403,16 @@
       "securities": "titres",
       "retirementPlanKinds": "types de cotisation de plans de retraite"
     }
+  },
+  "installments": {
+    "accountNotCard": "Seul un achat par carte de crédit peut être payé en plusieurs fois",
+    "statementDaysMissing": "Indiquez le jour de clôture et le jour d'échéance de la carte avant de saisir un achat en plusieurs fois",
+    "notAPurchase": "Seul un achat (montant négatif) peut être payé en plusieurs fois",
+    "countInvalid": "Un achat se paie en 2 à 99 échéances, listées dans l'ordre, une par échéance",
+    "sumMismatch": "La somme des échéances n'égale pas le total de l'achat",
+    "amountInvalid": "Chaque échéance doit être un montant négatif sans plus de décimales que la devise",
+    "dateBeforeStatement": "Une échéance doit être datée après la clôture du relevé de l'achat et jamais avant l'achat",
+    "structuralEdit": "Une échéance ne peut pas être déplacée vers un autre compte, convertie en virement ou ventilée. Modifiez plutôt l'achat",
+    "groupNotFound": "Achat en plusieurs fois introuvable"
   }
 }

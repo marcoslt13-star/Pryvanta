@@ -1,3 +1,4 @@
+import { budgetDateGroupColumns, budgetDateSql } from "./budget-card-date.sql";
 import {
   categoryTypeIs,
   categoryTypeOfOrUndefined,
@@ -409,6 +410,8 @@ export interface SpendingRow {
   key: string;
   currencyCode: string;
   txDate: string;
+  /** The day the row counts on (`budgetDateSql`); absent reads `txDate`. */
+  budgetDate?: string;
   total: string | null;
   /**
    * The group's provisional legs by id (transfer reads only). A split's
@@ -659,6 +662,8 @@ export async function queryCategorySpendingBuckets(
   // Every query groups by currency and transaction date as well as by key, so
   // each group is one currency on one day and converts at one rate.
   const dateExpr = "TO_CHAR(t.transaction_date, 'YYYY-MM-DD')";
+  const budgetDateExpr = `TO_CHAR(${budgetDateSql("t")}, 'YYYY-MM-DD')`;
+  const budgetDateColumns = budgetDateGroupColumns("t");
   const categoryRows: SpendingRow[] = [];
   const transferRows: SpendingRow[] = [];
   const incomeTransferRows: SpendingRow[] = [];
@@ -677,11 +682,12 @@ export async function queryCategorySpendingBuckets(
       .select("t.category_id", "key")
       .addSelect("t.currency_code", "currencyCode")
       .addSelect(dateExpr, "txDate")
+      .addSelect(budgetDateExpr, "budgetDate")
       .addSelect("COALESCE(SUM(t.amount), 0)", "total")
       .where("t.user_id = :userId", { userId })
       .andWhere("t.category_id IN (:...categoryIds)", { categoryIds: ids })
-      .andWhere("t.transaction_date >= :periodStart", { periodStart })
-      .andWhere("t.transaction_date <= :periodEnd", { periodEnd })
+      .andWhere(`${budgetDateSql("t")} >= :periodStart`, { periodStart })
+      .andWhere(`${budgetDateSql("t")} <= :periodEnd`, { periodEnd })
       .andWhere("t.status != :void", { void: "VOID" })
       .andWhere("t.is_split = false")
       // A trade's or a distribution's generated cash row is no category's row,
@@ -706,7 +712,10 @@ export async function queryCategorySpendingBuckets(
     excludeBudgetAccounts(directQb, excludedAccountIds)
       .groupBy("t.category_id")
       .addGroupBy("t.currency_code")
-      .addGroupBy("t.transaction_date");
+      .addGroupBy("t.transaction_date")
+      .addGroupBy(budgetDateColumns[0])
+      .addGroupBy(budgetDateColumns[1])
+      .addGroupBy(budgetDateColumns[2]);
     splitByRateBasis(
       directQb,
       transferBasis
@@ -723,11 +732,12 @@ export async function queryCategorySpendingBuckets(
       .select("s.category_id", "key")
       .addSelect("t.currency_code", "currencyCode")
       .addSelect(dateExpr, "txDate")
+      .addSelect(budgetDateExpr, "budgetDate")
       .addSelect("COALESCE(SUM(s.amount), 0)", "total")
       .where("t.user_id = :userId", { userId })
       .andWhere("s.category_id IN (:...categoryIds)", { categoryIds: ids })
-      .andWhere("t.transaction_date >= :periodStart", { periodStart })
-      .andWhere("t.transaction_date <= :periodEnd", { periodEnd })
+      .andWhere(`${budgetDateSql("t")} >= :periodStart`, { periodStart })
+      .andWhere(`${budgetDateSql("t")} <= :periodEnd`, { periodEnd })
       .andWhere("t.status != :void", { void: "VOID" })
       .andWhere(investmentLinkedSplitExclusion("s"))
       .andWhere(assetValueChangeExclusionSql("t", "s"));
@@ -735,7 +745,10 @@ export async function queryCategorySpendingBuckets(
     excludeBudgetAccounts(splitQb, excludedAccountIds)
       .groupBy("s.category_id")
       .addGroupBy("t.currency_code")
-      .addGroupBy("t.transaction_date");
+      .addGroupBy("t.transaction_date")
+      .addGroupBy(budgetDateColumns[0])
+      .addGroupBy(budgetDateColumns[1])
+      .addGroupBy(budgetDateColumns[2]);
     splitByRateBasis(
       splitQb,
       transferBasis
@@ -1015,7 +1028,7 @@ export async function queryCategorySpendingBuckets(
   const groupByBucket = (rows: SpendingRow[]): Map<string, SpendingRow[]> => {
     const grouped = new Map<string, SpendingRow[]>();
     for (const row of rows) {
-      const key = bucketOf(row.txDate);
+      const key = bucketOf(row.budgetDate ?? row.txDate);
       const list = grouped.get(key);
       if (list) list.push(row);
       else grouped.set(key, [row]);
@@ -1142,7 +1155,7 @@ export async function queryCategorySpendingBuckets(
     ].sort();
     if (paceThrough) {
       const elapsedRows = (categoryByBucket.get(bucket) ?? []).filter(
-        (row) => row.txDate <= paceThrough,
+        (row) => (row.budgetDate ?? row.txDate) <= paceThrough,
       );
       const net = fold(elapsedRows).totals;
       const purchases = fold(
@@ -1150,7 +1163,7 @@ export async function queryCategorySpendingBuckets(
       ).totals;
       const outgoing = fold(
         (transferByBucket.get(bucket) ?? []).filter(
-          (row) => row.txDate <= paceThrough,
+          (row) => (row.budgetDate ?? row.txDate) <= paceThrough,
         ),
       ).totals;
       const byLine = new Map<string, BudgetPaceInput>();

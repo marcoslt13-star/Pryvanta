@@ -83,7 +83,8 @@
     "show": "Pokaż informacje o koncie",
     "nextInstallment": "Następna rata",
     "finalPayment": "Płatność końcowa",
-    "amountDueOn": "{amount}, termin {date}"
+    "amountDueOn": "{amount}, termin {date}",
+    "availableCredit": "Dostępny kredyt"
   },
   "page": {
     "title": "Transakcje",
@@ -251,6 +252,14 @@
       "allDetails": "Wszystkie szczegóły",
       "transactionForm": "Formularz transakcji",
       "transactionFormHelp": "Wprowadzaj transakcje w formularzu obok rejestru zamiast w samym rejestrze"
+    },
+    "installments": {
+      "deleteTitle": "Usuń ratę",
+      "deleteMessage": "To jest rata {number} z {count} zakupu. Co chcesz usunąć?",
+      "onlyThis": "Tylko tę ratę",
+      "wholePurchase": "Cały zakup (wszystkie raty)",
+      "cancel": "Anuluj",
+      "groupDeleted": "{deleted, plural, one {Usunięto # ratę} few {Usunięto # raty} many {Usunięto # rat} other {Usunięto # raty}}{kept, plural, =0 {} one {; zachowano # uzgodnioną ratę} few {; zachowano # uzgodnione raty} many {; zachowano # uzgodnionych rat} other {; zachowano # uzgodnionej raty}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "Co liczy pula swobodna budżetu",
       "row": "Co liczy pula swobodna budżetu: {name}",
       "oneRow": "Jedna kategoria z tego, co liczy pula swobodna budżetu"
+    },
+    "dateBasis": {
+      "budget": "Daty jak w budżecie: dzień zapłaty za każdy zakup",
+      "statement": "Daty według wyciągu z karty"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Przelew : {account}",
       "more": "Więcej",
       "moreTitle": "Otwórz pełny formularz transakcji dla tego wpisu"
+    },
+    "installments": {
+      "count": "Liczba rat",
+      "help": "Każdą datę i kwotę można zmienić poniżej. Ostatnia rata przejmuje grosze.",
+      "needsPurchase": "Raty dotyczą zakupu: wybierz kategorię wydatku lub wpisz kwotę ujemną.",
+      "statementDaysMissing": "<link>Ustaw dzień zamknięcia i dzień płatności karty</link>, aby wprowadzić zakup na raty.",
+      "foreignUnsupported": "Raty są dostępne tylko dla kwot w walucie karty, nie w {currency}.",
+      "firstCharge": "Pierwsza płatność",
+      "everyDays": "Ta karta pobiera co {days} dni.",
+      "planLabel": "Raty",
+      "loading": "Obliczanie rat...",
+      "previewFailed": "Nie udało się obliczyć rat.",
+      "retry": "Spróbuj ponownie",
+      "summary": "{count} rat po {amount}, pierwsza {firstDate}, łącznie {total}",
+      "rowNumber": "{number} z {count}",
+      "rowDate": "Data raty {number}",
+      "rowAmount": "Kwota raty {number}",
+      "sumIncomplete": "Uzupełnij wszystkie kwoty.",
+      "sumMatches": "Suma rat: {sum}",
+      "sumDiffers": "Suma rat: {sum}, różnica {difference} względem kwoty.",
+      "notReady": "Raty nie są jeszcze gotowe: sprawdź daty i czy sumują się do kwoty.",
+      "created": "Zakup zapisany w {count} ratach"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Pomiń to wystąpienie",
     "notOwn": "Ten harmonogram należy do właściciela konta. Tylko właściciel może go zmienić na swojej stronie Rachunki i wpłaty.",
     "loadFailed": "Nie udało się otworzyć zaplanowanej płatności. Spróbuj ponownie."
+  },
+  "receipt": {
+    "button": "Odczytaj paragon",
+    "title": "Odczytaj paragon",
+    "choose": "Wybierz zdjęcie",
+    "cancel": "Anuluj",
+    "sentTo": "Wybierz zdjęcie potwierdzenia płatności kartą. Zostanie wysłane do {provider} w celu odczytu.",
+    "sent": "Wybierz zdjęcie potwierdzenia płatności kartą. Zostanie wysłane do Twojego dostawcy AI w celu odczytu.",
+    "notConfigured": "Odczyt paragonu wymaga dostawcy AI.",
+    "settingsLink": "Otwórz ustawienia AI",
+    "reading": "Odczytywanie paragonu. Może to potrwać kilka minut.",
+    "unreadable": "Nie udało się odczytać paragonu.",
+    "failed": "Nie udało się odczytać paragonu.",
+    "badFile": "Wybierz zdjęcie JPEG, PNG lub WebP do 5 MB.",
+    "retry": "Spróbuj innego zdjęcia",
+    "manual": "Wprowadź ręcznie",
+    "notice": {
+      "check": "Wypełniono na podstawie paragonu. Sprawdź przed zapisaniem.",
+      "noDate": "Nie odczytano daty: sprawdź pole daty.",
+      "noMerchant": "Nie odczytano nazwy sklepu.",
+      "noCurrency": "Nie odczytano waluty: sprawdź kwotę.",
+      "unknownCard": "Karta z końcówką {card} nie ma jeszcze konta: wybierz je.",
+      "noAccount": "Wybierz konto.",
+      "duplicate": "Istnieje już transakcja z tym kontem, datą i kwotą."
+    },
+    "takePhoto": "Zrób zdjęcie",
+    "usePhoto": "Użyj zdjęcia",
+    "again": "Powtórz",
+    "noCamera": "Nie udało się otworzyć aparatu. Zezwól na niego w przeglądarce lub wybierz plik."
   }
 }

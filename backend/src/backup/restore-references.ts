@@ -289,6 +289,20 @@ export const RESTORE_REFERENCE_COLUMNS: Readonly<
 };
 
 /**
+ * UUID columns that name no row but a set of rows sharing the value: an
+ * installment purchase has no table of its own
+ * (docs/specs/credit-card-installments.md section 5). The value is
+ * canonicalised, and each distinct one gets one fresh id
+ * (`collectRemintedIdRemap`), so a purchase stays one group and a file restored
+ * into a second user does not meet the first one's value in the global index.
+ */
+export const RESTORE_REMINTED_ID_COLUMNS: Readonly<
+  Record<string, readonly string[]>
+> = {
+  transactions: ["installment_group_id"],
+};
+
+/**
  * UUID columns of restored tables that name a row which no longer exists, as
  * `table -> columns`: the history the deleted-transactions audit keeps (the
  * deleted row's id, its account, the user who deleted it). Not references: no
@@ -526,12 +540,13 @@ export function resolveRestoreReferences(
   for (const [table, rows] of withCanonicalIds) {
     const references = RESTORE_REFERENCE_COLUMNS[table] ?? {};
     const columns = Object.entries(references);
-    // All three are only canonicalised: the first two name a row of the
-    // deployment, the third a row that is gone.
+    // All are only canonicalised: rows of the deployment, rows that are gone,
+    // and group ids that name no row.
     const catalogColumns = [
       ...Object.keys(CATALOG_REFERENCE_COLUMNS[table] ?? {}),
       ...Object.keys(OWN_UNEXPORTED_REFERENCE_COLUMNS[table] ?? {}),
       ...(RESTORE_HISTORICAL_ID_COLUMNS[table] ?? []),
+      ...(RESTORE_REMINTED_ID_COLUMNS[table] ?? []),
     ];
     result[table] =
       columns.length === 0 && catalogColumns.length === 0

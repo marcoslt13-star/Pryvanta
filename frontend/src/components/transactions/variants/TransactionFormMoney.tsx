@@ -9,6 +9,7 @@ import { DateInput } from '@/components/ui/DateInput';
 import { MultiSelect } from '@/components/ui/MultiSelect';
 import { Select } from '@/components/ui/Select';
 import { FormActions } from '@/components/ui/FormActions';
+import { InstallmentEntry } from '../InstallmentEntry';
 import { buttonClassName } from '@/components/ui/Button';
 import { NoteLinks } from '@/components/ui/LinkifiedText';
 import { AccountSelect } from '@/components/accounts/shared/AccountSelect';
@@ -404,6 +405,7 @@ export function TransactionFormMoney({
                 {slots.fxCaptionSlot}
               </div>
             )}
+            <InstallmentEntry installments={model.installments} />
 
             <div className="space-y-3">
               <div className="flex items-stretch gap-2">

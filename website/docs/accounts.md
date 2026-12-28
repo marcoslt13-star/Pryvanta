@@ -24,7 +24,7 @@ Pryvanta supports 11 account types:
 
 ### Account Type Details
 
-**Credit Card** accounts include a credit limit and optional statement dates (the payment due day and the settlement day of the billing cycle). The available credit is the credit limit minus the current balance.
+**Credit Card** accounts include a credit limit and optional statement dates (the payment due day and the settlement day of the billing cycle). The available credit is the credit limit, less the current balance owed, less the [installments](transactions.md#paying-a-card-purchase-in-installments) still to come. A negative figure means the card is over its recorded limit, or that limit is out of date.
 
 **Loan and Mortgage** accounts are debt accounts with a dedicated payment setup, so Pryvanta can split each payment into principal and interest, show an amortization schedule, and project your payoff. Mortgages add a mortgage type, a rate-fixed term, and an amortization period. See [Loan and Mortgage Setup](#loan-and-mortgage-setup).
 
@@ -66,6 +66,7 @@ Pryvanta supports 11 account types:
 | **Interest Rate %** | For every type except assets and crypto wallets; **required** for loans and mortgages |
 | **Foreign Currency Conversion Fee** | The percentage your bank adds to purchases in another currency, so Pryvanta can show what foreign transactions really cost you |
 | **Statement Dates** | Credit cards only: the **Due Date** and **Settlement Date** (day of the month) |
+| **Installments charged every (days)** | Credit cards only: leave empty for a card with a monthly statement; fill in the number of days for a card that charges every so often, such as 30 ([installments](transactions.md#paying-a-card-purchase-in-installments)) |
 | **Description** | Any additional notes about the account |
 | **Favourite** | Show the account on the Dashboard (the star button) |
 | **Exclude from Net Worth** | Leave the account out of net worth figures and reports |

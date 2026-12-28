@@ -6,6 +6,7 @@ import '@/lib/zodConfig';
 import { Select } from '@/components/ui/Select';
 import { SplitEditor } from './SplitEditor';
 import { NormalTransactionFields } from './NormalTransactionFields';
+import { InstallmentEntry } from './InstallmentEntry';
 import { SplitTransactionFields } from './SplitTransactionFields';
 import { CurrencyPickerButton } from './CurrencyPickerButton';
 import { HelpLink } from '@/components/help/HelpLink';
@@ -399,6 +400,7 @@ function TransactionFormFields(props: TransactionFormFieldsProps) {
           currencyPickerSlot={currencyPickerSlot}
           convertedAmountSlot={convertedAmountSlot}
           fxCaptionSlot={fxCaptionSlot}
+          installmentsSlot={<InstallmentEntry installments={model.installments} />}
           amountValue={isForeign ? foreignAmount : undefined}
           amountCurrencyCode={isForeign ? entryCurrency : undefined}
           amountLabel={isForeign ? t('form.fx.totalInCurrency', { currency: entryCurrency }) : undefined}

@@ -83,7 +83,8 @@
     "show": "Hiển thị thông tin tài khoản",
     "nextInstallment": "Kỳ trả góp tiếp theo",
     "finalPayment": "Khoản thanh toán cuối",
-    "amountDueOn": "{amount}, đến hạn {date}"
+    "amountDueOn": "{amount}, đến hạn {date}",
+    "availableCredit": "Hạn mức khả dụng"
   },
   "page": {
     "title": "Giao tác",
@@ -251,6 +252,14 @@
       "allDetails": "Tất cả chi tiết",
       "transactionForm": "Biểu mẫu giao tác",
       "transactionFormHelp": "Nhập giao tác trong biểu mẫu bên cạnh sổ, thay vì ngay trong sổ"
+    },
+    "installments": {
+      "deleteTitle": "Xóa kỳ góp",
+      "deleteMessage": "Đây là kỳ {number} trên {count} của một giao dịch mua. Bạn muốn xóa gì?",
+      "onlyThis": "Chỉ kỳ này",
+      "wholePurchase": "Toàn bộ giao dịch mua (tất cả các kỳ)",
+      "cancel": "Hủy",
+      "groupDeleted": "{deleted, plural, other {Đã xóa # kỳ góp}}{kept, plural, =0 {} other {; giữ lại # kỳ đã đối soát}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "Những gì quỹ linh hoạt của ngân sách tính",
       "row": "Những gì quỹ linh hoạt của ngân sách tính: {name}",
       "oneRow": "Một danh mục trong những gì quỹ linh hoạt của ngân sách tính"
+    },
+    "dateBasis": {
+      "budget": "Ngày theo ngân sách: ngày thanh toán từng khoản mua",
+      "statement": "Ngày theo sao kê thẻ"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Chuyển khoản : {account}",
       "more": "Thêm",
       "moreTitle": "Mở biểu mẫu giao tác đầy đủ cho mục này"
+    },
+    "installments": {
+      "count": "Số kỳ góp",
+      "help": "Có thể sửa từng ngày và số tiền bên dưới. Kỳ cuối nhận phần lẻ.",
+      "needsPurchase": "Trả góp dành cho giao dịch mua: chọn danh mục chi hoặc nhập số âm.",
+      "statementDaysMissing": "<link>Đặt ngày chốt sao kê và ngày đến hạn của thẻ</link> để nhập giao dịch mua trả góp.",
+      "foreignUnsupported": "Trả góp chỉ áp dụng cho số tiền theo đơn vị tiền của thẻ, không phải {currency}.",
+      "firstCharge": "Lần thu đầu tiên",
+      "everyDays": "Thẻ này thu mỗi {days} ngày.",
+      "planLabel": "Các kỳ góp",
+      "loading": "Đang tính các kỳ góp...",
+      "previewFailed": "Không thể tính các kỳ góp.",
+      "retry": "Thử lại",
+      "summary": "{count} kỳ, mỗi kỳ {amount}, kỳ đầu {firstDate}, tổng {total}",
+      "rowNumber": "{number} trên {count}",
+      "rowDate": "Ngày của kỳ {number}",
+      "rowAmount": "Số tiền của kỳ {number}",
+      "sumIncomplete": "Nhập đầy đủ mọi số tiền.",
+      "sumMatches": "Tổng các kỳ: {sum}",
+      "sumDiffers": "Tổng các kỳ: {sum}, lệch {difference} so với tổng.",
+      "notReady": "Các kỳ góp chưa sẵn sàng: kiểm tra ngày và tổng phải khớp.",
+      "created": "Đã lưu giao dịch mua trả góp {count} kỳ"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Bỏ qua lần này",
     "notOwn": "Lịch này thuộc về chủ tài khoản. Chỉ chủ tài khoản mới có thể thay đổi, từ trang Hóa đơn & Tiền gửi của họ.",
     "loadFailed": "Không thể mở khoản thanh toán đã lên lịch. Hãy thử lại."
+  },
+  "receipt": {
+    "button": "Đọc biên lai",
+    "title": "Đọc biên lai",
+    "choose": "Chọn ảnh",
+    "cancel": "Hủy",
+    "sentTo": "Chọn ảnh biên lai thẻ. Ảnh được gửi đến {provider} để đọc.",
+    "sent": "Chọn ảnh biên lai thẻ. Ảnh được gửi đến nhà cung cấp AI của bạn để đọc.",
+    "notConfigured": "Cần có nhà cung cấp AI để đọc biên lai.",
+    "settingsLink": "Mở cài đặt AI",
+    "reading": "Đang đọc biên lai. Có thể mất vài phút.",
+    "unreadable": "Không đọc được biên lai.",
+    "failed": "Không đọc được biên lai.",
+    "badFile": "Chọn ảnh JPEG, PNG hoặc WebP tối đa 5 MB.",
+    "retry": "Thử ảnh khác",
+    "manual": "Nhập thủ công",
+    "notice": {
+      "check": "Đã điền từ biên lai. Hãy kiểm tra trước khi lưu.",
+      "noDate": "Không đọc được ngày: hãy kiểm tra ô ngày.",
+      "noMerchant": "Không đọc được tên cửa hàng.",
+      "noCurrency": "Không đọc được loại tiền: hãy kiểm tra số tiền.",
+      "unknownCard": "Thẻ có số cuối {card} chưa gắn tài khoản: hãy chọn một tài khoản.",
+      "noAccount": "Chọn tài khoản.",
+      "duplicate": "Đã có giao dịch với tài khoản, ngày và số tiền này."
+    },
+    "takePhoto": "Chụp ảnh",
+    "usePhoto": "Dùng ảnh",
+    "again": "Chụp lại",
+    "noCamera": "Không mở được máy ảnh. Hãy cho phép trong trình duyệt hoặc chọn tệp."
   }
 }

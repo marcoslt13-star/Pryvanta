@@ -431,7 +431,9 @@
     "tooltipUsed": "Gebruikt",
     "tooltipAvailable": "Beschikbaar",
     "pdfTitle": "Kredietbenutting",
-    "noRate": "Geen koers"
+    "noRate": "Geen koers",
+    "availableUnknown": "Niet gemeld",
+    "unknownAccountsNote": "Niet in de totalen opgenomen: het beschikbare krediet van {accounts} is niet gemeld. Herlaad de pagina om het opnieuw te lezen."
   },
   "currencyExposure": {
     "empty": "Geen beleggingsposities gevonden. Voeg waardepapieren toe om valutablootstelling te zien.",

@@ -83,7 +83,8 @@
     "show": "Kontoinformationen anzeigen",
     "nextInstallment": "Nächste Rate",
     "finalPayment": "Schlusszahlung",
-    "amountDueOn": "{amount}, fällig am {date}"
+    "amountDueOn": "{amount}, fällig am {date}",
+    "availableCredit": "Verfügbarer Kredit"
   },
   "page": {
     "title": "Buchungen",
@@ -251,6 +252,14 @@
       "allDetails": "Alle Details",
       "transactionForm": "Buchungsformular",
       "transactionFormHelp": "Buchungen in einem Formular neben dem Register erfassen statt im Register selbst"
+    },
+    "installments": {
+      "deleteTitle": "Rate löschen",
+      "deleteMessage": "Dies ist Rate {number} von {count} eines Kaufs. Was möchten Sie löschen?",
+      "onlyThis": "Nur diese Rate",
+      "wholePurchase": "Den gesamten Kauf (alle Raten)",
+      "cancel": "Abbrechen",
+      "groupDeleted": "{deleted, plural, one {# Rate gelöscht} other {# Raten gelöscht}}{kept, plural, =0 {} one {; # abgeglichene Rate behalten} other {; # abgeglichene Raten behalten}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "Was der Puffer des Budgets zählt",
       "row": "Was der Puffer des Budgets zählt: {name}",
       "oneRow": "Eine Kategorie dessen, was der Puffer des Budgets zählt"
+    },
+    "dateBasis": {
+      "budget": "Daten wie im Budget: am Tag der Bezahlung",
+      "statement": "Daten nach Kartenabrechnung"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Überweisung : {account}",
       "more": "Mehr",
       "moreTitle": "Das vollständige Buchungsformular für diesen Eintrag öffnen"
+    },
+    "installments": {
+      "count": "Anzahl der Raten",
+      "help": "Jedes Datum und jeder Betrag kann unten geändert werden. Die letzte Rate nimmt die Cent-Differenz auf.",
+      "needsPurchase": "Raten gelten für einen Kauf: Wählen Sie eine Ausgabenkategorie oder geben Sie einen negativen Betrag ein.",
+      "statementDaysMissing": "<link>Legen Sie Abschlusstag und Fälligkeitstag der Karte fest</link>, um einen Ratenkauf zu erfassen.",
+      "foreignUnsupported": "Raten sind nur für Beträge in der Währung der Karte möglich, nicht in {currency}.",
+      "firstCharge": "Erste Abbuchung",
+      "everyDays": "Diese Karte bucht alle {days} Tage ab.",
+      "planLabel": "Raten",
+      "loading": "Raten werden berechnet...",
+      "previewFailed": "Die Raten konnten nicht berechnet werden.",
+      "retry": "Erneut versuchen",
+      "summary": "{count} Raten zu {amount}, erste am {firstDate}, gesamt {total}",
+      "rowNumber": "{number} von {count}",
+      "rowDate": "Datum der Rate {number}",
+      "rowAmount": "Betrag der Rate {number}",
+      "sumIncomplete": "Füllen Sie alle Beträge aus.",
+      "sumMatches": "Summe der Raten: {sum}",
+      "sumDiffers": "Summe der Raten: {sum}, {difference} Abweichung vom Gesamtbetrag.",
+      "notReady": "Die Raten sind noch nicht bereit: Prüfen Sie die Daten und ob sie zusammen den Gesamtbetrag ergeben.",
+      "created": "Kauf in {count} Raten gespeichert"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Diese Ausführung überspringen",
     "notOwn": "Dieser Zeitplan gehört dem Inhaber des Kontos. Nur er kann ihn ändern, auf seiner Seite Rechnungen & Einzahlungen.",
     "loadFailed": "Die geplante Zahlung konnte nicht geöffnet werden. Versuchen Sie es erneut."
+  },
+  "receipt": {
+    "button": "Beleg lesen",
+    "title": "Beleg lesen",
+    "choose": "Foto wählen",
+    "cancel": "Abbrechen",
+    "sentTo": "Wählen Sie ein Foto des Kartenbelegs. Es wird zum Lesen an {provider} gesendet.",
+    "sent": "Wählen Sie ein Foto des Kartenbelegs. Es wird zum Lesen an Ihren KI-Anbieter gesendet.",
+    "notConfigured": "Zum Lesen eines Belegs ist ein KI-Anbieter erforderlich.",
+    "settingsLink": "KI-Einstellungen öffnen",
+    "reading": "Der Beleg wird gelesen. Das kann einige Minuten dauern.",
+    "unreadable": "Der Beleg konnte nicht gelesen werden.",
+    "failed": "Der Beleg konnte nicht gelesen werden.",
+    "badFile": "Wählen Sie ein JPEG-, PNG- oder WebP-Foto mit höchstens 5 MB.",
+    "retry": "Anderes Foto versuchen",
+    "manual": "Manuell erfassen",
+    "notice": {
+      "check": "Aus dem Beleg ausgefüllt. Vor dem Speichern prüfen.",
+      "noDate": "Das Datum wurde nicht gelesen: Prüfen Sie das Datumsfeld.",
+      "noMerchant": "Der Name des Geschäfts wurde nicht gelesen.",
+      "noCurrency": "Die Währung wurde nicht gelesen: Prüfen Sie den Betrag.",
+      "unknownCard": "Die Karte mit den Endziffern {card} hat noch kein Konto: Wählen Sie eines.",
+      "noAccount": "Wählen Sie das Konto.",
+      "duplicate": "Eine Buchung mit diesem Konto, Datum und Betrag ist bereits vorhanden."
+    },
+    "takePhoto": "Foto aufnehmen",
+    "usePhoto": "Foto verwenden",
+    "again": "Neu aufnehmen",
+    "noCamera": "Die Kamera konnte nicht geöffnet werden. Erlauben Sie sie im Browser oder wählen Sie eine Datei."
   }
 }

@@ -8,6 +8,8 @@ import type { ActionHistoryItem } from './action-history';
 // the stored English `description`. Keep in sync with the backend call sites.
 export const KNOWN_DESCRIPTION_KEYS = new Set<string>([
   'createdAccount', 'updatedAccount', 'deletedAccount',
+  'createdInstallmentPurchase',
+  'deletedInstallmentPurchase',
   'createdBudget', 'updatedBudget', 'deletedBudget',
   'createdCategory', 'updatedCategory', 'deletedCategory',
   'createdInstitution', 'updatedInstitution', 'deletedInstitution',

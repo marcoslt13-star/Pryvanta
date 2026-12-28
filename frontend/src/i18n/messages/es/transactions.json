@@ -83,7 +83,8 @@
     "show": "Mostrar información de cuenta",
     "nextInstallment": "Próxima cuota",
     "finalPayment": "Pago final",
-    "amountDueOn": "{amount}, vence el {date}"
+    "amountDueOn": "{amount}, vence el {date}",
+    "availableCredit": "Crédito disponible"
   },
   "page": {
     "title": "Transacciones",
@@ -251,6 +252,14 @@
       "allDetails": "Todos los detalles",
       "transactionForm": "Formulario de transacción",
       "transactionFormHelp": "Introducir transacciones en un formulario junto al registro, en lugar de en el propio registro"
+    },
+    "installments": {
+      "deleteTitle": "Eliminar cuota",
+      "deleteMessage": "Esta es la cuota {number} de {count} de una compra. ¿Qué quieres eliminar?",
+      "onlyThis": "Solo esta cuota",
+      "wholePurchase": "La compra completa (todas las cuotas)",
+      "cancel": "Cancelar",
+      "groupDeleted": "{deleted, plural, one {# cuota eliminada} other {# cuotas eliminadas}}{kept, plural, =0 {} one {; # cuota conciliada conservada} other {; # cuotas conciliadas conservadas}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "Lo que cuenta el fondo flexible del presupuesto",
       "row": "Lo que cuenta el fondo flexible del presupuesto: {name}",
       "oneRow": "Una categoría de lo que cuenta el fondo flexible del presupuesto"
+    },
+    "dateBasis": {
+      "budget": "Fechas según el presupuesto: el día en que se paga cada compra",
+      "statement": "Fechas según el estado de cuenta"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Transferencia : {account}",
       "more": "Más",
       "moreTitle": "Abrir el formulario completo de la transacción para esta entrada"
+    },
+    "installments": {
+      "count": "Número de cuotas",
+      "help": "Cada fecha e importe se puede cambiar abajo. La última cuota absorbe los céntimos.",
+      "needsPurchase": "Las cuotas son para una compra: elige una categoría de gasto o introduce un importe negativo.",
+      "statementDaysMissing": "<link>Indica el día de cierre y el día de vencimiento de la tarjeta</link> para registrar una compra en cuotas.",
+      "foreignUnsupported": "Las cuotas solo están disponibles para importes en la moneda de la tarjeta, no en {currency}.",
+      "firstCharge": "Primer cargo",
+      "everyDays": "Esta tarjeta cobra cada {days} días.",
+      "planLabel": "Cuotas",
+      "loading": "Calculando cuotas...",
+      "previewFailed": "No se pudieron calcular las cuotas.",
+      "retry": "Reintentar",
+      "summary": "{count} cuotas de {amount}, la primera el {firstDate}, total {total}",
+      "rowNumber": "{number} de {count}",
+      "rowDate": "Fecha de la cuota {number}",
+      "rowAmount": "Importe de la cuota {number}",
+      "sumIncomplete": "Rellena todos los importes.",
+      "sumMatches": "Suma de las cuotas: {sum}",
+      "sumDiffers": "Suma de las cuotas: {sum}, a {difference} del total.",
+      "notReady": "Las cuotas aún no están listas: revisa las fechas y que sumen el total.",
+      "created": "Compra guardada en {count} cuotas"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Omitir esta ocurrencia",
     "notOwn": "Esta programación pertenece al titular de la cuenta. Solo el titular puede cambiarla, desde su página de Facturas y depósitos.",
     "loadFailed": "No se pudo abrir el pago programado. Inténtelo de nuevo."
+  },
+  "receipt": {
+    "button": "Leer recibo",
+    "title": "Leer recibo",
+    "choose": "Elegir foto",
+    "cancel": "Cancelar",
+    "sentTo": "Elija una foto del comprobante de la tarjeta. Se envía a {provider} para leerla.",
+    "sent": "Elija una foto del comprobante de la tarjeta. Se envía a su proveedor de IA para leerla.",
+    "notConfigured": "Para leer un recibo se necesita un proveedor de IA.",
+    "settingsLink": "Abrir los ajustes de IA",
+    "reading": "Leyendo el recibo. Puede tardar unos minutos.",
+    "unreadable": "No se pudo leer el recibo.",
+    "failed": "No se pudo leer el recibo.",
+    "badFile": "Elija una foto JPEG, PNG o WebP de hasta 5 MB.",
+    "retry": "Probar otra foto",
+    "manual": "Introducir manualmente",
+    "notice": {
+      "check": "Rellenado a partir del recibo. Revíselo antes de guardar.",
+      "noDate": "No se leyó la fecha: revise el campo de fecha.",
+      "noMerchant": "No se leyó el nombre del comercio.",
+      "noCurrency": "No se leyó la moneda: revise el importe.",
+      "unknownCard": "La tarjeta terminada en {card} aún no tiene cuenta: elija una.",
+      "noAccount": "Elija la cuenta.",
+      "duplicate": "Ya existe una transacción con esta cuenta, fecha e importe."
+    },
+    "takePhoto": "Hacer foto",
+    "usePhoto": "Usar foto",
+    "again": "Repetir",
+    "noCamera": "No se pudo abrir la cámara. Permítala en el navegador o elija un archivo."
   }
 }

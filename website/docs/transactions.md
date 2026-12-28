@@ -24,6 +24,15 @@ The three buttons at the top of the form choose what you are entering: a **Trans
 
 4. Click **Create Transaction**. The arrow beside it offers **Create Transaction & New**, which saves and starts another, keeping the account and date.
 
+### Paying a Card Purchase in Installments
+
+A new purchase on your own credit card has a **Number of installments** field below the amount. Leave it at 1 for a single payment. Enter 2 or more for a purchase in installments: Pryvanta lists each installment's date and amount, the last one taking the leftover cents, and you can change any of them as long as they add up to the total.
+
+- On a card with a monthly statement, the card needs its **Due Date** and **Settlement Date** ([Accounts](accounts.md#optional-fields)). Each installment is dated on a due date, and a purchase made on the closing day falls on the next statement.
+- On a card that charges every few days (such as Klarna, every 30), set **Installments charged every (days)** on the card and choose the **First charge** date.
+
+Each installment is its own transaction on its date, so it counts in that month's figures. The whole purchase comes off the card's available credit at once, and what is still to come counts in net worth liabilities. Deleting an installment asks whether to delete only that one or the whole purchase; reconciled installments are always kept, and **Undo** puts the purchase back. On the card page, each statement shows the installment that falls in it; a purchase made on the closing day belongs to the next statement. In budgets, every card purchase counts in the month its statement is due, which is when you pay it; the transaction list keeps the date you bought it. The field is not offered for split transactions, transfers, joint cards or amounts in a currency other than the card's.
+
 ### Entering Transactions in the MS Money Style
 
 In the [MS Money UI style](settings-and-security.md#theme-and-colour-theme), on a computer, transactions are entered the way Microsoft Money entered them. The **Transaction Form** button beside **Top Line Only** and **All Details** chooses how, and your browser remembers the choice.
@@ -140,6 +149,12 @@ Click an attachment to preview it inside Pryvanta, in a window as tall as your s
 ![A hotel bill paid in euros, with its invoice attached](images/transaction-attachments.png)
 
 The register has an **Attachments** column with the count, and the **Attachments** filter (**Any**, **Yes**, **No**) finds the transactions still missing a receipt. Beside the attachments, **Add warranty** records a [warranty](warranties.md) for the purchase.
+
+### Read a Receipt Photo
+
+**Read receipt** fills a new transaction from a photo of a card payment slip. A phone opens its camera; a computer shows the webcam, or you can choose a JPEG, PNG or WebP file of up to 5 MB. The photo is sent to your AI provider, which needs a model that reads images (set it in **Settings**, **AI**).
+
+The usual form opens with the date, amount, payee, account and category that could be read, and the photo attached. Check it and press **Save**: nothing is written before that. For a shop you have paid before, the new entry repeats your last one there (account, category, tags and description); only the date and the amount come from the photo, and a card already linked to another account wins. A split is not repeated, because its line amounts change from one purchase to the next. A field that could not be read is left for you to fill in. Once saved, Pryvanta remembers which account the card belongs to and the shop's printed name.
 
 ---
 

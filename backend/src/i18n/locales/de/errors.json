@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Eine gebuchte geplante Transaktion kann nicht wiederholt werden. Buchen Sie sie stattdessen erneut unter Rechnungen & Einzahlungen",
     "scheduledPostingUndoLaterOccurrence": "Ein späteres Vorkommen dieser geplanten Transaktion wurde inzwischen gebucht, daher kann diese Buchung nicht rückgängig gemacht werden. Machen Sie zuerst das spätere rückgängig oder löschen Sie es",
     "scheduledPostingUndoCursorMoved": "Diese geplante Transaktion hat sich seit dieser Buchung weiterbewegt (ein Vorkommen wurde übersprungen oder das nächste Datum geändert), daher kann die Buchung nicht rückgängig gemacht werden. Löschen Sie stattdessen die gebuchte Transaktion",
-    "scheduledPostingUndoReferenceGone": "Etwas, das diese geplante Transaktion verwendet hat (ein Konto, ein Wertpapier oder eine Währung), wurde inzwischen gelöscht, daher kann die Buchung nicht rückgängig gemacht werden. Löschen Sie stattdessen die gebuchte Transaktion"
+    "scheduledPostingUndoReferenceGone": "Etwas, das diese geplante Transaktion verwendet hat (ein Konto, ein Wertpapier oder eine Währung), wurde inzwischen gelöscht, daher kann die Buchung nicht rückgängig gemacht werden. Löschen Sie stattdessen die gebuchte Transaktion",
+    "redoInstallmentCreateNotSupported": "Dieser Kauf wurde in Raten erfasst und kann nicht wiederhergestellt werden. Erfassen Sie ihn erneut"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Geben Sie entweder ein Passwort oder eine E-Mail-Einladung an, nicht beides.",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "Ein Anhang konnte nicht gelesen werden oder entspricht nicht dem angegebenen Dateityp.",
     "attachmentsTooLarge": "Die Anhänge überschreiten die Gesamtgrößenbeschränkung.",
     "attachmentRefExpired": "Die angehängte Datei ist nicht mehr verfügbar. Bitte laden Sie sie erneut hoch und fragen Sie noch einmal.",
-    "modelNoImageSupport": "Das ausgewählte KI-Modell kann keine Bilder oder PDFs lesen. Entfernen Sie den Anhang und fragen Sie in Textform, oder wechseln Sie in den KI-Einstellungen zu einem Modell mit Bildverarbeitung."
+    "modelNoImageSupport": "Das ausgewählte KI-Modell kann keine Bilder oder PDFs lesen. Entfernen Sie den Anhang und fragen Sie in Textform, oder wechseln Sie in den KI-Einstellungen zu einem Modell mit Bildverarbeitung.",
+    "receiptNotImage": "Der Beleg muss ein Foto sein (JPEG, PNG oder WebP)."
   },
   "aiReview": {
     "notFound": "KI-Prüfanfrage mit der ID {{ id }} nicht gefunden",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Nur eine Überweisung in einer Aufteilung kann einen erhaltenen Betrag haben",
     "splitIdNotOnTransaction": "splitId {{ splitId }} ist keine Aufteilungszeile dieser Buchung. Lesen Sie die Aufteilungszeilen der Buchung erneut und verwenden Sie deren splitId-Werte.",
     "splitIdRepeated": "splitId {{ splitId }} wird von mehr als einer Zeile genannt. Jede bestehende Zeile kann nur einmal fortgeführt werden.",
-    "splitTagCarryAmbiguous": "Es ist unklar, welche bestehende Aufteilungszeile jede erneut gesendete Zeile fortführt, und die Zeilen tragen Tags. Geben Sie jeder erneut gesendeten Zeile die splitId der Zeile, die sie fortführt, wie die Aufteilungszeilen der Buchung gelesen wurden."
+    "splitTagCarryAmbiguous": "Es ist unklar, welche bestehende Aufteilungszeile jede erneut gesendete Zeile fortführt, und die Zeilen tragen Tags. Geben Sie jeder erneut gesendeten Zeile die splitId der Zeile, die sie fortführt, wie die Aufteilungszeilen der Buchung gelesen wurden.",
+    "statementDatesNeedOneCard": "Abrechnungsdaten können nur für genau ein Kreditkartenkonto gelesen werden"
   },
   "users": {
     "userNotFound": "Benutzer nicht gefunden",
@@ -1400,5 +1403,16 @@
       "securities": "Wertpapiere",
       "retirementPlanKinds": "Beitragsarten von Altersvorsorgeplänen"
     }
+  },
+  "installments": {
+    "accountNotCard": "Nur ein Kreditkartenkauf kann in Raten bezahlt werden",
+    "statementDaysMissing": "Legen Sie den Abschlusstag und den Fälligkeitstag der Karte fest, bevor Sie einen Ratenkauf erfassen",
+    "notAPurchase": "Nur ein Kauf (negativer Betrag) kann in Raten bezahlt werden",
+    "countInvalid": "Ein Kauf wird in 2 bis 99 Raten bezahlt, der Reihe nach aufgeführt, eine pro Rate",
+    "sumMismatch": "Die Raten ergeben nicht den Gesamtbetrag des Kaufs",
+    "amountInvalid": "Jede Rate muss ein negativer Betrag mit höchstens so vielen Dezimalstellen wie die Währung sein",
+    "dateBeforeStatement": "Eine Rate muss nach dem Abschluss der Abrechnung des Kaufs datiert sein und nie vor dem Kauf",
+    "structuralEdit": "Eine Rate kann nicht auf ein anderes Konto verschoben, in eine Umbuchung umgewandelt oder aufgeteilt werden. Bearbeiten Sie stattdessen den Kauf",
+    "groupNotFound": "Ratenkauf nicht gefunden"
   }
 }

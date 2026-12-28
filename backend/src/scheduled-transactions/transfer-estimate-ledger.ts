@@ -4,6 +4,7 @@ import {
   ledgerBalanceAsOfExpression,
   ledgerBalanceJoin,
   ledgerBalanceWhereExpression,
+  statementDateSql,
 } from "../common/ledger-balance.sql";
 import { TransactionStatus } from "../transactions/entities/transaction-status.enum";
 import { reconciledThroughSql } from "../transactions/stale-reconciliation";
@@ -80,12 +81,6 @@ export interface TransferDestination {
   facts: TransferDestinationFacts;
   currencyCode: string;
   ledger: TransferDestinationLedger;
-  /**
-   * Today is the card's settlement day and the statement settling today has
-   * been reconciled: it is the closed statement already, and the ledger's
-   * statement figures are read at today (`settlementDatesAround`).
-   */
-  statementClosedToday: boolean;
 }
 
 /** `t` is on the statement reconciled on `settledOn`: one of its reconciled rows. */
@@ -112,7 +107,6 @@ interface RawDestinationRow {
  * the calendar: it settled at the reconciled balance, and a row not
  * reconciled on it belongs to the open cycle whatever its date, so a charge
  * entered on the settlement day after reconciling is not on the statement.
- * Reconciling the statement settling today closes it today.
  */
 export async function loadTransferDestinations(
   m: EntityManager,
@@ -131,8 +125,7 @@ export async function loadTransferDestinations(
   );
   if (accounts.length === 0) return result;
 
-  // The settlements a reconciliation could have closed: the one before today
-  // and, on the settlement day itself, today's.
+  // The settlement a reconciliation could have closed: the last one.
   const settlementDay = new Map<string, number>();
   const candidates: { accountId: string; settledOn: string }[] = [];
   for (const row of accounts) {
@@ -141,9 +134,6 @@ export async function loadTransferDestinations(
     settlementDay.set(row.id, facts.statementSettlementDay);
     const around = settlementDatesAround(facts.statementSettlementDay, today);
     candidates.push({ accountId: row.id, settledOn: around.lastSettlement });
-    if (around.openSettlement === today) {
-      candidates.push({ accountId: row.id, settledOn: today });
-    }
   }
   const reconciledRows: { account_id: string; settled_on: string }[] =
     candidates.length === 0
@@ -171,28 +161,35 @@ export async function loadTransferDestinations(
 
   // The settlement a card's statement closed on, read whatever the schedule's
   // frequency: the plan decides per schedule whether it uses it.
-  const closedTodayOf = new Set<string>();
   const lastSettlementOf = new Map<string, string>();
+  const openSettlementOf = new Map<string, string>();
   const statementReconciled = new Set<string>();
   for (const [accountId, day] of settlementDay) {
-    const closedToday = reconciledOn.has(`${accountId}|${today}`);
-    if (closedToday) closedTodayOf.add(accountId);
-    const { lastSettlement } = settlementDatesAround(day, today, closedToday);
+    const { lastSettlement, openSettlement } = settlementDatesAround(
+      day,
+      today,
+    );
     lastSettlementOf.set(accountId, lastSettlement);
+    openSettlementOf.set(accountId, openSettlement);
     if (reconciledOn.has(`${accountId}|${lastSettlement}`)) {
       statementReconciled.add(accountId);
     }
   }
 
-  // Both balances of an account in one pass over its ledger: the join is
-  // bounded at the later of the two dates and each balance keeps only the
-  // rows on or before its own (`ledgerBalanceAsOfExpression`), or, for a
-  // reconciled statement, the rows reconciled on it. An as-of row per date
-  // summed the account's whole history once for each.
+  // Every figure of an account in one pass over its ledger: the join is
+  // bounded at the latest of their dates by the statement date, which also
+  // reaches an installment on a closed or open statement before its due date,
+  // and each figure keeps only its own rows: the balance today the rows dated
+  // on or before today (`ledgerBalanceAsOfExpression`); the closed statement
+  // the rows whose statement date is on or before it, or, reconciled, the rows
+  // reconciled on it; the installments those statements hold that are dated
+  // after today (docs/specs/credit-card-installments.md section 7.2). An as-of
+  // row per date summed the account's whole history once for each.
   const balances: {
     account_id: string;
     balance_today: string;
     balance_at_settlement: string | null;
+    installments_on_open_statements: string;
   }[] = await m.query(
     `SELECT a.id AS account_id,
             ${ledgerBalanceAsOfExpression("$3::date")} AS balance_today,
@@ -200,13 +197,24 @@ export async function loadTransferDestinations(
                  WHEN d.reconciled THEN ${ledgerBalanceWhereExpression(
                    onReconciledStatement("$6", "d.settled_on"),
                  )}
-                 ELSE ${ledgerBalanceAsOfExpression("d.settled_on")}
-            END AS balance_at_settlement
-       FROM unnest($2::uuid[], $4::date[], $5::boolean[])
-              AS d(account_id, settled_on, reconciled)
+                 ELSE ${ledgerBalanceWhereExpression(
+                   `${statementDateSql("t")} < d.settled_on`,
+                 )}
+            END AS balance_at_settlement,
+            COALESCE(SUM(t.amount) FILTER (WHERE
+              t.transaction_date > $3::date
+              AND t.statement_close_date <= d.open_settlement), 0)
+              AS installments_on_open_statements
+       FROM unnest($2::uuid[], $4::date[], $5::boolean[], $7::date[])
+              AS d(account_id, settled_on, reconciled, open_settlement)
        JOIN accounts a ON a.id = d.account_id AND a.user_id = $1
-       ${ledgerBalanceJoin("GREATEST($3::date, d.settled_on)", ["t.user_id = $1"])}
-      GROUP BY a.id, a.opening_balance, d.settled_on, d.reconciled`,
+       ${ledgerBalanceJoin(
+         "GREATEST($3::date, d.settled_on, d.open_settlement)",
+         ["t.user_id = $1"],
+         { boundedBy: "statementDate" },
+       )}
+      GROUP BY a.id, a.opening_balance, d.settled_on, d.reconciled,
+               d.open_settlement`,
     [
       userId,
       accounts.map((row) => row.id),
@@ -214,6 +222,7 @@ export async function loadTransferDestinations(
       accounts.map((row) => lastSettlementOf.get(row.id) ?? null),
       accounts.map((row) => statementReconciled.has(row.id)),
       TransactionStatus.RECONCILED,
+      accounts.map((row) => openSettlementOf.get(row.id) ?? null),
     ],
   );
   // Credits are counted whenever they are dated: a payment posted early is
@@ -235,7 +244,7 @@ export async function loadTransferDestinations(
             COALESCE(SUM(t.amount) FILTER (WHERE
               CASE WHEN d.reconciled
                    THEN NOT COALESCE(${onReconciledStatement("$6", "d.after_date")}, false)
-                   ELSE t.transaction_date > d.after_date END), 0)
+                   ELSE t.transaction_date >= d.after_date END), 0)
               AS credits_since,
             COALESCE(SUM(t.amount) FILTER (WHERE t.transaction_date > $4), 0)
               AS credits_ahead
@@ -245,7 +254,7 @@ export async function loadTransferDestinations(
         AND t.user_id = $1
         AND ${LEDGER_MOVEMENT_PREDICATE}
         AND t.amount > 0
-        AND (d.reconciled OR t.transaction_date > LEAST(d.after_date, $4::date))
+        AND (d.reconciled OR t.transaction_date >= LEAST(d.after_date, $4::date))
       GROUP BY d.account_id`,
     [
       userId,
@@ -266,7 +275,6 @@ export async function loadTransferDestinations(
     result.set(row.id, {
       facts: factsOf(row),
       currencyCode: row.currency_code,
-      statementClosedToday: closedTodayOf.has(row.id),
       ledger: {
         balanceToday: Number(rowBalances?.balance_today ?? 0),
         balanceAtLastSettlement: lastSettlement
@@ -276,6 +284,9 @@ export async function loadTransferDestinations(
           ? Number(rowCredits?.credits_since ?? 0)
           : 0,
         creditsAfterToday: Number(rowCredits?.credits_ahead ?? 0),
+        installmentsOnOpenStatements: lastSettlement
+          ? Number(rowBalances?.installments_on_open_statements ?? 0)
+          : 0,
       },
     });
   }

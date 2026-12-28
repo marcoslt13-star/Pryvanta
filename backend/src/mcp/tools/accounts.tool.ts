@@ -29,14 +29,13 @@ export class McpAccountsTools {
         title: "List accounts",
         annotations: READ_ONLY,
         description:
-          "Accounts and dashboard assets/liabilities/net worth. Brokerage `balance` " +
-          "is market value; other balances include future transactions, " +
-          "`currentBalance` ends today. `*InDefaultCurrency` use today's " +
-          "`exchangeRate` into the totals' `defaultCurrency`: quote foreign " +
-          "accounts in both currencies, never convert yourself. Null means " +
-          "withheld, not zero: name `missingRatePairs` or `unpricedSymbols`. " +
-          "Loans/mortgages include their schedule. `totalAccounts` counts " +
-          "filtered accounts.",
+          "Accounts; dashboard assets/liabilities/net worth. `balance` is " +
+          "brokerage market value, else `currentBalance` (ends today) + future rows. " +
+          "`*InDefaultCurrency`: today's `exchangeRate` into the totals' " +
+          "`defaultCurrency`; quote foreign ones in both, never convert. " +
+          "Null = withheld, not zero: name `missingRatePairs`/`unpricedSymbols`. " +
+          "Loans/mortgages carry schedules. `availableCredit`: limit + " +
+          "`currentBalance` + `pendingInstallmentsTotal`. `totalAccounts`: after filters.",
         inputSchema: z.object({
           accountNames: z
             .array(z.string().max(100))

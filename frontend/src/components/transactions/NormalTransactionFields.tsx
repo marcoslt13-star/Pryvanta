@@ -60,6 +60,8 @@ interface NormalTransactionFieldsProps {
   convertedAmountSlot?: ReactNode;
   /** Foreign-currency entry: rate/fee captions rendered below the Amount row. */
   fxCaptionSlot?: ReactNode;
+  /** The installment field of a new card purchase, below the amount. */
+  installmentsSlot?: ReactNode;
   /** Overrides the Amount input's value (the foreign total, when entering in a
    *  foreign currency). Defaults to watchedAmount (the account-currency amount). */
   amountValue?: number;
@@ -99,6 +101,7 @@ export function NormalTransactionFields({
   currencyPickerSlot,
   convertedAmountSlot,
   fxCaptionSlot,
+  installmentsSlot,
   amountValue,
   amountCurrencyCode,
   amountLabel,
@@ -336,6 +339,8 @@ export function NormalTransactionFields({
           </div>
         );
       })()}
+
+      {installmentsSlot}
     </div>
   );
 }

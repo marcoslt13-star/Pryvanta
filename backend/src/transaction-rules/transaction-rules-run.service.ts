@@ -63,6 +63,7 @@ import { TransactionRule } from "./transaction-rule.entity";
 import { toRuleResponses } from "./transaction-rule-view";
 import {
   CurrencyPlacesCache,
+  installmentContext,
   TransactionRulesApplierService,
 } from "./transaction-rules-applier.service";
 import { TransactionRulesService } from "./transaction-rules.service";
@@ -672,6 +673,9 @@ export class TransactionRulesRunService {
           currencyPlaces,
           transactionId: primary.id,
           priorSettlements: prior,
+          // A run never converts or splits an installment of a purchase
+          // (docs/specs/credit-card-installments.md section 8).
+          ...installmentContext(primary.installmentNumber),
           // The other side the category write sets (INV-CATEGORY-002): a
           // same-owner pair's other leg, or the line that links this row.
           ...otherSide(unit, lineOfRow),

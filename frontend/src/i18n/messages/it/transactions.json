@@ -83,7 +83,8 @@
     "show": "Mostra info conto",
     "nextInstallment": "Prossima rata",
     "finalPayment": "Pagamento finale",
-    "amountDueOn": "{amount}, scade il {date}"
+    "amountDueOn": "{amount}, scade il {date}",
+    "availableCredit": "Credito disponibile"
   },
   "page": {
     "title": "Transazioni",
@@ -251,6 +252,14 @@
       "allDetails": "Tutti i dettagli",
       "transactionForm": "Modulo transazione",
       "transactionFormHelp": "Inserisci le transazioni in un modulo accanto al registro, anziché nel registro stesso"
+    },
+    "installments": {
+      "deleteTitle": "Elimina rata",
+      "deleteMessage": "Questa è la rata {number} di {count} di un acquisto. Cosa vuoi eliminare?",
+      "onlyThis": "Solo questa rata",
+      "wholePurchase": "L'intero acquisto (tutte le rate)",
+      "cancel": "Annulla",
+      "groupDeleted": "{deleted, plural, one {# rata eliminata} other {# rate eliminate}}{kept, plural, =0 {} one {; # rata riconciliata mantenuta} other {; # rate riconciliate mantenute}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "Ciò che conta il fondo flessibile del budget",
       "row": "Ciò che conta il fondo flessibile del budget: {name}",
       "oneRow": "Una categoria di ciò che conta il fondo flessibile del budget"
+    },
+    "dateBasis": {
+      "budget": "Date come nel budget: il giorno in cui ogni acquisto viene pagato",
+      "statement": "Date secondo l'estratto conto"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Trasferimento : {account}",
       "more": "Altro",
       "moreTitle": "Apri il modulo completo della transazione per questa voce"
+    },
+    "installments": {
+      "count": "Numero di rate",
+      "help": "Ogni data e importo si può cambiare qui sotto. L'ultima rata assorbe i centesimi.",
+      "needsPurchase": "Le rate riguardano un acquisto: scegli una categoria di spesa o inserisci un importo negativo.",
+      "statementDaysMissing": "<link>Imposta il giorno di chiusura e di scadenza della carta</link> per inserire un acquisto a rate.",
+      "foreignUnsupported": "Le rate sono disponibili solo per importi nella valuta della carta, non in {currency}.",
+      "firstCharge": "Primo addebito",
+      "everyDays": "Questa carta addebita ogni {days} giorni.",
+      "planLabel": "Rate",
+      "loading": "Calcolo delle rate...",
+      "previewFailed": "Impossibile calcolare le rate.",
+      "retry": "Riprova",
+      "summary": "{count} rate da {amount}, la prima il {firstDate}, totale {total}",
+      "rowNumber": "{number} di {count}",
+      "rowDate": "Data della rata {number}",
+      "rowAmount": "Importo della rata {number}",
+      "sumIncomplete": "Compila tutti gli importi.",
+      "sumMatches": "Somma delle rate: {sum}",
+      "sumDiffers": "Somma delle rate: {sum}, scarto di {difference} dal totale.",
+      "notReady": "Le rate non sono pronte: controlla le date e che la somma sia pari al totale.",
+      "created": "Acquisto salvato in {count} rate"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Salta questa occorrenza",
     "notOwn": "Questa pianificazione appartiene al titolare del conto. Solo il titolare può modificarla, dalla propria pagina Fatture & Versamenti.",
     "loadFailed": "Impossibile aprire il pagamento pianificato. Riprova."
+  },
+  "receipt": {
+    "button": "Leggi ricevuta",
+    "title": "Leggi ricevuta",
+    "choose": "Scegli foto",
+    "cancel": "Annulla",
+    "sentTo": "Scegli una foto della ricevuta della carta. Viene inviata a {provider} per la lettura.",
+    "sent": "Scegli una foto della ricevuta della carta. Viene inviata al tuo fornitore di IA per la lettura.",
+    "notConfigured": "Per leggere una ricevuta serve un fornitore di IA.",
+    "settingsLink": "Apri le impostazioni IA",
+    "reading": "Lettura della ricevuta. Può richiedere alcuni minuti.",
+    "unreadable": "Impossibile leggere la ricevuta.",
+    "failed": "Impossibile leggere la ricevuta.",
+    "badFile": "Scegli una foto JPEG, PNG o WebP fino a 5 MB.",
+    "retry": "Prova un'altra foto",
+    "manual": "Inserisci manualmente",
+    "notice": {
+      "check": "Compilato dalla ricevuta. Controlla prima di salvare.",
+      "noDate": "La data non è stata letta: controlla il campo data.",
+      "noMerchant": "Il nome del negozio non è stato letto.",
+      "noCurrency": "La valuta non è stata letta: controlla l'importo.",
+      "unknownCard": "La carta che termina con {card} non ha ancora un conto: scegline uno.",
+      "noAccount": "Scegli il conto.",
+      "duplicate": "Esiste già una transazione con questo conto, data e importo."
+    },
+    "takePhoto": "Scatta foto",
+    "usePhoto": "Usa foto",
+    "again": "Ripeti",
+    "noCamera": "Impossibile aprire la fotocamera. Consentila nel browser o scegli un file."
   }
 }

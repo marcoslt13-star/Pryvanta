@@ -115,7 +115,8 @@
     "neverReconciled": "Ніколи",
     "lastReconciledOn": "Звірено {date}",
     "neverReconciledCard": "Жодного разу не звірено",
-    "unreconciledCard": "{count, plural, one {{formatted} не звірено} few {{formatted} не звірено} many {{formatted} не звірено} other {{formatted} не звірено}}"
+    "unreconciledCard": "{count, plural, one {{formatted} не звірено} few {{formatted} не звірено} many {{formatted} не звірено} other {{formatted} не звірено}}",
+    "available": "Доступно: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Брокерський",
@@ -217,7 +218,10 @@
       "openingBalance": "Початковий залишок готівки",
       "accountNumber": "Номер готівкового рахунку (необов'язково)",
       "descriptionField": "Опис готівкового рахунку (необов'язково)"
-    }
+    },
+    "installmentIntervalDays": "Платежі списуються кожні (днів)",
+    "installmentIntervalDaysPlaceholder": "Щомісячна виписка",
+    "installmentIntervalDaysHelp": "Залиште порожнім для картки зі щомісячною випискою. Вкажіть 30 для картки на кшталт Klarna, що списує кожні 30 днів."
   },
   "exportModal": {
     "title": "Експорт {name}",

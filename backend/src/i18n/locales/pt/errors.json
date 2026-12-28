@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Uma transação agendada lançada não pode ser refeita. Lance-a novamente em Faturas e depósitos",
     "scheduledPostingUndoLaterOccurrence": "Uma ocorrência posterior desta transação agendada foi lançada entretanto, pelo que este lançamento não pode ser anulado. Anule ou elimine primeiro a posterior",
     "scheduledPostingUndoCursorMoved": "Esta transação agendada avançou desde este lançamento (uma ocorrência foi ignorada ou a próxima data mudou), pelo que o lançamento não pode ser anulado. Elimine antes a transação lançada",
-    "scheduledPostingUndoReferenceGone": "Algo que esta transação agendada utilizava (uma conta, um título ou uma moeda) foi eliminado entretanto, pelo que o lançamento não pode ser anulado. Elimine antes a transação lançada"
+    "scheduledPostingUndoReferenceGone": "Algo que esta transação agendada utilizava (uma conta, um título ou uma moeda) foi eliminado entretanto, pelo que o lançamento não pode ser anulado. Elimine antes a transação lançada",
+    "redoInstallmentCreateNotSupported": "Esta compra foi registada em prestações e não pode ser refeita. Registe-a novamente"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Forneça uma palavra-passe ou um convite por e-mail, não ambos.",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "Não foi possível ler um anexo ou este não é o tipo de ficheiro que afirma ser.",
     "attachmentsTooLarge": "Os anexos excedem o limite de tamanho total.",
     "attachmentRefExpired": "O ficheiro anexado já não está disponível. Volte a carregá-lo e pergunte novamente.",
-    "modelNoImageSupport": "O modelo de IA selecionado não consegue ler imagens nem PDFs. Remova o anexo e faça a pergunta por texto, ou mude para um modelo com capacidade de visão nas Definições de IA."
+    "modelNoImageSupport": "O modelo de IA selecionado não consegue ler imagens nem PDFs. Remova o anexo e faça a pergunta por texto, ou mude para um modelo com capacidade de visão nas Definições de IA.",
+    "receiptNotImage": "O recibo tem de ser uma foto (JPEG, PNG ou WebP)."
   },
   "aiReview": {
     "notFound": "Pedido de revisão de IA com o ID {{ id }} não encontrado",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Apenas uma transferência dentro de uma divisão pode ter um montante recebido",
     "splitIdNotOnTransaction": "splitId {{ splitId }} não é uma linha de divisão desta transação. Leia novamente as linhas de divisão da transação e use os respetivos valores de splitId.",
     "splitIdRepeated": "splitId {{ splitId }} é indicado por mais de uma linha. Cada linha existente só pode ser continuada uma vez.",
-    "splitTagCarryAmbiguous": "Não é claro que linha de divisão existente cada linha reenviada continua, e as linhas têm etiquetas. Indique em cada linha reenviada o splitId da linha que continua, tal como as linhas de divisão da transação foram lidas."
+    "splitTagCarryAmbiguous": "Não é claro que linha de divisão existente cada linha reenviada continua, e as linhas têm etiquetas. Indique em cada linha reenviada o splitId da linha que continua, tal como as linhas de divisão da transação foram lidas.",
+    "statementDatesNeedOneCard": "As datas de extrato só podem ser lidas para exatamente uma conta de cartão de crédito"
   },
   "users": {
     "userNotFound": "Utilizador não encontrado",
@@ -1400,5 +1403,16 @@
       "securities": "títulos",
       "retirementPlanKinds": "tipos de contribuição de planos de reforma"
     }
+  },
+  "installments": {
+    "accountNotCard": "Só uma compra no cartão de crédito pode ser paga em prestações",
+    "statementDaysMissing": "Indique o dia de fecho e o dia de vencimento do cartão antes de registar uma compra em prestações",
+    "notAPurchase": "Só uma compra (valor negativo) pode ser paga em prestações",
+    "countInvalid": "Uma compra é paga em 2 a 99 prestações, por ordem, uma por cada prestação",
+    "sumMismatch": "A soma das prestações não é igual ao total da compra",
+    "amountInvalid": "Cada prestação tem de ser um valor negativo, sem mais casas decimais do que a moeda tem",
+    "dateBeforeStatement": "A data da prestação tem de ser posterior ao fecho do extrato da compra e nunca anterior à compra",
+    "structuralEdit": "Uma prestação não pode ser movida para outra conta, passar a transferência ou ser dividida. Edite a compra",
+    "groupNotFound": "Compra em prestações não encontrada"
   }
 }

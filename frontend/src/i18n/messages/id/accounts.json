@@ -115,7 +115,8 @@
     "neverReconciled": "Belum pernah",
     "lastReconciledOn": "Direkonsiliasi {date}",
     "neverReconciledCard": "Belum pernah direkonsiliasi",
-    "unreconciledCard": "{count, plural, other {{formatted} belum direkonsiliasi}}"
+    "unreconciledCard": "{count, plural, other {{formatted} belum direkonsiliasi}}",
+    "available": "Tersedia: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Perantara",
@@ -217,7 +218,10 @@
       "openingBalance": "Saldo Awal Kas",
       "accountNumber": "Nomor Akun Kas (opsional)",
       "descriptionField": "Deskripsi Kas (opsional)"
-    }
+    },
+    "installmentIntervalDays": "Cicilan ditagih setiap (hari)",
+    "installmentIntervalDaysPlaceholder": "Tagihan bulanan",
+    "installmentIntervalDaysHelp": "Kosongkan untuk kartu dengan tagihan bulanan. Isi 30 untuk kartu seperti Klarna yang menagih setiap 30 hari."
   },
   "exportModal": {
     "title": "Ekspor {name}",

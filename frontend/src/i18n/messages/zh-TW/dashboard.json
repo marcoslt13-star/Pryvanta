@@ -707,13 +707,15 @@
     "empty": "沒有設定額度的信用科目。",
     "utilization": "使用率",
     "used": "已使用",
-    "noRate": "無法使用（無 {currency} 匯率）"
+    "noRate": "無法使用（無 {currency} 匯率）",
+    "availableUnknown": "未回傳"
   },
   "creditUtilizationTotal": {
     "title": "總信用使用率",
     "empty": "沒有設定額度的信用科目。",
     "used": "已使用",
-    "available": "可用"
+    "available": "可用",
+    "unknownAccountsNote": "未計入合計：未回傳 {accounts} 的可用額度。請重新整理頁面再讀取。"
   },
   "sectorWeightings": {
     "title": "類股配置",

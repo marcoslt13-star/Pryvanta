@@ -94,6 +94,10 @@ import { useTourPlusOpensQuickAdd, useTourStore } from '@/store/tourStore';
 import { useViewDefault } from '@/hooks/useViewDefault';
 import { BUILT_IN_VIEW_DEFAULTS } from '@/lib/view-defaults';
 import type { TransactionFormDraft } from '@/components/transactions/transaction-form-draft';
+import { ReadReceiptButton } from '@/components/transactions/ReadReceiptButton';
+import { ReceiptNotice } from '@/components/transactions/ReceiptNotice';
+import { receiptDraft } from '@/components/transactions/receipt-draft';
+import { receiptsApi, type ReceiptReading } from '@/lib/receipts';
 import { useRetainScrollPosition } from '@/hooks/useRetainScrollPosition';
 import { useSwipeToPaginate } from '@/hooks/useSwipeToPaginate';
 import { SWIPE_PAGINATE_ATTR } from '@/hooks/swipe-gesture';
@@ -291,7 +295,12 @@ function TransactionsContent() {
   // Drilled into from a report: the header offers the way back to it.
   const hasReportOrigin = useReportReturnStore((s) => s.origin !== null);
   const [quickAddOpening, setQuickAddOpening] = useState({ seq: 0, text: '' });
-  const [formDraft, setFormDraft] = useState<{ seq: number; draft: TransactionFormDraft } | null>(null);
+  const [formDraft, setFormDraft] = useState<{
+    seq: number;
+    draft: TransactionFormDraft;
+    /** Set when the entry came from a receipt photo; `reading` is null when it could not be read. */
+    receipt?: { file: File; reading: ReceiptReading | null };
+  } | null>(null);
   // Warm Quick Add's chunk once the page is idle, so an opening rarely waits on
   // it: the dialog owns its Modal, and swapping in the real one after
   // QuickAddDialogPlaceholder replays the Modal's entry animation.
@@ -413,9 +422,15 @@ function TransactionsContent() {
     [filters.filterPayeeIds, filters.filterPayeeExclude],
   );
 
+  // A statement date is one card's: with another selection the server refuses
+  // it, so the list reads the rows' own dates.
+  const dateBasis =
+    filters.dateBasis === 'statement' && accountIdsForQuery?.length !== 1 ? undefined : filters.dateBasis;
+
   const calendarFilters = useMemo(
     () => ({
       accountIds: accountIdsForQuery,
+      dateBasis,
       reportSide: filters.reportSide,
       budgetFloat: filters.budgetFloat,
       categoryIds: filters.filterCategoryIds.length > 0 ? filters.filterCategoryIds : undefined,
@@ -441,6 +456,7 @@ function TransactionsContent() {
       accountIdsForQuery,
       filters.reportSide,
       filters.budgetFloat,
+      dateBasis,
       filters.filterCategoryIds,
       payeeQuery,
       filters.filterTagIds,
@@ -706,6 +722,7 @@ function TransactionsContent() {
           ? transactionsApi.getMonthlyTotals({
               reportSide: filters.reportSide,
               budgetFloat: filters.budgetFloat,
+              dateBasis,
               accountIds: accountIdsForQuery,
               startDate: filters.filterStartDate || undefined,
               endDate: filters.filterEndDate || undefined,
@@ -1076,6 +1093,32 @@ function TransactionsContent() {
     setFormDraft((prev) => ({ seq: (prev?.seq ?? 0) + 1, draft }));
     setEntryInDialog(true);
     afterModalHistoryPop(() => openCreate());
+  };
+
+  const openReceiptForm = (file: File, reading: ReceiptReading | null) => whenEntryFormFree(() => {
+    setDuplicatingFrom(undefined);
+    setCreateOnDate(undefined);
+    setCreateForPayee(null);
+    const draft: TransactionFormDraft = reading
+      ? receiptDraft(reading, accounts, defaultCurrency)
+      : { mode: 'normal' };
+    setFormDraft((prev) => ({ seq: (prev?.seq ?? 0) + 1, draft, receipt: { file, reading } }));
+    setEntryInDialog(true);
+    openCreate();
+  });
+
+  const receiptEntry =
+    editingTransaction || duplicatingFrom ? undefined : formDraft?.receipt;
+
+  const learnFromReceipt = (transactionId: string, reading: ReceiptReading) => {
+    // The entry is already saved: a failure here only means nothing was learned.
+    receiptsApi
+      .learn({
+        transactionId,
+        ...(reading.cardLast4 ? { cardLast4: reading.cardLast4 } : {}),
+        ...(reading.merchantName ? { merchantName: reading.merchantName } : {}),
+      })
+      .catch((error) => logger.error('Receipt learning failed', error));
   };
 
   // Below `xl` the tab bar's + opens Quick Add by default (the header button
@@ -2090,14 +2133,18 @@ function TransactionsContent() {
       defaultDate={createOnDate}
       defaultPayee={createForPayee ?? undefined}
       draft={editingTransaction || duplicatingFrom ? undefined : formDraft?.draft}
-      defaultAccountId={formAccountIds.length === 1 ? formAccountIds[0] : undefined}
+      // A receipt's account is the one its card names, never the page's filter.
+      defaultAccountId={!receiptEntry && formAccountIds.length === 1 ? formAccountIds[0] : undefined}
+      initialStagedFiles={receiptEntry ? [receiptEntry.file] : undefined}
+      onCreated={receiptEntry?.reading ? (created) => learnFromReceipt(created.id, receiptEntry.reading as ReceiptReading) : undefined}
       defaultCategoryId={(() => {
         if (formAccountIds.length !== 1) return undefined;
         const account = accounts.find(a => a.id === formAccountIds[0]);
         return account?.accountType === 'ASSET' ? (account.assetCategoryId || undefined) : undefined;
       })()}
       onSuccess={handleFormSuccess}
-      onCreateAndNew={handleCreateAndNew}
+      // "Create & New" would seed the same receipt a second time.
+      onCreateAndNew={receiptEntry ? undefined : handleCreateAndNew}
       onCancel={handleClose}
       onDirtyChange={noteEntryDirty}
       submitRef={formSubmitRef}
@@ -2124,7 +2171,22 @@ function TransactionsContent() {
           collapsedSwitcher={collapsedSwitcher}
           // The way back to the report this visit was drilled into from,
           // left of Quick Add and drawn at every width (issue #3061).
-          actions={hasReportOrigin ? <BackToReportButton /> : undefined}
+          // Read receipt is here too: a phone is where a receipt is photographed.
+          // Compact, so a phone keeps it beside the title, not on a row of its own.
+          compactMobileActions
+          actions={
+            hasReportOrigin || !actingAsDelegate ? (
+              <>
+                {hasReportOrigin && <BackToReportButton />}
+                {!actingAsDelegate && (
+                  <ReadReceiptButton
+                    onRead={(reading, file) => openReceiptForm(file, reading)}
+                    onManual={(file) => openReceiptForm(file, null)}
+                  />
+                )}
+              </>
+            ) : undefined
+          }
           // Quick Add sits beside New Transaction in the slot drawn only from
           // `xl` up: below it the tab bar's + already opens Quick Add, and a
           // phone keeps no full-width row for either. Not offered to an
@@ -2411,6 +2473,7 @@ function TransactionsContent() {
 
         {/* Form Modal */}
         <Modal isOpen={showForm && !dockForm && !inlineForm} onClose={handleClose} {...modalProps} {...transactionModalProps} title={editingTransaction ? t('page.editModal.editTitle') : duplicatingFrom ? t('page.editModal.duplicateTitle') : t('page.editModal.newTitle')}>
+          {receiptEntry?.reading && <ReceiptNotice reading={receiptEntry.reading} />}
           {dockForm || inlineForm ? null : transactionForm}
         </Modal>
         <UnsavedChangesDialog
@@ -2476,6 +2539,14 @@ function TransactionsContent() {
           <div className="mb-2 flex items-center gap-2 text-sm">
             <span>{budgetFloatLabel}</span>
             <button type="button" className="underline" onClick={() => { filters.setCurrentPage(1); filters.setBudgetFloat(undefined); }}>
+              {tc('multiSelect.clear')}
+            </button>
+          </div>
+        )}
+        {dateBasis && (
+          <div className="mb-2 flex items-center gap-2 text-sm">
+            <span>{t(`filter.dateBasis.${dateBasis}`)}</span>
+            <button type="button" className="underline" onClick={() => { filters.setCurrentPage(1); filters.setDateBasis(undefined); }}>
               {tc('multiSelect.clear')}
             </button>
           </div>
@@ -2639,7 +2710,7 @@ function TransactionsContent() {
           <TransactionsCalendarView
             accounts={accounts}
             scheduledTransactions={scheduledTransactions}
-            filters={calendarFilters}
+            filters={{ ...calendarFilters, dateBasis: undefined }}
             scopeAccountIds={accountIdsForQuery ?? []}
             weekStartsOn={weekStartsOn}
             today={financialToday}

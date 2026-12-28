@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "{action}-transactie verwijderd",
       "transferredSecurity": "Waardepapier overgeboekt tussen rekeningen",
       "updatedSecurityTransfer": "Waardepapieroverboeking bijgewerkt",
-      "ranTransactionRule": "Regel “{name}” uitgevoerd op {count, plural, one {# transactie} other {# transacties}}"
+      "ranTransactionRule": "Regel “{name}” uitgevoerd op {count, plural, one {# transactie} other {# transacties}}",
+      "createdInstallmentPurchase": "Aankoop in {count} termijnen aangemaakt: {payee} {amount}",
+      "deletedInstallmentPurchase": "{count} termijnen van een aankoop verwijderd"
     },
     "undonePrefix": "Ongedaan gemaakt: {description}",
     "redonePrefix": "Opnieuw gedaan: {description}",

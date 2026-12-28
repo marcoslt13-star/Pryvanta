@@ -707,13 +707,15 @@
     "empty": "Limit belirlenmiş kredi hesabı yok.",
     "utilization": "Kullanım",
     "used": "Kullanılan",
-    "noRate": "mevcut değil ({currency} kuru yok)"
+    "noRate": "mevcut değil ({currency} kuru yok)",
+    "availableUnknown": "Bildirilmedi"
   },
   "creditUtilizationTotal": {
     "title": "Toplam Kredi Kullanımı",
     "empty": "Limit belirlenmiş kredi hesabı yok.",
     "used": "Kullanılan",
-    "available": "Mevcut"
+    "available": "Mevcut",
+    "unknownAccountsNote": "Toplamlara dahil edilmedi: {accounts} için kullanılabilir limit bildirilmedi. Yeniden okumak için sayfayı yenileyin."
   },
   "sectorWeightings": {
     "title": "Sektör Dağılımı",

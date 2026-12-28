@@ -5,7 +5,9 @@
     "availableCredit": "Available Credit",
     "utilization": "Utilization",
     "interestRate": "Interest Rate",
-    "notSet": "Not set"
+    "notSet": "Not set",
+    "availableUnknown": "The available credit was not reported for this account. Reload the page to read it again",
+    "pendingInstallmentsNote": "After {amount} in installments still to come"
   },
   "statement": {
     "title": "Current Statement Cycle",
@@ -73,5 +75,9 @@
     "toastFailed": "Failed to submit payment",
     "fillRequired": "Choose an amount, a funding account, and a date"
   },
-  "loadFailed": "Failed to load credit card details"
+  "loadFailed": "Failed to load credit card details",
+  "overLimit": {
+    "body": "The available credit is negative. Either the card is over the limit recorded for it, or that limit is out of date (a bank that raised it and an account that was not edited).",
+    "editLimit": "Edit the credit limit"
+  }
 }

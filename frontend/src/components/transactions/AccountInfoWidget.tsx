@@ -27,6 +27,7 @@ import {
   accountWidgetBalance,
   accountWidgetReconcileTargetId,
 } from '@/components/transactions/AccountIdentity';
+import { availableCreditOf } from '@/lib/credit-utilization';
 import { getNextScheduled } from '@/lib/scheduled-utils';
 import { UnknownAmount } from '@/components/ui/UnknownAmount';
 import { ProvisionalMark } from '@/components/ui/ProvisionalMark';
@@ -137,6 +138,24 @@ export function AccountInfoWidget({
     details.push({
       label: t('accountWidget.creditLimit'),
       value: formatCurrency(Number(account.creditLimit), account.currencyCode),
+    });
+  }
+  // The server's figure, which counts the installments still to come; signed,
+  // so a card over its limit reads negative (INV-CREDIT-001). Shown only where
+  // a limit gives it a meaning, and as unknown when the response lacked it.
+  if (
+    (account.accountType === 'CREDIT_CARD' || account.accountType === 'LINE_OF_CREDIT') &&
+    !account.isClosed &&
+    account.creditLimit != null &&
+    Number(account.creditLimit) > 0
+  ) {
+    const available = availableCreditOf(account);
+    details.push({
+      label: t('accountWidget.availableCredit'),
+      value:
+        available === null
+          ? t('accountWidget.notAvailable')
+          : formatCurrency(available, account.currencyCode),
     });
   }
   // The rate in effect, from the same resolution the payoff below is projected

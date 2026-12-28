@@ -115,7 +115,8 @@
     "neverReconciled": "Nigdy",
     "lastReconciledOn": "Uzgodnione {date}",
     "neverReconciledCard": "Nigdy nie uzgodniono",
-    "unreconciledCard": "{count, plural, one {{formatted} nieuzgodniona} few {{formatted} nieuzgodnione} many {{formatted} nieuzgodnionych} other {{formatted} nieuzgodnionej}}"
+    "unreconciledCard": "{count, plural, one {{formatted} nieuzgodniona} few {{formatted} nieuzgodnione} many {{formatted} nieuzgodnionych} other {{formatted} nieuzgodnionej}}",
+    "available": "Dostępne: {amount}"
   },
   "contextMenu": {
     "subtypeBrokerage": "Maklerskie",
@@ -217,7 +218,10 @@
       "openingBalance": "Saldo początkowe gotówki",
       "accountNumber": "Numer konta gotówkowego (opcjonalnie)",
       "descriptionField": "Opis gotówki (opcjonalnie)"
-    }
+    },
+    "installmentIntervalDays": "Raty pobierane co (dni)",
+    "installmentIntervalDaysPlaceholder": "Wyciąg miesięczny",
+    "installmentIntervalDaysHelp": "Pozostaw puste dla karty z wyciągiem miesięcznym. Wpisz 30 dla karty takiej jak Klarna, która pobiera co 30 dni."
   },
   "exportModal": {
     "title": "Eksportuj {name}",

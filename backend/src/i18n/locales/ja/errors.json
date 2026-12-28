@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "転記済みのスケジュール取引はやり直せません。代わりに請求書・入金から再度転記してください",
     "scheduledPostingUndoLaterOccurrence": "このスケジュール取引の後の回がその後転記されたため、この転記は元に戻せません。先に後の回を元に戻すか削除してください",
     "scheduledPostingUndoCursorMoved": "このスケジュール取引はこの転記の後に進んでいます（回がスキップされたか次回の日付が変更されました）。そのため転記を元に戻せません。代わりに転記された取引を削除してください",
-    "scheduledPostingUndoReferenceGone": "このスケジュール取引が使用していたもの（口座、銘柄、または通貨）がその後削除されたため、転記を元に戻せません。代わりに転記された取引を削除してください"
+    "scheduledPostingUndoReferenceGone": "このスケジュール取引が使用していたもの（口座、銘柄、または通貨）がその後削除されたため、転記を元に戻せません。代わりに転記された取引を削除してください",
+    "redoInstallmentCreateNotSupported": "この購入は分割払いで入力されたためやり直せません。もう一度入力してください"
   },
   "admin": {
     "passwordOrInviteNotBoth": "パスワードまたはメール招待のどちらかを指定してください。両方は指定できません。",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "添付ファイルを読み込めなかったか、申告された種類のファイルではありません。",
     "attachmentsTooLarge": "添付ファイルが合計サイズの上限を超えています。",
     "attachmentRefExpired": "添付ファイルは利用できなくなりました。もう一度アップロードしてから、再度お尋ねください。",
-    "modelNoImageSupport": "選択したAIモデルは画像やPDFを読み取れません。添付ファイルを削除してテキストで質問するか、AI設定で画像対応モデルに切り替えてください。"
+    "modelNoImageSupport": "選択したAIモデルは画像やPDFを読み取れません。添付ファイルを削除してテキストで質問するか、AI設定で画像対応モデルに切り替えてください。",
+    "receiptNotImage": "レシートは写真（JPEG、PNG、WebP）にしてください。"
   },
   "aiReview": {
     "notFound": "ID {{ id }} の AI レビューリクエストが見つかりません",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "受取金額を指定できるのは分割内の振替のみです",
     "splitIdNotOnTransaction": "splitId {{ splitId }} はこの取引の分割行ではありません。取引の分割行を読み直し、その splitId の値を使ってください。",
     "splitIdRepeated": "splitId {{ splitId }} が複数の行で指定されています。既存の各行を引き継げるのは一度だけです。",
-    "splitTagCarryAmbiguous": "再送された各行がどの既存の分割行を引き継ぐのか判断できず、それらの行にはタグがあります。取引の分割行を読み取ったときの splitId を、再送する各行に、その行が引き継ぐ行のものとして指定してください。"
+    "splitTagCarryAmbiguous": "再送された各行がどの既存の分割行を引き継ぐのか判断できず、それらの行にはタグがあります。取引の分割行を読み取ったときの splitId を、再送する各行に、その行が引き継ぐ行のものとして指定してください。",
+    "statementDatesNeedOneCard": "明細の日付は、1つのクレジットカード口座についてのみ読み取れます"
   },
   "users": {
     "userNotFound": "ユーザーが見つかりません",
@@ -1400,5 +1403,16 @@
       "securities": "有価証券",
       "retirementPlanKinds": "退職プランの拠出の種類"
     }
+  },
+  "installments": {
+    "accountNotCard": "分割払いにできるのはクレジットカードの購入のみです",
+    "statementDaysMissing": "分割払いの購入を入力する前に、カードの締め日と支払日を設定してください",
+    "notAPurchase": "分割払いにできるのは購入（マイナスの金額）のみです",
+    "countInvalid": "購入は2～99回払いで、順番に1回につき1行指定します",
+    "sumMismatch": "分割払いの合計が購入総額と一致しません",
+    "amountInvalid": "各回はマイナスの金額で、小数桁は通貨の桁数以内にしてください",
+    "dateBeforeStatement": "分割払いの日付は購入が載る明細の締め日より後で、購入日より前にはできません",
+    "structuralEdit": "分割払いは別の口座への移動、振替への変換、分割ができません。購入を編集してください",
+    "groupNotFound": "分割払いの購入が見つかりません"
   }
 }

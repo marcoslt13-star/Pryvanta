@@ -707,13 +707,15 @@
     "empty": "सीमा सेट वाला कोई क्रेडिट खाता नहीं।",
     "utilization": "उपयोग",
     "used": "उपयोग",
-    "noRate": "अनुपलब्ध (कोई {currency} दर नहीं)"
+    "noRate": "अनुपलब्ध (कोई {currency} दर नहीं)",
+    "availableUnknown": "नहीं बताया गया"
   },
   "creditUtilizationTotal": {
     "title": "कुल उपयोग",
     "empty": "सीमा सेट वाला कोई क्रेडिट खाता नहीं।",
     "used": "उपयोग",
-    "available": "उपलब्ध"
+    "available": "उपलब्ध",
+    "unknownAccountsNote": "कुल में शामिल नहीं: {accounts} का उपलब्ध क्रेडिट नहीं बताया गया। दोबारा पढ़ने के लिए पेज रीलोड करें।"
   },
   "sectorWeightings": {
     "title": "क्षेत्र आवंटन",

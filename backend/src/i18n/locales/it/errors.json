@@ -139,7 +139,8 @@
     "scheduledPostingRedo": "Una transazione pianificata registrata non può essere ripetuta. Registrala di nuovo da Fatture & Versamenti",
     "scheduledPostingUndoLaterOccurrence": "Nel frattempo è stata registrata un'occorrenza successiva di questa transazione pianificata, quindi questa registrazione non può essere annullata. Annulla o elimina prima quella successiva",
     "scheduledPostingUndoCursorMoved": "Questa transazione pianificata è andata avanti dopo questa registrazione (un'occorrenza è stata saltata o la data successiva è cambiata), quindi la registrazione non può essere annullata. Elimina invece la transazione registrata",
-    "scheduledPostingUndoReferenceGone": "Qualcosa usato da questa transazione pianificata (un conto, un titolo o una valuta) è stato eliminato nel frattempo, quindi la registrazione non può essere annullata. Elimina invece la transazione registrata"
+    "scheduledPostingUndoReferenceGone": "Qualcosa usato da questa transazione pianificata (un conto, un titolo o una valuta) è stato eliminato nel frattempo, quindi la registrazione non può essere annullata. Elimina invece la transazione registrata",
+    "redoInstallmentCreateNotSupported": "Questo acquisto è stato inserito a rate e non può essere ripristinato. Inseriscilo di nuovo"
   },
   "admin": {
     "passwordOrInviteNotBoth": "Fornisci una password o un invito via email, non entrambi.",
@@ -195,7 +196,8 @@
     "attachmentCorrupt": "Impossibile leggere un allegato oppure non è del tipo di file dichiarato.",
     "attachmentsTooLarge": "Gli allegati superano il limite di dimensione totale.",
     "attachmentRefExpired": "Il file allegato non è più disponibile. Caricalo di nuovo e ripeti la richiesta.",
-    "modelNoImageSupport": "Il modello IA selezionato non può leggere immagini o PDF. Rimuovi l'allegato e chiedi in formato testo, oppure passa a un modello con supporto visivo nelle impostazioni IA."
+    "modelNoImageSupport": "Il modello IA selezionato non può leggere immagini o PDF. Rimuovi l'allegato e chiedi in formato testo, oppure passa a un modello con supporto visivo nelle impostazioni IA.",
+    "receiptNotImage": "La ricevuta deve essere una foto (JPEG, PNG o WebP)."
   },
   "aiReview": {
     "notFound": "Richiesta di revisione IA con ID {{ id }} non trovata",
@@ -1167,7 +1169,8 @@
     "splitTransferTargetAmountRequiresTransfer": "Solo un trasferimento in una suddivisione può avere un importo ricevuto",
     "splitIdNotOnTransaction": "splitId {{ splitId }} non è una riga di suddivisione di questa transazione. Rileggi le righe di suddivisione della transazione e usa i loro valori splitId.",
     "splitIdRepeated": "splitId {{ splitId }} è indicato da più di una riga. Ogni riga esistente può essere ripresa una sola volta.",
-    "splitTagCarryAmbiguous": "Non è chiaro quale riga di suddivisione esistente prosegua ciascuna riga reinviata, e le righe hanno tag. Indica per ogni riga reinviata lo splitId della riga che prosegue, come sono state lette le righe di suddivisione della transazione."
+    "splitTagCarryAmbiguous": "Non è chiaro quale riga di suddivisione esistente prosegua ciascuna riga reinviata, e le righe hanno tag. Indica per ogni riga reinviata lo splitId della riga che prosegue, come sono state lette le righe di suddivisione della transazione.",
+    "statementDatesNeedOneCard": "Le date dell'estratto si possono leggere solo per un unico conto carta di credito"
   },
   "users": {
     "userNotFound": "Utente non trovato",
@@ -1400,5 +1403,16 @@
       "securities": "titoli",
       "retirementPlanKinds": "tipi di contributo di piani pensionistici"
     }
+  },
+  "installments": {
+    "accountNotCard": "Solo un acquisto con carta di credito può essere pagato a rate",
+    "statementDaysMissing": "Imposta il giorno di chiusura e di scadenza della carta prima di inserire un acquisto a rate",
+    "notAPurchase": "Solo un acquisto (importo negativo) può essere pagato a rate",
+    "countInvalid": "Un acquisto si paga in 2-99 rate, elencate in ordine, una per rata",
+    "sumMismatch": "Le rate non sommano al totale dell'acquisto",
+    "amountInvalid": "Ogni rata deve essere un importo negativo senza più decimali di quelli della valuta",
+    "dateBeforeStatement": "Una rata deve essere datata dopo la chiusura dell'estratto dell'acquisto e mai prima dell'acquisto",
+    "structuralEdit": "Una rata non può essere spostata su un altro conto, trasformata in trasferimento o suddivisa. Modifica invece l'acquisto",
+    "groupNotFound": "Acquisto a rate non trovato"
   }
 }

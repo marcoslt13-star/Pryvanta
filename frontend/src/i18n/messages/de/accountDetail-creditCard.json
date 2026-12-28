@@ -5,7 +5,9 @@
     "availableCredit": "Verfügbarer Kredit",
     "utilization": "Auslastung",
     "interestRate": "Zinssatz",
-    "notSet": "Nicht festgelegt"
+    "notSet": "Nicht festgelegt",
+    "availableUnknown": "Der verfügbare Kredit wurde für dieses Konto nicht gemeldet. Laden Sie die Seite neu, um ihn erneut abzurufen",
+    "pendingInstallmentsNote": "Nach {amount} an noch ausstehenden Raten"
   },
   "statement": {
     "title": "Aktueller Abrechnungszeitraum",
@@ -73,5 +75,9 @@
     "toastFailed": "Zahlung konnte nicht übermittelt werden",
     "fillRequired": "Wählen Sie einen Betrag, ein Quellkonto und ein Datum"
   },
-  "loadFailed": "Kreditkartendetails konnten nicht geladen werden"
+  "loadFailed": "Kreditkartendetails konnten nicht geladen werden",
+  "overLimit": {
+    "body": "Der verfügbare Kredit ist negativ. Entweder ist die Karte über dem hinterlegten Limit, oder das Limit ist veraltet (die Bank hat es erhöht und das Konto wurde nicht angepasst).",
+    "editLimit": "Kreditlimit bearbeiten"
+  }
 }

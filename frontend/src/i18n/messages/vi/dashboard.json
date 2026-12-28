@@ -707,13 +707,15 @@
     "empty": "Không có tài khoản tín dụng nào được đặt hạn mức.",
     "utilization": "Mức sử dụng",
     "used": "Đã dùng",
-    "noRate": "không có sẵn (không có tỷ giá {currency})"
+    "noRate": "không có sẵn (không có tỷ giá {currency})",
+    "availableUnknown": "Chưa được báo"
   },
   "creditUtilizationTotal": {
     "title": "Tổng mức sử dụng tín dụng",
     "empty": "Không có tài khoản tín dụng nào được đặt hạn mức.",
     "used": "Đã dùng",
-    "available": "Khả dụng"
+    "available": "Khả dụng",
+    "unknownAccountsNote": "Không tính vào tổng: hạn mức khả dụng của {accounts} chưa được báo. Tải lại trang để đọc lại."
   },
   "sectorWeightings": {
     "title": "Phân bổ ngành",

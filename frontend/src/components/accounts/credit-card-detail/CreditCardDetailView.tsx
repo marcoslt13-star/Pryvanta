@@ -36,6 +36,8 @@ const NO_FAILURES = { cycle: false, spending: false, interest: false, balances: 
 
 interface CreditCardDetailViewProps {
   account: Account;
+  /** Opens the account's edit form, offered beside a negative available credit. */
+  onEditLimit?: () => void;
 }
 
 /**
@@ -44,7 +46,7 @@ interface CreditCardDetailViewProps {
  * calculator. Loads its own analytics (the statement cycle is unavailable until
  * a settlement day is configured, in which case the panel shows a hint).
  */
-export function CreditCardDetailView({ account }: CreditCardDetailViewProps) {
+export function CreditCardDetailView({ account, onEditLimit }: CreditCardDetailViewProps) {
   const t = useTranslations('accountDetail-creditCard');
   const router = useRouter();
   const currency = account.currencyCode;
@@ -109,6 +111,10 @@ export function CreditCardDetailView({ account }: CreditCardDetailViewProps) {
             // been reconciled -- they usually cleared late but still count
             // toward this cycle's spending.
             includeUnreconciledBeforeStart: true,
+            // An installment is dated on its due date, after its statement
+            // closes; the cycle counts it by the statement it is on. The
+            // calendar-month fallback has no statement to count by.
+            ...(cycleData && { statementDates: true }),
           })
           .catch((error) => {
             logger.error('Failed to load spending breakdown:', error);
@@ -174,13 +180,14 @@ export function CreditCardDetailView({ account }: CreditCardDetailViewProps) {
   const handleCategorySelect = (categoryId: string | null) => {
     router.push(
       `/transactions?accountId=${account.id}&categoryId=${categoryId ?? 'uncategorized'}` +
-        `&startDate=${spendingRange.start}&endDate=${spendingRange.end}`,
+        `&startDate=${spendingRange.start}&endDate=${spendingRange.end}` +
+        (cycle ? '&statementDates=true' : ''),
     );
   };
 
   return (
     <div className="space-y-6">
-      <CreditCardSummaryCards account={account} />
+      <CreditCardSummaryCards account={account} onEditLimit={onEditLimit} />
 
       <StatementPanel cycle={cycle} isLoading={isLoading} loadFailed={failed.cycle} onRetry={retry} />
 

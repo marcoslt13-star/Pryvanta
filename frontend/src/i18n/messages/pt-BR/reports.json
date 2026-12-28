@@ -431,7 +431,9 @@
     "tooltipUsed": "Utilizado",
     "tooltipAvailable": "Disponível",
     "pdfTitle": "Utilização de Crédito",
-    "noRate": "Sem taxa"
+    "noRate": "Sem taxa",
+    "availableUnknown": "Não informado",
+    "unknownAccountsNote": "Fora dos totais: o crédito disponível de {accounts} não foi informado. Recarregue a página para ler novamente."
   },
   "currencyExposure": {
     "empty": "Nenhuma posição de investimento encontrada. Adicione títulos para ver a exposição cambial.",

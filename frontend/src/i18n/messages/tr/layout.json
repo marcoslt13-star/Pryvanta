@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "{action} işlemi silindi",
       "transferredSecurity": "Menkul kıymet hesaplar arasında transfer edildi",
       "updatedSecurityTransfer": "Menkul kıymet transferi güncellendi",
-      "ranTransactionRule": "“{name}” kuralı {count, plural, other {# işlemde}} çalıştırıldı"
+      "ranTransactionRule": "“{name}” kuralı {count, plural, other {# işlemde}} çalıştırıldı",
+      "createdInstallmentPurchase": "{count} taksitli alışveriş oluşturuldu: {payee} {amount}",
+      "deletedInstallmentPurchase": "Bir alışverişin {count} taksiti silindi"
     },
     "undonePrefix": "Geri Alındı: {description}",
     "redonePrefix": "Yeniden Yapıldı: {description}",

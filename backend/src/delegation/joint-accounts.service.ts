@@ -31,6 +31,11 @@ import {
 } from "./cross-owner-access.service";
 import { DelegateOperation } from "./decorators/delegate-access.decorator";
 import { LEDGER_MOVEMENT_PREDICATE } from "../common/ledger-balance.sql";
+import {
+  CreditFigures,
+  creditFiguresOf,
+  loadPendingInstallmentSums,
+} from "../accounts/available-credit.util";
 import { loadProvisionalCounts } from "../common/provisional-count.util";
 import type { CategoryTaxLineRef } from "../categories/category-tax-line.types";
 import { withTaxLines } from "../categories/category-tax-lines";
@@ -80,7 +85,7 @@ export type JointAccountRow = Account & {
   futureTransactionsSum: number;
   /** The provisional legs inside `currentBalance`, as on an owned row. */
   provisionalCount: number;
-};
+} & CreditFigures;
 
 /**
  * Native ("joint account") visibility on top of Shared Access grants: a grant
@@ -212,9 +217,8 @@ export class JointAccountsService {
     const exclusions = await this.getNetWorthExclusions(realUserId);
     const today = todayYMD();
 
-    const [futureSums, currentSums, places, provisional] = await withScopedDb(
-      this.dataSource,
-      async (manager) => {
+    const [futureSums, currentSums, places, provisional, pendingSums] =
+      await withScopedDb(this.dataSource, async (manager) => {
         const future: Array<{ accountId: string; futureSum: string }> =
           await manager.query(
             `SELECT t.account_id as "accountId",
@@ -251,9 +255,21 @@ export class JointAccountsService {
           accountIds,
           [today],
         );
-        return [future, current, currencyPlaces, provisionalCounts] as const;
-      },
-    );
+        // Available credit (spec section 6), as `AccountsService.findAll`
+        // reads it for an owned row, against the same `today`.
+        const pending = await loadPendingInstallmentSums(
+          manager,
+          accountIds,
+          today,
+        );
+        return [
+          future,
+          current,
+          currencyPlaces,
+          provisionalCounts,
+          pending,
+        ] as const;
+      });
     const decimalsOf = new Map(
       accounts.map((a) => [a.id, moneyDecimalsForCode(places, a.currencyCode)]),
     );
@@ -272,10 +288,16 @@ export class JointAccountsService {
 
     return accounts.map((account) => {
       const grant = grants.get(account.id)!;
+      const currentBalance =
+        currentBalanceMap.get(account.id) ?? account.currentBalance;
       return {
         ...account,
-        currentBalance:
-          currentBalanceMap.get(account.id) ?? account.currentBalance,
+        currentBalance,
+        ...creditFiguresOf(
+          { creditLimit: account.creditLimit, currentBalance },
+          pendingSums.get(account.id),
+          decimalsOf.get(account.id),
+        ),
         isJoint: true as const,
         ownerLabel: grant.ownerLabel,
         jointPermissions: this.effectivePermissions(account, grant.permissions),

@@ -83,7 +83,8 @@
     "show": "Afficher les informations du compte",
     "nextInstallment": "Prochaine échéance",
     "finalPayment": "Paiement final",
-    "amountDueOn": "{amount}, dû le {date}"
+    "amountDueOn": "{amount}, dû le {date}",
+    "availableCredit": "Crédit disponible"
   },
   "page": {
     "title": "Transactions",
@@ -251,6 +252,14 @@
       "allDetails": "Tous les détails",
       "transactionForm": "Formulaire de transaction",
       "transactionFormHelp": "Saisir les transactions dans un formulaire à côté du registre plutôt que dans le registre lui-même"
+    },
+    "installments": {
+      "deleteTitle": "Supprimer une échéance",
+      "deleteMessage": "Ceci est l'échéance {number} sur {count} d'un achat. Que voulez-vous supprimer ?",
+      "onlyThis": "Seulement cette échéance",
+      "wholePurchase": "L'achat entier (toutes les échéances)",
+      "cancel": "Annuler",
+      "groupDeleted": "{deleted, plural, one {# échéance supprimée} other {# échéances supprimées}}{kept, plural, =0 {} one {; # échéance rapprochée conservée} other {; # échéances rapprochées conservées}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "Ce que compte la réserve flexible du budget",
       "row": "Ce que compte la réserve flexible du budget : {name}",
       "oneRow": "Une catégorie de ce que compte la réserve flexible du budget"
+    },
+    "dateBasis": {
+      "budget": "Dates comme dans le budget : le jour du paiement de chaque achat",
+      "statement": "Dates selon le relevé de carte"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Virement : {account}",
       "more": "Plus",
       "moreTitle": "Ouvrir le formulaire complet de la transaction pour cette saisie"
+    },
+    "installments": {
+      "count": "Nombre d'échéances",
+      "help": "Chaque date et montant peut être modifié ci-dessous. La dernière échéance absorbe les centimes.",
+      "needsPurchase": "Les échéances concernent un achat : choisissez une catégorie de dépense ou saisissez un montant négatif.",
+      "statementDaysMissing": "<link>Indiquez le jour de clôture et le jour d'échéance de la carte</link> pour saisir un achat en plusieurs fois.",
+      "foreignUnsupported": "Les échéances ne sont possibles que pour des montants dans la devise de la carte, pas en {currency}.",
+      "firstCharge": "Premier prélèvement",
+      "everyDays": "Cette carte prélève tous les {days} jours.",
+      "planLabel": "Échéances",
+      "loading": "Calcul des échéances...",
+      "previewFailed": "Impossible de calculer les échéances.",
+      "retry": "Réessayer",
+      "summary": "{count} échéances de {amount}, la première le {firstDate}, total {total}",
+      "rowNumber": "{number} sur {count}",
+      "rowDate": "Date de l'échéance {number}",
+      "rowAmount": "Montant de l'échéance {number}",
+      "sumIncomplete": "Renseignez tous les montants.",
+      "sumMatches": "Somme des échéances : {sum}",
+      "sumDiffers": "Somme des échéances : {sum}, écart de {difference} avec le total.",
+      "notReady": "Les échéances ne sont pas prêtes : vérifiez les dates et que leur somme égale le total.",
+      "created": "Achat enregistré en {count} échéances"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Ignorer cette occurrence",
     "notOwn": "Cette planification appartient au titulaire du compte. Seul le titulaire peut la modifier, depuis sa page Factures et dépôts.",
     "loadFailed": "Impossible d'ouvrir le paiement planifié. Réessayez."
+  },
+  "receipt": {
+    "button": "Lire un reçu",
+    "title": "Lire un reçu",
+    "choose": "Choisir une photo",
+    "cancel": "Annuler",
+    "sentTo": "Choisissez une photo du ticket de carte. Elle est envoyée à {provider} pour être lue.",
+    "sent": "Choisissez une photo du ticket de carte. Elle est envoyée à votre fournisseur d'IA pour être lue.",
+    "notConfigured": "La lecture d'un reçu nécessite un fournisseur d'IA.",
+    "settingsLink": "Ouvrir les réglages de l'IA",
+    "reading": "Lecture du reçu. Cela peut prendre quelques minutes.",
+    "unreadable": "Le reçu n'a pas pu être lu.",
+    "failed": "Le reçu n'a pas pu être lu.",
+    "badFile": "Choisissez une photo JPEG, PNG ou WebP de 5 Mo au maximum.",
+    "retry": "Essayer une autre photo",
+    "manual": "Saisir à la main",
+    "notice": {
+      "check": "Rempli à partir du reçu. Vérifiez avant d'enregistrer.",
+      "noDate": "La date n'a pas été lue : vérifiez le champ de date.",
+      "noMerchant": "Le nom du commerce n'a pas été lu.",
+      "noCurrency": "La devise n'a pas été lue : vérifiez le montant.",
+      "unknownCard": "La carte se terminant par {card} n'a pas encore de compte : choisissez-en un.",
+      "noAccount": "Choisissez le compte.",
+      "duplicate": "Une transaction avec ce compte, cette date et ce montant existe déjà."
+    },
+    "takePhoto": "Prendre la photo",
+    "usePhoto": "Utiliser la photo",
+    "again": "Reprendre",
+    "noCamera": "Impossible d'ouvrir la caméra. Autorisez-la dans le navigateur ou choisissez un fichier."
   }
 }

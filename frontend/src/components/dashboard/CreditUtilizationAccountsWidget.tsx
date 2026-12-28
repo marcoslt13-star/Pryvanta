@@ -68,8 +68,15 @@ export function CreditUtilizationAccountsWidget({
 
   const rows = useMemo(
     () =>
-      computeCreditRows(activeAccounts, convert, displayCurrency).sort(
-        (a, b) => b.utilizationPercent - a.utilizationPercent,
+      // Highest first; an account whose utilization is unknown goes last.
+      computeCreditRows(activeAccounts, convert, displayCurrency).sort((a, b) =>
+        a.utilizationPercent === null
+          ? b.utilizationPercent === null
+            ? 0
+            : 1
+          : b.utilizationPercent === null
+            ? -1
+            : b.utilizationPercent - a.utilizationPercent,
       ),
     [activeAccounts, convert, displayCurrency],
   );
@@ -119,15 +126,20 @@ export function CreditUtilizationAccountsWidget({
                     <ChartTooltipPanel>
                       <p className="font-medium text-gray-900 dark:text-gray-100">{row.name}</p>
                       <p className="text-sm text-gray-600 dark:text-gray-400">
-                        {t('creditUtilizationAccounts.utilization')}: {formatPercent(row.utilizationPercent, 1)}
+                        {t('creditUtilizationAccounts.utilization')}:{' '}
+                        {row.utilizationPercent === null
+                          ? t('creditUtilizationAccounts.availableUnknown')
+                          : formatPercent(row.utilizationPercent, 1)}
                       </p>
                       <p className="text-sm text-gray-600 dark:text-gray-400">
                         {t('creditUtilizationAccounts.used')}:{' '}
-                        {row.used === null
-                          ? t('creditUtilizationAccounts.noRate', {
-                              currency: row.currencyCode,
-                            })
-                          : formatCurrency(row.used, displayCurrency)}
+                        {row.used !== null
+                          ? formatCurrency(row.used, displayCurrency)
+                          : row.limit === null
+                            ? t('creditUtilizationAccounts.noRate', {
+                                currency: row.currencyCode,
+                              })
+                            : t('creditUtilizationAccounts.availableUnknown')}
                       </p>
                     </ChartTooltipPanel>
                   );

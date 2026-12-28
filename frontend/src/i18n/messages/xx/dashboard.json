@@ -707,13 +707,15 @@
     "empty": "[XX-No credit accounts with a limit set.-XX]",
     "utilization": "[XX-Utilization-XX]",
     "used": "[XX-Used-XX]",
-    "noRate": "[XX-unavailable (no {currency} rate)-XX]"
+    "noRate": "[XX-unavailable (no {currency} rate)-XX]",
+    "availableUnknown": "[XX-Not reported-XX]"
   },
   "creditUtilizationTotal": {
     "title": "[XX-Total Credit Utilization-XX]",
     "empty": "[XX-No credit accounts with a limit set.-XX]",
     "used": "[XX-Used-XX]",
-    "available": "[XX-Available-XX]"
+    "available": "[XX-Available-XX]",
+    "unknownAccountsNote": "[XX-Left out of the totals: the available credit of {accounts} was not reported. Reload the page to read it again.-XX]"
   },
   "sectorWeightings": {
     "title": "[XX-Sector Allocation-XX]",

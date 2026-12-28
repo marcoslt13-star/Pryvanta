@@ -5,7 +5,9 @@
     "availableCredit": "可用额度",
     "utilization": "使用率",
     "interestRate": "利率",
-    "notSet": "未设置"
+    "notSet": "未设置",
+    "availableUnknown": "未返回此账户的可用额度。请刷新页面重新读取",
+    "pendingInstallmentsNote": "扣除尚未到期的分期 {amount} 后"
   },
   "statement": {
     "title": "当前账单周期",
@@ -73,5 +75,9 @@
     "toastFailed": "提交付款失败",
     "fillRequired": "请选择金额、付款账户和日期"
   },
-  "loadFailed": "加载信用卡详情失败"
+  "loadFailed": "加载信用卡详情失败",
+  "overLimit": {
+    "body": "可用额度为负数。要么该卡已超过记录的额度，要么记录的额度已过时（银行已提额而账户未修改）。",
+    "editLimit": "编辑信用额度"
+  }
 }

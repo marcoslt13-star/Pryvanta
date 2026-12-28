@@ -199,7 +199,7 @@ describe('BudgetHeatmap', () => {
 
     fireEvent.click(screen.getByTestId('heatmap-cell-2026-02-10'));
     expect(mockPush).toHaveBeenCalledWith(
-      '/transactions?startDate=2026-02-10&endDate=2026-02-10',
+      '/transactions?startDate=2026-02-10&endDate=2026-02-10&budgetDates=true',
     );
   });
 

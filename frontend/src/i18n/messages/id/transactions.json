@@ -83,7 +83,8 @@
     "show": "Tampilkan info akun",
     "nextInstallment": "Angsuran Berikutnya",
     "finalPayment": "Pembayaran Akhir",
-    "amountDueOn": "{amount}, jatuh tempo {date}"
+    "amountDueOn": "{amount}, jatuh tempo {date}",
+    "availableCredit": "Kredit Tersedia"
   },
   "page": {
     "title": "Transaksi",
@@ -251,6 +252,14 @@
       "allDetails": "Semua detail",
       "transactionForm": "Formulir Transaksi",
       "transactionFormHelp": "Masukkan transaksi di formulir di samping register, bukan di register itu sendiri"
+    },
+    "installments": {
+      "deleteTitle": "Hapus cicilan",
+      "deleteMessage": "Ini cicilan {number} dari {count} sebuah pembelian. Apa yang ingin Anda hapus?",
+      "onlyThis": "Hanya cicilan ini",
+      "wholePurchase": "Seluruh pembelian (semua cicilan)",
+      "cancel": "Batal",
+      "groupDeleted": "{deleted, plural, other {# cicilan dihapus}}{kept, plural, =0 {} other {; # cicilan yang sudah direkonsiliasi dipertahankan}}"
     }
   },
   "row": {
@@ -385,6 +394,10 @@
       "all": "Yang dihitung dana fleksibel anggaran",
       "row": "Yang dihitung dana fleksibel anggaran: {name}",
       "oneRow": "Satu kategori dari yang dihitung dana fleksibel anggaran"
+    },
+    "dateBasis": {
+      "budget": "Tanggal menurut anggaran: hari setiap pembelian dibayar",
+      "statement": "Tanggal menurut tagihan kartu"
     }
   },
   "bulk": {
@@ -636,6 +649,28 @@
       "transferAccount": "Transfer : {account}",
       "more": "Lainnya",
       "moreTitle": "Buka formulir transaksi lengkap untuk entri ini"
+    },
+    "installments": {
+      "count": "Jumlah cicilan",
+      "help": "Setiap tanggal dan jumlah dapat diubah di bawah. Cicilan terakhir menampung sisa sen.",
+      "needsPurchase": "Cicilan untuk pembelian: pilih kategori pengeluaran atau masukkan jumlah negatif.",
+      "statementDaysMissing": "<link>Atur tanggal tutup buku dan jatuh tempo kartu</link> untuk memasukkan pembelian cicilan.",
+      "foreignUnsupported": "Cicilan hanya tersedia untuk jumlah dalam mata uang kartu, bukan {currency}.",
+      "firstCharge": "Tagihan pertama",
+      "everyDays": "Kartu ini menagih setiap {days} hari.",
+      "planLabel": "Cicilan",
+      "loading": "Menghitung cicilan...",
+      "previewFailed": "Cicilan tidak dapat dihitung.",
+      "retry": "Coba lagi",
+      "summary": "{count} cicilan sebesar {amount}, pertama {firstDate}, total {total}",
+      "rowNumber": "{number} dari {count}",
+      "rowDate": "Tanggal cicilan {number}",
+      "rowAmount": "Jumlah cicilan {number}",
+      "sumIncomplete": "Isi semua jumlah.",
+      "sumMatches": "Total cicilan: {sum}",
+      "sumDiffers": "Total cicilan: {sum}, selisih {difference} dari total.",
+      "notReady": "Cicilan belum siap: periksa tanggal dan pastikan jumlahnya sama dengan total.",
+      "created": "Pembelian disimpan dalam {count} cicilan"
     }
   },
   "splitEditor": {
@@ -1066,5 +1101,34 @@
     "skip": "Lewati kejadian ini",
     "notOwn": "Jadwal ini milik pemilik akun. Hanya pemilik yang dapat mengubahnya, dari halaman Tagihan & Setoran miliknya.",
     "loadFailed": "Pembayaran terjadwal tidak dapat dibuka. Coba lagi."
+  },
+  "receipt": {
+    "button": "Baca struk",
+    "title": "Baca struk",
+    "choose": "Pilih foto",
+    "cancel": "Batal",
+    "sentTo": "Pilih foto struk kartu. Foto dikirim ke {provider} untuk dibaca.",
+    "sent": "Pilih foto struk kartu. Foto dikirim ke penyedia AI Anda untuk dibaca.",
+    "notConfigured": "Membaca struk memerlukan penyedia AI.",
+    "settingsLink": "Buka pengaturan AI",
+    "reading": "Membaca struk. Ini bisa memakan beberapa menit.",
+    "unreadable": "Struk tidak dapat dibaca.",
+    "failed": "Struk tidak dapat dibaca.",
+    "badFile": "Pilih foto JPEG, PNG, atau WebP maksimal 5 MB.",
+    "retry": "Coba foto lain",
+    "manual": "Masukkan manual",
+    "notice": {
+      "check": "Diisi dari struk. Periksa sebelum menyimpan.",
+      "noDate": "Tanggal tidak terbaca: periksa kolom tanggal.",
+      "noMerchant": "Nama toko tidak terbaca.",
+      "noCurrency": "Mata uang tidak terbaca: periksa jumlahnya.",
+      "unknownCard": "Kartu berakhiran {card} belum punya akun: pilih satu.",
+      "noAccount": "Pilih akun.",
+      "duplicate": "Transaksi dengan akun, tanggal, dan jumlah ini sudah ada."
+    },
+    "takePhoto": "Ambil foto",
+    "usePhoto": "Gunakan foto",
+    "again": "Ulangi",
+    "noCamera": "Kamera tidak dapat dibuka. Izinkan di peramban atau pilih berkas."
   }
 }

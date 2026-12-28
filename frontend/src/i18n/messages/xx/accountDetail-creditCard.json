@@ -5,7 +5,9 @@
     "availableCredit": "[XX-Available Credit-XX]",
     "utilization": "[XX-Utilization-XX]",
     "interestRate": "[XX-Interest Rate-XX]",
-    "notSet": "[XX-Not set-XX]"
+    "notSet": "[XX-Not set-XX]",
+    "availableUnknown": "[XX-The available credit was not reported for this account. Reload the page to read it again-XX]",
+    "pendingInstallmentsNote": "[XX-After {amount} in installments still to come-XX]"
   },
   "statement": {
     "title": "[XX-Current Statement Cycle-XX]",
@@ -73,5 +75,9 @@
     "toastFailed": "[XX-Failed to submit payment-XX]",
     "fillRequired": "[XX-Choose an amount, a funding account, and a date-XX]"
   },
-  "loadFailed": "[XX-Failed to load credit card details-XX]"
+  "loadFailed": "[XX-Failed to load credit card details-XX]",
+  "overLimit": {
+    "body": "[XX-The available credit is negative. Either the card is over the limit recorded for it, or that limit is out of date (a bank that raised it and an account that was not edited).-XX]",
+    "editLimit": "[XX-Edit the credit limit-XX]"
+  }
 }

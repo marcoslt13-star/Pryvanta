@@ -431,7 +431,9 @@
     "tooltipUsed": "已用",
     "tooltipAvailable": "可用",
     "pdfTitle": "信用额度使用率",
-    "noRate": "无汇率"
+    "noRate": "无汇率",
+    "availableUnknown": "未返回",
+    "unknownAccountsNote": "未计入合计：未返回 {accounts} 的可用额度。请刷新页面重新读取。"
   },
   "currencyExposure": {
     "empty": "未找到投资持仓。添加证券以查看货币风险敞口。",

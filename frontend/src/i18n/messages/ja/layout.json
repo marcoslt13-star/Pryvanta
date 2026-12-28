@@ -155,7 +155,9 @@
       "deletedInvestmentTransaction": "{action} 取引を削除しました",
       "transferredSecurity": "勘定科目間で有価証券を振替しました",
       "updatedSecurityTransfer": "有価証券の振替を更新しました",
-      "ranTransactionRule": "ルール「{name}」を {count, plural, other {# 件}}の取引に対して実行しました"
+      "ranTransactionRule": "ルール「{name}」を {count, plural, other {# 件}}の取引に対して実行しました",
+      "createdInstallmentPurchase": "{count}回払いの購入を作成しました: {payee} {amount}",
+      "deletedInstallmentPurchase": "購入の分割払い{count}件を削除しました"
     },
     "undonePrefix": "元に戻しました: {description}",
     "redonePrefix": "やり直しました: {description}",

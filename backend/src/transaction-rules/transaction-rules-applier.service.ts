@@ -120,6 +120,13 @@ export interface ApplyToNewOptions {
    */
   readonly structuralNotAllowed?: boolean;
   /**
+   * The rows are installments of a credit card purchase being created, by id:
+   * installment k's number. Structural actions are skipped on them, and
+   * `request_ai_review` runs on installment 1 only
+   * (docs/specs/credit-card-installments.md section 8).
+   */
+  readonly installmentNumberById?: ReadonlyMap<string, number>;
+  /**
    * The rows are a bill `post()` just created. Set by that path only, never
    * from a request: a `settle_loan_installment` refuses them
    * (`row_from_scheduled_posting`), because the occurrence they pay is the
@@ -252,6 +259,7 @@ export type PlanRowContext = Pick<
   | "accounts"
   | "currencyPlaces"
   | "structuralNotAllowed"
+  | "installmentNumber"
   | "onEvaluate"
   | "transactionId"
   | "fromScheduledPosting"
@@ -317,6 +325,13 @@ function chronological(rows: readonly Transaction[]): Transaction[] {
  * `request_ai_review` action is queued through the same manager
  * (`queueAiReviews`), so it is written or dropped with the row that asked.
  */
+/** The planner's installment context: set only for an installment row. */
+export function installmentContext(
+  installmentNumber: number | null | undefined,
+): { installmentNumber?: number } {
+  return typeof installmentNumber === "number" ? { installmentNumber } : {};
+}
+
 @Injectable()
 export class TransactionRulesApplierService {
   constructor(
@@ -726,6 +741,13 @@ export class TransactionRulesApplierService {
             ...(options.fromScheduledPosting
               ? { fromScheduledPosting: true }
               : {}),
+            // An installment row, created now or imported over, takes the
+            // installment's rules (docs/specs/credit-card-installments.md
+            // section 8): the create's number, else the row's own.
+            ...installmentContext(
+              options.installmentNumberById?.get(row.id) ??
+                row.installmentNumber,
+            ),
           },
           lookups,
           loans,

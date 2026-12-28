@@ -431,7 +431,9 @@
     "tooltipUsed": "Digunakan",
     "tooltipAvailable": "Tersedia",
     "pdfTitle": "Utilisasi Kredit",
-    "noRate": "Tidak ada kurs"
+    "noRate": "Tidak ada kurs",
+    "availableUnknown": "Tidak dilaporkan",
+    "unknownAccountsNote": "Tidak dihitung dalam total: kredit tersedia {accounts} tidak dilaporkan. Muat ulang halaman untuk membacanya lagi."
   },
   "currencyExposure": {
     "empty": "Tidak ada kepemilikan investasi ditemukan. Tambah keamanan dokumen untuk melihat eksposur mata uang.",

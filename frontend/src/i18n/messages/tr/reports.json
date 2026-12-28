@@ -431,7 +431,9 @@
     "tooltipUsed": "Kullanılan",
     "tooltipAvailable": "Mevcut",
     "pdfTitle": "Kredi Kullanımı",
-    "noRate": "Kur yok"
+    "noRate": "Kur yok",
+    "availableUnknown": "Bildirilmedi",
+    "unknownAccountsNote": "Toplamlara dahil edilmedi: {accounts} için kullanılabilir limit bildirilmedi. Yeniden okumak için sayfayı yenileyin."
   },
   "currencyExposure": {
     "empty": "Yatırım varlığı bulunamadı. Para birimi riskini görmek için menkul kıymet ekleyin.",

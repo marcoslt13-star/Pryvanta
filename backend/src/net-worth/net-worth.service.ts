@@ -41,7 +41,7 @@ import {
 } from "../common/time-series/rate-index.util";
 import { FxConversion } from "../common/fx-conversion";
 import { FxAggregate } from "../common/fx-aggregate";
-import { roundMoney } from "../common/round.util";
+import { roundMoney, sumMoney } from "../common/round.util";
 import { ExchangeRateService } from "../currencies/exchange-rate.service";
 import {
   SeriesFetchOptions,
@@ -100,6 +100,13 @@ import {
   StoredPriceRow,
   TransactionPriceRow,
 } from "./net-worth-rows";
+import {
+  isPendingRow,
+  NetWorthSnapshotRow,
+  PENDING_INSTALLMENTS_BY_MONTH_SQL,
+  PendingRow,
+  withPendingInstallments,
+} from "./pending-installments.util";
 import {
   LEDGER_MOVEMENT_PREDICATE,
   ledgerMovementPredicate,
@@ -1069,6 +1076,11 @@ export class NetWorthService {
       month: string;
       assets: number;
       liabilities: number;
+      /**
+       * The part of `liabilities` that is credit card installments still to
+       * come on this month's day (INV-INSTALLMENT-005); `0` or absent with none.
+       */
+      pendingInstallments?: number;
       netWorth: number;
       /**
        * False when a component of this month could not be converted into the
@@ -1188,20 +1200,28 @@ export class NetWorthService {
     // rows are governed solely by the pre-filtered scope (see
     // JointNetWorthScope). One predicate for the series and (via
     // getLatestNetWorth) the latest month, so the two can never disagree.
-    const fetched = await this.scopedQuery<MonthlySnapshotRow>(
+    // One statement for the ledger snapshots and the installments still to come
+    // (INV-INSTALLMENT-005), split by `pending` below.
+    const rows = await this.scopedQuery<MonthlySnapshotRow | PendingRow>(
       `SELECT mab.month, mab.balance, mab.market_value,
               a.id as account_id, a.account_type, a.account_sub_type, a.currency_code,
               TO_CHAR(a.date_acquired, 'YYYY-MM-DD') AS date_acquired,
-              a.is_closed
+              a.is_closed, NULL::NUMERIC AS pending
        FROM monthly_account_balances mab
        JOIN accounts a ON a.id = mab.account_id
        WHERE ((mab.user_id = $1 AND a.exclude_from_net_worth = false)
               OR mab.account_id = ANY($4::UUID[]))
          AND mab.month >= DATE_TRUNC('month', $2::DATE)
          AND mab.month <= DATE_TRUNC('month', LEAST($3::DATE, $5::DATE))
-       ORDER BY mab.month`,
+       UNION ALL
+       ${PENDING_INSTALLMENTS_BY_MONTH_SQL}
+       ORDER BY month`,
       [userId, start, end, jointIds, userToday],
     );
+    const fetched = rows.filter(
+      (row): row is MonthlySnapshotRow => !isPendingRow(row),
+    );
+    const pending = rows.filter(isPendingRow);
 
     // Every read for one reader stops at the READER's month (a joint owner
     // ahead of the reader has a month the reader has not reached).
@@ -1212,9 +1232,18 @@ export class NetWorthService {
       ownerDay,
       { start, end, userToday, currentMonth },
     );
-    const snapshots = [...fetched, ...carried];
+    const ledgerSnapshots = [...fetched, ...carried];
 
-    if (snapshots.length === 0) return [];
+    if (ledgerSnapshots.length === 0) return [];
+
+    const snapshots = withPendingInstallments(
+      ledgerSnapshots,
+      pending,
+      (row) => this.toDateString(row.month),
+      (accountId, month) =>
+        month === currentMonth &&
+        withheld.some((s) => s.account_id === accountId),
+    );
 
     // Collect currencies that need conversion
     const currencies = new Set<string>();
@@ -1363,7 +1392,7 @@ export class NetWorthService {
 
   /** The month-by-month fold of `getMonthlyNetWorth`, at one rate index. */
   private foldMonthlyNetWorth(
-    snapshots: MonthlySnapshotRow[],
+    snapshots: NetWorthSnapshotRow[],
     defaultCurrency: string,
     places: number,
     rateIndex: RateIndex,
@@ -1381,6 +1410,7 @@ export class NetWorthService {
       {
         assets: FxAggregate;
         liabilities: FxAggregate;
+        pendingInstallments: FxAggregate;
         byAccountType: Map<AccountType, FxAggregate>;
         assetsProvisionalCount: number;
         liabilitiesProvisionalCount: number;
@@ -1392,6 +1422,7 @@ export class NetWorthService {
         monthMap.set(monthKey, {
           assets: new FxAggregate(),
           liabilities: new FxAggregate(),
+          pendingInstallments: new FxAggregate(),
           byAccountType: new Map(),
           assetsProvisionalCount: 0,
           liabilitiesProvisionalCount: 0,
@@ -1428,6 +1459,12 @@ export class NetWorthService {
         rawValue = Number(s.market_value) + Number(s.balance);
       } else {
         rawValue = Number(s.balance);
+      }
+      // Owed from the purchase, on top of the balance, before the side is
+      // decided: a card in credit by less than what is to come is owed.
+      const pending = s.pending_installments ?? 0;
+      if (pending !== 0) {
+        rawValue = sumMoney([rawValue, pending], 8);
       }
 
       // Compute month-end date for rate lookup
@@ -1476,6 +1513,21 @@ export class NetWorthService {
       // credit still marks the assets side incomplete, not the liabilities.
       if (LIABILITY_TYPES.includes(accountType) && rawValue <= 0) {
         entry.liabilitiesProvisionalCount += provisionalCount;
+        // How much of what is owed here is installments to come.
+        const owedToCome = Math.min(-pending, -rawValue);
+        if (owedToCome > 0) {
+          entry.pendingInstallments.add(
+            this.convertCurrency(
+              owedToCome,
+              s.currency_code,
+              defaultCurrency,
+              monthEnd,
+              rateIndex,
+            ),
+            s.currency_code,
+            defaultCurrency,
+          );
+        }
         entry.liabilities.add(
           converted === null ? null : converted.negated(),
           s.currency_code,
@@ -1548,6 +1600,7 @@ export class NetWorthService {
           month,
           assets: data.assets.knownSubtotalAt(places),
           liabilities: data.liabilities.knownSubtotalAt(places),
+          pendingInstallments: data.pendingInstallments.knownSubtotalAt(places),
           netWorth: netWorthAggregate.knownSubtotalAt(places),
           netWorthAggregate,
           // Stage 1 of docs/specs/fx-conversion-completeness.md: the three

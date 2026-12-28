@@ -600,6 +600,120 @@ describe("planRuleEffects: structuralNotAllowed (a joint-account member's create
   });
 });
 
+describe("planRuleEffects: installmentNumber (a credit card installment's create)", () => {
+  const installment = (k: number): RulePlanContext => ({
+    accounts: ACCOUNTS,
+    installmentNumber: k,
+  });
+  const SETTLE: RuleAction = {
+    type: "settle_loan_installment",
+    loanAccountId: LOAN,
+    dueDateWindow: { daysBefore: 3, daysAfter: 7 },
+    excess: "extra_principal",
+    shortfall: "refuse",
+  };
+
+  it.each([
+    ["convert_to_transfer", () => convert({ payeeId: PAYEE })],
+    ["split", () => split(SPLIT_PARTS)],
+    ["settle_loan_installment", () => SETTLE],
+  ])(
+    "skips %s with the installment's own reason and plans no structure",
+    (_type, action) => {
+      const effects = plan([action()], { amount: -640.15 }, installment(1));
+      expect(skippedReasons(effects)).toEqual([
+        "structural_not_allowed_for_installment",
+      ]);
+      expect(effects.changes.structure).toBeUndefined();
+      expect(effects.loanFactsLookups).toBeUndefined();
+    },
+  );
+
+  it("still applies the descriptive actions of the same rule and of later rules", () => {
+    const effects = planRuleEffects(
+      row({ amount: -640.15 }),
+      [
+        rule([
+          convert(),
+          {
+            type: "set_payee",
+            payeeId: PAYEE,
+            onlyIfEmpty: false,
+          } as RuleAction,
+        ]),
+        rule(
+          [
+            {
+              type: "set_category",
+              categoryId: CAT,
+              onlyIfEmpty: false,
+            } as RuleAction,
+            { type: "add_tags", tagIds: [TAG] } as RuleAction,
+          ],
+          { id: "r2" },
+        ),
+      ],
+      installment(2),
+    );
+    expect(effects.changes.structure).toBeUndefined();
+    expect(effects.changes.payeeId).toBe(PAYEE);
+    expect(effects.changes.categoryId).toBe(CAT);
+    expect(effects.changes.addTagIds).toEqual([TAG]);
+  });
+
+  it("an installment row created by a joint member names the actor, the earlier check", () => {
+    const effects = plan(
+      [convert()],
+      { amount: -640.15 },
+      {
+        ...installment(1),
+        structuralNotAllowed: true,
+      },
+    );
+    expect(skippedReasons(effects)).toEqual([
+      "structural_not_allowed_for_actor",
+    ]);
+  });
+
+  describe("request_ai_review (decision 10)", () => {
+    const REVIEW: RuleAction = {
+      type: "request_ai_review",
+      instruction: "Check the merchant",
+    } as RuleAction;
+
+    it("is collected on installment 1", () => {
+      const effects = plan([REVIEW], {}, installment(1));
+      expect(effects.aiReviewRequests).toEqual([
+        { ruleId: expect.any(String), instruction: "Check the merchant" },
+      ]);
+      expect(effects.trace[0].skipped).toEqual([]);
+    });
+
+    it.each([2, 12])(
+      "is skipped on installment %i with its reason, and the rest of the rule runs",
+      (k) => {
+        const effects = plan(
+          [REVIEW, { type: "add_tags", tagIds: [TAG] } as RuleAction],
+          {},
+          installment(k),
+        );
+        expect(effects.aiReviewRequests).toEqual([]);
+        expect(effects.trace[0].skipped).toEqual([
+          {
+            type: "request_ai_review",
+            reason: "ai_review_first_installment_only",
+          },
+        ]);
+        expect(effects.changes.addTagIds).toEqual([TAG]);
+      },
+    );
+
+    it("is collected on a row that is not an installment", () => {
+      expect(plan([REVIEW], {}).aiReviewRequests).toHaveLength(1);
+    });
+  });
+});
+
 describe("planRuleEffects: settle_loan_installment with its write path", () => {
   it("plans a stored rule carrying it: the loan's facts are asked for, nothing is guessed", () => {
     // The validator accepts the action since its write path landed (B5), so a

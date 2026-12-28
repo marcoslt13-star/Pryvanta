@@ -43,6 +43,15 @@ export interface StatementCycleResult {
   currentBalance: number;
 }
 
+/**
+ * A row is "since the statement" while its statement has closed or is the open
+ * one: an installment on a later statement is pending, and the account's
+ * `pendingInstallmentsTotal` reports it (docs/specs/credit-card-installments.md
+ * section 7.2). Every other row carries no statement date and is unchanged.
+ * `$3` is the open cycle's settlement date.
+ */
+const ON_CLOSED_OR_OPEN_STATEMENT = `(t.statement_close_date IS NULL OR t.statement_close_date <= $3::date)`;
+
 export interface InterestPaidResult {
   amount: number;
   count: number;
@@ -125,10 +134,12 @@ export class StatementCycleService {
              AS statement_balance_date,
            COALESCE(SUM(CASE
              WHEN (t.status IS NULL OR t.status != 'RECONCILED') AND t.amount > 0
+               AND ${ON_CLOSED_OR_OPEN_STATEMENT}
              THEN t.amount ELSE 0 END), 0)
              AS amount_paid,
            COALESCE(SUM(CASE
              WHEN (t.status IS NULL OR t.status != 'RECONCILED') AND t.amount < 0
+               AND ${ON_CLOSED_OR_OPEN_STATEMENT}
              THEN -t.amount ELSE 0 END), 0)
              AS expenses_since_statement
          FROM accounts a
@@ -137,7 +148,7 @@ export class StatementCycleService {
            AND ${LEDGER_MOVEMENT_PREDICATE}
          WHERE a.id = $1 AND a.user_id = $2
          GROUP BY a.id, a.opening_balance`,
-        [accountId, userId],
+        [accountId, userId, dates.nextSettlementDate],
       ),
     );
 
