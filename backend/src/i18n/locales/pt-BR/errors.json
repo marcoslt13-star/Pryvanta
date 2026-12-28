@@ -1414,5 +1414,11 @@
     "dateBeforeStatement": "A data da parcela deve ser posterior ao fechamento da fatura da compra e nunca anterior à compra",
     "structuralEdit": "Uma parcela não pode ser movida para outra conta, virar transferência ou ser dividida. Edite a compra",
     "groupNotFound": "Compra parcelada não encontrada"
+  },
+  "brInvestments": {
+    "assetNotFound": "Título não encontrado",
+    "dateOrder": "As datas estão fora de ordem",
+    "marketDisabled": "Ligue o mercado brasileiro nas Configurações para usar esta tela",
+    "unknownProduct": "Este tipo de título não está disponível para cadastro"
   }
 }

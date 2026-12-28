@@ -29,6 +29,7 @@ export const CURRENCY_REFERENCE_COLUMNS: Readonly<
   securities: ["currency_code"],
   scheduled_transactions: ["currency_code", "original_currency_code"],
   budgets: ["currency_code"],
+  br_assets: ["currency_code"],
   // The informational purchase price's currency; NULL when no price is set.
   warranties: ["currency_code"],
   // The currency a retirement plan's figures are converted to and shown in.

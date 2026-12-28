@@ -98,5 +98,6 @@
     "find": "[XX-Find anything-XX]",
     "balanceAccount": "[XX-Balance an account-XX]",
     "importStatement": "[XX-Import a statement-XX]"
-  }
+  },
+  "brAssets": "[XX-Brazilian securities-XX]"
 }

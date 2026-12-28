@@ -46,6 +46,7 @@ export const VIEW_DEFAULT_FIELDS = {
       'payees',
       'categories',
       'securities',
+      'brAssets',
       'currencies',
       'institutions',
       'tags',

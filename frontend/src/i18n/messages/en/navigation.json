@@ -98,5 +98,6 @@
     "find": "Find anything",
     "balanceAccount": "Balance an account",
     "importStatement": "Import a statement"
-  }
+  },
+  "brAssets": "Brazilian securities"
 }

@@ -39,6 +39,7 @@ import { CurrenciesModule } from "./currencies/currencies.module";
 import { SecuritiesModule } from "./securities/securities.module";
 import { PayeesModule } from "./payees/payees.module";
 import { InstitutionsModule } from "./institutions/institutions.module";
+import { BrInvestmentsModule } from "./br-investments/br-investments.module";
 import { ScheduledTransactionsModule } from "./scheduled-transactions/scheduled-transactions.module";
 import { ReportsModule } from "./reports/reports.module";
 import { InvestmentReportsModule } from "./investment-reports/investment-reports.module";
@@ -200,6 +201,7 @@ import { SharedExpensesModule } from "./shared-expenses/shared-expenses.module";
     TaxFormsModule,
     PayeesModule,
     InstitutionsModule,
+    BrInvestmentsModule,
     CurrenciesModule,
     SecuritiesModule,
     ScheduledTransactionsModule,

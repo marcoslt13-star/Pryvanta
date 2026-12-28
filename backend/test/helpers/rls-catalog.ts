@@ -250,6 +250,8 @@ const PRODUCTION_SHAPED_VALUES: Record<string, Record<string, unknown>> = {
   },
   shared_allocations: { kind: "SHARE", original_amount: 1, group_amount: 1 },
   shared_invitations: { role: "VIEWER" },
+  // Only a fund may go without an issuer (br_assets_issuer_check).
+  br_assets: { product: "CDB", issuer_name: "Issuer" },
   shared_ledger_links: { kind: "BANK" },
   ai_review_requests: { kind: "email_trade" },
   // A charge line is a FEE or a TAX of an action that takes lines, and its

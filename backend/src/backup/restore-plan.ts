@@ -127,6 +127,7 @@ export const RESTORE_PLAN: ReadonlyArray<RestoreStep> = [
     scopeToUser: true,
   },
   { table: "shared_postings", countKey: "sharedPostings", scopeToUser: true },
+  { table: "br_assets", countKey: "brAssets", scopeToUser: true },
   { table: "tags", countKey: "tags", scopeToUser: true },
   // After the category tax lines and the tags each row references (CASCADE).
   {

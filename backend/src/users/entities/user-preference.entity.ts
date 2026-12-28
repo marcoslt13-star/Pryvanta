@@ -261,6 +261,11 @@ export class UserPreference {
   @Column({ name: "investment_description_as_cash_payee", default: false })
   investmentDescriptionAsCashPayee: boolean;
 
+  // Opt-in: investments of the Brazilian market. Checked by the server on every
+  // route of that module (`assertBrazilMarketEnabled`).
+  @Column({ name: "brazil_market_enabled", default: false })
+  brazilMarketEnabled: boolean;
+
   @Column({ length: 10, default: "en" })
   language: string;
 

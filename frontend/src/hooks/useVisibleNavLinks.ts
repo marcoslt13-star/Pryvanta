@@ -1,6 +1,7 @@
 'use client';
 
 import { useAuthStore } from '@/store/authStore';
+import { usePreferencesStore } from '@/store/preferencesStore';
 import { AI_LINKS, NAV_LINKS, TOOLS_LINKS } from '@/lib/nav-links';
 
 /**
@@ -18,6 +19,9 @@ export function useVisibleNavLinks() {
   const delegateCapabilities = useAuthStore((s) => s.delegateCapabilities);
   const delegateSections = useAuthStore((s) => s.delegateSections);
   const isDelegateView = !!actingAsUserId;
+  const isBrazilMarketEnabled = usePreferencesStore(
+    (s) => s.preferences?.brazilMarketEnabled === true,
+  );
 
   const navSectionByHref: Record<
     string,
@@ -62,6 +66,10 @@ export function useVisibleNavLinks() {
   const toolsSectionByHref: Record<string, 'warranties'> = {
     '/warranties': 'warranties',
   };
+  const marketToolsLinks = isBrazilMarketEnabled
+    ? TOOLS_LINKS
+    : TOOLS_LINKS.filter((l) => l.href !== '/br-investments/assets');
+
   const visibleToolsLinks = isDelegateView
     ? TOOLS_LINKS.filter((l) => {
         const sec = toolsSectionByHref[l.href];
@@ -71,7 +79,7 @@ export function useVisibleNavLinks() {
         const r = delegateCapabilities?.[cap];
         return !!r && (r.create || r.edit || r.delete);
       })
-    : TOOLS_LINKS;
+    : marketToolsLinks;
 
   return {
     isDelegateView,

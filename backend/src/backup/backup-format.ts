@@ -423,6 +423,8 @@ export interface BackupData {
   payee_aliases: Record<string, unknown>[];
   institutions: Record<string, unknown>[];
   accounts: Record<string, unknown>[];
+  /** Absent from a backup taken before the Brazilian asset register. */
+  br_assets?: Record<string, unknown>[];
   tags: Record<string, unknown>[];
   transaction_rules: Record<string, unknown>[];
   email_receipt_parsers: Record<string, unknown>[];

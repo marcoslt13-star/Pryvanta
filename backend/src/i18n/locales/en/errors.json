@@ -1414,5 +1414,11 @@
     "dateBeforeStatement": "An installment must be dated after the closing of the statement the purchase is on, and never before the purchase",
     "structuralEdit": "An installment of a purchase cannot be moved to another account, turned into a transfer or split. Edit the purchase instead",
     "groupNotFound": "Purchase in installments not found"
+  },
+  "brInvestments": {
+    "assetNotFound": "Asset not found",
+    "dateOrder": "The dates are out of order",
+    "marketDisabled": "Turn on the Brazilian market in Settings to use this screen",
+    "unknownProduct": "This product is not available for registration"
   }
 }

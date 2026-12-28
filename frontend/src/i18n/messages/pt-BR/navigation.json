@@ -98,5 +98,6 @@
     "find": "Buscar qualquer coisa",
     "balanceAccount": "Reconciliar uma conta",
     "importStatement": "Importar um extrato"
-  }
+  },
+  "brAssets": "Títulos do Brasil"
 }

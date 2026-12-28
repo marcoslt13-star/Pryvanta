@@ -206,6 +206,8 @@ export interface UserPreferences {
   lockReconciledTransactions: boolean;
   /** Opt-in: a linked investment cash row takes the transaction's description as its payee. */
   investmentDescriptionAsCashPayee: boolean;
+  /** Opt-in: investments of the Brazilian market. */
+  brazilMarketEnabled?: boolean;
   /**
    * Opt-in: look up a new payee's website, address, email and phone through
    * the configured AI provider (prefilled for review in the payee form;
@@ -356,6 +358,7 @@ export interface UpdatePreferencesData {
   showWhatsNew?: boolean;
   lockReconciledTransactions?: boolean;
   investmentDescriptionAsCashPayee?: boolean;
+  brazilMarketEnabled?: boolean;
   payeeContactLookupEnabled?: boolean;
   language?: string;
 }

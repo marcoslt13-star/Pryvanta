@@ -318,6 +318,9 @@ export class UsersService {
     if (dto.payeeContactLookupEnabled !== undefined) {
       patch.payeeContactLookupEnabled = dto.payeeContactLookupEnabled;
     }
+    if (dto.brazilMarketEnabled !== undefined) {
+      patch.brazilMarketEnabled = dto.brazilMarketEnabled;
+    }
     if (dto.weekStartsOn !== undefined) {
       patch.weekStartsOn = dto.weekStartsOn;
     }
@@ -1121,6 +1124,9 @@ export class UsersService {
       [userId],
     );
     deleted.transactionRules = result[1] ?? 0;
+
+    // Assets of the Brazilian market: the user's own registrations.
+    await manager.query("DELETE FROM br_assets WHERE user_id = $1", [userId]);
 
     // Financial institutions. accounts.institution_id is ON DELETE SET NULL,
     // so this is safe whether or not opts.deleteAccounts also removes the

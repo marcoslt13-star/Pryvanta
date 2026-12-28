@@ -1,0 +1,311 @@
+{
+  "page": {
+    "title": "Títulos do Brasil",
+    "subtitle": "Os títulos e fundos que você tem no mercado brasileiro.",
+    "newAsset": "+ Novo Título",
+    "searchPlaceholder": "Pesquisar por nome, emissor, taxa ou tipo",
+    "modalTitleNew": "Novo Título",
+    "modalTitleNewKind": "Novo: {kind}",
+    "modalTitleEditKind": "Editar: {kind}",
+    "chooseKind": "O que você quer cadastrar?",
+    "deleteTitle": "Excluir título",
+    "deleteMessage": "Excluir \"{name}\"? Não é possível desfazer.",
+    "disabledTitle": "Investimentos do mercado brasileiro desligados",
+    "disabledText": "Ligue \"Investimentos do mercado brasileiro\" em Configurações para cadastrar seus títulos.",
+    "openSettings": "Abrir configurações",
+    "toasts": {
+      "loadFailed": "Falha ao carregar os títulos",
+      "saveFailed": "Falha ao salvar o título",
+      "deleteFailed": "Falha ao excluir o título",
+      "created": "Título criado com sucesso",
+      "updated": "Título atualizado com sucesso",
+      "deleted": "Título excluído"
+    }
+  },
+  "list": {
+    "empty": "Sem títulos",
+    "noMatch": "Nenhum título encontrado",
+    "actions": "Ações",
+    "rate": "Taxa",
+    "issuer": "Emissor ou gestor",
+    "noRate": "Não se aplica",
+    "noMaturity": "Sem vencimento"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ e Educa+"
+    },
+    "bank": {
+      "title": "CDB, LCI ou LCA",
+      "text": "Títulos emitidos por bancos"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "Certificado de Recebíveis do Agronegócio"
+    },
+    "fund": {
+      "title": "Fundo de investimento",
+      "text": "Fundos que você tem"
+    }
+  },
+  "section": {
+    "title": "Título",
+    "costs": "Custos",
+    "yield": "Rendimento",
+    "issue": "Emissão",
+    "fund": "Fundo",
+    "tax": "Imposto",
+    "redemption": "Resgate",
+    "details": "Mais detalhes",
+    "optional": "(opcional)"
+  },
+  "field": {
+    "product": "Tipo",
+    "name": "Nome",
+    "fundName": "Nome do fundo",
+    "yieldBase": "Rende conforme",
+    "coupon": "Paga juros semestrais?",
+    "conversionDate": "Data de conversão",
+    "maturityDate": "Vencimento",
+    "brokerFeeKind": "A corretora cobra taxa?",
+    "brokerFeeAmount": "Valor da taxa (R$)",
+    "brokerFeePercent": "Taxa da corretora (%)",
+    "bankIssuer": "Emissor",
+    "securitiser": "Securitizadora",
+    "debtorName": "Empresa devedora",
+    "issueNumber": "Número da emissão",
+    "series": "Série",
+    "issueDate": "Data de emissão",
+    "rateForm": "Forma da taxa",
+    "rate": {
+      "CDI_PERCENT": "Percentual do CDI (%)",
+      "CDI_PLUS": "Taxa: CDI + (% ao ano)",
+      "IPCA_PLUS": "Taxa: IPCA + (% ao ano)",
+      "SELIC_PLUS": "Taxa: Selic + (% ao ano)",
+      "PREFIXED": "Taxa prefixada (% ao ano)"
+    },
+    "interestPayment": "Pagamento de juros",
+    "firstInterestDate": "Primeiro pagamento de juros",
+    "liquidity": "Liquidez",
+    "graceEndDate": "Fim da carência",
+    "principalRepayment": "Devolução do principal",
+    "paymentSchedule": "Datas ou percentuais das parcelas",
+    "distributor": "Banco ou corretora que vendeu",
+    "issuerRegistryNumber": "CNPJ do emissor",
+    "securitiserRegistry": "CNPJ da securitizadora",
+    "code": "Código do título",
+    "craCode": "Código do CRA",
+    "isin": "ISIN",
+    "nominalValue": "Valor nominal",
+    "dayCount": "Contagem de dias",
+    "ipcaReference": "Mês de referência do IPCA",
+    "fgcCoverage": "Elegível ao FGC",
+    "guarantee": "Garantias",
+    "trustee": "Agente fiduciário",
+    "referenceDocument": "Documento de referência",
+    "note": "Observações",
+    "fundRegistryNumber": "CNPJ do fundo ou da classe",
+    "fundCategory": "Categoria",
+    "fundStructure": "O extrato indica classe ou subclasse?",
+    "fundClass": "Nome da classe ou subclasse",
+    "taxRegime": "Classificação tributária",
+    "comeCotas": "Come-cotas",
+    "quotationDays": "Cotização (dias)",
+    "settlementDays": "Pagamento após a cotização (dias)",
+    "administrator": "Administrador",
+    "manager": "Gestor",
+    "anbimaCode": "Código ANBIMA",
+    "benchmark": "Índice de referência",
+    "riskRating": "Classificação de risco",
+    "adminFeePercent": "Taxa de administração (% ao ano)",
+    "performanceFee": "Taxa de performance",
+    "startDate": "Data de início",
+    "currencyCode": "Moeda"
+  },
+  "hint": {
+    "conversion": "Quando os pagamentos mensais começam. Dá o ano do nome.",
+    "bankIssuer": "Quem emitiu o título, não quem vendeu.",
+    "exemption": "Define a isenção do imposto.",
+    "securitiser": "Empresa que emitiu o CRA.",
+    "debtor": "Quem paga a dívida, se identificada.",
+    "firstInterest": "Define os meses dos pagamentos seguintes.",
+    "fgc": "Informativo: não altera o ganho.",
+    "fundName": "Como aparece no extrato.",
+    "taxRegime": "Consta no regulamento ou na lâmina.",
+    "quotation": "Dias até definir o valor da cota.",
+    "settlement": "Dias até o dinheiro cair na conta.",
+    "quotaFee": "Informativa: já descontada na cota.",
+    "suggestedName": "Sugestão preenchida conforme você monta o título. Pode editar.",
+    "ownName": "Nome escolhido por você.",
+    "restoreName": "Voltar ao sugerido"
+  },
+  "form": {
+    "back": "Voltar",
+    "submitCreate": "Criar título",
+    "submitUpdate": "Atualizar título"
+  },
+  "validation": {
+    "required": "Preencha este campo",
+    "cnpj": "Este CNPJ não é válido",
+    "isin": "Este ISIN não é válido",
+    "maturityAfterIssue": "O vencimento deve ser posterior à emissão",
+    "maturityAfterConversion": "O vencimento deve ser posterior à conversão",
+    "interestAfterIssue": "O primeiro pagamento deve ser posterior à emissão",
+    "interestByMaturity": "O primeiro pagamento deve ser até o vencimento",
+    "graceByMaturity": "A carência deve terminar até o vencimento",
+    "check": "Confira {count, plural, one {o campo marcado} other {os # campos marcados}}."
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "Fundo"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "Tesouro Prefixado com Juros Semestrais",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "Tesouro IPCA+ com Juros Semestrais",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "{rate}% do CDI",
+    "CDI_PLUS": "CDI + {rate}%",
+    "IPCA_PLUS": "IPCA + {rate}%",
+    "SELIC_PLUS": "Selic + {rate}%",
+    "PREFIXED": "{rate}% ao ano"
+  },
+  "option": {
+    "confirm": "A confirmar",
+    "yieldBase": {
+      "IPCA": "Inflação (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "Taxa fixa (Prefixado)",
+      "RENDA_MAIS": "Aposentadoria (RendA+)",
+      "EDUCA_MAIS": "Educação (Educa+)"
+    },
+    "coupon": {
+      "NO": "Não",
+      "YES": "Sim"
+    },
+    "brokerFeeKind": {
+      "NONE": "Não cobra",
+      "PERCENT_YEAR": "Percentual ao ano",
+      "PERCENT_TRADE": "Percentual por operação",
+      "FIXED": "Valor fixo"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "% do CDI",
+      "CDI_PLUS": "CDI + taxa",
+      "IPCA_PLUS": "IPCA + taxa",
+      "PREFIXED": "Prefixada"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "No vencimento",
+      "MONTHLY": "Mensal",
+      "QUARTERLY": "Trimestral",
+      "SEMIANNUAL": "Semestral",
+      "ANNUAL": "Anual",
+      "OTHER": "Outro"
+    },
+    "liquidity": {
+      "AT_MATURITY": "No vencimento",
+      "DAILY": "Diária",
+      "AFTER_GRACE": "Após a carência"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "No vencimento",
+      "INSTALLMENTS": "Em parcelas"
+    },
+    "dayCount": {
+      "BUS_252": "Dias úteis (252)",
+      "CAL_360": "Dias corridos (360)",
+      "CAL_365": "Dias corridos (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "Mês anterior",
+      "TWO_MONTHS_BEFORE": "Dois meses antes"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "Elegível",
+      "NOT_ELIGIBLE": "Não elegível"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "Renda fixa",
+      "MULTIMARKET": "Multimercado",
+      "EQUITY": "Ações",
+      "FX": "Cambial",
+      "OTHER": "Outra"
+    },
+    "fundStructure": {
+      "NONE": "Não",
+      "CLASS": "Classe",
+      "SUBCLASS": "Subclasse"
+    },
+    "taxRegime": {
+      "LONG_TERM": "Longo prazo",
+      "SHORT_TERM": "Curto prazo",
+      "EQUITY": "Ações",
+      "EXEMPT": "Isento ou regra própria"
+    },
+    "comeCotas": {
+      "SUBJECT": "Sujeito",
+      "NOT_SUBJECT": "Não sujeito",
+      "NOT_APPLICABLE": "Não aplicável"
+    }
+  },
+  "summary": {
+    "title": "Resumo",
+    "noName": "Sem nome",
+    "notFilled": "Não preenchido",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "Juros em",
+    "discounts": "Descontos no ganho líquido",
+    "equityComeCotas": "Fundo de ações normalmente não tem come-cotas. Confira o regulamento."
+  },
+  "discount": {
+    "incomeTax": "Imposto de renda",
+    "iof": "IOF",
+    "custodyFee": "Custódia da B3",
+    "broker": "Corretora",
+    "otherFees": "Outras taxas",
+    "principal": "Principal devolvido",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "Administração e performance"
+  },
+  "discountText": {
+    "regressive": "22,5% a 15% sobre o rendimento, conforme o prazo de cada compra.",
+    "regressiveCoupon": "22,5% a 15% sobre o rendimento, conforme o prazo de cada compra. Também é retido em cada pagamento de juros.",
+    "exemptUnknown": "Informe a data de emissão para saber.",
+    "fivePercent": "5% sobre o rendimento.",
+    "exemptIfPaid": "Isento se a compra também foi paga até 31/12/2026. Depois disso, 5%.",
+    "iofEarly": "Só se resgatar antes de 30 dias.",
+    "iofZero": "Alíquota zero.",
+    "custody": "0,20% ao ano, cobrada na venda, no vencimento ou nos juros.",
+    "custodySelic": "0,20% ao ano sobre o que passar de R$ 10 mil por CPF.",
+    "custodyIncome": "Regra própria, com faixa de isenção na renda mensal.",
+    "toConfirm": "A confirmar",
+    "brokerNone": "Sem cobrança.",
+    "brokerCharges": "Conforme informado no cadastro.",
+    "none": "Nenhuma prevista.",
+    "notGain": "Não é ganho: volta o que você investiu.",
+    "fundLong": "22,5% a 15% sobre o rendimento, conforme o prazo.",
+    "fundShort": "22,5% ou 20% sobre o rendimento, conforme o prazo.",
+    "fundEquity": "15% sobre o rendimento, no resgate.",
+    "fundExempt": "Conforme o documento do fundo.",
+    "comeCotasLong": "15% em maio e novembro. Reduz as cotas e é abatido do imposto no resgate.",
+    "comeCotasShort": "20% em maio e novembro. Reduz as cotas e é abatido do imposto no resgate.",
+    "comeCotas": "Em maio e novembro. Reduz as cotas e é abatido do imposto no resgate.",
+    "noAdvance": "Sem antecipação de imposto.",
+    "alreadyInQuota": "Já descontadas na cota. Não são subtraídas de novo."
+  },
+  "duplicate": {
+    "title": "Parece um título que você já tem",
+    "hint": "Você pode salvar mesmo assim."
+  }
+}

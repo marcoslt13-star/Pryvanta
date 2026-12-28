@@ -1,0 +1,311 @@
+{
+  "page": {
+    "title": "[XX-Brazilian securities-XX]",
+    "subtitle": "[XX-The securities and funds you hold in the Brazilian market.-XX]",
+    "newAsset": "[XX-+ New Security-XX]",
+    "searchPlaceholder": "[XX-Search by name, issuer, rate or type-XX]",
+    "modalTitleNew": "[XX-New Security-XX]",
+    "modalTitleNewKind": "[XX-New: {kind}-XX]",
+    "modalTitleEditKind": "[XX-Edit: {kind}-XX]",
+    "chooseKind": "[XX-What do you want to register?-XX]",
+    "deleteTitle": "[XX-Delete Security-XX]",
+    "deleteMessage": "[XX-Delete \"{name}\"? This cannot be undone.-XX]",
+    "disabledTitle": "[XX-The Brazilian market is turned off-XX]",
+    "disabledText": "[XX-Turn on \"Brazilian market investments\" in Settings to register your securities.-XX]",
+    "openSettings": "[XX-Open Settings-XX]",
+    "toasts": {
+      "loadFailed": "[XX-Failed to load securities-XX]",
+      "saveFailed": "[XX-Failed to save security-XX]",
+      "deleteFailed": "[XX-Failed to delete security-XX]",
+      "created": "[XX-Security created successfully-XX]",
+      "updated": "[XX-Security updated successfully-XX]",
+      "deleted": "[XX-Security deleted-XX]"
+    }
+  },
+  "list": {
+    "empty": "[XX-No securities-XX]",
+    "noMatch": "[XX-No security matches your search-XX]",
+    "actions": "[XX-Actions-XX]",
+    "rate": "[XX-Rate-XX]",
+    "issuer": "[XX-Issuer or manager-XX]",
+    "noRate": "[XX-Not applicable-XX]",
+    "noMaturity": "[XX-No maturity-XX]"
+  },
+  "kind": {
+    "treasury": {
+      "title": "[XX-Tesouro Direto-XX]",
+      "text": "[XX-Selic, Prefixado, IPCA+, RendA+ and Educa+-XX]"
+    },
+    "bank": {
+      "title": "[XX-CDB, LCI or LCA-XX]",
+      "text": "[XX-Securities issued by banks-XX]"
+    },
+    "cra": {
+      "title": "[XX-CRA-XX]",
+      "text": "[XX-Agribusiness receivables certificate-XX]"
+    },
+    "fund": {
+      "title": "[XX-Investment fund-XX]",
+      "text": "[XX-Funds you hold-XX]"
+    }
+  },
+  "section": {
+    "title": "[XX-Security-XX]",
+    "costs": "[XX-Costs-XX]",
+    "yield": "[XX-Yield-XX]",
+    "issue": "[XX-Issue-XX]",
+    "fund": "[XX-Fund-XX]",
+    "tax": "[XX-Tax-XX]",
+    "redemption": "[XX-Redemption-XX]",
+    "details": "[XX-More details-XX]",
+    "optional": "[XX-(optional)-XX]"
+  },
+  "field": {
+    "product": "[XX-Type-XX]",
+    "name": "[XX-Name-XX]",
+    "fundName": "[XX-Fund name-XX]",
+    "yieldBase": "[XX-Yields by-XX]",
+    "coupon": "[XX-Pays semiannual interest?-XX]",
+    "conversionDate": "[XX-Conversion date-XX]",
+    "maturityDate": "[XX-Maturity-XX]",
+    "brokerFeeKind": "[XX-Does the broker charge a fee?-XX]",
+    "brokerFeeAmount": "[XX-Fee amount (R$)-XX]",
+    "brokerFeePercent": "[XX-Broker fee (%)-XX]",
+    "bankIssuer": "[XX-Issuer-XX]",
+    "securitiser": "[XX-Securitiser-XX]",
+    "debtorName": "[XX-Debtor company-XX]",
+    "issueNumber": "[XX-Issue number-XX]",
+    "series": "[XX-Series-XX]",
+    "issueDate": "[XX-Issue date-XX]",
+    "rateForm": "[XX-Rate form-XX]",
+    "rate": {
+      "CDI_PERCENT": "[XX-Percentage of the CDI (%)-XX]",
+      "CDI_PLUS": "[XX-Rate: CDI + (% a year)-XX]",
+      "IPCA_PLUS": "[XX-Rate: IPCA + (% a year)-XX]",
+      "SELIC_PLUS": "[XX-Rate: Selic + (% a year)-XX]",
+      "PREFIXED": "[XX-Fixed rate (% a year)-XX]"
+    },
+    "interestPayment": "[XX-Interest payment-XX]",
+    "firstInterestDate": "[XX-First interest payment-XX]",
+    "liquidity": "[XX-Liquidity-XX]",
+    "graceEndDate": "[XX-End of grace period-XX]",
+    "principalRepayment": "[XX-Return of principal-XX]",
+    "paymentSchedule": "[XX-Instalment dates or percentages-XX]",
+    "distributor": "[XX-Bank or broker that sold it-XX]",
+    "issuerRegistryNumber": "[XX-Issuer CNPJ-XX]",
+    "securitiserRegistry": "[XX-Securitiser CNPJ-XX]",
+    "code": "[XX-Security code-XX]",
+    "craCode": "[XX-CRA code-XX]",
+    "isin": "[XX-ISIN-XX]",
+    "nominalValue": "[XX-Nominal value-XX]",
+    "dayCount": "[XX-Day count-XX]",
+    "ipcaReference": "[XX-IPCA reference month-XX]",
+    "fgcCoverage": "[XX-Eligible for the FGC guarantee-XX]",
+    "guarantee": "[XX-Guarantees-XX]",
+    "trustee": "[XX-Fiduciary agent-XX]",
+    "referenceDocument": "[XX-Reference document-XX]",
+    "note": "[XX-Note-XX]",
+    "fundRegistryNumber": "[XX-Fund or class CNPJ-XX]",
+    "fundCategory": "[XX-Category-XX]",
+    "fundStructure": "[XX-Does the statement show a class or subclass?-XX]",
+    "fundClass": "[XX-Class or subclass name-XX]",
+    "taxRegime": "[XX-Tax classification-XX]",
+    "comeCotas": "[XX-Periodic fund tax (come-cotas)-XX]",
+    "quotationDays": "[XX-Quotation (days)-XX]",
+    "settlementDays": "[XX-Payment after quotation (days)-XX]",
+    "administrator": "[XX-Administrator-XX]",
+    "manager": "[XX-Manager-XX]",
+    "anbimaCode": "[XX-ANBIMA code-XX]",
+    "benchmark": "[XX-Benchmark-XX]",
+    "riskRating": "[XX-Risk rating-XX]",
+    "adminFeePercent": "[XX-Administration fee (% a year)-XX]",
+    "performanceFee": "[XX-Performance fee-XX]",
+    "startDate": "[XX-Start date-XX]",
+    "currencyCode": "[XX-Currency-XX]"
+  },
+  "hint": {
+    "conversion": "[XX-When the monthly payments start. It gives the year in the name.-XX]",
+    "bankIssuer": "[XX-Who issued it, not who sold it.-XX]",
+    "exemption": "[XX-Decides the income tax exemption.-XX]",
+    "securitiser": "[XX-The company that issued the CRA.-XX]",
+    "debtor": "[XX-Who pays the debt, if identified.-XX]",
+    "firstInterest": "[XX-Sets the months of the later payments.-XX]",
+    "fgc": "[XX-For information: it does not change the gain.-XX]",
+    "fundName": "[XX-As the statement shows it.-XX]",
+    "taxRegime": "[XX-Stated in the rules or the fact sheet.-XX]",
+    "quotation": "[XX-Days until the quota value is set.-XX]",
+    "settlement": "[XX-Days until the money reaches the account.-XX]",
+    "quotaFee": "[XX-For information: already taken from the quota.-XX]",
+    "suggestedName": "[XX-Suggested as you fill in the security. You may edit it.-XX]",
+    "ownName": "[XX-A name you chose.-XX]",
+    "restoreName": "[XX-Use the suggestion-XX]"
+  },
+  "form": {
+    "back": "[XX-Back-XX]",
+    "submitCreate": "[XX-Create Security-XX]",
+    "submitUpdate": "[XX-Update Security-XX]"
+  },
+  "validation": {
+    "required": "[XX-Fill in this field-XX]",
+    "cnpj": "[XX-This is not a valid CNPJ-XX]",
+    "isin": "[XX-This is not a valid ISIN-XX]",
+    "maturityAfterIssue": "[XX-The maturity must be after the issue date-XX]",
+    "maturityAfterConversion": "[XX-The maturity must be after the conversion date-XX]",
+    "interestAfterIssue": "[XX-The first payment must be after the issue date-XX]",
+    "interestByMaturity": "[XX-The first payment must be by the maturity-XX]",
+    "graceByMaturity": "[XX-The grace period must end by the maturity-XX]",
+    "check": "[XX-Check {count, plural, one {the marked field} other {the # marked fields}}.-XX]"
+  },
+  "product": {
+    "CDB": "[XX-CDB-XX]",
+    "LCI": "[XX-LCI-XX]",
+    "LCA": "[XX-LCA-XX]",
+    "TESOURO_DIRETO": "[XX-Tesouro Direto-XX]",
+    "CRA": "[XX-CRA-XX]",
+    "FUND": "[XX-Fund-XX]"
+  },
+  "titleKind": {
+    "SELIC": "[XX-Tesouro Selic-XX]",
+    "PREFIXADO": "[XX-Tesouro Prefixado-XX]",
+    "PREFIXADO_JUROS": "[XX-Tesouro Prefixado with semiannual interest-XX]",
+    "IPCA": "[XX-Tesouro IPCA+-XX]",
+    "IPCA_JUROS": "[XX-Tesouro IPCA+ with semiannual interest-XX]",
+    "RENDA_MAIS": "[XX-Tesouro RendA+-XX]",
+    "EDUCA_MAIS": "[XX-Tesouro Educa+-XX]"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "[XX-{rate}% of CDI-XX]",
+    "CDI_PLUS": "[XX-CDI + {rate}%-XX]",
+    "IPCA_PLUS": "[XX-IPCA + {rate}%-XX]",
+    "SELIC_PLUS": "[XX-Selic + {rate}%-XX]",
+    "PREFIXED": "[XX-{rate}% a year-XX]"
+  },
+  "option": {
+    "confirm": "[XX-To confirm-XX]",
+    "yieldBase": {
+      "IPCA": "[XX-Inflation (IPCA+)-XX]",
+      "SELIC": "[XX-Selic-XX]",
+      "PREFIXADO": "[XX-Fixed rate (Prefixado)-XX]",
+      "RENDA_MAIS": "[XX-Retirement (RendA+)-XX]",
+      "EDUCA_MAIS": "[XX-Education (Educa+)-XX]"
+    },
+    "coupon": {
+      "NO": "[XX-No-XX]",
+      "YES": "[XX-Yes-XX]"
+    },
+    "brokerFeeKind": {
+      "NONE": "[XX-No fee-XX]",
+      "PERCENT_YEAR": "[XX-Percentage a year-XX]",
+      "PERCENT_TRADE": "[XX-Percentage per trade-XX]",
+      "FIXED": "[XX-Fixed amount-XX]"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "[XX-% of CDI-XX]",
+      "CDI_PLUS": "[XX-CDI + rate-XX]",
+      "IPCA_PLUS": "[XX-IPCA + rate-XX]",
+      "PREFIXED": "[XX-Fixed rate-XX]"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "[XX-At maturity-XX]",
+      "MONTHLY": "[XX-Monthly-XX]",
+      "QUARTERLY": "[XX-Quarterly-XX]",
+      "SEMIANNUAL": "[XX-Every six months-XX]",
+      "ANNUAL": "[XX-Yearly-XX]",
+      "OTHER": "[XX-Other-XX]"
+    },
+    "liquidity": {
+      "AT_MATURITY": "[XX-At maturity-XX]",
+      "DAILY": "[XX-Daily-XX]",
+      "AFTER_GRACE": "[XX-After the grace period-XX]"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "[XX-At maturity-XX]",
+      "INSTALLMENTS": "[XX-In instalments-XX]"
+    },
+    "dayCount": {
+      "BUS_252": "[XX-Business days (252)-XX]",
+      "CAL_360": "[XX-Calendar days (360)-XX]",
+      "CAL_365": "[XX-Calendar days (365)-XX]"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "[XX-Previous month-XX]",
+      "TWO_MONTHS_BEFORE": "[XX-Two months before-XX]"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "[XX-Eligible-XX]",
+      "NOT_ELIGIBLE": "[XX-Not eligible-XX]"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "[XX-Fixed income-XX]",
+      "MULTIMARKET": "[XX-Multimarket-XX]",
+      "EQUITY": "[XX-Equity-XX]",
+      "FX": "[XX-Currency-XX]",
+      "OTHER": "[XX-Other-XX]"
+    },
+    "fundStructure": {
+      "NONE": "[XX-No-XX]",
+      "CLASS": "[XX-Class-XX]",
+      "SUBCLASS": "[XX-Subclass-XX]"
+    },
+    "taxRegime": {
+      "LONG_TERM": "[XX-Long-term-XX]",
+      "SHORT_TERM": "[XX-Short-term-XX]",
+      "EQUITY": "[XX-Equity-XX]",
+      "EXEMPT": "[XX-Exempt or own rule-XX]"
+    },
+    "comeCotas": {
+      "SUBJECT": "[XX-Subject-XX]",
+      "NOT_SUBJECT": "[XX-Not subject-XX]",
+      "NOT_APPLICABLE": "[XX-Not applicable-XX]"
+    }
+  },
+  "summary": {
+    "title": "[XX-Summary-XX]",
+    "noName": "[XX-No name yet-XX]",
+    "notFilled": "[XX-Not filled in-XX]",
+    "treasury": "[XX-Tesouro Nacional-XX]",
+    "interestOn": "[XX-Interest on-XX]",
+    "discounts": "[XX-Discounts from the net gain-XX]",
+    "equityComeCotas": "[XX-An equity fund usually has no periodic tax. Check its rules.-XX]"
+  },
+  "discount": {
+    "incomeTax": "[XX-Income tax-XX]",
+    "iof": "[XX-IOF-XX]",
+    "custodyFee": "[XX-B3 custody-XX]",
+    "broker": "[XX-Broker-XX]",
+    "otherFees": "[XX-Other fees-XX]",
+    "principal": "[XX-Principal returned-XX]",
+    "comeCotasTax": "[XX-Come-cotas-XX]",
+    "fundFees": "[XX-Administration and performance-XX]"
+  },
+  "discountText": {
+    "regressive": "[XX-22.5% to 15% of the yield, by each purchase's holding period.-XX]",
+    "regressiveCoupon": "[XX-22.5% to 15% of the yield, by each purchase's holding period. Also withheld on each interest payment.-XX]",
+    "exemptUnknown": "[XX-Enter the issue date to know.-XX]",
+    "fivePercent": "[XX-5% of the yield.-XX]",
+    "exemptIfPaid": "[XX-Exempt if the purchase was also paid by 31 December 2026. After that, 5%.-XX]",
+    "iofEarly": "[XX-Only on a redemption within 30 days.-XX]",
+    "iofZero": "[XX-Zero rate.-XX]",
+    "custody": "[XX-0.20% a year, charged on sale, at maturity or on interest.-XX]",
+    "custodySelic": "[XX-0.20% a year on what exceeds R$ 10,000 per person.-XX]",
+    "custodyIncome": "[XX-Its own rule, with an exempt band on the monthly income.-XX]",
+    "toConfirm": "[XX-To confirm-XX]",
+    "brokerNone": "[XX-No charge.-XX]",
+    "brokerCharges": "[XX-As informed in the form.-XX]",
+    "none": "[XX-None expected.-XX]",
+    "notGain": "[XX-Not a gain: it is what you invested.-XX]",
+    "fundLong": "[XX-22.5% to 15% of the yield, by holding period.-XX]",
+    "fundShort": "[XX-22.5% or 20% of the yield, by holding period.-XX]",
+    "fundEquity": "[XX-15% of the yield, on redemption.-XX]",
+    "fundExempt": "[XX-As the fund's documents say.-XX]",
+    "comeCotasLong": "[XX-15% in May and November. It reduces your quotas and is deducted from the tax on redemption.-XX]",
+    "comeCotasShort": "[XX-20% in May and November. It reduces your quotas and is deducted from the tax on redemption.-XX]",
+    "comeCotas": "[XX-In May and November. It reduces your quotas and is deducted from the tax on redemption.-XX]",
+    "noAdvance": "[XX-No tax in advance.-XX]",
+    "alreadyInQuota": "[XX-Already taken from the quota. Not subtracted again.-XX]"
+  },
+  "duplicate": {
+    "title": "[XX-This looks like a security you already have-XX]",
+    "hint": "[XX-You can still save it.-XX]"
+  }
+}

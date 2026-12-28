@@ -61,6 +61,7 @@ export const DOCS_LINKS = {
   emailReceipts: { page: 'email-receipts' },
   helpInApp: { page: 'getting-started', section: 'getting-help-in-the-app' },
   commandPalette: { page: 'getting-started', section: 'searching-the-guide' },
+  brInvestmentAssets: { page: 'investments', section: 'brazilian-market-securities' },
   importTransactions: { page: 'importing-transactions' },
   importCsvMapping: { page: 'importing-transactions', section: 'step-2-csv-column-mapping' },
   importAmountSign: { page: 'importing-transactions', section: 'amounts-have-wrong-sign' },

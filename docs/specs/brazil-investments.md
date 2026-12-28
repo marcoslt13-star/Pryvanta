@@ -15,7 +15,7 @@ changing anything here.
 | Id | Assumption | If refused |
 |---|---|---|
 | A1 | The module has its own tables, services and screens; it shares only users, accounts, institutions, currencies, attachments, the exact-decimal type and the calendar primitives of `backend/src/bonds` | Sections 2 and 7 change |
-| A2 | The contracted rate belongs to the application, not to the asset | Section 2 changes |
+| A2 | Decided 2026-12-28: the contracted rate belongs to the asset. The same paper bought at another rate is another asset | Settled |
 | A3 | CDI, Selic and IPCA come from the Banco Central. This is a new outbound provider and needs explicit authorisation; until then balances are informed by the user | Stage 6 is dropped |
 | A4 | The screens follow Pryvanta's own theme and navigation, with a live summary beside the form | Screens change only |
 
@@ -38,8 +38,8 @@ Tesouro Direto, CRA and fixed-income funds, which the user holds today.
 
 | Concept | Holds | Never holds |
 |---|---|---|
-| Asset | Product, name, official name, issuer, issuer registry number, code, currency, indexer, maturity where the instrument has one | Account, amount, quantity, balance |
-| Application (lot) | Asset, account, application date, issue date, integralisation date, amount, quantity, unit price, contracted rate, acquisition costs, data origin | |
+| Asset | Product, name, issuer, registry numbers and codes, currency, contracted rate and its form, maturity where the instrument has one, payment terms | Account, amount, quantity, balance |
+| Application (lot) | Asset, account, application date, issue date, integralisation date, amount, quantity, unit price, acquisition costs, data origin | |
 | Event | Type, trade date, settlement date, gross, income tax, IOF, fees, net, quantity, settlement account, note, attachment, reversed event | |
 | Allocation | Which lots an event consumed, and how much principal, quantity and cost of each | |
 | Valuation | Application, date, gross balance or unit price, origin | A movement of money |
@@ -57,35 +57,35 @@ Every figure carries its origin: `INFORMED`, `IMPORTED`, `CALCULATED`,
 ### 2.1 The asset registration screen comes first
 
 Everything else depends on the asset, so this screen is defined and built
-first. It registers the instrument only: account, application date, amount,
-quantity and contracted rate (A2) belong to the application. The user approved
-the fields below on 2026-12-28, with the rate on the application.
+first. It registers the instrument only: account, application date, amount and
+quantity belong to the application. The user approved the screens on 2026-12-28.
 
-Choosing the product decides which blocks appear.
+The user first chooses one of four forms. A tax rate is never typed: a side
+panel says which discounts will apply to the net gain.
 
-| Block | Fields (* required) |
-|---|---|
-| Common to all | Product*, name* (generated, editable), official name, issuer*, issuer registry number, code or ISIN, currency* (BRL), note |
-| CDB, LCI, LCA | Remuneration kind* (fixed, floating, hybrid), indexer* unless fixed, maturity*, interest payment*, grace period, early redemption allowed* |
-| Tesouro Direto | Title kind*, maturity*, conversion date for RendA+ and Educa+; indexer and coupon follow from the kind |
-| CRA | Series*, issue number, issue date*, maturity*, indexer*, coupon and amortisation schedule, nominal value, guarantee |
-| Fund | Fund registry number*, administrator, manager, class, tax regime*, quotation and settlement days, benchmark |
+| Form | Main fields (* required, + conditional) | Optional details |
+|---|---|---|
+| Tesouro Direto | Title kind* (yield base and semiannual coupon), conversion date+ (RendA+, Educa+), maturity*, contracted rate*, broker fee kind, broker fee value+ | Distributor, ISIN, issue date, nominal value, reference document, note |
+| CDB, LCI, LCA | Product*, issuer*, issue date+ (LCI, LCA), maturity*, rate form*, rate*, interest payment*, first interest date+, liquidity*, grace end date+ | Distributor, issuer registry number, code, issue date (CDB), day count, IPCA reference+, FGC, guarantee, reference document, note |
+| CRA | Securitiser*, debtor, issue number*, series*, issue date*, maturity*, rate form*, rate*, interest payment*, first interest date+, principal repayment, instalments+ | Code, ISIN, distributor, nominal value, day count, IPCA reference+, guarantee, trustee, registry number, reference document, note |
+| Fund | Name*, registry number*, category*, structure*, class name+, tax classification, come-cotas, quotation days*, settlement days* | Administrator, manager, distributor, ANBIMA code, benchmark, risk rating, administration and performance fees (informative: already in the quota), start date, currency, reference document, note |
+
+An unconfirmed choice is stored as `null` and shown as "to confirm". It is
+never replaced by a default.
 
 Behaviour:
 
-- A live summary and the generated name sit beside the form.
-- The list of saved assets is searchable and marks the product.
-- A likely duplicate (same product, issuer, indexer and maturity, or the same
-  registry number) warns and does not block.
-- Changing the product clears the fields the new one does not have, after a
-  warning.
-- A tax badge is informative and never typed. An exemption is shown only on an
-  application, because it depends on that application's dates (5.1).
-- The technical payload is a collapsed diagnostic panel.
-- One column on a phone, with the summary collapsible.
+- The name is suggested from the fields, stays editable, and the suggestion can
+  be restored. A fund is named by the user. A calculation never reads the name.
+- A likely duplicate warns and does not block: fund by registry number and
+  class; CRA by securitiser, issue number and series; otherwise product,
+  issuer, maturity and rate (and the title kind for Tesouro).
+- The next interest dates are shown from the first one and the payment period.
+- The list is searchable and shows name, type, rate, issuer or manager and
+  maturity.
+- One column on a phone.
 
-The registry number check must accept the alphanumeric format of the CNPJ; the
-official rule is to be read before it is written.
+The registry number check accepts the alphanumeric CNPJ.
 
 ## 3. Proposed invariants
 

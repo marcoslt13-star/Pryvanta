@@ -192,6 +192,11 @@ export function PreferencesSection({ preferences, onPreferencesUpdated }: Prefer
     preferences.lockReconciledTransactions ?? false,
     commitPreference,
   );
+  const brazilMarketEnabled = useSavedPreference(
+    'brazilMarketEnabled',
+    preferences.brazilMarketEnabled ?? false,
+    commitPreference,
+  );
   const investmentDescriptionAsCashPayee = useSavedPreference(
     'investmentDescriptionAsCashPayee',
     preferences.investmentDescriptionAsCashPayee ?? false,
@@ -473,6 +478,23 @@ export function PreferencesSection({ preferences, onPreferencesUpdated }: Prefer
                 </span>
               </label>
               <InfoTooltip text={t('investmentDescriptionAsCashPayeeTooltip')} />
+            </div>
+
+            <div className="flex items-center">
+              <label
+                htmlFor="brazilMarketEnabled"
+                className="flex items-center gap-2 cursor-pointer"
+              >
+                <ToggleSwitch
+                  checked={brazilMarketEnabled.value}
+                  onChange={brazilMarketEnabled.set}
+                  label={t('brazilMarketLabel')}
+                />
+                <span className="text-sm text-gray-900 dark:text-gray-100">
+                  {t('brazilMarketLabel')}
+                </span>
+              </label>
+              <InfoTooltip text={t('brazilMarketTooltip')} />
             </div>
           </div>
         </div>

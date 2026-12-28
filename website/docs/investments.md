@@ -444,6 +444,27 @@ The rows of one exercise belong together, and each shows "From employee option e
 
 ---
 
+## Brazilian market securities
+
+Turn on **Brazilian market investments** in **Settings > Preferences** to see **Tools > Brazilian securities**.
+
+The register holds the security and its contracted terms. The account, the amount invested and the quantity belong to each application, which is not available yet.
+
+Click **+ New Security** and choose one of the four forms:
+
+| Form | What it registers |
+|---|---|
+| **Tesouro Direto** | What the title yields by, coupons, maturity, rate and the broker's fee |
+| **CDB, LCI or LCA** | Issuer, rate and its form, interest payment, liquidity and maturity |
+| **CRA** | Securitiser, issue and series, rate, interest payment and return of principal |
+| **Investment fund** | CNPJ, category, tax classification, come-cotas and redemption days |
+
+- The name is suggested as you fill in the security. You can type your own and go back to the suggestion. A fund is named by you.
+- **More details** holds the optional fields, such as codes, guarantees and the reference document.
+- The summary beside the form lists which discounts will apply to the net gain. No tax rate is typed, and nothing is calculated yet.
+- Anything you have not confirmed can stay as **To confirm**.
+- A security that looks like one you already have is flagged, and you can still save it.
+
 ## Securities Management
 
 Securities represent the stocks, ETFs, mutual funds, bonds, and other instruments you hold.

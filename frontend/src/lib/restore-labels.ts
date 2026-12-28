@@ -18,6 +18,7 @@ export const RESTORE_LABELS: Record<string, string | { translationKey: string }>
   payees: 'Payees',
   payeeAliases: 'Payee Aliases',
   accounts: 'Accounts',
+  brAssets: 'Brazilian Securities',
   tags: 'Tags',
   transactionRules: 'Transaction Rules',
   emailReceiptParsers: 'Email Receipt Parsers',

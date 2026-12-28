@@ -8,6 +8,7 @@ import {
   scale,
   scaleQty,
 } from "./support-backup-rule-kinds";
+import { BR_INVESTMENT_RULES } from "./support-backup-rules.br-investments";
 import { BUDGET_RULES } from "./support-backup-rules.budgets";
 import { CATEGORY_TAX_RULES } from "./support-backup-rules.category-tax";
 import { KMY_SYNC_RULES } from "./support-backup-rules.kmy-sync";
@@ -108,6 +109,7 @@ export const RULES: Record<string, TableRules> = {
     default_quote_provider: keep,
     recent_transactions_limit: keep,
     ai_bubble_enabled: keep,
+    brazil_market_enabled: keep,
     ai_trivia_enabled: keep,
     lock_reconciled_transactions: keep,
     payee_contact_lookup_enabled: keep,
@@ -743,6 +745,7 @@ export const RULES: Record<string, TableRules> = {
   ...PLANNING_RULES,
   // The warranty tables, likewise in their own file.
   ...WARRANTY_RULES,
+  ...BR_INVESTMENT_RULES,
   // The delivery tracking tables, likewise.
   ...DELIVERY_RULES,
   // Category groups and tax forms, likewise.

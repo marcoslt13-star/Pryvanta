@@ -626,6 +626,110 @@ CREATE TABLE institutions (
 
 CREATE INDEX idx_institutions_user ON institutions(user_id);
 
+-- Assets of the Brazilian market (docs/specs/brazil-investments.md section 2):
+-- the instrument and its contracted terms. Account, amount and quantity belong
+-- to the application.
+CREATE TABLE br_assets (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    product VARCHAR(20) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    issuer_name VARCHAR(255), -- a fund may name none
+    issuer_registry_number VARCHAR(14), -- CNPJ, stored without punctuation
+    code VARCHAR(40),
+    isin VARCHAR(12),
+    currency_code VARCHAR(3) NOT NULL REFERENCES currencies(code),
+    distributor VARCHAR(255),
+    reference_document VARCHAR(255),
+    note VARCHAR(2000),
+    -- Contracted terms. NULL in a choice column means "to confirm".
+    rate_form VARCHAR(12),
+    contracted_rate NUMERIC(12,4), -- percent; what it is of is rate_form
+    remuneration_kind VARCHAR(10),
+    indexer VARCHAR(10),
+    title_kind VARCHAR(30),
+    conversion_date DATE,
+    issue_date DATE,
+    maturity_date DATE,
+    interest_payment VARCHAR(12),
+    first_interest_date DATE,
+    liquidity VARCHAR(12),
+    grace_end_date DATE,
+    day_count VARCHAR(8),
+    ipca_reference VARCHAR(16),
+    fgc_coverage VARCHAR(12),
+    guarantee VARCHAR(255),
+    nominal_value NUMERIC(24,8),
+    broker_fee_kind VARCHAR(12),
+    broker_fee_value NUMERIC(24,8), -- percent, or an amount when FIXED
+    debtor_name VARCHAR(255),
+    issue_number VARCHAR(40),
+    series VARCHAR(40),
+    principal_repayment VARCHAR(14),
+    payment_schedule VARCHAR(1000),
+    trustee VARCHAR(255),
+    fund_registry_number VARCHAR(14), -- CNPJ of the fund or class
+    fund_category VARCHAR(16),
+    fund_structure VARCHAR(8),
+    fund_class VARCHAR(100),
+    tax_regime VARCHAR(20),
+    come_cotas VARCHAR(16),
+    quotation_days INTEGER,
+    settlement_days INTEGER,
+    administrator VARCHAR(255),
+    manager VARCHAR(255),
+    anbima_code VARCHAR(20),
+    benchmark VARCHAR(60),
+    risk_rating VARCHAR(40),
+    admin_fee_percent NUMERIC(12,4),
+    performance_fee VARCHAR(255),
+    start_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT br_assets_product_check CHECK (product IN (
+        'CDB','RDB','LC','LF','LCI','LCA','LCD','LIG',
+        'TESOURO_DIRETO','CRI','CRA','DEBENTURE','CPR',
+        'FUND','FIDC','FIP',
+        'SAVINGS','PENSION','COE','CRYPTO')),
+    CONSTRAINT br_assets_issuer_check CHECK (product = 'FUND' OR issuer_name IS NOT NULL),
+    CONSTRAINT br_assets_rate_form_check
+        CHECK (rate_form IN ('CDI_PERCENT','CDI_PLUS','IPCA_PLUS','SELIC_PLUS','PREFIXED')),
+    CONSTRAINT br_assets_remuneration_kind_check
+        CHECK (remuneration_kind IN ('FIXED','FLOATING','HYBRID')),
+    CONSTRAINT br_assets_indexer_check
+        CHECK (indexer IN ('PREFIXED','CDI','SELIC','IPCA','IGPM','TR')),
+    CONSTRAINT br_assets_title_kind_check CHECK (title_kind IN (
+        'SELIC','PREFIXADO','PREFIXADO_JUROS','IPCA','IPCA_JUROS','RENDA_MAIS','EDUCA_MAIS')),
+    CONSTRAINT br_assets_interest_payment_check
+        CHECK (interest_payment IN ('AT_MATURITY','MONTHLY','QUARTERLY','SEMIANNUAL','ANNUAL','OTHER')),
+    CONSTRAINT br_assets_liquidity_check
+        CHECK (liquidity IN ('AT_MATURITY','DAILY','AFTER_GRACE')),
+    CONSTRAINT br_assets_day_count_check
+        CHECK (day_count IN ('BUS_252','CAL_360','CAL_365')),
+    CONSTRAINT br_assets_ipca_reference_check
+        CHECK (ipca_reference IN ('PREVIOUS_MONTH','TWO_MONTHS_BEFORE')),
+    CONSTRAINT br_assets_fgc_coverage_check
+        CHECK (fgc_coverage IN ('ELIGIBLE','NOT_ELIGIBLE')),
+    CONSTRAINT br_assets_broker_fee_kind_check
+        CHECK (broker_fee_kind IN ('NONE','PERCENT_YEAR','PERCENT_TRADE','FIXED')),
+    CONSTRAINT br_assets_principal_repayment_check
+        CHECK (principal_repayment IN ('AT_MATURITY','INSTALLMENTS')),
+    CONSTRAINT br_assets_fund_category_check
+        CHECK (fund_category IN ('FIXED_INCOME','MULTIMARKET','EQUITY','FX','OTHER')),
+    CONSTRAINT br_assets_fund_structure_check
+        CHECK (fund_structure IN ('NONE','CLASS','SUBCLASS')),
+    CONSTRAINT br_assets_tax_regime_check
+        CHECK (tax_regime IN ('LONG_TERM','SHORT_TERM','EQUITY','EXEMPT')),
+    CONSTRAINT br_assets_come_cotas_check
+        CHECK (come_cotas IN ('SUBJECT','NOT_SUBJECT','NOT_APPLICABLE')),
+    CONSTRAINT br_assets_days_check
+        CHECK (COALESCE(quotation_days, 0) >= 0 AND COALESCE(settlement_days, 0) >= 0),
+    CONSTRAINT br_assets_values_check
+        CHECK (nominal_value > 0 AND broker_fee_value >= 0 AND admin_fee_percent >= 0)
+);
+
+CREATE INDEX idx_br_assets_user ON br_assets(user_id);
+
 -- Transactions
 CREATE TABLE transactions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -2225,6 +2329,7 @@ CREATE TABLE user_preferences (
     tax_year_start_month SMALLINT NOT NULL DEFAULT 1, -- the tax year starts on this month and day (category-tax-groups section 4)
     tax_year_start_day SMALLINT NOT NULL DEFAULT 1, -- clamped to the month's length by the reader
     bank_sync_time VARCHAR(5), -- HH:MM in the owner's time zone the daily bank sync runs at; NULL = 05:17 UTC
+    brazil_market_enabled BOOLEAN NOT NULL DEFAULT false, -- opt-in: investments of the Brazilian market
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT user_preferences_default_quote_provider_check
@@ -2675,6 +2780,7 @@ CREATE TRIGGER update_security_documents_updated_at BEFORE UPDATE ON security_do
 CREATE TRIGGER update_holdings_updated_at BEFORE UPDATE ON holdings FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE TRIGGER update_investment_transactions_updated_at BEFORE UPDATE ON investment_transactions FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE TRIGGER update_user_preferences_updated_at BEFORE UPDATE ON user_preferences FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+CREATE TRIGGER update_br_assets_updated_at BEFORE UPDATE ON br_assets FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE TRIGGER update_trusted_devices_updated_at BEFORE UPDATE ON trusted_devices FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE TRIGGER update_refresh_tokens_updated_at BEFORE UPDATE ON refresh_tokens FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 CREATE TRIGGER update_custom_reports_updated_at BEFORE UPDATE ON custom_reports FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
@@ -5918,6 +6024,7 @@ DECLARE
         'bank_sync_connections',
         'bank_sync_credentials',
         'bank_sync_provider_requests',
+        'br_assets',
         'bank_sync_simplefin_reads',
         'bank_sync_imported_transactions',
         'budgets',
@@ -7631,6 +7738,7 @@ AS $$
     UNION ALL SELECT 1 FROM scheduled_transactions
       WHERE currency_code = p_code OR original_currency_code = p_code
     UNION ALL SELECT 1 FROM budgets WHERE currency_code = p_code
+    UNION ALL SELECT 1 FROM br_assets WHERE currency_code = p_code
     UNION ALL SELECT 1 FROM warranties WHERE currency_code = p_code
     UNION ALL SELECT 1 FROM retirement_plans WHERE currency_code = p_code
     UNION ALL SELECT 1 FROM user_preferences WHERE default_currency = p_code
@@ -7677,6 +7785,7 @@ AS $$
     UNION ALL SELECT 1 FROM scheduled_transactions
       WHERE currency_code = p_code OR original_currency_code = p_code
     UNION ALL SELECT 1 FROM budgets WHERE currency_code = p_code
+    UNION ALL SELECT 1 FROM br_assets WHERE currency_code = p_code
     UNION ALL SELECT 1 FROM warranties WHERE currency_code = p_code
     UNION ALL SELECT 1 FROM retirement_plans WHERE currency_code = p_code
     UNION ALL SELECT 1 FROM user_preferences WHERE default_currency = p_code
@@ -7751,6 +7860,9 @@ AS $$
       JOIN retirement_plan_limits rl ON rl.id = rly.limit_id
       JOIN retirement_plans rp ON rp.id = rl.plan_id
       WHERE rp.currency_code = p_code
+    UNION ALL SELECT ba.nominal_value
+      FROM br_assets ba
+      WHERE ba.currency_code = p_code
   ) AS amounts
 $$;
 
@@ -7793,6 +7905,8 @@ AS $$
       WHERE (currency_code = p_code OR original_currency_code = p_code)
         AND user_id <> p_user_id
     UNION ALL SELECT 1 FROM budgets
+      WHERE currency_code = p_code AND user_id <> p_user_id
+    UNION ALL SELECT 1 FROM br_assets
       WHERE currency_code = p_code AND user_id <> p_user_id
     UNION ALL SELECT 1 FROM warranties
       WHERE currency_code = p_code AND user_id <> p_user_id
@@ -7895,6 +8009,7 @@ AS $$
     UNION SELECT currency_code FROM scheduled_transactions WHERE user_id = p_user_id
     UNION SELECT original_currency_code FROM scheduled_transactions WHERE user_id = p_user_id
     UNION SELECT currency_code FROM budgets WHERE user_id = p_user_id
+    UNION SELECT currency_code FROM br_assets WHERE user_id = p_user_id
     UNION SELECT currency_code FROM warranties WHERE user_id = p_user_id
     UNION SELECT currency_code FROM retirement_plans WHERE user_id = p_user_id
   ) referenced

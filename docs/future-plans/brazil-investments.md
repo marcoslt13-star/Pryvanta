@@ -16,7 +16,8 @@ ledger that is only appended to, and Brazilian tax rules with dates.
 
 - Stocks, ETFs, FIIs and BDRs stay where they are. The user holds none in Brazil
   today and expects to buy from 2027.
-- The specification's assumptions A1 to A4 await confirmation.
+- The specification's assumption A2 is settled (the rate belongs to the asset);
+  A1, A3 and A4 await confirmation.
 - No new infrastructure, dependency or outbound provider without authorisation.
 - Development and tests run on the user's Mac; production is never restored
   into.
@@ -41,18 +42,17 @@ user who has not switched the market on.
 
 | Stage | Delivers | Observed when done |
 |---|---|---|
-| 1 | Market switch, assets, applications, opening load, informed balances | The user's existing investments are listed one application at a time, with unknowns marked |
-| 2 | Ledger, redemption with lot choice, interest, amortisation, maturity, reversal | Redeeming one of four applications leaves three unchanged |
-| 3 | Net worth and report exclusion | Totals include the positions once; an application is not an expense |
+| 1 | Market switch and the four asset registration forms | The user's titles are registered with their contracted terms |
+| 2 | Existing applications: date, amount and informed balance | Each application is listed on its own, with unknowns marked |
+| 3 | Ledger, redemption with lot choice, interest, amortisation, maturity, reversal, together with net worth and the report exclusion | The net gain is what was received less what was invested and the taxes and fees on the statement; an application is not an expense |
 | 4 | Tax engine: brackets, IOF, exemption by dates | Examples E1 to E3 |
 | 5 | Periodic fund tax | Example E4 |
 | 6 | Index accrual from the Banco Central (needs authorisation) | A post-fixed CDB has a daily calculated balance |
 
-Each stage is one pull request and is usable alone. Stage 4 is preceded by
-reading the items the specification lists as not confirmed.
-
-Stage 1 starts with the asset registration screen (specification 2.1), shown to
-the user before applications and the opening load are built.
+Each stage is one pull request and is usable alone. Movements never ship before
+net worth and the report exclusion: a cash row without them would read as an
+expense. Stage 4 is preceded by reading the items the specification lists as not
+confirmed.
 
 ## What to run
 

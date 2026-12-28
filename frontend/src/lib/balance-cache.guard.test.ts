@@ -54,6 +54,7 @@ export const MOVES_NO_MONEY: readonly Classified[] = [
   { route: /^\/users\/(profile|change-password|delete-account)$/, why: 'profile and credentials (preferences and data deletion invalidate)' },
   { route: /^\/notifications(\/|$)/, why: 'notifications, reminders and their preferences' },
   { route: /^\/push\//, why: 'push devices' },
+  { route: /^\/br-investments\/assets(\/|$)/, why: 'the register of Brazilian instruments holds terms, never an amount' },
   { route: /^\/updates\//, why: "what's new and the tours" },
   { route: /^\/ai\/(configs|query|insights)/, why: 'provider settings, a question, insights (a confirmed action is /ai/actions/confirm)' },
   { route: /^\/ai\/receipts\/read$/, why: 'reads a photo and writes nothing' },

@@ -5,7 +5,7 @@
 > order; a stage is one pull request. Nothing starts before the specification is
 > approved.
 
-## Stage 1: registration and opening load
+## Stage 1: registration
 
 - [ ] S1.1 Table for assets, with row-level security, backup and support-backup
   classification. Done when the integration suites for isolation and backup
@@ -13,27 +13,25 @@
 - [ ] S1.2 Per-user market switch, enforced by the server. Done when a user
   without it is refused on every route.
 - [ ] S1.3 Asset API, one schema per product; an unknown product is refused.
-- [ ] S1.4 Asset registration screen (specification 2.1). The user reviews it
-  before S1.5 starts.
-- [ ] S1.5 Tables, API and account rule for applications and valuations
+- [ ] S1.4 The four registration forms (specification 2.1).
+
+## Stage 2: existing applications
+
+- [ ] S2.1 Tables, API and account rule for applications and valuations
   (INV-BR-004).
-- [ ] S1.6 Opening load: preview, warnings, single confirmation, reversal
-  (INV-BR-007, INV-BR-008).
-- [ ] S1.7 Screens for applications and opening load.
+- [ ] S2.2 Opening load: preview, warnings, single confirmation, reversal
+  (INV-BR-007, INV-BR-008), and its screens.
 
-## Stage 2: movements
+## Stage 3: movements and net worth, one delivery
 
-- [ ] S2.1 Append-only events and allocations (INV-BR-001).
-- [ ] S2.2 Redemption with lot choice and locking (INV-BR-002, examples E1
+- [ ] S3.1 Append-only events and allocations (INV-BR-001).
+- [ ] S3.2 Redemption with lot choice and locking (INV-BR-002, examples E1
   without tax, E5).
-- [ ] S2.3 Interest, amortisation, maturity, reversal; product compatibility.
-- [ ] S2.4 Movement screen with before and after preview, computed by the same
+- [ ] S3.3 Interest, amortisation, maturity, reversal; product compatibility.
+- [ ] S3.4 Movement screen with before and after preview, computed by the same
   code that commits.
-
-## Stage 3: net worth
-
-- [ ] S3.1 Brazilian value in net worth, with completeness.
-- [ ] S3.2 Cash leg excluded from income and expense (INV-BR-005), on every
+- [ ] S3.5 Brazilian value in net worth, with completeness.
+- [ ] S3.6 Cash leg excluded from income and expense (INV-BR-005), on every
   consumer of the exclusion.
 
 ## Stage 4: taxes

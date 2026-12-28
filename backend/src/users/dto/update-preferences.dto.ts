@@ -402,6 +402,13 @@ export class UpdatePreferencesDto {
   recentTransactionsLimit?: number;
 
   @ApiPropertyOptional({
+    description: "Turn on the investments of the Brazilian market.",
+  })
+  @IsOptional()
+  @IsBoolean()
+  brazilMarketEnabled?: boolean;
+
+  @ApiPropertyOptional({
     description:
       "UI language. 'browser' to follow the browser's configured language, an ISO 639-1 code (e.g. 'en', 'fr'), or a BCP 47 tag (e.g. 'pt-BR'). Must be 'browser' or one of the SUPPORTED_LOCALES values.",
     example: "en",

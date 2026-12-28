@@ -31,6 +31,7 @@ const NAMESPACES = [
   "aiReview",
   "bills",
   "bonds",
+  "brInvestments",
   "budgets",
   "calendar",
   "categories",
