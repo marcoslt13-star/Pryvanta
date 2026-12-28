@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "intégrations de dépenses partagées",
       "linkedAccounts": "comptes liés",
       "securities": "titres",
-      "retirementPlanKinds": "types de cotisation de plans de retraite"
+      "retirementPlanKinds": "types de cotisation de plans de retraite",
+      "brazilPurchases": "Achats brésiliens"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "Une échéance doit être datée après la clôture du relevé de l'achat et jamais avant l'achat",
     "structuralEdit": "Une échéance ne peut pas être déplacée vers un autre compte, convertie en virement ou ventilée. Modifiez plutôt l'achat",
     "groupNotFound": "Achat en plusieurs fois introuvable"
+  },
+  "brInvestments": {
+    "assetNotFound": "Titre introuvable",
+    "dateOrder": "Les dates sont dans le désordre",
+    "marketDisabled": "Activez le marché brésilien dans les paramètres pour utiliser cet écran",
+    "unknownProduct": "Ce produit ne peut pas être enregistré",
+    "futureDate": "Une date ne peut pas être dans le futur",
+    "netAboveGross": "Le solde net ne peut pas dépasser le solde brut",
+    "aggregateOneRow": "Une position agrégée ne comporte qu’une seule ligne",
+    "aggregateNoDate": "Une position agrégée n’a pas de date d’achat",
+    "balanceRequired": "Indiquez le solde brut ou net",
+    "dateAndAmountRequired": "Chaque achat exige une date et un montant",
+    "noIntegralisation": "Ce produit n’a pas de date de libération",
+    "dateAfterReference": "Un achat ne peut pas être postérieur à la date du solde",
+    "loadNotFound": "Position initiale introuvable",
+    "applicationNotFound": "Achat introuvable",
+    "accountNotBrokerage": "Choisissez un compte-titres ouvert",
+    "accountCurrency": "Le compte et le titre doivent utiliser la même devise",
+    "accountMixed": "Un compte contient des titres brésiliens ou des placements internationaux, jamais les deux",
+    "assetHeld": "Des achats sont enregistrés pour ce titre ; annulez-les d’abord"
   }
 }

@@ -307,6 +307,9 @@ implied.
 | INV-BUDGET-005 | The float line counts exactly the spending no other line of its budget counts | enforced |
 | INV-BUDGET-006 | A budget has at most one float line, and it has no category, no transfer account and is not income | enforced |
 | INV-BUDGET-007 | A line's plan for a month is its month amount when one is stored, else its amount, on every surface that reads it | enforced |
+| INV-BR-004 | An account holds Brazilian positions or international holdings, never both | enforced |
+| INV-BR-007 | An opening load moves no money and creates no income | enforced |
+| INV-BR-008 | Retrying an opening load confirmation writes once | enforced |
 | SE-001 | Accepted contributions and shares conserve both currency totals | enforced |
 | SE-002 | Joining preserves the existing participant's history | enforced |
 | SE-003 | Group membership grants no private finance access | enforced |
@@ -14394,6 +14397,53 @@ Failure response    the field is absent; the routes answer read-only or not foun
                     A person who left the group sees title null and can unlink.
 Required tests      shared-transaction-links.integration.spec.ts, run with
                     row-level security enforced and off; rls-enforcement
+Status              enforced
+```
+
+## Brazilian investments
+
+### INV-BR-004 -- one account, one market
+
+```text
+Statement           An account holds Brazilian purchases or international ledger rows,
+                    never both.
+Source of truth     br_applications and investment_transactions.
+Enforcement         br_keep_account_exclusive() trigger on both tables, under an advisory
+                    transaction lock per account.
+Concurrency scope   account
+Retry semantics     A retry is refused the same way.
+Crash semantics     Nothing is written by a refused row.
+Failure response    400 naming the account.
+Required tests      PG integration, both directions.
+Status              enforced
+```
+
+### INV-BR-007 -- an opening load moves no money
+
+```text
+Statement           Recording purchases already held writes no ledger row and no income.
+Source of truth     br_opening_loads, br_applications, br_valuations.
+Enforcement         BrPositionsService writes only those tables; no balance path is called.
+Concurrency scope   user
+Retry semantics     --
+Crash semantics     All rows of a load commit together or not at all.
+Failure response    --
+Required tests      PG integration.
+Status              enforced
+```
+
+### INV-BR-008 -- a confirmation writes once
+
+```text
+Statement           A retried confirmation returns the first load and writes nothing more.
+Source of truth     br_opening_loads.idempotency_key.
+Enforcement         Unique index on (user_id, idempotency_key), claimed inside the
+                    writing transaction.
+Concurrency scope   user
+Retry semantics     Safe with the same key.
+Crash semantics     No key is kept for a rolled-back load.
+Failure response    The first result.
+Required tests      PG integration.
 Status              enforced
 ```
 

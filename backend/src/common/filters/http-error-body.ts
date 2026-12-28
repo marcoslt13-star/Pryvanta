@@ -1,3 +1,4 @@
+import { brAccountRefusal } from "../db/br-account-refusal";
 import { categoryFitsRefusal } from "../db/category-fit-refusal";
 import { sharedLedgerRefusal } from "../db/shared-ledger-refusal";
 import { HttpException, HttpStatus, Logger } from "@nestjs/common";
@@ -128,6 +129,10 @@ export function httpErrorBody(
         errorCode: "SHARED_EXPENSE_MANAGED",
         message: sharedRefusal,
       };
+    }
+    const brRefusal = brAccountRefusal(exception);
+    if (brRefusal) {
+      return { statusCode: HttpStatus.BAD_REQUEST, message: brRefusal };
     }
     const fitRefusal = categoryFitsRefusal(exception);
     if (fitRefusal) {

@@ -34,11 +34,11 @@ CREATE TABLE IF NOT EXISTS br_assets (
     liquidity VARCHAR(12),
     grace_end_date DATE,
     day_count VARCHAR(8),
-    ipca_reference VARCHAR(16),
+    ipca_reference VARCHAR(20),
     fgc_coverage VARCHAR(12),
     guarantee VARCHAR(255),
     nominal_value NUMERIC(24,8),
-    broker_fee_kind VARCHAR(12),
+    broker_fee_kind VARCHAR(16),
     broker_fee_value NUMERIC(24,8), -- percent, or an amount when FIXED
     debtor_name VARCHAR(255),
     issue_number VARCHAR(40),

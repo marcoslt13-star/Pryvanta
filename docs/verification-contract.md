@@ -309,6 +309,9 @@ INV-LOAN-002's entry names the missing source scan while its row said `--`.
 | INV-DELIVERY-003 tracking never writes the ledger | -- | **required** | -- | -- | -- | -- | -- | -- |
 | INV-DELIVERY-004 an event links only to its owner's transaction | required | -- | **required** | -- | -- | -- | -- | -- |
 | INV-DELIVERY-005 dismissed or removed email events never rematch | required | -- | **required (not yet met)** | -- | -- | -- | -- | -- |
+| INV-BR-004 one account, one market | supporting | -- | **required** | supporting | -- | -- | -- | -- |
+| INV-BR-007 an opening load moves no money | supporting | -- | **required** | -- | -- | -- | -- | -- |
+| INV-BR-008 a confirmation writes once | -- | -- | **required** | supporting | -- | -- | -- | -- |
 | SE-001 allocation conservation | **required** | -- | **required** | supporting | -- | -- | -- | required |
 | SE-002 participant history and one invitation claimant | required | -- | required | **required** | -- | -- | -- | optional |
 | SE-003 membership is not private access | required | required | **required** | optional | -- | -- | -- | optional |

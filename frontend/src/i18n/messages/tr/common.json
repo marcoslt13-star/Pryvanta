@@ -344,6 +344,7 @@
       "holdings": "{count, plural, other {# pozisyon}}",
       "investmentTransactions": "{count, plural, other {# yatırım işlemi}}",
       "gemStrategies": "{count, plural, other {# GEM stratejisi}}",
+      "brazilPurchases": "{count, plural, one {# Brezilya alımı} other {# Brezilya alımı}}",
       "securityDocuments": "{count, plural, other {# menkul kıymet belgesi}}",
       "bankSyncLinks": "{count, plural, other {# banka eşitleme bağlantısı}}",
       "sharedIntegrations": "{count, plural, other {# ortak gider entegrasyonu}}",

@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "integrazioni per spese condivise",
       "linkedAccounts": "conti collegati",
       "securities": "titoli",
-      "retirementPlanKinds": "tipi di contributo di piani pensionistici"
+      "retirementPlanKinds": "tipi di contributo di piani pensionistici",
+      "brazilPurchases": "Acquisti brasiliani"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "Una rata deve essere datata dopo la chiusura dell'estratto dell'acquisto e mai prima dell'acquisto",
     "structuralEdit": "Una rata non può essere spostata su un altro conto, trasformata in trasferimento o suddivisa. Modifica invece l'acquisto",
     "groupNotFound": "Acquisto a rate non trovato"
+  },
+  "brInvestments": {
+    "assetNotFound": "Titolo non trovato",
+    "dateOrder": "Le date sono in ordine errato",
+    "marketDisabled": "Attiva il mercato brasiliano nelle Impostazioni per usare questa schermata",
+    "unknownProduct": "Questo prodotto non è disponibile per la registrazione",
+    "futureDate": "Una data non può essere nel futuro",
+    "netAboveGross": "Il saldo netto non può superare il saldo lordo",
+    "aggregateOneRow": "Una posizione aggregata ha una sola riga",
+    "aggregateNoDate": "Una posizione aggregata non ha data di acquisto",
+    "balanceRequired": "Indica il saldo lordo o netto",
+    "dateAndAmountRequired": "Ogni acquisto richiede data e importo",
+    "noIntegralisation": "Questo prodotto non ha data di versamento",
+    "dateAfterReference": "Un acquisto non può essere successivo alla data del saldo",
+    "loadNotFound": "Posizione iniziale non trovata",
+    "applicationNotFound": "Acquisto non trovato",
+    "accountNotBrokerage": "Scegli un conto titoli aperto",
+    "accountCurrency": "Il conto e il titolo devono usare la stessa valuta",
+    "accountMixed": "Un conto contiene titoli brasiliani o investimenti internazionali, mai entrambi",
+    "assetHeld": "Questo titolo ha acquisti registrati; annullali prima"
   }
 }

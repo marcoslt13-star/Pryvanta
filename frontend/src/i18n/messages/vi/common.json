@@ -344,6 +344,7 @@
       "holdings": "{count, plural, other {# khoản nắm giữ}}",
       "investmentTransactions": "{count, plural, other {# giao dịch đầu tư}}",
       "gemStrategies": "{count, plural, other {# chiến lược GEM}}",
+      "brazilPurchases": "{count, plural, other {# giao dịch mua chứng khoán Brazil}}",
       "securityDocuments": "{count, plural, other {# tài liệu chứng khoán}}",
       "bankSyncLinks": "{count, plural, other {# liên kết đồng bộ ngân hàng}}",
       "sharedIntegrations": "{count, plural, other {# tích hợp chi phí chung}}",

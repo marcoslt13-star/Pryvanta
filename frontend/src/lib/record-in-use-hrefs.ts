@@ -50,6 +50,8 @@ export function accountInUseHref(accountId: string, entry: RecordInUseEntry): st
     case 'loanAccounts':
     case 'linkedAccounts':
       return firstOrList(entry);
+    case 'brazilPurchases':
+      return '/br-investments/positions';
     case 'budgetLines':
       return '/budgets';
     case 'rules':

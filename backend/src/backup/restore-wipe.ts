@@ -307,6 +307,15 @@ export async function deleteAllUserData(
   // Tags
   await manager.query("DELETE FROM tags WHERE user_id = $1", [userId]);
 
+  // Purchases and their balances cascade from the load; a purchase made
+  // outside one is deleted by the next statement.
+  await manager.query("DELETE FROM br_valuations WHERE user_id = $1", [userId]);
+  await manager.query("DELETE FROM br_opening_loads WHERE user_id = $1", [
+    userId,
+  ]);
+  await manager.query("DELETE FROM br_applications WHERE user_id = $1", [
+    userId,
+  ]);
   await manager.query("DELETE FROM br_assets WHERE user_id = $1", [userId]);
 
   // Scheduled transactions. The template charge lines cascade from their

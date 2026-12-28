@@ -22,6 +22,7 @@ describe("BrAssetsService", () => {
     save: jest.fn(),
     update: jest.fn(),
     delete: jest.fn(),
+    count: jest.fn().mockResolvedValue(0),
   };
   const preferences = { findOne: jest.fn() };
   const currencies = { ensureCurrencyForUser: jest.fn() };

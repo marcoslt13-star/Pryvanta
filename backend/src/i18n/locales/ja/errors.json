@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "共有費用の連携",
       "linkedAccounts": "連携口座",
       "securities": "有価証券",
-      "retirementPlanKinds": "退職プランの拠出の種類"
+      "retirementPlanKinds": "退職プランの拠出の種類",
+      "brazilPurchases": "ブラジルの購入"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "分割払いの日付は購入が載る明細の締め日より後で、購入日より前にはできません",
     "structuralEdit": "分割払いは別の口座への移動、振替への変換、分割ができません。購入を編集してください",
     "groupNotFound": "分割払いの購入が見つかりません"
+  },
+  "brInvestments": {
+    "assetNotFound": "銘柄が見つかりません",
+    "dateOrder": "日付の順序が正しくありません",
+    "marketDisabled": "この画面を使うには設定でブラジル市場を有効にしてください",
+    "unknownProduct": "この商品は登録できません",
+    "futureDate": "未来の日付は指定できません",
+    "netAboveGross": "手取り残高は評価残高を超えられません",
+    "aggregateOneRow": "まとめたポジションは1行のみです",
+    "aggregateNoDate": "まとめたポジションには購入日がありません",
+    "balanceRequired": "総額または手取りの残高を入力してください",
+    "dateAndAmountRequired": "各購入には日付と金額が必要です",
+    "noIntegralisation": "この商品には払込日がありません",
+    "dateAfterReference": "購入日は残高の基準日より後にできません",
+    "loadNotFound": "期首残高が見つかりません",
+    "applicationNotFound": "購入が見つかりません",
+    "accountNotBrokerage": "開いている証券口座を選んでください",
+    "accountCurrency": "口座と銘柄は同じ通貨である必要があります",
+    "accountMixed": "1つの口座はブラジルの銘柄か国際投資のどちらかのみを保有できます",
+    "assetHeld": "この銘柄には購入が登録されています。先に取り消してください"
   }
 }

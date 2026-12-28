@@ -252,6 +252,8 @@ const PRODUCTION_SHAPED_VALUES: Record<string, Record<string, unknown>> = {
   shared_invitations: { role: "VIEWER" },
   // Only a fund may go without an issuer (br_assets_issuer_check).
   br_assets: { product: "CDB", issuer_name: "Issuer" },
+  // A balance row carries at least one of the two (br_valuations_values_check).
+  br_valuations: { gross_balance: 1 },
   shared_ledger_links: { kind: "BANK" },
   ai_review_requests: { kind: "email_trade" },
   // A charge line is a FEE or a TAX of an action that takes lines, and its
@@ -305,6 +307,9 @@ const PRODUCTION_SHAPED_VALUES: Record<string, Record<string, unknown>> = {
   retirement_plan_years: { tax_year: 2026 },
   retirement_plan_limit_years: { tax_year: 2026 },
 };
+
+/** Tables whose account may hold no international row. */
+const BR_ACCOUNT_TABLES = new Set(["br_opening_loads", "br_applications"]);
 
 /**
  * Generates one minimal valid row per (table, owner) and remembers what it
@@ -383,6 +388,8 @@ export class RlsRowSeeder {
     return ordered;
   }
 
+  private readonly brAccounts = new Map<string, string>();
+
   /**
    * Builds an INSERT for one fresh row owned by `ownerId`. Every call generates
    * new unique values, so a second call for the same (table, owner) yields a
@@ -409,7 +416,16 @@ export class RlsRowSeeder {
           ? { token_hash: randomUUID().replace(/-/g, "").repeat(2) }
           : {};
     const entry = this.entry(table);
-    const overrides = { ...PRODUCTION_SHAPED_VALUES[table], ...explicit };
+    // INV-BR-004: a Brazilian purchase may not share the account the catalog
+    // puts international rows in.
+    const brAccountId = BR_ACCOUNT_TABLES.has(table)
+      ? this.brAccounts.get(ownerId)
+      : undefined;
+    const overrides = {
+      ...PRODUCTION_SHAPED_VALUES[table],
+      ...(brAccountId ? { account_id: brAccountId } : {}),
+      ...explicit,
+    };
     const rowValues = { ...rowDefaults, ...overrides };
     const columns: string[] = [];
     const values: unknown[] = [];
@@ -505,6 +521,13 @@ export class RlsRowSeeder {
     for (const ownerId of ownerIds) {
       await this.dataSource.transaction(async (manager) => {
         for (const table of order) {
+          if (BR_ACCOUNT_TABLES.has(table) && !this.brAccounts.has(ownerId)) {
+            const { sql, values } = this.buildInsert("accounts", ownerId);
+            const [account] = await manager.query(sql, values);
+            this.brAccounts.set(ownerId, account.id as string);
+            // A second account of this owner: the visibility sweeps count it.
+            this.extraRows.set(`accounts:${ownerId}`, [account]);
+          }
           await this.seedRowFor(table, ownerId, manager);
           if (table === "shared_allocations") {
             const { sql, values } = this.buildInsert(table, ownerId, {

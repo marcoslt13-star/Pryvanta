@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { DataSource, EntityManager } from "typeorm";
 import { withScopedDb } from "../common/db/scoped-db";
 import { CurrenciesService } from "../currencies/currencies.service";
@@ -6,6 +10,7 @@ import { tr } from "../i18n/translate";
 import { toBrAssetColumns } from "./br-asset-row";
 import { assertBrazilMarketEnabled } from "./br-market.util";
 import { BrAssetInput } from "./dto/br-asset.dto";
+import { BrApplication } from "./entities/br-application.entity";
 import { BrAsset } from "./entities/br-asset.entity";
 
 @Injectable()
@@ -47,8 +52,20 @@ export class BrAssetsService {
   update(userId: string, id: string, input: BrAssetInput): Promise<BrAsset> {
     return withScopedDb(this.dataSource, async (m) => {
       await assertBrazilMarketEnabled(m, userId);
-      await this.load(m, userId, id);
+      const current = await this.load(m, userId, id);
       const columns = toBrAssetColumns(input);
+      if (
+        (columns.product !== current.product ||
+          columns.currencyCode !== current.currencyCode) &&
+        (await this.hasPurchases(m, userId, id))
+      ) {
+        throw new ConflictException(
+          tr(
+            "errors.brInvestments.assetHeld",
+            "This title has purchases registered; undo them first",
+          ),
+        );
+      }
       await this.currenciesService.ensureCurrencyForUser(
         userId,
         columns.currencyCode,
@@ -62,8 +79,27 @@ export class BrAssetsService {
     return withScopedDb(this.dataSource, async (m) => {
       await assertBrazilMarketEnabled(m, userId);
       await this.load(m, userId, id);
+      if (await this.hasPurchases(m, userId, id)) {
+        throw new ConflictException(
+          tr(
+            "errors.brInvestments.assetHeld",
+            "This title has purchases registered; undo them first",
+          ),
+        );
+      }
       await m.getRepository(BrAsset).delete({ id, userId });
     });
+  }
+
+  private async hasPurchases(
+    m: EntityManager,
+    userId: string,
+    assetId: string,
+  ): Promise<boolean> {
+    const count = await m
+      .getRepository(BrApplication)
+      .count({ where: { userId, assetId } });
+    return count > 0;
   }
 
   private async load(

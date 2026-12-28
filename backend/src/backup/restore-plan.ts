@@ -128,6 +128,13 @@ export const RESTORE_PLAN: ReadonlyArray<RestoreStep> = [
   },
   { table: "shared_postings", countKey: "sharedPostings", scopeToUser: true },
   { table: "br_assets", countKey: "brAssets", scopeToUser: true },
+  {
+    table: "br_opening_loads",
+    countKey: "brOpeningLoads",
+    scopeToUser: true,
+  },
+  { table: "br_applications", countKey: "brApplications", scopeToUser: true },
+  { table: "br_valuations", countKey: "brValuations", scopeToUser: true },
   { table: "tags", countKey: "tags", scopeToUser: true },
   // After the category tax lines and the tags each row references (CASCADE).
   {

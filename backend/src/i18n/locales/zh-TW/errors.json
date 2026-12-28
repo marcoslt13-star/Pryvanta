@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "共享支出整合",
       "linkedAccounts": "已連結帳戶",
       "securities": "證券",
-      "retirementPlanKinds": "退休計畫提撥類型"
+      "retirementPlanKinds": "退休計畫提撥類型",
+      "brazilPurchases": "巴西買入"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "分期日期必須晚於該消費所在帳單的結帳日，且不得早於消費日期",
     "structuralEdit": "分期不能移到其他帳戶、改為轉帳或分割。請改為編輯整筆消費",
     "groupNotFound": "找不到分期消費"
+  },
+  "brInvestments": {
+    "assetNotFound": "找不到資產",
+    "dateOrder": "日期順序不正確",
+    "marketDisabled": "請在設定中開啟巴西市場以使用此頁面",
+    "unknownProduct": "此產品無法登記",
+    "futureDate": "日期不能在未來",
+    "netAboveGross": "淨餘額不能大於總餘額",
+    "aggregateOneRow": "彙總持倉只能有一列",
+    "aggregateNoDate": "彙總持倉沒有買入日期",
+    "balanceRequired": "請填寫總餘額或淨餘額",
+    "dateAndAmountRequired": "每筆買入都需要日期和金額",
+    "noIntegralisation": "此產品沒有繳款日期",
+    "dateAfterReference": "買入日期不能晚於餘額日期",
+    "loadNotFound": "找不到期初餘額",
+    "applicationNotFound": "找不到買入紀錄",
+    "accountNotBrokerage": "請選擇一個未關閉的證券帳戶",
+    "accountCurrency": "帳戶與資產必須使用相同貨幣",
+    "accountMixed": "一個帳戶只能持有巴西證券或國際投資，不能同時持有",
+    "assetHeld": "此資產已有買入紀錄，請先撤銷"
   }
 }

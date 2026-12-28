@@ -1,6 +1,10 @@
 # Spec: investments of the Brazilian market
 
-Status: **draft, awaiting approval**. Nothing described here is implemented.
+Status: **draft, awaiting approval**. Only the asset registration (stage 1,
+section 2.1) and the existing applications (stage 2: opening load and balance
+update) are implemented; nothing else here is. The user approved the screens
+of the applications and events on 2026-12-28 (section 12); approving them did not
+authorise implementation; the user authorised stage 2 the same day.
 Source: the user's master specification v3.0 (investments of the Brazilian
 market) and the decisions taken on 2026-12-28. The plan is
 [`brazil-investments.md`](../future-plans/brazil-investments.md).
@@ -18,6 +22,7 @@ changing anything here.
 | A2 | Decided 2026-12-28: the contracted rate belongs to the asset. The same paper bought at another rate is another asset | Settled |
 | A3 | CDI, Selic and IPCA come from the Banco Central. This is a new outbound provider and needs explicit authorisation; until then balances are informed by the user | Stage 6 is dropped |
 | A4 | The screens follow Pryvanta's own theme and navigation, with a live summary beside the form | Screens change only |
+| A5 | The value of the user's existing titles is not counted in any Pryvanta account. Confirmed by the user on 2026-12-28 | Settled for that user; an event can still link to an existing ledger row |
 
 ## 1. Scope
 
@@ -42,7 +47,7 @@ Tesouro Direto, CRA and fixed-income funds, which the user holds today.
 | Application (lot) | Asset, account, application date, issue date, integralisation date, amount, quantity, unit price, acquisition costs, data origin | |
 | Event | Type, trade date, settlement date, gross, income tax, IOF, fees, net, quantity, settlement account, note, attachment, reversed event | |
 | Allocation | Which lots an event consumed, and how much principal, quantity and cost of each | |
-| Valuation | Application, date, gross balance or unit price, origin | A movement of money |
+| Valuation | Application, date, gross balance or unit price, net redemption balance as shown by the institution, origin | A movement of money |
 
 A position is **not stored**: it is the sum of the applications of one asset in
 one account.
@@ -112,6 +117,7 @@ Each is registered in `docs/system-invariants.md` by the stage that ships it.
 | Amortisation | by contract | by contract | by fund | in |
 | Maturity | yes | yes | no | in |
 | Periodic fund tax (come-cotas) | no | no | by fund | none |
+| Fee (charged apart from any other event) | yes | yes | yes | out |
 | Capital call | no | no | FIP | out |
 | Revaluation | writes a valuation, not an event | | | none |
 | Reversal | yes | yes | yes | reverses |
@@ -119,7 +125,18 @@ Each is registered in `docs/system-invariants.md` by the stage that ships it.
 An event a product does not admit is refused by the server, not only hidden.
 
 Lots: the user chooses which applications a redemption consumes. A product
-takes a mandatory order only where a documented rule imposes it.
+takes a mandatory order only where a documented rule imposes it. Tesouro Direto
+sells the oldest purchase first according to a B3 help page read on 2026-12-28;
+confirm it in the current regulation before implementing.
+
+A charge deducted from an interest payment or a redemption (B3 custody, broker)
+is a field of that event, never a second event. Income tax and IOF are fields of
+the event that withheld them. A partial redemption of a `VALUE` application asks
+for the gross balance left, from which the principal consumed follows (E1).
+
+The money of an event is posted to an account, linked to a ledger row that
+already exists, or recorded only (history). Linking and recording only write no
+new ledger row.
 
 ## 5. Tax rules
 
@@ -211,6 +228,13 @@ unknown fields and likely duplicates before confirmation; a duplicate warns and
 does not block. Confirmation is one transaction. A load is reversed as a whole
 only while no later event touches its applications.
 
+There are two ways to load a title. One row per purchase, when the dates and
+amounts are known. Or a single aggregate position with today's balance, marked
+as aggregate: with no purchase date its holding period and tax are unknown, and
+with no cost its profit is unknown. Either way the user may inform the interest
+already received, already net, as one figure; it moves no cash and writes no
+ledger row, and it counts in the net profit.
+
 ## 10. Test matrix
 
 | Area | Kind |
@@ -228,3 +252,55 @@ only while no later event touches its applications.
 A valuation or a tax figure names the rule version it used. A new rule never
 rewrites a past event: it applies from its validity date. Calculated balances
 are derived and may be recomputed; informed ones are never overwritten.
+
+## 12. Screens approved on 2026-12-28
+
+The purpose of the module, in the user's words, is to follow and know the
+**net profit** of each investment. A screen shows nothing that does not serve
+that result. Inflation is not deducted.
+
+### 12.1 Figures
+
+| Figure | Definition |
+|---|---|
+| Net profit | Net amounts received by events, plus the current net balance, minus the amount applied, acquisition costs and fees charged apart. `null` when any part is unknown |
+| Gross profit, taxes and fees | Shown beside the net profit; taxes and fees include what the institution would take on a redemption today (gross balance minus net balance) |
+| Percentage, total | Net profit over the amount applied |
+| Percentage, per year | Internal rate of return over the dated flows (purchases, receipts, current net balance); shown only with complete data and at least 90 days |
+
+The periodic fund tax is not deducted a second time: the balance already fell by
+it. An overall figure that leaves out an incomplete title is a known subtotal in
+its own field and its label names what is left out; the total is `null`.
+
+### 12.2 Projection on a new purchase
+
+Before confirming a purchase the side panel shows the expected gross profit,
+income tax, IOF, custody and net profit at a chosen date (the maturity by
+default). It is an estimate, is labelled as one and is never stored. The
+expected index rate (CDI, IPCA) is typed by the user and starts **empty**: no
+outbound provider and no default rate. Without it, or for a tax rule section 5
+does not confirm (funds), the figure is unknown. It depends on the rules of
+stage 4.
+
+### 12.3 Screens and names
+
+- **Positions** tab: overall net profit, then one row per title, ranked by the
+  yearly percentage; then what is missing and the next expected payments.
+- **Title**: net profit, the path from gross to net, its purchases and its
+  transactions.
+- **Transactions** tab: history with a type and title filter; a reversal asks
+  for a reason.
+- **Update balances** tab: gross and net balance per purchase, from the
+  statement.
+- **Opening load** (Portuguese "Posição inicial"): title, way of loading, data,
+  review.
+- **New Investment Transaction**: field order is title, transaction type (a
+  select box), brokerage account.
+
+Where a function is the same, the label is the one the application already uses
+(Portuguese catalog): "Nova Transação de Investimento", "Tipo de Transação",
+"Conta de Corretagem", "Fundos Provenientes de" / "Fundos Destinados a", "Criar
+Transação", "Comprar", "Resgate de CD/título", "Devolução de capital", "Outras
+despesas", "Rendimento de Capital", "Custo de Aquisição", "Posições",
+"Transações". "Lucro líquido", "Posição inicial", "Vencimento", "Come-cotas",
+"Estornar" and "Atualizar saldos" have no equivalent and stay.

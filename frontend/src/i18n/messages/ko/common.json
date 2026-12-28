@@ -344,6 +344,7 @@
       "holdings": "{count, plural, other {#개의 보유 종목}}",
       "investmentTransactions": "{count, plural, other {#개의 투자 거래}}",
       "gemStrategies": "{count, plural, other {#개의 GEM 전략}}",
+      "brazilPurchases": "{count, plural, other {#건의 브라질 증권 매수}}",
       "securityDocuments": "{count, plural, other {#개의 증권 문서}}",
       "bankSyncLinks": "{count, plural, other {#개의 은행 동기화 연결}}",
       "sharedIntegrations": "{count, plural, other {#개의 공유 경비 연동}}",

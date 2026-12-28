@@ -18,6 +18,10 @@ ledger that is only appended to, and Brazilian tax rules with dates.
   today and expects to buy from 2027.
 - The specification's assumption A2 is settled (the rate belongs to the asset);
   A1, A3 and A4 await confirmation.
+- The screens of specification section 12 were approved on 2026-12-28;
+  implementation still awaits the user's final authorisation.
+- A5 is settled: the existing titles are counted in no other account, so adding
+  them to net worth in stage 3 counts nothing twice.
 - No new infrastructure, dependency or outbound provider without authorisation.
 - Development and tests run on the user's Mac; production is never restored
   into.
@@ -43,9 +47,9 @@ user who has not switched the market on.
 | Stage | Delivers | Observed when done |
 |---|---|---|
 | 1 | Market switch and the four asset registration forms | The user's titles are registered with their contracted terms |
-| 2 | Existing applications: date, amount and informed balance | Each application is listed on its own, with unknowns marked |
-| 3 | Ledger, redemption with lot choice, interest, amortisation, maturity, reversal, together with net worth and the report exclusion | The net gain is what was received less what was invested and the taxes and fees on the statement; an application is not an expense |
-| 4 | Tax engine: brackets, IOF, exemption by dates | Examples E1 to E3 |
+| 2 | Opening load: purchases or one aggregate position, gross and net balance, interest already received | Each application is listed on its own, with unknowns marked |
+| 3 | Ledger, redemption with lot choice, interest, amortisation, maturity, fee, reversal, the net-profit screens, together with net worth and the report exclusion | The net gain is what was received less what was invested and the taxes and fees on the statement; an application is not an expense |
+| 4 | Tax engine: brackets, IOF, exemption by dates, and the projection on a new purchase | Examples E1 to E3; the projection names its assumptions |
 | 5 | Periodic fund tax | Example E4 |
 | 6 | Index accrual from the Banco Central (needs authorisation) | A post-fixed CDB has a daily calculated balance |
 

@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "integraties voor gedeelde uitgaven",
       "linkedAccounts": "gekoppelde rekeningen",
       "securities": "effecten",
-      "retirementPlanKinds": "bijdragetypen van pensioenplannen"
+      "retirementPlanKinds": "bijdragetypen van pensioenplannen",
+      "brazilPurchases": "Braziliaanse aankopen"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "Een termijn moet na de afsluiting van het afschrift van de aankoop gedateerd zijn en nooit vóór de aankoop",
     "structuralEdit": "Een termijn kan niet naar een andere rekening worden verplaatst, in een overboeking worden omgezet of gesplitst. Bewerk in plaats daarvan de aankoop",
     "groupNotFound": "Aankoop in termijnen niet gevonden"
+  },
+  "brInvestments": {
+    "assetNotFound": "Effect niet gevonden",
+    "dateOrder": "De datums staan niet in de juiste volgorde",
+    "marketDisabled": "Schakel de Braziliaanse markt in bij Instellingen om dit scherm te gebruiken",
+    "unknownProduct": "Dit product kan niet worden geregistreerd",
+    "futureDate": "Een datum mag niet in de toekomst liggen",
+    "netAboveGross": "Het nettosaldo mag niet hoger zijn dan het brutosaldo",
+    "aggregateOneRow": "Een samengevoegde positie heeft één regel",
+    "aggregateNoDate": "Een samengevoegde positie heeft geen aankoopdatum",
+    "balanceRequired": "Vul het bruto- of nettosaldo in",
+    "dateAndAmountRequired": "Elke aankoop heeft een datum en een bedrag nodig",
+    "noIntegralisation": "Dit product heeft geen stortingsdatum",
+    "dateAfterReference": "Een aankoop mag niet na de datum van het saldo vallen",
+    "loadNotFound": "Beginpositie niet gevonden",
+    "applicationNotFound": "Aankoop niet gevonden",
+    "accountNotBrokerage": "Kies een open effectenrekening",
+    "accountCurrency": "De rekening en het effect moeten dezelfde valuta gebruiken",
+    "accountMixed": "Een rekening bevat Braziliaanse effecten of internationale beleggingen, nooit beide",
+    "assetHeld": "Voor dit effect zijn aankopen geregistreerd; maak die eerst ongedaan"
   }
 }

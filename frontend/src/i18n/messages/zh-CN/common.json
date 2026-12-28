@@ -344,6 +344,7 @@
       "holdings": "{count, plural, other {#个持仓}}",
       "investmentTransactions": "{count, plural, other {#个投资交易}}",
       "gemStrategies": "{count, plural, other {#个GEM 策略}}",
+      "brazilPurchases": "{count, plural, other {#笔巴西证券买入}}",
       "securityDocuments": "{count, plural, other {#个证券文档}}",
       "bankSyncLinks": "{count, plural, other {#个银行同步链接}}",
       "sharedIntegrations": "{count, plural, other {#个共享支出集成}}",

@@ -45,6 +45,13 @@ import { RESTORE_PLAN } from "./restore-plan";
 export const RESTORE_REFERENCE_COLUMNS: Readonly<
   Record<string, Readonly<Record<string, string>>>
 > = {
+  br_opening_loads: { asset_id: "br_assets", account_id: "accounts" },
+  br_applications: {
+    load_id: "br_opening_loads",
+    asset_id: "br_assets",
+    account_id: "accounts",
+  },
+  br_valuations: { application_id: "br_applications" },
   shared_groups: { ownership_candidate_id: "shared_participants" },
   shared_participants: { group_id: "shared_groups" },
   shared_entries: {
@@ -300,6 +307,7 @@ export const RESTORE_REMINTED_ID_COLUMNS: Readonly<
   Record<string, readonly string[]>
 > = {
   transactions: ["installment_group_id"],
+  br_opening_loads: ["idempotency_key"],
 };
 
 /**

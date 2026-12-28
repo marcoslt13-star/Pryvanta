@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "integracje wspólnych wydatków",
       "linkedAccounts": "powiązane konta",
       "securities": "papiery wartościowe",
-      "retirementPlanKinds": "rodzaje wpłat planów emerytalnych"
+      "retirementPlanKinds": "rodzaje wpłat planów emerytalnych",
+      "brazilPurchases": "Zakupy brazylijskie"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "Rata musi mieć datę po zamknięciu wyciągu z zakupem i nigdy przed zakupem",
     "structuralEdit": "Raty nie można przenieść na inne konto, zamienić w przelew ani podzielić. Edytuj zakup",
     "groupNotFound": "Nie znaleziono zakupu na raty"
+  },
+  "brInvestments": {
+    "assetNotFound": "Nie znaleziono waloru",
+    "dateOrder": "Daty są w złej kolejności",
+    "marketDisabled": "Włącz rynek brazylijski w Ustawieniach, aby korzystać z tego ekranu",
+    "unknownProduct": "Tego produktu nie można zarejestrować",
+    "futureDate": "Data nie może być z przyszłości",
+    "netAboveGross": "Saldo netto nie może być większe niż saldo brutto",
+    "aggregateOneRow": "Pozycja zbiorcza ma tylko jeden wiersz",
+    "aggregateNoDate": "Pozycja zbiorcza nie ma daty zakupu",
+    "balanceRequired": "Podaj saldo brutto lub netto",
+    "dateAndAmountRequired": "Każdy zakup wymaga daty i kwoty",
+    "noIntegralisation": "Ten produkt nie ma daty wpłaty",
+    "dateAfterReference": "Zakup nie może być późniejszy niż data salda",
+    "loadNotFound": "Nie znaleziono pozycji początkowej",
+    "applicationNotFound": "Nie znaleziono zakupu",
+    "accountNotBrokerage": "Wybierz otwarte konto maklerskie",
+    "accountCurrency": "Konto i walor muszą mieć tę samą walutę",
+    "accountMixed": "Konto zawiera walory brazylijskie albo inwestycje międzynarodowe, nigdy oba",
+    "assetHeld": "Ten walor ma zarejestrowane zakupy; najpierw je cofnij"
   }
 }

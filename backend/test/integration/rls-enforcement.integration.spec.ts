@@ -894,9 +894,12 @@ describe("RLS enforcement (T2, catalog-driven)", () => {
             return m.query("SELECT name FROM accounts");
           }),
         );
-        expect(names).toHaveLength(1);
-        expect(names[0].name).toBe(
-          seeder.seededRowFor("accounts", USER_A).name,
+        // Exactly user A's own seeded accounts, however many the catalog made.
+        expect(names.map((n: { name: string }) => n.name).sort()).toEqual(
+          seeder
+            .seededRowsFor("accounts", USER_A)
+            .map((row) => row.name)
+            .sort(),
         );
 
         const [{ v }] = await appDataSource.query(

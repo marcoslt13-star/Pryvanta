@@ -448,7 +448,7 @@ The rows of one exercise belong together, and each shows "From employee option e
 
 Turn on **Brazilian market investments** in **Settings > Preferences** to see **Tools > Brazilian securities**.
 
-The register holds the security and its contracted terms. The account, the amount invested and the quantity belong to each application, which is not available yet.
+The register holds the security and its contracted terms. The account, the amount invested and the quantity belong to each purchase (see [Opening balance](#opening-balance)).
 
 Click **+ New Security** and choose one of the four forms:
 
@@ -464,6 +464,21 @@ Click **+ New Security** and choose one of the four forms:
 - The summary beside the form lists which discounts will apply to the net gain. No tax rate is typed, and nothing is calculated yet.
 - Anything you have not confirmed can stay as **To confirm**.
 - A security that looks like one you already have is flagged, and you can still save it.
+
+### Opening balance
+
+On **Tools > Brazilian securities**, click **Opening balance** to see what you hold, and again to enter it. Choose the security and a brokerage account in the same currency. No money leaves any account: this only records what you already have.
+
+- **One line per purchase:** the date, the amount applied and, when you know them, the quantity, costs and the gross and net balance.
+- **Only today's total:** one total, for when your statement does not separate the purchases.
+- **Interest already received, net:** what the security has paid you before today.
+- **Review** shows what will be saved, and warns when a purchase looks like one already registered. **Confirm** saves it. **Undo** removes the whole entry.
+
+**Update balances** records the gross and net balance from your statement, per purchase. A purchase left blank does not change, and a figure you do not know stays **Not informed**, never zero.
+
+An account holds Brazilian securities or international investments, never both.
+
+New interest, redemptions and the net profit are not available yet.
 
 ## Securities Management
 

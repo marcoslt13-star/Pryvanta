@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "Integrationen für geteilte Ausgaben",
       "linkedAccounts": "verknüpfte Konten",
       "securities": "Wertpapiere",
-      "retirementPlanKinds": "Beitragsarten von Altersvorsorgeplänen"
+      "retirementPlanKinds": "Beitragsarten von Altersvorsorgeplänen",
+      "brazilPurchases": "Brasilianische Käufe"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "Eine Rate muss nach dem Abschluss der Abrechnung des Kaufs datiert sein und nie vor dem Kauf",
     "structuralEdit": "Eine Rate kann nicht auf ein anderes Konto verschoben, in eine Umbuchung umgewandelt oder aufgeteilt werden. Bearbeiten Sie stattdessen den Kauf",
     "groupNotFound": "Ratenkauf nicht gefunden"
+  },
+  "brInvestments": {
+    "assetNotFound": "Titel nicht gefunden",
+    "dateOrder": "Die Daten stehen in falscher Reihenfolge",
+    "marketDisabled": "Aktivieren Sie den brasilianischen Markt in den Einstellungen, um diese Ansicht zu nutzen",
+    "unknownProduct": "Dieses Produkt kann nicht erfasst werden",
+    "futureDate": "Ein Datum darf nicht in der Zukunft liegen",
+    "netAboveGross": "Der Nettosaldo darf nicht größer als der Bruttosaldo sein",
+    "aggregateOneRow": "Eine Sammelposition hat nur eine Zeile",
+    "aggregateNoDate": "Eine Sammelposition hat kein Kaufdatum",
+    "balanceRequired": "Geben Sie den Brutto- oder den Nettosaldo an",
+    "dateAndAmountRequired": "Jeder Kauf braucht ein Datum und einen Betrag",
+    "noIntegralisation": "Dieses Produkt hat kein Einzahlungsdatum",
+    "dateAfterReference": "Ein Kauf darf nicht nach dem Datum des Saldos liegen",
+    "loadNotFound": "Anfangsbestand nicht gefunden",
+    "applicationNotFound": "Kauf nicht gefunden",
+    "accountNotBrokerage": "Wählen Sie ein offenes Depotkonto",
+    "accountCurrency": "Konto und Titel müssen dieselbe Währung verwenden",
+    "accountMixed": "Ein Konto enthält entweder brasilianische Titel oder internationale Anlagen, nie beides",
+    "assetHeld": "Zu diesem Titel sind Käufe erfasst; machen Sie diese zuerst rückgängig"
   }
 }

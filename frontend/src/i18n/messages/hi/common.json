@@ -344,6 +344,7 @@
       "holdings": "{count, plural, one {# होल्डिंग} other {# होल्डिंग}}",
       "investmentTransactions": "{count, plural, one {# निवेश लेन-देन} other {# निवेश लेन-देन}}",
       "gemStrategies": "{count, plural, one {# GEM रणनीति} other {# GEM रणनीतियाँ}}",
+      "brazilPurchases": "{count, plural, one {# ब्राज़ील की खरीद} other {# ब्राज़ील की खरीदें}}",
       "securityDocuments": "{count, plural, one {# प्रतिभूति दस्तावेज़} other {# प्रतिभूति दस्तावेज़}}",
       "bankSyncLinks": "{count, plural, one {# बैंक सिंक लिंक} other {# बैंक सिंक लिंक}}",
       "sharedIntegrations": "{count, plural, one {# साझा-खर्च इंटीग्रेशन} other {# साझा-खर्च इंटीग्रेशन}}",

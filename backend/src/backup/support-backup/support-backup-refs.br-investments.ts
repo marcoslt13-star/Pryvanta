@@ -1,0 +1,25 @@
+import type { RefRule } from "./support-backup-integrity";
+
+/**
+ * The scrub rules of the Brazilian titles held, kept apart from
+ * `support-backup-integrity.ts`, which is at the repository's line ceiling. A
+ * load, a purchase or a balance means nothing without what it names.
+ */
+const drop = (column: string, refTable: string): RefRule => ({
+  column,
+  refTable,
+  onMissing: "dropRow",
+});
+
+export const BR_POSITION_REFS: Record<string, RefRule[]> = {
+  br_opening_loads: [
+    drop("asset_id", "br_assets"),
+    drop("account_id", "accounts"),
+  ],
+  br_applications: [
+    drop("load_id", "br_opening_loads"),
+    drop("asset_id", "br_assets"),
+    drop("account_id", "accounts"),
+  ],
+  br_valuations: [drop("application_id", "br_applications")],
+};

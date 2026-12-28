@@ -17,10 +17,12 @@
 
 ## Stage 2: existing applications
 
-- [ ] S2.1 Tables, API and account rule for applications and valuations
+- [x] S2.1 Tables, API and account rule for applications and valuations
   (INV-BR-004).
-- [ ] S2.2 Opening load: preview, warnings, single confirmation, reversal
-  (INV-BR-007, INV-BR-008), and its screens.
+- [x] S2.2 Opening load: preview, warnings, single confirmation, reversal
+  (INV-BR-007, INV-BR-008), and its screens: one row per purchase or one
+  aggregate position, and the interest already received (specification 9).
+- [x] S2.3 Balance update screen: gross and net balance per purchase.
 
 ## Stage 3: movements and net worth, one delivery
 
@@ -33,6 +35,10 @@
 - [ ] S3.5 Brazilian value in net worth, with completeness.
 - [ ] S3.6 Cash leg excluded from income and expense (INV-BR-005), on every
   consumer of the exclusion.
+- [ ] S3.7 Fee event, charges inside interest and redemption, and linking an
+  event to an existing ledger row.
+- [ ] S3.8 Positions, title and transaction screens with net profit and both
+  percentages (specification 12.1 and 12.3).
 
 ## Stage 4: taxes
 
@@ -40,6 +46,8 @@
 - [ ] S4.1 Versioned rules (INV-BR-006).
 - [ ] S4.2 Brackets and IOF (examples E1, E2).
 - [ ] S4.3 Exemption by dates (example E3, truth table 5.1).
+- [ ] S4.4 Projection on a new purchase (specification 12.2), computed by the
+  same rules that estimate a redemption.
 
 ## Stage 5: funds
 

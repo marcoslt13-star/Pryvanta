@@ -344,6 +344,7 @@
       "holdings": "[XX-{count, plural, one {# holding} other {# holdings}}-XX]",
       "investmentTransactions": "[XX-{count, plural, one {# investment transaction} other {# investment transactions}}-XX]",
       "gemStrategies": "[XX-{count, plural, one {# GEM strategy} other {# GEM strategies}}-XX]",
+      "brazilPurchases": "[XX-{count, plural, one {# Brazilian purchase} other {# Brazilian purchases}}-XX]",
       "securityDocuments": "[XX-{count, plural, one {# security document} other {# security documents}}-XX]",
       "bankSyncLinks": "[XX-{count, plural, one {# bank sync link} other {# bank sync links}}-XX]",
       "sharedIntegrations": "[XX-{count, plural, one {# shared integration} other {# shared integrations}}-XX]",

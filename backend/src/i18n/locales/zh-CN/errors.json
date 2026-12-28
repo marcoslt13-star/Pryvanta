@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "共享支出集成",
       "linkedAccounts": "关联账户",
       "securities": "证券",
-      "retirementPlanKinds": "退休计划缴款类型"
+      "retirementPlanKinds": "退休计划缴款类型",
+      "brazilPurchases": "巴西买入"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "分期日期必须晚于该消费所在账单的结账日，且不得早于消费日期",
     "structuralEdit": "分期不能移到其他账户、改为转账或拆分。请改为编辑整笔消费",
     "groupNotFound": "未找到分期消费"
+  },
+  "brInvestments": {
+    "assetNotFound": "未找到资产",
+    "dateOrder": "日期顺序不正确",
+    "marketDisabled": "请在设置中开启巴西市场以使用此页面",
+    "unknownProduct": "此产品无法登记",
+    "futureDate": "日期不能在未来",
+    "netAboveGross": "净余额不能大于总余额",
+    "aggregateOneRow": "汇总持仓只能有一行",
+    "aggregateNoDate": "汇总持仓没有买入日期",
+    "balanceRequired": "请填写总余额或净余额",
+    "dateAndAmountRequired": "每笔买入都需要日期和金额",
+    "noIntegralisation": "此产品没有缴款日期",
+    "dateAfterReference": "买入日期不能晚于余额日期",
+    "loadNotFound": "未找到期初余额",
+    "applicationNotFound": "未找到买入记录",
+    "accountNotBrokerage": "请选择一个未关闭的证券账户",
+    "accountCurrency": "账户与资产必须使用同一货币",
+    "accountMixed": "一个账户只能持有巴西证券或国际投资，不能同时持有",
+    "assetHeld": "此资产已有买入记录，请先撤销"
   }
 }

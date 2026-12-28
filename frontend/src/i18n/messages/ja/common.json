@@ -344,6 +344,7 @@
       "holdings": "{count, plural, other {#件の保有銘柄}}",
       "investmentTransactions": "{count, plural, other {#件の投資取引}}",
       "gemStrategies": "{count, plural, other {#件のGEM戦略}}",
+      "brazilPurchases": "{count, plural, other {#件のブラジル証券の購入}}",
       "securityDocuments": "{count, plural, other {#件の有価証券の書類}}",
       "bankSyncLinks": "{count, plural, other {#件の銀行連携リンク}}",
       "sharedIntegrations": "{count, plural, other {#件の共有費用の連携}}",

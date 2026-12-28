@@ -1,0 +1,21 @@
+import type { ExportTableQuery } from "./export-table-queries";
+
+/**
+ * The titles of the Brazilian market already held: each table after the one it
+ * references. Kept beside `export-table-queries.ts` so that file stays under
+ * the line ceiling.
+ */
+export const BR_POSITION_EXPORTS: readonly ExportTableQuery[] = [
+  {
+    key: "br_opening_loads",
+    sql: "SELECT * FROM br_opening_loads WHERE user_id = $1 ORDER BY created_at, id",
+  },
+  {
+    key: "br_applications",
+    sql: "SELECT * FROM br_applications WHERE user_id = $1 ORDER BY created_at, id",
+  },
+  {
+    key: "br_valuations",
+    sql: "SELECT * FROM br_valuations WHERE user_id = $1 ORDER BY application_id, valuation_date",
+  },
+];

@@ -1396,6 +1396,7 @@
       "holdings": "holdings",
       "investmentTransactions": "investment transactions",
       "gemStrategies": "GEM strategies",
+      "brazilPurchases": "Brazilian purchases",
       "securityDocuments": "security documents",
       "bankSyncLinks": "bank sync links",
       "sharedIntegrations": "shared-expense integrations",
@@ -1419,6 +1420,20 @@
     "assetNotFound": "Asset not found",
     "dateOrder": "The dates are out of order",
     "marketDisabled": "Turn on the Brazilian market in Settings to use this screen",
-    "unknownProduct": "This product is not available for registration"
+    "unknownProduct": "This product is not available for registration",
+    "futureDate": "A date cannot be in the future",
+    "netAboveGross": "The net balance cannot be larger than the gross balance",
+    "aggregateOneRow": "An aggregate position has a single row",
+    "aggregateNoDate": "An aggregate position has no purchase date",
+    "balanceRequired": "Inform the gross or the net balance",
+    "dateAndAmountRequired": "Each purchase needs a date and an amount",
+    "noIntegralisation": "This product has no integralisation date",
+    "dateAfterReference": "A purchase cannot be later than the date of the balance",
+    "loadNotFound": "Opening balance not found",
+    "applicationNotFound": "Purchase not found",
+    "accountNotBrokerage": "Choose an open brokerage account",
+    "accountCurrency": "The account and the title must use the same currency",
+    "accountMixed": "An account holds Brazilian titles or international investments, never both",
+    "assetHeld": "This title has purchases registered; undo them first"
   }
 }

@@ -1,5 +1,6 @@
 import { SHARED_EXPORT_GROUPS, exportedAttachment } from "./shared-backup";
 import { BUDGET_EXPORTS } from "./export-table-queries.budgets";
+import { BR_POSITION_EXPORTS } from "./export-table-queries.br-positions";
 import { CATEGORY_TAX_LINE_FILTER_EXPORTS } from "./export-table-queries.category-tax";
 import { RETIREMENT_PLAN_EXPORTS } from "./export-table-queries.retirement-plans";
 /**
@@ -460,6 +461,8 @@ export function buildExportTableQueries(
       key: "br_assets",
       sql: "SELECT * FROM br_assets WHERE user_id = $1 ORDER BY name, id",
     },
+    // After the assets and accounts they reference.
+    ...BR_POSITION_EXPORTS,
     {
       key: "tags",
       sql: "SELECT * FROM tags WHERE user_id = $1 ORDER BY name",

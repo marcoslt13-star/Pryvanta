@@ -140,7 +140,7 @@ export class BrAsset {
 
   @Column({
     type: "varchar",
-    length: 16,
+    length: 20,
     name: "ipca_reference",
     nullable: true,
   })
@@ -164,7 +164,7 @@ export class BrAsset {
 
   @Column({
     type: "varchar",
-    length: 12,
+    length: 16,
     name: "broker_fee_kind",
     nullable: true,
   })

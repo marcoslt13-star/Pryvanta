@@ -344,6 +344,7 @@
       "holdings": "{count, plural, one {# posición} other {# posiciones}}",
       "investmentTransactions": "{count, plural, one {# transacción de inversión} other {# transacciones de inversión}}",
       "gemStrategies": "{count, plural, one {# estrategia GEM} other {# estrategias GEM}}",
+      "brazilPurchases": "{count, plural, one {# compra de títulos de Brasil} other {# compras de títulos de Brasil}}",
       "securityDocuments": "{count, plural, one {# documento de valor} other {# documentos de valores}}",
       "bankSyncLinks": "{count, plural, one {# vínculo de sincronización bancaria} other {# vínculos de sincronización bancaria}}",
       "sharedIntegrations": "{count, plural, one {# integración de gastos compartidos} other {# integraciones de gastos compartidos}}",

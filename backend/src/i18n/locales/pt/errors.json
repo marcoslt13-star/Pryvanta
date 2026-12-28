@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "integrações de despesas partilhadas",
       "linkedAccounts": "contas associadas",
       "securities": "títulos",
-      "retirementPlanKinds": "tipos de contribuição de planos de reforma"
+      "retirementPlanKinds": "tipos de contribuição de planos de reforma",
+      "brazilPurchases": "Compras brasileiras"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "A data da prestação tem de ser posterior ao fecho do extrato da compra e nunca anterior à compra",
     "structuralEdit": "Uma prestação não pode ser movida para outra conta, passar a transferência ou ser dividida. Edite a compra",
     "groupNotFound": "Compra em prestações não encontrada"
+  },
+  "brInvestments": {
+    "assetNotFound": "Ativo não encontrado",
+    "dateOrder": "As datas estão fora de ordem",
+    "marketDisabled": "Ative o mercado brasileiro nas Definições para usar este ecrã",
+    "unknownProduct": "Este produto não está disponível para registo",
+    "futureDate": "Uma data não pode ser no futuro",
+    "netAboveGross": "O saldo líquido não pode ser superior ao saldo bruto",
+    "aggregateOneRow": "Uma posição agregada tem uma só linha",
+    "aggregateNoDate": "Uma posição agregada não tem data de compra",
+    "balanceRequired": "Indique o saldo bruto ou o líquido",
+    "dateAndAmountRequired": "Cada compra precisa de data e valor",
+    "noIntegralisation": "Este produto não tem data de integralização",
+    "dateAfterReference": "Uma compra não pode ser posterior à data do saldo",
+    "loadNotFound": "Posição inicial não encontrada",
+    "applicationNotFound": "Compra não encontrada",
+    "accountNotBrokerage": "Escolha uma conta de corretagem aberta",
+    "accountCurrency": "A conta e o título têm de usar a mesma moeda",
+    "accountMixed": "Uma conta guarda títulos brasileiros ou investimentos internacionais, nunca ambos",
+    "assetHeld": "Este título tem compras registadas; anule-as primeiro"
   }
 }

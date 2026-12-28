@@ -1396,6 +1396,7 @@
       "holdings": "posições",
       "investmentTransactions": "transações de investimento",
       "gemStrategies": "estratégias GEM",
+      "brazilPurchases": "compras de títulos do Brasil",
       "securityDocuments": "documentos de valor mobiliário",
       "bankSyncLinks": "vínculos de sincronização bancária",
       "sharedIntegrations": "integrações de despesas compartilhadas",
@@ -1419,6 +1420,20 @@
     "assetNotFound": "Título não encontrado",
     "dateOrder": "As datas estão fora de ordem",
     "marketDisabled": "Ligue o mercado brasileiro nas Configurações para usar esta tela",
-    "unknownProduct": "Este tipo de título não está disponível para cadastro"
+    "unknownProduct": "Este tipo de título não está disponível para cadastro",
+    "futureDate": "A data não pode ser no futuro",
+    "netAboveGross": "O saldo líquido não pode ser maior que o saldo bruto",
+    "aggregateOneRow": "Uma posição agregada tem uma única linha",
+    "aggregateNoDate": "Uma posição agregada não tem data de compra",
+    "balanceRequired": "Informe o saldo bruto ou o líquido",
+    "dateAndAmountRequired": "Cada compra precisa de data e valor",
+    "noIntegralisation": "Este produto não tem data de integralização",
+    "dateAfterReference": "A compra não pode ser posterior à data do saldo",
+    "loadNotFound": "Posição inicial não encontrada",
+    "applicationNotFound": "Compra não encontrada",
+    "accountNotBrokerage": "Escolha uma conta de corretagem aberta",
+    "accountCurrency": "A conta e o título precisam usar a mesma moeda",
+    "accountMixed": "Uma conta tem títulos do Brasil ou investimentos internacionais, nunca os dois",
+    "assetHeld": "Este título tem compras registradas; desfaça-as primeiro"
   }
 }

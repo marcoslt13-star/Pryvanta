@@ -14,6 +14,7 @@ import { countSchedulesReferencingAccounts } from "./account-schedule-references
 export type AccountReferenceKind =
   | "transactions"
   | "investmentTransactions"
+  | "brazilPurchases"
   | "holdings"
   | "scheduledTransactions"
   | "budgetLines"
@@ -65,6 +66,17 @@ export const ACCOUNT_REFERENCES = {
     policy: "refuse",
     kind: "investmentTransactions",
     sql: "SELECT count(*)::int AS count FROM investment_transactions WHERE user_id = $1 AND funding_account_id = $2",
+  },
+  "br_opening_loads.account_id": {
+    policy: "refuse",
+    kind: "brazilPurchases",
+    sql: "SELECT count(*)::int AS count FROM br_applications a JOIN br_opening_loads l ON l.id = a.load_id WHERE a.user_id = $1 AND l.account_id = $2",
+  },
+  // A purchase made outside a load; those of a load are counted above.
+  "br_applications.account_id": {
+    policy: "refuse",
+    kind: "brazilPurchases",
+    sql: "SELECT count(*)::int AS count FROM br_applications WHERE user_id = $1 AND account_id = $2 AND load_id IS NULL",
   },
   "holdings.account_id": {
     policy: "refuse",

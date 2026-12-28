@@ -1126,6 +1126,17 @@ export class UsersService {
     deleted.transactionRules = result[1] ?? 0;
 
     // Assets of the Brazilian market: the user's own registrations.
+    // Purchases and their balances cascade from the load; a purchase made
+    // outside one is deleted by the next statement.
+    await manager.query("DELETE FROM br_valuations WHERE user_id = $1", [
+      userId,
+    ]);
+    await manager.query("DELETE FROM br_opening_loads WHERE user_id = $1", [
+      userId,
+    ]);
+    await manager.query("DELETE FROM br_applications WHERE user_id = $1", [
+      userId,
+    ]);
     await manager.query("DELETE FROM br_assets WHERE user_id = $1", [userId]);
 
     // Financial institutions. accounts.institution_id is ON DELETE SET NULL,

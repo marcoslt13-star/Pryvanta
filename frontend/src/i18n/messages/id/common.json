@@ -344,6 +344,7 @@
       "holdings": "{count, plural, other {# kepemilikan}}",
       "investmentTransactions": "{count, plural, other {# transaksi investasi}}",
       "gemStrategies": "{count, plural, other {# strategi GEM}}",
+      "brazilPurchases": "{count, plural, other {# pembelian surat berharga Brasil}}",
       "securityDocuments": "{count, plural, other {# dokumen sekuritas}}",
       "bankSyncLinks": "{count, plural, other {# tautan sinkronisasi bank}}",
       "sharedIntegrations": "{count, plural, other {# integrasi pengeluaran bersama}}",

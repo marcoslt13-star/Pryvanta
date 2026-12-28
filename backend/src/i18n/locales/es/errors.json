@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "integraciones de gastos compartidos",
       "linkedAccounts": "cuentas vinculadas",
       "securities": "valores",
-      "retirementPlanKinds": "tipos de aportación de planes de jubilación"
+      "retirementPlanKinds": "tipos de aportación de planes de jubilación",
+      "brazilPurchases": "Compras brasileñas"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "Una cuota debe tener fecha posterior al cierre del extracto de la compra y nunca anterior a la compra",
     "structuralEdit": "Una cuota no puede moverse a otra cuenta, convertirse en transferencia ni dividirse. Edita la compra",
     "groupNotFound": "Compra en cuotas no encontrada"
+  },
+  "brInvestments": {
+    "assetNotFound": "Título no encontrado",
+    "dateOrder": "Las fechas están desordenadas",
+    "marketDisabled": "Active el mercado brasileño en Configuración para usar esta pantalla",
+    "unknownProduct": "Este producto no está disponible para registro",
+    "futureDate": "Una fecha no puede estar en el futuro",
+    "netAboveGross": "El saldo neto no puede ser mayor que el saldo bruto",
+    "aggregateOneRow": "Una posición agregada tiene una sola línea",
+    "aggregateNoDate": "Una posición agregada no tiene fecha de compra",
+    "balanceRequired": "Indique el saldo bruto o el neto",
+    "dateAndAmountRequired": "Cada compra necesita una fecha y un importe",
+    "noIntegralisation": "Este producto no tiene fecha de integración",
+    "dateAfterReference": "Una compra no puede ser posterior a la fecha del saldo",
+    "loadNotFound": "Posición inicial no encontrada",
+    "applicationNotFound": "Compra no encontrada",
+    "accountNotBrokerage": "Elija una cuenta de corretaje abierta",
+    "accountCurrency": "La cuenta y el título deben usar la misma moneda",
+    "accountMixed": "Una cuenta contiene títulos brasileños o inversiones internacionales, nunca ambos",
+    "assetHeld": "Este título tiene compras registradas; deshágalas primero"
   }
 }

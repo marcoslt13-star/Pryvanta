@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "tích hợp chi phí chung",
       "linkedAccounts": "tài khoản liên kết",
       "securities": "chứng khoán",
-      "retirementPlanKinds": "loại đóng góp kế hoạch hưu trí"
+      "retirementPlanKinds": "loại đóng góp kế hoạch hưu trí",
+      "brazilPurchases": "Giao dịch mua Brazil"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "Kỳ góp phải có ngày sau ngày chốt sao kê của giao dịch và không bao giờ trước ngày mua",
     "structuralEdit": "Không thể chuyển kỳ góp sang tài khoản khác, đổi thành chuyển khoản hoặc tách. Hãy sửa giao dịch mua",
     "groupNotFound": "Không tìm thấy giao dịch mua trả góp"
+  },
+  "brInvestments": {
+    "assetNotFound": "Không tìm thấy tài sản",
+    "dateOrder": "Thứ tự các ngày không đúng",
+    "marketDisabled": "Hãy bật thị trường Brazil trong Cài đặt để dùng màn hình này",
+    "unknownProduct": "Không thể đăng ký sản phẩm này",
+    "futureDate": "Ngày không được ở tương lai",
+    "netAboveGross": "Số dư ròng không được lớn hơn số dư gộp",
+    "aggregateOneRow": "Vị thế gộp chỉ có một dòng",
+    "aggregateNoDate": "Vị thế gộp không có ngày mua",
+    "balanceRequired": "Hãy nhập số dư gộp hoặc số dư ròng",
+    "dateAndAmountRequired": "Mỗi lần mua cần có ngày và số tiền",
+    "noIntegralisation": "Sản phẩm này không có ngày góp vốn",
+    "dateAfterReference": "Ngày mua không được sau ngày của số dư",
+    "loadNotFound": "Không tìm thấy số dư đầu kỳ",
+    "applicationNotFound": "Không tìm thấy giao dịch mua",
+    "accountNotBrokerage": "Hãy chọn một tài khoản môi giới đang mở",
+    "accountCurrency": "Tài khoản và tài sản phải dùng cùng loại tiền",
+    "accountMixed": "Một tài khoản chỉ chứa chứng khoán Brazil hoặc khoản đầu tư quốc tế, không bao giờ cả hai",
+    "assetHeld": "Tài sản này có giao dịch mua đã ghi; hãy hoàn tác trước"
   }
 }

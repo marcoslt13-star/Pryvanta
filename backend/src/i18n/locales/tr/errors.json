@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "ortak gider entegrasyonu",
       "linkedAccounts": "bağlı hesap",
       "securities": "menkul kıymet",
-      "retirementPlanKinds": "emeklilik planı katkı türleri"
+      "retirementPlanKinds": "emeklilik planı katkı türleri",
+      "brazilPurchases": "Brezilya alımları"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "Taksit, alışverişin ekstre kesiminden sonraki bir tarihte olmalı ve asla alışverişten önce olmamalıdır",
     "structuralEdit": "Taksit başka hesaba taşınamaz, transfere dönüştürülemez veya bölünemez. Bunun yerine alışverişi düzenleyin",
     "groupNotFound": "Taksitli alışveriş bulunamadı"
+  },
+  "brInvestments": {
+    "assetNotFound": "Varlık bulunamadı",
+    "dateOrder": "Tarihlerin sırası yanlış",
+    "marketDisabled": "Bu ekranı kullanmak için Ayarlar’dan Brezilya piyasasını açın",
+    "unknownProduct": "Bu ürün kayda uygun değil",
+    "futureDate": "Tarih gelecekte olamaz",
+    "netAboveGross": "Net bakiye brüt bakiyeden büyük olamaz",
+    "aggregateOneRow": "Toplu pozisyonda tek satır bulunur",
+    "aggregateNoDate": "Toplu pozisyonun alım tarihi yoktur",
+    "balanceRequired": "Brüt veya net bakiyeyi girin",
+    "dateAndAmountRequired": "Her alım için tarih ve tutar gerekir",
+    "noIntegralisation": "Bu ürünün ödeme tarihi yoktur",
+    "dateAfterReference": "Alım, bakiye tarihinden sonra olamaz",
+    "loadNotFound": "Açılış bakiyesi bulunamadı",
+    "applicationNotFound": "Alım bulunamadı",
+    "accountNotBrokerage": "Açık bir aracı kurum hesabı seçin",
+    "accountCurrency": "Hesap ve varlık aynı para birimini kullanmalıdır",
+    "accountMixed": "Bir hesap ya Brezilya kıymetlerini ya da uluslararası yatırımları tutar, ikisini birden asla",
+    "assetHeld": "Bu varlığın kayıtlı alımları var; önce onları geri alın"
   }
 }

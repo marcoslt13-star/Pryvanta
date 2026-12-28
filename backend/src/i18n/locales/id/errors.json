@@ -1401,7 +1401,8 @@
       "sharedIntegrations": "integrasi pengeluaran bersama",
       "linkedAccounts": "akun tertaut",
       "securities": "sekuritas",
-      "retirementPlanKinds": "jenis kontribusi rencana pensiun"
+      "retirementPlanKinds": "jenis kontribusi rencana pensiun",
+      "brazilPurchases": "Pembelian Brasil"
     }
   },
   "installments": {
@@ -1414,5 +1415,25 @@
     "dateBeforeStatement": "Cicilan harus bertanggal setelah tutup buku tagihan pembelian dan tidak boleh sebelum pembelian",
     "structuralEdit": "Cicilan tidak dapat dipindahkan ke akun lain, dijadikan transfer, atau dipecah. Ubah pembeliannya",
     "groupNotFound": "Pembelian cicilan tidak ditemukan"
+  },
+  "brInvestments": {
+    "assetNotFound": "Aset tidak ditemukan",
+    "dateOrder": "Urutan tanggal tidak benar",
+    "marketDisabled": "Aktifkan pasar Brasil di Pengaturan untuk menggunakan layar ini",
+    "unknownProduct": "Produk ini tidak tersedia untuk didaftarkan",
+    "futureDate": "Tanggal tidak boleh di masa depan",
+    "netAboveGross": "Saldo bersih tidak boleh lebih besar dari saldo kotor",
+    "aggregateOneRow": "Posisi agregat hanya memiliki satu baris",
+    "aggregateNoDate": "Posisi agregat tidak memiliki tanggal pembelian",
+    "balanceRequired": "Isi saldo kotor atau saldo bersih",
+    "dateAndAmountRequired": "Setiap pembelian memerlukan tanggal dan jumlah",
+    "noIntegralisation": "Produk ini tidak memiliki tanggal setoran",
+    "dateAfterReference": "Pembelian tidak boleh setelah tanggal saldo",
+    "loadNotFound": "Posisi awal tidak ditemukan",
+    "applicationNotFound": "Pembelian tidak ditemukan",
+    "accountNotBrokerage": "Pilih akun pialang yang masih terbuka",
+    "accountCurrency": "Akun dan aset harus menggunakan mata uang yang sama",
+    "accountMixed": "Satu akun berisi surat berharga Brasil atau investasi internasional, tidak pernah keduanya",
+    "assetHeld": "Aset ini memiliki pembelian tercatat; batalkan terlebih dahulu"
   }
 }
