@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
-    "@hookform/resolvers": "^7.0.22",
+    "@hookform/resolvers": "^7.0.24",
     "@tailwindcss/postcss": "^4.3.5",
     "@techstark/opencv-js": "^5.0.0-release.1",
     "axios": "^1.22.0",
@@ -73,7 +73,7 @@
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.5.3",
     "jsdom": "^31.3.0",
-    "msw": "^3.0.11",
+    "msw": "^3.0.13",
     "patch-package": "^8.0.1",
     "postcss": "^8.5.23",
     "tailwindcss": "^4.1.18",
