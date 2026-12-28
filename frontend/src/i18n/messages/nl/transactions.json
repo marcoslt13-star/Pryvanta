@@ -1097,5 +1097,34 @@
     "skip": "Deze keer overslaan",
     "notOwn": "Dit schema is van de eigenaar van de rekening. Alleen de eigenaar kan het wijzigen, vanaf de eigen pagina Facturen & stortingen.",
     "loadFailed": "De geplande betaling kon niet worden geopend. Probeer het opnieuw."
+  },
+  "receipt": {
+    "button": "Bon lezen",
+    "title": "Bon lezen",
+    "choose": "Foto kiezen",
+    "cancel": "Annuleren",
+    "sentTo": "Kies een foto van de pinbon. Die wordt naar {provider} gestuurd om gelezen te worden.",
+    "sent": "Kies een foto van de pinbon. Die wordt naar uw AI-aanbieder gestuurd om gelezen te worden.",
+    "notConfigured": "Om een bon te lezen is een AI-aanbieder nodig.",
+    "settingsLink": "AI-instellingen openen",
+    "reading": "De bon wordt gelezen. Dit kan enkele minuten duren.",
+    "unreadable": "De bon kon niet worden gelezen.",
+    "failed": "De bon kon niet worden gelezen.",
+    "badFile": "Kies een JPEG-, PNG- of WebP-foto van maximaal 5 MB.",
+    "retry": "Andere foto proberen",
+    "manual": "Handmatig invoeren",
+    "notice": {
+      "check": "Ingevuld vanuit de bon. Controleer voor het opslaan.",
+      "noDate": "De datum is niet gelezen: controleer het datumveld.",
+      "noMerchant": "De naam van de winkel is niet gelezen.",
+      "noCurrency": "De valuta is niet gelezen: controleer het bedrag.",
+      "unknownCard": "De kaart eindigend op {card} heeft nog geen rekening: kies er een.",
+      "noAccount": "Kies de rekening.",
+      "duplicate": "Er bestaat al een transactie met deze rekening, datum en dit bedrag."
+    },
+    "takePhoto": "Foto nemen",
+    "usePhoto": "Foto gebruiken",
+    "again": "Opnieuw",
+    "noCamera": "De camera kon niet worden geopend. Sta deze toe in de browser of kies een bestand."
   }
 }

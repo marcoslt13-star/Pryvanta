@@ -52,6 +52,8 @@ import { WarrantiesModule } from "../warranties/warranties.module";
 import { HelpModule } from "../help/help.module";
 import { TagsModule } from "../tags/tags.module";
 import { TaxFormsModule } from "../tax-forms/tax-forms.module";
+import { ReceiptReadingController } from "./receipts/receipt-reading.controller";
+import { ReceiptReadingService } from "./receipts/receipt-reading.service";
 
 @Module({
   imports: [
@@ -126,8 +128,10 @@ import { TaxFormsModule } from "../tax-forms/tax-forms.module";
     AiActionsService,
     AiWriteLimiter,
     AiReviewApprovalService,
+    ReceiptReadingService,
   ],
   controllers: [
+    ReceiptReadingController,
     AiController,
     AiQueryController,
     AiInsightsController,

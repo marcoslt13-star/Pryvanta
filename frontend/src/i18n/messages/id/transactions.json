@@ -1097,5 +1097,34 @@
     "skip": "Lewati kejadian ini",
     "notOwn": "Jadwal ini milik pemilik akun. Hanya pemilik yang dapat mengubahnya, dari halaman Tagihan & Setoran miliknya.",
     "loadFailed": "Pembayaran terjadwal tidak dapat dibuka. Coba lagi."
+  },
+  "receipt": {
+    "button": "Baca struk",
+    "title": "Baca struk",
+    "choose": "Pilih foto",
+    "cancel": "Batal",
+    "sentTo": "Pilih foto struk kartu. Foto dikirim ke {provider} untuk dibaca.",
+    "sent": "Pilih foto struk kartu. Foto dikirim ke penyedia AI Anda untuk dibaca.",
+    "notConfigured": "Membaca struk memerlukan penyedia AI.",
+    "settingsLink": "Buka pengaturan AI",
+    "reading": "Membaca struk. Ini bisa memakan beberapa menit.",
+    "unreadable": "Struk tidak dapat dibaca.",
+    "failed": "Struk tidak dapat dibaca.",
+    "badFile": "Pilih foto JPEG, PNG, atau WebP maksimal 5 MB.",
+    "retry": "Coba foto lain",
+    "manual": "Masukkan manual",
+    "notice": {
+      "check": "Diisi dari struk. Periksa sebelum menyimpan.",
+      "noDate": "Tanggal tidak terbaca: periksa kolom tanggal.",
+      "noMerchant": "Nama toko tidak terbaca.",
+      "noCurrency": "Mata uang tidak terbaca: periksa jumlahnya.",
+      "unknownCard": "Kartu berakhiran {card} belum punya akun: pilih satu.",
+      "noAccount": "Pilih akun.",
+      "duplicate": "Transaksi dengan akun, tanggal, dan jumlah ini sudah ada."
+    },
+    "takePhoto": "Ambil foto",
+    "usePhoto": "Gunakan foto",
+    "again": "Ulangi",
+    "noCamera": "Kamera tidak dapat dibuka. Izinkan di peramban atau pilih berkas."
   }
 }

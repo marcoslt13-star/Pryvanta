@@ -1097,5 +1097,34 @@
     "skip": "Bỏ qua lần này",
     "notOwn": "Lịch này thuộc về chủ tài khoản. Chỉ chủ tài khoản mới có thể thay đổi, từ trang Hóa đơn & Tiền gửi của họ.",
     "loadFailed": "Không thể mở khoản thanh toán đã lên lịch. Hãy thử lại."
+  },
+  "receipt": {
+    "button": "Đọc biên lai",
+    "title": "Đọc biên lai",
+    "choose": "Chọn ảnh",
+    "cancel": "Hủy",
+    "sentTo": "Chọn ảnh biên lai thẻ. Ảnh được gửi đến {provider} để đọc.",
+    "sent": "Chọn ảnh biên lai thẻ. Ảnh được gửi đến nhà cung cấp AI của bạn để đọc.",
+    "notConfigured": "Cần có nhà cung cấp AI để đọc biên lai.",
+    "settingsLink": "Mở cài đặt AI",
+    "reading": "Đang đọc biên lai. Có thể mất vài phút.",
+    "unreadable": "Không đọc được biên lai.",
+    "failed": "Không đọc được biên lai.",
+    "badFile": "Chọn ảnh JPEG, PNG hoặc WebP tối đa 5 MB.",
+    "retry": "Thử ảnh khác",
+    "manual": "Nhập thủ công",
+    "notice": {
+      "check": "Đã điền từ biên lai. Hãy kiểm tra trước khi lưu.",
+      "noDate": "Không đọc được ngày: hãy kiểm tra ô ngày.",
+      "noMerchant": "Không đọc được tên cửa hàng.",
+      "noCurrency": "Không đọc được loại tiền: hãy kiểm tra số tiền.",
+      "unknownCard": "Thẻ có số cuối {card} chưa gắn tài khoản: hãy chọn một tài khoản.",
+      "noAccount": "Chọn tài khoản.",
+      "duplicate": "Đã có giao dịch với tài khoản, ngày và số tiền này."
+    },
+    "takePhoto": "Chụp ảnh",
+    "usePhoto": "Dùng ảnh",
+    "again": "Chụp lại",
+    "noCamera": "Không mở được máy ảnh. Hãy cho phép trong trình duyệt hoặc chọn tệp."
   }
 }

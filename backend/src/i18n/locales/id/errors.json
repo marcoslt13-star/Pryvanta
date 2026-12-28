@@ -196,7 +196,8 @@
     "attachmentCorrupt": "Sebuah lampiran tidak dapat dibaca atau bukan tipe file seperti yang diklaim.",
     "attachmentsTooLarge": "Lampiran melebihi batas ukuran total.",
     "attachmentRefExpired": "File yang dilampirkan sudah tidak tersedia. Silakan unggah ulang lalu tanyakan lagi.",
-    "modelNoImageSupport": "Model AI yang dipilih tidak dapat membaca gambar atau PDF. Hapus lampiran dan tanyakan dalam teks, atau beralih ke model yang mendukung visi di Pengaturan AI."
+    "modelNoImageSupport": "Model AI yang dipilih tidak dapat membaca gambar atau PDF. Hapus lampiran dan tanyakan dalam teks, atau beralih ke model yang mendukung visi di Pengaturan AI.",
+    "receiptNotImage": "Struk harus berupa foto (JPEG, PNG, atau WebP)."
   },
   "aiReview": {
     "notFound": "Permintaan tinjauan AI dengan ID {{ id }} tidak ditemukan",

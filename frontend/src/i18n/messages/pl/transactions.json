@@ -1097,5 +1097,34 @@
     "skip": "Pomiń to wystąpienie",
     "notOwn": "Ten harmonogram należy do właściciela konta. Tylko właściciel może go zmienić na swojej stronie Rachunki i wpłaty.",
     "loadFailed": "Nie udało się otworzyć zaplanowanej płatności. Spróbuj ponownie."
+  },
+  "receipt": {
+    "button": "Odczytaj paragon",
+    "title": "Odczytaj paragon",
+    "choose": "Wybierz zdjęcie",
+    "cancel": "Anuluj",
+    "sentTo": "Wybierz zdjęcie potwierdzenia płatności kartą. Zostanie wysłane do {provider} w celu odczytu.",
+    "sent": "Wybierz zdjęcie potwierdzenia płatności kartą. Zostanie wysłane do Twojego dostawcy AI w celu odczytu.",
+    "notConfigured": "Odczyt paragonu wymaga dostawcy AI.",
+    "settingsLink": "Otwórz ustawienia AI",
+    "reading": "Odczytywanie paragonu. Może to potrwać kilka minut.",
+    "unreadable": "Nie udało się odczytać paragonu.",
+    "failed": "Nie udało się odczytać paragonu.",
+    "badFile": "Wybierz zdjęcie JPEG, PNG lub WebP do 5 MB.",
+    "retry": "Spróbuj innego zdjęcia",
+    "manual": "Wprowadź ręcznie",
+    "notice": {
+      "check": "Wypełniono na podstawie paragonu. Sprawdź przed zapisaniem.",
+      "noDate": "Nie odczytano daty: sprawdź pole daty.",
+      "noMerchant": "Nie odczytano nazwy sklepu.",
+      "noCurrency": "Nie odczytano waluty: sprawdź kwotę.",
+      "unknownCard": "Karta z końcówką {card} nie ma jeszcze konta: wybierz je.",
+      "noAccount": "Wybierz konto.",
+      "duplicate": "Istnieje już transakcja z tym kontem, datą i kwotą."
+    },
+    "takePhoto": "Zrób zdjęcie",
+    "usePhoto": "Użyj zdjęcia",
+    "again": "Powtórz",
+    "noCamera": "Nie udało się otworzyć aparatu. Zezwól na niego w przeglądarce lub wybierz plik."
   }
 }

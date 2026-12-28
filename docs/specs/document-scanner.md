@@ -31,8 +31,8 @@ all; the frontend's `sharp` dependency is Next's own optimizer. The app is a
 hand-rolled PWA (`frontend/public/sw.js`) with no Web Worker and no
 WebAssembly anywhere yet. The production Content Security Policy in
 `frontend/src/proxy.ts` is `script-src 'self' 'nonce-...' 'strict-dynamic'`
-with no `'wasm-unsafe-eval'`, and `Permissions-Policy` disables `camera`
-(`frontend/next.config.js`), which governs `getUserMedia` and not the file
+with no `'wasm-unsafe-eval'`, and `Permissions-Policy` then disabled `camera`
+(`frontend/next.config.js`; since opened to the app itself for receipt reading), which governs `getUserMedia` and not the file
 input's `capture` attribute.
 
 ## Decisions
@@ -260,8 +260,7 @@ CSP: `'wasm-unsafe-eval'` is added to `script-src` in `frontend/src/proxy.ts`
 for production and development (`WebAssembly.instantiate` is refused without it
 under a nonce policy), with the assertion added to `frontend/src/proxy.test.ts`.
 Workers resolve through `default-src 'self'`, and the page's COOP/COEP headers
-already permit a same-origin worker. `Permissions-Policy: camera=()` stays as
-it is: the scan control uses the file input's `capture` attribute, which hands
+already permit a same-origin worker. The scanner needs no camera permission: the scan control uses the file input's `capture` attribute, which hands
 off to the OS camera and is not gated by that policy; a live in-page viewfinder
 (`getUserMedia`) is explicitly not part of v1.
 

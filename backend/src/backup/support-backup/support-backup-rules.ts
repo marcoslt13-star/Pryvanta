@@ -219,6 +219,7 @@ export const RULES: Record<string, TableRules> = {
     statement_due_day: keep,
     statement_settlement_day: keep,
     installment_interval_days: keep,
+    card_last_digits: drop,
     is_closed: keep,
     closed_date: keep,
     low_balance_threshold: scale, // a money figure, scaled like every amount

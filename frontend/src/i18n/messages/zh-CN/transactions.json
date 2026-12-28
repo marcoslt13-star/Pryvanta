@@ -1097,5 +1097,34 @@
     "skip": "跳过此次发生",
     "notOwn": "此计划属于账户所有者。只有所有者可以在其账单与存款页面中更改。",
     "loadFailed": "无法打开计划付款。请重试。"
+  },
+  "receipt": {
+    "button": "读取小票",
+    "title": "读取小票",
+    "choose": "选择照片",
+    "cancel": "取消",
+    "sentTo": "请选择刷卡小票的照片。照片会发送给 {provider} 进行识别。",
+    "sent": "请选择刷卡小票的照片。照片会发送给您的 AI 服务商进行识别。",
+    "notConfigured": "读取小票需要 AI 服务商。",
+    "settingsLink": "打开 AI 设置",
+    "reading": "正在读取小票，可能需要几分钟。",
+    "unreadable": "无法读取小票。",
+    "failed": "无法读取小票。",
+    "badFile": "请选择不超过 5 MB 的 JPEG、PNG 或 WebP 照片。",
+    "retry": "换一张照片",
+    "manual": "手动录入",
+    "notice": {
+      "check": "已根据小票填写，请在保存前核对。",
+      "noDate": "未读到日期：请检查日期栏。",
+      "noMerchant": "未读到商户名称。",
+      "noCurrency": "未读到币种：请检查金额。",
+      "unknownCard": "尾号 {card} 的卡尚未关联账户：请选择一个。",
+      "noAccount": "请选择账户。",
+      "duplicate": "已存在账户、日期和金额相同的交易。"
+    },
+    "takePhoto": "拍照",
+    "usePhoto": "使用照片",
+    "again": "重拍",
+    "noCamera": "无法打开摄像头。请在浏览器中允许访问，或选择文件。"
   }
 }

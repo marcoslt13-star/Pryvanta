@@ -4,7 +4,15 @@ import type { AiCompletionRequest } from "./ai-provider.interface";
 interface OllamaOptions {
   temperature?: number;
   num_predict?: number;
+  num_ctx?: number;
 }
+
+/**
+ * Context window requested for a request that carries an image. A photo costs
+ * thousands of tokens and Ollama loads a model with 4096 unless told otherwise,
+ * refusing the request with a 400.
+ */
+const OLLAMA_IMAGE_CONTEXT_TOKENS = 16_384;
 
 /**
  * The `options` field of an Ollama request, absent when there is nothing to
@@ -20,9 +28,16 @@ export function ollamaOptionsField(
   request: Pick<
     AiCompletionRequest,
     "temperature" | "maxTokens" | "maxTokensIsProviderLimit"
-  >,
+  > &
+    Partial<Pick<AiCompletionRequest, "messages">>,
 ): { options?: OllamaOptions } {
+  const hasImage = request.messages?.some(
+    (message) =>
+      Array.isArray(message.content) &&
+      message.content.some((block) => block.type === "image"),
+  );
   const options: OllamaOptions = {
+    ...(hasImage && { num_ctx: OLLAMA_IMAGE_CONTEXT_TOKENS }),
     ...(request.temperature !== undefined && {
       temperature: request.temperature,
     }),

@@ -196,7 +196,8 @@
     "attachmentCorrupt": "Ein Anhang konnte nicht gelesen werden oder entspricht nicht dem angegebenen Dateityp.",
     "attachmentsTooLarge": "Die Anhänge überschreiten die Gesamtgrößenbeschränkung.",
     "attachmentRefExpired": "Die angehängte Datei ist nicht mehr verfügbar. Bitte laden Sie sie erneut hoch und fragen Sie noch einmal.",
-    "modelNoImageSupport": "Das ausgewählte KI-Modell kann keine Bilder oder PDFs lesen. Entfernen Sie den Anhang und fragen Sie in Textform, oder wechseln Sie in den KI-Einstellungen zu einem Modell mit Bildverarbeitung."
+    "modelNoImageSupport": "Das ausgewählte KI-Modell kann keine Bilder oder PDFs lesen. Entfernen Sie den Anhang und fragen Sie in Textform, oder wechseln Sie in den KI-Einstellungen zu einem Modell mit Bildverarbeitung.",
+    "receiptNotImage": "Der Beleg muss ein Foto sein (JPEG, PNG oder WebP)."
   },
   "aiReview": {
     "notFound": "KI-Prüfanfrage mit der ID {{ id }} nicht gefunden",

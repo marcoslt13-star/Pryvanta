@@ -46,8 +46,7 @@ export function isContentBlocks(
 }
 
 /**
- * Flatten user content to plain text. Used by the non-tool completion/stream
- * paths (insights, forecast) which never carry attachments, and as the
+ * Flatten user content to plain text. Used for all-text content, and as the
  * fallback when a provider can't render binary blocks: text blocks are
  * concatenated and binary blocks are dropped (the caller adds a note where it
  * matters).
@@ -63,4 +62,9 @@ export function contentToPlainText(content: string | AiContentBlock[]): string {
     )
     .map((block) => block.text)
     .join("\n\n");
+}
+
+/** True when flattening to text would drop an image or a document. */
+export function carriesBinary(content: string | AiContentBlock[]): boolean {
+  return isContentBlocks(content) && content.some((b) => b.type !== "text");
 }

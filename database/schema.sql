@@ -193,6 +193,7 @@ CREATE TABLE accounts (
     statement_due_day INTEGER, -- day of month payment is due (credit cards only)
     statement_settlement_day INTEGER, -- last day of billing cycle (credit cards only)
     installment_interval_days SMALLINT, -- card that charges a purchase every N days, without a monthly statement
+    card_last_digits TEXT[], -- last 4 digits of the cards paying from this account (receipt reading)
     is_closed BOOLEAN DEFAULT false,
     closed_date DATE,
     -- Balance-threshold alerts (migration 187; docs/specs/balance-threshold-notifications.md).

@@ -17,9 +17,9 @@ import { isTouchDevice } from '@/lib/touch-device';
  * It is offered on touch devices only: on a desktop it would open the same file
  * picker as Add attachment. On a touch device the input carries `capture="environment"`, which hands off
  * to the OS camera and opens the rear lens. That attribute is not governed by
- * the `Permissions-Policy: camera=()` header this app sends -- that policy
- * covers `getUserMedia`, an in-page viewfinder, which the scanner deliberately
- * does not use.
+ * the `Permissions-Policy` header this app sends -- that policy covers
+ * `getUserMedia`, an in-page viewfinder, which the scanner deliberately does not
+ * use.
  *
  * The predicate is the POINTER, not the viewport (`isTouchDevice`, and
  * `docs/frontend/ui-conventions.md`'s rule). `capture` does not merely restyle anything: on
