@@ -66,6 +66,15 @@ export interface BrMovement {
   reversed: boolean;
 }
 
+/** One title in one account, as the server computed it. */
+export interface BrPortfolioTitle {
+  assetId: string;
+  accountId: string;
+  lots: { quantity: number | null; closed: boolean }[];
+  /** `null` while a purchase has no current balance. */
+  summary: { grossBalance: number | null };
+}
+
 export interface BrBalancesData {
   valuationDate: string;
   rows: { applicationId: string; grossBalance: number | null; netBalance: number | null }[];

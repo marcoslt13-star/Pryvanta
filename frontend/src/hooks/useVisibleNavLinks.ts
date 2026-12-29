@@ -66,8 +66,16 @@ export function useVisibleNavLinks() {
   const toolsSectionByHref: Record<string, 'warranties'> = {
     '/warranties': 'warranties',
   };
+  // With the Brazilian market on, Securities splits into two entries of one group.
+  const securitiesGroupItems: Record<string, string> = {
+    '/securities': 'securitiesStocks',
+    '/br-investments/assets': 'securitiesBrazil',
+  };
   const marketToolsLinks = isBrazilMarketEnabled
-    ? TOOLS_LINKS
+    ? TOOLS_LINKS.map((l) => {
+        const itemLabelKey = securitiesGroupItems[l.href];
+        return itemLabelKey ? { ...l, group: { labelKey: 'securities', itemLabelKey } } : l;
+      })
     : TOOLS_LINKS.filter((l) => l.href !== '/br-investments/assets');
 
   const visibleToolsLinks = isDelegateView

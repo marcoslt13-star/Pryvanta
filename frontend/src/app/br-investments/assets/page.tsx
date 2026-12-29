@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import toast from 'react-hot-toast';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
@@ -13,22 +12,54 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Input } from '@/components/ui/Input';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { Modal } from '@/components/ui/Modal';
+import { ListBottomPager } from '@/components/ui/ListBottomPager';
+import { SummaryCard, SummaryIcons } from '@/components/ui/SummaryCard';
+import {
+  SEGMENTED_TOOLBAR_GROUP_CLASS,
+  toolbarSegmentClass,
+} from '@/components/ui/segmented-control';
 import { UnsavedChangesDialog } from '@/components/ui/UnsavedChangesDialog';
 import { BrAssetForm } from '@/components/br-investments/BrAssetForm';
-import { BrAssetList } from '@/components/br-investments/BrAssetList';
+import {
+  BrAssetList,
+  type BrAssetRow,
+  type BrAssetSortField,
+} from '@/components/br-investments/BrAssetList';
 import { BrKindChooser } from '@/components/br-investments/BrKindChooser';
 import { BrMarketGate } from '@/components/br-investments/BrMarketGate';
 import { BrFormKind, brFormKind } from '@/lib/br-asset-fields';
+import { useFinancialToday } from '@/hooks/useFinancialToday';
 import { useFormModal } from '@/hooks/useFormModal';
+import { useSortableTable } from '@/hooks/useSortableTable';
 import { brAssetsApi } from '@/lib/br-assets';
-import { matchesBrAsset } from '@/lib/br-asset-form';
+import { brIssuerOf, matchesBrAsset } from '@/lib/br-asset-form';
+import { brPositionsApi } from '@/lib/br-positions';
+import { brTitleSummaries } from '@/lib/br-title-summary';
+import { PAGE_SIZE } from '@/lib/constants';
+import { compareKnown } from '@/lib/helpers/compare-known';
 import { exchangeRatesApi } from '@/lib/exchange-rates';
 import { getErrorMessage } from '@/lib/errors';
 import { createLogger } from '@/lib/logger';
 import { useMobileAddAction } from '@/store/mobileAddActionStore';
 import { BrAsset, BrAssetData } from '@/types/br-asset';
+import type { BrPortfolioTitle } from '@/types/br-position';
 
 const logger = createLogger('BrAssets');
+
+const STATUSES = ['all', 'active', 'inactive'] as const;
+type StatusFilter = (typeof STATUSES)[number];
+
+const SORT_VALUE: Record<BrAssetSortField, (row: BrAssetRow) => string | number | null> = {
+  symbol: (row) => row.asset.code || null,
+  name: (row) => row.asset.name,
+  type: (row) => row.asset.product,
+  quantity: (row) => row.quantity,
+  value: (row) => row.value,
+  issuer: (row) => row.issuer || null,
+  currency: (row) => row.asset.currencyCode,
+  rate: (row) => row.asset.contractedRate ?? null,
+  maturity: (row) => row.asset.maturityDate ?? null,
+};
 
 export default function BrAssetsPage() {
   return (
@@ -58,6 +89,16 @@ function BrAssetsRegister() {
   const [loadFailed, setLoadFailed] = useState(false);
   const [currencyCodes, setCurrencyCodes] = useState<string[]>([]);
   const [search, setSearch] = useState('');
+  // `null` until the request answers; `failed` leaves the figures unknown.
+  const [titles, setTitles] = useState<BrPortfolioTitle[] | null>(null);
+  const [titlesFailed, setTitlesFailed] = useState(false);
+  const [status, setStatus] = useState<StatusFilter>('active');
+  const [page, setPage] = useState(1);
+  const today = useFinancialToday();
+  const { sortField, sortDirection, handleSort } = useSortableTable<BrAssetSortField>(
+    'brInvestments.assets.sort',
+    { field: 'name', direction: 'asc' },
+  );
   const [toDelete, setToDelete] = useState<BrAsset | null>(null);
   // Which form a new title uses; `null` while it is still being chosen.
   const [newKind, setNewKind] = useState<BrFormKind | null>(null);
@@ -80,6 +121,13 @@ function BrAssetsRegister() {
       .catch((error) => {
         setLoadFailed(true);
         toast.error(getErrorMessage(error, t('page.toasts.loadFailed')));
+        logger.error(error);
+      });
+    brPositionsApi
+      .getPortfolio()
+      .then((portfolio) => setTitles(portfolio.titles))
+      .catch((error) => {
+        setTitlesFailed(true);
         logger.error(error);
       });
     exchangeRatesApi
@@ -127,9 +175,37 @@ function BrAssetsRegister() {
     }
   };
 
-  const visible = (assets ?? []).filter((asset) =>
-    matchesBrAsset(asset, search, [t(`product.${asset.product}`)]),
-  );
+  const rows: BrAssetRow[] = brTitleSummaries(assets ?? [], titles, today).map((summary) => ({
+    ...summary,
+    issuer:
+      summary.asset.product === 'TESOURO_DIRETO'
+        ? t('summary.treasury')
+        : brIssuerOf(summary.asset),
+  }));
+  const activeCount = rows.filter((row) => row.isActive).length;
+  const counts: Record<StatusFilter, number> = {
+    all: rows.length,
+    active: activeCount,
+    inactive: rows.length - activeCount,
+  };
+  const distinct = (values: string[]) => new Set(values.filter(Boolean)).size;
+  const sign = sortDirection === 'asc' ? 1 : -1;
+  const sortValue = SORT_VALUE[sortField] ?? SORT_VALUE.name;
+  const visible = rows
+    .filter((row) => status === 'all' || row.isActive === (status === 'active'))
+    .filter((row) =>
+      matchesBrAsset(row.asset, search, [t(`product.${row.asset.product}`), row.issuer]),
+    )
+    // An unknown value sorts last in either direction.
+    .sort((a, b) => {
+      const av = sortValue(a);
+      const bv = sortValue(b);
+      if (av === null || bv === null) return av === bv ? 0 : av === null ? 1 : -1;
+      return sign * compareKnown(av, bv) || a.asset.name.localeCompare(b.asset.name);
+    });
+  const totalPages = Math.ceil(visible.length / PAGE_SIZE);
+  const currentPage = Math.min(page, Math.max(totalPages, 1));
+  const loading = assets === null || (titles === null && !titlesFailed);
   const formKind = editingItem ? brFormKind(editingItem.product) : newKind;
   const modalTitle = !formKind
     ? t('page.modalTitleNew')
@@ -144,32 +220,74 @@ function BrAssetsRegister() {
         subtitle={t('page.subtitle')}
         help="brInvestmentAssets"
         actions={
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/br-investments/positions"
-              className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
-            >
-              {t('positions.link')}
-            </Link>
-            <Button onClick={startCreate} disabled={assets === null}>
-              {t('page.newAsset')}
-            </Button>
-          </div>
+          <Button onClick={startCreate} disabled={assets === null}>
+            {t('page.newAsset')}
+          </Button>
         }
       />
 
-      <div className="mb-4 sm:max-w-md">
-        <Input
-          id="br-search"
-          placeholder={t('page.searchPlaceholder')}
-          aria-label={t('page.searchPlaceholder')}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+        <SummaryCard
+          label={t('cards.total')}
+          value={assets === null ? '-' : rows.length}
+          icon={SummaryIcons.barChart}
+        />
+        <SummaryCard
+          label={t('cards.types')}
+          value={assets === null ? '-' : distinct(rows.map((row) => row.asset.product))}
+          icon={SummaryIcons.tag}
+        />
+        <SummaryCard
+          label={t('cards.issuers')}
+          value={assets === null ? '-' : distinct(rows.map((row) => row.issuer))}
+          icon={SummaryIcons.list}
+        />
+        <SummaryCard
+          label={t('cards.currencies')}
+          value={assets === null ? '-' : distinct(rows.map((row) => row.asset.currencyCode))}
+          icon={SummaryIcons.money}
         />
       </div>
 
+      <div className="mb-6 flex flex-wrap items-center gap-4">
+        <div className="w-full sm:flex-1 sm:max-w-md">
+          <Input
+            id="br-search"
+            placeholder={t('page.searchPlaceholder')}
+            aria-label={t('page.searchPlaceholder')}
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+          />
+        </div>
+        <div role="group" aria-label={t('status.label')} className={SEGMENTED_TOOLBAR_GROUP_CLASS}>
+          {STATUSES.map((option) => (
+            <button
+              key={option}
+              type="button"
+              onClick={() => {
+                setStatus(option);
+                setPage(1);
+              }}
+              aria-pressed={status === option}
+              className={toolbarSegmentClass(status === option)}
+            >
+              {t(`status.${option}`, { count: counts[option] })}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {titlesFailed && (
+        <p role="alert" className="mb-4 text-sm text-red-600 dark:text-red-400">
+          {t('page.toasts.valuesFailed')}
+        </p>
+      )}
+
       <div className={`${CARD_CLASS} overflow-hidden`}>
-        {assets === null ? (
+        {loading ? (
           loadFailed ? (
             <p role="alert" className="p-6 text-sm text-red-600 dark:text-red-400">
               {t('page.toasts.loadFailed')}
@@ -179,13 +297,31 @@ function BrAssetsRegister() {
           )
         ) : (
           <BrAssetList
-            assets={visible}
-            isFiltered={search.trim() !== ''}
+            rows={visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)}
+            isFiltered={search.trim() !== '' || (rows.length > 0 && status !== 'all')}
+            sortField={sortField}
+            sortDirection={sortDirection}
+            onSort={(field) => {
+              handleSort(field);
+              setPage(1);
+            }}
             onEdit={openEdit}
             onDelete={setToDelete}
           />
         )}
       </div>
+
+      {!loading && (
+        <ListBottomPager
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={visible.length}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          itemName={t('list.itemName')}
+          totalLabel={t('page.count', { count: visible.length })}
+        />
+      )}
 
       <Modal
         isOpen={showForm}

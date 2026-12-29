@@ -80,4 +80,14 @@ describe('NewTransactionButton', () => {
     expect(onNewEmployeeOption).toHaveBeenCalledOnce();
     expect(screen.queryByText('Employee Option Grant')).not.toBeInTheDocument();
   });
+
+  it('offers the opening position only when given, and opens it', () => {
+    const onNewBrOpening = vi.fn();
+    render(
+      <NewTransactionButton onNewInvestment={vi.fn()} onNewCash={vi.fn()} onNewBrOpening={onNewBrOpening} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /New Transaction/ }));
+    fireEvent.click(screen.getByText('Opening balance'));
+    expect(onNewBrOpening).toHaveBeenCalledTimes(1);
+  });
 });

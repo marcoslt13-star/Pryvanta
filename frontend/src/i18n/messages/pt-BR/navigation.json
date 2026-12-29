@@ -99,5 +99,7 @@
     "balanceAccount": "Reconciliar uma conta",
     "importStatement": "Importar um extrato"
   },
-  "brAssets": "Títulos do Brasil"
+  "brAssets": "Títulos do Brasil",
+  "securitiesStocks": "Ações e ETFs",
+  "securitiesBrazil": "Brasil"
 }

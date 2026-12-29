@@ -11,6 +11,8 @@ const api = vi.hoisted(() => ({
   delete: vi.fn(),
 }));
 vi.mock('@/lib/br-assets', () => ({ brAssetsApi: api }));
+const positions = vi.hoisted(() => ({ getPortfolio: vi.fn() }));
+vi.mock('@/lib/br-positions', () => ({ brPositionsApi: positions }));
 vi.mock('@/lib/exchange-rates', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/exchange-rates')>()),
   exchangeRatesApi: { getCurrencies: vi.fn().mockResolvedValue([]) },
@@ -50,6 +52,46 @@ describe('BrAssetsPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     api.getAll.mockResolvedValue([]);
+    positions.getPortfolio.mockResolvedValue({ titles: [], events: [] });
+  });
+
+  const cdb = (id: string, name: string, maturityDate: string) => ({
+    id,
+    name,
+    product: 'CDB',
+    currencyCode: 'BRL',
+    maturityDate,
+  });
+
+  it('lists active titles with their value and moves matured ones aside', async () => {
+    setMarket(true);
+    api.getAll.mockResolvedValue([cdb('1', 'CDB Novo', '2099-01-01'), cdb('2', 'CDB Velho', '2000-01-01')]);
+    positions.getPortfolio.mockResolvedValue({
+      titles: [
+        {
+          assetId: '1',
+          accountId: 'a',
+          lots: [{ quantity: 2, closed: false }],
+          summary: { grossBalance: 1234.5 },
+        },
+      ],
+      events: [],
+    });
+    await openPage();
+    expect(screen.getByText('CDB Novo')).toBeInTheDocument();
+    expect(screen.getByText(/1,234\.50/)).toBeInTheDocument();
+    expect(screen.queryByText('CDB Velho')).not.toBeInTheDocument();
+    await click('Inactive (1)');
+    expect(screen.getByText('CDB Velho')).toBeInTheDocument();
+  });
+
+  it('shows values as unknown when they cannot be loaded', async () => {
+    setMarket(true);
+    api.getAll.mockResolvedValue([cdb('1', 'CDB Novo', '2099-01-01')]);
+    positions.getPortfolio.mockRejectedValue(new Error('offline'));
+    await openPage();
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByText('Not informed')).toBeInTheDocument();
   });
 
   it('asks nothing from the server with the market off', async () => {

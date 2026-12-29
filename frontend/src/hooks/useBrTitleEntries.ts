@@ -17,7 +17,11 @@ export const NO_BR_TITLES: BrTitleEntriesState = { entries: [], failed: false };
  * The Brazilian titles' entries of the given accounts (`[]` is every account).
  * `undefined`, or the market turned off, reads nothing.
  */
-export function useBrTitleEntries(accountIds: readonly string[] | undefined): BrTitleEntriesState {
+export function useBrTitleEntries(
+  accountIds: readonly string[] | undefined,
+  /** Changes when the page wrote something, so the entries are read again. */
+  reloadKey?: number,
+): BrTitleEntriesState {
   const enabled = usePreferencesStore((s) => s.preferences?.brazilMarketEnabled === true);
   const wanted = enabled && accountIds !== undefined;
   const [read, setRead] = useState<BrTitleEntriesState>(NO_BR_TITLES);
@@ -35,7 +39,7 @@ export function useBrTitleEntries(accountIds: readonly string[] | undefined): Br
     return () => {
       current = false;
     };
-  }, [wanted]);
+  }, [wanted, reloadKey]);
 
   if (!wanted) return NO_BR_TITLES;
   if (accountIds.length === 0) return read;

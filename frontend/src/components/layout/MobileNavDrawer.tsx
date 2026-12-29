@@ -1,5 +1,6 @@
 'use client';
 
+import { Fragment } from 'react';
 import Image from 'next/image';
 import { isNavSectionActive } from '@/lib/nav-section';
 import { ADMIN_LINKS, NAV_ICONS } from '@/lib/nav-links';
@@ -16,6 +17,8 @@ interface NavLink {
   href: string;
   label: string;
   badge?: string;
+  /** Heading of the group this entry belongs to, drawn once above the group. */
+  group?: string;
 }
 
 interface MobileNavDrawerProps {
@@ -84,7 +87,7 @@ export function MobileNavDrawer({
       <button
         key={link.href}
         onClick={() => onNavigate(link.href)}
-        className={itemClass(active)}
+        className={`${itemClass(active)} ${link.group ? 'pl-8' : ''}`}
       >
         {Icon && (
           <Icon
@@ -154,9 +157,16 @@ export function MobileNavDrawer({
             <>
               <div className="border-t border-gray-200 dark:border-gray-700 mt-2" />
               <div className={SECTION_HEADER_CLASS}>{t('tools')}</div>
-              {toolsLinks.map((link) =>
-                renderLink(link, isNavSectionActive(pathname, link.href)),
-              )}
+              {toolsLinks.map((link, index) => (
+                <Fragment key={link.href}>
+                  {link.group && link.group !== toolsLinks[index - 1]?.group && (
+                    <div className="px-4 pt-2 pb-1 text-sm font-semibold text-gray-500 dark:text-gray-400">
+                      {link.group}
+                    </div>
+                  )}
+                  {renderLink(link, isNavSectionActive(pathname, link.href))}
+                </Fragment>
+              ))}
             </>
           )}
 

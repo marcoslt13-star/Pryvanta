@@ -11,13 +11,21 @@ interface NewTransactionButtonProps {
   onNewCash: () => void;
   /** Opens the employee option grant form; the entry is offered only when given. */
   onNewEmployeeOption?: () => void;
+  /** Opens the opening position of Brazilian titles; offered only when given. */
+  onNewBrOpening?: () => void;
 }
 
 const menuItemClass =
   'w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700';
 
-export function NewTransactionButton({ onNewInvestment, onNewCash, onNewEmployeeOption }: NewTransactionButtonProps) {
+export function NewTransactionButton({
+  onNewInvestment,
+  onNewCash,
+  onNewEmployeeOption,
+  onNewBrOpening,
+}: NewTransactionButtonProps) {
   const t = useTranslations('investments');
+  const tb = useTranslations('brInvestments');
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -47,6 +55,11 @@ export function NewTransactionButton({ onNewInvestment, onNewCash, onNewEmployee
     onNewEmployeeOption?.();
   };
 
+  const handleBrOpening = () => {
+    close();
+    onNewBrOpening?.();
+  };
+
   return (
     <div ref={dropdownRef} className="relative block w-full sm:inline-block sm:w-auto">
       <Button
@@ -68,10 +81,18 @@ export function NewTransactionButton({ onNewInvestment, onNewCash, onNewEmployee
           </button>
           <button
             onClick={handleCash}
-            className={`${menuItemClass} ${onNewEmployeeOption ? '' : 'rounded-b-md'}`}
+            className={`${menuItemClass} ${onNewEmployeeOption || onNewBrOpening ? '' : 'rounded-b-md'}`}
           >
             {t('newTransactionButton.cashTransaction')}
           </button>
+          {onNewBrOpening && (
+            <button
+              onClick={handleBrOpening}
+              className={`${menuItemClass} ${onNewEmployeeOption ? '' : 'rounded-b-md'}`}
+            >
+              {tb('opening.title')}
+            </button>
+          )}
           {onNewEmployeeOption && (
             <button onClick={handleEmployeeOption} className={`${menuItemClass} rounded-b-md`}>
               {t('newTransactionButton.employeeOptionGrant')}

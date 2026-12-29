@@ -19,8 +19,10 @@
       "deleteFailed": "Falha ao excluir o título",
       "created": "Título criado com sucesso",
       "updated": "Título atualizado com sucesso",
-      "deleted": "Título excluído"
-    }
+      "deleted": "Título excluído",
+      "valuesFailed": "Falha ao carregar os valores e as quantidades. Recarregue a página."
+    },
+    "count": "{count, plural, one {# título} other {# títulos}}"
   },
   "list": {
     "empty": "Sem títulos",
@@ -28,8 +30,12 @@
     "actions": "Ações",
     "rate": "Taxa",
     "issuer": "Emissor ou gestor",
-    "noRate": "Não se aplica",
-    "noMaturity": "Sem vencimento"
+    "symbol": "Símbolo",
+    "quantity": "Quantidade",
+    "value": "Valor",
+    "currency": "Moeda",
+    "valueHelp": "Saldo bruto informado no extrato, somando as contas.",
+    "itemName": "títulos"
   },
   "kind": {
     "treasury": {
@@ -309,7 +315,6 @@
     "hint": "Você pode salvar mesmo assim."
   },
   "positions": {
-    "link": "Posição inicial",
     "assetsLink": "Títulos",
     "subtitle": "As compras que você já tem e os saldos que o banco mostra.",
     "empty": "Nenhuma compra lançada",
@@ -388,5 +393,17 @@
       "COME_COTAS": "Come-cotas"
     },
     "opening": "posição inicial"
+  },
+  "cards": {
+    "total": "Total de Títulos",
+    "types": "Tipos",
+    "issuers": "Emissores",
+    "currencies": "Moedas"
+  },
+  "status": {
+    "label": "Status",
+    "all": "Todos ({count})",
+    "active": "Ativos ({count})",
+    "inactive": "Inativos ({count})"
   }
 }

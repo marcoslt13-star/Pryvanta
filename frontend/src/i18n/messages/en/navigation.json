@@ -99,5 +99,7 @@
     "balanceAccount": "Balance an account",
     "importStatement": "Import a statement"
   },
-  "brAssets": "Brazilian securities"
+  "brAssets": "Brazilian securities",
+  "securitiesStocks": "Stocks and ETFs",
+  "securitiesBrazil": "Brazil"
 }

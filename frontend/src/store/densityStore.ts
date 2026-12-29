@@ -49,6 +49,7 @@ export type DensityView =
   | 'accounts'
   | 'investments'
   | 'securities'
+  | 'brAssets'
   | 'payees'
   | 'categories'
   | 'tags'
@@ -74,6 +75,7 @@ export const DENSITY_VIEWS: readonly DensityView[] = [
   'accounts',
   'investments',
   'securities',
+  'brAssets',
   'payees',
   'categories',
   'tags',

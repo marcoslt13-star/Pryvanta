@@ -26,6 +26,8 @@ import {
 import { InvestmentTransactionList } from '@/components/investments/InvestmentTransactionList';
 import { ListBottomPager } from '@/components/ui/ListBottomPager';
 import { NewTransactionButton } from '@/components/investments/NewTransactionButton';
+import { useAuthStore } from '@/store/authStore';
+import { BrOpeningDialog } from '@/components/br-investments/BrOpeningDialog';
 import { RefreshPricesButton } from '@/components/investments/RefreshPricesButton';
 import { InvestmentTransactionForm } from '@/components/investments/InvestmentTransactionForm';
 import { investmentTransactionModalProps } from '@/components/investments/investment-transaction-modal';
@@ -109,9 +111,16 @@ function InvestmentsContent() {
   // counts "transactions" out of that list's own catalog rather than a second
   // copy of the noun under `investments`.
   const tTx = useTranslations('transactions');
+  const tBr = useTranslations('brInvestments');
   const mainAccountName = useMainAccountName();
   const data = useInvestmentData();
-  const titles = useBrTitleEntries(data.selectedAccountIds);
+  const titles = useBrTitleEntries(data.selectedAccountIds, data.writeRefreshKey);
+  // Owner-only on the API, and offered only with the Brazilian market on.
+  const isDelegateView = useAuthStore((s) => !!s.actingAsUserId);
+  const canEnterBrOpening =
+    usePreferencesStore((s) => s.preferences?.brazilMarketEnabled === true) && !isDelegateView;
+  const [showBrOpening, setShowBrOpening] = useState(false);
+  const handleNewBrOpening = useCallback(() => setShowBrOpening(true), []);
   const titleCount = countListedTitles(titles, data.transactionFilters);
   // An undo or a redo is a write that happened elsewhere, so it refreshes the
   // page the same way a write made here does -- both registers, the summary,
@@ -356,8 +365,18 @@ function InvestmentsContent() {
         taskLabel: t('newTransactionButton.newCashTransaction'),
         run: handleNewCashTransaction,
       },
+      ...(canEnterBrOpening
+        ? [
+            {
+              key: 'brOpening',
+              label: tBr('opening.title'),
+              taskLabel: tBr('opening.title'),
+              run: handleNewBrOpening,
+            },
+          ]
+        : []),
     ],
-    [t, handleNewInvestmentTransaction, handleNewCashTransaction],
+    [t, tBr, handleNewInvestmentTransaction, handleNewCashTransaction, canEnterBrOpening, handleNewBrOpening],
   );
   useMobileAddChoices(t('page.newTransaction'), mobileAddChoices);
 
@@ -420,6 +439,7 @@ function InvestmentsContent() {
                 onNewInvestment={handleNewInvestmentTransaction}
                 onNewCash={handleNewCashTransaction}
                 onNewEmployeeOption={handleNewEmployeeOption}
+                onNewBrOpening={canEnterBrOpening ? handleNewBrOpening : undefined}
               />
             }
           />
@@ -749,6 +769,12 @@ function InvestmentsContent() {
       </main>
 
       {/* Transaction Form Modal */}
+      {showBrOpening && (
+        <BrOpeningDialog
+          onClose={() => setShowBrOpening(false)}
+          onSaved={refreshAfterWrite}
+        />
+      )}
       <Modal
         isOpen={data.showTransactionForm}
         onClose={closeInvestmentTransactionModal}

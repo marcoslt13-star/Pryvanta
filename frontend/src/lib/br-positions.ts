@@ -5,6 +5,7 @@ import {
   BrMovement,
   BrOpeningLoadData,
   BrOpeningPreview,
+  BrPortfolioTitle,
   BrPosition,
 } from '@/types/br-position';
 
@@ -14,8 +15,10 @@ const PATH = '/br-investments';
 export const brPositionsApi = {
   getAll: async (): Promise<BrPosition[]> =>
     (await apiClient.get<BrPosition[]>(`${PATH}/positions`)).data,
-  getPortfolio: async (): Promise<{ events: BrMovement[] }> =>
-    (await apiClient.get<{ events: BrMovement[] }>(`${PATH}/portfolio`)).data,
+  getPortfolio: async (): Promise<{ titles: BrPortfolioTitle[]; events: BrMovement[] }> =>
+    (
+      await apiClient.get<{ titles: BrPortfolioTitle[]; events: BrMovement[] }>(`${PATH}/portfolio`)
+    ).data,
   preview: async (data: BrOpeningLoadData): Promise<BrOpeningPreview> =>
     (await apiClient.post<BrOpeningPreview>(`${PATH}/opening-loads/preview`, data)).data,
   confirm: async (data: BrOpeningLoadData, idempotencyKey: string): Promise<BrPosition[]> => {

@@ -35,6 +35,11 @@ export interface NavLinkDef {
   badge?: string;
   /** Hidden while acting as a delegate: the API refuses a delegate session on the route. */
   ownerOnly?: boolean;
+  /**
+   * Draws the entry under a heading inside its menu, with a short label of its
+   * own there. `labelKey` stays the name everywhere the entry stands alone.
+   */
+  group?: { labelKey: string; itemLabelKey: string };
 }
 
 /**
@@ -58,10 +63,10 @@ export const TOOLS_LINKS: NavLinkDef[] = [
   { href: '/payees', labelKey: 'payees' },
   { href: '/categories', labelKey: 'categories' },
   { href: '/securities', labelKey: 'securities' },
-  { href: '/currencies', labelKey: 'currencies' },
-  { href: '/institutions', labelKey: 'institutions' },
   // Listed only with the Brazilian market switched on; owner-only on the API.
   { href: '/br-investments/assets', labelKey: 'brAssets', ownerOnly: true },
+  { href: '/currencies', labelKey: 'currencies' },
+  { href: '/institutions', labelKey: 'institutions' },
   { href: '/tags', labelKey: 'tags' },
   { href: '/warranties', labelKey: 'warranties' },
   { href: '/shared-expenses', labelKey: 'sharedExpenses', ownerOnly: true },

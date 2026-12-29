@@ -19,8 +19,10 @@
       "deleteFailed": "Failed to delete security",
       "created": "Security created successfully",
       "updated": "Security updated successfully",
-      "deleted": "Security deleted"
-    }
+      "deleted": "Security deleted",
+      "valuesFailed": "Could not load the values and quantities. Reload the page."
+    },
+    "count": "{count, plural, one {# security} other {# securities}}"
   },
   "list": {
     "empty": "No securities",
@@ -28,8 +30,12 @@
     "actions": "Actions",
     "rate": "Rate",
     "issuer": "Issuer or manager",
-    "noRate": "Not applicable",
-    "noMaturity": "No maturity"
+    "symbol": "Symbol",
+    "quantity": "Quantity",
+    "value": "Value",
+    "currency": "Currency",
+    "valueHelp": "Gross balance from your statement, added across accounts.",
+    "itemName": "securities"
   },
   "kind": {
     "treasury": {
@@ -309,7 +315,6 @@
     "hint": "You can still save it."
   },
   "positions": {
-    "link": "Opening balance",
     "assetsLink": "Securities",
     "subtitle": "The purchases you already hold and the balances your institution shows.",
     "empty": "No purchases yet",
@@ -388,5 +393,17 @@
       "COME_COTAS": "Come-cotas"
     },
     "opening": "opening balance"
+  },
+  "cards": {
+    "total": "Total securities",
+    "types": "Types",
+    "issuers": "Issuers",
+    "currencies": "Currencies"
+  },
+  "status": {
+    "label": "Status",
+    "all": "All ({count})",
+    "active": "Active ({count})",
+    "inactive": "Inactive ({count})"
   }
 }

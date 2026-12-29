@@ -446,7 +446,9 @@ The rows of one exercise belong together, and each shows "From employee option e
 
 ## Brazilian market securities
 
-Turn on **Brazilian market investments** in **Settings > Preferences** to see **Tools > Brazilian securities**.
+Turn on **Brazilian market investments** in **Settings > Preferences**. The **Securities** entry of the **Tools** menu then splits into **Stocks and ETFs**, which is the [Securities](#securities-management) screen, and **Brazil**.
+
+**Tools > Securities > Brazil** lists what you registered, with cards for the number of securities, types, issuers and currencies, a search and an **All / Active / Inactive** filter. **Quantity** and **Value** come from your purchases; **Value** is the gross balance from your statement, added across accounts, and reads **Not informed** while a balance is missing. A security is inactive once it has matured or nothing of it is left.
 
 The register holds the security and its contracted terms. The account, the amount invested and the quantity belong to each purchase (see [Opening balance](#opening-balance)).
 
@@ -467,7 +469,7 @@ Click **+ New Security** and choose one of the four forms:
 
 ### Opening balance
 
-On **Tools > Brazilian securities**, click **Opening balance** to see what you hold, and again to enter it. Choose the security and a brokerage account in the same currency. No money leaves any account: this only records what you already have.
+On **Investments**, choose **+ New Transaction > Opening balance** to enter what you already hold. To see the purchases, correct or undo them, click the security's name under [Holdings by Account](#in-holdings-by-account). Choose the security and a brokerage account in the same currency. No money leaves any account: this only records what you already have.
 
 - **One line per purchase:** the date, the amount applied and, when you know them, the quantity, costs and the gross and net balance.
 - **Only today's total:** one total, for when your statement does not separate the purchases.

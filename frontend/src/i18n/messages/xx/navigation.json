@@ -99,5 +99,7 @@
     "balanceAccount": "[XX-Balance an account-XX]",
     "importStatement": "[XX-Import a statement-XX]"
   },
-  "brAssets": "[XX-Brazilian securities-XX]"
+  "brAssets": "[XX-Brazilian securities-XX]",
+  "securitiesStocks": "[XX-Stocks and ETFs-XX]",
+  "securitiesBrazil": "[XX-Brazil-XX]"
 }

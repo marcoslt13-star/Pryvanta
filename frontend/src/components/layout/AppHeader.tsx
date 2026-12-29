@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Fragment } from 'react';
 import { useTranslations } from 'next-intl';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
@@ -310,7 +310,8 @@ export function AppHeader() {
                 showAiMenu={showAiMenu}
                 toolsLinks={visibleToolsLinks.map((l) => ({
                   href: l.href,
-                  label: t(l.labelKey),
+                  label: t(l.group?.itemLabelKey ?? l.labelKey),
+                  group: l.group && t(l.group.labelKey),
                   badge: l.badge,
                 }))}
                 showAdmin={!isDelegateView && user?.role === 'admin'}
@@ -435,20 +436,30 @@ export function AppHeader() {
                           className={`absolute left-0 mt-1 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg dark:shadow-gray-700/50 border border-gray-200 dark:border-gray-700 z-50 ${MENU_ENTER_CLASS} ${MENU_ORIGIN_LEFT}`}
                         >
                           <div className="py-1">
-                            {visibleToolsLinks.map((link) => {
+                            {visibleToolsLinks.map((link, index) => {
                               const active = isNavSectionActive(
                                 pathname,
                                 link.href,
                               );
+                              const heading =
+                                link.group &&
+                                link.group.labelKey !== visibleToolsLinks[index - 1]?.group?.labelKey
+                                  ? t(link.group.labelKey)
+                                  : null;
                               return (
+                                <Fragment key={link.href}>
+                                {heading && (
+                                  <div className="px-4 pt-2 pb-1 text-xs font-semibold text-gray-500 dark:text-gray-400">
+                                    {heading}
+                                  </div>
+                                )}
                                 <button
-                                  key={link.href}
                                   {...TOOLS_TOUR_ANCHORS[link.href]}
                                   onClick={() => {
                                     router.push(link.href);
                                     setToolsOpen(false);
                                   }}
-                                  className={`flex w-full items-center gap-2.5 text-left px-4 py-2 text-sm transition-colors ${
+                                  className={`flex w-full items-center gap-2.5 text-left ${link.group ? 'pl-7 pr-4' : 'px-4'} py-2 text-sm transition-colors ${
                                     active
                                       ? 'bg-blue-50 dark:bg-blue-900/50 text-blue-700 dark:text-blue-200'
                                       : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
@@ -458,13 +469,14 @@ export function AppHeader() {
                                     href={link.href}
                                     active={active}
                                   />
-                                  {t(link.labelKey)}
+                                  {t(link.group?.itemLabelKey ?? link.labelKey)}
                                   {link.badge && (
                                     <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
                                       {link.badge}
                                     </span>
                                   )}
                                 </button>
+                                </Fragment>
                               );
                             })}
                           </div>
