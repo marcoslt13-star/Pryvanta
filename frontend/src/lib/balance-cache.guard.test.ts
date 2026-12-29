@@ -55,7 +55,7 @@ export const MOVES_NO_MONEY: readonly Classified[] = [
   { route: /^\/notifications(\/|$)/, why: 'notifications, reminders and their preferences' },
   { route: /^\/push\//, why: 'push devices' },
   { route: /^\/br-investments\/assets(\/|$)/, why: 'the register of Brazilian instruments holds terms, never an amount' },
-  { route: /^\/br-investments\/(opening-loads|balances|events)(\/|$)/, why: 'opening loads, informed balances and movements write no ledger row (INV-BR-007)' },
+  { route: /^\/br-investments\/(opening-loads|balances)(\/|$)/, why: 'an opening load and an informed balance write no ledger row (INV-BR-007)' },
   { route: /^\/updates\//, why: "what's new and the tours" },
   { route: /^\/ai\/(configs|query|insights)/, why: 'provider settings, a question, insights (a confirmed action is /ai/actions/confirm)' },
   { route: /^\/ai\/receipts\/read$/, why: 'reads a photo and writes nothing' },

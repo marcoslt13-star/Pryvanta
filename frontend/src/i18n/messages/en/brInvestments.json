@@ -309,10 +309,11 @@
     "hint": "You can still save it."
   },
   "positions": {
+    "link": "Opening balance",
     "assetsLink": "Securities",
     "subtitle": "The purchases you already hold and the balances your institution shows.",
     "empty": "No purchases yet",
-    "emptyText": "Use \"Enter what I already have\" for the titles you hold.",
+    "emptyText": "Use \"Opening balance\" to enter the titles you already hold.",
     "date": "Purchase date",
     "account": "Brokerage account",
     "cost": "Cost basis",
@@ -321,6 +322,7 @@
     "balanceDate": "Balance date",
     "unknown": "Not informed",
     "aggregate": "Total position",
+    "interest": "Interest already received: {amount}",
     "undo": "Undo",
     "undoTitle": "Undo opening balance",
     "undoMessage": "Undo the opening balance of \"{name}\"? Its purchases and balances are removed.",
@@ -352,16 +354,7 @@
     "noMoney": "No money leaves any account: this only records what you already hold.",
     "saved": "Opening balance saved",
     "saveFailed": "Failed to save the opening balance",
-    "reviewFailed": "Check the data entered",
-    "already": "Enter what I already have",
-    "which": "Which title do you already hold?",
-    "registerFirst": "Not listed? Register the title first, under \"Securities\".",
-    "steps": {
-      "asset": "Title",
-      "mode": "How to enter",
-      "data": "Data",
-      "check": "Check"
-    }
+    "reviewFailed": "Check the data entered"
   },
   "balances": {
     "title": "Update balances",
@@ -370,89 +363,5 @@
     "save": "Save balances",
     "saved": "Balances saved",
     "saveFailed": "Failed to save the balances"
-  },
-  "tabs": {
-    "positions": "Positions",
-    "log": "Transactions"
-  },
-  "portfolio": {
-    "total": "Net profit of everything",
-    "knownTotal": "Net profit, leaving out {count, plural, one {# incomplete title} other {# incomplete titles}}",
-    "invested": "Amount applied",
-    "gross": "Gross profit",
-    "discounts": "Taxes and fees",
-    "percent": "In total",
-    "yearly": "Per year",
-    "net": "Net profit",
-    "principal": "Still applied",
-    "netBalance": "Net balance",
-    "paidTax": "Tax already paid",
-    "paidFees": "Fees already paid",
-    "onRedemption": "Discounts on redeeming today",
-    "closed": "closed",
-    "stale": "Out of date",
-    "missing": {
-      "amount": "Amount applied missing",
-      "netBalance": "Net balance missing"
-    },
-    "howTo": {
-      "amount": "Undo the opening balance and enter it again with the amount applied.",
-      "netBalance": "Open \"Update balances\" and copy the net balance from the statement."
-    }
-  },
-  "movement": {
-    "new": "New Investment Transaction",
-    "type": "Transaction type",
-    "date": "Date",
-    "gross": "Gross amount",
-    "tax": "Tax",
-    "fees": "Fees",
-    "all": "All",
-    "none": "No transactions",
-    "reversed": "Reversed",
-    "reverse": "Reverse",
-    "reverseText": "The original record stays in the list, marked as reversed.",
-    "reason": "Reason",
-    "reversedDone": "Reversal recorded",
-    "reverseFailed": "Could not reverse",
-    "purchase": "From which purchase",
-    "oldestFirst": "Oldest first",
-    "returned": "Amount applied returned",
-    "interestSame": "Interest in the same payment",
-    "all_redeemed": "All of this purchase was redeemed",
-    "left": "Gross balance left",
-    "create": "Create Transaction",
-    "saved": "Transaction created",
-    "saveFailed": "Could not create the transaction",
-    "noMoney": "This records the movement only; no account balance changes.",
-    "beforeAfter": "Before and after",
-    "before": "Before",
-    "after": "After",
-    "fill": "Fill in the figures to see what changes.",
-    "goesOut": "Goes out",
-    "comesIn": "Comes in, after discounts",
-    "profit": "Profit in this transaction",
-    "received": "Already received",
-    "closes": "{count, plural, one {This closes # purchase} other {This closes # purchases}}",
-    "duplicate": "A transaction with the same date and amount already exists.",
-    "thenBalance": "Then update the balance with the new figure from the statement.",
-    "types": {
-      "BUY": "Buy",
-      "INTEREST": "Interest",
-      "AMORTISATION": "Return of capital",
-      "REDEMPTION": "Redeem",
-      "MATURITY": "Maturity",
-      "FEE": "Other expenses",
-      "COME_COTAS": "Come-cotas"
-    },
-    "help": {
-      "BUY": "A separate purchase, with its own date and amount.",
-      "INTEREST": "Money comes in and the amount applied stays the same.",
-      "AMORTISATION": "The issuer returned part of the amount applied.",
-      "REDEMPTION": "Part of the money is your amount applied coming back; the rest is profit.",
-      "MATURITY": "The title ended and every purchase is closed.",
-      "FEE": "Only what was charged apart.",
-      "COME_COTAS": "Fund tax charged in quotas. No money moves."
-    }
   }
 }

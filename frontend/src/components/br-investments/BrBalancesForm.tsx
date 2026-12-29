@@ -12,7 +12,7 @@ import { BrAsset } from '@/types/br-asset';
 import { BrBalancesData, BrPosition } from '@/types/br-position';
 
 interface Props {
-  positions: Pick<BrPosition, 'id' | 'assetId' | 'applicationDate'>[];
+  positions: BrPosition[];
   assets: BrAsset[];
   onSave: (data: BrBalancesData) => Promise<void>;
   onCancel: () => void;

@@ -309,10 +309,11 @@
     "hint": "Você pode salvar mesmo assim."
   },
   "positions": {
+    "link": "Posição inicial",
     "assetsLink": "Títulos",
     "subtitle": "As compras que você já tem e os saldos que o banco mostra.",
     "empty": "Nenhuma compra lançada",
-    "emptyText": "Use \"Lançar o que já tenho\" para os títulos que você já tem.",
+    "emptyText": "Use \"Posição inicial\" para lançar os títulos que você já tem.",
     "date": "Data da compra",
     "account": "Conta de Corretagem",
     "cost": "Custo de Aquisição",
@@ -321,6 +322,7 @@
     "balanceDate": "Data do saldo",
     "unknown": "Não informado",
     "aggregate": "Total da posição",
+    "interest": "Juros já recebidos: {amount}",
     "undo": "Desfazer",
     "undoTitle": "Desfazer posição inicial",
     "undoMessage": "Desfazer a posição inicial de \"{name}\"? As compras e os saldos dela serão removidos.",
@@ -352,16 +354,7 @@
     "noMoney": "Nenhum dinheiro sai de conta nenhuma: isto só registra o que você já tem.",
     "saved": "Posição inicial salva",
     "saveFailed": "Falha ao salvar a posição inicial",
-    "reviewFailed": "Confira os dados informados",
-    "already": "Lançar o que já tenho",
-    "which": "Qual título você já tem?",
-    "registerFirst": "Não está na lista? Cadastre o título primeiro, em \"Títulos\".",
-    "steps": {
-      "asset": "Título",
-      "mode": "Como lançar",
-      "data": "Dados",
-      "check": "Conferir"
-    }
+    "reviewFailed": "Confira os dados informados"
   },
   "balances": {
     "title": "Atualizar saldos",
@@ -370,89 +363,5 @@
     "save": "Salvar saldos",
     "saved": "Saldos salvos",
     "saveFailed": "Falha ao salvar os saldos"
-  },
-  "tabs": {
-    "positions": "Posições",
-    "log": "Transações"
-  },
-  "portfolio": {
-    "total": "Lucro líquido de tudo",
-    "knownTotal": "Lucro líquido, sem {count, plural, one {# título incompleto} other {# títulos incompletos}}",
-    "invested": "Você aplicou",
-    "gross": "Rendimento bruto",
-    "discounts": "Impostos e taxas",
-    "percent": "No total",
-    "yearly": "Ao ano",
-    "net": "Lucro líquido",
-    "principal": "Ainda aplicado",
-    "netBalance": "Saldo líquido",
-    "paidTax": "Imposto já pago",
-    "paidFees": "Taxas já pagas",
-    "onRedemption": "Descontos se resgatasse hoje",
-    "closed": "encerrada",
-    "stale": "Desatualizado",
-    "missing": {
-      "amount": "Falta o valor aplicado",
-      "netBalance": "Falta o saldo líquido"
-    },
-    "howTo": {
-      "amount": "Desfaça a posição inicial e lance de novo com o valor aplicado.",
-      "netBalance": "Abra \"Atualizar saldos\" e copie o saldo líquido do extrato."
-    }
-  },
-  "movement": {
-    "new": "Nova Transação de Investimento",
-    "type": "Tipo de Transação",
-    "date": "Data",
-    "gross": "Valor bruto",
-    "tax": "Imposto",
-    "fees": "Taxas",
-    "all": "Todos",
-    "none": "Nenhuma transação",
-    "reversed": "Estornada",
-    "reverse": "Estornar",
-    "reverseText": "O registro original continua na lista, marcado como estornado.",
-    "reason": "Motivo",
-    "reversedDone": "Estorno registrado",
-    "reverseFailed": "Não foi possível estornar",
-    "purchase": "De qual compra",
-    "oldestFirst": "Da mais antiga para a mais nova",
-    "returned": "Valor aplicado devolvido",
-    "interestSame": "Juros no mesmo pagamento",
-    "all_redeemed": "Resgatei tudo desta compra",
-    "left": "Saldo bruto que ficou",
-    "create": "Criar Transação",
-    "saved": "Transação criada",
-    "saveFailed": "Não foi possível criar a transação",
-    "noMoney": "Isto só registra a movimentação; o saldo das contas não muda.",
-    "beforeAfter": "Antes e depois",
-    "before": "Antes",
-    "after": "Depois",
-    "fill": "Preencha os valores para ver o que muda.",
-    "goesOut": "Sai",
-    "comesIn": "Entra, já descontado",
-    "profit": "Lucro nesta transação",
-    "received": "Já recebido",
-    "closes": "{count, plural, one {Isto encerra # compra} other {Isto encerra # compras}}",
-    "duplicate": "Já existe uma transação com a mesma data e valor.",
-    "thenBalance": "Depois, atualize o saldo com o novo valor do extrato.",
-    "types": {
-      "BUY": "Comprar",
-      "INTEREST": "Juros",
-      "AMORTISATION": "Devolução de capital",
-      "REDEMPTION": "Resgate de CD/título",
-      "MATURITY": "Vencimento",
-      "FEE": "Outras despesas",
-      "COME_COTAS": "Come-cotas"
-    },
-    "help": {
-      "BUY": "Uma compra separada, com data e valor próprios.",
-      "INTEREST": "O dinheiro entra e o valor aplicado continua igual.",
-      "AMORTISATION": "O emissor devolveu parte do valor aplicado.",
-      "REDEMPTION": "Parte do dinheiro é o seu valor aplicado voltando; o resto é lucro.",
-      "MATURITY": "O título terminou e todas as compras são encerradas.",
-      "FEE": "Só o que foi cobrado à parte.",
-      "COME_COTAS": "Imposto do fundo cobrado em cotas. Não entra nem sai dinheiro."
-    }
   }
 }

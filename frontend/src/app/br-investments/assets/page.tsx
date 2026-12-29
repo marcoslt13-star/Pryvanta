@@ -149,7 +149,7 @@ function BrAssetsRegister() {
               href="/br-investments/positions"
               className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
             >
-              {t('tabs.positions')}
+              {t('positions.link')}
             </Link>
             <Button onClick={startCreate} disabled={assets === null}>
               {t('page.newAsset')}

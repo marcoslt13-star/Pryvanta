@@ -467,22 +467,18 @@ Click **+ New Security** and choose one of the four forms:
 
 ### Opening balance
 
-**Tools > Brazilian securities** opens what you hold. To record what you bought before, click **Enter what I already have**: choose the title, how to enter it, fill in the data and check. No money leaves any account.
+On **Tools > Brazilian securities**, click **Opening balance** to see what you hold, and again to enter it. Choose the security and a brokerage account in the same currency. No money leaves any account: this only records what you already have.
 
 - **One line per purchase:** the date, the amount applied and, when you know them, the quantity, costs and the gross and net balance.
 - **Only today's total:** one total, for when your statement does not separate the purchases.
-- **Interest already received, net:** what the title has paid you before today.
+- **Interest already received, net:** what the security has paid you before today.
+- **Review** shows what will be saved, and warns when a purchase looks like one already registered. **Confirm** saves it. **Undo** removes the whole entry.
 
-A purchase left without a figure stays **Not informed**, never zero. An account holds Brazilian securities or international investments, never both.
+**Update balances** records the gross and net balance from your statement, per purchase. A purchase left blank does not change, and a figure you do not know stays **Not informed**, never zero.
 
-### Transactions and net profit
+An account holds Brazilian securities or international investments, never both.
 
-- **New Investment Transaction:** choose the title, the transaction type and the brokerage account. A before-and-after panel shows the effect before you click **Create Transaction**. It records the movement only; account balances do not change.
-- **Positions:** the net profit of each title, in total and per year. A title with missing data says what is missing.
-- **Transactions:** the history. **Reverse** keeps the record and asks for a reason.
-- **Update balances:** copy the gross and net balance from your statement. After interest or a redemption, the profit waits for the new balance.
-
-Taxes are what you type from your statement. These titles are not yet part of net worth.
+New interest, redemptions and the net profit are not available yet.
 
 ## Securities Management
 
