@@ -4,6 +4,7 @@ import { BrTransactionEntries } from '@/components/investments/BrTransactionEntr
 import { countActiveBrokerageFilters } from '@/lib/brokerage-filters';
 import { NO_BR_TITLES, type BrTitleEntriesState } from '@/hooks/useBrTitleEntries';
 import { BrTransactionRow } from '@/components/investments/BrTransactionRow';
+import { BrEntryDialogs, type BrEntryRequest } from '@/components/investments/BrEntryDialogs';
 import { brTitleSlots } from '@/lib/br-title-slots';
 
 import { CARD_CLASS } from '@/components/ui/Card';
@@ -89,6 +90,8 @@ export { countActiveBrokerageFilters };
 interface InvestmentTransactionListProps {
   /** The Brazilian titles' entries listed beside the transactions. */
   titles?: BrTitleEntriesState;
+  /** Called after a Brazilian line was edited or deleted here. */
+  onTitlesChanged?: () => void;
   transactions: InvestmentTransaction[];
   accounts?: Account[];
   isLoading: boolean;
@@ -457,6 +460,7 @@ export function InvestmentTransactionList({
   rowsSort,
   onSortChange,
   titles = NO_BR_TITLES,
+  onTitlesChanged,
 }: InvestmentTransactionListProps) {
   const t = useTranslations('investments');
   // Whether paging is this list's to draw. All five props travel together, so
@@ -557,6 +561,7 @@ export function InvestmentTransactionList({
     );
   }, [transactions, today, sortedByDate, dataSort?.direction]);
   const { density } = useDensityPreference(densityView);
+  const [titleRequest, setTitleRequest] = useState<BrEntryRequest | null>(null);
   const [showFilters, setShowFilters] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<{ isOpen: boolean; transaction: InvestmentTransaction | null }>({ isOpen: false, transaction: null });
 
@@ -768,6 +773,8 @@ export function InvestmentTransactionList({
         density={density}
         hidden={hiddenColumns}
         hasActions={!!(onDelete || onEdit || onDuplicate)}
+        onEdit={(opened) => setTitleRequest({ kind: 'edit', entry: opened })}
+        onDelete={(opened) => setTitleRequest({ kind: 'delete', entry: opened })}
         formatDate={formatDate}
         formatCurrency={formatCurrency}
         formatQuantity={formatQuantity}
@@ -1136,6 +1143,12 @@ export function InvestmentTransactionList({
 
       {!titlesInline && !hasActiveFilters && (currentPage ?? 1) === 1 && titleEntries(true)}
       {titlesInline && titles.failed && titleEntries(false)}
+
+      <BrEntryDialogs
+        request={titleRequest}
+        onClose={() => setTitleRequest(null)}
+        onChanged={() => onTitlesChanged?.()}
+      />
 
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog

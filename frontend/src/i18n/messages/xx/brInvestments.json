@@ -392,7 +392,11 @@
       "FEE": "[XX-Other expense-XX]",
       "COME_COTAS": "[XX-Come-cotas-XX]"
     },
-    "opening": "[XX-opening balance-XX]"
+    "opening": "[XX-opening balance-XX]",
+    "deleteTitle": "[XX-Delete entry-XX]",
+    "deleteMessage": "[XX-Delete this entry of \"{name}\"? If it is the only purchase of its opening balance, the interest entered with it goes too. No money leaves or enters any account.-XX]",
+    "deleted": "[XX-Entry deleted-XX]",
+    "deleteFailed": "[XX-Could not delete the entry-XX]"
   },
   "cards": {
     "total": "[XX-Total securities-XX]",

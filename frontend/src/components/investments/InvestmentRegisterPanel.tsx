@@ -92,7 +92,6 @@ export function InvestmentRegisterPanel({
 
   const [brokerageTx, setBrokerageTx] = useState<InvestmentTransaction[]>([]);
   const [brokeragePage, setBrokeragePage] = useState(1);
-  const titles = useBrTitleEntries([holdingsAccount.id]);
   const [brokerageTotal, setBrokerageTotal] = useState(0);
   const [cashTx, setCashTx] = useState<Transaction[]>([]);
   const [cashPage, setCashPage] = useState(1);
@@ -103,6 +102,7 @@ export function InvestmentRegisterPanel({
   // page's rows is a running balance for transactions nobody is looking at.
   const [cashStartingBalance, setCashStartingBalance] = useState<number | undefined>(undefined);
   const [reloadKey, setReloadKey] = useState(0);
+  const titles = useBrTitleEntries([holdingsAccount.id], reloadKey);
   // Each register is narrowed by its own kind of question -- a trade by symbol
   // and action, a cash row by payee and category -- so the two filters are
   // separate state, and each one's page returns to 1 when it changes.
@@ -379,6 +379,7 @@ export function InvestmentRegisterPanel({
               {brokerageRead === 'failed' && <ReportError inline onRetry={reload} />}
               <InvestmentTransactionList
                 titles={titles}
+                onTitlesChanged={reload}
                 densityView="accountRegister"
                 transactions={brokerageTx}
                 accounts={accountsForForm}

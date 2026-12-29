@@ -16,6 +16,7 @@ const entry = {
   total: 20000,
   product: null,
   opening: true,
+  loadId: null,
 };
 
 describe('BrTransactionEntries', () => {

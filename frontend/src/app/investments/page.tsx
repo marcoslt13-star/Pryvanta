@@ -635,6 +635,7 @@ function InvestmentsContent() {
               <div>
                 <InvestmentTransactionList
                   titles={titles}
+                  onTitlesChanged={refreshAfterWrite}
                   transactions={data.transactions}
                   accounts={data.accounts}
                   isLoading={data.isLoading}

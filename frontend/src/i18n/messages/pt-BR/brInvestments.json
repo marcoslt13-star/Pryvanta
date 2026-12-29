@@ -392,7 +392,11 @@
       "FEE": "Outras despesas",
       "COME_COTAS": "Come-cotas"
     },
-    "opening": "posição inicial"
+    "opening": "posição inicial",
+    "deleteTitle": "Excluir lançamento",
+    "deleteMessage": "Excluir este lançamento de \"{name}\"? Se for a única compra dessa posição inicial, os juros informados junto também serão excluídos. O dinheiro das contas não muda.",
+    "deleted": "Lançamento excluído",
+    "deleteFailed": "Falha ao excluir o lançamento"
   },
   "cards": {
     "total": "Total de Títulos",

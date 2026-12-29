@@ -19,6 +19,8 @@ export interface BrTitleEntry {
   product: BrAsset['product'] | null;
   /** Entered as already held, not a recorded movement. */
   opening: boolean;
+  /** The opening load the line belongs to; `null` for a movement. */
+  loadId: string | null;
 }
 
 /**
@@ -50,6 +52,7 @@ export function brTitleEntries(
     charges: p.purchaseCosts,
     total: p.amount,
     opening: true,
+    loadId: p.loadId,
   }));
 
   // Interest already received is one figure per load, so it is one line.
@@ -66,6 +69,7 @@ export function brTitleEntries(
       charges: null,
       total: p.interestReceived,
       opening: true,
+      loadId: p.loadId,
     }));
 
   const moved: BrTitleEntry[] = movements
@@ -81,6 +85,7 @@ export function brTitleEntries(
       charges: sumMoney([m.incomeTax, m.iof, m.fees]),
       total: m.eventType === 'FEE' ? m.fees : m.gross,
       opening: false,
+      loadId: null,
     }));
 
   return [...purchases, ...interest, ...moved].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));

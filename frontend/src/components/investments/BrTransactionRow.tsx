@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { RowActions } from '@/components/ui/row-actions/RowActions';
 import { useInvestmentActionInfo } from '@/components/investments/InvestmentTransactionListParts';
@@ -24,6 +23,8 @@ interface Props {
   density: DensityLevel;
   hidden: ReadonlySet<string>;
   hasActions: boolean;
+  onEdit: (entry: BrTitleEntry) => void;
+  onDelete: (entry: BrTitleEntry) => void;
   formatDate: (date: string) => string;
   formatCurrency: (value: number, currencyCode?: string) => string;
   formatQuantity: (value: number) => string;
@@ -37,11 +38,12 @@ export function BrTransactionRow({
   density,
   hidden,
   hasActions,
+  onEdit,
+  onDelete,
   formatDate,
   formatCurrency,
   formatQuantity,
 }: Props) {
-  const router = useRouter();
   const tb = useTranslations('brInvestments');
   const tc = useTranslations('common');
   const actionInfoFor = useInvestmentActionInfo();
@@ -88,7 +90,15 @@ export function BrTransactionRow({
                   label: tc('actions.edit'),
                   icon: 'edit',
                   tone: 'primary',
-                  onClick: () => router.push('/br-investments/positions'),
+                  onClick: () => onEdit(entry),
+                },
+                {
+                  key: 'delete',
+                  label: tc('actions.delete'),
+                  icon: 'delete',
+                  tone: 'delete',
+                  destructive: true,
+                  onClick: () => onDelete(entry),
                 },
               ]}
             />

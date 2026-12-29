@@ -486,6 +486,8 @@ On **Investments**, the securities appear in **Holdings by Account**, inside the
 
 What you registered as already held also appears under **Transactions**: a purchase per line, and the interest already received as one line. These lines move no money, and a filtered list leaves them out.
 
+Each of these lines has **Edit**, which opens the opening balance it belongs to, and **Delete**, which removes only that line.
+
 New interest and redemptions cannot be recorded yet.
 
 ## Securities Management

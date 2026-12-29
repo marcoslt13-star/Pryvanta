@@ -1,0 +1,62 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import toast from 'react-hot-toast';
+import { BrOpeningDialog } from '@/components/br-investments/BrOpeningDialog';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { brEntryDeletion } from '@/lib/br-load';
+import { brPositionsApi } from '@/lib/br-positions';
+import type { BrTitleEntry } from '@/lib/br-title-entries';
+import { getErrorMessage } from '@/lib/errors';
+
+export interface BrEntryRequest {
+  kind: 'edit' | 'delete';
+  entry: BrTitleEntry;
+}
+
+interface Props {
+  request: BrEntryRequest | null;
+  onClose: () => void;
+  /** Called after a write, so the page reads it. */
+  onChanged: () => void;
+}
+
+/** Edit and delete of an opening line, from the register it is listed in. */
+export function BrEntryDialogs({ request, onClose, onChanged }: Props) {
+  const t = useTranslations('brInvestments');
+  const tc = useTranslations('common');
+
+  const remove = async (entry: BrTitleEntry) => {
+    onClose();
+    try {
+      // Read now: the load is rewritten from what the server holds.
+      const deletion = brEntryDeletion(await brPositionsApi.getAll(), entry);
+      if (deletion?.kind === 'remove') await brPositionsApi.removeLoad(deletion.loadId);
+      if (deletion?.kind === 'update') {
+        await brPositionsApi.updateLoad(deletion.loadId, deletion.data);
+      }
+      toast.success(t('entries.deleted'));
+      onChanged();
+    } catch (error) {
+      toast.error(getErrorMessage(error, t('entries.deleteFailed')));
+    }
+  };
+
+  return (
+    <>
+      {request?.kind === 'edit' && request.entry.loadId && (
+        <BrOpeningDialog loadId={request.entry.loadId} onClose={onClose} onSaved={onChanged} />
+      )}
+      <ConfirmDialog
+        isOpen={request?.kind === 'delete'}
+        title={t('entries.deleteTitle')}
+        message={request ? t('entries.deleteMessage', { name: request.entry.name }) : ''}
+        confirmLabel={tc('delete')}
+        cancelLabel={tc('cancel')}
+        variant="danger"
+        onConfirm={() => request && remove(request.entry)}
+        onCancel={onClose}
+      />
+    </>
+  );
+}
