@@ -14,7 +14,13 @@ import {
 } from "@nestjs/common";
 import { AuthGuard } from "@nestjs/passport";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { BrEventsService } from "./br-events.service";
 import { BrPositionsService } from "./br-positions.service";
+import {
+  BrConfirmEventDto,
+  BrEventInputDto,
+  BrReversalDto,
+} from "./dto/br-event.dto";
 import {
   BrBalancesDto,
   BrConfirmOpeningLoadDto,
@@ -27,7 +33,39 @@ import {
 @UseGuards(AuthGuard("jwt"))
 @Controller("br-investments")
 export class BrPositionsController {
-  constructor(private readonly positionsService: BrPositionsService) {}
+  constructor(
+    private readonly positionsService: BrPositionsService,
+    private readonly eventsService: BrEventsService,
+  ) {}
+
+  @Get("portfolio")
+  @ApiOperation({ summary: "Titles, movements and net profit" })
+  portfolio(@Request() req) {
+    return this.eventsService.portfolio(req.user.id);
+  }
+
+  @Post("events/preview")
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: "What a movement would do, without writing it" })
+  previewEvent(@Request() req, @Body() input: BrEventInputDto) {
+    return this.eventsService.preview(req.user.id, input);
+  }
+
+  @Post("events")
+  @ApiOperation({ summary: "Record a movement; moves no account money" })
+  confirmEvent(@Request() req, @Body() input: BrConfirmEventDto) {
+    return this.eventsService.confirm(req.user.id, input);
+  }
+
+  @Post("events/:id/reversal")
+  @ApiOperation({ summary: "Reverse a movement, keeping it" })
+  reverseEvent(
+    @Request() req,
+    @Param("id", ParseUUIDPipe) id: string,
+    @Body() input: BrReversalDto,
+  ) {
+    return this.eventsService.reverse(req.user.id, id, input);
+  }
 
   @Get("positions")
   @ApiOperation({ summary: "List the purchases and their latest balances" })

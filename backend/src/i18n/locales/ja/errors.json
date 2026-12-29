@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "開いている証券口座を選んでください",
     "accountCurrency": "口座と銘柄は同じ通貨である必要があります",
     "accountMixed": "1つの口座はブラジルの銘柄か国際投資のどちらかのみを保有できます",
-    "assetHeld": "この銘柄には購入が登録されています。先に取り消してください"
+    "assetHeld": "この銘柄には購入が登録されています。先に取り消してください",
+    "quantityRequired": "数量を入力してください",
+    "quantityUnknown": "数量のない購入があります。期首残高を取り消して入力し直してください",
+    "quantityAbove": "数量が保有分を超えています",
+    "eventNotAllowed": "この商品ではこの取引はできません",
+    "amountRequired": "金額を入力してください",
+    "noOpenPurchase": "未決済の購入がありません",
+    "comeCotasRequired": "口数と税額を入力してください",
+    "principalUnknown": "投資額のない購入があります",
+    "principalAbove": "残りの投資額を超えています",
+    "purchaseRequired": "購入を選択してください",
+    "balanceLeftRequired": "残った残高を入力するか、全額解約を指定してください",
+    "beforePurchase": "日付が購入日より前です",
+    "discountsAbove": "控除額が総額を超えています",
+    "eventNotFound": "取引が見つかりません",
+    "reverseLaterFirst": "先に後の取引を取り消してください",
+    "loadHasMovements": "購入に取引があるため取り消せません"
   }
 }

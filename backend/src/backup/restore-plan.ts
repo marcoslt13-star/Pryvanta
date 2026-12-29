@@ -135,6 +135,12 @@ export const RESTORE_PLAN: ReadonlyArray<RestoreStep> = [
   },
   { table: "br_applications", countKey: "brApplications", scopeToUser: true },
   { table: "br_valuations", countKey: "brValuations", scopeToUser: true },
+  { table: "br_events", countKey: "brEvents", scopeToUser: true },
+  {
+    table: "br_event_allocations",
+    countKey: "brEventAllocations",
+    scopeToUser: true,
+  },
   { table: "tags", countKey: "tags", scopeToUser: true },
   // After the category tax lines and the tags each row references (CASCADE).
   {
@@ -520,6 +526,7 @@ export const CONFLICT_ARBITER_COLUMNS: Readonly<
   // reorder can swap positions inside one transaction.
   transaction_rules: ["id"],
   shared_entries: ["id"],
+  br_events: ["id"],
 };
 
 /**

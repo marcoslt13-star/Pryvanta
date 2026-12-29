@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "請選擇一個未關閉的證券帳戶",
     "accountCurrency": "帳戶與資產必須使用相同貨幣",
     "accountMixed": "一個帳戶只能持有巴西證券或國際投資，不能同時持有",
-    "assetHeld": "此資產已有買入紀錄，請先撤銷"
+    "assetHeld": "此資產已有買入紀錄，請先撤銷",
+    "quantityRequired": "請輸入數量",
+    "quantityUnknown": "有一筆買入缺少數量；請復原期初餘額後重新輸入",
+    "quantityAbove": "數量超過持有量",
+    "eventNotAllowed": "此產品不支援這項交易",
+    "amountRequired": "請輸入金額",
+    "noOpenPurchase": "沒有未結清的買入",
+    "comeCotasRequired": "請輸入單位數和稅額",
+    "principalUnknown": "有一筆買入缺少投資金額",
+    "principalAbove": "超過剩餘投資金額",
+    "purchaseRequired": "請選擇買入紀錄",
+    "balanceLeftRequired": "請輸入剩餘餘額，或標記已全部贖回",
+    "beforePurchase": "日期早於買入日期",
+    "discountsAbove": "扣除額大於總額",
+    "eventNotFound": "找不到這筆交易",
+    "reverseLaterFirst": "請先沖銷較晚的交易",
+    "loadHasMovements": "這些買入已有交易，無法復原"
   }
 }

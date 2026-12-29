@@ -30,6 +30,7 @@ import {
 } from "./dto/br-position.dto";
 import { BrApplication } from "./entities/br-application.entity";
 import { BrAsset } from "./entities/br-asset.entity";
+import { BrEventAllocation } from "./entities/br-event-allocation.entity";
 import { BrOpeningLoad } from "./entities/br-opening-load.entity";
 import { BrValuation } from "./entities/br-valuation.entity";
 
@@ -57,6 +58,51 @@ export interface BrOpeningPreview {
   totals: BrOpeningTotals;
   /** Zero-based rows that look like a purchase already registered. */
   likelyDuplicates: number[];
+}
+
+/** INV-BR-004; the database trigger is the guard against a concurrent write. */
+export async function assertAccountAccepts(
+  m: EntityManager,
+  userId: string,
+  accountId: string,
+  asset: BrAsset,
+): Promise<void> {
+  const account = await m
+    .getRepository(Account)
+    .findOne({ where: { id: accountId, userId } });
+  if (
+    !account ||
+    account.isClosed ||
+    account.accountType !== AccountType.INVESTMENT ||
+    account.accountSubType === AccountSubType.INVESTMENT_CASH
+  ) {
+    throw new BadRequestException(
+      tr(
+        "errors.brInvestments.accountNotBrokerage",
+        "Choose an open brokerage account",
+      ),
+    );
+  }
+  if (account.currencyCode !== asset.currencyCode) {
+    throw new BadRequestException(
+      tr(
+        "errors.brInvestments.accountCurrency",
+        "The account and the title must use the same currency",
+      ),
+    );
+  }
+  // includes VOID: any row at all makes the account an international one.
+  const international = await m
+    .getRepository(InvestmentTransaction)
+    .count({ where: { userId, accountId } });
+  if (international > 0) {
+    throw new BadRequestException(
+      tr(
+        "errors.brInvestments.accountMixed",
+        "An account holds Brazilian titles or international investments, never both",
+      ),
+    );
+  }
 }
 
 @Injectable()
@@ -135,6 +181,17 @@ export class BrPositionsService {
   removeLoad(userId: string, id: string): Promise<void> {
     return withScopedDb(this.dataSource, async (m) => {
       await assertBrazilMarketEnabled(m, userId);
+      const touched = await m
+        .getRepository(BrEventAllocation)
+        .count({ where: { userId, application: { loadId: id } } });
+      if (touched > 0) {
+        throw new BadRequestException(
+          tr(
+            "errors.brInvestments.loadHasMovements",
+            "Its purchases have movements, so it cannot be undone",
+          ),
+        );
+      }
       const result = await m
         .getRepository(BrOpeningLoad)
         .delete({ id, userId });
@@ -189,6 +246,7 @@ export class BrPositionsService {
           valuationDate: input.valuationDate,
           grossBalance: gross,
           netBalance: net,
+          createdAt: new Date(),
         });
       }
       if (writes.length > 0) {
@@ -213,7 +271,7 @@ export class BrPositionsService {
         tr("errors.brInvestments.assetNotFound", "Asset not found"),
       );
     }
-    await this.assertAccountAccepts(m, userId, input.accountId, asset);
+    await assertAccountAccepts(m, userId, input.accountId, asset);
     const currency = await m
       .getRepository(Currency)
       .findOne({ where: { code: asset.currencyCode } });
@@ -233,51 +291,6 @@ export class BrPositionsService {
         : [],
     );
     return { rows, totals: openingTotals(rows, decimals), likelyDuplicates };
-  }
-
-  /** INV-BR-004; the database trigger is the guard against a concurrent write. */
-  private async assertAccountAccepts(
-    m: EntityManager,
-    userId: string,
-    accountId: string,
-    asset: BrAsset,
-  ): Promise<void> {
-    const account = await m
-      .getRepository(Account)
-      .findOne({ where: { id: accountId, userId } });
-    if (
-      !account ||
-      account.isClosed ||
-      account.accountType !== AccountType.INVESTMENT ||
-      account.accountSubType === AccountSubType.INVESTMENT_CASH
-    ) {
-      throw new BadRequestException(
-        tr(
-          "errors.brInvestments.accountNotBrokerage",
-          "Choose an open brokerage account",
-        ),
-      );
-    }
-    if (account.currencyCode !== asset.currencyCode) {
-      throw new BadRequestException(
-        tr(
-          "errors.brInvestments.accountCurrency",
-          "The account and the title must use the same currency",
-        ),
-      );
-    }
-    // includes VOID: any row at all makes the account an international one.
-    const international = await m
-      .getRepository(InvestmentTransaction)
-      .count({ where: { userId, accountId } });
-    if (international > 0) {
-      throw new BadRequestException(
-        tr(
-          "errors.brInvestments.accountMixed",
-          "An account holds Brazilian titles or international investments, never both",
-        ),
-      );
-    }
   }
 
   private async list(m: EntityManager, userId: string): Promise<BrPosition[]> {

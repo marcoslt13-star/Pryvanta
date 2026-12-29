@@ -1128,6 +1128,11 @@ export class UsersService {
     // Assets of the Brazilian market: the user's own registrations.
     // Purchases and their balances cascade from the load; a purchase made
     // outside one is deleted by the next statement.
+    // Movements first: they name the purchases.
+    await manager.query("DELETE FROM br_event_allocations WHERE user_id = $1", [
+      userId,
+    ]);
+    await manager.query("DELETE FROM br_events WHERE user_id = $1", [userId]);
     await manager.query("DELETE FROM br_valuations WHERE user_id = $1", [
       userId,
     ]);

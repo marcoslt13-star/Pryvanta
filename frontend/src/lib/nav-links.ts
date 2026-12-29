@@ -61,7 +61,7 @@ export const TOOLS_LINKS: NavLinkDef[] = [
   { href: '/currencies', labelKey: 'currencies' },
   { href: '/institutions', labelKey: 'institutions' },
   // Listed only with the Brazilian market switched on; owner-only on the API.
-  { href: '/br-investments/assets', labelKey: 'brAssets', ownerOnly: true },
+  { href: '/br-investments/positions', labelKey: 'brAssets', ownerOnly: true },
   { href: '/tags', labelKey: 'tags' },
   { href: '/warranties', labelKey: 'warranties' },
   { href: '/shared-expenses', labelKey: 'sharedExpenses', ownerOnly: true },
@@ -104,7 +104,7 @@ export const NAV_ICONS: Record<string, NavIcon> = {
   '/categories': TagIcon,
   '/payees': UsersIcon,
   '/institutions': BuildingOffice2Icon,
-  '/br-investments/assets': BanknotesIcon,
+  '/br-investments/positions': BanknotesIcon,
   '/tags': HashtagIcon,
   '/rules': BoltIcon,
   '/warranties': ShieldCheckIcon,

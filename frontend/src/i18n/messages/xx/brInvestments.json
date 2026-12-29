@@ -309,11 +309,10 @@
     "hint": "[XX-You can still save it.-XX]"
   },
   "positions": {
-    "link": "[XX-Opening balance-XX]",
     "assetsLink": "[XX-Securities-XX]",
     "subtitle": "[XX-The purchases you already hold and the balances your institution shows.-XX]",
     "empty": "[XX-No purchases yet-XX]",
-    "emptyText": "[XX-Use \"Opening balance\" to enter the titles you already hold.-XX]",
+    "emptyText": "[XX-Use \"Enter what I already have\" for the titles you hold.-XX]",
     "date": "[XX-Purchase date-XX]",
     "account": "[XX-Brokerage account-XX]",
     "cost": "[XX-Cost basis-XX]",
@@ -322,7 +321,6 @@
     "balanceDate": "[XX-Balance date-XX]",
     "unknown": "[XX-Not informed-XX]",
     "aggregate": "[XX-Total position-XX]",
-    "interest": "[XX-Interest already received: {amount}-XX]",
     "undo": "[XX-Undo-XX]",
     "undoTitle": "[XX-Undo opening balance-XX]",
     "undoMessage": "[XX-Undo the opening balance of \"{name}\"? Its purchases and balances are removed.-XX]",
@@ -354,7 +352,16 @@
     "noMoney": "[XX-No money leaves any account: this only records what you already hold.-XX]",
     "saved": "[XX-Opening balance saved-XX]",
     "saveFailed": "[XX-Failed to save the opening balance-XX]",
-    "reviewFailed": "[XX-Check the data entered-XX]"
+    "reviewFailed": "[XX-Check the data entered-XX]",
+    "already": "[XX-Enter what I already have-XX]",
+    "which": "[XX-Which title do you already hold?-XX]",
+    "registerFirst": "[XX-Not listed? Register the title first, under \"Securities\".-XX]",
+    "steps": {
+      "asset": "[XX-Title-XX]",
+      "mode": "[XX-How to enter-XX]",
+      "data": "[XX-Data-XX]",
+      "check": "[XX-Check-XX]"
+    }
   },
   "balances": {
     "title": "[XX-Update balances-XX]",
@@ -363,5 +370,89 @@
     "save": "[XX-Save balances-XX]",
     "saved": "[XX-Balances saved-XX]",
     "saveFailed": "[XX-Failed to save the balances-XX]"
+  },
+  "tabs": {
+    "positions": "[XX-Positions-XX]",
+    "log": "[XX-Transactions-XX]"
+  },
+  "portfolio": {
+    "total": "[XX-Net profit of everything-XX]",
+    "knownTotal": "[XX-Net profit, leaving out {count, plural, one {# incomplete title} other {# incomplete titles}}-XX]",
+    "invested": "[XX-Amount applied-XX]",
+    "gross": "[XX-Gross profit-XX]",
+    "discounts": "[XX-Taxes and fees-XX]",
+    "percent": "[XX-In total-XX]",
+    "yearly": "[XX-Per year-XX]",
+    "net": "[XX-Net profit-XX]",
+    "principal": "[XX-Still applied-XX]",
+    "netBalance": "[XX-Net balance-XX]",
+    "paidTax": "[XX-Tax already paid-XX]",
+    "paidFees": "[XX-Fees already paid-XX]",
+    "onRedemption": "[XX-Discounts on redeeming today-XX]",
+    "closed": "[XX-closed-XX]",
+    "stale": "[XX-Out of date-XX]",
+    "missing": {
+      "amount": "[XX-Amount applied missing-XX]",
+      "netBalance": "[XX-Net balance missing-XX]"
+    },
+    "howTo": {
+      "amount": "[XX-Undo the opening balance and enter it again with the amount applied.-XX]",
+      "netBalance": "[XX-Open \"Update balances\" and copy the net balance from the statement.-XX]"
+    }
+  },
+  "movement": {
+    "new": "[XX-New Investment Transaction-XX]",
+    "type": "[XX-Transaction type-XX]",
+    "date": "[XX-Date-XX]",
+    "gross": "[XX-Gross amount-XX]",
+    "tax": "[XX-Tax-XX]",
+    "fees": "[XX-Fees-XX]",
+    "all": "[XX-All-XX]",
+    "none": "[XX-No transactions-XX]",
+    "reversed": "[XX-Reversed-XX]",
+    "reverse": "[XX-Reverse-XX]",
+    "reverseText": "[XX-The original record stays in the list, marked as reversed.-XX]",
+    "reason": "[XX-Reason-XX]",
+    "reversedDone": "[XX-Reversal recorded-XX]",
+    "reverseFailed": "[XX-Could not reverse-XX]",
+    "purchase": "[XX-From which purchase-XX]",
+    "oldestFirst": "[XX-Oldest first-XX]",
+    "returned": "[XX-Amount applied returned-XX]",
+    "interestSame": "[XX-Interest in the same payment-XX]",
+    "all_redeemed": "[XX-All of this purchase was redeemed-XX]",
+    "left": "[XX-Gross balance left-XX]",
+    "create": "[XX-Create Transaction-XX]",
+    "saved": "[XX-Transaction created-XX]",
+    "saveFailed": "[XX-Could not create the transaction-XX]",
+    "noMoney": "[XX-This records the movement only; no account balance changes.-XX]",
+    "beforeAfter": "[XX-Before and after-XX]",
+    "before": "[XX-Before-XX]",
+    "after": "[XX-After-XX]",
+    "fill": "[XX-Fill in the figures to see what changes.-XX]",
+    "goesOut": "[XX-Goes out-XX]",
+    "comesIn": "[XX-Comes in, after discounts-XX]",
+    "profit": "[XX-Profit in this transaction-XX]",
+    "received": "[XX-Already received-XX]",
+    "closes": "[XX-{count, plural, one {This closes # purchase} other {This closes # purchases}}-XX]",
+    "duplicate": "[XX-A transaction with the same date and amount already exists.-XX]",
+    "thenBalance": "[XX-Then update the balance with the new figure from the statement.-XX]",
+    "types": {
+      "BUY": "[XX-Buy-XX]",
+      "INTEREST": "[XX-Interest-XX]",
+      "AMORTISATION": "[XX-Return of capital-XX]",
+      "REDEMPTION": "[XX-Redeem-XX]",
+      "MATURITY": "[XX-Maturity-XX]",
+      "FEE": "[XX-Other expenses-XX]",
+      "COME_COTAS": "[XX-Come-cotas-XX]"
+    },
+    "help": {
+      "BUY": "[XX-A separate purchase, with its own date and amount.-XX]",
+      "INTEREST": "[XX-Money comes in and the amount applied stays the same.-XX]",
+      "AMORTISATION": "[XX-The issuer returned part of the amount applied.-XX]",
+      "REDEMPTION": "[XX-Part of the money is your amount applied coming back; the rest is profit.-XX]",
+      "MATURITY": "[XX-The title ended and every purchase is closed.-XX]",
+      "FEE": "[XX-Only what was charged apart.-XX]",
+      "COME_COTAS": "[XX-Fund tax charged in quotas. No money moves.-XX]"
+    }
   }
 }

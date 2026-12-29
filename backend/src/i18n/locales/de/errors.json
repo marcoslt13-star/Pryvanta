@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Wählen Sie ein offenes Depotkonto",
     "accountCurrency": "Konto und Titel müssen dieselbe Währung verwenden",
     "accountMixed": "Ein Konto enthält entweder brasilianische Titel oder internationale Anlagen, nie beides",
-    "assetHeld": "Zu diesem Titel sind Käufe erfasst; machen Sie diese zuerst rückgängig"
+    "assetHeld": "Zu diesem Titel sind Käufe erfasst; machen Sie diese zuerst rückgängig",
+    "quantityRequired": "Geben Sie die Menge an",
+    "quantityUnknown": "Ein Kauf hat keine Menge; machen Sie den Anfangsbestand rückgängig und erfassen Sie ihn erneut",
+    "quantityAbove": "Die Menge ist größer als Ihr Bestand",
+    "eventNotAllowed": "Dieses Produkt lässt diese Bewegung nicht zu",
+    "amountRequired": "Geben Sie den Betrag an",
+    "noOpenPurchase": "Kein Kauf ist offen",
+    "comeCotasRequired": "Geben Sie die Anteile und die Steuer an",
+    "principalUnknown": "Bei einem Kauf fehlt der angelegte Betrag",
+    "principalAbove": "Mehr als der noch angelegte Betrag",
+    "purchaseRequired": "Wählen Sie den Kauf",
+    "balanceLeftRequired": "Geben Sie den verbleibenden Saldo an oder markieren Sie, dass alles zurückgegeben wurde",
+    "beforePurchase": "Das Datum liegt vor dem Kauf",
+    "discountsAbove": "Die Abzüge sind höher als der Bruttobetrag",
+    "eventNotFound": "Bewegung nicht gefunden",
+    "reverseLaterFirst": "Stornieren Sie zuerst die spätere Bewegung",
+    "loadHasMovements": "Die Käufe haben Bewegungen und können nicht rückgängig gemacht werden"
   }
 }

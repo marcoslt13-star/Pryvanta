@@ -22,4 +22,14 @@ export const BR_POSITION_REFS: Record<string, RefRule[]> = {
     drop("account_id", "accounts"),
   ],
   br_valuations: [drop("application_id", "br_applications")],
+  br_events: [
+    drop("asset_id", "br_assets"),
+    drop("account_id", "accounts"),
+    drop("application_id", "br_applications"),
+    drop("reversed_event_id", "br_events"),
+  ],
+  br_event_allocations: [
+    drop("event_id", "br_events"),
+    drop("application_id", "br_applications"),
+  ],
 };

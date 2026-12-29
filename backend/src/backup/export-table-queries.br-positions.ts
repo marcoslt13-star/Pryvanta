@@ -18,4 +18,13 @@ export const BR_POSITION_EXPORTS: readonly ExportTableQuery[] = [
     key: "br_valuations",
     sql: "SELECT * FROM br_valuations WHERE user_id = $1 ORDER BY application_id, valuation_date",
   },
+  {
+    // Oldest first: a reversal follows the movement it names.
+    key: "br_events",
+    sql: "SELECT * FROM br_events WHERE user_id = $1 ORDER BY created_at, id",
+  },
+  {
+    key: "br_event_allocations",
+    sql: "SELECT * FROM br_event_allocations WHERE user_id = $1 ORDER BY event_id, id",
+  },
 ];

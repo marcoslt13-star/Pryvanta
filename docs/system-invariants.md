@@ -307,6 +307,8 @@ implied.
 | INV-BUDGET-005 | The float line counts exactly the spending no other line of its budget counts | enforced |
 | INV-BUDGET-006 | A budget has at most one float line, and it has no category, no transfer account and is not income | enforced |
 | INV-BUDGET-007 | A line's plan for a month is its month amount when one is stored, else its amount, on every surface that reads it | enforced |
+| INV-BR-001 | A recorded Brazilian movement is never changed; a correction reverses it | enforced |
+| INV-BR-002 | A purchase never gives out more than it holds | enforced |
 | INV-BR-004 | An account holds Brazilian positions or international holdings, never both | enforced |
 | INV-BR-007 | An opening load moves no money and creates no income | enforced |
 | INV-BR-008 | Retrying an opening load confirmation writes once | enforced |
@@ -14401,6 +14403,34 @@ Status              enforced
 ```
 
 ## Brazilian investments
+
+### INV-BR-001 -- a movement is never changed
+
+```text
+Statement           A row of br_events is not updated; a correction adds a REVERSAL row naming it.
+Source of truth     br_events.
+Enforcement         br_keep_events_immutable() trigger on update; unique index on reversed_event_id.
+Concurrency scope   row
+Retry semantics     A repeated reversal writes nothing.
+Crash semantics     A movement and its allocations commit together or not at all.
+Failure response    Database error on update.
+Required tests      PG integration.
+Status              enforced
+```
+
+### INV-BR-002 -- a purchase is not consumed twice
+
+```text
+Statement           Movements never take more principal or quantity than a purchase holds.
+Source of truth     br_event_allocations.
+Enforcement         BrEventsService locks the purchases of the title and account (FOR UPDATE, id order) and plans the movement inside the writing transaction.
+Concurrency scope   title and account
+Retry semantics     Safe with the same idempotency key.
+Crash semantics     Nothing is written by a refused movement.
+Failure response    400 naming what is short.
+Required tests      PG integration.
+Status              enforced
+```
 
 ### INV-BR-004 -- one account, one market
 

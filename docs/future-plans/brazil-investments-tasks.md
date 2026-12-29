@@ -26,11 +26,11 @@
 
 ## Stage 3: movements and net worth, one delivery
 
-- [ ] S3.1 Append-only events and allocations (INV-BR-001).
-- [ ] S3.2 Redemption with lot choice and locking (INV-BR-002, examples E1
+- [x] S3.1 Append-only events and allocations (INV-BR-001).
+- [x] S3.2 Redemption with lot choice and locking (INV-BR-002, examples E1
   without tax, E5).
-- [ ] S3.3 Interest, amortisation, maturity, reversal; product compatibility.
-- [ ] S3.4 Movement screen with before and after preview, computed by the same
+- [x] S3.3 Interest, amortisation, maturity, reversal; product compatibility.
+- [x] S3.4 Movement screen with before and after preview, computed by the same
   code that commits.
 - [ ] S3.5 Brazilian value in net worth, with completeness.
 - [ ] S3.6 Cash leg excluded from income and expense (INV-BR-005), on every
@@ -39,6 +39,10 @@
   event to an existing ledger row.
 - [ ] S3.8 Positions, title and transaction screens with net profit and both
   percentages (specification 12.1 and 12.3).
+
+Note (2026-12-29): S3.7 has the fee event and the charges; linking to a
+ledger row is open. S3.8 has the screens and the net profit; net worth, the
+next-events list and the cash leg are open.
 
 ## Stage 4: taxes
 

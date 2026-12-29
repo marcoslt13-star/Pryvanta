@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "열려 있는 증권 계좌를 선택하세요",
     "accountCurrency": "계좌와 자산의 통화가 같아야 합니다",
     "accountMixed": "한 계좌에는 브라질 증권 또는 해외 투자 중 하나만 담을 수 있습니다",
-    "assetHeld": "이 자산에는 등록된 매수가 있습니다. 먼저 취소하세요"
+    "assetHeld": "이 자산에는 등록된 매수가 있습니다. 먼저 취소하세요",
+    "quantityRequired": "수량을 입력하세요",
+    "quantityUnknown": "수량이 없는 매수가 있습니다. 기초 잔액을 취소하고 다시 입력하세요",
+    "quantityAbove": "보유 수량보다 많습니다",
+    "eventNotAllowed": "이 상품에는 해당 거래를 할 수 없습니다",
+    "amountRequired": "금액을 입력하세요",
+    "noOpenPurchase": "열린 매수가 없습니다",
+    "comeCotasRequired": "좌수와 세금을 입력하세요",
+    "principalUnknown": "투자 금액이 없는 매수가 있습니다",
+    "principalAbove": "남은 투자 금액보다 많습니다",
+    "purchaseRequired": "매수를 선택하세요",
+    "balanceLeftRequired": "남은 잔액을 입력하거나 전액 환매를 표시하세요",
+    "beforePurchase": "날짜가 매수일보다 이릅니다",
+    "discountsAbove": "공제액이 총액보다 큽니다",
+    "eventNotFound": "거래를 찾을 수 없습니다",
+    "reverseLaterFirst": "나중 거래를 먼저 취소하세요",
+    "loadHasMovements": "매수에 거래가 있어 취소할 수 없습니다"
   }
 }

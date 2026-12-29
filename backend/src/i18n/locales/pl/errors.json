@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Wybierz otwarte konto maklerskie",
     "accountCurrency": "Konto i walor muszą mieć tę samą walutę",
     "accountMixed": "Konto zawiera walory brazylijskie albo inwestycje międzynarodowe, nigdy oba",
-    "assetHeld": "Ten walor ma zarejestrowane zakupy; najpierw je cofnij"
+    "assetHeld": "Ten walor ma zarejestrowane zakupy; najpierw je cofnij",
+    "quantityRequired": "Podaj ilość",
+    "quantityUnknown": "Zakup nie ma ilości; cofnij stan początkowy i wprowadź go ponownie",
+    "quantityAbove": "Ilość jest większa niż posiadana",
+    "eventNotAllowed": "Ten produkt nie dopuszcza tej operacji",
+    "amountRequired": "Podaj kwotę",
+    "noOpenPurchase": "Brak otwartych zakupów",
+    "comeCotasRequired": "Podaj jednostki i podatek",
+    "principalUnknown": "Zakup nie ma zainwestowanej kwoty",
+    "principalAbove": "Więcej niż pozostała zainwestowana kwota",
+    "purchaseRequired": "Wybierz zakup",
+    "balanceLeftRequired": "Podaj pozostałe saldo lub zaznacz, że wypłacono wszystko",
+    "beforePurchase": "Data jest wcześniejsza niż zakup",
+    "discountsAbove": "Potrącenia przekraczają kwotę brutto",
+    "eventNotFound": "Nie znaleziono operacji",
+    "reverseLaterFirst": "Najpierw wycofaj późniejszą operację",
+    "loadHasMovements": "Zakupy mają operacje, więc nie można tego cofnąć"
   }
 }

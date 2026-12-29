@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Açık bir aracı kurum hesabı seçin",
     "accountCurrency": "Hesap ve varlık aynı para birimini kullanmalıdır",
     "accountMixed": "Bir hesap ya Brezilya kıymetlerini ya da uluslararası yatırımları tutar, ikisini birden asla",
-    "assetHeld": "Bu varlığın kayıtlı alımları var; önce onları geri alın"
+    "assetHeld": "Bu varlığın kayıtlı alımları var; önce onları geri alın",
+    "quantityRequired": "Miktarı girin",
+    "quantityUnknown": "Bir alımın miktarı yok; açılış bakiyesini geri alıp yeniden girin",
+    "quantityAbove": "Miktar elinizdekinden fazla",
+    "eventNotAllowed": "Bu ürün bu hareketi kabul etmiyor",
+    "amountRequired": "Tutarı girin",
+    "noOpenPurchase": "Açık alım yok",
+    "comeCotasRequired": "Pay sayısını ve vergiyi girin",
+    "principalUnknown": "Bir alımın yatırılan tutarı yok",
+    "principalAbove": "Hâlâ yatırılı tutardan fazla",
+    "purchaseRequired": "Alımı seçin",
+    "balanceLeftRequired": "Kalan bakiyeyi girin veya tamamını çektiğinizi işaretleyin",
+    "beforePurchase": "Tarih alımdan önce",
+    "discountsAbove": "Kesintiler brüt tutardan büyük",
+    "eventNotFound": "Hareket bulunamadı",
+    "reverseLaterFirst": "Önce sonraki hareketi iptal edin",
+    "loadHasMovements": "Alımların hareketleri olduğu için geri alınamaz"
   }
 }

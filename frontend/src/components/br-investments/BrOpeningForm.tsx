@@ -22,6 +22,7 @@ import { BrOpeningLoadData, BrOpeningPreview, BrOpeningRowData } from '@/types/b
 interface Props {
   assets: BrAsset[];
   accounts: Account[];
+  initialAssetId?: string;
   onConfirm: (data: BrOpeningLoadData, idempotencyKey: string) => Promise<void>;
   onCancel: () => void;
 }
@@ -35,11 +36,18 @@ interface Row extends BrOpeningRowData {
 const emptyRow = (): Row => ({ key: newClientId() });
 
 /** Titles already held: fill in, review what the server read, confirm. */
-export function BrOpeningForm({ assets, accounts, onConfirm, onCancel }: Props) {
+export function BrOpeningForm({
+  assets,
+  accounts,
+  initialAssetId,
+  onConfirm,
+  onCancel,
+}: Props) {
   const t = useTranslations('brInvestments');
   const { formatCurrency } = useNumberFormat();
   const today = useFinancialToday();
-  const [assetId, setAssetId] = useState('');
+  const [step, setStep] = useState<1 | 2 | 3>(initialAssetId ? 2 : 1);
+  const [assetId, setAssetId] = useState(initialAssetId ?? '');
   const [accountId, setAccountId] = useState('');
   const [isAggregate, setAggregate] = useState(false);
   const [referenceDate, setReferenceDate] = useState(today);
@@ -98,6 +106,82 @@ export function BrOpeningForm({ assets, accounts, onConfirm, onCancel }: Props) 
     setBusy(false);
   };
 
+  const steps = (current: number) => (
+    <ol className="flex flex-wrap gap-3 text-sm">
+      {['asset', 'mode', 'data', 'check'].map((key, index) => (
+        <li
+          key={key}
+          aria-current={current === index + 1 ? 'step' : undefined}
+          className={
+            current === index + 1
+              ? 'font-semibold text-blue-600 dark:text-blue-400'
+              : 'text-gray-500 dark:text-gray-400'
+          }
+        >
+          {index + 1}. {t(`opening.steps.${key}`)}
+        </li>
+      ))}
+    </ol>
+  );
+
+  if (step === 1 && !review) {
+    return (
+      <div className="space-y-4">
+        {steps(1)}
+        <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+          {t('opening.which')}
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {assets.map((entry) => (
+            <Button
+              key={entry.id}
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setAssetId(entry.id);
+                setAccountId('');
+                setStep(2);
+              }}
+            >
+              {entry.name}
+            </Button>
+          ))}
+        </div>
+        <p className="text-sm text-gray-500 dark:text-gray-400">{t('opening.registerFirst')}</p>
+        <Button type="button" variant="outline" onClick={onCancel}>
+          {t('form.back')}
+        </Button>
+      </div>
+    );
+  }
+
+  if (step === 2 && !review) {
+    return (
+      <div className="space-y-4">
+        {steps(2)}
+        <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{asset?.name}</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {[false, true].map((aggregate) => (
+            <Button
+              key={String(aggregate)}
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setAggregate(aggregate);
+                setStep(3);
+              }}
+            >
+              {t(aggregate ? 'opening.aggregate' : 'opening.purchases')}
+            </Button>
+          ))}
+        </div>
+        <Button type="button" variant="outline" onClick={() => setStep(1)}>
+          {t('form.back')}
+        </Button>
+      </div>
+    );
+  }
+
   if (review) {
     const { totals, likelyDuplicates } = review.preview;
     const money = (value: number | null) =>
@@ -106,6 +190,7 @@ export function BrOpeningForm({ assets, accounts, onConfirm, onCancel }: Props) 
         : formatCurrency(value, asset?.currencyCode ?? 'BRL');
     return (
       <form onSubmit={submit} className="space-y-4">
+        {steps(4)}
         <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{asset?.name}</h3>
         <dl className="grid grid-cols-2 gap-2 text-sm text-gray-900 dark:text-gray-100">
           <dt>{t('opening.count')}</dt>
@@ -143,20 +228,12 @@ export function BrOpeningForm({ assets, accounts, onConfirm, onCancel }: Props) 
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
+      {steps(3)}
+      <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{asset?.name}</h3>
+      <Button type="button" variant="outline" size="sm" onClick={() => setStep(2)}>
+        {t('form.back')}
+      </Button>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <Select
-          id="br-open-asset"
-          label={t('opening.asset')}
-          value={assetId}
-          onChange={(e) => {
-            setAssetId(e.target.value);
-            setAccountId('');
-          }}
-          options={[
-            { value: '', label: t('opening.choose') },
-            ...assets.map((entry) => ({ value: entry.id, label: entry.name })),
-          ]}
-        />
         <Select
           id="br-open-account"
           label={t('opening.account')}
@@ -165,16 +242,6 @@ export function BrOpeningForm({ assets, accounts, onConfirm, onCancel }: Props) 
           options={[
             { value: '', label: t('opening.choose') },
             ...brokerage.map((account) => ({ value: account.id, label: account.name })),
-          ]}
-        />
-        <Select
-          id="br-open-mode"
-          label={t('opening.mode')}
-          value={isAggregate ? 'aggregate' : 'purchases'}
-          onChange={(e) => setAggregate(e.target.value === 'aggregate')}
-          options={[
-            { value: 'purchases', label: t('opening.purchases') },
-            { value: 'aggregate', label: t('opening.aggregate') },
           ]}
         />
         <DateInput

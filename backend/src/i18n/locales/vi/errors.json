@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Hãy chọn một tài khoản môi giới đang mở",
     "accountCurrency": "Tài khoản và tài sản phải dùng cùng loại tiền",
     "accountMixed": "Một tài khoản chỉ chứa chứng khoán Brazil hoặc khoản đầu tư quốc tế, không bao giờ cả hai",
-    "assetHeld": "Tài sản này có giao dịch mua đã ghi; hãy hoàn tác trước"
+    "assetHeld": "Tài sản này có giao dịch mua đã ghi; hãy hoàn tác trước",
+    "quantityRequired": "Nhập số lượng",
+    "quantityUnknown": "Có giao dịch mua thiếu số lượng; hãy hoàn tác số dư đầu kỳ và nhập lại",
+    "quantityAbove": "Số lượng lớn hơn số bạn đang nắm giữ",
+    "eventNotAllowed": "Sản phẩm này không chấp nhận giao dịch đó",
+    "amountRequired": "Nhập số tiền",
+    "noOpenPurchase": "Không có giao dịch mua nào còn mở",
+    "comeCotasRequired": "Nhập số chứng chỉ và thuế",
+    "principalUnknown": "Có giao dịch mua thiếu số tiền đầu tư",
+    "principalAbove": "Lớn hơn số tiền còn đầu tư",
+    "purchaseRequired": "Chọn giao dịch mua",
+    "balanceLeftRequired": "Nhập số dư còn lại hoặc đánh dấu đã rút hết",
+    "beforePurchase": "Ngày trước ngày mua",
+    "discountsAbove": "Các khoản khấu trừ lớn hơn số tiền gộp",
+    "eventNotFound": "Không tìm thấy giao dịch",
+    "reverseLaterFirst": "Hãy đảo giao dịch sau trước",
+    "loadHasMovements": "Các giao dịch mua đã có biến động nên không thể hoàn tác"
   }
 }

@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Choisissez un compte-titres ouvert",
     "accountCurrency": "Le compte et le titre doivent utiliser la même devise",
     "accountMixed": "Un compte contient des titres brésiliens ou des placements internationaux, jamais les deux",
-    "assetHeld": "Des achats sont enregistrés pour ce titre ; annulez-les d’abord"
+    "assetHeld": "Des achats sont enregistrés pour ce titre ; annulez-les d’abord",
+    "quantityRequired": "Indiquez la quantité",
+    "quantityUnknown": "Un achat n’a pas de quantité ; annulez la position initiale et saisissez-la de nouveau",
+    "quantityAbove": "La quantité dépasse ce que vous détenez",
+    "eventNotAllowed": "Ce produit n’admet pas ce mouvement",
+    "amountRequired": "Indiquez le montant",
+    "noOpenPurchase": "Aucun achat n’est ouvert",
+    "comeCotasRequired": "Indiquez les parts et l’impôt",
+    "principalUnknown": "Un achat n’a pas de montant investi",
+    "principalAbove": "Plus que le montant encore investi",
+    "purchaseRequired": "Choisissez l’achat",
+    "balanceLeftRequired": "Indiquez le solde restant ou cochez que tout a été racheté",
+    "beforePurchase": "La date est antérieure à l’achat",
+    "discountsAbove": "Les retenues dépassent le montant brut",
+    "eventNotFound": "Mouvement introuvable",
+    "reverseLaterFirst": "Annulez d’abord le mouvement plus récent",
+    "loadHasMovements": "Les achats ont des mouvements ; annulation impossible"
   }
 }

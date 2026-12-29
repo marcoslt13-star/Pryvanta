@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Escolha uma conta de corretagem aberta",
     "accountCurrency": "A conta e o título têm de usar a mesma moeda",
     "accountMixed": "Uma conta guarda títulos brasileiros ou investimentos internacionais, nunca ambos",
-    "assetHeld": "Este título tem compras registadas; anule-as primeiro"
+    "assetHeld": "Este título tem compras registadas; anule-as primeiro",
+    "quantityRequired": "Indique a quantidade",
+    "quantityUnknown": "Há uma compra sem quantidade; anule a posição inicial e introduza-a de novo",
+    "quantityAbove": "A quantidade é superior à que detém",
+    "eventNotAllowed": "Este produto não admite esse movimento",
+    "amountRequired": "Indique o valor",
+    "noOpenPurchase": "Não há compras em aberto",
+    "comeCotasRequired": "Indique as unidades e o imposto",
+    "principalUnknown": "Há uma compra sem valor aplicado",
+    "principalAbove": "Superior ao valor ainda aplicado",
+    "purchaseRequired": "Escolha a compra",
+    "balanceLeftRequired": "Indique o saldo que ficou ou assinale que resgatou tudo",
+    "beforePurchase": "A data é anterior à compra",
+    "discountsAbove": "Os descontos são superiores ao valor bruto",
+    "eventNotFound": "Movimento não encontrado",
+    "reverseLaterFirst": "Estorne primeiro o movimento mais recente",
+    "loadHasMovements": "As compras já têm movimentos; não é possível anular"
   }
 }

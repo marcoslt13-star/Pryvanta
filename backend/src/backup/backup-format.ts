@@ -428,6 +428,8 @@ export interface BackupData {
   br_opening_loads?: Record<string, unknown>[];
   br_applications?: Record<string, unknown>[];
   br_valuations?: Record<string, unknown>[];
+  br_events?: Record<string, unknown>[];
+  br_event_allocations?: Record<string, unknown>[];
   tags: Record<string, unknown>[];
   transaction_rules: Record<string, unknown>[];
   email_receipt_parsers: Record<string, unknown>[];

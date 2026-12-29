@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "[XX-Choose an open brokerage account-XX]",
     "accountCurrency": "[XX-The account and the title must use the same currency-XX]",
     "accountMixed": "[XX-An account holds Brazilian titles or international investments, never both-XX]",
-    "assetHeld": "[XX-This title has purchases registered; undo them first-XX]"
+    "assetHeld": "[XX-This title has purchases registered; undo them first-XX]",
+    "quantityRequired": "[XX-Inform the quantity-XX]",
+    "quantityUnknown": "[XX-A purchase has no quantity; undo its opening balance and enter it again-XX]",
+    "quantityAbove": "[XX-The quantity is larger than what you hold-XX]",
+    "eventNotAllowed": "[XX-This product does not admit this movement-XX]",
+    "amountRequired": "[XX-Inform the amount-XX]",
+    "noOpenPurchase": "[XX-No purchase is open-XX]",
+    "comeCotasRequired": "[XX-Inform the quotas and the tax-XX]",
+    "principalUnknown": "[XX-A purchase has no amount applied-XX]",
+    "principalAbove": "[XX-More than the amount still applied-XX]",
+    "purchaseRequired": "[XX-Choose the purchase-XX]",
+    "balanceLeftRequired": "[XX-Inform the balance left, or say that all was redeemed-XX]",
+    "beforePurchase": "[XX-The date is before the purchase-XX]",
+    "discountsAbove": "[XX-The discounts are larger than the gross amount-XX]",
+    "eventNotFound": "[XX-Movement not found-XX]",
+    "reverseLaterFirst": "[XX-Reverse the later movement first-XX]",
+    "loadHasMovements": "[XX-Its purchases have movements, so it cannot be undone-XX]"
   }
 }

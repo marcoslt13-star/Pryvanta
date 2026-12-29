@@ -5,6 +5,7 @@ import { AccountsModule } from "@/accounts/accounts.module";
 import { AccountsService } from "@/accounts/accounts.service";
 import { AccountType } from "@/accounts/entities/account.entity";
 import { BrAssetsService } from "@/br-investments/br-assets.service";
+import { BrEventsService } from "@/br-investments/br-events.service";
 import { BrInvestmentsModule } from "@/br-investments/br-investments.module";
 import { BrPositionsService } from "@/br-investments/br-positions.service";
 import { withUserContext } from "@/common/db/with-context";
@@ -22,6 +23,7 @@ describe("Brazilian opening load (integration)", () => {
   let db: DataSource;
   let positions: BrPositionsService;
   let assets: BrAssetsService;
+  let movements: BrEventsService;
   let accounts: AccountsService;
   let userId: string;
   let accountId: string;
@@ -36,6 +38,7 @@ describe("Brazilian opening load (integration)", () => {
     positions = module.get(BrPositionsService);
     assets = module.get(BrAssetsService, { strict: false });
     accounts = module.get(AccountsService, { strict: false });
+    movements = module.get(BrEventsService, { strict: false });
   });
 
   afterAll(async () => {
@@ -44,6 +47,7 @@ describe("Brazilian opening load (integration)", () => {
 
   beforeEach(async () => {
     await cleanTables(db, [
+      "br_events",
       "br_valuations",
       "br_opening_loads",
       "br_applications",
@@ -183,5 +187,103 @@ describe("Brazilian opening load (integration)", () => {
 
     expect(await count("br_applications")).toBe(0);
     expect(await count("br_valuations")).toBe(0);
+  });
+
+  describe("movements", () => {
+    const key = (n: number) => `22222222-2222-4222-8222-22222222222${n}`;
+    const redeemAll = (applicationId: string, n: number) =>
+      withUserContext(userId, () =>
+        movements.confirm(userId, {
+          idempotencyKey: key(n),
+          assetId,
+          accountId,
+          applicationId,
+          eventType: "REDEMPTION",
+          tradeDate: "2026-07-10",
+          gross: 1200,
+          incomeTax: 30,
+          redeemedAll: true,
+        }),
+      );
+
+    it("records a redemption once, with no ledger row (INV-BR-008)", async () => {
+      const [first] = await confirm();
+
+      await redeemAll(first.id, 1);
+      const result = await redeemAll(first.id, 1);
+
+      expect(await count("br_events")).toBe(1);
+      expect(await count("transactions")).toBe(0);
+      expect(result.titles[0].lots[0]).toMatchObject({
+        closed: true,
+        principal: 0,
+      });
+    });
+
+    it("consumes a purchase once under two redemptions at once (INV-BR-002)", async () => {
+      const [first] = await confirm();
+
+      const results = await Promise.allSettled([
+        redeemAll(first.id, 1),
+        redeemAll(first.id, 2),
+      ]);
+
+      const [{ total }] = await db.query(
+        `SELECT sum(principal)::float AS total FROM br_event_allocations
+          WHERE application_id = $1`,
+        [first.id],
+      );
+      expect(total).toBeLessThanOrEqual(1000);
+      expect(results.some((r) => r.status === "fulfilled")).toBe(true);
+    });
+
+    it("never changes a movement, and reverses it instead (INV-BR-001)", async () => {
+      const [first] = await confirm();
+      await redeemAll(first.id, 1);
+      const [{ id }] = await db.query("SELECT id FROM br_events");
+
+      await expect(
+        db.query("UPDATE br_events SET gross = 1 WHERE id = $1", [id]),
+      ).rejects.toMatchObject({
+        driverError: { constraint: "br_event_immutable" },
+      });
+      await expect(
+        withUserContext(userId, () =>
+          positions.removeLoad(userId, first.loadId as string),
+        ),
+      ).rejects.toBeInstanceOf(BadRequestException);
+
+      const result = await withUserContext(userId, () =>
+        movements.reverse(userId, id, {
+          idempotencyKey: key(3),
+          reason: "typo",
+        }),
+      );
+
+      expect(await count("br_events")).toBe(2);
+      expect(result.titles[0].lots[0]).toMatchObject({
+        closed: false,
+        principal: 1000,
+      });
+    });
+
+    it("records a new purchase as its own lot", async () => {
+      const result = await withUserContext(userId, () =>
+        movements.confirm(userId, {
+          idempotencyKey: key(4),
+          assetId,
+          accountId,
+          eventType: "BUY",
+          tradeDate: "2026-07-01",
+          gross: 2000,
+        }),
+      );
+
+      expect(result.titles[0].lots).toHaveLength(1);
+      expect(result.titles[0].summary).toMatchObject({
+        invested: 2000,
+        netProfit: null,
+      });
+    });
   });
 });

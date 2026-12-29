@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "请选择一个未关闭的证券账户",
     "accountCurrency": "账户与资产必须使用同一货币",
     "accountMixed": "一个账户只能持有巴西证券或国际投资，不能同时持有",
-    "assetHeld": "此资产已有买入记录，请先撤销"
+    "assetHeld": "此资产已有买入记录，请先撤销",
+    "quantityRequired": "请输入数量",
+    "quantityUnknown": "有一笔买入缺少数量；请撤销期初余额后重新录入",
+    "quantityAbove": "数量超过持有量",
+    "eventNotAllowed": "该产品不支持此操作",
+    "amountRequired": "请输入金额",
+    "noOpenPurchase": "没有未结清的买入",
+    "comeCotasRequired": "请输入份额和税额",
+    "principalUnknown": "有一笔买入缺少投资金额",
+    "principalAbove": "超过剩余投资金额",
+    "purchaseRequired": "请选择买入记录",
+    "balanceLeftRequired": "请输入剩余余额，或标记已全部赎回",
+    "beforePurchase": "日期早于买入日期",
+    "discountsAbove": "扣除额大于总额",
+    "eventNotFound": "未找到该操作",
+    "reverseLaterFirst": "请先冲销较晚的操作",
+    "loadHasMovements": "这些买入已有操作，无法撤销"
   }
 }

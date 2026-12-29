@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Scegli un conto titoli aperto",
     "accountCurrency": "Il conto e il titolo devono usare la stessa valuta",
     "accountMixed": "Un conto contiene titoli brasiliani o investimenti internazionali, mai entrambi",
-    "assetHeld": "Questo titolo ha acquisti registrati; annullali prima"
+    "assetHeld": "Questo titolo ha acquisti registrati; annullali prima",
+    "quantityRequired": "Indica la quantità",
+    "quantityUnknown": "Un acquisto non ha quantità; annulla la posizione iniziale e inseriscila di nuovo",
+    "quantityAbove": "La quantità supera quella posseduta",
+    "eventNotAllowed": "Questo prodotto non ammette questo movimento",
+    "amountRequired": "Indica l’importo",
+    "noOpenPurchase": "Nessun acquisto è aperto",
+    "comeCotasRequired": "Indica le quote e l’imposta",
+    "principalUnknown": "Un acquisto non ha l’importo investito",
+    "principalAbove": "Più dell’importo ancora investito",
+    "purchaseRequired": "Scegli l’acquisto",
+    "balanceLeftRequired": "Indica il saldo rimasto o segnala che hai riscattato tutto",
+    "beforePurchase": "La data è precedente all’acquisto",
+    "discountsAbove": "Le trattenute superano l’importo lordo",
+    "eventNotFound": "Movimento non trovato",
+    "reverseLaterFirst": "Storna prima il movimento successivo",
+    "loadHasMovements": "Gli acquisti hanno movimenti e non si può annullare"
   }
 }

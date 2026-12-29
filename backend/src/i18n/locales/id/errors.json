@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Pilih akun pialang yang masih terbuka",
     "accountCurrency": "Akun dan aset harus menggunakan mata uang yang sama",
     "accountMixed": "Satu akun berisi surat berharga Brasil atau investasi internasional, tidak pernah keduanya",
-    "assetHeld": "Aset ini memiliki pembelian tercatat; batalkan terlebih dahulu"
+    "assetHeld": "Aset ini memiliki pembelian tercatat; batalkan terlebih dahulu",
+    "quantityRequired": "Isi jumlahnya",
+    "quantityUnknown": "Ada pembelian tanpa jumlah; batalkan posisi awal dan masukkan lagi",
+    "quantityAbove": "Jumlahnya melebihi yang Anda miliki",
+    "eventNotAllowed": "Produk ini tidak menerima transaksi tersebut",
+    "amountRequired": "Isi nilainya",
+    "noOpenPurchase": "Tidak ada pembelian yang terbuka",
+    "comeCotasRequired": "Isi unit dan pajaknya",
+    "principalUnknown": "Ada pembelian tanpa nilai penempatan",
+    "principalAbove": "Melebihi nilai yang masih ditempatkan",
+    "purchaseRequired": "Pilih pembeliannya",
+    "balanceLeftRequired": "Isi saldo yang tersisa, atau tandai bahwa semua dicairkan",
+    "beforePurchase": "Tanggalnya sebelum pembelian",
+    "discountsAbove": "Potongan lebih besar daripada nilai bruto",
+    "eventNotFound": "Transaksi tidak ditemukan",
+    "reverseLaterFirst": "Batalkan dulu transaksi yang lebih baru",
+    "loadHasMovements": "Pembelian ini sudah punya transaksi sehingga tidak dapat dibatalkan"
   }
 }

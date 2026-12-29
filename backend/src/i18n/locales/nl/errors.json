@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Kies een open effectenrekening",
     "accountCurrency": "De rekening en het effect moeten dezelfde valuta gebruiken",
     "accountMixed": "Een rekening bevat Braziliaanse effecten of internationale beleggingen, nooit beide",
-    "assetHeld": "Voor dit effect zijn aankopen geregistreerd; maak die eerst ongedaan"
+    "assetHeld": "Voor dit effect zijn aankopen geregistreerd; maak die eerst ongedaan",
+    "quantityRequired": "Vul het aantal in",
+    "quantityUnknown": "Een aankoop heeft geen aantal; maak de beginpositie ongedaan en voer deze opnieuw in",
+    "quantityAbove": "Het aantal is groter dan uw bezit",
+    "eventNotAllowed": "Dit product staat deze mutatie niet toe",
+    "amountRequired": "Vul het bedrag in",
+    "noOpenPurchase": "Er is geen open aankoop",
+    "comeCotasRequired": "Vul de participaties en de belasting in",
+    "principalUnknown": "Een aankoop heeft geen ingelegd bedrag",
+    "principalAbove": "Meer dan het nog ingelegde bedrag",
+    "purchaseRequired": "Kies de aankoop",
+    "balanceLeftRequired": "Vul het resterende saldo in of geef aan dat alles is opgenomen",
+    "beforePurchase": "De datum ligt vóór de aankoop",
+    "discountsAbove": "De inhoudingen zijn groter dan het brutobedrag",
+    "eventNotFound": "Mutatie niet gevonden",
+    "reverseLaterFirst": "Boek eerst de latere mutatie terug",
+    "loadHasMovements": "De aankopen hebben mutaties en kunnen niet ongedaan worden gemaakt"
   }
 }

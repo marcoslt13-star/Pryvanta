@@ -1434,6 +1434,22 @@
     "accountNotBrokerage": "Choose an open brokerage account",
     "accountCurrency": "The account and the title must use the same currency",
     "accountMixed": "An account holds Brazilian titles or international investments, never both",
-    "assetHeld": "This title has purchases registered; undo them first"
+    "assetHeld": "This title has purchases registered; undo them first",
+    "quantityRequired": "Inform the quantity",
+    "quantityUnknown": "A purchase has no quantity; undo its opening balance and enter it again",
+    "quantityAbove": "The quantity is larger than what you hold",
+    "eventNotAllowed": "This product does not admit this movement",
+    "amountRequired": "Inform the amount",
+    "noOpenPurchase": "No purchase is open",
+    "comeCotasRequired": "Inform the quotas and the tax",
+    "principalUnknown": "A purchase has no amount applied",
+    "principalAbove": "More than the amount still applied",
+    "purchaseRequired": "Choose the purchase",
+    "balanceLeftRequired": "Inform the balance left, or say that all was redeemed",
+    "beforePurchase": "The date is before the purchase",
+    "discountsAbove": "The discounts are larger than the gross amount",
+    "eventNotFound": "Movement not found",
+    "reverseLaterFirst": "Reverse the later movement first",
+    "loadHasMovements": "Its purchases have movements, so it cannot be undone"
   }
 }

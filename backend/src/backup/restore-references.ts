@@ -52,6 +52,16 @@ export const RESTORE_REFERENCE_COLUMNS: Readonly<
     account_id: "accounts",
   },
   br_valuations: { application_id: "br_applications" },
+  br_events: {
+    asset_id: "br_assets",
+    account_id: "accounts",
+    application_id: "br_applications",
+    reversed_event_id: "br_events",
+  },
+  br_event_allocations: {
+    event_id: "br_events",
+    application_id: "br_applications",
+  },
   shared_groups: { ownership_candidate_id: "shared_participants" },
   shared_participants: { group_id: "shared_groups" },
   shared_entries: {
@@ -308,6 +318,7 @@ export const RESTORE_REMINTED_ID_COLUMNS: Readonly<
 > = {
   transactions: ["installment_group_id"],
   br_opening_loads: ["idempotency_key"],
+  br_events: ["idempotency_key"],
 };
 
 /**

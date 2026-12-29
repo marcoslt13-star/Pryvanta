@@ -254,6 +254,7 @@ const PRODUCTION_SHAPED_VALUES: Record<string, Record<string, unknown>> = {
   br_assets: { product: "CDB", issuer_name: "Issuer" },
   // A balance row carries at least one of the two (br_valuations_values_check).
   br_valuations: { gross_balance: 1 },
+  br_events: { event_type: "FEE" },
   shared_ledger_links: { kind: "BANK" },
   ai_review_requests: { kind: "email_trade" },
   // A charge line is a FEE or a TAX of an action that takes lines, and its
@@ -309,7 +310,11 @@ const PRODUCTION_SHAPED_VALUES: Record<string, Record<string, unknown>> = {
 };
 
 /** Tables whose account may hold no international row. */
-const BR_ACCOUNT_TABLES = new Set(["br_opening_loads", "br_applications"]);
+const BR_ACCOUNT_TABLES = new Set([
+  "br_opening_loads",
+  "br_applications",
+  "br_events",
+]);
 
 /**
  * Generates one minimal valid row per (table, owner) and remembers what it
