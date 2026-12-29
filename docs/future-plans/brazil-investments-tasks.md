@@ -30,7 +30,7 @@
 - [x] S3.2 Redemption with lot choice and locking (INV-BR-002, examples E1
   without tax, E5).
 - [x] S3.3 Interest, amortisation, maturity, reversal; product compatibility.
-- [x] S3.4 Movement screen with before and after preview, computed by the same
+- [ ] S3.4 Movement screen with before and after preview, computed by the same
   code that commits.
 - [ ] S3.5 Brazilian value in net worth, with completeness.
 - [ ] S3.6 Cash leg excluded from income and expense (INV-BR-005), on every
@@ -41,7 +41,8 @@
   percentages (specification 12.1 and 12.3).
 
 Note (2026-12-29): S3.7 has the fee event and the charges; linking to a
-ledger row is open. S3.8 has the screens and the net profit; net worth, the
+ledger row is open. S3.4 and S3.8: the screens were taken out to be corrected
+(the server side and the net profit stay); net worth, the
 next-events list and the cash leg are open.
 
 ## Stage 4: taxes
