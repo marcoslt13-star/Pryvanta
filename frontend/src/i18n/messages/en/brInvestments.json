@@ -328,7 +328,8 @@
     "undoMessage": "Undo the opening balance of \"{name}\"? Its purchases and balances are removed.",
     "undone": "Opening balance undone",
     "undoFailed": "Failed to undo the opening balance",
-    "loadFailed": "Failed to load your purchases"
+    "loadFailed": "Failed to load your purchases",
+    "edit": "Edit"
   },
   "opening": {
     "title": "Opening balance",
@@ -354,7 +355,9 @@
     "noMoney": "No money leaves any account: this only records what you already hold.",
     "saved": "Opening balance saved",
     "saveFailed": "Failed to save the opening balance",
-    "reviewFailed": "Check the data entered"
+    "reviewFailed": "Check the data entered",
+    "editTitle": "Edit opening balance",
+    "updated": "Opening balance updated"
   },
   "balances": {
     "title": "Update balances",
@@ -363,5 +366,27 @@
     "save": "Save balances",
     "saved": "Balances saved",
     "saveFailed": "Failed to save the balances"
+  },
+  "holdings": {
+    "netColumn": "Net Value",
+    "yearlyColumn": "% Per Year",
+    "taxes": "taxes {amount}",
+    "netCaption": "net",
+    "received": "includes {amount} received",
+    "since": "since {date}",
+    "balanceOf": "balance of {date}",
+    "matures": "matures {date}",
+    "missing": "Not informed",
+    "incomplete": "Incomplete",
+    "without": "without {names}"
+  },
+  "entries": {
+    "title": "Brazilian securities",
+    "loadFailed": "Could not load the Brazilian securities entries",
+    "action": {
+      "FEE": "Other expense",
+      "COME_COTAS": "Come-cotas"
+    },
+    "opening": "opening balance"
   }
 }

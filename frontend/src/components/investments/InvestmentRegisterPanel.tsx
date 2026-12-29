@@ -1,5 +1,6 @@
 'use client';
 
+import { countListedTitles, useBrTitleEntries } from '@/hooks/useBrTitleEntries';
 import { CARD_CLASS } from '@/components/ui/Card';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -18,10 +19,7 @@ import { Modal } from '@/components/ui/Modal';
 import { ReportError } from '@/components/reports/ReportError';
 import { transactionModalProps } from '@/components/transactions/transaction-modal';
 import { UnsavedChangesDialog } from '@/components/ui/UnsavedChangesDialog';
-import {
-  InvestmentTransactionList,
-  type TransactionFilters,
-} from '@/components/investments/InvestmentTransactionList';
+import { InvestmentTransactionList, type TransactionFilters } from '@/components/investments/InvestmentTransactionList';
 import { ListBottomPager } from '@/components/ui/ListBottomPager';
 import {
   CashFilterBar,
@@ -94,6 +92,7 @@ export function InvestmentRegisterPanel({
 
   const [brokerageTx, setBrokerageTx] = useState<InvestmentTransaction[]>([]);
   const [brokeragePage, setBrokeragePage] = useState(1);
+  const titles = useBrTitleEntries([holdingsAccount.id]);
   const [brokerageTotal, setBrokerageTotal] = useState(0);
   const [cashTx, setCashTx] = useState<Transaction[]>([]);
   const [cashPage, setCashPage] = useState(1);
@@ -108,6 +107,7 @@ export function InvestmentRegisterPanel({
   // and action, a cash row by payee and category -- so the two filters are
   // separate state, and each one's page returns to 1 when it changes.
   const [brokerageFilters, setBrokerageFilters] = useState<TransactionFilters>({});
+  const titleCount = countListedTitles(titles, brokerageFilters);
   const [cashFilters, setCashFilters] = useState<CashFilterValues>(EMPTY_CASH_FILTERS);
   const [showCashFilters, setShowCashFilters] = useState(false);
   // How the server read each register's applied search, adopted with the rows
@@ -378,6 +378,7 @@ export function InvestmentRegisterPanel({
             <>
               {brokerageRead === 'failed' && <ReportError inline onRetry={reload} />}
               <InvestmentTransactionList
+                titles={titles}
                 densityView="accountRegister"
                 transactions={brokerageTx}
                 accounts={accountsForForm}
@@ -403,12 +404,12 @@ export function InvestmentRegisterPanel({
               <ListBottomPager
                 currentPage={brokeragePage}
                 totalPages={Math.ceil(brokerageTotal / PAGE_SIZE) || 1}
-                totalItems={brokerageTotal}
+                totalItems={brokerageTotal + titleCount}
                 pageSize={PAGE_SIZE}
                 onPageChange={setBrokeragePage}
                 itemName={tInv('transactionList.itemNamePlural')}
                 totalLabel={tInv('transactionList.totalCount', {
-                  count: brokerageTotal,
+                  count: brokerageTotal + titleCount,
                 })}
               />
             </>

@@ -237,7 +237,8 @@ function AccountsContent() {
       if (!Array.isArray(accountHoldings.holdings)) continue;
       map.set(
         accountHoldings.accountId,
-        accountHoldings.holdings.filter((h) => Number(h.quantity) !== 0).length,
+        accountHoldings.holdings.filter((h) => Number(h.quantity) !== 0).length +
+          (accountHoldings.brTitles?.length ?? 0),
       );
     }
     return map;

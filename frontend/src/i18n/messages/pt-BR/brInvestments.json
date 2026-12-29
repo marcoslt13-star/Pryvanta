@@ -328,7 +328,8 @@
     "undoMessage": "Desfazer a posição inicial de \"{name}\"? As compras e os saldos dela serão removidos.",
     "undone": "Posição inicial desfeita",
     "undoFailed": "Falha ao desfazer a posição inicial",
-    "loadFailed": "Falha ao carregar as suas compras"
+    "loadFailed": "Falha ao carregar as suas compras",
+    "edit": "Alterar"
   },
   "opening": {
     "title": "Posição inicial",
@@ -354,7 +355,9 @@
     "noMoney": "Nenhum dinheiro sai de conta nenhuma: isto só registra o que você já tem.",
     "saved": "Posição inicial salva",
     "saveFailed": "Falha ao salvar a posição inicial",
-    "reviewFailed": "Confira os dados informados"
+    "reviewFailed": "Confira os dados informados",
+    "editTitle": "Alterar posição inicial",
+    "updated": "Lançamento alterado"
   },
   "balances": {
     "title": "Atualizar saldos",
@@ -363,5 +366,27 @@
     "save": "Salvar saldos",
     "saved": "Saldos salvos",
     "saveFailed": "Falha ao salvar os saldos"
+  },
+  "holdings": {
+    "netColumn": "Valor Líquido",
+    "yearlyColumn": "% Ao Ano",
+    "taxes": "impostos {amount}",
+    "netCaption": "líquido",
+    "received": "inclui recebidos {amount}",
+    "since": "desde {date}",
+    "balanceOf": "saldo de {date}",
+    "matures": "vence {date}",
+    "missing": "Falta informar",
+    "incomplete": "Incompleto",
+    "without": "sem {names}"
+  },
+  "entries": {
+    "title": "Títulos do Brasil",
+    "loadFailed": "Não foi possível carregar os lançamentos dos títulos do Brasil",
+    "action": {
+      "FEE": "Outras despesas",
+      "COME_COTAS": "Come-cotas"
+    },
+    "opening": "posição inicial"
   }
 }

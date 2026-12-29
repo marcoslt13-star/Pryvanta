@@ -3,6 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
+import { sumMoney } from "../common/round.util";
 import { DataSource, EntityManager } from "typeorm";
 import { withScopedDb } from "../common/db/scoped-db";
 import { tr } from "../i18n/translate";
@@ -418,8 +419,7 @@ export class BrEventsService {
     });
     const summaries = titles.map((title) => title.summary);
     const known = summaries.filter((s) => s.netProfit !== null);
-    const sum = (values: number[]) =>
-      values.reduce((a, b) => Math.round((a + b) * 10000) / 10000, 0);
+    const sum = (values: number[]) => sumMoney(values, 4);
     const complete = known.length === summaries.length;
     const invested = complete ? sum(known.map((s) => s.invested!)) : null;
     const netProfit = complete ? sum(known.map((s) => s.netProfit!)) : null;

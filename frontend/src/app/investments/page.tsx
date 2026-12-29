@@ -1,5 +1,6 @@
 'use client';
 
+import { countListedTitles, useBrTitleEntries } from '@/hooks/useBrTitleEntries';
 import { CARD_CLASS } from '@/components/ui/Card';
 import { useEffect, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -110,6 +111,8 @@ function InvestmentsContent() {
   const tTx = useTranslations('transactions');
   const mainAccountName = useMainAccountName();
   const data = useInvestmentData();
+  const titles = useBrTitleEntries(data.selectedAccountIds);
+  const titleCount = countListedTitles(titles, data.transactionFilters);
   // An undo or a redo is a write that happened elsewhere, so it refreshes the
   // page the same way a write made here does -- both registers, the summary,
   // the allocation and the chart.
@@ -611,6 +614,7 @@ function InvestmentsContent() {
             <>
               <div>
                 <InvestmentTransactionList
+                  titles={titles}
                   transactions={data.transactions}
                   accounts={data.accounts}
                   isLoading={data.isLoading}
@@ -649,12 +653,12 @@ function InvestmentsContent() {
               <ListBottomPager
                 currentPage={data.currentPage}
                 totalPages={data.pagination?.totalPages}
-                totalItems={data.pagination?.total}
+                totalItems={data.pagination ? data.pagination.total + titleCount : undefined}
                 pageSize={PAGE_SIZE}
                 onPageChange={data.goToPage}
                 itemName={t('transactionList.itemNamePlural')}
                 totalLabel={t('transactionList.totalCount', {
-                  count: data.pagination?.total ?? 0,
+                  count: (data.pagination?.total ?? 0) + titleCount,
                 })}
               />
             </>

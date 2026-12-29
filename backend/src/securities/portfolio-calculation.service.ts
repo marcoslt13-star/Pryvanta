@@ -1,4 +1,5 @@
 import { FxConversion } from "../common/fx-conversion";
+import type { BrAccountValue } from "../br-investments/br-market-value";
 import { userTodayYMD } from "../common/users-by-timezone.util";
 import { Injectable, Logger } from "@nestjs/common";
 import { DataSource, FindOptionsWhere, In, LessThanOrEqual } from "typeorm";
@@ -100,6 +101,39 @@ export function netInvestedParts(
 ): number[] {
   const { buys, sells, income } = flows ?? { buys: 0, sells: 0, income: 0 };
   return [cashBalance, buys, -sells, -income];
+}
+
+/** An account of Brazilian titles, in the shape `accountTotals` answers. */
+function brTotals(account: BrAccountValue, places: number) {
+  const value = exactOf([account.value]);
+  const cost = exactOf([account.cost, account.unpricedCost]);
+  const gainCost = exactOf([account.cost]);
+  const complete = account.unpricedCount === 0;
+  const gain = FxAggregate.difference(value, gainCost);
+  return {
+    totalCostBasis: cost.knownSubtotalAt(places),
+    totalMarketValue: value.knownSubtotalAt(places),
+    unroundedMarketValue: value.unroundedSubtotal,
+    unpricedHoldingsCount: account.unpricedCount,
+    totalGainLoss: gain.knownSubtotalAt(places),
+    totalGainLossPercent:
+      account.cost > 0
+        ? (gain.unroundedSubtotal / gainCost.unroundedSubtotal) * 100
+        : 0,
+    gainCostBasis: gainCost.knownSubtotalAt(places),
+    unpricedCostBasis: exactOf([account.unpricedCost]).knownSubtotalAt(places),
+    fxComplete: true,
+    missingRatePairs: [] as string[],
+    pricesComplete: complete,
+    unpricedSecurityIds: [] as string[],
+    valuationComplete: complete,
+    aggregates: {
+      costBasis: cost,
+      marketValue: value,
+      gainValue: value,
+      gainCost,
+    },
+  };
 }
 
 /** `parts` folded exactly, for a figure read once from them (rule 2). */
@@ -3060,6 +3094,8 @@ export class PortfolioCalculationService {
      * caller folding several accounts into one figure (INV-REPORT-005).
      */
     exact?: Map<string, AccountExactSums>,
+    /** Brazilian titles by account; such an account has no holdings. */
+    br?: ReadonlyMap<string, BrAccountValue>,
   ): Promise<AccountHoldings[]> {
     // Group holdings by account
     const holdingsByAccountMap = new Map<string, HoldingWithMarketValue[]>();
@@ -3126,13 +3162,16 @@ export class PortfolioCalculationService {
       // exchange rate from each originating transaction, while market value
       // uses the current exchange rate so unrealised gains reflect today's
       // valuation vs. the price actually paid when shares were bought.
-      const acctTotals = await this.accountTotals(
-        accountHoldings,
-        brokerageAccount.currencyCode,
-        rateCache,
-        placesOf(brokerageAccount.currencyCode),
-        moneyPlacesOf(brokerageAccount.currencyCode),
-      );
+      const brAccount = br?.get(brokerageAccount.id);
+      const acctTotals = brAccount
+        ? brTotals(brAccount, placesOf(brokerageAccount.currencyCode))
+        : await this.accountTotals(
+            accountHoldings,
+            brokerageAccount.currencyCode,
+            rateCache,
+            placesOf(brokerageAccount.currencyCode),
+            moneyPlacesOf(brokerageAccount.currencyCode),
+          );
 
       // Get display name (remove the localized " - Brokerage" suffix if present)
       const accountName = stripBrokerageSuffix(brokerageAccount.name);
@@ -3167,6 +3206,7 @@ export class PortfolioCalculationService {
         pricesComplete: acctTotals.pricesComplete,
         unpricedSecurityIds: acctTotals.unpricedSecurityIds,
         valuationComplete: acctTotals.valuationComplete,
+        ...(brAccount ? { brTitles: brAccount.titles } : {}),
         ...withCash(
           brokerageAccount.id,
           cashBalance,
@@ -3184,13 +3224,16 @@ export class PortfolioCalculationService {
 
       // Calculate account totals — historical cost basis + current-rate
       // market value, same treatment as brokerage accounts above.
-      const acctTotals = await this.accountTotals(
-        accountHoldings,
-        standaloneAccount.currencyCode,
-        rateCache,
-        placesOf(standaloneAccount.currencyCode),
-        moneyPlacesOf(standaloneAccount.currencyCode),
-      );
+      const brAccount = br?.get(standaloneAccount.id);
+      const acctTotals = brAccount
+        ? brTotals(brAccount, placesOf(standaloneAccount.currencyCode))
+        : await this.accountTotals(
+            accountHoldings,
+            standaloneAccount.currencyCode,
+            rateCache,
+            placesOf(standaloneAccount.currencyCode),
+            moneyPlacesOf(standaloneAccount.currencyCode),
+          );
 
       const standaloneCashBalance =
         effectiveBalances.get(standaloneAccount.id) ??
@@ -3221,6 +3264,7 @@ export class PortfolioCalculationService {
         pricesComplete: acctTotals.pricesComplete,
         unpricedSecurityIds: acctTotals.unpricedSecurityIds,
         valuationComplete: acctTotals.valuationComplete,
+        ...(brAccount ? { brTitles: brAccount.titles } : {}),
         ...withCash(
           standaloneAccount.id,
           standaloneCashBalance,
@@ -3256,6 +3300,8 @@ export class PortfolioCalculationService {
     defaultCurrency: string,
     rateCache: FxRateCache,
     places: number,
+    /** Slices valued elsewhere, already in the reporting currency. */
+    extra: ReadonlyArray<{ id: string; name: string; value: FxAggregate }> = [],
   ): Promise<AllocationItem[]> {
     const allocation: AllocationItem[] = [];
     const colors = [
@@ -3309,6 +3355,15 @@ export class PortfolioCalculationService {
           value,
         });
       }
+    }
+
+    for (const item of extra) {
+      consolidated.set(item.id, {
+        name: item.name,
+        symbol: item.name,
+        currencyCode: defaultCurrency,
+        value: item.value,
+      });
     }
 
     const consolidatedItems = [...consolidated.values()].sort(

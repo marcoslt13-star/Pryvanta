@@ -36,6 +36,19 @@ jest.mock("../common/db/scoped-db", () =>
   jest.requireActual("../test-helpers/scoped-db-testing").scopedDbMockModule(),
 );
 
+// No Brazilian titles here; br-market-value has its own spec.
+jest.mock("../br-investments/br-market-value", () => ({
+  ...jest.requireActual("../br-investments/br-market-value"),
+  loadBrRows: jest.fn().mockResolvedValue({
+    applications: [],
+    events: [],
+    allocations: [],
+    valuations: [],
+    loads: [],
+    assets: new Map(),
+  }),
+}));
+
 describe("PortfolioService", () => {
   let service: PortfolioService;
   let bondValuation: { valueByAccount: jest.Mock };

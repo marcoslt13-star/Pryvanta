@@ -53,6 +53,19 @@ const lockAccounts = lockAccountsForBalanceWrite as jest.MockedFunction<
   typeof lockAccountsForBalanceWrite
 >;
 
+// No Brazilian titles here; br-market-value has its own spec.
+jest.mock("../br-investments/br-market-value", () => ({
+  ...jest.requireActual("../br-investments/br-market-value"),
+  loadBrRows: jest.fn().mockResolvedValue({
+    applications: [],
+    events: [],
+    allocations: [],
+    valuations: [],
+    loads: [],
+    assets: new Map(),
+  }),
+}));
+
 describe("NetWorthService", () => {
   let service: NetWorthService;
   let mabRepository: Record<string, jest.Mock>;

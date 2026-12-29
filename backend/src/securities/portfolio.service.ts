@@ -1,4 +1,10 @@
 import { Inject, Injectable, Logger, forwardRef } from "@nestjs/common";
+import {
+  BrAccountValue,
+  BrTitleValue,
+  brValuesByAccount,
+  loadBrRows,
+} from "../br-investments/br-market-value";
 import { DataSource, In } from "typeorm";
 import { withScopedDb } from "../common/db/scoped-db";
 import { returnedRows } from "../common/db/query-result";
@@ -40,7 +46,7 @@ import {
   isPricedByQuoteProvider,
   isRefreshEligible,
 } from "./provider-priced.util";
-import { roundMoney } from "../common/round.util";
+import { sumMoney, roundMoney } from "../common/round.util";
 import { collectTagKeys } from "../tags/tag-key-value.util";
 import {
   buildPortfolioSummaryMemoKey,
@@ -266,6 +272,8 @@ export interface AccountHoldings {
   unpricedSecurityIds: string[];
   /** `fxComplete && pricesComplete` -- gate this account's totals on this. */
   valuationComplete: boolean;
+  /** The Brazilian titles of the account; absent when it has none. */
+  brTitles?: BrTitleValue[];
 }
 
 /**
@@ -1358,8 +1366,23 @@ export class PortfolioService {
         categorised.holdingsAccountIds,
       );
 
+    // Brazilian titles enter the totals by their gross balance; their cost
+    // counts as invested, so they add no performance of their own.
+    const br = brValuesByAccount(
+      await withScopedDb(this.dataSource, (m) =>
+        loadBrRows(m, userId, categorised.holdingsAccountIds),
+      ),
+    );
+    for (const [accountId, value] of br) {
+      investmentFlows.set(accountId, {
+        buys: sumMoney([value.cost, value.unpricedCost], 4),
+        sells: 0,
+        income: 0,
+      });
+    }
+
     // Calculate holdings with market values
-    const holdingsResult =
+    const securitiesResult =
       await this.calculationService.calculateHoldingsWithValues(
         userId,
         categorised.holdingsAccountIds,
@@ -1368,6 +1391,16 @@ export class PortfolioService {
         (ids) => this.getLatestPrices(ids),
         places,
       );
+
+    const brFold = await this.foldBrTitles(
+      br,
+      accounts,
+      securitiesResult,
+      defaultCurrency,
+      rateCache,
+      places,
+    );
+    const holdingsResult = brFold.result;
 
     // Group holdings by account
     const accountExact = new Map<string, AccountExactSums>();
@@ -1379,6 +1412,7 @@ export class PortfolioService {
         investmentFlows,
         rateCache,
         accountExact,
+        br,
       );
     const accountCurrencyTotals = await this.accountCurrencyTotals(
       holdingsByAccount,
@@ -1476,6 +1510,7 @@ export class PortfolioService {
       defaultCurrency,
       rateCache,
       places,
+      brFold.slices,
     );
 
     // Whether every component of these totals could be converted into the
@@ -1577,9 +1612,115 @@ export class PortfolioService {
         holdingsResult.pricesComplete &&
         cashResult.fxComplete,
       cagrInputs: {
-        netInvested: netInvestedAgg.unroundedSubtotal,
-        portfolioValue: portfolioValue.unroundedSubtotal,
+        // The since-inception ratio is about the securities: a title bought
+        // before it was recorded here has no flow in that history.
+        netInvested: FxAggregate.difference(netInvestedAgg, brFold.cost)
+          .unroundedSubtotal,
+        portfolioValue: FxAggregate.difference(portfolioValue, brFold.value)
+          .unroundedSubtotal,
       },
+    };
+  }
+
+  /**
+   * The securities' totals with the Brazilian titles added, each account's
+   * figure converted at today's rate. Without titles the securities' result is
+   * returned as it is.
+   */
+  private async foldBrTitles<
+    T extends Awaited<
+      ReturnType<PortfolioCalculationService["calculateHoldingsWithValues"]>
+    >,
+  >(
+    br: ReadonlyMap<string, BrAccountValue>,
+    accounts: Account[],
+    securities: T,
+    defaultCurrency: string,
+    rateCache: FxRateCache,
+    places: number,
+  ) {
+    if (br.size === 0) {
+      return {
+        result: securities,
+        slices: [],
+        value: new FxAggregate(),
+        cost: new FxAggregate(),
+      };
+    }
+    const value = new FxAggregate();
+    const cost = new FxAggregate();
+    const gainCost = new FxAggregate();
+    const unpricedCost = new FxAggregate();
+    const slices: { id: string; name: string; value: FxAggregate }[] = [];
+    let unpriced = 0;
+    for (const [accountId, account] of br) {
+      const currency =
+        accounts.find((a) => a.id === accountId)?.currencyCode ??
+        defaultCurrency;
+      const add = async (target: FxAggregate, amount: number) => {
+        const converted = await this.calculationService.conversionToDefault(
+          amount,
+          currency,
+          defaultCurrency,
+          rateCache,
+        );
+        if (converted === null) {
+          target.add(null, currency, defaultCurrency);
+        } else {
+          target.addConverted(converted);
+        }
+      };
+      await add(value, account.value);
+      await add(gainCost, account.cost);
+      await add(cost, account.cost);
+      await add(cost, account.unpricedCost);
+      await add(unpricedCost, account.unpricedCost);
+      unpriced += account.unpricedCount;
+      for (const title of account.titles) {
+        if (title.gross !== null) {
+          const slice = new FxAggregate();
+          await add(slice, title.gross);
+          slices.push({
+            id: `${accountId}:${title.assetId}`,
+            name: title.name,
+            value: slice,
+          });
+        }
+      }
+    }
+    const old = securities.aggregates;
+    const aggregates = {
+      holdingsValue: FxAggregate.sum([old.holdingsValue, value]),
+      costBasis: FxAggregate.sum([old.costBasis, cost]),
+      gainValue: FxAggregate.sum([old.gainValue, value]),
+      gainCost: FxAggregate.sum([old.gainCost, gainCost]),
+      unpricedCost: FxAggregate.sum([old.unpricedCost, unpricedCost]),
+    };
+    const result: T = {
+      ...securities,
+      aggregates,
+      totalHoldingsValue: aggregates.holdingsValue.knownSubtotalAt(places),
+      totalCostBasis: aggregates.costBasis.knownSubtotalAt(places),
+      gainLoss: FxAggregate.difference(
+        aggregates.gainValue,
+        aggregates.gainCost,
+      ).knownSubtotalAt(places),
+      gainCostBasis: aggregates.gainCost.knownSubtotalAt(places),
+      unpricedCostBasis: aggregates.unpricedCost.knownSubtotalAt(places),
+      pricesComplete: securities.pricesComplete && unpriced === 0,
+      missingRatePairs: [
+        ...new Set([
+          ...securities.missingRatePairs,
+          ...value.missingPairs,
+          ...cost.missingPairs,
+        ]),
+      ],
+    };
+    return {
+      result,
+      slices,
+      value,
+      cost,
     };
   }
 

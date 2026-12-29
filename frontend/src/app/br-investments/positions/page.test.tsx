@@ -9,6 +9,7 @@ const api = vi.hoisted(() => ({
   preview: vi.fn(),
   confirm: vi.fn(),
   removeLoad: vi.fn(),
+  updateLoad: vi.fn(),
   updateBalances: vi.fn(),
 }));
 vi.mock('@/lib/br-positions', () => ({ brPositionsApi: api }));
@@ -126,6 +127,30 @@ describe('BrPositionsPage', () => {
     expect(api.confirm).toHaveBeenCalledWith(
       expect.objectContaining({ assetId: 'a1', accountId: 'c1', interestReceived: null }),
       expect.any(String),
+    );
+  });
+
+  it('edits a load in place, starting from what was saved', async () => {
+    api.preview.mockResolvedValue({
+      rows: [],
+      totals: { count: 1, amount: 1000, grossBalance: null, netBalance: null },
+      likelyDuplicates: [],
+    });
+    api.updateLoad.mockResolvedValue([position]);
+    await openPage();
+
+    await click('Edit');
+    expect(screen.getByLabelText('Security')).toHaveValue('a1');
+    await click('Review');
+    await click('Confirm');
+
+    expect(api.confirm).not.toHaveBeenCalled();
+    expect(api.updateLoad).toHaveBeenCalledWith(
+      'l1',
+      expect.objectContaining({
+        replacesLoadId: 'l1',
+        rows: [expect.objectContaining({ applicationId: 'p1', amount: 1000 })],
+      }),
     );
   });
 });

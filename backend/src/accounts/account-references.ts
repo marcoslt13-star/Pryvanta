@@ -78,6 +78,12 @@ export const ACCOUNT_REFERENCES = {
     kind: "brazilPurchases",
     sql: "SELECT count(*)::int AS count FROM br_applications WHERE user_id = $1 AND account_id = $2 AND load_id IS NULL",
   },
+  // A movement of the whole position; one of a purchase is counted with it.
+  "br_events.account_id": {
+    policy: "refuse",
+    kind: "brazilPurchases",
+    sql: "SELECT count(*)::int AS count FROM br_events WHERE user_id = $1 AND account_id = $2 AND application_id IS NULL",
+  },
   "holdings.account_id": {
     policy: "refuse",
     kind: "holdings",

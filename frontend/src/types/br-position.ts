@@ -16,11 +16,13 @@ export interface BrPosition {
   quantity: number | null;
   purchaseCosts: number | null;
   isAggregate: boolean;
+  referenceDate: string | null;
   interestReceived: number | null;
   valuation: BrValuation | null;
 }
 
 export interface BrOpeningRowData {
+  applicationId?: string;
   applicationDate?: string | null;
   integralisationDate?: string | null;
   amount?: number | null;
@@ -31,6 +33,7 @@ export interface BrOpeningRowData {
 }
 
 export interface BrOpeningLoadData {
+  replacesLoadId?: string;
   assetId: string;
   accountId: string;
   referenceDate: string;
@@ -48,6 +51,19 @@ export interface BrOpeningPreview {
     netBalance: number | null;
   };
   likelyDuplicates: number[];
+}
+
+export interface BrMovement {
+  id: string;
+  assetId: string;
+  accountId: string;
+  eventType: 'BUY' | 'INTEREST' | 'AMORTISATION' | 'REDEMPTION' | 'MATURITY' | 'FEE' | 'COME_COTAS';
+  tradeDate: string;
+  gross: number;
+  incomeTax: number;
+  iof: number;
+  fees: number;
+  reversed: boolean;
 }
 
 export interface BrBalancesData {

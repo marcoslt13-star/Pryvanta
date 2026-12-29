@@ -26,7 +26,9 @@ export const BR_POSITION_REFS: Record<string, RefRule[]> = {
     drop("asset_id", "br_assets"),
     drop("account_id", "accounts"),
     drop("application_id", "br_applications"),
-    drop("reversed_event_id", "br_events"),
+    // A reversal shares its target's asset and account, so it leaves with it
+    // under the rules above; a self-referencing dropRow would be a cycle.
+    { column: "reversed_event_id", refTable: "br_events", onMissing: "null" },
   ],
   br_event_allocations: [
     drop("event_id", "br_events"),

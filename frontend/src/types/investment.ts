@@ -1,3 +1,4 @@
+import type { BrRateForm } from './br-asset';
 import { Tag } from './tag';
 import { TransactionStatus, type SearchInterpretation } from './transaction';
 import type { PeriodResultReason } from './net-worth';
@@ -329,7 +330,28 @@ export interface HoldingWithMarketValue {
   gainLossPercent: number | null;
 }
 
+/** A Brazilian title's balances, in its account's currency. */
+export interface BrTitleValue {
+  assetId: string;
+  name: string;
+  gross: number | null;
+  net: number | null;
+  principal: number | null;
+  balanceDate: string | null;
+  rateForm: BrRateForm | null;
+  contractedRate: number | null;
+  maturityDate: string | null;
+  since: string | null;
+  invested: number | null;
+  received: number | null;
+  netProfit: number | null;
+  /** Fractions: 0.1 is 10%. */
+  totalPercent: number | null;
+  yearlyPercent: number | null;
+}
+
 export interface AccountHoldings {
+  brTitles?: BrTitleValue[];
   accountId: string;
   accountName: string;
   currencyCode: string;

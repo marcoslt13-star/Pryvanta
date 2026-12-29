@@ -56,6 +56,7 @@ function BrPositions() {
   const [data, setData] = useState<Data | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [dialog, setDialog] = useState<'opening' | 'balances' | null>(null);
+  const [editingLoad, setEditingLoad] = useState<string | null>(null);
   const [toUndo, setToUndo] = useState<{ loadId: string; name: string } | null>(null);
 
   useEffect(() => {
@@ -68,7 +69,10 @@ function BrPositions() {
       });
   }, [t]);
 
-  const openOpening = useCallback(() => setDialog('opening'), []);
+  const openOpening = useCallback(() => {
+    setEditingLoad(null);
+    setDialog('opening');
+  }, []);
   useMobileAddAction(t('opening.title'), openOpening);
 
   const setPositions = (positions: BrPosition[]) =>
@@ -76,8 +80,12 @@ function BrPositions() {
 
   const confirmOpening = async (load: BrOpeningLoadData, idempotencyKey: string) => {
     try {
-      setPositions(await brPositionsApi.confirm(load, idempotencyKey));
-      toast.success(t('opening.saved'));
+      setPositions(
+        editingLoad
+          ? await brPositionsApi.updateLoad(editingLoad, load)
+          : await brPositionsApi.confirm(load, idempotencyKey),
+      );
+      toast.success(t(editingLoad ? 'opening.updated' : 'opening.saved'));
       setDialog(null);
     } catch (error) {
       toast.error(getErrorMessage(error, t('opening.saveFailed')));
@@ -159,19 +167,35 @@ function BrPositions() {
         <BrPositionList
           {...data}
           onUndo={(loadId, name) => setToUndo({ loadId, name })}
+          onEdit={(loadId) => {
+            setEditingLoad(loadId);
+            setDialog('opening');
+          }}
         />
       )}
 
       <Modal
         isOpen={dialog !== null}
         onClose={() => setDialog(null)}
-        title={t(dialog === 'balances' ? 'balances.title' : 'opening.title')}
+        title={t(
+          dialog === 'balances'
+            ? 'balances.title'
+            : editingLoad
+              ? 'opening.editTitle'
+              : 'opening.title',
+        )}
         maxWidth="5xl"
         className="p-6"
         pushHistory
       >
         {data && dialog === 'opening' && (
           <BrOpeningForm
+            key={editingLoad ?? 'new'}
+            editing={
+              editingLoad
+                ? data.positions.filter((position) => position.loadId === editingLoad)
+                : undefined
+            }
             assets={data.assets}
             accounts={data.accounts}
             onConfirm={confirmOpening}

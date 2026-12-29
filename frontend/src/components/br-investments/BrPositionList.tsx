@@ -16,10 +16,11 @@ interface Props {
   assets: BrAsset[];
   accounts: Account[];
   onUndo: (loadId: string, name: string) => void;
+  onEdit: (loadId: string) => void;
 }
 
 /** The purchases of each title, as informed. No figure is derived here. */
-export function BrPositionList({ positions, assets, accounts, onUndo }: Props) {
+export function BrPositionList({ positions, assets, accounts, onUndo, onEdit }: Props) {
   const t = useTranslations('brInvestments');
   const { formatCurrency } = useNumberFormat();
   const { formatDate } = useDateFormat();
@@ -84,9 +85,14 @@ export function BrPositionList({ positions, assets, accounts, onUndo }: Props) {
                           amount: formatCurrency(row.interestReceived, asset.currencyCode),
                         })}
                     </span>
-                    <Button variant="outline" size="sm" onClick={() => onUndo(loadId, asset.name)}>
-                      {t('positions.undo')}
-                    </Button>
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="outline" size="sm" onClick={() => onEdit(loadId)}>
+                        {t('positions.edit')}
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={() => onUndo(loadId, asset.name)}>
+                        {t('positions.undo')}
+                      </Button>
+                    </div>
                   </li>
                 ),
               )}

@@ -1,5 +1,11 @@
 'use client';
 
+import { BrTransactionEntries } from '@/components/investments/BrTransactionEntries';
+import { countActiveBrokerageFilters } from '@/lib/brokerage-filters';
+import { NO_BR_TITLES, type BrTitleEntriesState } from '@/hooks/useBrTitleEntries';
+import { BrTransactionRow } from '@/components/investments/BrTransactionRow';
+import { brTitleSlots } from '@/lib/br-title-slots';
+
 import { CARD_CLASS } from '@/components/ui/Card';
 import { useState, useMemo, useCallback, memo, Fragment } from 'react';
 import { useTranslations } from 'next-intl';
@@ -78,23 +84,11 @@ export interface TransactionFilters {
   needsChargeReview?: boolean;
 }
 
-/**
- * How many filters are narrowing a brokerage register: the number on the
- * Filter button's badge. A blank search narrows nothing.
- */
-export function countActiveBrokerageFilters(filters: TransactionFilters | undefined): number {
-  if (!filters) return 0;
-  return (
-    (filters.securityIds?.length ? 1 : 0) +
-    (filters.action ? 1 : 0) +
-    (filters.search?.trim() ? 1 : 0) +
-    (filters.startDate ? 1 : 0) +
-    (filters.endDate ? 1 : 0) +
-    (filters.needsChargeReview ? 1 : 0)
-  );
-}
+export { countActiveBrokerageFilters };
 
 interface InvestmentTransactionListProps {
+  /** The Brazilian titles' entries listed beside the transactions. */
+  titles?: BrTitleEntriesState;
   transactions: InvestmentTransaction[];
   accounts?: Account[];
   isLoading: boolean;
@@ -462,6 +456,7 @@ export function InvestmentTransactionList({
   sort,
   rowsSort,
   onSortChange,
+  titles = NO_BR_TITLES,
 }: InvestmentTransactionListProps) {
   const t = useTranslations('investments');
   // Whether paging is this list's to draw. All five props travel together, so
@@ -746,7 +741,41 @@ export function InvestmentTransactionList({
     );
   }
 
-  if (transactions.length === 0 && !hasActiveFilters) {
+  const titleEntries = (heading: boolean) => (
+    <BrTransactionEntries state={titles} accounts={accounts ?? []} heading={heading} />
+  );
+  const hasTitles = titles.entries.length > 0 || titles.failed;
+
+  // The standard table lists the titles among its rows; the card, ledger and
+  // Pebble layouts keep them in their own group below.
+  const titlesInline = !pebbleList && !groupedByDate && !wrapped;
+  const titleSlots = brTitleSlots(
+    titlesInline && !hasActiveFilters ? titles.entries : [],
+    transactions.map((tx) => tx.transactionDate),
+    {
+      page: currentPage ?? 1,
+      lastPage: totalPages ?? 1,
+      order: sortedByDate ? (dataSort?.direction === 'asc' ? 'asc' : 'desc') : null,
+    },
+  );
+  const titleRows = (index: number) =>
+    titleSlots[index].map((entry) => (
+      <BrTransactionRow
+        key={entry.id}
+        entry={entry}
+        accountName={accountMap.get(entry.accountId)}
+        cellPadding={cellPadding}
+        density={density}
+        hidden={hiddenColumns}
+        hasActions={!!(onDelete || onEdit || onDuplicate)}
+        formatDate={formatDate}
+        formatCurrency={formatCurrency}
+        formatQuantity={formatQuantity}
+      />
+    ));
+  const listsTitles = titlesInline && titles.entries.length > 0;
+
+  if (transactions.length === 0 && !hasActiveFilters && !listsTitles) {
     return (
       <div className={`${CARD_CLASS} p-3 sm:p-4`}>
         <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
@@ -763,9 +792,13 @@ export function InvestmentTransactionList({
             </Button>
           )}
         </div>
-        <p className="text-gray-500 dark:text-gray-400">
-          {t('transactionList.noTransactions')}
-        </p>
+        {hasTitles ? (
+          titleEntries(false)
+        ) : (
+          <p className="text-gray-500 dark:text-gray-400">
+            {t('transactionList.noTransactions')}
+          </p>
+        )}
       </div>
     );
   }
@@ -958,7 +991,7 @@ export function InvestmentTransactionList({
           viewToggle={viewModeToggle}
           currentPage={currentPage}
           totalPages={totalPages}
-          totalItems={totalItems}
+          totalItems={totalItems === undefined || hasActiveFilters ? totalItems : totalItems + titles.entries.length}
           pageSize={pageSize}
           onPageChange={onPageChange}
           itemName={t('transactionList.itemNamePlural')}
@@ -1023,7 +1056,7 @@ export function InvestmentTransactionList({
             onSortChange={onSortChange}
           />
           <tbody className="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
-            {transactions.length === 0 ? (
+            {transactions.length === 0 && titleSlots[0].length === 0 ? (
               <tr>
                 {/* Both of this table's spanning rows span ONE column in the
                     wrapped layout, because every body row there is a single
@@ -1038,6 +1071,7 @@ export function InvestmentTransactionList({
             ) : transactions.map((tx, index) => {
               return (
                 <Fragment key={tx.id}>
+                  {titleRows(index)}
                   {index === futureBoundaryIndex && futureBoundaryIndex > 0 && (
                     <tr>
                       <td colSpan={wrapped ? 1 : colCount} className="px-0 py-0">
@@ -1081,6 +1115,7 @@ export function InvestmentTransactionList({
                 </Fragment>
               );
             })}
+            {titleRows(transactions.length)}
           </tbody>
         </table>
       </div>
@@ -1098,6 +1133,9 @@ export function InvestmentTransactionList({
           </p>
         </div>
       )}
+
+      {!titlesInline && !hasActiveFilters && (currentPage ?? 1) === 1 && titleEntries(true)}
+      {titlesInline && titles.failed && titleEntries(false)}
 
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog

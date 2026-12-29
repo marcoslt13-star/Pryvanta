@@ -5,6 +5,11 @@ import {
   Optional,
   forwardRef,
 } from "@nestjs/common";
+import {
+  brValuesByAccount,
+  firstBrBalanceDate,
+  loadBrRows,
+} from "../br-investments/br-market-value";
 import { AsyncResource } from "async_hooks";
 import { Cron, CronExpression } from "@nestjs/schedule";
 import { DataSource, In, LessThanOrEqual } from "typeorm";
@@ -3600,9 +3605,16 @@ export class NetWorthService {
       [account.id],
     );
 
+    // Brazilian titles value the account from the first day a balance is known.
+    const brRows = await withScopedDb(this.dataSource, (m) =>
+      loadBrRows(m, userId, [account.id]),
+    );
+    const brEarliest = firstBrBalanceDate(brRows);
+
     const dates: string[] = [];
     if (earliest) dates.push(this.toDateString(earliest));
     if (inv_earliest) dates.push(this.toDateString(inv_earliest));
+    if (brEarliest) dates.push(brEarliest);
     const startDate =
       dates.length > 0
         ? dates.sort()[0]
@@ -3780,6 +3792,9 @@ export class NetWorthService {
         );
       }
 
+      const asOf = monthEndStr < today ? monthEndStr : today;
+      const br = brValuesByAccount(brRows, asOf).get(account.id);
+      if (br) monthValue.addConverted(br.value);
       marketValueByMonth.set(monthStr, monthValue.knownSubtotal);
     }
 

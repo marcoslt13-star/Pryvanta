@@ -456,12 +456,6 @@ export function buildExportTableQueries(
           ? row
           : { ...row, managed_purpose: null, shared_expense_group_id: null },
     },
-    {
-      // References currencies only.
-      key: "br_assets",
-      sql: "SELECT * FROM br_assets WHERE user_id = $1 ORDER BY name, id",
-    },
-    // After the assets and accounts they reference.
     ...BR_POSITION_EXPORTS,
     {
       key: "tags",

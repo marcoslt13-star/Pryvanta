@@ -472,13 +472,19 @@ On **Tools > Brazilian securities**, click **Opening balance** to see what you h
 - **One line per purchase:** the date, the amount applied and, when you know them, the quantity, costs and the gross and net balance.
 - **Only today's total:** one total, for when your statement does not separate the purchases.
 - **Interest already received, net:** what the security has paid you before today.
-- **Review** shows what will be saved, and warns when a purchase looks like one already registered. **Confirm** saves it. **Undo** removes the whole entry.
+- **Review** shows what will be saved, and warns when a purchase looks like one already registered. **Confirm** saves it. **Edit** opens a saved entry already filled in, to correct it. **Undo** removes the whole entry. An entry whose purchases have movements can be neither edited nor undone.
 
 **Update balances** records the gross and net balance from your statement, per purchase. A purchase left blank does not change, and a figure you do not know stays **Not informed**, never zero.
 
 An account holds Brazilian securities or international investments, never both.
 
-New interest, redemptions and the net profit are not available yet.
+### In Holdings by Account
+
+On **Investments**, the securities appear in **Holdings by Account**, inside their account. **Market Value** is the gross balance from your statement and **Net Value** is what a redemption would pay today, with the taxes under it. **Gain/Loss** is net: net value, plus what you already received, less what you applied and paid. **% Per Year**, the first column, is that gain as a yearly rate, shown only after 90 days and with every date and balance known. A figure that is missing is named, never counted as zero.
+
+What you registered as already held also appears under **Transactions**: a purchase per line, and the interest already received as one line. These lines move no money, and a filtered list leaves them out.
+
+New interest and redemptions cannot be recorded yet.
 
 ## Securities Management
 

@@ -19,6 +19,11 @@ const MAX_AMOUNT = 999_999_999_999;
 const MAX_ROWS = 200;
 
 export class BrOpeningRowDto {
+  @ApiPropertyOptional({ description: "On an edit, the purchase this row is" })
+  @IsOptional()
+  @IsUUID()
+  applicationId?: string;
+
   @ApiPropertyOptional()
   @IsOptional()
   @IsCalendarDate()
@@ -66,6 +71,13 @@ export class BrOpeningRowDto {
 }
 
 export class BrOpeningLoadDto {
+  @ApiPropertyOptional({
+    description: "The load being edited, left out of the duplicate warning",
+  })
+  @IsOptional()
+  @IsUUID()
+  replacesLoadId?: string;
+
   @ApiProperty()
   @IsUUID()
   assetId: string;

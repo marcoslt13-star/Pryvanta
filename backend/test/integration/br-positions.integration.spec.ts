@@ -189,6 +189,42 @@ describe("Brazilian opening load (integration)", () => {
     expect(await count("br_valuations")).toBe(0);
   });
 
+  it("corrects a load in place, keeping ids and older balances", async () => {
+    const [first, second] = await confirm();
+    await withUserContext(userId, () =>
+      positions.updateBalances(userId, {
+        valuationDate: "2026-07-31",
+        rows: [{ applicationId: first.id, netBalance: 1130 }],
+      }),
+    );
+
+    const edited = await withUserContext(userId, () =>
+      positions.updateLoad(userId, first.loadId as string, {
+        ...load(),
+        referenceDate: "2026-07-31",
+        rows: [
+          {
+            applicationId: first.id,
+            applicationDate: "2025-01-10",
+            amount: 1010,
+            netBalance: 1135,
+          },
+          { applicationDate: "2025-05-10", amount: 200 },
+        ],
+      }),
+    );
+
+    expect(edited.map((p) => [p.amount, p.valuation?.netBalance])).toEqual([
+      [1010, 1135],
+      [200, undefined],
+    ]);
+    expect(edited[0].id).toBe(first.id);
+    expect(edited.map((p) => p.id)).not.toContain(second.id);
+    // 2026-06-30 stays as history; 2026-07-31 was replaced, not added.
+    expect(await count("br_valuations")).toBe(2);
+    expect(await count("transactions")).toBe(0);
+  });
+
   describe("movements", () => {
     const key = (n: number) => `22222222-2222-4222-8222-22222222222${n}`;
     const redeemAll = (applicationId: string, n: number) =>

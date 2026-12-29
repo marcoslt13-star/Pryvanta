@@ -7,6 +7,11 @@ import type { ExportTableQuery } from "./export-table-queries";
  */
 export const BR_POSITION_EXPORTS: readonly ExportTableQuery[] = [
   {
+    // References currencies only.
+    key: "br_assets",
+    sql: "SELECT * FROM br_assets WHERE user_id = $1 ORDER BY name, id",
+  },
+  {
     key: "br_opening_loads",
     sql: "SELECT * FROM br_opening_loads WHERE user_id = $1 ORDER BY created_at, id",
   },

@@ -12,6 +12,9 @@ import {
   ExpiredOptionAction,
   type RecordOptionInsteadRequest,
 } from '@/components/investments/ExpiredOptionAction';
+import { BrAccountTable } from '@/components/investments/BrAccountTable';
+import { ALIGNED_TABLE_CLASS, HoldingsColumns } from '@/components/investments/HoldingsColumns';
+import { brTitlesTotals } from '@/lib/br-titles';
 import { UnknownAmount } from '@/components/ui/UnknownAmount';
 import { useExchangeRates } from '@/hooks/useExchangeRates';
 import { gainLossColor, sumMoney, moneyDecimalsForCurrency } from '@/lib/format';
@@ -106,6 +109,7 @@ export function GroupedHoldingsList({
   onRecordOptionInstead,
 }: GroupedHoldingsListProps) {
   const t = useTranslations('investments');
+  const tb = useTranslations('brInvestments');
   const { formatCurrency: formatCurrencyBase, formatCurrencyPrecise, formatSignedPercent, formatPercent: formatPlainPercent, formatQuantity } = useNumberFormat();
   const { getRate, defaultCurrency } = useExchangeRates();
 
@@ -286,7 +290,7 @@ export function GroupedHoldingsList({
   }
 
   const totalHoldings = holdingsByAccount.reduce(
-    (sum, a) => sum + a.holdings.length,
+    (sum, a) => sum + a.holdings.length + (a.brTitles?.length ?? 0),
     0,
   );
 
@@ -304,6 +308,11 @@ export function GroupedHoldingsList({
       </div>
     );
   }
+
+  // Accounts of Brazilian titles have other columns; fixing the widths of every
+  // table keeps the ones they share under each other.
+  const aligned = holdingsByAccount.some((account) => account.brTitles?.length);
+  const middleColumns = totalLabelSpan - 1;
 
   return (
     <div className={`${CARD_CLASS} overflow-hidden`}>
@@ -342,6 +351,11 @@ export function GroupedHoldingsList({
           // a partial figure whenever this account's own valuation is (A26-M38).
           const accountGainPartial = portfolioPartialTotal(account.totalGainLoss, account);
           const accountGainIsPartial = accountGainPartial.excludedCount > 0;
+          const positions = account.holdings.length + (account.brTitles?.length ?? 0);
+          // Brazilian titles answer with their net profit, not gross less cost.
+          const br = account.brTitles
+            ? brTitlesTotals(account.brTitles, moneyDecimalsForCurrency(account.currencyCode))
+            : null;
           const fmtAcct = (value: number | null) => {
             if (value === null) return '-';
             if (acctDisplayCurrency) return `${formatCurrencyBase(value, acctDisplayCurrency)} ${acctDisplayCurrency}`;
@@ -367,8 +381,8 @@ export function GroupedHoldingsList({
                     </div>
                     <div className="text-sm text-gray-500 dark:text-gray-400">
                       {account.cashBalance !== 0
-                        ? t('groupedHoldings.positionsWithCash', { count: account.holdings.length })
-                        : t('groupedHoldings.positions', { count: account.holdings.length })}
+                        ? t('groupedHoldings.positionsWithCash', { count: positions })
+                        : t('groupedHoldings.positions', { count: positions })}
                     </div>
                     {/* This account's totals are in its OWN currency, a different
                         conversion from the portfolio's, so the global state cannot
@@ -391,15 +405,32 @@ export function GroupedHoldingsList({
                       {'\u2248 '}{formatCurrencyBase(defaultApprox, defaultCurrency)} {defaultCurrency}
                     </div>
                   )}
-                  <div data-sign={signOf(account.totalGainLoss)} className={`ui-gain text-sm ${getGainLossColor(account.totalGainLoss)}`}>
-                    <PartialTotal total={accountGainPartial} displayCurrency={account.currencyCode}>
-                      {fmtAcct(account.totalGainLoss)} ({formatPercent(account.totalGainLossPercent)})
-                    </PartialTotal>
-                  </div>
-                  {accountGainIsPartial && (
-                    <div className="text-xs text-amber-700 dark:text-amber-300">
-                      {t('groupedHoldings.gainPartialCaption')}
-                    </div>
+                  {br ? (
+                    <>
+                      {br.profitPercent !== null && (
+                        <div data-sign={signOf(br.profit)} className={`ui-gain text-sm ${getGainLossColor(br.profit)}`}>
+                          {fmtAcct(br.profit)} ({formatPercent(br.profitPercent * 100)}) {tb('holdings.netCaption')}
+                        </div>
+                      )}
+                      {br.profitWithout.length > 0 && (
+                        <div className="text-xs text-amber-700 dark:text-amber-300">
+                          {tb('holdings.without', { names: br.profitWithout.join(', ') })}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <div data-sign={signOf(account.totalGainLoss)} className={`ui-gain text-sm ${getGainLossColor(account.totalGainLoss)}`}>
+                        <PartialTotal total={accountGainPartial} displayCurrency={account.currencyCode}>
+                          {fmtAcct(account.totalGainLoss)} ({formatPercent(account.totalGainLossPercent)})
+                        </PartialTotal>
+                      </div>
+                      {accountGainIsPartial && (
+                        <div className="text-xs text-amber-700 dark:text-amber-300">
+                          {t('groupedHoldings.gainPartialCaption')}
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
               </button>
@@ -410,9 +441,20 @@ export function GroupedHoldingsList({
                   `holdingsPhonePlacement`, so a hidden column leaves no gap);
                   from `sm` up it is the ordinary table. Explicit roles put back the table semantics
                   that restyling `display` strips (inert from `sm` up). */}
-              {isExpanded && (
+              {isExpanded && br && (
+                <BrAccountTable
+                  account={account}
+                  hidden={hiddenColumns}
+                  totalValue={accountTotalValue}
+                  formatAccount={fmtAcct}
+                  portfolioPercent={(value) => getPortfolioPercent(value, account.currencyCode)}
+                  onCashClick={onCashClick}
+                />
+              )}
+              {isExpanded && !br && (
                 <div className="overflow-x-auto">
-                  <table role="table" className="block min-w-full sm:table">
+                  <table role="table" className={`block min-w-full sm:table ${aligned ? ALIGNED_TABLE_CLASS : ''}`}>
+                    {aligned && <HoldingsColumns middle={middleColumns} hidden={hiddenColumns} />}
                     <thead role="rowgroup" className="block bg-gray-50 dark:bg-gray-700/50 sm:table-header-group">
                       {/* Phone sort strip: the column header row is hidden
                           below `sm`, so its sort controls come back here as

@@ -14,6 +14,7 @@ import {
 } from "@nestjs/common";
 import { AuthGuard } from "@nestjs/passport";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { BrDerivedState } from "./br-derived-state";
 import { BrEventsService } from "./br-events.service";
 import { BrPositionsService } from "./br-positions.service";
 import {
@@ -36,7 +37,22 @@ export class BrPositionsController {
   constructor(
     private readonly positionsService: BrPositionsService,
     private readonly eventsService: BrEventsService,
+    private readonly derived: BrDerivedState,
   ) {}
+
+  /** Every account with a title, plus any the write took one away from. */
+  private async refresh(userId: string, also: string[] = []): Promise<void> {
+    const positions = await this.positionsService.findAll(userId);
+    this.derived.changed(userId, [
+      ...also,
+      ...positions.map((position) => position.accountId),
+    ]);
+  }
+
+  private async accountsHeld(userId: string): Promise<string[]> {
+    const positions = await this.positionsService.findAll(userId);
+    return positions.map((position) => position.accountId);
+  }
 
   @Get("portfolio")
   @ApiOperation({ summary: "Titles, movements and net profit" })
@@ -53,18 +69,22 @@ export class BrPositionsController {
 
   @Post("events")
   @ApiOperation({ summary: "Record a movement; moves no account money" })
-  confirmEvent(@Request() req, @Body() input: BrConfirmEventDto) {
-    return this.eventsService.confirm(req.user.id, input);
+  async confirmEvent(@Request() req, @Body() input: BrConfirmEventDto) {
+    const result = await this.eventsService.confirm(req.user.id, input);
+    await this.refresh(req.user.id);
+    return result;
   }
 
   @Post("events/:id/reversal")
   @ApiOperation({ summary: "Reverse a movement, keeping it" })
-  reverseEvent(
+  async reverseEvent(
     @Request() req,
     @Param("id", ParseUUIDPipe) id: string,
     @Body() input: BrReversalDto,
   ) {
-    return this.eventsService.reverse(req.user.id, id, input);
+    const result = await this.eventsService.reverse(req.user.id, id, input);
+    await this.refresh(req.user.id);
+    return result;
   }
 
   @Get("positions")
@@ -82,19 +102,45 @@ export class BrPositionsController {
 
   @Post("opening-loads")
   @ApiOperation({ summary: "Register titles already held; moves no money" })
-  confirm(@Request() req, @Body() input: BrConfirmOpeningLoadDto) {
-    return this.positionsService.confirm(req.user.id, input);
+  async confirm(@Request() req, @Body() input: BrConfirmOpeningLoadDto) {
+    const result = await this.positionsService.confirm(req.user.id, input);
+    await this.refresh(req.user.id);
+    return result;
+  }
+
+  @Put("opening-loads/:id")
+  @ApiOperation({ summary: "Correct an opening load; moves no money" })
+  async update(
+    @Request() req,
+    @Param("id", ParseUUIDPipe) id: string,
+    @Body() input: BrOpeningLoadDto,
+  ) {
+    const before = await this.accountsHeld(req.user.id);
+    const result = await this.positionsService.updateLoad(
+      req.user.id,
+      id,
+      input,
+    );
+    await this.refresh(req.user.id, before);
+    return result;
   }
 
   @Delete("opening-loads/:id")
   @ApiOperation({ summary: "Undo a whole opening load" })
-  remove(@Request() req, @Param("id", ParseUUIDPipe) id: string) {
-    return this.positionsService.removeLoad(req.user.id, id);
+  async remove(@Request() req, @Param("id", ParseUUIDPipe) id: string) {
+    const before = await this.accountsHeld(req.user.id);
+    await this.positionsService.removeLoad(req.user.id, id);
+    await this.refresh(req.user.id, before);
   }
 
   @Put("balances")
   @ApiOperation({ summary: "Record the balances shown by the institution" })
-  updateBalances(@Request() req, @Body() input: BrBalancesDto) {
-    return this.positionsService.updateBalances(req.user.id, input);
+  async updateBalances(@Request() req, @Body() input: BrBalancesDto) {
+    const result = await this.positionsService.updateBalances(
+      req.user.id,
+      input,
+    );
+    await this.refresh(req.user.id);
+    return result;
   }
 }

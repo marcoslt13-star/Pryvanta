@@ -45,6 +45,7 @@ export interface BrPosition {
   quantity: number | null;
   purchaseCosts: number | null;
   isAggregate: boolean;
+  referenceDate: string | null;
   interestReceived: number | null;
   valuation: {
     valuationDate: string;
@@ -177,21 +178,129 @@ export class BrPositionsService {
     });
   }
 
+  /**
+   * Corrects a load in place: a purchase keeps its id and its older balances,
+   * and only the balance the form showed is replaced. Repeating it writes the
+   * same thing.
+   */
+  updateLoad(
+    userId: string,
+    id: string,
+    input: BrOpeningLoadDto,
+  ): Promise<BrPosition[]> {
+    return withScopedDb(this.dataSource, async (m) => {
+      await assertBrazilMarketEnabled(m, userId);
+      const loads = m.getRepository(BrOpeningLoad);
+      const load = await loads.findOne({
+        where: { id, userId },
+        lock: { mode: "pessimistic_write" },
+      });
+      if (!load) {
+        throw new NotFoundException(
+          tr("errors.brInvestments.loadNotFound", "Opening balance not found"),
+        );
+      }
+      const applications = m.getRepository(BrApplication);
+      // The lock a movement takes, so none lands between the check and here.
+      const current = await applications.find({
+        where: { userId, loadId: id },
+        order: { id: "ASC" },
+        lock: { mode: "pessimistic_write" },
+      });
+      await this.assertNoMovements(m, userId, id);
+      const { rows } = await this.plan(m, userId, {
+        ...input,
+        replacesLoadId: id,
+      });
+      const kept = new Set<string>();
+      const known = new Set(current.map((row) => row.id));
+      for (const [, row] of input.rows.entries()) {
+        if (!row.applicationId) continue;
+        if (!known.has(row.applicationId) || kept.has(row.applicationId)) {
+          throw new NotFoundException(
+            tr(
+              "errors.brInvestments.applicationNotFound",
+              "Purchase not found",
+            ),
+          );
+        }
+        kept.add(row.applicationId);
+      }
+
+      await loads.update(
+        { id, userId },
+        {
+          assetId: input.assetId,
+          accountId: input.accountId,
+          referenceDate: input.referenceDate,
+          isAggregate: input.isAggregate,
+          interestReceived: input.interestReceived ?? null,
+        },
+      );
+      for (const [, row] of current.entries()) {
+        if (!kept.has(row.id)) {
+          await applications.delete({ id: row.id, userId });
+        }
+      }
+
+      const valuations = m.getRepository(BrValuation);
+      const history = await valuations.find({
+        where: { userId, applicationId: In([...kept]) },
+        order: { valuationDate: "ASC" },
+      });
+      const latest = new Map(history.map((v) => [v.applicationId, v]));
+      const shown = [...latest.values()]
+        .map((v) => v.valuationDate)
+        .sort()
+        .pop();
+      for (const [index, planned] of rows.entries()) {
+        const { grossBalance, netBalance, ...purchase } = planned;
+        const columns = {
+          ...purchase,
+          assetId: input.assetId,
+          accountId: input.accountId,
+        };
+        let applicationId = input.rows[index].applicationId;
+        if (applicationId) {
+          await applications.update({ id: applicationId, userId }, columns);
+        } else {
+          const saved = await applications.save(
+            applications.create({ ...columns, userId, loadId: id }),
+          );
+          applicationId = saved.id;
+        }
+        const before = latest.get(applicationId);
+        const unchanged =
+          before !== undefined &&
+          before.grossBalance === grossBalance &&
+          before.netBalance === netBalance &&
+          (before.valuationDate === input.referenceDate ||
+            before.valuationDate !== shown);
+        if (unchanged) continue;
+        if (before) await valuations.delete({ id: before.id, userId });
+        if (grossBalance !== null || netBalance !== null) {
+          await valuations.upsert(
+            {
+              userId,
+              applicationId,
+              valuationDate: input.referenceDate,
+              grossBalance,
+              netBalance,
+              createdAt: new Date(),
+            },
+            ["applicationId", "valuationDate"],
+          );
+        }
+      }
+      return this.list(m, userId);
+    });
+  }
+
   /** A load is undone as a whole; its purchases and balances go with it. */
   removeLoad(userId: string, id: string): Promise<void> {
     return withScopedDb(this.dataSource, async (m) => {
       await assertBrazilMarketEnabled(m, userId);
-      const touched = await m
-        .getRepository(BrEventAllocation)
-        .count({ where: { userId, application: { loadId: id } } });
-      if (touched > 0) {
-        throw new BadRequestException(
-          tr(
-            "errors.brInvestments.loadHasMovements",
-            "Its purchases have movements, so it cannot be undone",
-          ),
-        );
-      }
+      await this.assertNoMovements(m, userId, id);
       const result = await m
         .getRepository(BrOpeningLoad)
         .delete({ id, userId });
@@ -258,6 +367,24 @@ export class BrPositionsService {
     });
   }
 
+  private async assertNoMovements(
+    m: EntityManager,
+    userId: string,
+    loadId: string,
+  ): Promise<void> {
+    const touched = await m
+      .getRepository(BrEventAllocation)
+      .count({ where: { userId, application: { loadId } } });
+    if (touched > 0) {
+      throw new BadRequestException(
+        tr(
+          "errors.brInvestments.loadHasMovements",
+          "Its purchases have movements, so it cannot be undone",
+        ),
+      );
+    }
+  }
+
   private async plan(
     m: EntityManager,
     userId: string,
@@ -281,8 +408,11 @@ export class BrPositionsService {
     const existing = await m.getRepository(BrApplication).find({
       where: { userId, assetId: asset.id, accountId: input.accountId },
     });
+    const others = existing.filter(
+      (row) => !input.replacesLoadId || row.loadId !== input.replacesLoadId,
+    );
     const likelyDuplicates = rows.flatMap((row, index) =>
-      existing.some(
+      others.some(
         (other) =>
           other.applicationDate === row.applicationDate &&
           other.amount === row.amount,
@@ -322,6 +452,7 @@ export class BrPositionsService {
         quantity: row.quantity,
         purchaseCosts: row.purchaseCosts,
         isAggregate: load?.isAggregate ?? false,
+        referenceDate: load?.referenceDate ?? null,
         interestReceived: load?.interestReceived ?? null,
         valuation: value
           ? {

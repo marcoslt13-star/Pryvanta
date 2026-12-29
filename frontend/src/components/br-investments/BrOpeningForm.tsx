@@ -17,13 +17,15 @@ import { getErrorMessage } from '@/lib/errors';
 import { entryDecimalPlaces } from '@/lib/format';
 import { Account } from '@/types/account';
 import { BrAsset } from '@/types/br-asset';
-import { BrOpeningLoadData, BrOpeningPreview, BrOpeningRowData } from '@/types/br-position';
+import { BrOpeningLoadData, BrOpeningPreview, BrOpeningRowData, BrPosition } from '@/types/br-position';
 
 interface Props {
   assets: BrAsset[];
   accounts: Account[];
   onConfirm: (data: BrOpeningLoadData, idempotencyKey: string) => Promise<void>;
   onCancel: () => void;
+  /** The purchases of the load being corrected. */
+  editing?: BrPosition[];
 }
 
 const EXEMPT_PRODUCTS = ['LCI', 'LCA', 'CRA'];
@@ -34,17 +36,35 @@ interface Row extends BrOpeningRowData {
 
 const emptyRow = (): Row => ({ key: newClientId() });
 
+const rowOf = (position: BrPosition): Row => ({
+  key: position.id,
+  applicationId: position.id,
+  applicationDate: position.applicationDate,
+  integralisationDate: position.integralisationDate,
+  amount: position.amount,
+  quantity: position.quantity,
+  purchaseCosts: position.purchaseCosts,
+  grossBalance: position.valuation?.grossBalance ?? null,
+  netBalance: position.valuation?.netBalance ?? null,
+});
+
 /** Titles already held: fill in, review what the server read, confirm. */
-export function BrOpeningForm({ assets, accounts, onConfirm, onCancel }: Props) {
+export function BrOpeningForm({ assets, accounts, onConfirm, onCancel, editing }: Props) {
   const t = useTranslations('brInvestments');
   const { formatCurrency } = useNumberFormat();
   const today = useFinancialToday();
-  const [assetId, setAssetId] = useState('');
-  const [accountId, setAccountId] = useState('');
-  const [isAggregate, setAggregate] = useState(false);
-  const [referenceDate, setReferenceDate] = useState(today);
-  const [interest, setInterest] = useState<number | undefined>(undefined);
-  const [rows, setRows] = useState<Row[]>(() => [emptyRow()]);
+  const first = editing?.[0];
+  const [assetId, setAssetId] = useState(first?.assetId ?? '');
+  const [accountId, setAccountId] = useState(first?.accountId ?? '');
+  const [isAggregate, setAggregate] = useState(first?.isAggregate ?? false);
+  const [referenceDate, setReferenceDate] = useState(() => {
+    const shown = (editing ?? []).flatMap((p) => p.valuation?.valuationDate ?? []).sort();
+    return shown.pop() ?? first?.referenceDate ?? today;
+  });
+  const [interest, setInterest] = useState<number | undefined>(
+    first?.interestReceived ?? undefined,
+  );
+  const [rows, setRows] = useState<Row[]>(() => (editing ? editing.map(rowOf) : [emptyRow()]));
   const [review, setReview] = useState<{
     data: BrOpeningLoadData;
     preview: BrOpeningPreview;
@@ -63,12 +83,14 @@ export function BrOpeningForm({ assets, accounts, onConfirm, onCancel }: Props) 
   );
 
   const toData = (): BrOpeningLoadData => ({
+    replacesLoadId: first?.loadId ?? undefined,
     assetId,
     accountId,
     referenceDate,
     isAggregate,
     interestReceived: interest ?? null,
     rows: (isAggregate ? rows.slice(0, 1) : rows).map((row) => ({
+      applicationId: row.applicationId,
       applicationDate: isAggregate ? null : row.applicationDate || null,
       integralisationDate:
         asset && EXEMPT_PRODUCTS.includes(asset.product) ? row.integralisationDate || null : null,

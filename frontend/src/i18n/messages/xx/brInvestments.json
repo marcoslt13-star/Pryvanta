@@ -328,7 +328,8 @@
     "undoMessage": "[XX-Undo the opening balance of \"{name}\"? Its purchases and balances are removed.-XX]",
     "undone": "[XX-Opening balance undone-XX]",
     "undoFailed": "[XX-Failed to undo the opening balance-XX]",
-    "loadFailed": "[XX-Failed to load your purchases-XX]"
+    "loadFailed": "[XX-Failed to load your purchases-XX]",
+    "edit": "[XX-Edit-XX]"
   },
   "opening": {
     "title": "[XX-Opening balance-XX]",
@@ -354,7 +355,9 @@
     "noMoney": "[XX-No money leaves any account: this only records what you already hold.-XX]",
     "saved": "[XX-Opening balance saved-XX]",
     "saveFailed": "[XX-Failed to save the opening balance-XX]",
-    "reviewFailed": "[XX-Check the data entered-XX]"
+    "reviewFailed": "[XX-Check the data entered-XX]",
+    "editTitle": "[XX-Edit opening balance-XX]",
+    "updated": "[XX-Opening balance updated-XX]"
   },
   "balances": {
     "title": "[XX-Update balances-XX]",
@@ -363,5 +366,27 @@
     "save": "[XX-Save balances-XX]",
     "saved": "[XX-Balances saved-XX]",
     "saveFailed": "[XX-Failed to save the balances-XX]"
+  },
+  "holdings": {
+    "netColumn": "[XX-Net Value-XX]",
+    "yearlyColumn": "[XX-% Per Year-XX]",
+    "taxes": "[XX-taxes {amount}-XX]",
+    "netCaption": "[XX-net-XX]",
+    "received": "[XX-includes {amount} received-XX]",
+    "since": "[XX-since {date}-XX]",
+    "balanceOf": "[XX-balance of {date}-XX]",
+    "matures": "[XX-matures {date}-XX]",
+    "missing": "[XX-Not informed-XX]",
+    "incomplete": "[XX-Incomplete-XX]",
+    "without": "[XX-without {names}-XX]"
+  },
+  "entries": {
+    "title": "[XX-Brazilian securities-XX]",
+    "loadFailed": "[XX-Could not load the Brazilian securities entries-XX]",
+    "action": {
+      "FEE": "[XX-Other expense-XX]",
+      "COME_COTAS": "[XX-Come-cotas-XX]"
+    },
+    "opening": "[XX-opening balance-XX]"
   }
 }
