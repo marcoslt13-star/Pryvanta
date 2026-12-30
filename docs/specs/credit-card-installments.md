@@ -261,17 +261,19 @@ is out of date (a bank that raised the limit and the account that was not
 edited), with a link to the account's limit field. A card in credit (a
 positive balance) shows more available than its limit.
 
-Net worth does not change in this stage (decision 6): an installment enters
-`currentBalance`, and so the monthly net-worth series, on its due date, as any
-future-dated row does today. The account list's balance, which is
-`currentBalance + futureTransactionsSum` for a card, shows the whole purchase
-from the day it is made, as it shows any future-dated row today. The
-installments still to come are shown apart from net worth in stage 2
-(section 11), never subtracted from it here.
+Net worth counts what a card still owes from the day it is entered
+(INV-INSTALLMENT-005, `backend/src/net-worth/pending-installments.util.ts`):
+installments of purchases already made, and every other charge or credit on a
+`CREDIT_CARD` account dated after the measured day, installment or not. A
+transfer dated later (a card payment posted ahead) is not counted until its
+date, because the money has not left the other account. A past month-end counts
+a non-installment row only if it had been entered by then. The monthly series,
+the accounts summary and the balances-as-of report read the same predicate
+(`pendingCardRowSql`). `currentBalance` is unchanged.
 
-Only installment rows count as pending: an ordinary future-dated row on the
-card (a payment posted ahead, a single purchase dated later) reduces available
-credit on its own date, as today. That is the formula agreed in the request.
+Only installment rows reduce available credit early: an ordinary future-dated
+row on the card reduces it on its own date. That is the formula agreed in the
+request.
 
 ### 6.1 Numerical example
 

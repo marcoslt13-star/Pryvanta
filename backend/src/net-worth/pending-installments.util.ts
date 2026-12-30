@@ -1,8 +1,9 @@
 /**
- * Installments still to come, as net worth counts them (INV-INSTALLMENT-005,
- * docs/specs/credit-card-installments.md): for a day D, the installment rows
- * of purchases made on or before D that are dated after D. They are owed from
- * the purchase, and are in no balance until each one's due date.
+ * What a card still owes beyond its ledger balance, as net worth counts it
+ * (INV-INSTALLMENT-005, docs/specs/credit-card-installments.md section 6):
+ * installments of purchases already made, and every other charge entered on a
+ * credit card with a later date. Each is owed from the day it is entered, and
+ * is in no balance until its own date.
  */
 import { LEDGER_MOVEMENT_PREDICATE } from "../common/ledger-balance.sql";
 import { MonthlySnapshotRow } from "./net-worth-rows";
@@ -22,6 +23,25 @@ export type NetWorthSnapshotRow = MonthlySnapshotRow & {
   /** Signed (negative for purchases); absent when nothing is to come. */
   readonly pending_installments?: number;
 };
+
+/**
+ * Which rows `t` of account `account` are owed on `day` without being in that
+ * day's balance. A transfer (a card payment posted ahead) is never one: the
+ * money has not left the other account yet. For a day already past, a card row
+ * counts only if it had been entered by then, so importing or typing rows today
+ * does not raise old months.
+ */
+export function pendingCardRowSql(
+  account: string,
+  day: string,
+  today: string,
+): string {
+  return `t.transaction_date > ${day}
+      AND ((t.installment_group_id IS NOT NULL AND t.purchase_date <= ${day})
+        OR (${account}.account_type = 'CREDIT_CARD'
+            AND t.is_transfer IS NOT TRUE
+            AND (${day} >= ${today} OR t.created_at::DATE <= ${day})))`;
+}
 
 /**
  * The signed sum still to come per month and account, as the second arm of the
@@ -45,13 +65,12 @@ export const PENDING_INSTALLMENTS_BY_MONTH_SQL = `
                       $5::DATE) AS day
          ) d
     JOIN transactions t
-      ON t.installment_group_id IS NOT NULL
-     AND t.purchase_date <= d.day
-     AND t.transaction_date > d.day
+      ON t.transaction_date > d.day
      AND ${LEDGER_MOVEMENT_PREDICATE}
     JOIN accounts a ON a.id = t.account_id
    WHERE ((a.user_id = $1 AND a.exclude_from_net_worth = false)
           OR a.id = ANY($4::UUID[]))
+     AND ${pendingCardRowSql("a", "d.day", "$5::DATE")}
    GROUP BY d.month, a.id`;
 
 export function isPendingRow(

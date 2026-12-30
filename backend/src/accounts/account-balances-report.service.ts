@@ -28,6 +28,7 @@ import {
   nearestRatesFor,
 } from "../common/time-series/nearest-observation";
 import { todayYMD } from "../common/date-utils";
+import { pendingCardRowSql } from "../net-worth/pending-installments.util";
 import { UserPreference } from "../users/entities/user-preference.entity";
 import { ExchangeRateService } from "../currencies/exchange-rate.service";
 import { SecurityPriceService } from "../securities/security-price.service";
@@ -336,6 +337,7 @@ export class AccountBalancesReportService {
     if (restrictToAccountIds && restrictToAccountIds.length === 0) return empty;
     const restriction = restrictToAccountIds ?? null;
 
+    // What a card still owes on the date is the net-worth series' own predicate.
     const accounts: Array<{
       id: string;
       currency_code: string;
@@ -349,14 +351,12 @@ export class AccountBalancesReportService {
               (SELECT SUM(t.amount)
                  FROM transactions t
                 WHERE t.account_id = accounts.id
-                  AND t.installment_group_id IS NOT NULL
-                  AND t.purchase_date <= $4::DATE
-                  AND t.transaction_date > $4::DATE
+                  AND ${pendingCardRowSql("accounts", "$4::DATE", "$5::DATE")}
                   AND ${LEDGER_MOVEMENT_PREDICATE}) AS pending_installments
          FROM accounts
         WHERE (user_id = $1 OR id = ANY($2::UUID[]))
           AND ($3::UUID[] IS NULL OR id = ANY($3::UUID[]))`,
-      [userId, jointAccountIds, restriction, asOfDate],
+      [userId, jointAccountIds, restriction, asOfDate, todayYMD()],
     );
 
     if (accounts.length === 0) return empty;
