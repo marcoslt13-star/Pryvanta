@@ -884,7 +884,7 @@ describe('InvestmentRegisterPanel', () => {
       await act(async () => {
         fireEvent.click(screen.getByText('+ New Brokerage Transaction'));
       });
-      expect(screen.getByText('New Investment Transaction')).toBeInTheDocument();
+      expect(screen.getByText('Stocks and ETFs')).toBeInTheDocument();
 
       await switchToCash();
       await act(async () => {
@@ -960,7 +960,7 @@ describe('InvestmentRegisterPanel', () => {
       await act(async () => {
         fireEvent.click(screen.getByText('+ New Brokerage Transaction'));
       });
-      expect(screen.getByText('New Investment Transaction')).toBeInTheDocument();
+      expect(screen.getByText('Stocks and ETFs')).toBeInTheDocument();
       expect(screen.getByTestId('form-duplicate-from')).toHaveTextContent('');
     });
 

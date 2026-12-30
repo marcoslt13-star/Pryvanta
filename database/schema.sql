@@ -8412,6 +8412,8 @@ CREATE TABLE IF NOT EXISTS br_events (
     iof NUMERIC(24,8) NOT NULL DEFAULT 0 CHECK (iof >= 0),
     fees NUMERIC(24,8) NOT NULL DEFAULT 0 CHECK (fees >= 0),
     note VARCHAR(500),
+    -- The account entry it posted (INV-BR-005); NULL is history only.
+    cash_transaction_id UUID,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 ALTER TABLE br_events DROP CONSTRAINT IF EXISTS br_events_reversed_fkey;
@@ -8420,6 +8422,10 @@ ALTER TABLE br_events ADD CONSTRAINT br_events_reversed_fkey FOREIGN KEY (revers
 CREATE UNIQUE INDEX IF NOT EXISTS idx_br_events_key ON br_events(user_id, idempotency_key);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_br_events_reversed ON br_events(reversed_event_id);
 CREATE INDEX IF NOT EXISTS idx_br_events_position ON br_events(user_id, asset_id, account_id);
+ALTER TABLE br_events DROP CONSTRAINT IF EXISTS br_events_cash_transaction_fkey;
+ALTER TABLE br_events ADD CONSTRAINT br_events_cash_transaction_fkey FOREIGN KEY (cash_transaction_id)
+    REFERENCES transactions(id) ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS idx_br_events_cash ON br_events(cash_transaction_id);
 
 CREATE TABLE IF NOT EXISTS br_event_allocations (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -8449,6 +8455,12 @@ CREATE POLICY br_event_allocations_isolation ON br_event_allocations
 -- INV-BR-001: a recorded movement is never changed; a correction reverses it.
 CREATE OR REPLACE FUNCTION br_keep_events_immutable() RETURNS TRIGGER AS $$
 BEGIN
+    -- The one change: the account entry it pointed at was deleted (ON DELETE
+    -- SET NULL, when the data is wiped). No figure of the movement may differ.
+    IF NEW.cash_transaction_id IS NULL
+       AND to_jsonb(NEW) - 'cash_transaction_id' = to_jsonb(OLD) - 'cash_transaction_id' THEN
+        RETURN NEW;
+    END IF;
     RAISE EXCEPTION 'a recorded movement cannot be changed'
         USING ERRCODE = 'check_violation', CONSTRAINT = 'br_event_immutable';
 END;

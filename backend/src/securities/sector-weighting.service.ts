@@ -1,3 +1,8 @@
+import {
+  BrAccountValue,
+  brValuesByAccount,
+  loadBrRows,
+} from "../br-investments/br-market-value";
 import { Injectable, Logger } from "@nestjs/common";
 import { DataSource, In } from "typeorm";
 import { withScopedDb } from "../common/db/scoped-db";
@@ -716,6 +721,7 @@ export class SectorWeightingService {
         const key = canonicalAssetClassKey(name);
         return key ? { key, label: ASSET_CLASS_LABELS[key] } : null;
       },
+      true,
     );
   }
 
@@ -742,6 +748,8 @@ export class SectorWeightingService {
       direct?: string | null;
     },
     canonical?: (name: string) => { key: K; label: string } | null,
+    /** Brazilian titles have an asset class, and no sector or country. */
+    withBrTitles = false,
   ): Promise<LookThroughResult<K>> {
     let investmentAccounts: Account[];
     if (accountIds && accountIds.length > 0) {
@@ -787,7 +795,17 @@ export class SectorWeightingService {
         !isUnvaluedSecurity(h.security),
     );
 
-    if (holdings.length === 0) {
+    // A filter by security names no title.
+    const br =
+      withBrTitles && !securityIds?.length
+        ? brValuesByAccount(
+            await withScopedDb(this.dataSource, (m) =>
+              loadBrRows(m, userId, categorised.holdingsAccountIds),
+            ),
+          )
+        : new Map<string, BrAccountValue>();
+
+    if (holdings.length === 0 && br.size === 0) {
       return {
         items: [],
         totalPortfolioValue: 0,
@@ -897,6 +915,34 @@ export class SectorWeightingService {
         add(directMap, classification.direct, marketValue);
       } else {
         unclassified.addConverted(marketValue);
+      }
+    }
+
+    for (const [accountId, account] of br) {
+      const currency =
+        investmentAccounts.find((a) => a.id === accountId)?.currencyCode ??
+        defaultCurrency;
+      for (const title of account.titles) {
+        if (title.gross === null) {
+          agg.addUnknown();
+          unpriced.set(title.assetId, title.name);
+          continue;
+        }
+        const converted =
+          await this.portfolioCalculationService.conversionToDefault(
+            title.gross,
+            currency,
+            defaultCurrency,
+            rateCache,
+          );
+        agg.add(converted, currency, defaultCurrency);
+        if (converted === null) continue;
+        // A fund's mix is not on record; every other title is a debt claim.
+        if (title.product === "FUND") {
+          unclassified.addConverted(converted);
+        } else {
+          add(directMap, assetClassForSecurityType("BOND")!, converted);
+        }
       }
     }
 

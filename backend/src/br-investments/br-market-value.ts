@@ -29,10 +29,18 @@ export interface BrRows {
 
 export type BrTitleTerms = Pick<
   BrAsset,
-  "name" | "product" | "rateForm" | "contractedRate" | "maturityDate"
+  | "name"
+  | "product"
+  | "rateForm"
+  | "contractedRate"
+  | "maturityDate"
+  | "currencyCode"
 >;
 
-export interface BrTitleValue extends Omit<BrTitleTerms, "product"> {
+export interface BrTitleValue extends Omit<
+  BrTitleTerms,
+  "product" | "currencyCode"
+> {
   product: BrAsset["product"] | null;
   assetId: string;
   /** `null`: a purchase of the title has no gross balance. */

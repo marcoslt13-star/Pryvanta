@@ -11,6 +11,7 @@ const api = vi.hoisted(() => ({
   removeLoad: vi.fn(),
   updateLoad: vi.fn(),
   updateBalances: vi.fn(),
+  getPortfolio: vi.fn().mockResolvedValue({ titles: [], events: [] }),
 }));
 vi.mock('@/lib/br-positions', () => ({ brPositionsApi: api }));
 vi.mock('@/lib/br-assets', () => ({

@@ -2,6 +2,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { DataSource } from "typeorm";
 
 import { addDaysYMD } from "../common/date-utils";
+import { BrApplication } from "../br-investments/entities/br-application.entity";
 import { createScopedDbMocks } from "../test-helpers/scoped-db-testing";
 import { UserPreference } from "../users/entities/user-preference.entity";
 import { NetWorthService } from "./net-worth.service";
@@ -147,7 +148,10 @@ describe("PortfolioPeriodResultsBatchService", () => {
     const preferenceRepo = {
       findOne: jest.fn(async () => ({ defaultCurrency: "CAD" })),
     };
-    mocks = createScopedDbMocks([[UserPreference, preferenceRepo]]);
+    mocks = createScopedDbMocks([
+      [UserPreference, preferenceRepo],
+      [BrApplication, { find: jest.fn().mockResolvedValue([]) }],
+    ]);
     // Every loader is answered the way the database would answer it: the rows
     // in the window the statement asked for, per day where it asked per day.
     // Slicing is the whole claim under test, so a mock that ignored the bounds

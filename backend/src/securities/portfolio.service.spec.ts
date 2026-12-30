@@ -6221,6 +6221,7 @@ describe("PortfolioService", () => {
         closes: new Map(Object.entries(d.closes ?? {})),
         closeValues: new Map(Object.entries(d.closeValues ?? {})),
         cashByCurrency: new Map(Object.entries(d.cash ?? {})),
+        brTitles: [],
       })),
       securities: new Map(securities.map((sec) => [sec.id, sec])),
       currency: "CAD",

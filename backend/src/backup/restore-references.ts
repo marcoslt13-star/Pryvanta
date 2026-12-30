@@ -57,6 +57,7 @@ export const RESTORE_REFERENCE_COLUMNS: Readonly<
     account_id: "accounts",
     application_id: "br_applications",
     reversed_event_id: "br_events",
+    cash_transaction_id: "transactions",
   },
   br_event_allocations: {
     event_id: "br_events",

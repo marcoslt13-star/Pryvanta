@@ -68,10 +68,13 @@ export class BrPositionsController {
   }
 
   @Post("events")
-  @ApiOperation({ summary: "Record a movement; moves no account money" })
+  @ApiOperation({ summary: "Record a movement and its account entry" })
   async confirmEvent(@Request() req, @Body() input: BrConfirmEventDto) {
     const result = await this.eventsService.confirm(req.user.id, input);
-    await this.refresh(req.user.id);
+    await this.refresh(
+      req.user.id,
+      input.cashAccountId ? [input.cashAccountId] : [],
+    );
     return result;
   }
 
@@ -82,8 +85,12 @@ export class BrPositionsController {
     @Param("id", ParseUUIDPipe) id: string,
     @Body() input: BrReversalDto,
   ) {
+    const cashAccountId = await this.eventsService.cashAccountOf(
+      req.user.id,
+      id,
+    );
     const result = await this.eventsService.reverse(req.user.id, id, input);
-    await this.refresh(req.user.id);
+    await this.refresh(req.user.id, cashAccountId ? [cashAccountId] : []);
     return result;
   }
 

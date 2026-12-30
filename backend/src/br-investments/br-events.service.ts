@@ -3,20 +3,24 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { sumMoney } from "../common/round.util";
+import { roundMoney, sumMoney } from "../common/round.util";
 import { DataSource, EntityManager } from "typeorm";
 import { withScopedDb } from "../common/db/scoped-db";
 import { tr } from "../i18n/translate";
-import { BrEventPlan, planEvent } from "./br-event.rules";
+import { BrCashService } from "./br-cash.service";
+import { BrEventPlan, BR_UNIT_PRODUCTS, planEvent } from "./br-event.rules";
 import { activeEvents, BrLot, replayLots } from "./br-ledger.rules";
 import { assertBrazilMarketEnabled } from "./br-market.util";
+import { assertBalancesConsistent } from "./br-position.rules";
 import { assertAccountAccepts } from "./br-positions.service";
+import { quotaBalances } from "./br-quota-balance.rules";
 import { BrSummary, Flow, summarize, yearlyRate } from "./br-summary.rules";
 import {
   BrConfirmEventDto,
   BrEventInputDto,
   BrReversalDto,
 } from "./dto/br-event.dto";
+import { Transaction } from "../transactions/entities/transaction.entity";
 import { BrApplication } from "./entities/br-application.entity";
 import { BrAsset } from "./entities/br-asset.entity";
 import { BrEventAllocation } from "./entities/br-event-allocation.entity";
@@ -37,6 +41,7 @@ export interface BrPortfolioEvent {
   accountId: string;
   eventType: string;
   tradeDate: string;
+  quantity: number | null;
   gross: number;
   incomeTax: number;
   iof: number;
@@ -73,10 +78,36 @@ export interface BrEventPreview {
   before: BrEventEffect;
   after: BrEventEffect;
   cash: number;
+  incomeTax: number;
+  incomeTaxEstimated: boolean;
   principalBack: number | null;
   profit: number | null;
   closes: number;
   duplicate: boolean;
+}
+
+/** What a movement moves in the account: negative leaves it. */
+function cashMoved(plan: BrEventPlan): number {
+  if (plan.eventType === "COME_COTAS") return 0;
+  if (plan.eventType === "BUY") return -roundMoney(plan.gross + plan.fees);
+  if (plan.eventType === "FEE") return -plan.fees;
+  return roundMoney(plan.gross - plan.incomeTax - plan.iof - plan.fees);
+}
+
+/** The quantity or quotas a movement was about; `null` when it had none. */
+function movedQuantity(event: BrEvent, rows: Rows): number | null {
+  if (event.eventType === "BUY") {
+    return (
+      rows.applications.find((a) => a.id === event.applicationId)?.quantity ??
+      null
+    );
+  }
+  const parts = rows.allocations
+    .filter((part) => part.eventId === event.id)
+    .map((part) => part.quantity);
+  return parts.length === 0 || parts.some((q) => q === null)
+    ? null
+    : sumMoney(parts as number[], 8);
 }
 
 interface Rows {
@@ -89,7 +120,10 @@ interface Rows {
 
 @Injectable()
 export class BrEventsService {
-  constructor(private readonly dataSource: DataSource) {}
+  constructor(
+    private readonly dataSource: DataSource,
+    private readonly cash: BrCashService,
+  ) {}
 
   portfolio(userId: string): Promise<BrPortfolio> {
     return withScopedDb(this.dataSource, async (m) => {
@@ -101,7 +135,10 @@ export class BrEventsService {
   preview(userId: string, input: BrEventInputDto): Promise<BrEventPreview> {
     return withScopedDb(this.dataSource, async (m) => {
       await assertBrazilMarketEnabled(m, userId);
-      const { plan, rows } = await this.plan(m, userId, input);
+      const { plan, rows, asset } = await this.plan(m, userId, input);
+      if (input.cashAccountId && cashMoved(plan) !== 0) {
+        await this.cash.assertAccount(m, userId, input.cashAccountId, asset);
+      }
       return this.effect(input, plan, rows);
     });
   }
@@ -115,7 +152,7 @@ export class BrEventsService {
       });
       if (done) return this.build(await this.read(m, userId));
 
-      const { plan } = await this.plan(m, userId, input);
+      const { plan, asset } = await this.plan(m, userId, input);
       let applicationId: string | null = null;
       if (plan.eventType === "BUY") {
         const applications = m.getRepository(BrApplication);
@@ -130,10 +167,21 @@ export class BrEventsService {
             amount: plan.gross,
             quantity: input.quantity ?? null,
             purchaseCosts: plan.fees || null,
+            contractedRate: input.contractedRate ?? null,
           }),
         );
         applicationId = saved.id;
       }
+      const moved = cashMoved(plan);
+      const cashTransactionId =
+        input.cashAccountId && moved !== 0
+          ? await this.cash.post(m, userId, asset, {
+              accountId: input.cashAccountId,
+              amount: moved,
+              date: plan.tradeDate,
+              eventType: plan.eventType,
+            })
+          : null;
       const buy = plan.eventType === "BUY";
       const event = await events.save(
         events.create({
@@ -151,6 +199,7 @@ export class BrEventsService {
           // The costs of a purchase live on the purchase, not twice.
           fees: buy ? 0 : plan.fees,
           note: input.note ?? null,
+          cashTransactionId,
         }),
       );
       if (plan.allocations.length > 0) {
@@ -162,20 +211,112 @@ export class BrEventsService {
           })),
         );
       }
-      if (plan.balanceLeft) {
-        await m.getRepository(BrValuation).upsert(
-          {
-            userId,
-            applicationId: plan.balanceLeft.applicationId,
-            valuationDate: plan.tradeDate,
-            grossBalance: plan.balanceLeft.grossBalance,
-            netBalance: null,
-            createdAt: new Date(),
-          },
-          ["applicationId", "valuationDate"],
-        );
-      }
+      await this.writeBalances(m, userId, input, plan, asset, event);
       return this.build(await this.read(m, userId));
+    });
+  }
+
+  /**
+   * The balances a movement brings with it: the gross left on a purchase
+   * redeemed by value, a fund's quota value, or what the statement shows.
+   * Stamped with the movement's own time, so a reversal finds them and they
+   * are not older than it.
+   */
+  private async writeBalances(
+    m: EntityManager,
+    userId: string,
+    input: BrEventInputDto,
+    plan: BrEventPlan,
+    asset: BrAsset,
+    event: BrEvent,
+  ): Promise<void> {
+    const write = async (
+      values: {
+        applicationId: string;
+        grossBalance: number | null;
+        netBalance: number | null;
+        incomeTax?: number | null;
+      }[],
+    ) => {
+      if (values.length === 0) return;
+      await m.getRepository(BrValuation).upsert(
+        values.map((value) => ({
+          incomeTax: null,
+          iof: null,
+          custodyFee: null,
+          ...value,
+          userId,
+          valuationDate: plan.tradeDate,
+          createdAt: event.createdAt,
+        })),
+        ["applicationId", "valuationDate"],
+      );
+    };
+    const given = (value: number | null | undefined) =>
+      value == null ? null : roundMoney(value);
+    if (plan.balanceLeft) {
+      await write([
+        { ...plan.balanceLeft, netBalance: given(input.balanceNet) },
+      ]);
+      return;
+    }
+    const byQuota =
+      asset.product === "FUND" &&
+      !!input.quotaValue &&
+      (plan.eventType === "BUY" || plan.eventType === "REDEMPTION");
+    const gross = given(input.balanceGross);
+    const net = given(input.balanceNet);
+    if (!byQuota && gross === null && net === null) return;
+
+    const rows = await this.read(m, userId);
+    const mine = (row: { assetId: string; accountId: string }) =>
+      row.assetId === input.assetId && row.accountId === input.accountId;
+    const open = replayLots(
+      rows.applications.filter(mine),
+      rows.events.filter(mine),
+      rows.allocations,
+      rows.valuations,
+    ).filter((lot) => !lot.closed);
+    if (open.length === 0) return;
+
+    if (byQuota) {
+      await write(
+        quotaBalances(open, asset, input.quotaValue!, plan.tradeDate) ?? [],
+      );
+      return;
+    }
+    assertBalancesConsistent(gross, net, asset.product);
+    // One figure for the title, shared by what each purchase still holds.
+    const weights = open.map((lot) =>
+      BR_UNIT_PRODUCTS.includes(asset.product) ? lot.quantity : lot.principal,
+    );
+    const known = weights.every((w) => w !== null);
+    const total = known ? sumMoney(weights as number[], 8) : 0;
+    if (open.length > 1 && !total) return;
+    const share = (value: number | null, index: number) =>
+      value === null || open.length === 1
+        ? value
+        : roundMoney((value * (weights[index] as number)) / total);
+    await write(
+      open.map((lot, index) => ({
+        applicationId: lot.id,
+        grossBalance: share(gross, index),
+        netBalance: share(net, index),
+      })),
+    );
+  }
+
+  /** The account a movement posted to, for the recompute after a reversal. */
+  cashAccountOf(userId: string, eventId: string): Promise<string | null> {
+    return withScopedDb(this.dataSource, async (m) => {
+      const event = await m
+        .getRepository(BrEvent)
+        .findOne({ where: { id: eventId, userId } });
+      if (!event?.cashTransactionId) return null;
+      const row = await m.getRepository(Transaction).findOne({
+        where: { id: event.cashTransactionId, userId },
+      });
+      return row?.accountId ?? null;
     });
   }
 
@@ -222,6 +363,18 @@ export class BrEventsService {
           ),
         );
       }
+      if (target.cashTransactionId) {
+        await this.cash.remove(m, userId, target.cashTransactionId);
+      }
+      // The balances the movement wrote describe a position it no longer made.
+      const written = rows.valuations.filter(
+        (value) =>
+          value.valuationDate === target.tradeDate &&
+          value.createdAt.getTime() === target.createdAt.getTime(),
+      );
+      for (const value of written) {
+        await m.getRepository(BrValuation).delete({ id: value.id, userId });
+      }
       await events.save(
         events.create({
           userId,
@@ -261,7 +414,7 @@ export class BrEventsService {
     m: EntityManager,
     userId: string,
     input: BrEventInputDto,
-  ): Promise<{ plan: BrEventPlan; rows: Rows }> {
+  ): Promise<{ plan: BrEventPlan; rows: Rows; asset: BrAsset }> {
     const asset = await m
       .getRepository(BrAsset)
       .findOne({ where: { id: input.assetId, userId } });
@@ -287,7 +440,7 @@ export class BrEventsService {
       rows.allocations,
       rows.valuations,
     );
-    return { plan: planEvent(input, asset.product, lots), rows };
+    return { plan: planEvent(input, asset, lots), rows, asset };
   }
 
   private effect(
@@ -351,19 +504,13 @@ export class BrEventsService {
     const principalBack = parts.some((p) => p === null)
       ? null
       : parts.reduce<number>((sum, p) => sum + (p as number), 0);
-    const net = plan.gross - plan.incomeTax - plan.iof - plan.fees;
-    const cash =
-      plan.eventType === "BUY"
-        ? plan.gross + plan.fees
-        : plan.eventType === "FEE"
-          ? plan.fees
-          : plan.eventType === "COME_COTAS"
-            ? 0
-            : net;
+    const net = roundMoney(plan.gross - plan.incomeTax - plan.iof - plan.fees);
     return {
       before,
       after,
-      cash,
+      cash: Math.abs(cashMoved(plan)),
+      incomeTax: plan.incomeTax,
+      incomeTaxEstimated: plan.incomeTaxEstimated,
       principalBack,
       profit:
         out || principalBack === null || plan.eventType === "COME_COTAS"
@@ -435,6 +582,7 @@ export class BrEventsService {
           accountId: e.accountId,
           eventType: e.eventType,
           tradeDate: e.tradeDate,
+          quantity: movedQuantity(e, rows),
           gross: e.gross,
           incomeTax: e.incomeTax,
           iof: e.iof,

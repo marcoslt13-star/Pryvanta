@@ -56,7 +56,8 @@ export async function sharedBankRows(
   // cannot be repurposed even while that trade contributes no balance effect.
   return manager.query(
     `SELECT ${SHARED_BANK_SELECT},
-    EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = transactions.id) AS "investmentLinked",
+    (EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = transactions.id)
+      OR EXISTS (SELECT 1 FROM br_events be WHERE be.cash_transaction_id = transactions.id)) AS "investmentLinked",
     COALESCE((SELECT jsonb_agg(jsonb_build_object(
       'id', s.id, 'kind', s.kind, 'amount', s.amount::text, 'categoryId', s.category_id,
       'memo', s.memo, 'createdAt', s.created_at, 'transferAccountId', s.transfer_account_id,

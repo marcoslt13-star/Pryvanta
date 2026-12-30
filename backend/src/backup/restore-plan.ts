@@ -135,12 +135,6 @@ export const RESTORE_PLAN: ReadonlyArray<RestoreStep> = [
   },
   { table: "br_applications", countKey: "brApplications", scopeToUser: true },
   { table: "br_valuations", countKey: "brValuations", scopeToUser: true },
-  { table: "br_events", countKey: "brEvents", scopeToUser: true },
-  {
-    table: "br_event_allocations",
-    countKey: "brEventAllocations",
-    scopeToUser: true,
-  },
   { table: "tags", countKey: "tags", scopeToUser: true },
   // After the category tax lines and the tags each row references (CASCADE).
   {
@@ -240,6 +234,14 @@ export const RESTORE_PLAN: ReadonlyArray<RestoreStep> = [
   { table: "holdings", countKey: "holdings", scopeToUser: false },
   { table: "security_tags", countKey: "securityTags", scopeToUser: false },
   { table: "transactions", countKey: "transactions", scopeToUser: true },
+  // After the account entry a movement references: a movement is never updated
+  // (INV-BR-001), so the link is written with the row.
+  { table: "br_events", countKey: "brEvents", scopeToUser: true },
+  {
+    table: "br_event_allocations",
+    countKey: "brEventAllocations",
+    scopeToUser: true,
+  },
   {
     table: "shared_ledger_links",
     countKey: "sharedLedgerLinks",

@@ -86,6 +86,8 @@ export const EXEMPT_INSERT_SITES: Readonly<Record<string, string>> = {
     "demo-account seed data: its rows already carry what the demo's own rules add, and those rules and their trace are written after the rows (database/demo-seed-rules.ts)",
   "database/demo-reset.service.ts":
     "demo-account reset replays the fixed demo data",
+  "br-investments/br-cash.service.ts":
+    "the cash leg of a Brazilian movement is derived from the movement, like a trade's (INV-BR-005)",
   "securities/investment-transactions.service.ts":
     "the cash leg of an investment transaction is derived from the trade; its category, payee and tags follow the trade (design 6.3, out of scope)",
   "import/import-investment-processor.service.ts":

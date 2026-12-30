@@ -12,6 +12,8 @@ import { addDaysYMD, todayYMD } from "../common/date-utils";
 import { preferredCurrency } from "../common/default-currency.util";
 import { loadExternalFlowSubtotals } from "../securities/external-flow.util";
 import { loadFirstInvestmentDate } from "./investment-inception.util";
+import { BrSeries, loadBrSeries } from "../br-investments/br-series";
+import { brExternalRows, brInvestedRows } from "./br-flows.util";
 import {
   UNFILTERED_INVESTMENT_SCOPE_SQL,
   resolveInvestmentScopeAccountIds,
@@ -352,6 +354,7 @@ export class PortfolioPeriodResultService {
 
     const series = loaded.series;
     if (series.length === 0) return empty;
+    const br = await this.loadBr(userId, scope);
 
     // The closes a share-moving leg is valued at: the SAME series the value
     // chart was built from, so `IV` and `K` move by one number for one day's
@@ -359,7 +362,7 @@ export class PortfolioPeriodResultService {
     const shareLegClose = await this.loadShareLegClose(investedRows, from, end);
 
     const { flow, invested } = await this.foldFlows(
-      flowRows,
+      [...flowRows, ...brExternalRows(br, from, end)],
       investedRows,
       currency,
       from,
@@ -575,13 +578,14 @@ export class PortfolioPeriodResultService {
    * (`portfolio-twr-series.service.ts`), so a change to what is read here moves
    * both and INV-PORTTWR-001 cannot drift.
    */
-  loadInvestedRows(
+  async loadInvestedRows(
     userId: string,
     scope: { id: string }[],
     from: string,
     end: string,
   ): Promise<InvestedFlowRow[]> {
-    return loadInvestedCapitalFlowRows(
+    const br = await this.loadBr(userId, scope);
+    const rows = await loadInvestedCapitalFlowRows(
       (sql, params) =>
         withScopedDb(this.dataSource, (m) => m.query(sql, params)),
       {
@@ -590,6 +594,18 @@ export class PortfolioPeriodResultService {
         throughDate: end,
         accountIds: scope.map((row) => row.id),
       },
+    );
+    return [...rows, ...brInvestedRows(br, from, end)];
+  }
+
+  /** The Brazilian titles of one scope, for their money in and out. */
+  loadBr(userId: string, scope: { id: string }[]): Promise<BrSeries> {
+    return withScopedDb(this.dataSource, (m) =>
+      loadBrSeries(
+        m,
+        userId,
+        scope.map((row) => row.id),
+      ),
     );
   }
 

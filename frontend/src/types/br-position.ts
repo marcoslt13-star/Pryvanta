@@ -71,14 +71,56 @@ export interface BrMovement {
   incomeTax: number;
   iof: number;
   fees: number;
+  quantity: number | null;
   reversed: boolean;
+}
+
+export type BrMovementType = BrMovement['eventType'];
+
+export interface BrMovementData {
+  assetId: string;
+  accountId: string;
+  eventType: BrMovementType;
+  tradeDate: string;
+  gross?: number;
+  incomeTax?: number;
+  iof?: number;
+  fees?: number;
+  principal?: number;
+  quantity?: number;
+  quotaValue?: number;
+  balanceLeft?: number;
+  redeemedAll?: boolean;
+  applicationId?: string;
+  integralisationDate?: string;
+  contractedRate?: number;
+  balanceGross?: number;
+  balanceNet?: number;
+  /** Absent records history only: no account money moves. */
+  cashAccountId?: string;
+  note?: string;
+}
+
+export interface BrMovementEffect {
+  principal: number | null;
+  quantity: number | null;
+  received: number;
+}
+
+export interface BrMovementPreview {
+  before: BrMovementEffect;
+  after: BrMovementEffect;
+  cash: number;
+  incomeTax: number;
+  incomeTaxEstimated: boolean;
+  duplicate: boolean;
 }
 
 /** One title in one account, as the server computed it. */
 export interface BrPortfolioTitle {
   assetId: string;
   accountId: string;
-  lots: { quantity: number | null; closed: boolean }[];
+  lots: { id: string; quantity: number | null; closed: boolean }[];
   /** `null` while a purchase has no current balance. */
   summary: { grossBalance: number | null };
 }
@@ -93,4 +135,6 @@ export interface BrBalancesData {
     iof: number | null;
     custodyFee: number | null;
   }[];
+  /** Funds informed by their quota value alone. */
+  funds?: { assetId: string; accountId: string; quotaValue: number }[];
 }

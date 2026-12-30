@@ -950,7 +950,11 @@ export class PortfolioCalculationService {
     }[] = await withScopedDb(this.dataSource, async (m) =>
       m.query(
         `SELECT account_id,
-                COALESCE(SUM(CASE WHEN action = ANY($6) THEN total_amount * exchange_rate ELSE 0 END), 0) as buys,
+                COALESCE(SUM(CASE
+                  WHEN action = ANY($6) THEN total_amount * exchange_rate
+                  -- Shares added at a stated price carry that cost in, with no cash leg.
+                  WHEN action = ANY($7) AND price > 0 THEN quantity * price * exchange_rate
+                  ELSE 0 END), 0) as buys,
                 COALESCE(SUM(CASE WHEN action = ANY($3) THEN total_amount * exchange_rate ELSE 0 END), 0) as sells,
                 COALESCE(SUM(CASE WHEN action = ANY($4) THEN total_amount * exchange_rate ELSE 0 END), 0) as income
          FROM investment_transactions
@@ -979,6 +983,7 @@ export class PortfolioCalculationService {
             InvestmentAction.BUY,
             InvestmentAction.MISC_EXPENSE,
           ]),
+          actionsWithBase([InvestmentAction.ADD_SHARES]),
         ],
       ),
     );
@@ -1030,6 +1035,7 @@ export class PortfolioCalculationService {
                 it.exchange_rate::text AS exchange_rate,
                 COALESCE(SUM(CASE
                   WHEN it.action = ANY($7) THEN it.total_amount
+                  WHEN it.action = ANY($8) AND it.price > 0 THEN it.quantity * it.price
                   WHEN it.action = ANY($3) OR it.action = ANY($4) THEN -it.total_amount
                   ELSE 0
                 END), 0) AS flow
@@ -1061,6 +1067,7 @@ export class PortfolioCalculationService {
             InvestmentAction.BUY,
             InvestmentAction.MISC_EXPENSE,
           ]),
+          actionsWithBase([InvestmentAction.ADD_SHARES]),
         ],
       );
       for (const accountId of accountIds) result.set(accountId, 0);

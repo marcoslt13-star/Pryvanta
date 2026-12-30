@@ -8,7 +8,7 @@ const asset = (id: string, maturityDate: string | null = null) =>
 const title = (
   assetId: string,
   grossBalance: number | null,
-  lots: { quantity: number | null; closed: boolean }[],
+  lots: { id: 'lot', quantity: number | null; closed: boolean }[],
   accountId = 'a1',
 ): BrPortfolioTitle => ({ assetId, accountId, lots, summary: { grossBalance } });
 const one = (assets: BrAsset[], titles: BrPortfolioTitle[] | null) =>
@@ -19,8 +19,8 @@ describe('brTitleSummaries', () => {
     const row = one(
       [asset('x')],
       [
-        title('x', 100.1, [{ quantity: 1.5, closed: false }]),
-        title('x', 200.2, [{ quantity: 2, closed: false }], 'a2'),
+        title('x', 100.1, [{ id: 'lot', quantity: 1.5, closed: false }]),
+        title('x', 200.2, [{ id: 'lot', quantity: 2, closed: false }], 'a2'),
       ],
     );
     expect(row).toMatchObject({ value: 300.3, quantity: 3.5, isActive: true });
@@ -30,8 +30,8 @@ describe('brTitleSummaries', () => {
     const row = one(
       [asset('x')],
       [
-        title('x', 100, [{ quantity: 1, closed: false }]),
-        title('x', null, [{ quantity: null, closed: false }], 'a2'),
+        title('x', 100, [{ id: 'lot', quantity: 1, closed: false }]),
+        title('x', null, [{ id: 'lot', quantity: null, closed: false }], 'a2'),
       ],
     );
     expect(row).toMatchObject({ value: null, quantity: null });
@@ -42,7 +42,7 @@ describe('brTitleSummaries', () => {
   });
 
   it('is inactive once redeemed in full', () => {
-    const row = one([asset('x')], [title('x', 0, [{ quantity: 0, closed: true }])]);
+    const row = one([asset('x')], [title('x', 0, [{ id: 'lot', quantity: 0, closed: true }])]);
     expect(row).toMatchObject({ value: 0, quantity: 0, isActive: false });
   });
 

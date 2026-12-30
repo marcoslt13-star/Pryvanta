@@ -55,7 +55,7 @@ describe("the investment link of a cash transaction", () => {
   // exclusion and the id lookup must read the same column, every status.
   it("is read by the exclusion and the id lookup through one predicate", () => {
     expect(investmentLinkedTransactionExclusion("t")).toBe(
-      "NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = t.id)",
+      "(NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = t.id) AND NOT EXISTS (SELECT 1 FROM br_events be WHERE be.cash_transaction_id = t.id))",
     );
     expect(linkedInvestmentTransactionIdSql("t")).toBe(
       "(SELECT it.id FROM investment_transactions it WHERE it.transaction_id = t.id ORDER BY it.id LIMIT 1)",
@@ -96,7 +96,7 @@ describe("investmentExclusionSql", () => {
     expect(sql).toContain(brokerageExclusionForSql("a"));
     expect(sql).toContain(investmentLinkedTransactionExclusion("t"));
     expect(sql).toContain(investmentLinkedSplitExclusion("ts"));
-    expect(sql.match(/NOT EXISTS/g)).toHaveLength(2);
+    expect(sql.match(/NOT EXISTS/g)).toHaveLength(3);
     expect(sql).toContain("ts.kind IS DISTINCT FROM 'investment'");
   });
 
@@ -107,7 +107,7 @@ describe("investmentExclusionSql", () => {
     });
 
     expect(sql).not.toContain("transaction_split_id");
-    expect(sql.match(/NOT EXISTS/g)).toHaveLength(1);
+    expect(sql.match(/NOT EXISTS/g)).toHaveLength(2);
   });
 
   it("omits the brokerage clause when no account alias is given", () => {
@@ -134,8 +134,8 @@ describe("investmentExclusionSql", () => {
       splitAlias: "ts",
     });
 
-    // brokerage, generated cash leg, embedded split kind, embedded split row.
-    expect(sql.match(/\bAND\b/g)).toHaveLength(3);
+    // brokerage, the trade's cash leg, a Brazilian movement's, the split's two.
+    expect(sql.match(/\bAND\b/g)).toHaveLength(4);
   });
 
   it("names the split kind from the enum, not a hand-written literal", () => {

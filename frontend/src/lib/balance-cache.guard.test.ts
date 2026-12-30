@@ -56,6 +56,7 @@ export const MOVES_NO_MONEY: readonly Classified[] = [
   { route: /^\/push\//, why: 'push devices' },
   { route: /^\/br-investments\/assets(\/|$)/, why: 'the register of Brazilian instruments holds terms, never an amount' },
   { route: /^\/br-investments\/opening-loads\/preview$/, why: 'a review that writes nothing' },
+  { route: /^\/br-investments\/events\/preview$/, why: 'a review that writes nothing' },
   { route: /^\/updates\//, why: "what's new and the tours" },
   { route: /^\/ai\/(configs|query|insights)/, why: 'provider settings, a question, insights (a confirmed action is /ai/actions/confirm)' },
   { route: /^\/ai\/receipts\/read$/, why: 'reads a photo and writes nothing' },

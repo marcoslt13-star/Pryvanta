@@ -2,9 +2,15 @@ import { BadRequestException } from "@nestjs/common";
 import { roundMoney, sumMoney } from "../common/round.util";
 import { tr } from "../i18n/translate";
 import { BrProduct } from "./br-asset.constants";
+import {
+  BrTaxTerms,
+  estimateEquityTax,
+  isEquityFund,
+} from "./br-equity-tax.rules";
 import { BrLot, totalOf, UNIT_PLACES } from "./br-ledger.rules";
 import { assertNotInFuture } from "./br-position.rules";
 import { BrEventInputDto } from "./dto/br-event.dto";
+import { BrAsset } from "./entities/br-asset.entity";
 import { BrEventType } from "./entities/br-event.entity";
 
 export type BrMovementType = Exclude<BrEventType, "REVERSAL">;
@@ -39,8 +45,61 @@ export interface BrEventPlan {
   iof: number;
   fees: number;
   allocations: BrAllocationPlan[];
+  /** The income tax was worked out here, not copied from the statement. */
+  incomeTaxEstimated: boolean;
   /** The gross balance left on a purchase redeemed in part by value. */
   balanceLeft: { applicationId: string; grossBalance: number } | null;
+}
+
+/** The contracted terms a movement is checked against. */
+export type BrMovementTerms = BrTaxTerms &
+  Partial<Pick<BrAsset, "liquidity" | "graceEndDate">>;
+
+/** A redemption the contract does not admit is refused (unknown admits). */
+function assertRedeemable(terms: BrMovementTerms, date: string): void {
+  if (terms.liquidity === "AT_MATURITY") {
+    refuse("onlyAtMaturity", "This title is redeemed at maturity only");
+  }
+  if (
+    terms.liquidity === "AFTER_GRACE" &&
+    terms.graceEndDate &&
+    date < terms.graceEndDate
+  ) {
+    refuse("inGracePeriod", "This title is still in its grace period");
+  }
+}
+
+/**
+ * A fund is redeemed at its average cost: every open purchase gives the same
+ * fraction of its quotas and of its cost.
+ */
+function redeemAverage(
+  input: BrEventInputDto,
+  open: readonly BrLot[],
+): BrAllocationPlan[] {
+  if (!input.quantity) refuse("quantityRequired", "Inform the quantity");
+  if (open.some((lot) => lot.quantity === null)) {
+    refuse(
+      "quantityUnknown",
+      "A purchase has no quantity; undo its opening balance and enter it again",
+    );
+  }
+  const held = open.map((lot) => lot.quantity as number);
+  const total = sumMoney(held, UNIT_PLACES);
+  if (input.quantity > total) {
+    refuse("quantityAbove", "The quantity is larger than what you hold");
+  }
+  if (input.quantity >= total) return open.map(whole);
+  const parts = prorate(input.quantity, held, UNIT_PLACES);
+  return open.map((lot, index) => ({
+    applicationId: lot.id,
+    quantity: parts[index],
+    principal:
+      lot.principal === null
+        ? null
+        : roundMoney((lot.principal * input.quantity!) / total),
+    closes: false,
+  }));
 }
 
 function refuse(key: string, fallback: string): never {
@@ -85,6 +144,7 @@ function redeemUnits(
   open: readonly BrLot[],
 ): BrAllocationPlan[] {
   if (!input.quantity) refuse("quantityRequired", "Inform the quantity");
+  if (product === "FUND") return redeemAverage(input, open);
   // Tesouro Direto sells the oldest purchase first (specification 4).
   const chosen =
     product === "TESOURO_DIRETO" || !input.applicationId
@@ -132,14 +192,22 @@ function redeemUnits(
  */
 export function planEvent(
   input: BrEventInputDto,
-  product: BrProduct,
+  terms: BrMovementTerms,
   lots: readonly BrLot[],
 ): BrEventPlan {
+  const { product } = terms;
   const type = input.eventType;
   if (!BR_PRODUCT_EVENTS[product]?.includes(type)) {
     refuse("eventNotAllowed", "This product does not admit this movement");
   }
   assertNotInFuture(input.tradeDate);
+  if (type === "REDEMPTION") assertRedeemable(terms, input.tradeDate);
+  if (
+    type === "COME_COTAS" &&
+    (terms.comeCotas === "NOT_SUBJECT" || terms.comeCotas === "NOT_APPLICABLE")
+  ) {
+    refuse("eventNotAllowed", "This product does not admit this movement");
+  }
   const money = (value: number | null | undefined) =>
     value == null ? 0 : roundMoney(value);
   const plan: BrEventPlan = {
@@ -150,6 +218,7 @@ export function planEvent(
     iof: money(input.iof),
     fees: money(input.fees),
     allocations: [],
+    incomeTaxEstimated: false,
     balanceLeft: null,
   };
   if (type === "BUY") {
@@ -249,6 +318,14 @@ export function planEvent(
           plan.balanceLeft = { applicationId: lot.id, grossBalance: left };
         }
       }
+    }
+  }
+  // A tax left blank on a stock fund is worked out from the average cost.
+  if (type === "REDEMPTION" && input.incomeTax == null && isEquityFund(terms)) {
+    const costs = totalOf(plan.allocations.map((part) => part.principal));
+    if (costs !== null) {
+      plan.incomeTax = estimateEquityTax(plan.gross, costs);
+      plan.incomeTaxEstimated = true;
     }
   }
   const touched = new Set(plan.allocations.map((part) => part.applicationId));

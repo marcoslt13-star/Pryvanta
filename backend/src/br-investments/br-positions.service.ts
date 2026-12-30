@@ -14,6 +14,7 @@ import { moneyDecimalsFor, roundMoney } from "../common/round.util";
 import { Currency } from "../currencies/entities/currency.entity";
 import { tr } from "../i18n/translate";
 import { InvestmentTransaction } from "../securities/entities/investment-transaction.entity";
+import { replayLots } from "./br-ledger.rules";
 import { assertBrazilMarketEnabled } from "./br-market.util";
 import {
   assertBalancesConsistent,
@@ -23,14 +24,17 @@ import {
   openingTotals,
   toOpeningRows,
 } from "./br-position.rules";
+import { quotaBalances } from "./br-quota-balance.rules";
 import {
   BrBalancesDto,
   BrConfirmOpeningLoadDto,
   BrOpeningLoadDto,
+  BrQuotaValueDto,
 } from "./dto/br-position.dto";
 import { BrApplication } from "./entities/br-application.entity";
 import { BrAsset } from "./entities/br-asset.entity";
 import { BrEventAllocation } from "./entities/br-event-allocation.entity";
+import { BrEvent } from "./entities/br-event.entity";
 import { BrOpeningLoad } from "./entities/br-opening-load.entity";
 import { BrValuation } from "./entities/br-valuation.entity";
 
@@ -343,6 +347,15 @@ export class BrPositionsService {
     return withScopedDb(this.dataSource, async (m) => {
       await assertBrazilMarketEnabled(m, userId);
       assertNotInFuture(input.valuationDate);
+      const funds = input.funds ?? [];
+      if (input.rows.length === 0 && funds.length === 0) {
+        throw new BadRequestException(
+          tr(
+            "errors.brInvestments.balanceRequired",
+            "Inform the gross or the net balance",
+          ),
+        );
+      }
       const ids = input.rows.map((row) => row.applicationId);
       const found = await m
         .getRepository(BrApplication)
@@ -398,6 +411,10 @@ export class BrPositionsService {
           createdAt: new Date(),
         });
       }
+      // A fund informed by its quota value: every open purchase follows it.
+      for (const [, fund] of funds.entries()) {
+        writes.push(...(await this.fundBalances(m, userId, fund, input)));
+      }
       if (writes.length > 0) {
         await m
           .getRepository(BrValuation)
@@ -405,6 +422,73 @@ export class BrPositionsService {
       }
       return this.list(m, userId);
     });
+  }
+
+  private async fundBalances(
+    m: EntityManager,
+    userId: string,
+    fund: BrQuotaValueDto,
+    input: BrBalancesDto,
+  ): Promise<Partial<BrValuation>[]> {
+    const where = {
+      userId,
+      assetId: fund.assetId,
+      accountId: fund.accountId,
+    };
+    const asset = await m
+      .getRepository(BrAsset)
+      .findOne({ where: { id: fund.assetId, userId } });
+    const applications = await m
+      .getRepository(BrApplication)
+      .find({ where, order: { applicationDate: "ASC", id: "ASC" } });
+    if (!asset || asset.product !== "FUND" || applications.length === 0) {
+      throw new NotFoundException(
+        tr("errors.brInvestments.assetNotFound", "Asset not found"),
+      );
+    }
+    const events = await m.getRepository(BrEvent).find({ where });
+    const allocations = await m.getRepository(BrEventAllocation).find({
+      where: { userId, applicationId: In(applications.map((a) => a.id)) },
+    });
+    const open = replayLots(applications, events, allocations, []).filter(
+      (lot) => !lot.closed,
+    );
+    if (
+      open.some(
+        (lot) =>
+          lot.applicationDate !== null &&
+          lot.applicationDate > input.valuationDate,
+      )
+    ) {
+      throw new BadRequestException(
+        tr(
+          "errors.brInvestments.dateAfterReference",
+          "A purchase cannot be later than the date of the balance",
+        ),
+      );
+    }
+    const balances = quotaBalances(
+      open,
+      asset,
+      fund.quotaValue,
+      input.valuationDate,
+    );
+    if (balances === null) {
+      throw new BadRequestException(
+        tr(
+          "errors.brInvestments.quantityUnknown",
+          "A purchase has no quantity; undo its opening balance and enter it again",
+        ),
+      );
+    }
+    return balances.map((balance) => ({
+      ...balance,
+      userId,
+      valuationDate: input.valuationDate,
+      iof: null,
+      custodyFee: null,
+      createdAt: new Date(),
+    }));
   }
 
   private async assertNoMovements(

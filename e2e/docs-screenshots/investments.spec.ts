@@ -121,9 +121,9 @@ test("portfolio-holdings", async () => {
 test("investment-transaction-form", async () => {
   await openInvestments();
   await page.getByRole("button", { name: "+ New Transaction" }).click();
-  await page.getByRole("button", { name: "Investment Transaction" }).click();
+  await page.getByRole("button", { name: "Stocks and ETFs" }).click();
   const dialog = page.getByRole("dialog", {
-    name: "New Investment Transaction",
+    name: "Stocks and ETFs",
   });
   await expect(dialog).toBeVisible();
   await chooseIconSelectOption(dialog.getByLabel("Brokerage Account"), {
@@ -155,9 +155,9 @@ test("investment-transaction-form", async () => {
 test("investment-dividend-charges", async () => {
   await openInvestments();
   await page.getByRole("button", { name: "+ New Transaction" }).click();
-  await page.getByRole("button", { name: "Investment Transaction" }).click();
+  await page.getByRole("button", { name: "Stocks and ETFs" }).click();
   const dialog = page.getByRole("dialog", {
-    name: "New Investment Transaction",
+    name: "Stocks and ETFs",
   });
   await expect(dialog).toBeVisible();
   await chooseIconSelectOption(dialog.getByLabel("Brokerage Account"), {
@@ -210,9 +210,9 @@ async function discard(dialog: Locator): Promise<void> {
 test("investment-quick-fill", async () => {
   await openInvestments();
   await page.getByRole("button", { name: "+ New Transaction" }).click();
-  await page.getByRole("button", { name: "Investment Transaction" }).click();
+  await page.getByRole("button", { name: "Stocks and ETFs" }).click();
   const dialog = page.getByRole("dialog", {
-    name: "New Investment Transaction",
+    name: "Stocks and ETFs",
   });
   await expect(dialog).toBeVisible();
   await chooseIconSelectOption(dialog.getByLabel("Brokerage Account"), {
@@ -422,12 +422,15 @@ test("investments-floating-bar", async () => {
 
 /** The demo's traded call, whose OCC symbol moves with the seed's date. */
 async function demoCallSymbol(): Promise<string> {
-  const securities = await apiFor(page).get<
-    { symbol: string; securityType: string | null }[]
-  >("/securities");
+  const securities =
+    await apiFor(page).get<{ symbol: string; securityType: string | null }[]>(
+      "/securities",
+    );
   const call = securities.find((s) => s.securityType === "OPTION");
   if (!call) {
-    throw new Error("The demo data has no traded option; run the demo seed from this branch.");
+    throw new Error(
+      "The demo data has no traded option; run the demo seed from this branch.",
+    );
   }
   return call.symbol;
 }
@@ -437,9 +440,8 @@ async function demoCallSymbol(): Promise<string> {
  * option reads with its currency, so a label match would depend on that.
  */
 async function usBrokerageId(): Promise<string> {
-  const accounts = await apiFor(page).get<{ id: string; name: string }[]>(
-    "/accounts",
-  );
+  const accounts =
+    await apiFor(page).get<{ id: string; name: string }[]>("/accounts");
   const account = accounts.find(
     (a) => a.name === "US Stock Portfolio - Brokerage",
   );
@@ -463,9 +465,9 @@ test("option-exercise-form", async () => {
   const symbol = await demoCallSymbol();
   await openInvestments();
   await page.getByRole("button", { name: "+ New Transaction" }).click();
-  await page.getByRole("button", { name: "Investment Transaction" }).click();
+  await page.getByRole("button", { name: "Stocks and ETFs" }).click();
   const dialog = page.getByRole("dialog", {
-    name: "New Investment Transaction",
+    name: "Stocks and ETFs",
   });
   await expect(dialog).toBeVisible();
   await chooseIconSelectOption(dialog.getByLabel("Brokerage Account"), {
@@ -523,7 +525,10 @@ test("employee-option-grant-form", async () => {
 test("employee-option-exercise-form", async () => {
   const panel = await employeeOptionsPanel();
   // Each grant's Exercise button is named for its grant.
-  await panel.getByRole("button", { name: /^Exercise / }).first().click();
+  await panel
+    .getByRole("button", { name: /^Exercise / })
+    .first()
+    .click();
   const dialog = page.getByRole("dialog", {
     name: "Exercise employee options",
   });

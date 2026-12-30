@@ -10,6 +10,7 @@ import {
   firstBrBalanceDate,
   loadBrRows,
 } from "../br-investments/br-market-value";
+import { BrSeries, loadBrSeries } from "../br-investments/br-series";
 import { AsyncResource } from "async_hooks";
 import { Cron, CronExpression } from "@nestjs/schedule";
 import { DataSource, In, LessThanOrEqual } from "typeorm";
@@ -255,6 +256,16 @@ export interface DailyPositions {
    * cash accounts that have a balance for the day (`cashComplete`).
    */
   cashByCurrency: Map<string, number>;
+  /** The Brazilian titles of the day; they are not securities. */
+  brTitles: {
+    assetId: string;
+    name: string;
+    /** In the title's own currency. */
+    amount: number;
+    currencyCode: string;
+    /** In the series' currency; `null` when no rate converted it. */
+    converted: FxConversion | null;
+  }[];
 }
 
 export interface DailyInvestmentsWithPositions {
@@ -1995,7 +2006,15 @@ export class NetWorthService {
     });
     if (eligibleSnapshots.length === 0) return result;
 
-    const accountIds = [...new Set(eligibleSnapshots.map((s) => s.account_id))];
+    const candidates = [...new Set(eligibleSnapshots.map((s) => s.account_id))];
+    // A Brazilian account's first month is its stored market value: its
+    // titles are in no investment transaction, so a seed would read zero.
+    const br = await withScopedDb(this.dataSource, (m) =>
+      loadBrSeries(m, userId, candidates),
+    );
+    const brAccounts = new Set(br.flows.map((flow) => flow.accountId));
+    const accountIds = candidates.filter((id) => !brAccounts.has(id));
+    if (accountIds.length === 0) return result;
 
     const firstMonthRows = await this.scopedQuery<FirstMonthRow>(
       `SELECT account_id, MIN(month)::DATE as first_month
@@ -2527,6 +2546,10 @@ export class NetWorthService {
       acctCurrency.set(a.id, a.currency_code);
     }
 
+    const br = await withScopedDb(this.dataSource, (m) =>
+      loadBrSeries(m, userId, brokerageIds),
+    );
+
     const folded = await this.computeWithRateFill(
       async () =>
         this.foldDailyInvestments(
@@ -2542,6 +2565,7 @@ export class NetWorthService {
             acctCurrency,
             defaultCurrency,
             collectPositions,
+            br,
           },
         ),
       (result) => result.series,
@@ -2565,6 +2589,7 @@ export class NetWorthService {
       defaultCurrency: string;
       /** Also record what each day was folded from; see `DailyPositions`. */
       collectPositions?: boolean;
+      br: BrSeries;
     },
   ): {
     series: DailyInvestmentValue[];
@@ -2582,6 +2607,7 @@ export class NetWorthService {
       acctCurrency,
       defaultCurrency,
       collectPositions = false,
+      br,
     } = input;
 
     // Replay holdings per-account day by day and compute market value
@@ -2633,6 +2659,7 @@ export class NetWorthService {
             closes: new Map(),
             closeValues: new Map(),
             cashByCurrency: new Map(),
+            brTitles: [],
           }
         : null;
 
@@ -2698,6 +2725,28 @@ export class NetWorthService {
             dayPositions?.closeValues.set(secId, null);
           }
         }
+      }
+
+      for (const title of br.on(dateStr)) {
+        if (title.value === null) {
+          unpricedSecurityIds.add(title.assetId);
+          continue;
+        }
+        const converted = this.convertCurrency(
+          title.value,
+          title.currencyCode,
+          defaultCurrency,
+          dateStr,
+          rateIndex,
+        );
+        dayValue.add(converted, title.currencyCode, defaultCurrency);
+        dayPositions?.brTitles.push({
+          assetId: title.assetId,
+          name: title.name,
+          amount: title.value,
+          currencyCode: title.currencyCode,
+          converted,
+        });
       }
 
       // Everything above is the invested part; everything below is cash. The
@@ -2829,6 +2878,14 @@ export class NetWorthService {
       .filter((a) => isValuationCashAccount(a))
       .map((a) => a.id);
 
+    const br = await withScopedDb(this.dataSource, (m) =>
+      loadBrSeries(
+        m,
+        userId,
+        investAccounts.map((a) => a.id),
+      ),
+    );
+
     // Investment transactions from inception up to the window end, so holdings
     // can be replayed forward to each sample point.
     const invTxs: ReplayTransactionRow[] =
@@ -2942,6 +2999,7 @@ export class NetWorthService {
             cashIds,
             cashBalances,
             acctCurrency,
+            br,
           },
         ),
       (breakdown) => breakdown.points,
@@ -2965,6 +3023,7 @@ export class NetWorthService {
       cashIds: string[];
       cashBalances: Map<string, Map<string, number>>;
       acctCurrency: Map<string, string>;
+      br: BrSeries;
     },
   ): InvestmentBreakdown {
     const {
@@ -2980,7 +3039,10 @@ export class NetWorthService {
       cashIds,
       cashBalances,
       acctCurrency,
+      br,
     } = input;
+    // Each title has its own band, labelled as a security is.
+    const bandSecurities = new Map(securityMap);
 
     // --- Replay holdings, accumulating per security --------------------------
     const holdings = new Map<string, number>(); // securityId -> quantity
@@ -3076,6 +3138,35 @@ export class NetWorthService {
         valuesBySec.set(secId, held);
       }
 
+      for (const title of br.on(valuationDate)) {
+        const id = `br:${title.assetId}`;
+        if (title.value === null) {
+          unpricedSecurityIds.add(title.assetId);
+          continue;
+        }
+        const value = this.convertCurrency(
+          title.value,
+          title.currencyCode,
+          defaultCurrency,
+          valuationDate,
+          rateIndex,
+        );
+        if (value === null) {
+          missingPairs.add(`${title.currencyCode}->${defaultCurrency}`);
+          pointMissingPairs.add(`${title.currencyCode}->${defaultCurrency}`);
+          continue;
+        }
+        const held = valuesBySec.get(id) ?? new FxAggregate();
+        held.addConverted(value);
+        valuesBySec.set(id, held);
+        bandSecurities.set(id, {
+          id,
+          symbol: title.name,
+          name: title.name,
+          currencyCode: title.currencyCode,
+        } as Security);
+      }
+
       // Cash maps are keyed by the sample date itself: day strings for daily,
       // month-first strings for monthly. The walk is over the accounts IN
       // SCOPE, not over the maps the query returned: an account with no row for
@@ -3121,7 +3212,7 @@ export class NetWorthService {
 
     const { series, points } = this.groupSecurityBreakdown(
       ungrouped,
-      securityMap,
+      bandSecurities,
       limit,
       places,
     );
@@ -3238,12 +3329,20 @@ export class NetWorthService {
              WHERE it.account_id = ANY($1::UUID[])
                AND it.status != 'VOID'
              GROUP BY it.account_id
+          ),
+          first_br AS (
+            SELECT ba.account_id, MIN(v.valuation_date) AS d
+              FROM br_valuations v
+              JOIN br_applications ba ON ba.id = v.application_id
+             WHERE ba.account_id = ANY($1::UUID[])
+             GROUP BY ba.account_id
           )
-          SELECT TO_CHAR(LEAST(ft.d, fi.d), 'YYYY-MM-DD') AS first_d,
+          SELECT TO_CHAR(LEAST(ft.d, fi.d, fb.d), 'YYYY-MM-DD') AS first_d,
                  TO_CHAR(s.created_at, ${UTC_INSTANT_TEXT_FORMAT}) AS created_at
             FROM scoped s
             LEFT JOIN first_tx ft ON ft.account_id = s.id
-            LEFT JOIN first_inv fi ON fi.account_id = s.id`,
+            LEFT JOIN first_inv fi ON fi.account_id = s.id
+            LEFT JOIN first_br fb ON fb.account_id = s.id`,
         [accountIds],
       );
     const inception = await withScopedDb(this.dataSource, (m) =>

@@ -25,7 +25,12 @@ import { createLogger } from '@/lib/logger';
 import { useMobileAddAction } from '@/store/mobileAddActionStore';
 import { Account } from '@/types/account';
 import { BrAsset } from '@/types/br-asset';
-import { BrBalancesData, BrOpeningLoadData, BrPosition } from '@/types/br-position';
+import {
+  BrBalancesData,
+  BrOpeningLoadData,
+  BrPortfolioTitle,
+  BrPosition,
+} from '@/types/br-position';
 
 const logger = createLogger('BrPositions');
 
@@ -47,6 +52,7 @@ interface Data {
   positions: BrPosition[];
   assets: BrAsset[];
   accounts: Account[];
+  titles: BrPortfolioTitle[];
 }
 
 function BrPositions() {
@@ -60,8 +66,15 @@ function BrPositions() {
   const [toUndo, setToUndo] = useState<{ loadId: string; name: string } | null>(null);
 
   useEffect(() => {
-    Promise.all([brPositionsApi.getAll(), brAssetsApi.getAll(), accountsApi.getAll()])
-      .then(([positions, assets, accounts]) => setData({ positions, assets, accounts }))
+    Promise.all([
+      brPositionsApi.getAll(),
+      brAssetsApi.getAll(),
+      accountsApi.getAll(),
+      brPositionsApi.getPortfolio(),
+    ])
+      .then(([positions, assets, accounts, portfolio]) =>
+        setData({ positions, assets, accounts, titles: portfolio.titles }),
+      )
       .catch((error) => {
         setLoadFailed(true);
         toast.error(getErrorMessage(error, t('positions.loadFailed')));

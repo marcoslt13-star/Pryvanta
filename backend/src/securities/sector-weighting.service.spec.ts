@@ -1,3 +1,4 @@
+import { BrApplication } from "../br-investments/entities/br-application.entity";
 import { FxConversion } from "../common/fx-conversion";
 import { SectorWeightingService } from "./sector-weighting.service";
 import { Security } from "./entities/security.entity";
@@ -111,6 +112,7 @@ describe("SectorWeightingService", () => {
       [Holding, holdingsRepo],
       [Account, accountsRepo],
       [UserPreference, prefsRepo],
+      [BrApplication, { find: jest.fn().mockResolvedValue([]) }],
     ]);
     manager = managerMock;
     manager.query.mockResolvedValue([]);

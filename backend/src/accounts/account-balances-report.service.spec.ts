@@ -1,6 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { DataSource } from "typeorm";
 import { AccountBalancesReportService } from "./account-balances-report.service";
+import { BrApplication } from "../br-investments/entities/br-application.entity";
 import { createScopedDbMocks } from "../test-helpers/scoped-db-testing";
 import {
   ProvisionalLegFixture,
@@ -186,7 +187,10 @@ describe("AccountBalancesReportService", () => {
     preferencesRepo = {
       findOne: jest.fn().mockResolvedValue({ defaultCurrency: "CAD" }),
     };
-    const mocks = createScopedDbMocks([[UserPreference, preferencesRepo]]);
+    const mocks = createScopedDbMocks([
+      [UserPreference, preferencesRepo],
+      [BrApplication, { find: jest.fn().mockResolvedValue([]) }],
+    ]);
     query = mocks.manager.query;
 
     // Nothing to fetch by default: the provider is only reached for a pair the

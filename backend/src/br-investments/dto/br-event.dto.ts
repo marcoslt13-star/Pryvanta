@@ -2,6 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import {
   IsBoolean,
   IsIn,
+  IsNumber,
   IsOptional,
   IsString,
   IsUUID,
@@ -88,6 +89,31 @@ export class BrEventInputDto {
   @MaxLength(500)
   @SanitizeHtml()
   note?: string | null;
+
+  @ApiPropertyOptional({
+    description: "Account the money moves in; absent records history only",
+  })
+  @IsOptional()
+  @IsUUID()
+  cashAccountId?: string | null;
+
+  /** A fund's quota value on the day. */
+  @Amount()
+  quotaValue?: number | null;
+
+  /** Gross balance after the movement, when the statement shows it. */
+  @Amount()
+  balanceGross?: number | null;
+
+  @Amount()
+  balanceNet?: number | null;
+
+  @ApiPropertyOptional({ description: "Percent contracted on a purchase" })
+  @IsOptional()
+  @IsNumber({ maxDecimalPlaces: 4 })
+  @Min(-100)
+  @Max(10000)
+  contractedRate?: number | null;
 }
 
 export class BrConfirmEventDto extends BrEventInputDto {

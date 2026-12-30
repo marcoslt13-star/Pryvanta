@@ -3,6 +3,8 @@ import { invalidateBalanceCaches } from './apiCache';
 import {
   BrBalancesData,
   BrMovement,
+  BrMovementData,
+  BrMovementPreview,
   BrOpeningLoadData,
   BrOpeningPreview,
   BrPortfolioTitle,
@@ -35,6 +37,16 @@ export const brPositionsApi = {
   },
   removeLoad: async (loadId: string): Promise<void> => {
     await apiClient.delete(`${PATH}/opening-loads/${loadId}`);
+    invalidateBalanceCaches();
+  },
+  previewMovement: async (data: BrMovementData): Promise<BrMovementPreview> =>
+    (await apiClient.post<BrMovementPreview>(`${PATH}/events/preview`, data)).data,
+  confirmMovement: async (data: BrMovementData, idempotencyKey: string): Promise<void> => {
+    await apiClient.post(`${PATH}/events`, { ...data, idempotencyKey });
+    invalidateBalanceCaches();
+  },
+  reverseMovement: async (id: string, reason: string, idempotencyKey: string): Promise<void> => {
+    await apiClient.post(`${PATH}/events/${id}/reversal`, { reason, idempotencyKey });
     invalidateBalanceCaches();
   },
   updateBalances: async (data: BrBalancesData): Promise<BrPosition[]> => {

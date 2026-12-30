@@ -48,7 +48,10 @@ export async function isInvestmentCashLeg(
 ): Promise<boolean> {
   const rows: { id: string }[] = await m.query(
     // includes VOID rows: records read -- ownership, not effect.
-    `SELECT id FROM investment_transactions WHERE transaction_id = $1 LIMIT 1`,
+    // A Brazilian movement owns its account entry the same way (INV-BR-005).
+    `SELECT id FROM investment_transactions WHERE transaction_id = $1
+     UNION ALL SELECT id FROM br_events WHERE cash_transaction_id = $1
+     LIMIT 1`,
     [transactionId],
   );
   return rows.length > 0;

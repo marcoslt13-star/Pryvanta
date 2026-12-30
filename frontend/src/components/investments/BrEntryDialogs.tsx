@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import toast from 'react-hot-toast';
 import { BrOpeningDialog } from '@/components/br-investments/BrOpeningDialog';
+import { BrReversalDialog } from '@/components/br-investments/BrReversalDialog';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { brEntryDeletion } from '@/lib/br-load';
 import { brPositionsApi } from '@/lib/br-positions';
@@ -10,7 +11,7 @@ import type { BrTitleEntry } from '@/lib/br-title-entries';
 import { getErrorMessage } from '@/lib/errors';
 
 export interface BrEntryRequest {
-  kind: 'edit' | 'delete';
+  kind: 'edit' | 'delete' | 'reverse';
   entry: BrTitleEntry;
 }
 
@@ -21,7 +22,10 @@ interface Props {
   onChanged: () => void;
 }
 
-/** Edit and delete of an opening line, from the register it is listed in. */
+/**
+ * Edit and delete of an opening line, and the reversal of a movement, from the
+ * register they are listed in.
+ */
 export function BrEntryDialogs({ request, onClose, onChanged }: Props) {
   const t = useTranslations('brInvestments');
   const tc = useTranslations('common');
@@ -44,6 +48,9 @@ export function BrEntryDialogs({ request, onClose, onChanged }: Props) {
 
   return (
     <>
+      {request?.kind === 'reverse' && (
+        <BrReversalDialog entry={request.entry} onClose={onClose} onReversed={onChanged} />
+      )}
       {request?.kind === 'edit' && request.entry.loadId && (
         <BrOpeningDialog loadId={request.entry.loadId} onClose={onClose} onSaved={onChanged} />
       )}

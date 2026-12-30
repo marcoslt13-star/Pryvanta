@@ -71,7 +71,9 @@ export function brokerageExclusionForSql(accountAlias: string): string {
 export function investmentLinkedTransactionExclusion(
   transactionAlias: string,
 ): string {
-  return `NOT EXISTS (SELECT 1 ${investmentLinkSource(transactionAlias)})`;
+  // A Brazilian movement's cash leg is the same kind of row (INV-BR-005).
+  // Parenthesised: a caller negates the whole predicate.
+  return `(NOT EXISTS (SELECT 1 ${investmentLinkSource(transactionAlias)}) AND NOT EXISTS (SELECT 1 FROM br_events be WHERE be.cash_transaction_id = ${transactionAlias}.id))`;
 }
 
 /**

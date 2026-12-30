@@ -1173,7 +1173,8 @@ export class TransactionBulkUpdateService {
       // remove, before anything is written.
       const ownedLegs: { transaction_id: string }[] = await m.query(
         // includes VOID rows: records read -- ownership, not effect.
-        `SELECT transaction_id FROM investment_transactions WHERE transaction_id = ANY($1)`,
+        `SELECT transaction_id FROM investment_transactions WHERE transaction_id = ANY($1)
+         UNION ALL SELECT cash_transaction_id FROM br_events WHERE cash_transaction_id = ANY($1)`,
         [[...locked.keys()]],
       );
       if (ownedLegs.length > 0) throw investmentCashLegLockedError();

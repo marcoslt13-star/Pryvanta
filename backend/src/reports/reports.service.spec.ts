@@ -1,4 +1,5 @@
 import { FxConversion } from "../common/fx-conversion";
+import { investmentLinkedTransactionExclusion } from "../common/investment-filter.util";
 import { DataSource } from "typeorm";
 import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
@@ -4464,7 +4465,7 @@ describe("ReportsService", () => {
         const brokerageClause =
           "(account.accountSubType IS NULL OR account.accountSubType != 'INVESTMENT_BROKERAGE')";
         const linkageClause =
-          "NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = transaction.id)";
+          investmentLinkedTransactionExclusion("transaction");
         const explicitClause =
           "transaction.accountId IN (:...explicitReportAccountIds)";
 

@@ -27,6 +27,7 @@ import { InvestmentTransactionList } from '@/components/investments/InvestmentTr
 import { ListBottomPager } from '@/components/ui/ListBottomPager';
 import { NewTransactionButton } from '@/components/investments/NewTransactionButton';
 import { useAuthStore } from '@/store/authStore';
+import { BrMovementDialog } from '@/components/br-investments/BrMovementDialog';
 import { BrOpeningDialog } from '@/components/br-investments/BrOpeningDialog';
 import { RefreshPricesButton } from '@/components/investments/RefreshPricesButton';
 import { InvestmentTransactionForm } from '@/components/investments/InvestmentTransactionForm';
@@ -121,6 +122,8 @@ function InvestmentsContent() {
     usePreferencesStore((s) => s.preferences?.brazilMarketEnabled === true) && !isDelegateView;
   const [showBrOpening, setShowBrOpening] = useState(false);
   const handleNewBrOpening = useCallback(() => setShowBrOpening(true), []);
+  const [showBrMovement, setShowBrMovement] = useState(false);
+  const handleNewBrMovement = useCallback(() => setShowBrMovement(true), []);
   const titleCount = countListedTitles(titles, data.transactionFilters);
   // An undo or a redo is a write that happened elsewhere, so it refreshes the
   // page the same way a write made here does -- both registers, the summary,
@@ -368,6 +371,12 @@ function InvestmentsContent() {
       ...(canEnterBrOpening
         ? [
             {
+              key: 'brMovement',
+              label: tBr('movement.heading'),
+              taskLabel: tBr('movement.heading'),
+              run: handleNewBrMovement,
+            },
+            {
               key: 'brOpening',
               label: tBr('opening.title'),
               taskLabel: tBr('opening.title'),
@@ -376,7 +385,7 @@ function InvestmentsContent() {
           ]
         : []),
     ],
-    [t, tBr, handleNewInvestmentTransaction, handleNewCashTransaction, canEnterBrOpening, handleNewBrOpening],
+    [t, tBr, handleNewInvestmentTransaction, handleNewCashTransaction, canEnterBrOpening, handleNewBrOpening, handleNewBrMovement],
   );
   useMobileAddChoices(t('page.newTransaction'), mobileAddChoices);
 
@@ -440,6 +449,7 @@ function InvestmentsContent() {
                 onNewCash={handleNewCashTransaction}
                 onNewEmployeeOption={handleNewEmployeeOption}
                 onNewBrOpening={canEnterBrOpening ? handleNewBrOpening : undefined}
+                onNewBrMovement={canEnterBrOpening ? handleNewBrMovement : undefined}
               />
             }
           />
@@ -770,6 +780,13 @@ function InvestmentsContent() {
       </main>
 
       {/* Transaction Form Modal */}
+      {showBrMovement && (
+        <BrMovementDialog
+          onClose={() => setShowBrMovement(false)}
+          onSaved={refreshAfterWrite}
+        />
+      )}
+
       {showBrOpening && (
         <BrOpeningDialog
           onClose={() => setShowBrOpening(false)}

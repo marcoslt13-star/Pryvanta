@@ -186,6 +186,23 @@ export class BrBalanceRowDto {
   custodyFee?: number | null;
 }
 
+/** A fund informed by its quota value alone. */
+export class BrQuotaValueDto {
+  @ApiProperty()
+  @IsUUID()
+  assetId: string;
+
+  @ApiProperty()
+  @IsUUID()
+  accountId: string;
+
+  @ApiProperty()
+  @IsMoneyAmount()
+  @Min(0.00000001)
+  @Max(MAX_AMOUNT)
+  quotaValue: number;
+}
+
 export class BrBalancesDto {
   @ApiProperty()
   @IsCalendarDate()
@@ -193,9 +210,16 @@ export class BrBalancesDto {
 
   @ApiProperty({ type: [BrBalanceRowDto] })
   @IsArray()
-  @ArrayMinSize(1)
   @ArrayMaxSize(MAX_ROWS)
   @ValidateNested({ each: true })
   @Type(() => BrBalanceRowDto)
   rows: BrBalanceRowDto[];
+
+  @ApiPropertyOptional({ type: [BrQuotaValueDto] })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(MAX_ROWS)
+  @ValidateNested({ each: true })
+  @Type(() => BrQuotaValueDto)
+  funds?: BrQuotaValueDto[];
 }

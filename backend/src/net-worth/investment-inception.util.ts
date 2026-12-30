@@ -26,13 +26,21 @@ export async function loadFirstInvestmentDate(
   if (accountIds.length === 0) return null;
   const rows = returnedRows<{ date: string | null }>(
     await query(
-      `SELECT TO_CHAR(MIN(it.transaction_date), 'YYYY-MM-DD') AS date
-         FROM investment_transactions it
-        WHERE it.user_id = $1
-          AND it.account_id = ANY($2::UUID[])
-          -- Rows as EFFECTS: renders it.status != 'VOID', because a void
-          -- row records something that did not happen.
-          AND ${investmentEffectStatusSql("it")}`,
+      `SELECT TO_CHAR(LEAST(
+         (SELECT MIN(it.transaction_date)
+            FROM investment_transactions it
+           WHERE it.user_id = $1
+             AND it.account_id = ANY($2::UUID[])
+             -- Rows as EFFECTS: renders it.status != 'VOID', because a void
+             -- row records something that did not happen.
+             AND ${investmentEffectStatusSql("it")}),
+         -- A Brazilian title is in the series from its first balance.
+         (SELECT MIN(v.valuation_date)
+            FROM br_valuations v
+            JOIN br_applications ba ON ba.id = v.application_id
+           WHERE ba.user_id = $1
+             AND ba.account_id = ANY($2::UUID[]))
+       ), 'YYYY-MM-DD') AS date`,
       [userId, accountIds],
     ),
   );

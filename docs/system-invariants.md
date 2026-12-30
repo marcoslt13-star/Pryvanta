@@ -309,6 +309,7 @@ implied.
 | INV-BUDGET-007 | A line's plan for a month is its month amount when one is stored, else its amount, on every surface that reads it | enforced |
 | INV-BR-001 | A recorded Brazilian movement is never changed; a correction reverses it | enforced |
 | INV-BR-002 | A purchase never gives out more than it holds | enforced |
+| INV-BR-005 | A Brazilian movement's cash leg is neither income nor expense, and only the movement removes it | partial |
 | INV-BR-004 | An account holds Brazilian positions or international holdings, never both | enforced |
 | INV-BR-007 | An opening load moves no money and creates no income | enforced |
 | INV-BR-008 | Retrying an opening load confirmation writes once | enforced |
@@ -14430,6 +14431,20 @@ Crash semantics     Nothing is written by a refused movement.
 Failure response    400 naming what is short.
 Required tests      PG integration.
 Status              enforced
+```
+
+### INV-BR-005 -- a Brazilian movement's cash leg is neither income nor expense
+
+```text
+Statement           The account entry a movement posts is excluded from income and expense, and only the movement changes or removes it.
+Source of truth     br_events.cash_transaction_id.
+Enforcement         investmentLinkedTransactionExclusion(); isInvestmentCashLeg() and the bulk delete refuse an edit or delete; a reversal removes the entry.
+Concurrency scope   row
+Retry semantics     The confirmation writes once by idempotency key.
+Crash semantics     Entry and movement commit together or not at all.
+Failure response    400 investmentCashLegLocked.
+Required tests      Unit on the exclusion; PG integration not yet written.
+Status              partial
 ```
 
 ### INV-BR-004 -- one account, one market

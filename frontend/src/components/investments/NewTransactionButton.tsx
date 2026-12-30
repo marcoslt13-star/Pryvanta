@@ -13,6 +13,8 @@ interface NewTransactionButtonProps {
   onNewEmployeeOption?: () => void;
   /** Opens the opening position of Brazilian titles; offered only when given. */
   onNewBrOpening?: () => void;
+  /** Opens the movements of Brazilian titles; offered only when given. */
+  onNewBrMovement?: () => void;
 }
 
 const menuItemClass =
@@ -23,6 +25,7 @@ export function NewTransactionButton({
   onNewCash,
   onNewEmployeeOption,
   onNewBrOpening,
+  onNewBrMovement,
 }: NewTransactionButtonProps) {
   const t = useTranslations('investments');
   const tb = useTranslations('brInvestments');
@@ -55,6 +58,11 @@ export function NewTransactionButton({
     onNewEmployeeOption?.();
   };
 
+  const handleBrMovement = () => {
+    close();
+    onNewBrMovement?.();
+  };
+
   const handleBrOpening = () => {
     close();
     onNewBrOpening?.();
@@ -81,10 +89,15 @@ export function NewTransactionButton({
           </button>
           <button
             onClick={handleCash}
-            className={`${menuItemClass} ${onNewEmployeeOption || onNewBrOpening ? '' : 'rounded-b-md'}`}
+            className={`${menuItemClass} ${onNewEmployeeOption || onNewBrOpening || onNewBrMovement ? '' : 'rounded-b-md'}`}
           >
             {t('newTransactionButton.cashTransaction')}
           </button>
+          {onNewBrMovement && (
+            <button onClick={handleBrMovement} className={menuItemClass}>
+              {tb('movement.heading')}
+            </button>
+          )}
           {onNewBrOpening && (
             <button
               onClick={handleBrOpening}

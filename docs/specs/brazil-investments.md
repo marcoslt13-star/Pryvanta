@@ -1,8 +1,9 @@
 # Spec: investments of the Brazilian market
 
-Status: **draft, awaiting approval**. Only the asset registration (stage 1,
-section 2.1) and the existing applications (stage 2: opening load and balance
-update) are implemented; nothing else here is. The user approved the screens
+Status: **draft, awaiting approval**. The asset registration (stage 1,
+section 2.1), the existing applications (stage 2: opening load and balance
+update) and the movements with their account entry (section 4.1) are
+implemented; nothing else here is. The user approved the screens
 of the applications and events on 2026-12-28 (section 12); approving them did not
 authorise implementation; the user authorised stage 2 the same day.
 Source: the user's master specification v3.0 (investments of the Brazilian
@@ -128,6 +129,21 @@ Lots: the user chooses which applications a redemption consumes. A product
 takes a mandatory order only where a documented rule imposes it. Tesouro Direto
 sells the oldest purchase first according to a B3 help page read on 2026-12-28;
 confirm it in the current regulation before implementing.
+
+### 4.1 Movements as implemented (approved 2026-12-30)
+
+- A fund is redeemed at its **average cost**: every open purchase gives the same
+  fraction of its quotas and of its cost. Tesouro Direto stays oldest first;
+  the other products redeem a chosen purchase.
+- A redemption is refused for a title paid at maturity only, and before the end
+  of a grace period.
+- A stock fund (equity tax regime, no come-cotas) has its blank income tax
+  estimated at 15% of the gain over the average cost, and its net balance worked
+  out the same way from a quota value, unless a purchase is younger than 30 days
+  (IOF). No other product's tax is estimated.
+- A fund's balance is informed by its **quota value** alone.
+- The user chooses the account the money moves in, or records history only. A
+  reversal removes the entry and the balances the movement wrote.
 
 A charge deducted from an interest payment or a redemption (B3 custody, broker)
 is a field of that event, never a second event. Income tax and IOF are fields of

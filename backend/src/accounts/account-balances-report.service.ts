@@ -1,3 +1,8 @@
+import {
+  BrAccountValue,
+  brValuesByAccount,
+  loadBrRows,
+} from "../br-investments/br-market-value";
 import { Inject, Injectable, Logger, forwardRef } from "@nestjs/common";
 import { DataSource } from "typeorm";
 import { withScopedDb } from "../common/db/scoped-db";
@@ -434,6 +439,18 @@ export class AccountBalancesReportService {
       heldSecurityIds,
       asOfDate,
     );
+    // Brazilian titles are no security position: their gross balance as of the
+    // date joins the account's market value.
+    const br = brValuesByAccount(
+      await withScopedDb(this.dataSource, (m) =>
+        loadBrRows(
+          m,
+          userId,
+          holdingsAccounts.map((a) => a.id),
+        ),
+      ),
+      asOfDate,
+    );
     const marketValues = this.valuePositions(
       holdingsAccounts,
       positions,
@@ -442,6 +459,7 @@ export class AccountBalancesReportService {
       rates,
       asOfDate,
       bondValues,
+      br,
     );
 
     const display = this.displayRates(
@@ -745,6 +763,7 @@ export class AccountBalancesReportService {
     rates: ResolvedRates,
     asOfDate: string,
     bondValues: ReadonlyMap<string, SecurityValueByAccount | null> = new Map(),
+    br: ReadonlyMap<string, BrAccountValue> = new Map(),
   ): Map<string, AccountValuation> {
     const result = new Map<string, AccountValuation>();
     const lookup = (from: string, to: string) =>
@@ -805,6 +824,17 @@ export class AccountBalancesReportService {
           approximatedPairs.add(`${securityCurrency}->${account.currencyCode}`);
         }
         aggregate.add(converted, securityCurrency, account.currencyCode);
+      }
+
+      // In the account's own currency, which is the title's.
+      const titles = br.get(account.id);
+      if (titles) {
+        aggregate.addConverted(titles.value);
+        for (const title of titles.titles) {
+          if (title.gross === null || title.principal === null) {
+            unpriced.add(title.assetId);
+          }
+        }
       }
 
       const missingRatePairs = aggregate.missingPairs;

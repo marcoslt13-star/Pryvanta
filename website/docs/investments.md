@@ -14,7 +14,7 @@ At the top of the page:
 
 - **All Investment Accounts** -- a multi-select list of your investment accounts. Tick one or more accounts to show only those; every card on the page then names the selection in its title
 - **Refresh** -- fetches the latest prices for your securities (see [Price Updates](#price-updates)). Hover over it to see when prices were last updated
-- **+ New Transaction** -- choose **Investment Transaction** (a buy, sell, dividend and so on) or **Cash Transaction** (a deposit, withdrawal or fee in the account's cash); on a phone or tablet, tap the **+** button in the bar at the bottom of the screen for the same choice
+- **+ New Transaction** -- choose **Stocks and ETFs** (a buy, sell, dividend and so on) or **Cash Transaction** (a deposit, withdrawal or fee in the account's cash); on a phone or tablet, tap the **+** button in the bar at the bottom of the screen for the same choice
 
 > **Tip:** You can open the Investments page already filtered to one account by clicking a brokerage account on the [Accounts](accounts.md) page or a brokerage favourite on the [Dashboard](dashboard.md).
 
@@ -232,7 +232,7 @@ For the biggest daily moves across your holdings at a glance, add the [Top Mover
 ## Creating Investment Transactions
 
 1. Navigate to **Investments**
-2. Click **+ New Transaction** and choose **Investment Transaction** (or use **+ New Brokerage Transaction** in the register)
+2. Click **+ New Transaction** and choose **Stocks and ETFs** (or use **+ New Brokerage Transaction** in the register)
 3. Pick the **Brokerage Account** and the **Transaction Type**
 4. Fill in the details and click **Create Transaction**
 
@@ -477,6 +477,14 @@ On **Investments**, choose **+ New Transaction > Opening balance** to enter what
 - **Review** shows what will be saved, and warns when a purchase looks like one already registered. **Confirm** saves it. **Edit** opens a saved entry already filled in, to correct it. **Undo** removes the whole entry. An entry whose purchases have movements can be neither edited nor undone.
 
 **Update balances** records the gross and net balance from your statement, per purchase. A purchase left blank does not change, and a figure you do not know stays **Not informed**, never zero.
+
+### Movements
+
+With the Brazilian market on, **+ New Transaction > Brazil investments** records a movement of one security: buy, redeem, maturity, interest, return of capital, come-cotas or another expense. Only the movements the security admits are listed, and only the fields that movement has. Choose the account the money leaves or reaches, or **History only** when your account balance already reflects it. The entry is never income or expense, and it can be changed only by reversing the movement: use **Reverse** on its row in the register.
+
+A fund is redeemed at its average cost. A stock fund without come-cotas has its income tax estimated when you leave it blank; the statement's figure is the one to type when you have it.
+
+**Update balance**, the last transaction type, copies the statement's balances. For a fund it asks only for the date and the quota value.
 
 An account holds Brazilian securities or international investments, never both.
 

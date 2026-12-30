@@ -1,6 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { DataSource } from "typeorm";
 
+import { BrApplication } from "../br-investments/entities/br-application.entity";
 import { createScopedDbMocks } from "../test-helpers/scoped-db-testing";
 import { UserPreference } from "../users/entities/user-preference.entity";
 import { ExchangeRateService } from "../currencies/exchange-rate.service";
@@ -87,7 +88,10 @@ describe("PortfolioPeriodResultService", () => {
     const preferenceRepo = {
       findOne: jest.fn(async () => ({ defaultCurrency: "CAD" })),
     };
-    mocks = createScopedDbMocks([[UserPreference, preferenceRepo]]);
+    mocks = createScopedDbMocks([
+      [UserPreference, preferenceRepo],
+      [BrApplication, { find: jest.fn().mockResolvedValue([]) }],
+    ]);
     mocks.manager.query.mockImplementation(
       async (sql: string, params: unknown[]) => {
         queries.push({ sql, params });

@@ -12,7 +12,7 @@ describe('NewTransactionButton', () => {
   it('shows both options when clicked', () => {
     render(<NewTransactionButton onNewInvestment={vi.fn()} onNewCash={vi.fn()} />);
     fireEvent.click(screen.getByText('+ New Transaction'));
-    expect(screen.getByText('Investment Transaction')).toBeInTheDocument();
+    expect(screen.getByText('Stocks and ETFs')).toBeInTheDocument();
     expect(screen.getByText('Cash Transaction')).toBeInTheDocument();
   });
 
@@ -20,7 +20,7 @@ describe('NewTransactionButton', () => {
     const onNewInvestment = vi.fn();
     render(<NewTransactionButton onNewInvestment={onNewInvestment} onNewCash={vi.fn()} />);
     fireEvent.click(screen.getByText('+ New Transaction'));
-    fireEvent.click(screen.getByText('Investment Transaction'));
+    fireEvent.click(screen.getByText('Stocks and ETFs'));
     expect(onNewInvestment).toHaveBeenCalledOnce();
   });
 
@@ -43,9 +43,9 @@ describe('NewTransactionButton', () => {
   it('closes the menu on Escape', () => {
     render(<NewTransactionButton onNewInvestment={vi.fn()} onNewCash={vi.fn()} />);
     fireEvent.click(screen.getByText('+ New Transaction'));
-    expect(screen.getByText('Investment Transaction')).toBeInTheDocument();
+    expect(screen.getByText('Stocks and ETFs')).toBeInTheDocument();
     fireEvent.keyDown(document, { key: 'Escape' });
-    expect(screen.queryByText('Investment Transaction')).not.toBeInTheDocument();
+    expect(screen.queryByText('Stocks and ETFs')).not.toBeInTheDocument();
   });
 
   it('closes the menu when clicking outside', () => {
@@ -56,9 +56,9 @@ describe('NewTransactionButton', () => {
       </div>
     );
     fireEvent.click(screen.getByText('+ New Transaction'));
-    expect(screen.getByText('Investment Transaction')).toBeInTheDocument();
+    expect(screen.getByText('Stocks and ETFs')).toBeInTheDocument();
     fireEvent.mouseDown(screen.getByTestId('outside'));
-    expect(screen.queryByText('Investment Transaction')).not.toBeInTheDocument();
+    expect(screen.queryByText('Stocks and ETFs')).not.toBeInTheDocument();
   });
 
   it('offers the employee option grant only when the host can open its form', () => {

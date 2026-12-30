@@ -1,4 +1,5 @@
 import { Test, TestingModule } from "@nestjs/testing";
+import { investmentLinkedTransactionExclusion } from "../../common/investment-filter.util";
 import { Currency } from "../../currencies/entities/currency.entity";
 import { currencyPlacesRepoMock } from "../../test-helpers/currency-places-testing";
 import { DataSource } from "typeorm";
@@ -1030,8 +1031,7 @@ describe("ForecastAggregatorService", () => {
       const andWhereCalls = qb.andWhere.mock.calls.map(
         (c: unknown[]) => c[0] as string,
       );
-      const investmentExclusion =
-        "NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = t.id)";
+      const investmentExclusion = investmentLinkedTransactionExclusion("t");
       const matches = andWhereCalls.filter((c) => c === investmentExclusion);
       // Applied by both remaining forecast query builders
       // (getMonthlyHistory, getIncomePatterns).

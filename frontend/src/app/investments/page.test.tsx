@@ -847,7 +847,7 @@ describe('InvestmentsPage', () => {
       });
 
       fireEvent.click(screen.getByText('+ New Transaction'));
-      fireEvent.click(screen.getByText('Investment Transaction'));
+      fireEvent.click(screen.getByText('Stocks and ETFs'));
 
       expect(mockOpenCreate).toHaveBeenCalled();
     });
@@ -857,9 +857,9 @@ describe('InvestmentsPage', () => {
       const action = useMobileAddActionStore.getState().action;
       expect(action?.label).toBe('New Transaction');
       const choices = action?.choices?.() ?? [];
-      expect(choices.map((c) => c.label)).toEqual(['Investment Transaction', 'Cash Transaction']);
+      expect(choices.map((c) => c.label)).toEqual(['Stocks and ETFs', 'Cash Transaction']);
       // The Money style's Common tasks list each one alone, so each says "New".
-      expect(choices.map((c) => c.taskLabel)).toEqual(['New Investment Transaction', 'New Cash Transaction']);
+      expect(choices.map((c) => c.taskLabel)).toEqual(['Stocks and ETFs', 'New Cash Transaction']);
       act(() => choices[1].run());
       expect(mockOpenCreate).toHaveBeenCalled();
     });
@@ -909,7 +909,7 @@ describe('InvestmentsPage', () => {
       });
 
       expect(screen.queryByLabelText('Duplicate Investment Transaction')).not.toBeInTheDocument();
-      expect(screen.getByLabelText('New Investment Transaction')).toBeInTheDocument();
+      expect(screen.getByLabelText('Stocks and ETFs')).toBeInTheDocument();
     });
 
     it('drops the copy when the form is next opened for a new entry', async () => {
@@ -925,7 +925,7 @@ describe('InvestmentsPage', () => {
         fireEvent.click(screen.getByText('+ New Transaction'));
       });
       await act(async () => {
-        fireEvent.click(screen.getByText('Investment Transaction'));
+        fireEvent.click(screen.getByText('Stocks and ETFs'));
       });
 
       expect(screen.getByTestId('form-duplicate-from')).toHaveTextContent('');
@@ -1939,7 +1939,7 @@ describe('InvestmentsPage', () => {
       expect(within(floating).queryByTestId('partial-total-marker')).not.toBeInTheDocument();
 
       fireEvent.click(within(floating).getByRole('button', { name: 'New Transaction' }));
-      expect(within(floating).getByRole('button', { name: 'Investment Transaction' })).toBeInTheDocument();
+      expect(within(floating).getByRole('button', { name: 'Stocks and ETFs' })).toBeInTheDocument();
       expect(within(floating).getByRole('button', { name: 'Cash Transaction' })).toBeInTheDocument();
     });
 

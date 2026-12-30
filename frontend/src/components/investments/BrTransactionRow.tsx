@@ -25,6 +25,7 @@ interface Props {
   hasActions: boolean;
   onEdit: (entry: BrTitleEntry) => void;
   onDelete: (entry: BrTitleEntry) => void;
+  onReverse: (entry: BrTitleEntry) => void;
   formatDate: (date: string) => string;
   formatCurrency: (value: number, currencyCode?: string) => string;
   formatQuantity: (value: number) => string;
@@ -40,6 +41,7 @@ export function BrTransactionRow({
   hasActions,
   onEdit,
   onDelete,
+  onReverse,
   formatDate,
   formatCurrency,
   formatQuantity,
@@ -80,8 +82,8 @@ export function BrTransactionRow({
       {!hidden.has('status') && <td className={`${text} text-center hidden lg:table-cell`}>-</td>}
       {hasActions && (
         <td className={`${cellPadding} whitespace-nowrap text-right text-sm hidden min-[480px]:table-cell sticky right-0 bg-white dark:bg-gray-900`}>
-          {/* A movement is never edited; only what was entered as held is. */}
-          {entry.opening && (
+          {/* A movement is never edited, only reversed; what was entered as held is. */}
+          {entry.opening ? (
             <RowActions
               density={density}
               actions={[
@@ -99,6 +101,20 @@ export function BrTransactionRow({
                   tone: 'delete',
                   destructive: true,
                   onClick: () => onDelete(entry),
+                },
+              ]}
+            />
+          ) : (
+            <RowActions
+              density={density}
+              actions={[
+                {
+                  key: 'reverse',
+                  label: tb('reversal.action'),
+                  icon: 'reopen',
+                  tone: 'delete',
+                  destructive: true,
+                  onClick: () => onReverse(entry),
                 },
               ]}
             />

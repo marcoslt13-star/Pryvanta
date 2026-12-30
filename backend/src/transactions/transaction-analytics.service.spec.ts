@@ -1,4 +1,5 @@
 import { Test, TestingModule } from "@nestjs/testing";
+import { investmentLinkedTransactionExclusion } from "../common/investment-filter.util";
 import { Tag } from "../tags/entities/tag.entity";
 import { Brackets, DataSource } from "typeorm";
 import { TransactionAnalyticsService } from "./transaction-analytics.service";
@@ -727,7 +728,7 @@ describe("TransactionAnalyticsService", () => {
         firstTransactionDate: "2026-01-15",
       });
       expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith(
-        "NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = transaction.id)",
+        investmentLinkedTransactionExclusion("transaction"),
       );
 
       // The register's own summary reads the ledger alone.
@@ -1507,7 +1508,7 @@ describe("TransactionAnalyticsService", () => {
 
     describe("excludeInvestmentLinked flag", () => {
       const INVESTMENT_EXCLUSION =
-        "NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = transaction.id)";
+        investmentLinkedTransactionExclusion("transaction");
 
       it("does not apply the investment-linked exclusion by default", async () => {
         await service.getSummary(userId);
@@ -5243,7 +5244,7 @@ describe("TransactionAnalyticsService", () => {
         mockQueryBuilder.andWhere.mock.calls as any[][]
       ).map((c) => c[0] as string);
       expect(andWhereClauses).toContain(
-        "NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = t.id)",
+        investmentLinkedTransactionExclusion("t"),
       );
       expect(andWhereClauses).toContain("t.status != 'VOID'");
       expect(andWhereClauses).toContain("t.isTransfer = false");
@@ -5578,7 +5579,7 @@ describe("TransactionAnalyticsService", () => {
         expect.objectContaining({ id: "cat-1", total: -120.3, count: 2 }),
       ]);
       expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith(
-        "NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = transaction.id)",
+        investmentLinkedTransactionExclusion("transaction"),
       );
       const [sql, params] = postingQuery.mock.calls.find(([text]) =>
         String(text).includes("investment_transaction_charges"),

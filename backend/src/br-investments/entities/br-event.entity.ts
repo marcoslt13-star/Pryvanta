@@ -93,6 +93,10 @@ export class BrEvent {
   @Column({ type: "varchar", length: 500, nullable: true })
   note: string | null;
 
+  /** The account entry this movement posted; `null` is history only. */
+  @Column({ type: "uuid", name: "cash_transaction_id", nullable: true })
+  cashTransactionId: string | null;
+
   @ManyToOne(() => BrAsset, { onDelete: "CASCADE" })
   @JoinColumn({ name: "asset_id" })
   asset?: BrAsset;

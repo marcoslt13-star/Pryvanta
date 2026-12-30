@@ -6350,6 +6350,31 @@ describe("PortfolioCalculationService.computeInvestmentFlows", () => {
     );
     expect(reportingParams[6]).toEqual(flowsParams[5]);
   });
+
+  it("counts priced added shares as invested, in both reads", async () => {
+    // Left out, a holding entered with "Add shares" read as pure gain.
+    const rawQuery = jest.fn().mockResolvedValue([]);
+    const service = buildService([], {}, rawQuery);
+
+    await service.computeInvestmentFlows("user-1", ["acct-1"]);
+    await service.computeNetInvestmentFlowsInReporting(
+      "user-1",
+      ["acct-1"],
+      "USD",
+    );
+
+    const [flows, reporting] = rawQuery.mock.calls.filter(([sql]: [string]) =>
+      /SUM\(CASE/.test(sql),
+    );
+    expect(flows[0]).toMatch(
+      /price > 0 THEN quantity \* price \* exchange_rate/,
+    );
+    expect(flows[1][6]).toContain(InvestmentAction.ADD_SHARES);
+    expect(reporting[0]).toMatch(
+      /it\.price > 0 THEN it\.quantity \* it\.price/,
+    );
+    expect(reporting[1][7]).toContain(InvestmentAction.ADD_SHARES);
+  });
 });
 
 describe("PortfolioCalculationService bounds flows at the user's day (#2365)", () => {

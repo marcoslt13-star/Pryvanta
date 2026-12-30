@@ -734,6 +734,10 @@ Dividend: gross 10.00, taxes 1.50, 0.94 and 0.06
   read as `value + income - cost`, period returns, Net Invested, the portfolio
   period result) reads the net, because a distribution's charge is in no cost
   basis and the money never arrived. INV-CHARGE-002.
+- **Net Invested counts a priced ADD_SHARES at `quantity * price`.** It has no
+  cash leg, but its price is its cost basis and the period result already reads
+  it as capital in; left out, the whole holding reads as gain. An ADD_SHARES
+  with no positive price adds nothing.
 - **A return of capital reduces the basis by the net that arrived**, so its
   charge stays in the basis, as a SELL's reduces the proceeds.
 - **A REINVEST is unchanged.** Its charges are in its basis and in its income:

@@ -27,7 +27,7 @@ describe("external-flow.util", () => {
         AND t.transaction_date > $2
         AND t.transaction_date <= $3
         AND t.status IS DISTINCT FROM 'VOID'
-        AND NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = t.id)
+        AND (NOT EXISTS (SELECT 1 FROM investment_transactions it WHERE it.transaction_id = t.id) AND NOT EXISTS (SELECT 1 FROM br_events be WHERE be.cash_transaction_id = t.id))
         AND NOT EXISTS (
           SELECT 1 FROM transaction_splits s
            WHERE s.transaction_id = t.id

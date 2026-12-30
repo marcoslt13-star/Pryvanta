@@ -1,3 +1,4 @@
+import { brExternalRows, brInvestedRows } from "./br-flows.util";
 import {
   Inject,
   Injectable,
@@ -231,48 +232,55 @@ export class PortfolioPeriodResultsBatchService {
     const query = (sql: string, params: unknown[]) =>
       withScopedDb(this.dataSource, (m) => m.query(sql, params));
 
-    const [series, flowRows, investedRows, unmeasuredRows] = await Promise.all([
-      this.netWorth.getDailyInvestments(
-        userId,
-        earliest,
-        end,
-        opts.accountIds,
-        currency,
-        // One opt-out for the whole answer, as in the single-range route.
-        { fetchMissing: opts.fetchMissing },
-      ),
-      loadExternalFlowSubtotals(query, {
-        userId,
-        // Exclusive, as in the single-range route: a flow dated on a preset's
-        // baseline is already inside that preset's MV(b), and the per-preset
-        // slice below keeps that exclusivity for every later baseline too.
-        afterDate: earliest,
-        throughDate: end,
-        accountIds: cashScope,
-        // A trade on the scope whose cash leg transfers into a sleeve settled
-        // inside, not across the boundary (the QIF/CSV import's shape).
-        investmentScope: scope.map((row) => row.id),
-        perDay: true,
-      }) as Promise<FlowSubtotalRow[]>,
-      // The invested part's capital and income over the same widest window,
-      // loaded ONCE beside the flows and sliced per preset exactly as they are.
-      loadInvestedCapitalFlowRows(query, {
-        userId,
-        afterDate: earliest,
-        throughDate: end,
-        accountIds: scope.map((row) => row.id),
-      }),
-      loadUnmeasuredFlowRows(query, {
-        userId,
-        afterDate: earliest,
-        throughDate: end,
-        scope: scope.map((row) => row.id),
-        cashScope,
-        perDay: true,
-      }),
-    ]);
+    const [series, cashFlowRows, securityRows, unmeasuredRows] =
+      await Promise.all([
+        this.netWorth.getDailyInvestments(
+          userId,
+          earliest,
+          end,
+          opts.accountIds,
+          currency,
+          // One opt-out for the whole answer, as in the single-range route.
+          { fetchMissing: opts.fetchMissing },
+        ),
+        loadExternalFlowSubtotals(query, {
+          userId,
+          // Exclusive, as in the single-range route: a flow dated on a preset's
+          // baseline is already inside that preset's MV(b), and the per-preset
+          // slice below keeps that exclusivity for every later baseline too.
+          afterDate: earliest,
+          throughDate: end,
+          accountIds: cashScope,
+          // A trade on the scope whose cash leg transfers into a sleeve settled
+          // inside, not across the boundary (the QIF/CSV import's shape).
+          investmentScope: scope.map((row) => row.id),
+          perDay: true,
+        }) as Promise<FlowSubtotalRow[]>,
+        // The invested part's capital and income over the same widest window,
+        // loaded ONCE beside the flows and sliced per preset exactly as they are.
+        loadInvestedCapitalFlowRows(query, {
+          userId,
+          afterDate: earliest,
+          throughDate: end,
+          accountIds: scope.map((row) => row.id),
+        }),
+        loadUnmeasuredFlowRows(query, {
+          userId,
+          afterDate: earliest,
+          throughDate: end,
+          scope: scope.map((row) => row.id),
+          cashScope,
+          perDay: true,
+        }),
+      ]);
 
     if (series.length === 0) return allEmpty();
+    const br = await this.periodResult.loadBr(userId, scope);
+    const flowRows = [...cashFlowRows, ...brExternalRows(br, earliest, end)];
+    const investedRows = [
+      ...securityRows,
+      ...brInvestedRows(br, earliest, end),
+    ];
 
     // The closes a share-moving leg is valued at, over the widest window and
     // therefore shared by every preset's slice: the same series the value

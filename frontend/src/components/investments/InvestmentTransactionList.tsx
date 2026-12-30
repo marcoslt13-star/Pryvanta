@@ -775,6 +775,7 @@ export function InvestmentTransactionList({
         hasActions={!!(onDelete || onEdit || onDuplicate)}
         onEdit={(opened) => setTitleRequest({ kind: 'edit', entry: opened })}
         onDelete={(opened) => setTitleRequest({ kind: 'delete', entry: opened })}
+        onReverse={(opened) => setTitleRequest({ kind: 'reverse', entry: opened })}
         formatDate={formatDate}
         formatCurrency={formatCurrency}
         formatQuantity={formatQuantity}
