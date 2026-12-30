@@ -44,6 +44,36 @@ export class BrValuation {
   })
   netBalance: number | null;
 
+  @Column({
+    type: "numeric",
+    precision: 24,
+    scale: 8,
+    name: "income_tax",
+    nullable: true,
+    transformer: brNumericTransformer,
+  })
+  incomeTax: number | null;
+
+  @Column({
+    type: "numeric",
+    precision: 24,
+    scale: 8,
+    name: "iof",
+    nullable: true,
+    transformer: brNumericTransformer,
+  })
+  iof: number | null;
+
+  @Column({
+    type: "numeric",
+    precision: 24,
+    scale: 8,
+    name: "custody_fee",
+    nullable: true,
+    transformer: brNumericTransformer,
+  })
+  custodyFee: number | null;
+
   @ManyToOne(() => BrApplication, { onDelete: "CASCADE" })
   @JoinColumn({ name: "application_id" })
   application?: BrApplication;

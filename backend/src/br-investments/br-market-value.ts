@@ -29,10 +29,11 @@ export interface BrRows {
 
 export type BrTitleTerms = Pick<
   BrAsset,
-  "name" | "rateForm" | "contractedRate" | "maturityDate"
+  "name" | "product" | "rateForm" | "contractedRate" | "maturityDate"
 >;
 
-export interface BrTitleValue extends BrTitleTerms {
+export interface BrTitleValue extends Omit<BrTitleTerms, "product"> {
+  product: BrAsset["product"] | null;
   assetId: string;
   /** `null`: a purchase of the title has no gross balance. */
   gross: number | null;
@@ -161,6 +162,7 @@ export function brValuesByAccount(
             assetId,
             name: terms?.name ?? "",
             rateForm: terms?.rateForm ?? null,
+            product: terms?.product ?? null,
             contractedRate: terms?.contractedRate ?? null,
             maturityDate: terms?.maturityDate ?? null,
             gross: totalOf(held.map((lot) => lot.grossBalance)),

@@ -25,6 +25,10 @@ function loadData(rows: readonly BrPosition[]): BrOpeningLoadData {
       purchaseCosts: row.purchaseCosts,
       grossBalance: row.valuation?.grossBalance ?? null,
       netBalance: row.valuation?.netBalance ?? null,
+      incomeTax: row.valuation?.incomeTax ?? null,
+      iof: row.valuation?.iof ?? null,
+      custodyFee: row.valuation?.custodyFee ?? null,
+      contractedRate: row.contractedRate,
     })),
   };
 }

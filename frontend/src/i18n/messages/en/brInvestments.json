@@ -362,7 +362,8 @@
     "saveFailed": "Failed to save the opening balance",
     "reviewFailed": "Check the data entered",
     "editTitle": "Edit opening balance",
-    "updated": "Opening balance updated"
+    "updated": "Opening balance updated",
+    "rate": "Contracted rate (%)"
   },
   "balances": {
     "title": "Update balances",
@@ -383,7 +384,8 @@
     "matures": "matures {date}",
     "missing": "Not informed",
     "incomplete": "Incomplete",
-    "without": "without {names}"
+    "without": "without {names}",
+    "market": "market {amount}"
   },
   "entries": {
     "title": "Brazilian securities",

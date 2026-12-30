@@ -44,6 +44,7 @@ export interface BrPosition {
   amount: number | null;
   quantity: number | null;
   purchaseCosts: number | null;
+  contractedRate: number | null;
   isAggregate: boolean;
   referenceDate: string | null;
   interestReceived: number | null;
@@ -51,6 +52,9 @@ export interface BrPosition {
     valuationDate: string;
     grossBalance: number | null;
     netBalance: number | null;
+    incomeTax: number | null;
+    iof: number | null;
+    custodyFee: number | null;
   } | null;
 }
 
@@ -152,7 +156,14 @@ export class BrPositionsService {
       const applications = m.getRepository(BrApplication);
       const valuations = m.getRepository(BrValuation);
       for (const row of rows) {
-        const { grossBalance, netBalance, ...purchase } = row;
+        const {
+          grossBalance,
+          netBalance,
+          incomeTax,
+          iof,
+          custodyFee,
+          ...purchase
+        } = row;
         const saved = await applications.save(
           applications.create({
             ...purchase,
@@ -170,6 +181,9 @@ export class BrPositionsService {
               valuationDate: input.referenceDate,
               grossBalance,
               netBalance,
+              incomeTax,
+              iof,
+              custodyFee,
             }),
           );
         }
@@ -254,7 +268,14 @@ export class BrPositionsService {
         .sort()
         .pop();
       for (const [index, planned] of rows.entries()) {
-        const { grossBalance, netBalance, ...purchase } = planned;
+        const {
+          grossBalance,
+          netBalance,
+          incomeTax,
+          iof,
+          custodyFee,
+          ...purchase
+        } = planned;
         const columns = {
           ...purchase,
           assetId: input.assetId,
@@ -274,6 +295,9 @@ export class BrPositionsService {
           before !== undefined &&
           before.grossBalance === grossBalance &&
           before.netBalance === netBalance &&
+          before.incomeTax === incomeTax &&
+          before.iof === iof &&
+          before.custodyFee === custodyFee &&
           (before.valuationDate === input.referenceDate ||
             before.valuationDate !== shown);
         if (unchanged) continue;
@@ -286,6 +310,9 @@ export class BrPositionsService {
               valuationDate: input.referenceDate,
               grossBalance,
               netBalance,
+              incomeTax,
+              iof,
+              custodyFee,
               createdAt: new Date(),
             },
             ["applicationId", "valuationDate"],
@@ -321,6 +348,10 @@ export class BrPositionsService {
         .getRepository(BrApplication)
         .find({ where: { userId, id: In(ids) } });
       const byId = new Map(found.map((row) => [row.id, row]));
+      const assets = await m.getRepository(BrAsset).find({
+        where: { userId, id: In(found.map((row) => row.assetId)) },
+      });
+      const productOf = new Map(assets.map((a) => [a.id, a.product]));
       const writes: Partial<BrValuation>[] = [];
       // Every row is checked before any is written.
       for (const [, row] of input.rows.entries()) {
@@ -348,13 +379,22 @@ export class BrPositionsService {
           row.grossBalance == null ? null : roundMoney(row.grossBalance);
         const net = row.netBalance == null ? null : roundMoney(row.netBalance);
         if (gross === null && net === null) continue;
-        assertBalancesConsistent(gross, net);
+        assertBalancesConsistent(
+          gross,
+          net,
+          productOf.get(application.assetId)!,
+        );
+        const charge = (value: number | null | undefined) =>
+          value == null ? null : roundMoney(value);
         writes.push({
           userId,
           applicationId: application.id,
           valuationDate: input.valuationDate,
           grossBalance: gross,
           netBalance: net,
+          incomeTax: charge(row.incomeTax),
+          iof: charge(row.iof),
+          custodyFee: charge(row.custodyFee),
           createdAt: new Date(),
         });
       }
@@ -451,6 +491,7 @@ export class BrPositionsService {
         amount: row.amount,
         quantity: row.quantity,
         purchaseCosts: row.purchaseCosts,
+        contractedRate: row.contractedRate,
         isAggregate: load?.isAggregate ?? false,
         referenceDate: load?.referenceDate ?? null,
         interestReceived: load?.interestReceived ?? null,
@@ -459,6 +500,9 @@ export class BrPositionsService {
               valuationDate: value.valuationDate,
               grossBalance: value.grossBalance,
               netBalance: value.netBalance,
+              incomeTax: value.incomeTax,
+              iof: value.iof,
+              custodyFee: value.custodyFee,
             }
           : null,
       };

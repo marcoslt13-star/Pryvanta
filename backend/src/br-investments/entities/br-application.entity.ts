@@ -65,6 +65,16 @@ export class BrApplication {
   })
   purchaseCosts: number | null;
 
+  @Column({
+    type: "numeric",
+    precision: 12,
+    scale: 4,
+    name: "contracted_rate",
+    nullable: true,
+    transformer: brNumericTransformer,
+  })
+  contractedRate: number | null;
+
   @ManyToOne(() => BrOpeningLoad, { onDelete: "CASCADE" })
   @JoinColumn({ name: "load_id" })
   load?: BrOpeningLoad;

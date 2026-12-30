@@ -12,10 +12,11 @@ const position = (id: string, date: string): BrPosition => ({
   amount: 100,
   quantity: 2,
   purchaseCosts: null,
+  contractedRate: 6.19,
   isAggregate: false,
   referenceDate: '2026-01-01',
   interestReceived: 5,
-  valuation: { valuationDate: date, grossBalance: 110, netBalance: null },
+  valuation: { valuationDate: date, grossBalance: 110, netBalance: null, incomeTax: 8.78, iof: 21.96, custodyFee: 1.5 },
 });
 const two = [position('p1', '2026-02-01'), position('p2', '2026-03-01')];
 
@@ -28,7 +29,7 @@ describe('brEntryDeletion', () => {
       data: {
         referenceDate: '2026-02-01',
         interestReceived: 5,
-        rows: [{ applicationId: 'p1', amount: 100, grossBalance: 110, netBalance: null }],
+        rows: [{ applicationId: 'p1', amount: 100, grossBalance: 110, netBalance: null, incomeTax: 8.78, iof: 21.96, custodyFee: 1.5 }],
       },
     });
   });

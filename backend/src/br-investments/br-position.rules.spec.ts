@@ -1,5 +1,9 @@
 import { BadRequestException } from "@nestjs/common";
-import { openingTotals, toOpeningRows } from "./br-position.rules";
+import {
+  openingTotals,
+  toOpeningRows,
+  assertBalancesConsistent,
+} from "./br-position.rules";
 import { BrOpeningLoadDto, BrOpeningRowDto } from "./dto/br-position.dto";
 
 const load = (
@@ -28,6 +32,10 @@ describe("toOpeningRows", () => {
       purchaseCosts: null,
       grossBalance: null,
       netBalance: null,
+      incomeTax: null,
+      iof: null,
+      custodyFee: null,
+      contractedRate: null,
     });
   });
 
@@ -100,5 +108,12 @@ describe("openingTotals", () => {
       grossBalance: null,
       netBalance: null,
     });
+  });
+});
+
+describe("assertBalancesConsistent", () => {
+  it("accepts a CRA sold above its curve and refuses the same on a CDB", () => {
+    expect(() => assertBalancesConsistent(100, 110, "CRA")).not.toThrow();
+    expect(() => assertBalancesConsistent(100, 110, "CDB")).toThrow();
   });
 });

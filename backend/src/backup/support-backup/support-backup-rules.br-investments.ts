@@ -91,6 +91,7 @@ export const BR_INVESTMENT_RULES: Record<string, TableRules> = {
     amount: scale,
     quantity: scale,
     purchase_costs: scale,
+    contracted_rate: keep,
     created_at: keep,
   },
   br_valuations: {
@@ -100,6 +101,9 @@ export const BR_INVESTMENT_RULES: Record<string, TableRules> = {
     valuation_date: keep,
     gross_balance: scale,
     net_balance: scale,
+    income_tax: scale,
+    iof: scale,
+    custody_fee: scale,
     created_at: keep,
   },
   br_events: {

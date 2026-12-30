@@ -362,7 +362,8 @@
     "saveFailed": "[XX-Failed to save the opening balance-XX]",
     "reviewFailed": "[XX-Check the data entered-XX]",
     "editTitle": "[XX-Edit opening balance-XX]",
-    "updated": "[XX-Opening balance updated-XX]"
+    "updated": "[XX-Opening balance updated-XX]",
+    "rate": "[XX-Contracted rate (%)-XX]"
   },
   "balances": {
     "title": "[XX-Update balances-XX]",
@@ -383,7 +384,8 @@
     "matures": "[XX-matures {date}-XX]",
     "missing": "[XX-Not informed-XX]",
     "incomplete": "[XX-Incomplete-XX]",
-    "without": "[XX-without {names}-XX]"
+    "without": "[XX-without {names}-XX]",
+    "market": "[XX-market {amount}-XX]"
   },
   "entries": {
     "title": "[XX-Brazilian securities-XX]",

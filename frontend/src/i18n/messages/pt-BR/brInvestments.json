@@ -362,7 +362,8 @@
     "saveFailed": "Falha ao salvar a posição inicial",
     "reviewFailed": "Confira os dados informados",
     "editTitle": "Alterar posição inicial",
-    "updated": "Lançamento alterado"
+    "updated": "Lançamento alterado",
+    "rate": "Taxa contratada (%)"
   },
   "balances": {
     "title": "Atualizar saldos",
@@ -383,7 +384,8 @@
     "matures": "vence {date}",
     "missing": "Falta informar",
     "incomplete": "Incompleto",
-    "without": "sem {names}"
+    "without": "sem {names}",
+    "market": "mercado {amount}"
   },
   "entries": {
     "title": "Títulos do Brasil",

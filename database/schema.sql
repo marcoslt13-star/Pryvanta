@@ -8307,6 +8307,8 @@ CREATE TABLE IF NOT EXISTS br_applications (
     amount NUMERIC(24,8),
     quantity NUMERIC(24,8),
     purchase_costs NUMERIC(24,8),
+    -- Percent; what it is of is the asset's rate_form.
+    contracted_rate NUMERIC(12,4),
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT br_applications_values_check CHECK (
         amount > 0 AND quantity > 0 AND purchase_costs >= 0
@@ -8324,7 +8326,13 @@ CREATE TABLE IF NOT EXISTS br_valuations (
     valuation_date DATE NOT NULL,
     gross_balance NUMERIC(24,8),
     net_balance NUMERIC(24,8),
+    -- As the statement shows them. NULL means not informed.
+    income_tax NUMERIC(24,8),
+    iof NUMERIC(24,8),
+    custody_fee NUMERIC(24,8),
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT br_valuations_charges_check
+        CHECK (income_tax >= 0 AND iof >= 0 AND custody_fee >= 0),
     CONSTRAINT br_valuations_values_check CHECK (
         gross_balance >= 0 AND net_balance >= 0
         AND (gross_balance IS NOT NULL OR net_balance IS NOT NULL)

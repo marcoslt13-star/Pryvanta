@@ -3,6 +3,9 @@ export interface BrValuation {
   valuationDate: string;
   grossBalance: number | null;
   netBalance: number | null;
+  incomeTax: number | null;
+  iof: number | null;
+  custodyFee: number | null;
 }
 
 export interface BrPosition {
@@ -15,6 +18,7 @@ export interface BrPosition {
   amount: number | null;
   quantity: number | null;
   purchaseCosts: number | null;
+  contractedRate: number | null;
   isAggregate: boolean;
   referenceDate: string | null;
   interestReceived: number | null;
@@ -30,6 +34,10 @@ export interface BrOpeningRowData {
   purchaseCosts?: number | null;
   grossBalance?: number | null;
   netBalance?: number | null;
+  incomeTax?: number | null;
+  iof?: number | null;
+  custodyFee?: number | null;
+  contractedRate?: number | null;
 }
 
 export interface BrOpeningLoadData {
@@ -77,5 +85,12 @@ export interface BrPortfolioTitle {
 
 export interface BrBalancesData {
   valuationDate: string;
-  rows: { applicationId: string; grossBalance: number | null; netBalance: number | null }[];
+  rows: {
+    applicationId: string;
+    grossBalance: number | null;
+    netBalance: number | null;
+    incomeTax: number | null;
+    iof: number | null;
+    custodyFee: number | null;
+  }[];
 }

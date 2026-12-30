@@ -16,6 +16,10 @@ export interface BrOpeningRow {
   purchaseCosts: number | null;
   grossBalance: number | null;
   netBalance: number | null;
+  incomeTax: number | null;
+  iof: number | null;
+  custodyFee: number | null;
+  contractedRate: number | null;
 }
 
 /** A total is `null` as soon as one row does not know the figure. */
@@ -37,10 +41,18 @@ export function assertNotInFuture(date: string): void {
   }
 }
 
+/**
+ * Priced by the market: the net is what a sale would fetch today and the gross
+ * is the contracted curve, so either may be the larger.
+ */
+const MARKET_PRICED_PRODUCTS: readonly BrProduct[] = ["CRA", "CRI"];
+
 export function assertBalancesConsistent(
   gross: number | null,
   net: number | null,
+  product: BrProduct,
 ): void {
+  if (MARKET_PRICED_PRODUCTS.includes(product)) return;
   if (gross !== null && net !== null && net > gross) {
     refuse(
       "netAboveGross",
@@ -60,6 +72,10 @@ function normalizeRow(row: BrOpeningRowDto, decimals: number): BrOpeningRow {
     purchaseCosts: money(row.purchaseCosts),
     grossBalance: money(row.grossBalance),
     netBalance: money(row.netBalance),
+    incomeTax: money(row.incomeTax),
+    iof: money(row.iof),
+    custodyFee: money(row.custodyFee),
+    contractedRate: row.contractedRate ?? null,
   };
 }
 
@@ -102,7 +118,7 @@ export function toOpeningRows(
         );
       }
     }
-    assertBalancesConsistent(row.grossBalance, row.netBalance);
+    assertBalancesConsistent(row.grossBalance, row.netBalance, product);
     return row;
   });
 }

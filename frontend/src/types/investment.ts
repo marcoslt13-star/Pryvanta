@@ -334,6 +334,8 @@ export interface HoldingWithMarketValue {
 export interface BrTitleValue {
   assetId: string;
   name: string;
+  /** Absent on a backend that predates it. */
+  product?: import('./br-asset').BrProduct | null;
   gross: number | null;
   net: number | null;
   principal: number | null;

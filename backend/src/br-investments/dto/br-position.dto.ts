@@ -5,6 +5,7 @@ import {
   ArrayMinSize,
   IsArray,
   IsBoolean,
+  IsNumber,
   IsOptional,
   IsUUID,
   Max,
@@ -33,6 +34,13 @@ export class BrOpeningRowDto {
   @IsOptional()
   @IsCalendarDate()
   integralisationDate?: string | null;
+
+  @ApiPropertyOptional({ description: "Percent, as the statement shows it" })
+  @IsOptional()
+  @IsNumber({ maxDecimalPlaces: 4 })
+  @Min(-100)
+  @Max(10000)
+  contractedRate?: number | null;
 
   @ApiPropertyOptional()
   @IsOptional()
@@ -68,6 +76,27 @@ export class BrOpeningRowDto {
   @Min(0)
   @Max(MAX_AMOUNT)
   netBalance?: number | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsMoneyAmount()
+  @Min(0)
+  @Max(MAX_AMOUNT)
+  incomeTax?: number | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsMoneyAmount()
+  @Min(0)
+  @Max(MAX_AMOUNT)
+  iof?: number | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsMoneyAmount()
+  @Min(0)
+  @Max(MAX_AMOUNT)
+  custodyFee?: number | null;
 }
 
 export class BrOpeningLoadDto {
@@ -134,6 +163,27 @@ export class BrBalanceRowDto {
   @Min(0)
   @Max(MAX_AMOUNT)
   netBalance?: number | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsMoneyAmount()
+  @Min(0)
+  @Max(MAX_AMOUNT)
+  incomeTax?: number | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsMoneyAmount()
+  @Min(0)
+  @Max(MAX_AMOUNT)
+  iof?: number | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsMoneyAmount()
+  @Min(0)
+  @Max(MAX_AMOUNT)
+  custodyFee?: number | null;
 }
 
 export class BrBalancesDto {

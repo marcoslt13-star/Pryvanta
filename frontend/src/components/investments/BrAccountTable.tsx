@@ -10,6 +10,7 @@ import { useDateFormat } from '@/hooks/useDateFormat';
 import { useNumberFormat } from '@/hooks/useNumberFormat';
 import { useSortableTable } from '@/hooks/useSortableTable';
 import { brRatePlaces } from '@/lib/br-asset-form';
+import { brStatementLayout } from '@/lib/br-statement';
 import { brTitlesTotals } from '@/lib/br-titles';
 import { gainLossColor, moneyDecimalsForCurrency, sumMoney } from '@/lib/format';
 import { compareKnown } from '@/lib/helpers/compare-known';
@@ -190,7 +191,9 @@ export function BrAccountTable({
                   <>
                     {formatAccount(title.net)}
                     <span className={SUB}>
-                      {t('holdings.taxes', { amount: formatAccount(sumMoney([title.gross, -title.net], places)) })}
+                      {title.product && brStatementLayout(title.product).derived === null
+                        ? t('holdings.market', { amount: formatAccount(sumMoney([title.net, -title.gross], places)) })
+                        : t('holdings.taxes', { amount: formatAccount(sumMoney([title.gross, -title.net], places)) })}
                     </span>
                   </>
                 ),
