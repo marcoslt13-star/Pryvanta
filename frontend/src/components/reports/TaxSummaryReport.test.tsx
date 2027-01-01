@@ -242,7 +242,14 @@ function rowNamed(name: string): HTMLElement {
 }
 
 describe('TaxSummaryReport', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   beforeEach(() => {
+    // The sample data is tax year 2026: the report opens on the current one.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-11T12:00:00Z'));
     vi.clearAllMocks();
     usePreferencesStore.setState({ preferences: null });
   });

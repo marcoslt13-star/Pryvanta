@@ -119,7 +119,8 @@ describe('NetWorthReport custom date entry', () => {
 
     await waitFor(() => {
       expect((screen.getByLabelText('Start Date') as HTMLInputElement).value)
-        .toBe('09/14/2026');
+        // Real timers here, so a date typed without a year takes this one.
+        .toBe(`09/14/${new Date().getFullYear()}`);
     });
   });
 
