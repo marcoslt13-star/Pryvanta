@@ -1,14 +1,17 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@/test/render';
+import userEvent from '@testing-library/user-event';
 import { MonthlyIncomeWidget } from './MonthlyIncomeWidget';
 import { builtInReportsApi } from '@/lib/built-in-reports';
 import { brPositionsApi } from '@/lib/br-positions';
+import { categoriesApi } from '@/lib/categories';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { financialTodayYmd } from '@/lib/financial-today';
 import type { ScheduledTransaction } from '@/types/scheduled-transaction';
 import type { UserPreferences } from '@/types/auth';
 
 vi.mock('@/lib/built-in-reports', () => ({ builtInReportsApi: { getIncomeBySource: vi.fn() } }));
+vi.mock('@/lib/categories', () => ({ categoriesApi: { getAll: vi.fn() } }));
 vi.mock('@/lib/br-positions', () => ({ brPositionsApi: { getMonthlyIncome: vi.fn() } }));
 
 const line = (over: object) => ({
@@ -28,6 +31,12 @@ const line = (over: object) => ({
 
 describe('MonthlyIncomeWidget', () => {
   beforeEach(() => {
+    vi.mocked(categoriesApi.getAll).mockResolvedValue([
+      { id: 'loc', name: 'Rentals', parentId: null, categoryType: 'income' },
+      { id: 'rent', name: 'Rent', parentId: 'loc', categoryType: 'income' },
+      { id: 'condo', name: 'Condo refund', parentId: 'loc', categoryType: 'income' },
+      { id: 'fee', name: 'Fee', parentId: null, categoryType: 'expense' },
+    ] as never);
     usePreferencesStore.setState({
       preferences: { brazilMarketEnabled: true, defaultCurrency: 'BRL' } as UserPreferences,
     });
@@ -82,5 +91,64 @@ describe('MonthlyIncomeWidget', () => {
     render(<MonthlyIncomeWidget isLoading={false} scheduledTransactions={[salary]} />);
 
     expect(await screen.findByText('Salario')).toBeInTheDocument();
+  });
+
+  const splitRent = {
+    id: 'r',
+    name: 'Tenant',
+    isActive: true,
+    isTransfer: false,
+    isInvestment: false,
+    isSplit: true,
+    amount: 7000,
+    currencyCode: 'BRL',
+    frequency: 'MONTHLY',
+    nextDueDate: financialTodayYmd(undefined),
+    splits: [
+      { categoryId: 'rent', transferAccountId: null, amount: 6000 },
+      { categoryId: 'condo', transferAccountId: null, amount: 1500 },
+      { categoryId: 'fee', transferAccountId: null, amount: -500 },
+    ],
+  } as unknown as ScheduledTransaction;
+
+  const legend = (excludedSources: string[]) =>
+    usePreferencesStore.setState({
+      preferences: {
+        defaultCurrency: 'BRL',
+        dashboardWidgetConfig: { 'monthly-income': { view: 'legend', excludedSources } },
+      } as unknown as UserPreferences,
+    });
+
+  it('breaks a scheduled split into its income lines', async () => {
+    vi.mocked(brPositionsApi.getMonthlyIncome).mockResolvedValue([]);
+    legend([]);
+
+    render(<MonthlyIncomeWidget isLoading={false} scheduledTransactions={[splitRent]} />);
+
+    expect(await screen.findByText('Rentals: Rent')).toBeInTheDocument();
+    expect(screen.getByText('Rentals: Condo refund')).toBeInTheDocument();
+    expect(screen.queryByText('Fee')).not.toBeInTheDocument();
+    expect(screen.queryByText('Tenant')).not.toBeInTheDocument();
+  });
+
+  it('says all sources are shown when none is excluded', async () => {
+    vi.mocked(brPositionsApi.getMonthlyIncome).mockResolvedValue([]);
+    legend([]);
+
+    render(<MonthlyIncomeWidget isLoading={false} scheduledTransactions={[splitRent]} />);
+    await screen.findByText('Rentals: Rent');
+    await userEvent.click(screen.getByRole('button', { name: /settings|configure/i }));
+
+    expect(screen.getByText('All sources')).toBeInTheDocument();
+  });
+
+  it('leaves an excluded source out of the chart', async () => {
+    vi.mocked(brPositionsApi.getMonthlyIncome).mockResolvedValue([]);
+    legend(['condo']);
+
+    render(<MonthlyIncomeWidget isLoading={false} scheduledTransactions={[splitRent]} />);
+
+    expect(await screen.findByText('Rentals: Rent')).toBeInTheDocument();
+    expect(screen.queryByText('Rentals: Condo refund')).not.toBeInTheDocument();
   });
 });

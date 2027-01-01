@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "Akun Anda tidak dapat dimuat, sehingga widget ini tidak dapat ditampilkan. Muat ulang dasbor untuk mencoba lagi.",
   "monthlyIncome": {
+    "sources": "Sumber pendapatan",
+    "allSources": "Semua sumber",
+    "exceptSources": "Semua kecuali {count}",
+    "noSources": "Tidak ada",
     "title": "Pendapatan bulanan",
     "total": "Total bersih",
     "empty": "Tidak ada pendapatan bulan ini.",

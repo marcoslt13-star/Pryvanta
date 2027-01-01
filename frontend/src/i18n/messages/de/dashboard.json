@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "Ihre Konten konnten nicht geladen werden, daher kann dieses Widget nicht angezeigt werden. Laden Sie das Dashboard neu und versuchen Sie es erneut.",
   "monthlyIncome": {
+    "sources": "Einnahmequellen",
+    "allSources": "Alle Quellen",
+    "exceptSources": "Alle außer {count}",
+    "noSources": "Keine",
     "title": "Monatliche Einnahmen",
     "total": "Nettosumme",
     "empty": "Keine Einnahmen in diesem Monat.",

@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "Je rekeningen konden niet worden geladen, dus deze widget kan niet worden getoond. Laad het dashboard opnieuw om het nog eens te proberen.",
   "monthlyIncome": {
+    "sources": "Inkomstenbronnen",
+    "allSources": "Alle bronnen",
+    "exceptSources": "Alle behalve {count}",
+    "noSources": "Geen",
     "title": "Maandelijkse inkomsten",
     "total": "Netto totaal",
     "empty": "Geen inkomsten deze maand.",

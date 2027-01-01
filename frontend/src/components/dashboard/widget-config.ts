@@ -323,6 +323,8 @@ export const WEEKEND_WEEKDAY_DEFAULT: WeekendConfig = {
 // showed the past 30 days, the income/expenses bars the recent weeks.
 export interface MonthlyIncomeConfig {
   view: 'callouts' | 'legend';
+  /** Income sources (category ids) left out of the chart and its total. */
+  excludedSources?: string[];
   /** Expected yearly index rates, in percent; empty until the reader types them. */
   cdi?: number;
   ipca?: number;

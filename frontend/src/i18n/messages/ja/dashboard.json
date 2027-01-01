@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "口座を読み込めなかったため、このウィジェットを表示できません。ダッシュボードを再読み込みして、もう一度お試しください。",
   "monthlyIncome": {
+    "sources": "収入源",
+    "allSources": "すべての収入源",
+    "exceptSources": "{count}件を除くすべて",
+    "noSources": "なし",
     "title": "月間収入",
     "total": "手取り合計",
     "empty": "今月の収入はありません。",

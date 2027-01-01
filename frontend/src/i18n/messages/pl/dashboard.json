@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "Nie udało się wczytać Twoich kont, więc ten widżet nie może zostać wyświetlony. Odśwież pulpit, aby spróbować ponownie.",
   "monthlyIncome": {
+    "sources": "Źródła przychodów",
+    "allSources": "Wszystkie źródła",
+    "exceptSources": "Wszystkie oprócz {count}",
+    "noSources": "Żadne",
     "title": "Miesięczne przychody",
     "total": "Suma netto",
     "empty": "Brak przychodów w tym miesiącu.",

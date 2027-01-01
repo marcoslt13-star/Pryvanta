@@ -342,7 +342,7 @@ The Monthly Spending Trend widget (opt-in) trends your expenses and income month
 
 ## Monthly Income
 
-The Monthly Income widget (opt-in) is a donut of this month: your income, posted and still scheduled, and one slice per Brazilian title with its net yield and percentage a month. A title with a balance for both this month and the previous one shows its **actual** yield; otherwise it shows a **forecast** from the contracted rate and the CDI, IPCA or Selic. A blank rate is filled with the one published by the Central Bank of Brazil (IPCA: last 12 months); a rate you type in the widget settings wins. A forecast uses twelve equal months and calendar days and leaves out custody fees. A title that cannot be worked out is left out of the total and named under the chart with the reason.
+The Monthly Income widget (opt-in) is a donut of this month: your income, posted and still scheduled, and one slice per Brazilian title with its net yield and percentage a month. A title with a balance for both this month and the previous one shows its **actual** yield; otherwise it shows a **forecast** from the contracted rate and the CDI, IPCA or Selic. A blank rate is filled with the one published by the Central Bank of Brazil (IPCA: last 12 months); a rate you type in the widget settings wins. A forecast uses twelve equal months and calendar days and leaves out custody fees. A title that cannot be worked out is left out of the total and named under the chart with the reason. A scheduled split counts line by line: only its income-category lines, each under its own category. **Income sources** in the widget settings leaves a category (a reimbursement, say) out of the chart and its total.
 
 
 ## Rates and quotes

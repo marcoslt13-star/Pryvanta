@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "Hesaplarınız yüklenemedi, bu yüzden bu pano parçası gösterilemiyor. Yeniden denemek için panoyu yeniden yükleyin.",
   "monthlyIncome": {
+    "sources": "Gelir kaynakları",
+    "allSources": "Tüm kaynaklar",
+    "exceptSources": "{count} hariç tümü",
+    "noSources": "Hiçbiri",
     "title": "Aylık gelirler",
     "total": "Net toplam",
     "empty": "Bu ay gelir yok.",

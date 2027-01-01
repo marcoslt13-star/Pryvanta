@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "Couldn't load your accounts, so this widget can't be shown. Reload the dashboard to try again.",
   "monthlyIncome": {
+    "sources": "Income sources",
+    "allSources": "All sources",
+    "exceptSources": "All except {count}",
+    "noSources": "None",
     "title": "Monthly income",
     "total": "Net total",
     "empty": "No income this month.",

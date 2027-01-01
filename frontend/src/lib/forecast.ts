@@ -1,5 +1,5 @@
 import { anniversaryInYear } from '@/lib/payroll-period';
-import { ScheduledTransaction } from '@/types/scheduled-transaction';
+import { ScheduledTransaction, type OverrideSplit } from '@/types/scheduled-transaction';
 import { Account } from '@/types/account';
 import { parseLocalDate } from '@/lib/utils';
 import { LOAN_LIKE_ACCOUNT_TYPES } from '@/lib/minor-unit-booking';
@@ -595,6 +595,26 @@ export interface PendingIncome {
   transaction: ScheduledTransaction;
   /** In the schedule's currency; `null` while it cannot be worked out. */
   amount: number | null;
+  /**
+   * The split lines this occurrence posts: an override's own when it replaces
+   * them. Absent for a schedule without a split.
+   */
+  lines?: PendingIncomeLine[];
+}
+
+export type PendingIncomeLine = Pick<OverrideSplit, 'categoryId' | 'transferAccountId' | 'amount'>;
+
+function occurrenceLines(
+  transaction: ScheduledTransaction,
+  slotDate: string | undefined,
+): PendingIncomeLine[] | undefined {
+  const override = [
+    ...(transaction.futureOverrides ?? []),
+    ...(transaction.nextOverride ? [transaction.nextOverride] : []),
+  ].find((o) => o.originalDate.split('T')[0] === slotDate);
+  if (override?.isSplit === false) return undefined;
+  if (override?.isSplit === true && override.splits?.length) return override.splits;
+  return transaction.isSplit ? transaction.splits : undefined;
 }
 
 /**
@@ -612,10 +632,14 @@ export function pendingIncomeOccurrences(
     .flatMap((transaction) =>
       (byId.get(transaction.id) ?? [])
         .filter((occurrence) => occurrence.unknown || occurrence.amount > 0)
-        .map((occurrence) => ({
-          transaction,
-          amount: occurrence.unknown ? null : occurrence.amount,
-        })),
+        .map((occurrence) => {
+          const lines = occurrenceLines(transaction, occurrence.slotDate);
+          return {
+            transaction,
+            amount: occurrence.unknown ? null : occurrence.amount,
+            ...(lines && { lines }),
+          };
+        }),
     );
 }
 

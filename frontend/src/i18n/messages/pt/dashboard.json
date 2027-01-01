@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "Não foi possível carregar as suas contas, por isso este widget não pode ser mostrado. Recarregue o painel para tentar novamente.",
   "monthlyIncome": {
+    "sources": "Fontes de receita",
+    "allSources": "Todas as fontes",
+    "exceptSources": "Todas exceto {count}",
+    "noSources": "Nenhuma",
     "title": "Receitas mensais",
     "total": "Total líquido",
     "empty": "Sem receitas neste mês.",

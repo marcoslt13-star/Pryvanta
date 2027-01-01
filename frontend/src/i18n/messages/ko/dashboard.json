@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "계좌를 불러오지 못해 이 위젯을 표시할 수 없습니다. 대시보드를 새로고침한 후 다시 시도하세요.",
   "monthlyIncome": {
+    "sources": "수입원",
+    "allSources": "모든 수입원",
+    "exceptSources": "{count}개 제외 전체",
+    "noSources": "없음",
     "title": "월간 수입",
     "total": "순합계",
     "empty": "이번 달 수입이 없습니다.",

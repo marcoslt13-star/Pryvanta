@@ -16,6 +16,9 @@ import { sumMoney } from '@/lib/format';
 import { CHART_COLOURS, CHART_COLOURS_INCOME } from '@/lib/chart-colours';
 import { PartialTotal } from '@/components/ui/PartialTotal';
 import { NumericInput } from '@/components/ui/NumericInput';
+import { MultiSelect } from '@/components/ui/MultiSelect';
+import { categoriesApi } from '@/lib/categories';
+import { isIncomeCategory } from '@/lib/category-type';
 import { ChartTooltipPanel } from '@/components/reports/ChartTooltip';
 import type { ScheduledTransaction } from '@/types/scheduled-transaction';
 import type { BrMonthlyIncome } from '@/types/br-position';
@@ -77,10 +80,14 @@ export function MonthlyIncomeWidget({
     [brazil, month, cdi, ipca, selic],
   );
 
+  const categories = useReportData(() => categoriesApi.getAll(), []);
+
   const currency = report.data?.currency ?? defaultCurrency;
   const titles = investments.data ?? NO_TITLES;
 
-  const { slices, total, gaps, negative } = useMemo(() => {
+  const excluded = config.excludedSources;
+
+  const { slices, total, gaps, negative, options } = useMemo(() => {
     const missingCurrencies = new Set<string>();
     const reasons: string[] = [];
     const into = (amount: number, from: string): number | null => {
@@ -97,22 +104,44 @@ export function MonthlyIncomeWidget({
     }
     if (report.data && report.data.totalIncome === null) reasons.push(t('monthlyIncome.missing.income'));
 
+    const byId = new Map((categories.data ?? []).map((category) => [category.id, category]));
+    // Named as the income report names a source: "Parent: Child".
+    const sourceName = (id: string) => {
+      const category = byId.get(id)!;
+      const parent = category.parentId ? byId.get(category.parentId) : undefined;
+      return parent ? `${parent.name}: ${category.name}` : category.name;
+    };
+
     let unread = scheduledError;
     for (const pending of pendingIncomeOccurrences(
       scheduledTransactions,
       parseLocalDate(start),
       parseLocalDate(end),
     )) {
-      const { transaction, amount } = pending;
-      if (amount === null) {
+      const { transaction, amount, lines } = pending;
+      // A split whose lines no longer add up to the occurrence cannot be broken down.
+      if (amount === null || (lines && sumMoney(lines.map((line) => Number(line.amount))) !== amount)) {
         unread = true;
+        continue;
+      }
+      if (lines) {
+        // As the income report does for a posted split: its income lines only.
+        for (const line of lines) {
+          const category = line.categoryId ? byId.get(line.categoryId) : undefined;
+          if (line.transferAccountId || !category || !isIncomeCategory(category)) continue;
+          const value = into(Number(line.amount), transaction.currencyCode);
+          if (value !== null && value !== 0) add(category.id, sourceName(category.id), value);
+        }
         continue;
       }
       const value = into(amount, transaction.currencyCode);
       if (value === null) continue;
+      const id = transaction.category?.id;
       add(
-        transaction.category?.id ?? transaction.id,
-        transaction.category?.name ?? transaction.name ?? t('monthlyIncome.other'),
+        id ?? transaction.id,
+        id && byId.has(id)
+          ? sourceName(id)
+          : (transaction.category?.name ?? transaction.name ?? t('monthlyIncome.other')),
         value,
       );
     }
@@ -142,7 +171,9 @@ export function MonthlyIncomeWidget({
       }
     }
 
-    const sources: IncomeSlice[] = [...income].map(([key, item], index) => ({
+    const left = new Set(excluded);
+    const shown = [...income].filter(([key]) => !left.has(key));
+    const sources: IncomeSlice[] = shown.map(([key, item], index) => ({
       key,
       name: item.name,
       value: item.value,
@@ -160,14 +191,15 @@ export function MonthlyIncomeWidget({
       },
       gaps: reasons,
       negative: losses,
+      options: [...income].map(([value, item]) => ({ value, label: item.name })),
     };
-  }, [report.data, titles, scheduledTransactions, scheduledError, start, end, currency, convert, t]);
+  }, [report.data, categories.data, excluded, titles, scheduledTransactions, scheduledError, start, end, currency, convert, t]);
 
   const view = config.view === 'legend' ? 'legend' : 'callouts';
   const bases = new Set(titles.filter((title) => title.amount !== null).map((title) => title.basis));
   const basis =
     bases.size === 2 ? 'mixed' : bases.has('REALIZED') ? 'realized' : bases.has('FORECAST') ? 'forecast' : null;
-  const loading = isLoading || report.isLoading || investments.isLoading;
+  const loading = isLoading || report.isLoading || investments.isLoading || categories.isLoading;
   const marked = (value: string) => (
     <PartialTotal total={total} displayCurrency={currency} explanation={gaps.join('; ')}>
       {value}
@@ -195,6 +227,26 @@ export function MonthlyIncomeWidget({
           </WidgetConfigRow>
         ))}
       {brazil && <p className="text-xs text-gray-500 dark:text-gray-400">{t('monthlyIncome.indexHint')}</p>}
+      <WidgetConfigRow label={t('monthlyIncome.sources')}>
+        <MultiSelect
+          exclude
+          ariaLabel={t('monthlyIncome.sources')}
+          options={options}
+          value={excluded ?? []}
+          // "All except" mode: `value` is what is unticked, so a new source shows.
+          onSelectionChange={(values, exclude) => {
+            const ticked = new Set(values);
+            updateConfig({
+              excludedSources: exclude
+                ? values
+                : options.map((option) => option.value).filter((id) => !ticked.has(id)),
+            });
+          }}
+          allLabel={t('monthlyIncome.allSources')}
+          allExceptLabel={(count) => t('monthlyIncome.exceptSources', { count })}
+          allExcludedLabel={t('monthlyIncome.noSources')}
+        />
+      </WidgetConfigRow>
       <WidgetConfigRow label={t('widgets.view')}>
         <WidgetSegmentedControl
           value={view}
@@ -223,7 +275,7 @@ export function MonthlyIncomeWidget({
     >
       {loading ? (
         <div className="flex-1 min-h-[260px] animate-pulse skeleton-shimmer rounded-md bg-gray-100 dark:bg-gray-700/50" />
-      ) : report.error || investments.error ? (
+      ) : report.error || investments.error || categories.error ? (
         <WidgetMessage>{t('monthlyIncome.loadFailed')}</WidgetMessage>
       ) : (
         <>

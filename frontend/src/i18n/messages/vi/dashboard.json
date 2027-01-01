@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "Không thể tải các tài khoản của bạn nên không thể hiển thị tiện ích này. Hãy tải lại bảng điều khiển để thử lại.",
   "monthlyIncome": {
+    "sources": "Nguồn thu nhập",
+    "allSources": "Tất cả nguồn",
+    "exceptSources": "Tất cả trừ {count}",
+    "noSources": "Không có",
     "title": "Thu nhập hàng tháng",
     "total": "Tổng ròng",
     "empty": "Không có thu nhập trong tháng này.",

@@ -775,6 +775,10 @@
   },
   "accountsLoadFailed": "Impossibile caricare i tuoi conti, quindi questo widget non può essere mostrato. Ricarica la dashboard per riprovare.",
   "monthlyIncome": {
+    "sources": "Fonti di entrata",
+    "allSources": "Tutte le fonti",
+    "exceptSources": "Tutte tranne {count}",
+    "noSources": "Nessuna",
     "title": "Entrate mensili",
     "total": "Totale netto",
     "empty": "Nessuna entrata questo mese.",
