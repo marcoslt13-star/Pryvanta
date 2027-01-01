@@ -19,6 +19,8 @@ interface Props {
   onEdit: (loadId: string) => void;
 }
 
+const MARK = 'block text-xs text-gray-500 dark:text-gray-400';
+
 /** The purchases of each title, as informed. No figure is derived here. */
 export function BrPositionList({ positions, assets, accounts, onUndo, onEdit }: Props) {
   const t = useTranslations('brInvestments');
@@ -68,8 +70,18 @@ export function BrPositionList({ positions, assets, accounts, onUndo, onEdit }: 
                       <Td>{accounts.find((account) => account.id === row.accountId)?.name}</Td>
                       <Td align="right">{money(row.amount)}</Td>
                       <Td align="right">{money(row.valuation?.grossBalance ?? null)}</Td>
-                      <Td align="right">{money(row.valuation?.netBalance ?? null)}</Td>
-                      <Td>{row.valuation ? formatDate(row.valuation.valuationDate) : null}</Td>
+                      <Td align="right">
+                        {money(row.valuation?.netBalance ?? null)}
+                        {row.valuation?.source === 'TREASURY' && row.valuation.netBalance !== null && (
+                          <span className={MARK}>{t('treasury.estimated')}</span>
+                        )}
+                      </Td>
+                      <Td>
+                        {row.valuation ? formatDate(row.valuation.valuationDate) : null}
+                        {row.valuation?.source === 'TREASURY' && (
+                          <span className={MARK}>{t('treasury.automatic')}</span>
+                        )}
+                      </Td>
                     </tr>
                   ))}
                 </tbody>

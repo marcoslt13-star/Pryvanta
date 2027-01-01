@@ -44,7 +44,7 @@ import { BrAsset } from "./entities/br-asset.entity";
 import { BrEventAllocation } from "./entities/br-event-allocation.entity";
 import { BrEvent } from "./entities/br-event.entity";
 import { BrOpeningLoad } from "./entities/br-opening-load.entity";
-import { BrValuation } from "./entities/br-valuation.entity";
+import { BrValuation, BrValuationSource } from "./entities/br-valuation.entity";
 
 export interface BrPosition {
   id: string;
@@ -60,14 +60,32 @@ export interface BrPosition {
   isAggregate: boolean;
   referenceDate: string | null;
   interestReceived: number | null;
-  valuation: {
-    valuationDate: string;
-    grossBalance: number | null;
-    netBalance: number | null;
-    incomeTax: number | null;
-    iof: number | null;
-    custodyFee: number | null;
-  } | null;
+  /** The newest balance, informed or automatic. */
+  valuation: BrPositionBalance | null;
+  /** The newest one the user informed: what a correction starts from. */
+  informedValuation: BrPositionBalance | null;
+}
+
+export interface BrPositionBalance {
+  valuationDate: string;
+  grossBalance: number | null;
+  netBalance: number | null;
+  incomeTax: number | null;
+  iof: number | null;
+  custodyFee: number | null;
+  source: BrValuationSource;
+}
+
+function balanceOf(value: BrValuation): BrPositionBalance {
+  return {
+    valuationDate: value.valuationDate,
+    grossBalance: value.grossBalance,
+    netBalance: value.netBalance,
+    incomeTax: value.incomeTax,
+    iof: value.iof,
+    custodyFee: value.custodyFee,
+    source: value.source,
+  };
 }
 
 export interface BrOpeningPreview {
@@ -289,6 +307,14 @@ export class BrPositionsService {
       }
 
       const valuations = m.getRepository(BrValuation);
+      // Automatic balances follow the old quantity and cost; drop them.
+      if (kept.size > 0) {
+        await valuations.delete({
+          userId,
+          applicationId: In([...kept]),
+          source: "TREASURY",
+        });
+      }
       const history = await valuations.find({
         where: { userId, applicationId: In([...kept]) },
         order: { valuationDate: "ASC" },
@@ -344,6 +370,7 @@ export class BrPositionsService {
               incomeTax,
               iof,
               custodyFee,
+              source: "INFORMED",
               // Still the opening's balance, not one entered on its own.
               createdAt: load.createdAt,
             },
@@ -436,6 +463,7 @@ export class BrPositionsService {
           incomeTax: charge(row.incomeTax),
           iof: charge(row.iof),
           custodyFee: charge(row.custodyFee),
+          source: "INFORMED",
           createdAt: new Date(),
         });
       }
@@ -557,6 +585,7 @@ export class BrPositionsService {
       valuationDate: input.valuationDate,
       iof: null,
       custodyFee: null,
+      source: "INFORMED" as const,
       createdAt: new Date(),
     }));
   }
@@ -632,9 +661,15 @@ export class BrPositionsService {
     const loadById = new Map(loads.map((load) => [load.id, load]));
     // Ascending order, so the last write of each key is its newest balance.
     const latest = new Map(valuations.map((v) => [v.applicationId, v]));
+    const informed = new Map(
+      valuations
+        .filter((v) => v.source !== "TREASURY")
+        .map((v) => [v.applicationId, v]),
+    );
     return applications.map((row) => {
       const load = row.loadId ? loadById.get(row.loadId) : undefined;
       const value = latest.get(row.id);
+      const typed = informed.get(row.id);
       return {
         id: row.id,
         loadId: row.loadId,
@@ -649,16 +684,8 @@ export class BrPositionsService {
         isAggregate: load?.isAggregate ?? false,
         referenceDate: load?.referenceDate ?? null,
         interestReceived: load?.interestReceived ?? null,
-        valuation: value
-          ? {
-              valuationDate: value.valuationDate,
-              grossBalance: value.grossBalance,
-              netBalance: value.netBalance,
-              incomeTax: value.incomeTax,
-              iof: value.iof,
-              custodyFee: value.custodyFee,
-            }
-          : null,
+        valuation: value ? balanceOf(value) : null,
+        informedValuation: typed ? balanceOf(typed) : null,
       };
     });
   }

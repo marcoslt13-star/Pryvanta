@@ -474,5 +474,28 @@
     "submit": "Contrepasser",
     "done": "Opération contrepassée",
     "failed": "Impossible de contrepasser l’opération"
+  },
+  "treasury": {
+    "title": "Actualiser Tesouro Direto",
+    "loading": "Récupération des prix du Tesouro. La première fois, cela peut prendre quelques minutes.",
+    "loadFailed": "Impossible de récupérer les prix du Tesouro",
+    "empty": "Vous n'avez aucun achat Tesouro Direto à actualiser.",
+    "text": "Prix officiels du Tesouro au {date}. Rien n'est enregistré avant votre confirmation.",
+    "purchase": "Titre et achat",
+    "previous": "Solde précédent",
+    "charges": "Impôts et garde",
+    "net": "Net estimé",
+    "save": "Actualiser les soldes",
+    "saved": "Soldes Tesouro Direto actualisés",
+    "saveFailed": "Impossible d'actualiser les soldes",
+    "automatic": "automatique",
+    "estimated": "estimé",
+    "skipped": {
+      "terms": "Non actualisé : le titre n'a pas de type ou d'échéance.",
+      "quantity": "Non actualisé : l'achat n'a pas de quantité.",
+      "notListed": "Non actualisé : aucun prix pour ce type et cette échéance.",
+      "beforePurchase": "Non actualisé : achat postérieur à la date du prix.",
+      "informed": "Conservé : vous avez saisi un solde à cette date."
+    }
   }
 }

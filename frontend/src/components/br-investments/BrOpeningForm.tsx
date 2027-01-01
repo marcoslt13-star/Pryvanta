@@ -66,11 +66,11 @@ const rowOf = (position: BrPosition): Row => ({
   amount: position.amount,
   quantity: position.quantity,
   purchaseCosts: position.purchaseCosts,
-  grossBalance: position.valuation?.grossBalance ?? null,
-  netBalance: position.valuation?.netBalance ?? null,
-  incomeTax: position.valuation?.incomeTax ?? null,
-  iof: position.valuation?.iof ?? null,
-  custodyFee: position.valuation?.custodyFee ?? null,
+  grossBalance: position.informedValuation?.grossBalance ?? null,
+  netBalance: position.informedValuation?.netBalance ?? null,
+  incomeTax: position.informedValuation?.incomeTax ?? null,
+  iof: position.informedValuation?.iof ?? null,
+  custodyFee: position.informedValuation?.custodyFee ?? null,
   contractedRate: position.contractedRate,
 });
 
@@ -91,7 +91,7 @@ export function BrOpeningForm({
   const [isAggregate, setAggregate] = useState(first?.isAggregate ?? false);
   const [referenceDate, setReferenceDate] = useState(() => {
     const shown = (editing ?? [])
-      .flatMap((p) => p.valuation?.valuationDate ?? [])
+      .flatMap((p) => p.informedValuation?.valuationDate ?? [])
       .sort();
     return shown.pop() ?? first?.referenceDate ?? today;
   });

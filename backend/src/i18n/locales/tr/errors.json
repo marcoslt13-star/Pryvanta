@@ -1460,6 +1460,8 @@
     "eventNotFound": "Hareket bulunamadı",
     "reverseLaterFirst": "Önce sonraki hareketi iptal edin",
     "loadHasMovements": "Alımların hareketleri olduğu için geri alınamaz",
-    "balanceNotFound": "Bakiye bulunamadı"
+    "balanceNotFound": "Bakiye bulunamadı",
+    "treasuryPriceChanged": "Tesouro fiyatları değişti. Güncellemeyi yeniden açın.",
+    "treasuryUnavailable": "Tesouro Transparente yanıt vermedi. Bakiyeler değiştirilmedi."
   }
 }

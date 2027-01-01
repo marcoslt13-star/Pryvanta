@@ -29,6 +29,7 @@ import { NewTransactionButton } from '@/components/investments/NewTransactionBut
 import { useAuthStore } from '@/store/authStore';
 import { BrMovementDialog } from '@/components/br-investments/BrMovementDialog';
 import { BrOpeningDialog } from '@/components/br-investments/BrOpeningDialog';
+import { BrTreasuryDialog } from '@/components/br-investments/BrTreasuryDialog';
 import { RefreshPricesButton } from '@/components/investments/RefreshPricesButton';
 import { InvestmentTransactionForm } from '@/components/investments/InvestmentTransactionForm';
 import { investmentTransactionModalProps } from '@/components/investments/investment-transaction-modal';
@@ -124,6 +125,8 @@ function InvestmentsContent() {
   const handleNewBrOpening = useCallback(() => setShowBrOpening(true), []);
   const [showBrMovement, setShowBrMovement] = useState(false);
   const handleNewBrMovement = useCallback(() => setShowBrMovement(true), []);
+  const [showBrTreasury, setShowBrTreasury] = useState(false);
+  const handleUpdateBrTreasury = useCallback(() => setShowBrTreasury(true), []);
   const titleCount = countListedTitles(titles, data.transactionFilters);
   // An undo or a redo is a write that happened elsewhere, so it refreshes the
   // page the same way a write made here does -- both registers, the summary,
@@ -382,10 +385,16 @@ function InvestmentsContent() {
               taskLabel: tBr('opening.title'),
               run: handleNewBrOpening,
             },
+            {
+              key: 'brTreasury',
+              label: tBr('treasury.title'),
+              taskLabel: tBr('treasury.title'),
+              run: handleUpdateBrTreasury,
+            },
           ]
         : []),
     ],
-    [t, tBr, handleNewInvestmentTransaction, handleNewCashTransaction, canEnterBrOpening, handleNewBrOpening, handleNewBrMovement],
+    [t, tBr, handleNewInvestmentTransaction, handleNewCashTransaction, canEnterBrOpening, handleNewBrOpening, handleNewBrMovement, handleUpdateBrTreasury],
   );
   useMobileAddChoices(t('page.newTransaction'), mobileAddChoices);
 
@@ -450,6 +459,7 @@ function InvestmentsContent() {
                 onNewEmployeeOption={handleNewEmployeeOption}
                 onNewBrOpening={canEnterBrOpening ? handleNewBrOpening : undefined}
                 onNewBrMovement={canEnterBrOpening ? handleNewBrMovement : undefined}
+                onUpdateBrTreasury={canEnterBrOpening ? handleUpdateBrTreasury : undefined}
               />
             }
           />
@@ -783,6 +793,13 @@ function InvestmentsContent() {
       {showBrMovement && (
         <BrMovementDialog
           onClose={() => setShowBrMovement(false)}
+          onSaved={refreshAfterWrite}
+        />
+      )}
+
+      {showBrTreasury && (
+        <BrTreasuryDialog
+          onClose={() => setShowBrTreasury(false)}
           onSaved={refreshAfterWrite}
         />
       )}

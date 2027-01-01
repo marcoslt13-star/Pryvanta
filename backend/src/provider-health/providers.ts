@@ -17,6 +17,8 @@
  * Statistics publishes the CPI-U levels that Treasury inflation-protected
  * securities read; Banco Central do Brasil
  * publishes the CDI, Selic and IPCA the Brazilian dashboard widgets show;
+ * Tesouro Transparente publishes the Tesouro Direto prices the Brazilian
+ * balances are worked out from;
  * Treasury's Fiscal Data API publishes the semiannual
  * inflation rates that Series I savings bonds read.
  *
@@ -41,6 +43,7 @@ export const TRACKED_PROVIDERS = {
   bls: "U.S. Bureau of Labor Statistics (api.bls.gov)",
   fiscaldata: "Fiscal Data (api.fiscaldata.treasury.gov)",
   bcb: "Banco Central do Brasil (api.bcb.gov.br)",
+  tesouro_transparente: "Tesouro Transparente (tesourotransparente.gov.br)",
 } as const;
 
 export type TrackedProviderId = keyof typeof TRACKED_PROVIDERS;

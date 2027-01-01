@@ -1460,6 +1460,8 @@
     "eventNotFound": "Nie znaleziono operacji",
     "reverseLaterFirst": "Najpierw wycofaj późniejszą operację",
     "loadHasMovements": "Zakupy mają operacje, więc nie można tego cofnąć",
-    "balanceNotFound": "Nie znaleziono salda"
+    "balanceNotFound": "Nie znaleziono salda",
+    "treasuryPriceChanged": "Ceny Tesouro się zmieniły. Otwórz aktualizację ponownie.",
+    "treasuryUnavailable": "Tesouro Transparente nie odpowiedział. Salda nie zostały zmienione."
   }
 }

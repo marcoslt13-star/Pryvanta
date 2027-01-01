@@ -1460,6 +1460,8 @@
     "eventNotFound": "Movimiento no encontrado",
     "reverseLaterFirst": "Anule primero el movimiento posterior",
     "loadHasMovements": "Las compras tienen movimientos y no se puede deshacer",
-    "balanceNotFound": "Saldo no encontrado"
+    "balanceNotFound": "Saldo no encontrado",
+    "treasuryPriceChanged": "Los precios del Tesouro cambiaron. Abra de nuevo la actualización.",
+    "treasuryUnavailable": "Tesouro Transparente no respondió. Los saldos no se cambiaron."
   }
 }

@@ -1460,6 +1460,8 @@
     "eventNotFound": "Mutatie niet gevonden",
     "reverseLaterFirst": "Boek eerst de latere mutatie terug",
     "loadHasMovements": "De aankopen hebben mutaties en kunnen niet ongedaan worden gemaakt",
-    "balanceNotFound": "Saldo niet gevonden"
+    "balanceNotFound": "Saldo niet gevonden",
+    "treasuryPriceChanged": "De koersen van de Tesouro zijn gewijzigd. Open de bijwerking opnieuw.",
+    "treasuryUnavailable": "Tesouro Transparente antwoordde niet. De saldi zijn niet gewijzigd."
   }
 }

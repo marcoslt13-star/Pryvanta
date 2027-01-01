@@ -1460,6 +1460,8 @@
     "eventNotFound": "लेन-देन नहीं मिला",
     "reverseLaterFirst": "पहले बाद वाला लेन-देन रद्द करें",
     "loadHasMovements": "इन खरीदों पर लेन-देन हैं, इसलिए पूर्ववत नहीं किया जा सकता",
-    "balanceNotFound": "शेष नहीं मिला"
+    "balanceNotFound": "शेष नहीं मिला",
+    "treasuryPriceChanged": "Tesouro के भाव बदल गए। अपडेट दोबारा खोलें।",
+    "treasuryUnavailable": "Tesouro Transparente ने उत्तर नहीं दिया। शेष नहीं बदले गए।"
   }
 }

@@ -104,6 +104,7 @@ export const BR_INVESTMENT_RULES: Record<string, TableRules> = {
     income_tax: scale,
     iof: scale,
     custody_fee: scale,
+    source: keep,
     created_at: keep,
   },
   br_events: {

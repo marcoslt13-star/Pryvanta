@@ -1460,6 +1460,8 @@
     "eventNotFound": "未找到该操作",
     "reverseLaterFirst": "请先冲销较晚的操作",
     "loadHasMovements": "这些买入已有操作，无法撤销",
-    "balanceNotFound": "未找到余额"
+    "balanceNotFound": "未找到余额",
+    "treasuryPriceChanged": "Tesouro 价格已变化。请重新打开更新。",
+    "treasuryUnavailable": "Tesouro Transparente 未响应。余额未作更改。"
   }
 }

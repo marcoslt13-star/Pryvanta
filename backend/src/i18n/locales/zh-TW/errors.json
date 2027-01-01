@@ -1460,6 +1460,8 @@
     "eventNotFound": "找不到這筆交易",
     "reverseLaterFirst": "請先沖銷較晚的交易",
     "loadHasMovements": "這些買入已有交易，無法復原",
-    "balanceNotFound": "找不到餘額"
+    "balanceNotFound": "找不到餘額",
+    "treasuryPriceChanged": "Tesouro 價格已變動。請重新開啟更新。",
+    "treasuryUnavailable": "Tesouro Transparente 未回應。餘額未變更。"
   }
 }

@@ -254,6 +254,12 @@ export class BrBalancesDto {
   funds?: BrQuotaValueDto[];
 }
 
+export class BrTreasuryApplyDto {
+  @ApiProperty({ description: "The price date the preview showed" })
+  @IsCalendarDate()
+  priceDate: string;
+}
+
 /** The month of the dashboard's income widget and the index rates expected. */
 export class BrMonthlyIncomeDto {
   @ApiProperty({ example: "2026-12" })

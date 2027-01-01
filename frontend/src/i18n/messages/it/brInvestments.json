@@ -474,5 +474,28 @@
     "submit": "Storna",
     "done": "Movimento stornato",
     "failed": "Impossibile stornare il movimento"
+  },
+  "treasury": {
+    "title": "Aggiorna Tesouro Direto",
+    "loading": "Recupero dei prezzi del Tesouro. La prima volta può richiedere alcuni minuti.",
+    "loadFailed": "Impossibile recuperare i prezzi del Tesouro",
+    "empty": "Non ci sono acquisti Tesouro Direto da aggiornare.",
+    "text": "Prezzi ufficiali del Tesouro del {date}. Nulla viene salvato prima della conferma.",
+    "purchase": "Titolo e acquisto",
+    "previous": "Saldo precedente",
+    "charges": "Imposte e custodia",
+    "net": "Netto stimato",
+    "save": "Aggiorna i saldi",
+    "saved": "Saldi Tesouro Direto aggiornati",
+    "saveFailed": "Impossibile aggiornare i saldi",
+    "automatic": "automatico",
+    "estimated": "stimato",
+    "skipped": {
+      "terms": "Non aggiornato: il titolo è senza tipo o scadenza.",
+      "quantity": "Non aggiornato: l'acquisto è senza quantità.",
+      "notListed": "Non aggiornato: nessun prezzo per questo tipo e scadenza.",
+      "beforePurchase": "Non aggiornato: acquisto successivo alla data del prezzo.",
+      "informed": "Mantenuto: avete indicato un saldo in questa data."
+    }
   }
 }

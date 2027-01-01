@@ -1460,6 +1460,8 @@
     "eventNotFound": "Transaksi tidak ditemukan",
     "reverseLaterFirst": "Batalkan dulu transaksi yang lebih baru",
     "loadHasMovements": "Pembelian ini sudah punya transaksi sehingga tidak dapat dibatalkan",
-    "balanceNotFound": "Saldo tidak ditemukan"
+    "balanceNotFound": "Saldo tidak ditemukan",
+    "treasuryPriceChanged": "Harga Tesouro berubah. Buka pembaruan lagi.",
+    "treasuryUnavailable": "Tesouro Transparente tidak menjawab. Saldo tidak diubah."
   }
 }

@@ -11,6 +11,8 @@ import { BrEventsService } from "./br-events.service";
 import { BrMarketRatesService } from "./br-market-rates.service";
 import { ProviderHealthModule } from "../provider-health/provider-health.module";
 import { BrPositionsService } from "./br-positions.service";
+import { BrTreasuryPricesService } from "./br-treasury-prices.service";
+import { BrTreasuryService } from "./br-treasury.service";
 
 @Module({
   imports: [
@@ -26,6 +28,8 @@ import { BrPositionsService } from "./br-positions.service";
     BrPositionsService,
     BrEventsService,
     BrMarketRatesService,
+    BrTreasuryPricesService,
+    BrTreasuryService,
   ],
   controllers: [BrAssetsController, BrPositionsController],
 })

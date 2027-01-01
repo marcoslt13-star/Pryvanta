@@ -1460,6 +1460,8 @@
     "eventNotFound": "Операцію не знайдено",
     "reverseLaterFirst": "Спочатку скасуйте пізнішу операцію",
     "loadHasMovements": "За купівлями є операції, скасувати не можна",
-    "balanceNotFound": "Залишок не знайдено"
+    "balanceNotFound": "Залишок не знайдено",
+    "treasuryPriceChanged": "Ціни Tesouro змінилися. Відкрийте оновлення знову.",
+    "treasuryUnavailable": "Tesouro Transparente не відповів. Залишки не змінено."
   }
 }

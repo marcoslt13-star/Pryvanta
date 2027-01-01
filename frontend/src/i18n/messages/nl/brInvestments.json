@@ -474,5 +474,28 @@
     "submit": "Terugboeken",
     "done": "Mutatie teruggeboekt",
     "failed": "Mutatie terugboeken mislukt"
+  },
+  "treasury": {
+    "title": "Tesouro Direto bijwerken",
+    "loading": "De koersen van de Tesouro worden opgehaald. De eerste keer kan dit enkele minuten duren.",
+    "loadFailed": "Koersen van de Tesouro ophalen mislukt",
+    "empty": "U hebt geen Tesouro Direto-aankoop om bij te werken.",
+    "text": "Officiële koersen van de Tesouro van {date}. Er wordt niets opgeslagen voordat u bevestigt.",
+    "purchase": "Titel en aankoop",
+    "previous": "Vorig saldo",
+    "charges": "Belasting en bewaring",
+    "net": "Geschat netto",
+    "save": "Saldi bijwerken",
+    "saved": "Saldi van Tesouro Direto bijgewerkt",
+    "saveFailed": "Saldi bijwerken mislukt",
+    "automatic": "automatisch",
+    "estimated": "geschat",
+    "skipped": {
+      "terms": "Niet bijgewerkt: de titel heeft geen soort of vervaldatum.",
+      "quantity": "Niet bijgewerkt: de aankoop heeft geen aantal.",
+      "notListed": "Niet bijgewerkt: geen koers voor deze soort en vervaldatum.",
+      "beforePurchase": "Niet bijgewerkt: gekocht na de koersdatum.",
+      "informed": "Behouden: u hebt op deze datum een saldo ingevoerd."
+    }
   }
 }

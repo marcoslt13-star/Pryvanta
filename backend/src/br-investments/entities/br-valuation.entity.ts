@@ -9,7 +9,9 @@ import {
 import { BrApplication } from "./br-application.entity";
 import { brNumericTransformer } from "./br-numeric.transformer";
 
-/** A balance the institution showed on a date. It moves no money. */
+export type BrValuationSource = "INFORMED" | "TREASURY";
+
+/** A balance on a date, informed or worked out. It moves no money. */
 @Entity("br_valuations")
 export class BrValuation {
   @PrimaryGeneratedColumn("uuid")
@@ -73,6 +75,9 @@ export class BrValuation {
     transformer: brNumericTransformer,
   })
   custodyFee: number | null;
+
+  @Column({ type: "varchar", length: 10, default: "INFORMED" })
+  source: BrValuationSource;
 
   @ManyToOne(() => BrApplication, { onDelete: "CASCADE" })
   @JoinColumn({ name: "application_id" })

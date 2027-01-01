@@ -474,5 +474,28 @@
     "submit": "Reverse",
     "done": "Movement reversed",
     "failed": "Failed to reverse the movement"
+  },
+  "treasury": {
+    "title": "Update Tesouro Direto",
+    "loading": "Fetching the Treasury prices. The first time can take a few minutes.",
+    "loadFailed": "Failed to fetch the Treasury prices",
+    "empty": "You have no Tesouro Direto purchase to update.",
+    "text": "Official Treasury prices of {date}. Nothing is saved until you confirm.",
+    "purchase": "Title and purchase",
+    "previous": "Previous balance",
+    "charges": "Taxes and custody",
+    "net": "Estimated net",
+    "save": "Update balances",
+    "saved": "Tesouro Direto balances updated",
+    "saveFailed": "Failed to update the balances",
+    "automatic": "automatic",
+    "estimated": "estimated",
+    "skipped": {
+      "terms": "Not updated: the title has no kind or maturity.",
+      "quantity": "Not updated: the purchase has no quantity.",
+      "notListed": "Not updated: no price for this title and maturity.",
+      "beforePurchase": "Not updated: bought after the price date.",
+      "informed": "Kept: you informed a balance on this date."
+    }
   }
 }

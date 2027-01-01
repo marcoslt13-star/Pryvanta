@@ -474,5 +474,28 @@
     "submit": "Anular",
     "done": "Movimiento anulado",
     "failed": "No se pudo anular el movimiento"
+  },
+  "treasury": {
+    "title": "Actualizar Tesouro Direto",
+    "loading": "Obteniendo los precios del Tesouro. La primera vez puede tardar unos minutos.",
+    "loadFailed": "No se pudieron obtener los precios del Tesouro",
+    "empty": "No tiene compras de Tesouro Direto para actualizar.",
+    "text": "Precios oficiales del Tesouro del {date}. Nada se guarda hasta que confirme.",
+    "purchase": "Título y compra",
+    "previous": "Saldo anterior",
+    "charges": "Impuestos y custodia",
+    "net": "Neto estimado",
+    "save": "Actualizar saldos",
+    "saved": "Saldos de Tesouro Direto actualizados",
+    "saveFailed": "No se pudieron actualizar los saldos",
+    "automatic": "automático",
+    "estimated": "estimado",
+    "skipped": {
+      "terms": "Sin actualizar: el título no tiene tipo o vencimiento.",
+      "quantity": "Sin actualizar: la compra no tiene cantidad.",
+      "notListed": "Sin actualizar: no hay precio para este tipo y vencimiento.",
+      "beforePurchase": "Sin actualizar: compra posterior a la fecha del precio.",
+      "informed": "Conservado: usted indicó un saldo en esta fecha."
+    }
   }
 }

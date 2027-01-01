@@ -8330,7 +8330,11 @@ CREATE TABLE IF NOT EXISTS br_valuations (
     income_tax NUMERIC(24,8),
     iof NUMERIC(24,8),
     custody_fee NUMERIC(24,8),
+    -- TREASURY: worked out from the published price (INV-BR-009).
+    source VARCHAR(10) NOT NULL DEFAULT 'INFORMED',
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT br_valuations_source_check
+        CHECK (source IN ('INFORMED', 'TREASURY')),
     CONSTRAINT br_valuations_charges_check
         CHECK (income_tax >= 0 AND iof >= 0 AND custody_fee >= 0),
     CONSTRAINT br_valuations_values_check CHECK (

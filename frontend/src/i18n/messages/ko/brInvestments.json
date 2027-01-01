@@ -474,5 +474,28 @@
     "submit": "취소 처리",
     "done": "거래를 취소 처리했습니다",
     "failed": "거래를 취소 처리하지 못했습니다"
+  },
+  "treasury": {
+    "title": "Tesouro Direto 업데이트",
+    "loading": "Tesouro 가격을 가져오는 중입니다. 처음에는 몇 분이 걸릴 수 있습니다.",
+    "loadFailed": "Tesouro 가격을 가져오지 못했습니다",
+    "empty": "업데이트할 Tesouro Direto 매수가 없습니다.",
+    "text": "{date} 기준 Tesouro 공식 가격입니다. 확인하기 전에는 저장되지 않습니다.",
+    "purchase": "종목 및 매수",
+    "previous": "이전 잔액",
+    "charges": "세금 및 보관료",
+    "net": "예상 순액",
+    "save": "잔액 업데이트",
+    "saved": "Tesouro Direto 잔액을 업데이트했습니다",
+    "saveFailed": "잔액을 업데이트하지 못했습니다",
+    "automatic": "자동",
+    "estimated": "예상",
+    "skipped": {
+      "terms": "업데이트 안 됨: 종목의 유형 또는 만기가 없습니다.",
+      "quantity": "업데이트 안 됨: 매수에 수량이 없습니다.",
+      "notListed": "업데이트 안 됨: 이 유형과 만기의 가격이 없습니다.",
+      "beforePurchase": "업데이트 안 됨: 가격 기준일 이후에 매수했습니다.",
+      "informed": "유지됨: 이 날짜의 잔액을 직접 입력했습니다."
+    }
   }
 }

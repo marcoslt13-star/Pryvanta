@@ -313,6 +313,7 @@ implied.
 | INV-BR-004 | An account holds Brazilian positions or international holdings, never both | enforced |
 | INV-BR-007 | An opening load moves no money and creates no income | enforced |
 | INV-BR-008 | Retrying an opening load confirmation writes once | enforced |
+| INV-BR-009 | An automatic Brazilian balance never overwrites one the user informed | partial |
 | SE-001 | Accepted contributions and shares conserve both currency totals | enforced |
 | SE-002 | Joining preserves the existing participant's history | enforced |
 | SE-003 | Group membership grants no private finance access | enforced |
@@ -14492,6 +14493,13 @@ Required tests      PG integration.
 Status              enforced
 ```
 
+
+### INV-BR-009 -- an informed balance is never overwritten
+
+The Tesouro Direto update writes with `INSERT ... ON CONFLICT DO UPDATE ...
+WHERE br_valuations.source = 'TREASURY'`, under the row locks a movement takes
+on the purchases (`BrTreasuryService`). **Partial:** held by that statement and
+its unit spec; no integration test drives it against PostgreSQL yet.
 ## Candidates not yet admitted
 
 These were raised while assembling the catalog and are **not** entries, because

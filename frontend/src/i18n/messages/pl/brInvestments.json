@@ -474,5 +474,28 @@
     "submit": "Stornuj",
     "done": "Operacja stornowana",
     "failed": "Nie udało się stornować operacji"
+  },
+  "treasury": {
+    "title": "Zaktualizuj Tesouro Direto",
+    "loading": "Pobieranie cen Tesouro. Za pierwszym razem może to potrwać kilka minut.",
+    "loadFailed": "Nie udało się pobrać cen Tesouro",
+    "empty": "Brak zakupów Tesouro Direto do aktualizacji.",
+    "text": "Oficjalne ceny Tesouro z dnia {date}. Nic nie zostanie zapisane bez potwierdzenia.",
+    "purchase": "Papier i zakup",
+    "previous": "Poprzednie saldo",
+    "charges": "Podatki i przechowywanie",
+    "net": "Szacowane netto",
+    "save": "Zaktualizuj salda",
+    "saved": "Zaktualizowano salda Tesouro Direto",
+    "saveFailed": "Nie udało się zaktualizować sald",
+    "automatic": "automatycznie",
+    "estimated": "szacunek",
+    "skipped": {
+      "terms": "Bez aktualizacji: papier nie ma rodzaju lub terminu wykupu.",
+      "quantity": "Bez aktualizacji: zakup nie ma ilości.",
+      "notListed": "Bez aktualizacji: brak ceny dla tego rodzaju i terminu.",
+      "beforePurchase": "Bez aktualizacji: zakup po dacie ceny.",
+      "informed": "Zachowano: w tym dniu podano saldo."
+    }
   }
 }

@@ -474,5 +474,28 @@
     "submit": "取り消し",
     "done": "取引を取り消しました",
     "failed": "取引を取り消せませんでした"
+  },
+  "treasury": {
+    "title": "Tesouro Direto を更新",
+    "loading": "Tesouro の価格を取得しています。初回は数分かかることがあります。",
+    "loadFailed": "Tesouro の価格を取得できませんでした",
+    "empty": "更新する Tesouro Direto の購入はありません。",
+    "text": "{date} 時点の Tesouro 公式価格です。確定するまで何も保存されません。",
+    "purchase": "銘柄と購入",
+    "previous": "以前の残高",
+    "charges": "税金と保管料",
+    "net": "手取り（概算）",
+    "save": "残高を更新",
+    "saved": "Tesouro Direto の残高を更新しました",
+    "saveFailed": "残高を更新できませんでした",
+    "automatic": "自動",
+    "estimated": "概算",
+    "skipped": {
+      "terms": "未更新: 銘柄の種類または満期がありません。",
+      "quantity": "未更新: 購入の数量がありません。",
+      "notListed": "未更新: この種類と満期の価格がありません。",
+      "beforePurchase": "未更新: 価格の日付より後の購入です。",
+      "informed": "維持: この日付の残高が入力されています。"
+    }
   }
 }

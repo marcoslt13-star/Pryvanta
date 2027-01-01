@@ -6,6 +6,37 @@ export interface BrValuation {
   incomeTax: number | null;
   iof: number | null;
   custodyFee: number | null;
+  /** TREASURY: worked out from the published price; net and taxes are estimates. */
+  source?: 'INFORMED' | 'TREASURY';
+}
+
+export type BrTreasurySkip = 'terms' | 'quantity' | 'notListed' | 'beforePurchase' | 'informed';
+
+export interface BrTreasuryRow {
+  applicationId: string;
+  accountId: string;
+  assetName: string;
+  currencyCode: string;
+  applicationDate: string | null;
+  quantity: number | null;
+  price: number | null;
+  previousGross: number | null;
+  previousDate: string | null;
+  figures: {
+    gross: number;
+    incomeTax: number | null;
+    iof: number | null;
+    custodyFee: number | null;
+    net: number | null;
+  } | null;
+  skipped: BrTreasurySkip | null;
+}
+
+export interface BrTreasuryPlan {
+  priceDate: string | null;
+  rows: BrTreasuryRow[];
+  /** The price file is still arriving: ask again. */
+  pending?: boolean;
 }
 
 export interface BrPosition {
@@ -23,6 +54,8 @@ export interface BrPosition {
   referenceDate: string | null;
   interestReceived: number | null;
   valuation: BrValuation | null;
+  /** The newest balance the user informed: what a correction starts from. */
+  informedValuation?: BrValuation | null;
 }
 
 export interface BrOpeningRowData {

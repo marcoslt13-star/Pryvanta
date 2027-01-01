@@ -1460,6 +1460,8 @@
     "eventNotFound": "Операция не найдена",
     "reverseLaterFirst": "Сначала отмените более позднюю операцию",
     "loadHasMovements": "По покупкам есть операции, отмена невозможна",
-    "balanceNotFound": "Остаток не найден"
+    "balanceNotFound": "Остаток не найден",
+    "treasuryPriceChanged": "Цены Tesouro изменились. Откройте обновление снова.",
+    "treasuryUnavailable": "Tesouro Transparente не ответил. Остатки не изменены."
   }
 }

@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { roundMoney, sumMoney } from "../common/round.util";
-import { DataSource, EntityManager } from "typeorm";
+import { DataSource, EntityManager, In, MoreThanOrEqual } from "typeorm";
 import { withScopedDb } from "../common/db/scoped-db";
 import { tr } from "../i18n/translate";
 import { BrCashService } from "./br-cash.service";
@@ -214,8 +214,35 @@ export class BrEventsService {
           })),
         );
       }
+      await this.dropTreasuryBalances(m, userId, input, plan.tradeDate);
       await this.writeBalances(m, userId, input, plan, asset, event);
       return this.build(await this.read(m, userId));
+    });
+  }
+
+  /**
+   * An automatic balance on or after a change describes the old quantity; the
+   * next Treasury update works it out again.
+   */
+  private async dropTreasuryBalances(
+    m: EntityManager,
+    userId: string,
+    title: { assetId: string; accountId: string },
+    from: string,
+  ): Promise<void> {
+    const held = await m.getRepository(BrApplication).find({
+      where: {
+        userId,
+        assetId: title.assetId,
+        accountId: title.accountId,
+      },
+    });
+    if (held.length === 0) return;
+    await m.getRepository(BrValuation).delete({
+      userId,
+      applicationId: In(held.map((row) => row.id)),
+      valuationDate: MoreThanOrEqual(from),
+      source: "TREASURY",
     });
   }
 
@@ -250,6 +277,7 @@ export class BrEventsService {
           ...value,
           userId,
           valuationDate: plan.tradeDate,
+          source: "INFORMED" as const,
           createdAt: event.createdAt,
         })),
         ["applicationId", "valuationDate"],
@@ -378,6 +406,7 @@ export class BrEventsService {
       for (const value of written) {
         await m.getRepository(BrValuation).delete({ id: value.id, userId });
       }
+      await this.dropTreasuryBalances(m, userId, target, target.tradeDate);
       await events.save(
         events.create({
           userId,

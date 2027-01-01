@@ -107,6 +107,7 @@ Each is registered in `docs/system-invariants.md` by the stage that ships it.
 | INV-BR-006 | Tax rules are data with a validity period; an event keeps the version it used | Versioned rule rows, immutable |
 | INV-BR-007 | The opening load moves no money and creates no income | No ledger row is written by it |
 | INV-BR-008 | Retrying a confirmation writes once | Idempotency key with a unique index |
+| INV-BR-009 | An automatic balance never overwrites an informed one | `WHERE source = 'TREASURY'` on the conflict update |
 
 ## 4. Events
 
@@ -383,3 +384,44 @@ widget names the title and the reason.
 A dashboard band, full width by default, with EUR and USD in BRL, CDI, Selic and IPCA, each with the date it is for. The currencies are the system's stored rates (`resolveStoredRate`, filled by the exchange rate provider when the span is empty). The indexes come from the Central Bank of Brazil: CDI yearly (SGS 4389), the Selic in force, not the target (1178), and the IPCA of the last 12 months (13522). A figure that could not be obtained is shown as unavailable.
 
 The same indexes fill the blank CDI, IPCA and Selic of section 13; a typed value wins. The published IPCA is the past 12 months used as the expectation, not a forecast.
+
+## 15. Tesouro Direto balances from the official prices (approved 2027-01-01)
+
+The balance of a Tesouro Direto purchase can be worked out from the price file
+the Tesouro Nacional publishes on Tesouro Transparente
+(`precotaxatesourodireto.csv`, one row per title, maturity and price date).
+It runs on weekdays and from New Transaction, "Update Tesouro Direto", where
+nothing is written before the confirmation. The file is read as it arrives and
+is never stored.
+
+A title is matched by its kind and exact maturity date. The price date is the
+newest one in the file; the redemption price (`PU Venda Manha`) is used.
+
+| Figure | Rule |
+|---|---|
+| Gross | open quantity on the price date x redemption price, to the cent |
+| IOF | the regressive table of Decree 6.306/2007 on the gain, under 30 days |
+| Income tax | section 5 rate by calendar days, on the gain less IOF; a loss pays none |
+| Custody | 0.20% a year of the gross over the days held. Tesouro Selic: only the part of the reader's total Selic gross above BRL 10,000, shared by gross. RendA+ and Educa+: unknown |
+| Net | gross less IOF, income tax and custody; `null` when one of them is unknown |
+
+The gain is the gross less the principal left. Net, taxes and custody are
+estimates and are labelled so. Custody is an approximation: it does not follow
+the balance day by day.
+
+| Case | Result |
+|---|---|
+| No quantity, title kind or maturity | not updated, with the reason |
+| Title or maturity absent from the file | not updated, with the reason |
+| Purchase after the price date | not updated, with the reason |
+| A balance the user informed on the price date | kept, never overwritten (INV-BR-009) |
+| An automatic balance on the price date | replaced |
+| No principal or no purchase date | gross written; tax and net unknown |
+
+An automatic balance is derived. A movement or its reversal removes the
+automatic balances dated on or after it, and correcting an opening load removes
+those of its purchases; the next update works them out again.
+
+Example, prices of 2026-12-30: 2.00 of Tesouro IPCA+ 2035 at 2,627.92 bought on
+2025-03-10 for 5,000.00 is 5,255.84 gross; 660 days, so income tax 17.5% of
+255.84 = 44.77; custody 5,255.84 x 0.20% x 660 / 365 = 19.01; net 5,192.06.

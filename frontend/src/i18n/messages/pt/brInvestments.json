@@ -474,5 +474,28 @@
     "submit": "Estornar",
     "done": "Lançamento estornado",
     "failed": "Falha ao estornar o lançamento"
+  },
+  "treasury": {
+    "title": "Atualizar Tesouro Direto",
+    "loading": "A obter os preços do Tesouro. Na primeira vez pode demorar alguns minutos.",
+    "loadFailed": "Falha ao obter os preços do Tesouro",
+    "empty": "Não tem compras de Tesouro Direto para atualizar.",
+    "text": "Preços oficiais do Tesouro de {date}. Nada é gravado antes de confirmar.",
+    "purchase": "Título e compra",
+    "previous": "Saldo anterior",
+    "charges": "Impostos e custódia",
+    "net": "Líquido estimado",
+    "save": "Atualizar saldos",
+    "saved": "Saldos do Tesouro Direto atualizados",
+    "saveFailed": "Falha ao atualizar os saldos",
+    "automatic": "automático",
+    "estimated": "estimado",
+    "skipped": {
+      "terms": "Não atualizado: o título não tem tipo ou vencimento.",
+      "quantity": "Não atualizado: a compra não tem quantidade.",
+      "notListed": "Não atualizado: não há preço para este tipo e vencimento.",
+      "beforePurchase": "Não atualizado: compra posterior à data do preço.",
+      "informed": "Mantido: informou um saldo nesta data."
+    }
   }
 }

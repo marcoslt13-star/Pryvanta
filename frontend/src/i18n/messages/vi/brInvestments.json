@@ -474,5 +474,28 @@
     "submit": "Đảo bút toán",
     "done": "Đã đảo giao dịch",
     "failed": "Không đảo được giao dịch"
+  },
+  "treasury": {
+    "title": "Cập nhật Tesouro Direto",
+    "loading": "Đang lấy giá Tesouro. Lần đầu có thể mất vài phút.",
+    "loadFailed": "Không lấy được giá Tesouro",
+    "empty": "Không có lần mua Tesouro Direto nào để cập nhật.",
+    "text": "Giá chính thức của Tesouro ngày {date}. Không lưu gì trước khi bạn xác nhận.",
+    "purchase": "Trái phiếu và lần mua",
+    "previous": "Số dư trước",
+    "charges": "Thuế và lưu ký",
+    "net": "Ròng ước tính",
+    "save": "Cập nhật số dư",
+    "saved": "Đã cập nhật số dư Tesouro Direto",
+    "saveFailed": "Không cập nhật được số dư",
+    "automatic": "tự động",
+    "estimated": "ước tính",
+    "skipped": {
+      "terms": "Chưa cập nhật: trái phiếu thiếu loại hoặc ngày đáo hạn.",
+      "quantity": "Chưa cập nhật: lần mua thiếu số lượng.",
+      "notListed": "Chưa cập nhật: không có giá cho loại và đáo hạn này.",
+      "beforePurchase": "Chưa cập nhật: mua sau ngày của giá.",
+      "informed": "Giữ nguyên: bạn đã nhập số dư cho ngày này."
+    }
   }
 }

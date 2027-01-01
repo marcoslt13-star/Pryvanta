@@ -15,6 +15,8 @@ interface NewTransactionButtonProps {
   onNewBrOpening?: () => void;
   /** Opens the movements of Brazilian titles; offered only when given. */
   onNewBrMovement?: () => void;
+  /** Opens the Tesouro Direto price update; offered only when given. */
+  onUpdateBrTreasury?: () => void;
 }
 
 const menuItemClass =
@@ -26,6 +28,7 @@ export function NewTransactionButton({
   onNewEmployeeOption,
   onNewBrOpening,
   onNewBrMovement,
+  onUpdateBrTreasury,
 }: NewTransactionButtonProps) {
   const t = useTranslations('investments');
   const tb = useTranslations('brInvestments');
@@ -68,6 +71,11 @@ export function NewTransactionButton({
     onNewBrOpening?.();
   };
 
+  const handleBrTreasury = () => {
+    close();
+    onUpdateBrTreasury?.();
+  };
+
   return (
     <div ref={dropdownRef} className="relative block w-full sm:inline-block sm:w-auto">
       <Button
@@ -89,7 +97,9 @@ export function NewTransactionButton({
           </button>
           <button
             onClick={handleCash}
-            className={`${menuItemClass} ${onNewEmployeeOption || onNewBrOpening || onNewBrMovement ? '' : 'rounded-b-md'}`}
+            className={`${menuItemClass} ${onNewEmployeeOption || onNewBrOpening || onNewBrMovement || onUpdateBrTreasury
+                ? ''
+                : 'rounded-b-md'}`}
           >
             {t('newTransactionButton.cashTransaction')}
           </button>
@@ -101,9 +111,17 @@ export function NewTransactionButton({
           {onNewBrOpening && (
             <button
               onClick={handleBrOpening}
-              className={`${menuItemClass} ${onNewEmployeeOption ? '' : 'rounded-b-md'}`}
+              className={`${menuItemClass} ${onNewEmployeeOption || onUpdateBrTreasury ? '' : 'rounded-b-md'}`}
             >
               {tb('opening.title')}
+            </button>
+          )}
+          {onUpdateBrTreasury && (
+            <button
+              onClick={handleBrTreasury}
+              className={`${menuItemClass} ${onNewEmployeeOption ? '' : 'rounded-b-md'}`}
+            >
+              {tb('treasury.title')}
             </button>
           )}
           {onNewEmployeeOption && (

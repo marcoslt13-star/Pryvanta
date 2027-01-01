@@ -1460,6 +1460,8 @@
     "eventNotFound": "Không tìm thấy giao dịch",
     "reverseLaterFirst": "Hãy đảo giao dịch sau trước",
     "loadHasMovements": "Các giao dịch mua đã có biến động nên không thể hoàn tác",
-    "balanceNotFound": "Không tìm thấy số dư"
+    "balanceNotFound": "Không tìm thấy số dư",
+    "treasuryPriceChanged": "Giá Tesouro đã thay đổi. Hãy mở lại phần cập nhật.",
+    "treasuryUnavailable": "Tesouro Transparente không phản hồi. Số dư không thay đổi."
   }
 }

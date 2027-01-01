@@ -638,6 +638,10 @@ disagreement leaves no row.
 
 `BrMarketRatesService` reads the CDI (SGS series 4389), the Selic in force (1178) and the 12-month IPCA (13522) from `api.bcb.gov.br`. Each call is gated by the `bcb` circuit breaker. Nothing is written: the server holds no copy (the browser reuses one answer for an hour), and an unanswered call is `null`, shown as unavailable and never as a default. A rate the reader typed in the income widget wins over the published one.
 
+### Tesouro Direto prices (Tesouro Transparente)
+
+`BrTreasuryPricesService` downloads the daily price file (about 15 MB) from `www.tesourotransparente.gov.br`, gated by the `tesouro_transparente` circuit breaker, with a 180 s timeout and a 64 MiB ceiling. It is parsed as it streams and never written to disk; only the newest date's prices are held in memory, for an hour. A request waits 20 s and then answers "pending" while the download goes on. A failed download changes no balance. Nothing is sent: the request carries no data of the reader.
+
 ### Bank sync
 
 A bank sync reads from the provider and writes only to PostgreSQL, so the

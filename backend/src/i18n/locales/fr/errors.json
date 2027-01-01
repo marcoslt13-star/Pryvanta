@@ -1460,6 +1460,8 @@
     "eventNotFound": "Mouvement introuvable",
     "reverseLaterFirst": "Annulez d’abord le mouvement plus récent",
     "loadHasMovements": "Les achats ont des mouvements ; annulation impossible",
-    "balanceNotFound": "Solde introuvable"
+    "balanceNotFound": "Solde introuvable",
+    "treasuryPriceChanged": "Les prix du Tesouro ont changé. Rouvrez l'actualisation.",
+    "treasuryUnavailable": "Tesouro Transparente n'a pas répondu. Les soldes n'ont pas été modifiés."
   }
 }

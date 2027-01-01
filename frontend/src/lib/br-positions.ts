@@ -13,9 +13,12 @@ import {
   BrOpeningPreview,
   BrPortfolioTitle,
   BrPosition,
+  BrTreasuryPlan,
 } from '@/types/br-position';
 
 const PATH = '/br-investments';
+/** Above the server's wait for the price file. */
+const TREASURY_TIMEOUT_MS = 30_000;
 
 interface BrPortfolioData {
   titles: BrPortfolioTitle[];
@@ -39,6 +42,13 @@ export const brPositionsApi = {
     ),
   getPortfolio: async (): Promise<BrPortfolioData> =>
     (await apiClient.get<BrPortfolioData>(`${PATH}/portfolio`)).data,
+  previewTreasury: async (): Promise<BrTreasuryPlan> =>
+    (await apiClient.get<BrTreasuryPlan>(`${PATH}/treasury/preview`, { timeout: TREASURY_TIMEOUT_MS }))
+      .data,
+  applyTreasury: async (priceDate: string): Promise<void> => {
+    await apiClient.post(`${PATH}/treasury/apply`, { priceDate }, { timeout: TREASURY_TIMEOUT_MS });
+    invalidateBalanceCaches();
+  },
   removeBalance: async (
     key: Pick<BrFundBalance, 'assetId' | 'accountId' | 'valuationDate'>,
   ): Promise<void> => {

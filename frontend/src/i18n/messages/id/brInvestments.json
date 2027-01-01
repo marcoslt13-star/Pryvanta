@@ -474,5 +474,28 @@
     "submit": "Balik",
     "done": "Mutasi dibalik",
     "failed": "Gagal membalik mutasi"
+  },
+  "treasury": {
+    "title": "Perbarui Tesouro Direto",
+    "loading": "Mengambil harga Tesouro. Pertama kali bisa memakan beberapa menit.",
+    "loadFailed": "Gagal mengambil harga Tesouro",
+    "empty": "Tidak ada pembelian Tesouro Direto untuk diperbarui.",
+    "text": "Harga resmi Tesouro per {date}. Tidak ada yang disimpan sebelum Anda mengonfirmasi.",
+    "purchase": "Surat dan pembelian",
+    "previous": "Saldo sebelumnya",
+    "charges": "Pajak dan kustodi",
+    "net": "Perkiraan bersih",
+    "save": "Perbarui saldo",
+    "saved": "Saldo Tesouro Direto diperbarui",
+    "saveFailed": "Gagal memperbarui saldo",
+    "automatic": "otomatis",
+    "estimated": "perkiraan",
+    "skipped": {
+      "terms": "Tidak diperbarui: surat tanpa jenis atau jatuh tempo.",
+      "quantity": "Tidak diperbarui: pembelian tanpa jumlah.",
+      "notListed": "Tidak diperbarui: tidak ada harga untuk jenis dan jatuh tempo ini.",
+      "beforePurchase": "Tidak diperbarui: dibeli setelah tanggal harga.",
+      "informed": "Dipertahankan: Anda mengisi saldo pada tanggal ini."
+    }
   }
 }

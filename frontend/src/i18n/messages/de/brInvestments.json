@@ -474,5 +474,28 @@
     "submit": "Stornieren",
     "done": "Bewegung storniert",
     "failed": "Bewegung konnte nicht storniert werden"
+  },
+  "treasury": {
+    "title": "Tesouro Direto aktualisieren",
+    "loading": "Kurse des Tesouro werden abgerufen. Beim ersten Mal kann das einige Minuten dauern.",
+    "loadFailed": "Kurse des Tesouro konnten nicht abgerufen werden",
+    "empty": "Es gibt keinen Tesouro-Direto-Kauf zu aktualisieren.",
+    "text": "Offizielle Kurse des Tesouro vom {date}. Gespeichert wird erst nach Ihrer Bestätigung.",
+    "purchase": "Titel und Kauf",
+    "previous": "Bisheriger Saldo",
+    "charges": "Steuern und Verwahrung",
+    "net": "Netto (geschätzt)",
+    "save": "Salden aktualisieren",
+    "saved": "Salden von Tesouro Direto aktualisiert",
+    "saveFailed": "Salden konnten nicht aktualisiert werden",
+    "automatic": "automatisch",
+    "estimated": "geschätzt",
+    "skipped": {
+      "terms": "Nicht aktualisiert: dem Titel fehlen Art oder Fälligkeit.",
+      "quantity": "Nicht aktualisiert: dem Kauf fehlt die Stückzahl.",
+      "notListed": "Nicht aktualisiert: kein Kurs für diese Art und Fälligkeit.",
+      "beforePurchase": "Nicht aktualisiert: Kauf nach dem Kursdatum.",
+      "informed": "Beibehalten: Sie haben an diesem Tag einen Saldo erfasst."
+    }
   }
 }

@@ -474,5 +474,28 @@
     "submit": "[XX-Reverse-XX]",
     "done": "[XX-Movement reversed-XX]",
     "failed": "[XX-Failed to reverse the movement-XX]"
+  },
+  "treasury": {
+    "title": "[XX-Update Tesouro Direto-XX]",
+    "loading": "[XX-Fetching the Treasury prices. The first time can take a few minutes.-XX]",
+    "loadFailed": "[XX-Failed to fetch the Treasury prices-XX]",
+    "empty": "[XX-You have no Tesouro Direto purchase to update.-XX]",
+    "text": "[XX-Official Treasury prices of {date}. Nothing is saved until you confirm.-XX]",
+    "purchase": "[XX-Title and purchase-XX]",
+    "previous": "[XX-Previous balance-XX]",
+    "charges": "[XX-Taxes and custody-XX]",
+    "net": "[XX-Estimated net-XX]",
+    "save": "[XX-Update balances-XX]",
+    "saved": "[XX-Tesouro Direto balances updated-XX]",
+    "saveFailed": "[XX-Failed to update the balances-XX]",
+    "automatic": "[XX-automatic-XX]",
+    "estimated": "[XX-estimated-XX]",
+    "skipped": {
+      "terms": "[XX-Not updated: the title has no kind or maturity.-XX]",
+      "quantity": "[XX-Not updated: the purchase has no quantity.-XX]",
+      "notListed": "[XX-Not updated: no price for this title and maturity.-XX]",
+      "beforePurchase": "[XX-Not updated: bought after the price date.-XX]",
+      "informed": "[XX-Kept: you informed a balance on this date.-XX]"
+    }
   }
 }

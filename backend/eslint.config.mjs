@@ -103,6 +103,9 @@ const WITH_CONTEXT_ALLOWLIST = [
   // (withUserContext) that dispatches the two-months-before reminder
   // (docs/specs/payroll-deductions.md section 5.5).
   "src/payroll-deductions/payroll-deduction-reset-reminder.service.ts",
+  // The weekday Tesouro Direto cron: a system read of who holds a title, then
+  // each user's own context for the write.
+  "src/br-investments/br-treasury.service.ts",
   "src/budgets/budget-alert.service.ts",
   "src/budgets/budget-period-cron.service.ts",
   // Daily portfolio-movement cron: a system-context fan-out over users with a

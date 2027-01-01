@@ -474,5 +474,28 @@
     "submit": "沖銷",
     "done": "交易已沖銷",
     "failed": "無法沖銷交易"
+  },
+  "treasury": {
+    "title": "更新 Tesouro Direto",
+    "loading": "正在取得 Tesouro 價格。首次可能需要幾分鐘。",
+    "loadFailed": "無法取得 Tesouro 價格",
+    "empty": "沒有需要更新的 Tesouro Direto 購買紀錄。",
+    "text": "{date} 的 Tesouro 官方價格。確認前不會儲存任何內容。",
+    "purchase": "證券與購買",
+    "previous": "原餘額",
+    "charges": "稅費與保管費",
+    "net": "預估淨額",
+    "save": "更新餘額",
+    "saved": "Tesouro Direto 餘額已更新",
+    "saveFailed": "無法更新餘額",
+    "automatic": "自動",
+    "estimated": "預估",
+    "skipped": {
+      "terms": "未更新：證券缺少類型或到期日。",
+      "quantity": "未更新：該筆購買缺少數量。",
+      "notListed": "未更新：沒有此類型與到期日的價格。",
+      "beforePurchase": "未更新：購買日期晚於價格日期。",
+      "informed": "保留：您已輸入該日期的餘額。"
+    }
   }
 }

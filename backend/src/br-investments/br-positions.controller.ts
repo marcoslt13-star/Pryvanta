@@ -30,7 +30,9 @@ import {
   BrConfirmOpeningLoadDto,
   BrMonthlyIncomeDto,
   BrOpeningLoadDto,
+  BrTreasuryApplyDto,
 } from "./dto/br-position.dto";
+import { BrTreasuryService } from "./br-treasury.service";
 
 // Owner-only, like the asset register.
 @ApiTags("Brazilian investments")
@@ -43,6 +45,7 @@ export class BrPositionsController {
     private readonly eventsService: BrEventsService,
     private readonly derived: BrDerivedState,
     private readonly marketRates: BrMarketRatesService,
+    private readonly treasury: BrTreasuryService,
   ) {}
 
   /** Every account with a title, plus any the write took one away from. */
@@ -122,6 +125,19 @@ export class BrPositionsController {
   @ApiOperation({ summary: "Euro, dollar, CDI, Selic and IPCA, each dated" })
   latestMarketRates() {
     return this.marketRates.latest();
+  }
+
+  @Get("treasury/preview")
+  @ApiOperation({ summary: "Tesouro Direto balances at the published prices" })
+  previewTreasury(@Request() req) {
+    return this.treasury.preview(req.user.id);
+  }
+
+  @Post("treasury/apply")
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: "Record the previewed Tesouro Direto balances" })
+  applyTreasury(@Request() req, @Body() input: BrTreasuryApplyDto) {
+    return this.treasury.apply(req.user.id, input.priceDate);
   }
 
   @Get("positions")

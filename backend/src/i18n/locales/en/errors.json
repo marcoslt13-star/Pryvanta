@@ -1460,6 +1460,8 @@
     "eventNotFound": "Movement not found",
     "reverseLaterFirst": "Reverse the later movement first",
     "loadHasMovements": "Its purchases have movements, so it cannot be undone",
-    "balanceNotFound": "Balance not found"
+    "balanceNotFound": "Balance not found",
+    "treasuryPriceChanged": "The Treasury prices changed. Open the update again.",
+    "treasuryUnavailable": "Tesouro Transparente did not answer. The balances were not changed."
   }
 }

@@ -474,5 +474,28 @@
     "submit": "Ters kayıt",
     "done": "Hareket tersine çevrildi",
     "failed": "Hareket tersine çevrilemedi"
+  },
+  "treasury": {
+    "title": "Tesouro Direto'yu güncelle",
+    "loading": "Tesouro fiyatları alınıyor. İlk seferde birkaç dakika sürebilir.",
+    "loadFailed": "Tesouro fiyatları alınamadı",
+    "empty": "Güncellenecek Tesouro Direto alımınız yok.",
+    "text": "{date} tarihli resmi Tesouro fiyatları. Onaylamadan hiçbir şey kaydedilmez.",
+    "purchase": "Kağıt ve alım",
+    "previous": "Önceki bakiye",
+    "charges": "Vergiler ve saklama",
+    "net": "Tahmini net",
+    "save": "Bakiyeleri güncelle",
+    "saved": "Tesouro Direto bakiyeleri güncellendi",
+    "saveFailed": "Bakiyeler güncellenemedi",
+    "automatic": "otomatik",
+    "estimated": "tahmini",
+    "skipped": {
+      "terms": "Güncellenmedi: kağıdın türü veya vadesi yok.",
+      "quantity": "Güncellenmedi: alımın adedi yok.",
+      "notListed": "Güncellenmedi: bu tür ve vade için fiyat yok.",
+      "beforePurchase": "Güncellenmedi: fiyat tarihinden sonra alınmış.",
+      "informed": "Korundu: bu tarihte bir bakiye girdiniz."
+    }
   }
 }
