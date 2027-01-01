@@ -135,6 +135,53 @@ export interface BrBalancesData {
     iof: number | null;
     custodyFee: number | null;
   }[];
-  /** Funds informed by their quota value alone. */
-  funds?: { assetId: string; accountId: string; quotaValue: number }[];
+  /** Funds: the quota value, and the totals copied from the statement. */
+  funds?: {
+    assetId: string;
+    accountId: string;
+    quotaValue: number;
+    grossBalance?: number | null;
+    netBalance?: number | null;
+  }[];
 }
+
+/** A balance entered for a fund on a date, which can be changed or removed. */
+export interface BrFundBalance {
+  assetId: string;
+  accountId: string;
+  valuationDate: string;
+  grossBalance: number | null;
+  netBalance: number | null;
+}
+
+export type BrIncomeGap = 'balance' | 'rate' | 'cdi' | 'ipca' | 'selic' | 'date' | 'iof' | 'tax';
+
+/** What one title yields in a month (specification 13). */
+export interface BrMonthlyIncome {
+  assetId: string;
+  accountId: string;
+  name: string;
+  currencyCode: string;
+  basis: 'REALIZED' | 'FORECAST';
+  amount: number | null;
+  base: number | null;
+  /** A fraction: 0.01 is 1%. */
+  percent: number | null;
+  missing: BrIncomeGap | null;
+  from: string | null;
+  to: string | null;
+}
+
+export interface BrIndexRates {
+  cdi?: number;
+  ipca?: number;
+  selic?: number;
+}
+
+export interface BrDatedFigure {
+  value: number;
+  date: string;
+}
+
+/** Each figure is `null` when its source did not answer. */
+export type BrMarketRates = Record<'eur' | 'usd' | 'cdi' | 'selic' | 'ipca', BrDatedFigure | null>;

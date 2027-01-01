@@ -141,7 +141,14 @@ confirm it in the current regulation before implementing.
   estimated at 15% of the gain over the average cost, and its net balance worked
   out the same way from a quota value, unless a purchase is younger than 30 days
   (IOF). No other product's tax is estimated.
-- A fund's balance is informed by its **quota value** alone.
+- A fund's balance is informed by its **quota value**, with the gross and net
+  totals of the statement (approved 2026-12-31). The gross is worked out from
+  the quotas and can be corrected; the net is copied, never estimated, and left
+  blank stays unknown (a stock fund keeps the estimate above). The totals are
+  shared between the purchases by quotas, the last one taking the cents.
+- A balance entered on its own is listed with the movements and can be changed
+  on its date or removed, which makes the balance before it apply again. A
+  balance written by a movement or an opening load is changed through that row.
 - The user chooses the account the money moves in, or records history only. A
   reversal removes the entry and the balances the movement wrote.
 
@@ -320,3 +327,59 @@ Transação", "Comprar", "Resgate de CD/título", "Devolução de capital", "Out
 despesas", "Rendimento de Capital", "Custo de Aquisição", "Posições",
 "Transações". "Lucro líquido", "Posição inicial", "Vencimento", "Come-cotas",
 "Estornar" and "Atualizar saldos" have no equivalent and stay.
+
+## 13. Monthly income of a title (dashboard widget "Receitas mensais", approved 2026-12-31)
+
+One figure per title and account for the current month, with its percentage.
+Read only; nothing is stored.
+
+### 13.1 Realised
+
+Used when every purchase held at the start has a net balance dated on the last
+balance date of the previous month, and every open purchase has one dated on the
+last balance date of this month.
+
+`amount = end net - start net - applied in between + net received in between`
+
+`percent = amount / (start net + applied in between)`
+
+The period is the two balance dates, not the calendar month.
+
+### 13.2 Forecast
+
+Used otherwise, per purchase held, over its latest gross balance:
+`gross = balance x monthly rate`, `amount = gross - gross x income tax rate`,
+`percent = amount / balance`. A balance older than a movement is not used.
+
+| Rate form | Monthly rate (`r` contracted, `i` expected yearly index) |
+|---|---|
+| `PREFIXED` | `(1 + r)^(1/12) - 1` |
+| `CDI_PERCENT` | `((1 + i)^(1/12) - 1) x r` |
+| `CDI_PLUS`, `IPCA_PLUS`, `SELIC_PLUS` | `((1 + i)(1 + r))^(1/12) - 1` |
+
+The expected index is typed by the user and starts empty. The income tax rate is
+the regressive rate of section 5 by calendar days from the purchase to the last
+day of the month (CDB, RDB, LC, LF, Tesouro Direto), or section 5.1 (LCI, LCA,
+CRI, CRA, LIG). Twelve equal months, calendar days and no custody fee are
+stated approximations: the figure is labelled as a forecast.
+
+### 13.3 Missing data
+
+`amount` and `percent` are `null`, with the reason, when there is no usable
+balance, no contracted rate (funds), no expected index, no purchase date, a
+purchase younger than 30 days (IOF is not estimated) or a product with no
+confirmed tax rule. A total that leaves a title out is shown as partial and the
+widget names the title and the reason.
+
+### 13.4 Examples (CDI 11% a year)
+
+| Title | Balance | Gross | Tax | Net | Percent |
+|---|---|---|---|---|---|
+| CDB at 100% of CDI, 400 days | 50,000.00 | 436.73 | 76.43 (17.5%) | 360.30 | 0.72% |
+| LCA at 92% of CDI, exempt | 30,000.00 | 241.08 | 0.00 | 241.08 | 0.80% |
+
+## 14. Rates and quotes widget
+
+A dashboard band, full width by default, with EUR and USD in BRL, CDI, Selic and IPCA, each with the date it is for. The currencies are the system's stored rates (`resolveStoredRate`, filled by the exchange rate provider when the span is empty). The indexes come from the Central Bank of Brazil: CDI yearly (SGS 4389), the Selic in force, not the target (1178), and the IPCA of the last 12 months (13522). A figure that could not be obtained is shown as unavailable.
+
+The same indexes fill the blank CDI, IPCA and Selic of section 13; a typed value wins. The published IPCA is the past 12 months used as the expectation, not a forecast.

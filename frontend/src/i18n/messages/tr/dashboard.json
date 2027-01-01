@@ -773,5 +773,45 @@
     "viewDiagram": "Diyagram",
     "viewTable": "Tablo"
   },
-  "accountsLoadFailed": "Hesaplarınız yüklenemedi, bu yüzden bu pano parçası gösterilemiyor. Yeniden denemek için panoyu yeniden yükleyin."
+  "accountsLoadFailed": "Hesaplarınız yüklenemedi, bu yüzden bu pano parçası gösterilemiyor. Yeniden denemek için panoyu yeniden yükleyin.",
+  "monthlyIncome": {
+    "title": "Aylık gelirler",
+    "total": "Net toplam",
+    "empty": "Bu ay gelir yok.",
+    "loadFailed": "Gelirler yüklenemedi.",
+    "partial": "Toplama dahil değil:",
+    "realized": "gerçekleşen",
+    "forecast": "tahmin",
+    "mixed": "gerçekleşen ve tahmin",
+    "perMonth": "{amount} · {percent}",
+    "other": "Planlanmış gelir",
+    "cdi": "Beklenen CDI (yıllık %)",
+    "ipca": "Beklenen IPCA (yıllık %)",
+    "selic": "Beklenen Selic (yıllık %)",
+    "indexHint": "Boşsa Brezilya Merkez Bankası'nın yayımladığı oran kullanılır (IPCA: son 12 ay).",
+    "negative": "Bu ay negatif: {names}",
+    "missing": {
+      "balance": "güncel bakiye yok",
+      "rate": "sözleşme oranı yok",
+      "cdi": "beklenen CDI değerini bileşen ayarlarına girin",
+      "ipca": "beklenen IPCA değerini bileşen ayarlarına girin",
+      "selic": "beklenen Selic değerini bileşen ayarlarına girin",
+      "date": "alış veya ihraç tarihi eksik",
+      "iof": "30 günden kısa süre önce alındı (IOF tahmin edilmez)",
+      "tax": "bu ürün için onaylanmış vergi kuralı yok",
+      "income": "gelirlerin bir kısmı dönüştürülemedi",
+      "scheduled": "planlanmış işlemlerin tümü okunamadı",
+      "exchange": "döviz kuru yok"
+    }
+  },
+  "marketRates": {
+    "title": "Kurlar ve oranlar",
+    "eur": "Euro",
+    "usd": "Dolar",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 ay)",
+    "unavailable": "Kullanılamıyor",
+    "loadFailed": "Oranlar yüklenemedi."
+  }
 }

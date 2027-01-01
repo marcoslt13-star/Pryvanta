@@ -1459,6 +1459,7 @@
     "discountsAbove": "Os descontos são maiores que o valor bruto",
     "eventNotFound": "Movimentação não encontrada",
     "reverseLaterFirst": "Estorne primeiro a movimentação mais recente",
-    "loadHasMovements": "As compras já têm movimentações; não é possível desfazer"
+    "loadHasMovements": "As compras já têm movimentações; não é possível desfazer",
+    "balanceNotFound": "Saldo não encontrado"
   }
 }

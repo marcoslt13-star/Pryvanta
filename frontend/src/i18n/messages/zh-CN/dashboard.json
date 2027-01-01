@@ -773,5 +773,45 @@
     "viewDiagram": "图表",
     "viewTable": "表格"
   },
-  "accountsLoadFailed": "无法加载您的账户，因此无法显示此小组件。请重新加载仪表板后再试。"
+  "accountsLoadFailed": "无法加载您的账户，因此无法显示此小组件。请重新加载仪表板后再试。",
+  "monthlyIncome": {
+    "title": "每月收入",
+    "total": "净额合计",
+    "empty": "本月没有收入。",
+    "loadFailed": "无法加载收入。",
+    "partial": "未计入合计:",
+    "realized": "实际",
+    "forecast": "预测",
+    "mixed": "实际与预测",
+    "perMonth": "{amount} · {percent}",
+    "other": "计划收入",
+    "cdi": "预期 CDI(年化 %)",
+    "ipca": "预期 IPCA(年化 %)",
+    "selic": "预期 Selic(年化 %)",
+    "indexHint": "留空则使用巴西中央银行公布的利率(IPCA 为最近 12 个月)。",
+    "negative": "本月为负: {names}",
+    "missing": {
+      "balance": "没有当前余额",
+      "rate": "没有约定利率",
+      "cdi": "请在小组件设置中输入预期 CDI",
+      "ipca": "请在小组件设置中输入预期 IPCA",
+      "selic": "请在小组件设置中输入预期 Selic",
+      "date": "缺少购买或发行日期",
+      "iof": "购买不足 30 天(不估算 IOF)",
+      "tax": "该产品没有已确认的税务规则",
+      "income": "部分收入无法换算",
+      "scheduled": "无法读取全部计划交易",
+      "exchange": "没有汇率"
+    }
+  },
+  "marketRates": {
+    "title": "汇率与利率",
+    "eur": "欧元",
+    "usd": "美元",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 个月)",
+    "unavailable": "不可用",
+    "loadFailed": "无法加载利率。"
+  }
 }

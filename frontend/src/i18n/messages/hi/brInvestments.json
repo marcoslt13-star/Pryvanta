@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "ब्राज़ीलियाई प्रतिभूतियाँ",
+    "subtitle": "ब्राज़ीलियाई बाज़ार में आपकी प्रतिभूतियाँ और फंड।",
+    "newAsset": "+ नई प्रतिभूति",
+    "searchPlaceholder": "नाम, जारीकर्ता, दर या प्रकार से खोजें",
+    "modalTitleNew": "नई प्रतिभूति",
+    "modalTitleNewKind": "नया: {kind}",
+    "modalTitleEditKind": "संपादित करें: {kind}",
+    "chooseKind": "आप क्या दर्ज करना चाहते हैं?",
+    "deleteTitle": "प्रतिभूति हटाएँ",
+    "deleteMessage": "\"{name}\" हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
+    "disabledTitle": "ब्राज़ीलियाई बाज़ार बंद है",
+    "disabledText": "प्रतिभूतियाँ दर्ज करने के लिए सेटिंग में \"ब्राज़ीलियाई बाज़ार निवेश\" चालू करें।",
+    "openSettings": "सेटिंग खोलें",
+    "toasts": {
+      "loadFailed": "प्रतिभूतियाँ लोड नहीं हो सकीं",
+      "saveFailed": "प्रतिभूति सहेजी नहीं जा सकी",
+      "deleteFailed": "प्रतिभूति हटाई नहीं जा सकी",
+      "created": "प्रतिभूति बनाई गई",
+      "updated": "प्रतिभूति अपडेट हुई",
+      "deleted": "प्रतिभूति हटाई गई",
+      "valuesFailed": "मूल्य और मात्रा लोड नहीं हो सके। पेज दोबारा लोड करें।"
+    },
+    "count": "{count, plural, one {# प्रतिभूति} other {# प्रतिभूतियाँ}}"
+  },
+  "list": {
+    "empty": "कोई प्रतिभूति नहीं",
+    "noMatch": "खोज से कोई प्रतिभूति मेल नहीं खाती",
+    "actions": "कार्रवाइयाँ",
+    "rate": "दर",
+    "issuer": "जारीकर्ता या प्रबंधक",
+    "symbol": "प्रतीक",
+    "quantity": "मात्रा",
+    "value": "मूल्य",
+    "currency": "मुद्रा",
+    "valueHelp": "आपके विवरण की सकल शेष राशि, खातों का योग।",
+    "itemName": "प्रतिभूतियाँ"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB, LCI या LCA",
+      "text": "बैंकों द्वारा जारी प्रतिभूतियाँ"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "कृषि व्यवसाय प्राप्य प्रमाणपत्र"
+    },
+    "fund": {
+      "title": "निवेश फंड",
+      "text": "आपके फंड"
+    }
+  },
+  "section": {
+    "title": "प्रतिभूति",
+    "costs": "लागत",
+    "yield": "प्रतिफल",
+    "issue": "निर्गम",
+    "fund": "फंड",
+    "tax": "कर",
+    "redemption": "मोचन",
+    "details": "और विवरण",
+    "optional": "(वैकल्पिक)"
+  },
+  "field": {
+    "product": "प्रकार",
+    "name": "नाम",
+    "fundName": "फंड का नाम",
+    "yieldBase": "प्रतिफल का आधार",
+    "coupon": "अर्धवार्षिक ब्याज देता है?",
+    "conversionDate": "रूपांतरण तारीख",
+    "maturityDate": "परिपक्वता",
+    "brokerFeeKind": "क्या ब्रोकर शुल्क लेता है?",
+    "brokerFeeAmount": "शुल्क राशि (R$)",
+    "brokerFeePercent": "ब्रोकर शुल्क (%)",
+    "bankIssuer": "जारीकर्ता",
+    "securitiser": "प्रतिभूतिकरण कंपनी",
+    "debtorName": "ऋणी कंपनी",
+    "issueNumber": "निर्गम संख्या",
+    "series": "शृंखला",
+    "issueDate": "जारी करने की तारीख",
+    "rateForm": "दर का रूप",
+    "rate": {
+      "CDI_PERCENT": "CDI का प्रतिशत (%)",
+      "CDI_PLUS": "दर: CDI + (% वार्षिक)",
+      "IPCA_PLUS": "दर: IPCA + (% वार्षिक)",
+      "SELIC_PLUS": "दर: Selic + (% वार्षिक)",
+      "PREFIXED": "स्थिर दर (% वार्षिक)"
+    },
+    "interestPayment": "ब्याज भुगतान",
+    "firstInterestDate": "पहला ब्याज भुगतान",
+    "liquidity": "तरलता",
+    "graceEndDate": "प्रतीक्षा अवधि की समाप्ति",
+    "principalRepayment": "मूलधन की वापसी",
+    "paymentSchedule": "किस्तों की तारीखें या प्रतिशत",
+    "distributor": "बेचने वाला बैंक या ब्रोकर",
+    "issuerRegistryNumber": "जारीकर्ता CNPJ",
+    "securitiserRegistry": "प्रतिभूतिकरण कंपनी CNPJ",
+    "code": "प्रतिभूति कोड",
+    "craCode": "CRA कोड",
+    "isin": "ISIN",
+    "nominalValue": "अंकित मूल्य",
+    "dayCount": "दिन गणना",
+    "ipcaReference": "IPCA संदर्भ महीना",
+    "fgcCoverage": "FGC गारंटी के योग्य",
+    "guarantee": "गारंटी",
+    "trustee": "न्यासी एजेंट",
+    "referenceDocument": "संदर्भ दस्तावेज़",
+    "note": "टिप्पणी",
+    "fundRegistryNumber": "फंड या वर्ग CNPJ",
+    "fundCategory": "श्रेणी",
+    "fundStructure": "क्या विवरण में वर्ग या उपवर्ग दिखता है?",
+    "fundClass": "वर्ग या उपवर्ग का नाम",
+    "taxRegime": "कर वर्गीकरण",
+    "comeCotas": "फंड का आवधिक कर (come-cotas)",
+    "quotationDays": "मूल्य निर्धारण (दिन)",
+    "settlementDays": "निर्धारण के बाद भुगतान (दिन)",
+    "administrator": "प्रशासक",
+    "manager": "प्रबंधक",
+    "anbimaCode": "ANBIMA कोड",
+    "benchmark": "बेंचमार्क",
+    "riskRating": "जोखिम रेटिंग",
+    "adminFeePercent": "प्रशासन शुल्क (% वार्षिक)",
+    "performanceFee": "प्रदर्शन शुल्क",
+    "startDate": "आरंभ तारीख",
+    "currencyCode": "मुद्रा"
+  },
+  "hint": {
+    "conversion": "मासिक भुगतान कब शुरू होते हैं। नाम का वर्ष इसी से आता है।",
+    "bankIssuer": "किसने जारी किया, किसने बेचा नहीं।",
+    "exemption": "आयकर छूट तय करता है।",
+    "securitiser": "CRA जारी करने वाली कंपनी।",
+    "debtor": "ऋण कौन चुकाता है, यदि ज्ञात हो।",
+    "firstInterest": "बाद के भुगतानों के महीने तय करता है।",
+    "fgc": "केवल जानकारी: लाभ नहीं बदलता।",
+    "fundName": "जैसा विवरण में दिखता है।",
+    "taxRegime": "नियमावली या तथ्य पत्रक में लिखा है।",
+    "quotation": "यूनिट मूल्य तय होने तक के दिन।",
+    "settlement": "पैसा खाते में आने तक के दिन।",
+    "quotaFee": "केवल जानकारी: यूनिट से पहले ही कटा हुआ।",
+    "suggestedName": "भरते समय सुझाया जाता है। बदल सकते हैं।",
+    "ownName": "आपका चुना हुआ नाम।",
+    "restoreName": "सुझाव इस्तेमाल करें"
+  },
+  "form": {
+    "back": "वापस",
+    "submitCreate": "प्रतिभूति बनाएँ",
+    "submitUpdate": "प्रतिभूति अपडेट करें"
+  },
+  "validation": {
+    "required": "यह फ़ील्ड भरें",
+    "cnpj": "मान्य CNPJ नहीं है",
+    "isin": "मान्य ISIN नहीं है",
+    "maturityAfterIssue": "परिपक्वता जारी तारीख के बाद होनी चाहिए",
+    "maturityAfterConversion": "परिपक्वता रूपांतरण तारीख के बाद होनी चाहिए",
+    "interestAfterIssue": "पहला भुगतान जारी तारीख के बाद होना चाहिए",
+    "interestByMaturity": "पहला भुगतान परिपक्वता तक होना चाहिए",
+    "graceByMaturity": "प्रतीक्षा अवधि परिपक्वता तक खत्म होनी चाहिए",
+    "check": "{count, plural, one {चिह्नित फ़ील्ड} other {# चिह्नित फ़ील्ड}} जाँचें।"
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "फंड"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "अर्धवार्षिक ब्याज वाला Tesouro Prefixado",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "अर्धवार्षिक ब्याज वाला Tesouro IPCA+",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "CDI का {rate}%",
+    "CDI_PLUS": "CDI + {rate}%",
+    "IPCA_PLUS": "IPCA + {rate}%",
+    "SELIC_PLUS": "Selic + {rate}%",
+    "PREFIXED": "{rate}% वार्षिक"
+  },
+  "option": {
+    "confirm": "पुष्टि बाकी",
+    "yieldBase": {
+      "IPCA": "महँगाई (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "स्थिर दर (Prefixado)",
+      "RENDA_MAIS": "सेवानिवृत्ति (RendA+)",
+      "EDUCA_MAIS": "शिक्षा (Educa+)"
+    },
+    "coupon": {
+      "NO": "नहीं",
+      "YES": "हाँ"
+    },
+    "brokerFeeKind": {
+      "NONE": "कोई शुल्क नहीं",
+      "PERCENT_YEAR": "वार्षिक प्रतिशत",
+      "PERCENT_TRADE": "प्रति लेन-देन प्रतिशत",
+      "FIXED": "निश्चित राशि"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "CDI का %",
+      "CDI_PLUS": "CDI + दर",
+      "IPCA_PLUS": "IPCA + दर",
+      "PREFIXED": "स्थिर दर"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "परिपक्वता पर",
+      "MONTHLY": "मासिक",
+      "QUARTERLY": "तिमाही",
+      "SEMIANNUAL": "हर छह महीने",
+      "ANNUAL": "वार्षिक",
+      "OTHER": "अन्य"
+    },
+    "liquidity": {
+      "AT_MATURITY": "परिपक्वता पर",
+      "DAILY": "दैनिक",
+      "AFTER_GRACE": "प्रतीक्षा अवधि के बाद"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "परिपक्वता पर",
+      "INSTALLMENTS": "किस्तों में"
+    },
+    "dayCount": {
+      "BUS_252": "कार्य दिवस (252)",
+      "CAL_360": "कैलेंडर दिन (360)",
+      "CAL_365": "कैलेंडर दिन (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "पिछला महीना",
+      "TWO_MONTHS_BEFORE": "दो महीने पहले"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "योग्य",
+      "NOT_ELIGIBLE": "अयोग्य"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "निश्चित आय",
+      "MULTIMARKET": "मिश्रित",
+      "EQUITY": "इक्विटी",
+      "FX": "मुद्रा",
+      "OTHER": "अन्य"
+    },
+    "fundStructure": {
+      "NONE": "नहीं",
+      "CLASS": "वर्ग",
+      "SUBCLASS": "उपवर्ग"
+    },
+    "taxRegime": {
+      "LONG_TERM": "दीर्घकालिक",
+      "SHORT_TERM": "अल्पकालिक",
+      "EQUITY": "इक्विटी",
+      "EXEMPT": "करमुक्त या अलग नियम"
+    },
+    "comeCotas": {
+      "SUBJECT": "लागू",
+      "NOT_SUBJECT": "लागू नहीं",
+      "NOT_APPLICABLE": "प्रासंगिक नहीं"
+    }
+  },
+  "summary": {
+    "title": "सारांश",
+    "noName": "अभी नाम नहीं",
+    "notFilled": "भरा नहीं गया",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "ब्याज का आधार",
+    "discounts": "शुद्ध लाभ से कटौतियाँ",
+    "equityComeCotas": "इक्विटी फंड पर आमतौर पर आवधिक कर नहीं होता। उसके नियम जाँचें।"
+  },
+  "discount": {
+    "incomeTax": "आयकर",
+    "iof": "IOF",
+    "custodyFee": "B3 अभिरक्षा",
+    "broker": "ब्रोकर",
+    "otherFees": "अन्य शुल्क",
+    "principal": "लौटाया गया मूलधन",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "प्रशासन और प्रदर्शन"
+  },
+  "discountText": {
+    "regressive": "हर खरीद की धारण अवधि के अनुसार प्रतिफल का 22.5% से 15%।",
+    "regressiveCoupon": "हर खरीद की धारण अवधि के अनुसार प्रतिफल का 22.5% से 15%। हर ब्याज भुगतान पर भी काटा जाता है।",
+    "exemptUnknown": "जानने के लिए जारी तारीख दर्ज करें।",
+    "fivePercent": "प्रतिफल का 5%।",
+    "exemptIfPaid": "यदि खरीद का भुगतान भी 31 दिसंबर 2026 तक हुआ तो करमुक्त। उसके बाद 5%।",
+    "iofEarly": "केवल 30 दिन के भीतर मोचन पर।",
+    "iofZero": "शून्य दर।",
+    "custody": "0.20% वार्षिक, बिक्री, परिपक्वता या ब्याज पर लिया जाता है।",
+    "custodySelic": "प्रति व्यक्ति R$ 10,000 से अधिक पर 0.20% वार्षिक।",
+    "custodyIncome": "अलग नियम, मासिक आय पर छूट सीमा के साथ।",
+    "toConfirm": "पुष्टि बाकी",
+    "brokerNone": "कोई शुल्क नहीं।",
+    "brokerCharges": "जैसा फ़ॉर्म में बताया गया।",
+    "none": "कोई अपेक्षित नहीं।",
+    "notGain": "यह लाभ नहीं: यह आपका निवेश है।",
+    "fundLong": "धारण अवधि के अनुसार प्रतिफल का 22.5% से 15%।",
+    "fundShort": "धारण अवधि के अनुसार प्रतिफल का 22.5% या 20%।",
+    "fundEquity": "मोचन पर प्रतिफल का 15%।",
+    "fundExempt": "फंड के दस्तावेज़ों के अनुसार।",
+    "comeCotasLong": "मई और नवंबर में 15%। आपकी यूनिटें घटती हैं और मोचन के कर से घटाया जाता है।",
+    "comeCotasShort": "मई और नवंबर में 20%। आपकी यूनिटें घटती हैं और मोचन के कर से घटाया जाता है।",
+    "comeCotas": "मई और नवंबर में। आपकी यूनिटें घटती हैं और मोचन के कर से घटाया जाता है।",
+    "noAdvance": "कोई अग्रिम कर नहीं।",
+    "alreadyInQuota": "यूनिट से पहले ही कटा। दोबारा नहीं घटाया जाता।"
+  },
+  "duplicate": {
+    "title": "यह आपकी मौजूदा प्रतिभूति जैसी लगती है",
+    "hint": "फिर भी सहेज सकते हैं।"
+  },
+  "positions": {
+    "assetsLink": "प्रतिभूतियाँ",
+    "subtitle": "आपकी मौजूदा खरीद और संस्था द्वारा दिखाई शेष राशि।",
+    "empty": "अभी कोई खरीद नहीं",
+    "emptyText": "पहले से मौजूद प्रतिभूतियाँ \"आरंभिक स्थिति\" से दर्ज करें।",
+    "date": "खरीद तारीख",
+    "account": "ब्रोकरेज खाता",
+    "cost": "लागत आधार",
+    "gross": "सकल शेष",
+    "net": "शुद्ध शेष",
+    "balanceDate": "शेष की तारीख",
+    "unknown": "नहीं बताया",
+    "aggregate": "कुल स्थिति",
+    "interest": "प्राप्त ब्याज: {amount}",
+    "undo": "पूर्ववत करें",
+    "undoTitle": "आरंभिक स्थिति पूर्ववत करें",
+    "undoMessage": "\"{name}\" की आरंभिक स्थिति पूर्ववत करें? उसकी खरीद और शेष हटा दिए जाएँगे।",
+    "undone": "आरंभिक स्थिति पूर्ववत हुई",
+    "undoFailed": "आरंभिक स्थिति पूर्ववत नहीं हो सकी",
+    "loadFailed": "आपकी खरीद लोड नहीं हो सकीं",
+    "edit": "संपादित करें"
+  },
+  "opening": {
+    "title": "आरंभिक स्थिति",
+    "asset": "प्रतिभूति",
+    "account": "ब्रोकरेज खाता",
+    "choose": "चुनें...",
+    "mode": "कैसे दर्ज करें",
+    "purchases": "प्रति खरीद एक पंक्ति",
+    "aggregate": "केवल आज का कुल",
+    "purchase": "खरीद {number}",
+    "integralisation": "भुगतान तारीख",
+    "amount": "निवेश राशि",
+    "quantity": "मात्रा",
+    "costs": "खरीद लागत",
+    "interest": "प्राप्त शुद्ध ब्याज",
+    "addPurchase": "+ एक और खरीद",
+    "removePurchase": "खरीद हटाएँ",
+    "noAccount": "इस मुद्रा में कोई खुला ब्रोकरेज खाता नहीं है। खाते में जाकर बनाएँ।",
+    "review": "समीक्षा",
+    "confirm": "पुष्टि करें",
+    "count": "खरीद",
+    "duplicates": "{count, plural, one {# खरीद पहले से दर्ज लगती है} other {# खरीद पहले से दर्ज लगती हैं}}",
+    "noMoney": "किसी खाते से पैसा नहीं निकलता: केवल आपकी मौजूदा होल्डिंग दर्ज होती है।",
+    "saved": "आरंभिक स्थिति सहेजी गई",
+    "saveFailed": "आरंभिक स्थिति सहेजी नहीं जा सकी",
+    "reviewFailed": "दर्ज डेटा जाँचें",
+    "editTitle": "आरंभिक स्थिति संपादित करें",
+    "updated": "आरंभिक स्थिति अपडेट हुई",
+    "rate": "अनुबंधित दर (%)"
+  },
+  "balances": {
+    "title": "शेष अपडेट करें",
+    "text": "विवरण से शेष लिखें। खाली छोड़ी खरीद नहीं बदलती।",
+    "date": "शेष की तारीख",
+    "save": "शेष सहेजें",
+    "saved": "शेष सहेजे गए",
+    "saveFailed": "शेष सहेजे नहीं जा सके"
+  },
+  "holdings": {
+    "netColumn": "शुद्ध मूल्य",
+    "yearlyColumn": "% वार्षिक",
+    "taxes": "कर {amount}",
+    "netCaption": "शुद्ध",
+    "received": "प्राप्त {amount} सहित",
+    "since": "{date} से",
+    "balanceOf": "{date} का शेष",
+    "matures": "परिपक्वता {date}",
+    "missing": "नहीं बताया",
+    "incomplete": "अधूरा",
+    "without": "{names} के बिना",
+    "market": "बाज़ार {amount}"
+  },
+  "entries": {
+    "title": "ब्राज़ीलियाई प्रतिभूतियाँ",
+    "loadFailed": "ब्राज़ीलियाई प्रतिभूतियों की प्रविष्टियाँ लोड नहीं हो सकीं",
+    "action": {
+      "FEE": "अन्य खर्च",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "शेष अपडेट"
+    },
+    "opening": "आरंभिक स्थिति",
+    "deleteTitle": "प्रविष्टि हटाएँ",
+    "deleteMessage": "\"{name}\" की यह प्रविष्टि हटाएँ? यदि यह आरंभिक स्थिति की एकमात्र खरीद है, तो साथ दर्ज ब्याज भी हटेगा। कोई पैसा नहीं चलता।",
+    "deleted": "प्रविष्टि हटाई गई",
+    "deleteFailed": "प्रविष्टि हटाई नहीं जा सकी",
+    "net": "शुद्ध {amount}",
+    "deleteBalanceTitle": "शेष अपडेट हटाएँ",
+    "deleteBalanceMessage": "इस तारीख पर \"{name}\" के लिए दर्ज शेष हटाएँ? पिछला शेष फिर लागू होगा। खाते का पैसा नहीं बदलता।"
+  },
+  "cards": {
+    "total": "कुल प्रतिभूतियाँ",
+    "types": "प्रकार",
+    "issuers": "जारीकर्ता",
+    "currencies": "मुद्राएँ"
+  },
+  "status": {
+    "label": "स्थिति",
+    "all": "सभी ({count})",
+    "active": "सक्रिय ({count})",
+    "inactive": "निष्क्रिय ({count})"
+  },
+  "movement": {
+    "heading": "ब्राज़ील निवेश",
+    "title": "प्रतिभूति",
+    "type": "लेन-देन प्रकार",
+    "account": "ब्रोकरेज खाता",
+    "choose": "चुनें...",
+    "types": {
+      "BUY": "खरीदें",
+      "REDEMPTION": "भुनाएँ",
+      "MATURITY": "परिपक्वता",
+      "INTEREST": "ब्याज",
+      "AMORTISATION": "पूंजी वापसी",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "अन्य खर्च",
+      "BALANCE": "शेष अपडेट करें"
+    },
+    "date": "तारीख",
+    "integralisation": "निर्गम निपटान तारीख",
+    "quantity": "मात्रा",
+    "quotas": "यूनिट",
+    "quotaValue": "यूनिट मूल्य",
+    "contractedRate": "अनुबंधित दर",
+    "purchase": "भुनाई गई खरीद",
+    "principal": "लौटाया गया मूलधन",
+    "interestWith": "साथ में मिला ब्याज",
+    "amount": "राशि",
+    "gross": "सकल राशि",
+    "taxOrEstimate": "आयकर (खाली: अनुमानित)",
+    "costs": "लागत",
+    "fee": "शुल्क राशि",
+    "redeemedAll": "मैंने सब भुना लिया",
+    "balanceLeft": "बचा सकल शेष",
+    "balanceGross": "बाद का सकल शेष (वैकल्पिक)",
+    "balanceNet": "बाद का शुद्ध शेष (वैकल्पिक)",
+    "fundsFrom": "धन का स्रोत",
+    "fundsTo": "धन का गंतव्य",
+    "noCash": "केवल इतिहास",
+    "note": "टिप्पणी",
+    "cashIn": "खाते में आएगा: {amount}",
+    "cashOut": "खाते से जाएगा: {amount}",
+    "historyOnly": "केवल इतिहास, कोई खाता नहीं बदलता: {amount}",
+    "applied": "निवेश राशि: {before} से {after}",
+    "duplicate": "इसी तारीख और राशि का लेन-देन पहले से है।",
+    "quotasHeld": "मौजूद यूनिट: {quotas}",
+    "quotaBalance": "सकल शेष: {amount}",
+    "submit": "लेन-देन बनाएँ",
+    "saved": "लेन-देन दर्ज हुआ",
+    "saveFailed": "लेन-देन दर्ज नहीं हो सका",
+    "previewFailed": "ये आँकड़े जाँचे नहीं जा सके"
+  },
+  "reversal": {
+    "action": "उलटें",
+    "title": "लेन-देन उलटें",
+    "text": "{name} का यह लेन-देन उलटता है और उसका पैसा खाते से वापस लेता है। इतिहास में दोनों रहते हैं।",
+    "reason": "कारण",
+    "submit": "उलटें",
+    "done": "लेन-देन उलटा गया",
+    "failed": "लेन-देन उलटा नहीं जा सका"
+  }
+}

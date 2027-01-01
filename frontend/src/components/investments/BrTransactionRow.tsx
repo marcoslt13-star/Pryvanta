@@ -51,6 +51,9 @@ export function BrTransactionRow({
   const actionInfoFor = useInvestmentActionInfo();
   const registerAction = BR_REGISTER_ACTION[entry.action];
   const info = registerAction ? actionInfoFor(registerAction) : null;
+  // A purchase entered as already held is not a buy: it is named as the opening.
+  const openingLine = entry.opening && entry.action === 'BUY';
+  const label = openingLine ? tb('opening.title') : (info?.label ?? tb(`entries.action.${entry.action}`));
 
   const text = `${cellPadding} whitespace-nowrap text-sm text-gray-900 dark:text-gray-100`;
   const sub = 'block text-xs text-gray-500 dark:text-gray-400';
@@ -63,9 +66,9 @@ export function BrTransactionRow({
       <td className={`${text} hidden lg:table-cell`}>{accountName || '-'}</td>
       <td className={`${cellPadding} whitespace-nowrap`}>
         <span className={`text-sm font-medium ${info?.color ?? 'text-gray-900 dark:text-gray-100'}`}>
-          {info ? info.label : tb(`entries.action.${entry.action}`)}
+          {label}
         </span>
-        {entry.opening && density === 'normal' && <span className={sub}>{tb('entries.opening')}</span>}
+        {entry.opening && !openingLine && density === 'normal' && <span className={sub}>{tb('entries.opening')}</span>}
       </td>
       <td className={cellPadding}>
         <div className="text-sm font-medium text-gray-900 dark:text-gray-100">{entry.name}</div>
@@ -78,12 +81,17 @@ export function BrTransactionRow({
       )}
       {!hidden.has('price') && <td className={`${text} text-right hidden md:table-cell`}>{money(entry.price)}</td>}
       {!hidden.has('charges') && <td className={`${text} text-right hidden md:table-cell`}>{money(entry.charges)}</td>}
-      <td className={`${text} ui-register-money text-right font-medium`}>{money(entry.total)}</td>
+      <td className={`${text} ui-register-money text-right font-medium`}>
+        {money(entry.total)}
+        {entry.balance && entry.balance.netBalance !== null && (
+          <span className={sub}>{tb('entries.net', { amount: money(entry.balance.netBalance) })}</span>
+        )}
+      </td>
       {!hidden.has('status') && <td className={`${text} text-center hidden lg:table-cell`}>-</td>}
       {hasActions && (
         <td className={`${cellPadding} whitespace-nowrap text-right text-sm hidden min-[480px]:table-cell sticky right-0 bg-white dark:bg-gray-900`}>
-          {/* A movement is never edited, only reversed; what was entered as held is. */}
-          {entry.opening ? (
+          {/* A movement is never edited, only reversed; what was entered as held or informed is. */}
+          {entry.opening || entry.balance ? (
             <RowActions
               density={density}
               actions={[

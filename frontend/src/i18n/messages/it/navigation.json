@@ -28,6 +28,7 @@
   "help": "Aiuto",
   "userManagement": "Gestione utenti",
   "notificationSettings": "Impostazioni notifiche",
+  "backups": "Backup",
   "settings": "Impostazioni",
   "logout": "Esci",
   "closeMenu": "Chiudi menu",
@@ -36,7 +37,6 @@
   "more": "Altro",
   "loggedOut": "Disconnessione effettuata con successo",
   "logoutNotConfirmed": "Disconnesso solo su questo dispositivo — il server non ha confermato. Vedi l'avviso nella schermata di accesso.",
-  "backups": "Backup",
   "sharedExpenses": "Spese condivise",
   "commandPalette": {
     "title": "Riquadro comandi",
@@ -98,5 +98,8 @@
     "find": "Trova qualsiasi cosa",
     "balanceAccount": "Riconcilia un conto",
     "importStatement": "Importa un estratto conto"
-  }
+  },
+  "brAssets": "Titoli brasiliani",
+  "securitiesStocks": "Azioni ed ETF",
+  "securitiesBrazil": "Brasile"
 }

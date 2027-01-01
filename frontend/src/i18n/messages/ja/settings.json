@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Pryvantaが新しいバージョンに更新された後、初めてログインしたときにリリースノートの概要を表示します。このページ下部またはログイン画面のバージョン番号をクリックすると、いつでも再度開くことができます。",
     "lockReconciledLabel": "照合済み取引をロックする",
     "lockReconciledTooltip": "オフの間は、照合済み取引の日付や金額が変わる編集の前に Pryvanta が警告し、そのうえで変更を許可します。オンの間は、照合済み取引を編集も削除も照合解除もできません。修正するには再びオフにしてください。",
+    "brazilMarketLabel": "ブラジル市場の投資",
+    "brazilMarketTooltip": "CDB、LCI、LCA、Tesouro Direto、CRA、債券ファンドの画面をツールメニューに表示します。オフにすると非表示になり、登録内容は保持されます。",
     "investmentDescriptionAsCashPayeeLabel": "投資の説明を現金明細の支払先として表示する",
     "investmentDescriptionAsCashPayeeTooltip": "オンにすると、投資取引に紐づく現金明細は、取引の説明（たとえば銘柄名）を支払先として表示し、「Dividend: ABC 10.00」のような自動生成テキストは現金明細の説明に移ります。説明のない取引では自動生成の支払先がそのまま使われます。オンにした後に保存した取引に適用され、既存の現金明細は変更されません。",
     "timeFormatLabel": "時刻形式",
@@ -935,6 +937,15 @@
         "not-attempted": "1 回の復元でシリーズが多すぎるため、試行しませんでした",
         "other": "原因不明"
       },
+      "delegationRowsLost": "復元できなかった共有アクセスのエントリ: {count} 件。別のユーザーがあなたの口座に設定した権限、お気に入り、純資産からの除外です。口座がバックアップにないか、共有が削除されています。そのユーザーと口座をもう一度共有してください。",
+      "delegationRowsKept": "保持された共有アクセスのエントリ: {count} 件。口座を共有している相手は、復元された口座に対するアクセス、お気に入り、純資産からの除外を引き続き保持します。",
+      "severedReferences": "一部の行が、バックアップにないデータを指していました。そのリンクなしで復元されました:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "対応する取引を失った、他のユーザーとの間の振替: {count} 件。相手側のデータはバックアップに含まれていません。",
+        "accounts_institution_id": "金融機関を失った口座: {count} 件。バックアップには含まれていません。口座で金融機関を選び直してください。",
+        "budget_categories_bucket_id": "バケットを失った予算カテゴリ: {count} 件。未割り当てとして扱われます。",
+        "other": "リンクを失った行 ({name}): {count} 件。"
+      },
       "doneButton": "完了",
       "unlinkedBondSecuritiesList": "対象の銘柄: {symbols}。",
       "unlinkedBondSecuritiesMore": "ほか{count}件",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "同期済みの KMyMoney 行",
         "deliveries": "荷物の配送",
         "deliveryEvents": "配送状況の更新"
-      },
-      "delegationRowsLost": "復元できなかった共有アクセスのエントリ: {count} 件。別のユーザーがあなたの口座に設定した権限、お気に入り、純資産からの除外です。口座がバックアップにないか、共有が削除されています。そのユーザーと口座をもう一度共有してください。",
-      "delegationRowsKept": "保持された共有アクセスのエントリ: {count} 件。口座を共有している相手は、復元された口座に対するアクセス、お気に入り、純資産からの除外を引き続き保持します。",
-      "severedReferences": "一部の行が、バックアップにないデータを指していました。そのリンクなしで復元されました:",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "対応する取引を失った、他のユーザーとの間の振替: {count} 件。相手側のデータはバックアップに含まれていません。",
-        "accounts_institution_id": "金融機関を失った口座: {count} 件。バックアップには含まれていません。口座で金融機関を選び直してください。",
-        "budget_categories_bucket_id": "バケットを失った予算カテゴリ: {count} 件。未割り当てとして扱われます。",
-        "other": "リンクを失った行 ({name}): {count} 件。"
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "すべて",
         "new": "新規",
+        "possible_duplicate": "重複の可能性",
         "duplicate": "インポート済み",
         "refused": "拒否",
         "pending": "保留中",
         "before_cutoff": "開始日より前",
         "withCount": "{label} ({count})",
-        "excluded": "例外",
-        "possible_duplicate": "重複の可能性"
+        "excluded": "例外"
       },
       "outcome": {
         "new": "新規",
+        "possible_duplicate": "重複の可能性",
         "duplicate": "インポート済み",
         "refused": "拒否",
         "pending": "保留中",
         "before_cutoff": "開始日より前",
-        "excluded": "例外",
-        "possible_duplicate": "重複の可能性"
+        "excluded": "例外"
       },
       "refusal": {
         "missing_date": "日付なし",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "データプロバイダー",
       "description": "<bridge>SimpleFIN Bridge</bridge> で銀行を接続し、ここに使い捨てのセットアップトークンを貼り付けてください。アクセスは読み取り専用です。",
       "openBridge": "SimpleFIN Bridge を開く",
@@ -2055,9 +2058,6 @@
       "stopTitle": "{bank} の同期を停止しますか？",
       "stopBody": "既存の対応付けと取引は保持されます。",
       "stop": "同期を停止",
-      "stopped": "同期停止中",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "新しいセットアップトークンで再接続してください。",
         "payment_required": "SimpleFIN Bridge のサブスクリプションを確認してください。",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge が未対応のデータを返しました。後で更新してください。",
         "unavailable": "SimpleFIN が応答しませんでした。後で再試行してください。"
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "同期停止中",
       "resume": "同期を再開",
       "lastKnownConnected": "前回の確認成功時にはSimpleFINに接続されていました。"
     }

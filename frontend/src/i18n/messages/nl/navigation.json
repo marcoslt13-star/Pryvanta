@@ -28,6 +28,7 @@
   "help": "Help",
   "userManagement": "Gebruikersbeheer",
   "notificationSettings": "Meldingsinstellingen",
+  "backups": "Back-ups",
   "settings": "Instellingen",
   "logout": "Uitloggen",
   "closeMenu": "Menu sluiten",
@@ -36,7 +37,6 @@
   "more": "Meer",
   "loggedOut": "Succesvol uitgelogd",
   "logoutNotConfirmed": "Alleen op dit apparaat afgemeld — de server heeft het niet bevestigd. Zie de melding op het aanmeldscherm.",
-  "backups": "Back-ups",
   "sharedExpenses": "Gedeelde uitgaven",
   "commandPalette": {
     "title": "Opdrachtenpalet",
@@ -98,5 +98,8 @@
     "find": "Alles zoeken",
     "balanceAccount": "Een rekening afstemmen",
     "importStatement": "Een afschrift importeren"
-  }
+  },
+  "brAssets": "Braziliaanse effecten",
+  "securitiesStocks": "Aandelen en ETF's",
+  "securitiesBrazil": "Brazilië"
 }

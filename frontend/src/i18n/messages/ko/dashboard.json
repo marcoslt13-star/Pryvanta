@@ -773,5 +773,45 @@
     "viewDiagram": "다이어그램",
     "viewTable": "표"
   },
-  "accountsLoadFailed": "계좌를 불러오지 못해 이 위젯을 표시할 수 없습니다. 대시보드를 새로고침한 후 다시 시도하세요."
+  "accountsLoadFailed": "계좌를 불러오지 못해 이 위젯을 표시할 수 없습니다. 대시보드를 새로고침한 후 다시 시도하세요.",
+  "monthlyIncome": {
+    "title": "월간 수입",
+    "total": "순합계",
+    "empty": "이번 달 수입이 없습니다.",
+    "loadFailed": "수입을 불러오지 못했습니다.",
+    "partial": "합계에서 제외:",
+    "realized": "실적",
+    "forecast": "예상",
+    "mixed": "실적 및 예상",
+    "perMonth": "{amount} · {percent}",
+    "other": "예정 수입",
+    "cdi": "예상 CDI(연 %)",
+    "ipca": "예상 IPCA(연 %)",
+    "selic": "예상 Selic(연 %)",
+    "indexHint": "비워 두면 브라질 중앙은행 발표 금리를 사용합니다 (IPCA: 최근 12개월).",
+    "negative": "이번 달 마이너스: {names}",
+    "missing": {
+      "balance": "현재 잔액 없음",
+      "rate": "약정 금리 없음",
+      "cdi": "위젯 설정에서 예상 CDI를 입력하세요",
+      "ipca": "위젯 설정에서 예상 IPCA를 입력하세요",
+      "selic": "위젯 설정에서 예상 Selic를 입력하세요",
+      "date": "매수일 또는 발행일 없음",
+      "iof": "매수 30일 미만(IOF는 추정하지 않음)",
+      "tax": "이 상품의 확인된 세금 규칙 없음",
+      "income": "일부 수입을 환산할 수 없음",
+      "scheduled": "예정 거래를 모두 읽지 못함",
+      "exchange": "환율 없음"
+    }
+  },
+  "marketRates": {
+    "title": "환율과 금리",
+    "eur": "유로",
+    "usd": "달러",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12개월)",
+    "unavailable": "사용할 수 없음",
+    "loadFailed": "금리를 불러오지 못했습니다."
+  }
 }

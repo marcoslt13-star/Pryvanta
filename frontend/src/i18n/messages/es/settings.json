@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Muestra un resumen de las notas de la versión la primera vez que inicias sesión después de que Pryvanta se actualice a una nueva versión. Siempre puedes volver a abrirlo haciendo clic en el número de versión que aparece en la parte inferior de esta página o en la pantalla de inicio de sesión.",
     "lockReconciledLabel": "Bloquear transacciones conciliadas",
     "lockReconciledTooltip": "Mientras esto esté desactivado, Pryvanta te avisa antes de un cambio que modificaría la fecha o el importe de una transacción conciliada y luego lo permite. Mientras esté activado, las transacciones conciliadas no se pueden editar, eliminar ni desconciliar. Desactívalo de nuevo para hacer una corrección.",
+    "brazilMarketLabel": "Inversiones del mercado brasileño",
+    "brazilMarketTooltip": "Muestra las pantallas de CDB, LCI, LCA, Tesouro Direto, CRA y fondos de renta fija en el menú Herramientas. Al desactivarlo se ocultan y se conserva lo registrado.",
     "investmentDescriptionAsCashPayeeLabel": "Mostrar la descripción de la inversión como beneficiario del efectivo",
     "investmentDescriptionAsCashPayeeTooltip": "Si está activado, la fila de efectivo vinculada a una transacción de inversión muestra la descripción de la transacción como beneficiario (por ejemplo, el nombre del valor) y el texto generado, como «Dividend: ABC 10.00», pasa a la descripción de la fila de efectivo. Las transacciones sin descripción conservan el beneficiario generado. Se aplica a las transacciones que guarde después de activarlo; las filas de efectivo existentes no cambian.",
     "timeFormatLabel": "Formato de hora",
@@ -935,6 +937,15 @@
         "not-attempted": "demasiadas series en una restauración; no se intentó",
         "other": "motivo desconocido"
       },
+      "delegationRowsLost": "Entradas de acceso compartido que no se pudieron restaurar: {count}. Son permisos, o favoritos o exclusiones del patrimonio neto que otro usuario definió en una de sus cuentas. La cuenta no está en la copia de seguridad, o se quitó el uso compartido. Vuelva a compartir la cuenta con ese usuario.",
+      "delegationRowsKept": "Entradas de acceso compartido que se conservaron: {count}. Las personas con las que comparte cuentas mantienen su acceso, favoritos y exclusiones del patrimonio neto en las cuentas restauradas.",
+      "severedReferences": "Algunas filas apuntaban a datos que no están en la copia de seguridad. Se restauraron sin ese vínculo:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "Transferencias hacia o desde otro usuario que perdieron su transacción pareja: {count}. El lado del otro usuario no está en su copia de seguridad.",
+        "accounts_institution_id": "Cuentas que perdieron su institución: {count}. La copia de seguridad no la contiene. Elija de nuevo la institución en la cuenta.",
+        "budget_categories_bucket_id": "Categorías de presupuesto que perdieron su grupo: {count}. Cuentan como sin asignar.",
+        "other": "Filas que perdieron un vínculo ({name}): {count}."
+      },
       "doneButton": "Listo",
       "unlinkedBondSecuritiesList": "Valores afectados: {symbols}.",
       "unlinkedBondSecuritiesMore": "y {count} más",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "Filas de KMyMoney sincronizadas",
         "deliveries": "Entregas de paquetes",
         "deliveryEvents": "Actualizaciones del estado de entrega"
-      },
-      "delegationRowsLost": "Entradas de acceso compartido que no se pudieron restaurar: {count}. Son permisos, o favoritos o exclusiones del patrimonio neto que otro usuario definió en una de sus cuentas. La cuenta no está en la copia de seguridad, o se quitó el uso compartido. Vuelva a compartir la cuenta con ese usuario.",
-      "delegationRowsKept": "Entradas de acceso compartido que se conservaron: {count}. Las personas con las que comparte cuentas mantienen su acceso, favoritos y exclusiones del patrimonio neto en las cuentas restauradas.",
-      "severedReferences": "Algunas filas apuntaban a datos que no están en la copia de seguridad. Se restauraron sin ese vínculo:",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "Transferencias hacia o desde otro usuario que perdieron su transacción pareja: {count}. El lado del otro usuario no está en su copia de seguridad.",
-        "accounts_institution_id": "Cuentas que perdieron su institución: {count}. La copia de seguridad no la contiene. Elija de nuevo la institución en la cuenta.",
-        "budget_categories_bucket_id": "Categorías de presupuesto que perdieron su grupo: {count}. Cuentan como sin asignar.",
-        "other": "Filas que perdieron un vínculo ({name}): {count}."
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "Todas",
         "new": "Nuevas",
+        "possible_duplicate": "Posibles duplicados",
         "duplicate": "Ya importadas",
         "refused": "Rechazadas",
         "pending": "Pendientes",
         "before_cutoff": "Anteriores a la fecha de inicio",
         "withCount": "{label} ({count})",
-        "excluded": "Excepciones",
-        "possible_duplicate": "Posibles duplicados"
+        "excluded": "Excepciones"
       },
       "outcome": {
         "new": "Nueva",
+        "possible_duplicate": "Posible duplicado",
         "duplicate": "Ya importada",
         "refused": "Rechazada",
         "pending": "Pendiente",
         "before_cutoff": "Anterior a la fecha de inicio",
-        "excluded": "Excepción",
-        "possible_duplicate": "Posible duplicado"
+        "excluded": "Excepción"
       },
       "refusal": {
         "missing_date": "Sin fecha",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "Proveedor de datos",
       "description": "Conecte sus bancos en <bridge>SimpleFIN Bridge</bridge> y pegue aquí un token de configuración de un solo uso. El acceso es de solo lectura.",
       "openBridge": "Abrir SimpleFIN Bridge",
@@ -2055,9 +2058,6 @@
       "stopTitle": "¿Detener la sincronización de {bank}?",
       "stopBody": "Se conservan las asociaciones y transacciones existentes.",
       "stop": "Detener sincronización",
-      "stopped": "Sincronización detenida",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "Reconecte usando un token de configuración nuevo.",
         "payment_required": "Compruebe su suscripción de SimpleFIN Bridge.",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge devolvió datos no compatibles. Actualice más tarde.",
         "unavailable": "SimpleFIN no respondió. Inténtelo más tarde."
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "Sincronización detenida",
       "resume": "Reanudar sincronización",
       "lastKnownConnected": "SimpleFIN estaba conectado en la última comprobación correcta."
     }

@@ -1459,6 +1459,7 @@
     "discountsAbove": "Los descuentos superan el importe bruto",
     "eventNotFound": "Movimiento no encontrado",
     "reverseLaterFirst": "Anule primero el movimiento posterior",
-    "loadHasMovements": "Las compras tienen movimientos y no se puede deshacer"
+    "loadHasMovements": "Las compras tienen movimientos y no se puede deshacer",
+    "balanceNotFound": "Saldo no encontrado"
   }
 }

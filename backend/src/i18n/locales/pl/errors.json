@@ -1459,6 +1459,7 @@
     "discountsAbove": "Potrącenia przekraczają kwotę brutto",
     "eventNotFound": "Nie znaleziono operacji",
     "reverseLaterFirst": "Najpierw wycofaj późniejszą operację",
-    "loadHasMovements": "Zakupy mają operacje, więc nie można tego cofnąć"
+    "loadHasMovements": "Zakupy mają operacje, więc nie można tego cofnąć",
+    "balanceNotFound": "Nie znaleziono salda"
   }
 }

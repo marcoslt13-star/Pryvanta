@@ -35,7 +35,7 @@ export interface BrSeries {
 const INCOME = new Set(["INTEREST"]);
 const RETURNS = new Set(["REDEMPTION", "MATURITY", "AMORTISATION"]);
 
-function lotsAsOf(rows: BrRows, date: string): BrLot[] {
+export function lotsAsOf(rows: BrRows, date: string): BrLot[] {
   const until = (value: string | null) => !value || value <= date;
   return replayLots(
     rows.applications.filter((a) => until(a.applicationDate)),

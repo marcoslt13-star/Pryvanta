@@ -185,7 +185,7 @@ describe('resolveDashboardLayout', () => {
     const layout = resolveDashboardLayout(ids, settings);
     expect(layout).toHaveLength(DASHBOARD_WIDGETS.length);
     for (const i of layout) {
-      expect(i.width).toBe('half');
+      expect(i.width).toBe(def(i.id).defaultWidth ?? 'half');
       expect(i.height).toBe(def(i.id).defaultHeight);
     }
   });

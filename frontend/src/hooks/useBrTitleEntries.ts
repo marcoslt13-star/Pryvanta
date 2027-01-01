@@ -31,7 +31,7 @@ export function useBrTitleEntries(
     let current = true;
     Promise.all([brPositionsApi.getAll(), brPositionsApi.getPortfolio(), brAssetsApi.getAll()])
       .then(([positions, portfolio, assets]) => {
-        if (current) setRead({ entries: brTitleEntries(positions, portfolio.events, assets), failed: false });
+        if (current) setRead({ entries: brTitleEntries(positions, portfolio.events, assets, portfolio.balances), failed: false });
       })
       .catch(() => {
         if (current) setRead({ entries: [], failed: true });

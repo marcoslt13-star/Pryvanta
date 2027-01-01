@@ -8,11 +8,14 @@ import { BrAssetsService } from "./br-assets.service";
 import { BrCashService } from "./br-cash.service";
 import { BrPositionsController } from "./br-positions.controller";
 import { BrEventsService } from "./br-events.service";
+import { BrMarketRatesService } from "./br-market-rates.service";
+import { ProviderHealthModule } from "../provider-health/provider-health.module";
 import { BrPositionsService } from "./br-positions.service";
 
 @Module({
   imports: [
     CurrenciesModule,
+    ProviderHealthModule,
     forwardRef(() => AccountsModule),
     forwardRef(() => NetWorthModule),
   ],
@@ -22,6 +25,7 @@ import { BrPositionsService } from "./br-positions.service";
     BrAssetsService,
     BrPositionsService,
     BrEventsService,
+    BrMarketRatesService,
   ],
   controllers: [BrAssetsController, BrPositionsController],
 })

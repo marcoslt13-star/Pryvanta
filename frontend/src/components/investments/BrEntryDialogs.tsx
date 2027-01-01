@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import toast from 'react-hot-toast';
+import { BrBalanceDialog } from '@/components/br-investments/BrBalanceDialog';
 import { BrOpeningDialog } from '@/components/br-investments/BrOpeningDialog';
 import { BrReversalDialog } from '@/components/br-investments/BrReversalDialog';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -23,8 +24,8 @@ interface Props {
 }
 
 /**
- * Edit and delete of an opening line, and the reversal of a movement, from the
- * register they are listed in.
+ * Edit and delete of an opening line or a fund balance, and the reversal of a
+ * movement, from the register they are listed in.
  */
 export function BrEntryDialogs({ request, onClose, onChanged }: Props) {
   const t = useTranslations('brInvestments');
@@ -33,6 +34,12 @@ export function BrEntryDialogs({ request, onClose, onChanged }: Props) {
   const remove = async (entry: BrTitleEntry) => {
     onClose();
     try {
+      if (entry.balance) {
+        await brPositionsApi.removeBalance(entry.balance);
+        toast.success(t('entries.deleted'));
+        onChanged();
+        return;
+      }
       // Read now: the load is rewritten from what the server holds.
       const deletion = brEntryDeletion(await brPositionsApi.getAll(), entry);
       if (deletion?.kind === 'remove') await brPositionsApi.removeLoad(deletion.loadId);
@@ -54,10 +61,19 @@ export function BrEntryDialogs({ request, onClose, onChanged }: Props) {
       {request?.kind === 'edit' && request.entry.loadId && (
         <BrOpeningDialog loadId={request.entry.loadId} onClose={onClose} onSaved={onChanged} />
       )}
+      {request?.kind === 'edit' && request.entry.balance && (
+        <BrBalanceDialog balance={request.entry.balance} onClose={onClose} onSaved={onChanged} />
+      )}
       <ConfirmDialog
         isOpen={request?.kind === 'delete'}
-        title={t('entries.deleteTitle')}
-        message={request ? t('entries.deleteMessage', { name: request.entry.name }) : ''}
+        title={request?.entry.balance ? t('entries.deleteBalanceTitle') : t('entries.deleteTitle')}
+        message={
+          request
+            ? t(request.entry.balance ? 'entries.deleteBalanceMessage' : 'entries.deleteMessage', {
+                name: request.entry.name,
+              })
+            : ''
+        }
         confirmLabel={tc('delete')}
         cancelLabel={tc('cancel')}
         variant="danger"

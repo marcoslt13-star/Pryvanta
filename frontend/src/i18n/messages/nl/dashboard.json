@@ -773,5 +773,45 @@
     "viewDiagram": "Diagram",
     "viewTable": "Tabel"
   },
-  "accountsLoadFailed": "Je rekeningen konden niet worden geladen, dus deze widget kan niet worden getoond. Laad het dashboard opnieuw om het nog eens te proberen."
+  "accountsLoadFailed": "Je rekeningen konden niet worden geladen, dus deze widget kan niet worden getoond. Laad het dashboard opnieuw om het nog eens te proberen.",
+  "monthlyIncome": {
+    "title": "Maandelijkse inkomsten",
+    "total": "Netto totaal",
+    "empty": "Geen inkomsten deze maand.",
+    "loadFailed": "De inkomsten konden niet worden geladen.",
+    "partial": "Niet in het totaal:",
+    "realized": "werkelijk",
+    "forecast": "prognose",
+    "mixed": "werkelijk en prognose",
+    "perMonth": "{amount} · {percent}",
+    "other": "Geplande inkomsten",
+    "cdi": "Verwachte CDI (% per jaar)",
+    "ipca": "Verwachte IPCA (% per jaar)",
+    "selic": "Verwachte Selic (% per jaar)",
+    "indexHint": "Leeg gebruikt het tarief van de Centrale Bank van Brazilië (IPCA: laatste 12 maanden).",
+    "negative": "Negatief deze maand: {names}",
+    "missing": {
+      "balance": "geen actueel saldo",
+      "rate": "geen afgesproken rente",
+      "cdi": "voer de verwachte CDI in bij de widgetinstellingen",
+      "ipca": "voer de verwachte IPCA in bij de widgetinstellingen",
+      "selic": "voer de verwachte Selic in bij de widgetinstellingen",
+      "date": "aankoop- of uitgiftedatum ontbreekt",
+      "iof": "minder dan 30 dagen geleden gekocht (IOF wordt niet geschat)",
+      "tax": "geen bevestigde belastingregel voor dit product",
+      "income": "een deel van de inkomsten kon niet worden omgerekend",
+      "scheduled": "niet alle geplande transacties konden worden gelezen",
+      "exchange": "geen wisselkoers"
+    }
+  },
+  "marketRates": {
+    "title": "Koersen en rentes",
+    "eur": "Euro",
+    "usd": "Dollar",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 maanden)",
+    "unavailable": "Niet beschikbaar",
+    "loadFailed": "Rentes laden mislukt."
+  }
 }

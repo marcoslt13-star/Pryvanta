@@ -773,5 +773,45 @@
     "viewDiagram": "Diagram",
     "viewTable": "Tabela"
   },
-  "accountsLoadFailed": "Nie udało się wczytać Twoich kont, więc ten widżet nie może zostać wyświetlony. Odśwież pulpit, aby spróbować ponownie."
+  "accountsLoadFailed": "Nie udało się wczytać Twoich kont, więc ten widżet nie może zostać wyświetlony. Odśwież pulpit, aby spróbować ponownie.",
+  "monthlyIncome": {
+    "title": "Miesięczne przychody",
+    "total": "Suma netto",
+    "empty": "Brak przychodów w tym miesiącu.",
+    "loadFailed": "Nie udało się wczytać przychodów.",
+    "partial": "Poza sumą:",
+    "realized": "rzeczywiste",
+    "forecast": "prognoza",
+    "mixed": "rzeczywiste i prognoza",
+    "perMonth": "{amount} · {percent}",
+    "other": "Zaplanowany przychód",
+    "cdi": "Oczekiwany CDI (% rocznie)",
+    "ipca": "Oczekiwana IPCA (% rocznie)",
+    "selic": "Oczekiwana Selic (% rocznie)",
+    "indexHint": "Puste pole: stopa publikowana przez Bank Centralny Brazylii (IPCA: ostatnie 12 miesięcy).",
+    "negative": "Ujemne w tym miesiącu: {names}",
+    "missing": {
+      "balance": "brak bieżącego salda",
+      "rate": "brak umownej stopy",
+      "cdi": "wpisz oczekiwany CDI w ustawieniach widżetu",
+      "ipca": "wpisz oczekiwaną IPCA w ustawieniach widżetu",
+      "selic": "wpisz oczekiwaną Selic w ustawieniach widżetu",
+      "date": "brak daty zakupu lub emisji",
+      "iof": "kupione mniej niż 30 dni temu (IOF nie jest szacowany)",
+      "tax": "brak potwierdzonej reguły podatkowej dla produktu",
+      "income": "części przychodów nie udało się przeliczyć",
+      "scheduled": "nie udało się odczytać wszystkich harmonogramów",
+      "exchange": "brak kursu wymiany"
+    }
+  },
+  "marketRates": {
+    "title": "Kursy i stopy",
+    "eur": "Euro",
+    "usd": "Dolar",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 miesięcy)",
+    "unavailable": "Niedostępne",
+    "loadFailed": "Nie udało się wczytać stóp."
+  }
 }

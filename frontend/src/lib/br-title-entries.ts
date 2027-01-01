@@ -1,8 +1,8 @@
 import { roundMoney, sumMoney } from '@/lib/format';
 import type { BrAsset } from '@/types/br-asset';
-import type { BrMovement, BrPosition } from '@/types/br-position';
+import type { BrFundBalance, BrMovement, BrPosition } from '@/types/br-position';
 
-export type BrEntryAction = 'BUY' | 'INTEREST' | 'AMORTISATION' | 'REDEMPTION' | 'MATURITY' | 'FEE' | 'COME_COTAS';
+export type BrEntryAction = 'BUY' | 'INTEREST' | 'AMORTISATION' | 'REDEMPTION' | 'MATURITY' | 'FEE' | 'COME_COTAS' | 'BALANCE';
 
 /** One line of the titles' history, in the columns of the Transactions block. */
 export interface BrTitleEntry {
@@ -21,16 +21,19 @@ export interface BrTitleEntry {
   opening: boolean;
   /** The opening load the line belongs to; `null` for a movement. */
   loadId: string | null;
+  /** Set on a balance entered for a fund, whose total is its gross. */
+  balance?: BrFundBalance;
 }
 
 /**
- * What was entered as already held (which writes no movement) and every
- * movement that was not reversed, newest first.
+ * What was entered as already held (which writes no movement), every movement
+ * that was not reversed and every balance entered for a fund, newest first.
  */
 export function brTitleEntries(
   positions: readonly BrPosition[],
   movements: readonly BrMovement[],
   assets: readonly BrAsset[],
+  balances: readonly BrFundBalance[] = [],
 ): BrTitleEntry[] {
   const byId = new Map(assets.map((asset) => [asset.id, asset]));
   const title = (assetId: string) => ({
@@ -88,5 +91,20 @@ export function brTitleEntries(
       loadId: null,
     }));
 
-  return [...purchases, ...interest, ...moved].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+  const informed: BrTitleEntry[] = balances.map((balance) => ({
+    id: `balance-${balance.assetId}-${balance.accountId}-${balance.valuationDate}`,
+    date: balance.valuationDate,
+    accountId: balance.accountId,
+    action: 'BALANCE',
+    ...title(balance.assetId),
+    quantity: null,
+    price: null,
+    charges: null,
+    total: balance.grossBalance,
+    opening: false,
+    loadId: null,
+    balance,
+  }));
+
+  return [...purchases, ...interest, ...moved, ...informed].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }

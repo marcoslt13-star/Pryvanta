@@ -22,6 +22,8 @@ export const RESTORE_LABELS: Record<string, string | { translationKey: string }>
   brOpeningLoads: 'Brazilian Opening Balances',
   brApplications: 'Brazilian Purchases',
   brValuations: 'Brazilian Balances',
+  brEvents: 'Brazilian Movements',
+  brEventAllocations: 'Brazilian Redeemed Purchases',
   tags: 'Tags',
   transactionRules: 'Transaction Rules',
   emailReceiptParsers: 'Email Receipt Parsers',

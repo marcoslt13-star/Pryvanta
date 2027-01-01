@@ -28,6 +28,7 @@
   "help": "Aide",
   "userManagement": "Gestion des utilisateurs",
   "notificationSettings": "Paramètres de notification",
+  "backups": "Sauvegardes",
   "settings": "Paramètres",
   "logout": "Déconnexion",
   "closeMenu": "Fermer le menu",
@@ -36,7 +37,6 @@
   "more": "Plus",
   "loggedOut": "Déconnecté avec succès",
   "logoutNotConfirmed": "Déconnecté sur cet appareil uniquement — le serveur n'a pas confirmé. Voir l'avis sur l'écran de connexion.",
-  "backups": "Sauvegardes",
   "sharedExpenses": "Dépenses partagées",
   "commandPalette": {
     "title": "Palette de commandes",
@@ -98,5 +98,8 @@
     "find": "Tout rechercher",
     "balanceAccount": "Rapprocher un compte",
     "importStatement": "Importer un relevé"
-  }
+  },
+  "brAssets": "Titres brésiliens",
+  "securitiesStocks": "Actions et ETF",
+  "securitiesBrazil": "Brésil"
 }

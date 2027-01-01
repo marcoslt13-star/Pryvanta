@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Hiển thị bản tóm tắt ghi chú phát hành trong lần đầu tiên bạn đăng nhập sau khi Pryvanta cập nhật lên phiên bản mới. Bạn luôn có thể mở lại bằng cách nhấp vào số phiên bản ở cuối trang này hoặc trên màn hình đăng nhập.",
     "lockReconciledLabel": "Khóa giao dịch đã đối soát",
     "lockReconciledTooltip": "Khi tùy chọn này tắt, Pryvanta cảnh báo trước khi có chỉnh sửa làm thay đổi ngày hoặc số tiền của một giao dịch đã đối soát, rồi vẫn cho phép. Khi bật, giao dịch đã đối soát hoàn toàn không thể chỉnh sửa, xóa hay hủy đối soát. Hãy tắt lại để thực hiện chỉnh sửa.",
+    "brazilMarketLabel": "Đầu tư thị trường Brazil",
+    "brazilMarketTooltip": "Hiển thị các màn hình CDB, LCI, LCA, Tesouro Direto, CRA và quỹ thu nhập cố định trong menu Công cụ. Tắt đi sẽ ẩn chúng và vẫn giữ dữ liệu.",
     "investmentDescriptionAsCashPayeeLabel": "Hiển thị mô tả khoản đầu tư làm người nhận của dòng tiền mặt",
     "investmentDescriptionAsCashPayeeTooltip": "Khi bật, dòng tiền mặt liên kết với giao dịch đầu tư hiển thị mô tả của giao dịch làm người nhận (ví dụ tên chứng khoán), còn văn bản được tạo tự động như \"Dividend: ABC 10.00\" chuyển sang phần mô tả của dòng tiền mặt. Giao dịch không có mô tả giữ nguyên người nhận được tạo tự động. Áp dụng cho các giao dịch bạn lưu sau khi bật; các dòng tiền mặt hiện có không thay đổi.",
     "timeFormatLabel": "Định dạng giờ",
@@ -935,6 +937,15 @@
         "not-attempted": "quá nhiều series trong một lần khôi phục; không thử",
         "other": "lý do không xác định"
       },
+      "delegationRowsLost": "Số mục truy cập chia sẻ không thể khôi phục: {count}. Đó là quyền được cấp, hoặc mục yêu thích hay mục loại trừ khỏi giá trị ròng mà người dùng khác đặt cho một trong các tài khoản của bạn. Tài khoản không có trong bản sao lưu, hoặc việc chia sẻ đã bị gỡ. Hãy chia sẻ lại tài khoản với người dùng đó.",
+      "delegationRowsKept": "Số mục truy cập chia sẻ được giữ lại: {count}. Những người bạn chia sẻ tài khoản vẫn giữ quyền truy cập, mục yêu thích và mục loại trừ khỏi giá trị ròng trên các tài khoản đã khôi phục.",
+      "severedReferences": "Một số dòng trỏ tới dữ liệu không có trong bản sao lưu. Chúng được khôi phục mà không có liên kết đó:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "Số khoản chuyển từ hoặc đến người dùng khác bị mất giao dịch đối ứng: {count}. Phía người dùng khác không có trong bản sao lưu của bạn.",
+        "accounts_institution_id": "Số tài khoản bị mất tổ chức: {count}. Bản sao lưu không chứa tổ chức đó. Hãy chọn lại tổ chức trên tài khoản.",
+        "budget_categories_bucket_id": "Số danh mục ngân sách bị mất nhóm: {count}. Chúng được tính là chưa gán.",
+        "other": "Số dòng bị mất một liên kết ({name}): {count}."
+      },
       "doneButton": "Xong",
       "unlinkedBondSecuritiesList": "Chứng khoán bị ảnh hưởng: {symbols}.",
       "unlinkedBondSecuritiesMore": "và {count} mã nữa",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "Dòng KMyMoney đã đồng bộ",
         "deliveries": "Giao hàng kiện hàng",
         "deliveryEvents": "Cập nhật trạng thái giao hàng"
-      },
-      "delegationRowsLost": "Số mục truy cập chia sẻ không thể khôi phục: {count}. Đó là quyền được cấp, hoặc mục yêu thích hay mục loại trừ khỏi giá trị ròng mà người dùng khác đặt cho một trong các tài khoản của bạn. Tài khoản không có trong bản sao lưu, hoặc việc chia sẻ đã bị gỡ. Hãy chia sẻ lại tài khoản với người dùng đó.",
-      "delegationRowsKept": "Số mục truy cập chia sẻ được giữ lại: {count}. Những người bạn chia sẻ tài khoản vẫn giữ quyền truy cập, mục yêu thích và mục loại trừ khỏi giá trị ròng trên các tài khoản đã khôi phục.",
-      "severedReferences": "Một số dòng trỏ tới dữ liệu không có trong bản sao lưu. Chúng được khôi phục mà không có liên kết đó:",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "Số khoản chuyển từ hoặc đến người dùng khác bị mất giao dịch đối ứng: {count}. Phía người dùng khác không có trong bản sao lưu của bạn.",
-        "accounts_institution_id": "Số tài khoản bị mất tổ chức: {count}. Bản sao lưu không chứa tổ chức đó. Hãy chọn lại tổ chức trên tài khoản.",
-        "budget_categories_bucket_id": "Số danh mục ngân sách bị mất nhóm: {count}. Chúng được tính là chưa gán.",
-        "other": "Số dòng bị mất một liên kết ({name}): {count}."
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "Tất cả",
         "new": "Mới",
+        "possible_duplicate": "Có thể trùng lặp",
         "duplicate": "Đã nhập",
         "refused": "Bị từ chối",
         "pending": "Đang chờ",
         "before_cutoff": "Trước ngày bắt đầu",
         "withCount": "{label} ({count})",
-        "excluded": "Ngoại lệ",
-        "possible_duplicate": "Có thể trùng lặp"
+        "excluded": "Ngoại lệ"
       },
       "outcome": {
         "new": "Mới",
+        "possible_duplicate": "Có thể trùng lặp",
         "duplicate": "Đã nhập",
         "refused": "Bị từ chối",
         "pending": "Đang chờ",
         "before_cutoff": "Trước ngày bắt đầu",
-        "excluded": "Ngoại lệ",
-        "possible_duplicate": "Có thể trùng lặp"
+        "excluded": "Ngoại lệ"
       },
       "refusal": {
         "missing_date": "Không có ngày",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "Nhà cung cấp dữ liệu",
       "description": "Kết nối ngân hàng trong <bridge>SimpleFIN Bridge</bridge> rồi dán mã thiết lập dùng một lần tại đây. Quyền truy cập chỉ để đọc.",
       "openBridge": "Mở SimpleFIN Bridge",
@@ -2055,9 +2058,6 @@
       "stopTitle": "Dừng đồng bộ {bank}?",
       "stopBody": "Các liên kết và giao dịch hiện có được giữ nguyên.",
       "stop": "Dừng đồng bộ",
-      "stopped": "Đã dừng đồng bộ",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "Kết nối lại bằng mã thiết lập mới.",
         "payment_required": "Kiểm tra gói đăng ký SimpleFIN Bridge.",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge trả về dữ liệu chưa được hỗ trợ. Hãy làm mới sau.",
         "unavailable": "SimpleFIN không phản hồi. Hãy thử lại sau."
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "Đã dừng đồng bộ",
       "resume": "Tiếp tục đồng bộ",
       "lastKnownConnected": "SimpleFIN đã kết nối ở lần kiểm tra thành công gần nhất."
     }

@@ -1459,6 +1459,7 @@
     "discountsAbove": "Kesintiler brüt tutardan büyük",
     "eventNotFound": "Hareket bulunamadı",
     "reverseLaterFirst": "Önce sonraki hareketi iptal edin",
-    "loadHasMovements": "Alımların hareketleri olduğu için geri alınamaz"
+    "loadHasMovements": "Alımların hareketleri olduğu için geri alınamaz",
+    "balanceNotFound": "Bakiye bulunamadı"
   }
 }

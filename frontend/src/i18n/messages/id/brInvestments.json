@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "Efek Brasil",
+    "subtitle": "Efek dan reksa dana yang Anda miliki di pasar Brasil.",
+    "newAsset": "+ Efek baru",
+    "searchPlaceholder": "Cari berdasarkan nama, penerbit, suku bunga, atau jenis",
+    "modalTitleNew": "Efek baru",
+    "modalTitleNewKind": "Baru: {kind}",
+    "modalTitleEditKind": "Ubah: {kind}",
+    "chooseKind": "Apa yang ingin Anda daftarkan?",
+    "deleteTitle": "Hapus efek",
+    "deleteMessage": "Hapus \"{name}\"? Tindakan ini tidak dapat dibatalkan.",
+    "disabledTitle": "Pasar Brasil dimatikan",
+    "disabledText": "Aktifkan \"Investasi pasar Brasil\" di Pengaturan untuk mendaftarkan efek.",
+    "openSettings": "Buka Pengaturan",
+    "toasts": {
+      "loadFailed": "Gagal memuat efek",
+      "saveFailed": "Gagal menyimpan efek",
+      "deleteFailed": "Gagal menghapus efek",
+      "created": "Efek dibuat",
+      "updated": "Efek diperbarui",
+      "deleted": "Efek dihapus",
+      "valuesFailed": "Nilai dan jumlah tidak dapat dimuat. Muat ulang halaman."
+    },
+    "count": "{count, plural, other {# efek}}"
+  },
+  "list": {
+    "empty": "Tidak ada efek",
+    "noMatch": "Tidak ada efek yang cocok",
+    "actions": "Tindakan",
+    "rate": "Suku bunga",
+    "issuer": "Penerbit atau manajer",
+    "symbol": "Simbol",
+    "quantity": "Jumlah",
+    "value": "Nilai",
+    "currency": "Mata uang",
+    "valueHelp": "Saldo bruto dari laporan Anda, dijumlahkan antar rekening.",
+    "itemName": "efek"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB, LCI, atau LCA",
+      "text": "Efek terbitan bank"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "Sertifikat piutang agribisnis"
+    },
+    "fund": {
+      "title": "Reksa dana",
+      "text": "Reksa dana yang Anda miliki"
+    }
+  },
+  "section": {
+    "title": "Efek",
+    "costs": "Biaya",
+    "yield": "Imbal hasil",
+    "issue": "Penerbitan",
+    "fund": "Reksa dana",
+    "tax": "Pajak",
+    "redemption": "Pencairan",
+    "details": "Detail lainnya",
+    "optional": "(opsional)"
+  },
+  "field": {
+    "product": "Jenis",
+    "name": "Nama",
+    "fundName": "Nama reksa dana",
+    "yieldBase": "Imbal hasil berdasarkan",
+    "coupon": "Membayar bunga tengah tahunan?",
+    "conversionDate": "Tanggal konversi",
+    "maturityDate": "Jatuh tempo",
+    "brokerFeeKind": "Apakah broker mengenakan biaya?",
+    "brokerFeeAmount": "Nilai biaya (R$)",
+    "brokerFeePercent": "Biaya broker (%)",
+    "bankIssuer": "Penerbit",
+    "securitiser": "Perusahaan sekuritisasi",
+    "debtorName": "Perusahaan debitur",
+    "issueNumber": "Nomor penerbitan",
+    "series": "Seri",
+    "issueDate": "Tanggal terbit",
+    "rateForm": "Bentuk suku bunga",
+    "rate": {
+      "CDI_PERCENT": "Persentase CDI (%)",
+      "CDI_PLUS": "Bunga: CDI + (% per tahun)",
+      "IPCA_PLUS": "Bunga: IPCA + (% per tahun)",
+      "SELIC_PLUS": "Bunga: Selic + (% per tahun)",
+      "PREFIXED": "Bunga tetap (% per tahun)"
+    },
+    "interestPayment": "Pembayaran bunga",
+    "firstInterestDate": "Pembayaran bunga pertama",
+    "liquidity": "Likuiditas",
+    "graceEndDate": "Akhir masa tunggu",
+    "principalRepayment": "Pengembalian pokok",
+    "paymentSchedule": "Tanggal atau persentase cicilan",
+    "distributor": "Bank atau broker penjual",
+    "issuerRegistryNumber": "CNPJ penerbit",
+    "securitiserRegistry": "CNPJ perusahaan sekuritisasi",
+    "code": "Kode efek",
+    "craCode": "Kode CRA",
+    "isin": "ISIN",
+    "nominalValue": "Nilai nominal",
+    "dayCount": "Perhitungan hari",
+    "ipcaReference": "Bulan acuan IPCA",
+    "fgcCoverage": "Dijamin FGC",
+    "guarantee": "Jaminan",
+    "trustee": "Wali amanat",
+    "referenceDocument": "Dokumen acuan",
+    "note": "Catatan",
+    "fundRegistryNumber": "CNPJ reksa dana atau kelas",
+    "fundCategory": "Kategori",
+    "fundStructure": "Apakah laporan menampilkan kelas atau subkelas?",
+    "fundClass": "Nama kelas atau subkelas",
+    "taxRegime": "Klasifikasi pajak",
+    "comeCotas": "Pajak berkala reksa dana (come-cotas)",
+    "quotationDays": "Penetapan harga (hari)",
+    "settlementDays": "Pembayaran setelah penetapan (hari)",
+    "administrator": "Administrator",
+    "manager": "Manajer",
+    "anbimaCode": "Kode ANBIMA",
+    "benchmark": "Tolok ukur",
+    "riskRating": "Peringkat risiko",
+    "adminFeePercent": "Biaya administrasi (% per tahun)",
+    "performanceFee": "Biaya kinerja",
+    "startDate": "Tanggal mulai",
+    "currencyCode": "Mata uang"
+  },
+  "hint": {
+    "conversion": "Awal pembayaran bulanan. Menentukan tahun pada nama.",
+    "bankIssuer": "Siapa yang menerbitkan, bukan yang menjual.",
+    "exemption": "Menentukan pembebasan pajak penghasilan.",
+    "securitiser": "Perusahaan penerbit CRA.",
+    "debtor": "Siapa yang membayar utang, jika diketahui.",
+    "firstInterest": "Menentukan bulan pembayaran berikutnya.",
+    "fgc": "Informasi saja: tidak mengubah keuntungan.",
+    "fundName": "Seperti pada laporan.",
+    "taxRegime": "Tercantum dalam aturan atau lembar fakta.",
+    "quotation": "Hari hingga nilai unit ditetapkan.",
+    "settlement": "Hari hingga uang masuk rekening.",
+    "quotaFee": "Informasi saja: sudah dipotong dari unit.",
+    "suggestedName": "Disarankan saat Anda mengisi. Dapat diubah.",
+    "ownName": "Nama pilihan Anda.",
+    "restoreName": "Pakai saran"
+  },
+  "form": {
+    "back": "Kembali",
+    "submitCreate": "Buat efek",
+    "submitUpdate": "Perbarui efek"
+  },
+  "validation": {
+    "required": "Isi kolom ini",
+    "cnpj": "CNPJ tidak valid",
+    "isin": "ISIN tidak valid",
+    "maturityAfterIssue": "Jatuh tempo harus setelah tanggal terbit",
+    "maturityAfterConversion": "Jatuh tempo harus setelah tanggal konversi",
+    "interestAfterIssue": "Pembayaran pertama harus setelah tanggal terbit",
+    "interestByMaturity": "Pembayaran pertama paling lambat saat jatuh tempo",
+    "graceByMaturity": "Masa tunggu harus berakhir paling lambat saat jatuh tempo",
+    "check": "Periksa {count, plural, other {# kolom yang ditandai}}."
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "Reksa dana"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "Tesouro Prefixado dengan bunga tengah tahunan",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "Tesouro IPCA+ dengan bunga tengah tahunan",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "{rate}% dari CDI",
+    "CDI_PLUS": "CDI + {rate}%",
+    "IPCA_PLUS": "IPCA + {rate}%",
+    "SELIC_PLUS": "Selic + {rate}%",
+    "PREFIXED": "{rate}% per tahun"
+  },
+  "option": {
+    "confirm": "Perlu konfirmasi",
+    "yieldBase": {
+      "IPCA": "Inflasi (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "Bunga tetap (Prefixado)",
+      "RENDA_MAIS": "Pensiun (RendA+)",
+      "EDUCA_MAIS": "Pendidikan (Educa+)"
+    },
+    "coupon": {
+      "NO": "Tidak",
+      "YES": "Ya"
+    },
+    "brokerFeeKind": {
+      "NONE": "Tanpa biaya",
+      "PERCENT_YEAR": "Persentase per tahun",
+      "PERCENT_TRADE": "Persentase per transaksi",
+      "FIXED": "Nilai tetap"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "% dari CDI",
+      "CDI_PLUS": "CDI + bunga",
+      "IPCA_PLUS": "IPCA + bunga",
+      "PREFIXED": "Bunga tetap"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "Saat jatuh tempo",
+      "MONTHLY": "Bulanan",
+      "QUARTERLY": "Triwulanan",
+      "SEMIANNUAL": "Setiap enam bulan",
+      "ANNUAL": "Tahunan",
+      "OTHER": "Lainnya"
+    },
+    "liquidity": {
+      "AT_MATURITY": "Saat jatuh tempo",
+      "DAILY": "Harian",
+      "AFTER_GRACE": "Setelah masa tunggu"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "Saat jatuh tempo",
+      "INSTALLMENTS": "Dicicil"
+    },
+    "dayCount": {
+      "BUS_252": "Hari kerja (252)",
+      "CAL_360": "Hari kalender (360)",
+      "CAL_365": "Hari kalender (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "Bulan sebelumnya",
+      "TWO_MONTHS_BEFORE": "Dua bulan sebelumnya"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "Dijamin",
+      "NOT_ELIGIBLE": "Tidak dijamin"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "Pendapatan tetap",
+      "MULTIMARKET": "Campuran",
+      "EQUITY": "Saham",
+      "FX": "Mata uang",
+      "OTHER": "Lainnya"
+    },
+    "fundStructure": {
+      "NONE": "Tidak",
+      "CLASS": "Kelas",
+      "SUBCLASS": "Subkelas"
+    },
+    "taxRegime": {
+      "LONG_TERM": "Jangka panjang",
+      "SHORT_TERM": "Jangka pendek",
+      "EQUITY": "Saham",
+      "EXEMPT": "Bebas pajak atau aturan sendiri"
+    },
+    "comeCotas": {
+      "SUBJECT": "Dikenakan",
+      "NOT_SUBJECT": "Tidak dikenakan",
+      "NOT_APPLICABLE": "Tidak berlaku"
+    }
+  },
+  "summary": {
+    "title": "Ringkasan",
+    "noName": "Belum ada nama",
+    "notFilled": "Belum diisi",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "Bunga atas",
+    "discounts": "Potongan dari keuntungan bersih",
+    "equityComeCotas": "Reksa dana saham biasanya tidak kena pajak berkala. Periksa aturannya."
+  },
+  "discount": {
+    "incomeTax": "Pajak penghasilan",
+    "iof": "IOF",
+    "custodyFee": "Kustodian B3",
+    "broker": "Broker",
+    "otherFees": "Biaya lain",
+    "principal": "Pokok dikembalikan",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "Administrasi dan kinerja"
+  },
+  "discountText": {
+    "regressive": "22,5% hingga 15% dari imbal hasil, menurut lama kepemilikan tiap pembelian.",
+    "regressiveCoupon": "22,5% hingga 15% dari imbal hasil, menurut lama kepemilikan tiap pembelian. Juga dipotong pada setiap pembayaran bunga.",
+    "exemptUnknown": "Isi tanggal terbit untuk mengetahuinya.",
+    "fivePercent": "5% dari imbal hasil.",
+    "exemptIfPaid": "Bebas pajak jika pembelian juga dibayar paling lambat 31 Desember 2026. Setelah itu 5%.",
+    "iofEarly": "Hanya untuk pencairan dalam 30 hari.",
+    "iofZero": "Tarif nol.",
+    "custody": "0,20% per tahun, dikenakan saat penjualan, jatuh tempo, atau atas bunga.",
+    "custodySelic": "0,20% per tahun atas jumlah di atas R$ 10.000 per orang.",
+    "custodyIncome": "Aturan sendiri, dengan batas bebas atas penghasilan bulanan.",
+    "toConfirm": "Perlu konfirmasi",
+    "brokerNone": "Tanpa biaya.",
+    "brokerCharges": "Sesuai isian formulir.",
+    "none": "Tidak diperkirakan.",
+    "notGain": "Bukan keuntungan: ini modal Anda.",
+    "fundLong": "22,5% hingga 15% dari imbal hasil, menurut lama kepemilikan.",
+    "fundShort": "22,5% atau 20% dari imbal hasil, menurut lama kepemilikan.",
+    "fundEquity": "15% dari imbal hasil, saat pencairan.",
+    "fundExempt": "Sesuai dokumen reksa dana.",
+    "comeCotasLong": "15% pada Mei dan November. Mengurangi unit Anda dan dikreditkan pada pajak saat pencairan.",
+    "comeCotasShort": "20% pada Mei dan November. Mengurangi unit Anda dan dikreditkan pada pajak saat pencairan.",
+    "comeCotas": "Pada Mei dan November. Mengurangi unit Anda dan dikreditkan pada pajak saat pencairan.",
+    "noAdvance": "Tanpa pajak di muka.",
+    "alreadyInQuota": "Sudah dipotong dari unit. Tidak dikurangi lagi."
+  },
+  "duplicate": {
+    "title": "Tampaknya Anda sudah memiliki efek ini",
+    "hint": "Anda tetap dapat menyimpannya."
+  },
+  "positions": {
+    "assetsLink": "Efek",
+    "subtitle": "Pembelian yang Anda miliki dan saldo menurut lembaga.",
+    "empty": "Belum ada pembelian",
+    "emptyText": "Gunakan \"Posisi awal\" untuk memasukkan efek yang sudah Anda miliki.",
+    "date": "Tanggal pembelian",
+    "account": "Rekening broker",
+    "cost": "Harga perolehan",
+    "gross": "Saldo bruto",
+    "net": "Saldo neto",
+    "balanceDate": "Tanggal saldo",
+    "unknown": "Belum diisi",
+    "aggregate": "Total posisi",
+    "interest": "Bunga diterima: {amount}",
+    "undo": "Urungkan",
+    "undoTitle": "Urungkan posisi awal",
+    "undoMessage": "Urungkan posisi awal \"{name}\"? Pembelian dan saldonya dihapus.",
+    "undone": "Posisi awal diurungkan",
+    "undoFailed": "Gagal mengurungkan posisi awal",
+    "loadFailed": "Gagal memuat pembelian",
+    "edit": "Ubah"
+  },
+  "opening": {
+    "title": "Posisi awal",
+    "asset": "Efek",
+    "account": "Rekening broker",
+    "choose": "Pilih...",
+    "mode": "Cara memasukkan",
+    "purchases": "Satu baris per pembelian",
+    "aggregate": "Hanya total hari ini",
+    "purchase": "Pembelian {number}",
+    "integralisation": "Tanggal setoran",
+    "amount": "Nilai investasi",
+    "quantity": "Jumlah",
+    "costs": "Biaya pembelian",
+    "interest": "Bunga neto diterima",
+    "addPurchase": "+ Pembelian lain",
+    "removePurchase": "Hapus pembelian",
+    "noAccount": "Tidak ada rekening broker terbuka dalam mata uang ini. Buat di menu Rekening.",
+    "review": "Tinjau",
+    "confirm": "Konfirmasi",
+    "count": "Pembelian",
+    "duplicates": "{count, plural, other {# pembelian tampaknya sudah terdaftar}}",
+    "noMoney": "Tidak ada uang keluar dari rekening: ini hanya mencatat yang sudah Anda miliki.",
+    "saved": "Posisi awal disimpan",
+    "saveFailed": "Gagal menyimpan posisi awal",
+    "reviewFailed": "Periksa data yang dimasukkan",
+    "editTitle": "Ubah posisi awal",
+    "updated": "Posisi awal diperbarui",
+    "rate": "Bunga kontrak (%)"
+  },
+  "balances": {
+    "title": "Perbarui saldo",
+    "text": "Salin saldo dari laporan. Pembelian yang kosong tidak berubah.",
+    "date": "Tanggal saldo",
+    "save": "Simpan saldo",
+    "saved": "Saldo disimpan",
+    "saveFailed": "Gagal menyimpan saldo"
+  },
+  "holdings": {
+    "netColumn": "Nilai neto",
+    "yearlyColumn": "% per tahun",
+    "taxes": "pajak {amount}",
+    "netCaption": "neto",
+    "received": "termasuk {amount} diterima",
+    "since": "sejak {date}",
+    "balanceOf": "saldo {date}",
+    "matures": "jatuh tempo {date}",
+    "missing": "Belum diisi",
+    "incomplete": "Belum lengkap",
+    "without": "tanpa {names}",
+    "market": "pasar {amount}"
+  },
+  "entries": {
+    "title": "Efek Brasil",
+    "loadFailed": "Catatan efek Brasil tidak dapat dimuat",
+    "action": {
+      "FEE": "Pengeluaran lain",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "Pembaruan saldo"
+    },
+    "opening": "posisi awal",
+    "deleteTitle": "Hapus catatan",
+    "deleteMessage": "Hapus catatan \"{name}\" ini? Jika satu-satunya pembelian pada posisi awal, bunga yang dimasukkan bersamanya ikut dihapus. Tidak ada uang berpindah.",
+    "deleted": "Catatan dihapus",
+    "deleteFailed": "Catatan tidak dapat dihapus",
+    "net": "neto {amount}",
+    "deleteBalanceTitle": "Hapus pembaruan saldo",
+    "deleteBalanceMessage": "Hapus saldo \"{name}\" pada tanggal ini? Saldo sebelumnya berlaku lagi. Uang rekening tidak berubah."
+  },
+  "cards": {
+    "total": "Total efek",
+    "types": "Jenis",
+    "issuers": "Penerbit",
+    "currencies": "Mata uang"
+  },
+  "status": {
+    "label": "Status",
+    "all": "Semua ({count})",
+    "active": "Aktif ({count})",
+    "inactive": "Nonaktif ({count})"
+  },
+  "movement": {
+    "heading": "Investasi Brasil",
+    "title": "Efek",
+    "type": "Jenis transaksi",
+    "account": "Rekening broker",
+    "choose": "Pilih...",
+    "types": {
+      "BUY": "Beli",
+      "REDEMPTION": "Cairkan",
+      "MATURITY": "Jatuh tempo",
+      "INTEREST": "Bunga",
+      "AMORTISATION": "Pengembalian modal",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "Pengeluaran lain",
+      "BALANCE": "Perbarui saldo"
+    },
+    "date": "Tanggal",
+    "integralisation": "Tanggal penyelesaian penerbitan",
+    "quantity": "Jumlah",
+    "quotas": "Unit",
+    "quotaValue": "Nilai unit",
+    "contractedRate": "Bunga kontrak",
+    "purchase": "Pembelian yang dicairkan",
+    "principal": "Pokok dikembalikan",
+    "interestWith": "Bunga yang dibayar bersamanya",
+    "amount": "Nilai",
+    "gross": "Nilai bruto",
+    "taxOrEstimate": "Pajak penghasilan (kosong: diperkirakan)",
+    "costs": "Biaya",
+    "fee": "Nilai biaya",
+    "redeemedAll": "Saya mencairkan semuanya",
+    "balanceLeft": "Sisa saldo bruto",
+    "balanceGross": "Saldo bruto sesudahnya (opsional)",
+    "balanceNet": "Saldo neto sesudahnya (opsional)",
+    "fundsFrom": "Dana dari",
+    "fundsTo": "Dana ke",
+    "noCash": "Hanya riwayat",
+    "note": "Catatan",
+    "cashIn": "Masuk rekening: {amount}",
+    "cashOut": "Keluar rekening: {amount}",
+    "historyOnly": "Hanya riwayat, tidak ada rekening berubah: {amount}",
+    "applied": "Nilai investasi: {before} menjadi {after}",
+    "duplicate": "Sudah ada mutasi dengan tanggal dan nilai sama.",
+    "quotasHeld": "Unit dimiliki: {quotas}",
+    "quotaBalance": "Saldo bruto: {amount}",
+    "submit": "Buat transaksi",
+    "saved": "Mutasi dicatat",
+    "saveFailed": "Gagal mencatat mutasi",
+    "previewFailed": "Angka ini tidak dapat diperiksa"
+  },
+  "reversal": {
+    "action": "Balik",
+    "title": "Balik mutasi",
+    "text": "Membalik mutasi {name} ini dan menarik kembali uangnya dari rekening. Riwayat menyimpan keduanya.",
+    "reason": "Alasan",
+    "submit": "Balik",
+    "done": "Mutasi dibalik",
+    "failed": "Gagal membalik mutasi"
+  }
+}

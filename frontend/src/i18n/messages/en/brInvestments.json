@@ -392,13 +392,17 @@
     "loadFailed": "Could not load the Brazilian securities entries",
     "action": {
       "FEE": "Other expense",
-      "COME_COTAS": "Come-cotas"
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "Balance update"
     },
     "opening": "opening balance",
     "deleteTitle": "Delete entry",
     "deleteMessage": "Delete this entry of \"{name}\"? If it is the only purchase of its opening balance, the interest entered with it goes too. No money leaves or enters any account.",
     "deleted": "Entry deleted",
-    "deleteFailed": "Could not delete the entry"
+    "deleteFailed": "Could not delete the entry",
+    "net": "net {amount}",
+    "deleteBalanceTitle": "Delete balance update",
+    "deleteBalanceMessage": "Delete the balance entered for \"{name}\" on this date? The balance before it applies again. Account money does not change."
   },
   "cards": {
     "total": "Total securities",

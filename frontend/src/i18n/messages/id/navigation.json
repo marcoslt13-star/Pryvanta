@@ -28,6 +28,7 @@
   "help": "Bantuan",
   "userManagement": "Manajemen Pengguna",
   "notificationSettings": "Pengaturan notifikasi",
+  "backups": "Cadangan",
   "settings": "Pengaturan",
   "logout": "Keluar",
   "closeMenu": "Tutup menu",
@@ -36,7 +37,6 @@
   "more": "Lainnya",
   "loggedOut": "Berhasil keluar",
   "logoutNotConfirmed": "Keluar hanya di perangkat ini — server tidak mengonfirmasi. Lihat pemberitahuan di layar masuk.",
-  "backups": "Cadangan",
   "sharedExpenses": "Pengeluaran Bersama",
   "commandPalette": {
     "title": "Palet perintah",
@@ -98,5 +98,8 @@
     "find": "Cari apa saja",
     "balanceAccount": "Rekonsiliasi akun",
     "importStatement": "Impor rekening koran"
-  }
+  },
+  "brAssets": "Efek Brasil",
+  "securitiesStocks": "Saham dan ETF",
+  "securitiesBrazil": "Brasil"
 }

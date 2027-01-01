@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "在 Pryvanta 更新到新版本後，您首次登入時顯示版本說明摘要。您隨時可以透過點按本頁面底部或登入畫面上的版本號碼重新開啟它。",
     "lockReconciledLabel": "鎖定已對帳交易",
     "lockReconciledTooltip": "關閉時，如果某項修改會變更已對帳交易的日期或金額，Pryvanta 會先提醒您，然後仍允許修改。開啟時，已對帳交易完全無法編輯、刪除或取消對帳。要更正請再次關閉。",
+    "brazilMarketLabel": "巴西市場投資",
+    "brazilMarketTooltip": "在「工具」選單顯示 CDB、LCI、LCA、Tesouro Direto、CRA 與固定收益基金畫面。關閉後畫面隱藏,已登錄內容保留。",
     "investmentDescriptionAsCashPayeeLabel": "將投資說明顯示為現金紀錄的收款方",
     "investmentDescriptionAsCashPayeeTooltip": "開啟後，投資交易連結的現金紀錄會將交易說明（例如證券名稱）顯示為收款方，而「Dividend: ABC 10.00」之類的自動產生文字會移到現金紀錄的說明中。沒有說明的交易仍使用自動產生的收款方。僅適用於開啟後儲存的交易；既有的現金紀錄不會變更。",
     "timeFormatLabel": "時間格式",
@@ -935,6 +937,15 @@
         "not-attempted": "一次還原中的系列過多；未嘗試",
         "other": "原因不明"
       },
+      "delegationRowsLost": "無法還原的共用存取項目：{count} 個。它們是其他使用者在您某個帳戶上設定的授權、我的最愛或淨資產排除。該帳戶不在備份中，或共用已被移除。請重新與該使用者共用此帳戶。",
+      "delegationRowsKept": "已保留的共用存取項目：{count} 個。與您共用帳戶的人在已還原的帳戶上保留其存取權限、我的最愛和淨資產排除。",
+      "severedReferences": "有些列指向備份中不存在的資料。它們已在沒有該連結的情況下還原：",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "失去配對交易的跨使用者轉帳：{count} 筆。對方使用者一側不在您的備份中。",
+        "accounts_institution_id": "失去所屬機構的帳戶：{count} 個。備份中不包含該機構。請在帳戶上重新選擇機構。",
+        "budget_categories_bucket_id": "失去分組的預算類別：{count} 個。它們視為未分配。",
+        "other": "失去連結的列（{name}）：{count} 列。"
+      },
       "doneButton": "完成",
       "unlinkedBondSecuritiesList": "受影響的證券:{symbols}。",
       "unlinkedBondSecuritiesMore": "以及另外 {count} 個",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "已同步的 KMyMoney 列",
         "deliveries": "包裹配送",
         "deliveryEvents": "配送狀態更新"
-      },
-      "delegationRowsLost": "無法還原的共用存取項目：{count} 個。它們是其他使用者在您某個帳戶上設定的授權、我的最愛或淨資產排除。該帳戶不在備份中，或共用已被移除。請重新與該使用者共用此帳戶。",
-      "delegationRowsKept": "已保留的共用存取項目：{count} 個。與您共用帳戶的人在已還原的帳戶上保留其存取權限、我的最愛和淨資產排除。",
-      "severedReferences": "有些列指向備份中不存在的資料。它們已在沒有該連結的情況下還原：",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "失去配對交易的跨使用者轉帳：{count} 筆。對方使用者一側不在您的備份中。",
-        "accounts_institution_id": "失去所屬機構的帳戶：{count} 個。備份中不包含該機構。請在帳戶上重新選擇機構。",
-        "budget_categories_bucket_id": "失去分組的預算類別：{count} 個。它們視為未分配。",
-        "other": "失去連結的列（{name}）：{count} 列。"
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "全部",
         "new": "新增",
+        "possible_duplicate": "可能重複",
         "duplicate": "已匯入",
         "refused": "已拒絕",
         "pending": "待處理",
         "before_cutoff": "早於開始日期",
         "withCount": "{label} ({count})",
-        "excluded": "例外",
-        "possible_duplicate": "可能重複"
+        "excluded": "例外"
       },
       "outcome": {
         "new": "新增",
+        "possible_duplicate": "可能重複",
         "duplicate": "已匯入",
         "refused": "已拒絕",
         "pending": "待處理",
         "before_cutoff": "早於開始日期",
-        "excluded": "例外",
-        "possible_duplicate": "可能重複"
+        "excluded": "例外"
       },
       "refusal": {
         "missing_date": "無日期",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "資料提供者",
       "description": "在 <bridge>SimpleFIN Bridge</bridge> 中連接銀行，然後在此貼上一次性設定權杖。存取權限為唯讀。",
       "openBridge": "開啟 SimpleFIN Bridge",
@@ -2055,9 +2058,6 @@
       "stopTitle": "停止同步 {bank}？",
       "stopBody": "保留現有對應和交易。",
       "stop": "停止同步",
-      "stopped": "已停止同步",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "請使用新的設定權杖重新連線。",
         "payment_required": "請檢查您的 SimpleFIN Bridge 訂閱。",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge 傳回不支援的資料。請稍後重新整理。",
         "unavailable": "SimpleFIN 未回應。請稍後重試。"
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "已停止同步",
       "resume": "恢復同步",
       "lastKnownConnected": "上次成功檢查時 SimpleFIN 已連線。"
     }

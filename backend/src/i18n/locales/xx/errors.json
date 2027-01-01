@@ -1459,6 +1459,7 @@
     "discountsAbove": "[XX-The discounts are larger than the gross amount-XX]",
     "eventNotFound": "[XX-Movement not found-XX]",
     "reverseLaterFirst": "[XX-Reverse the later movement first-XX]",
-    "loadHasMovements": "[XX-Its purchases have movements, so it cannot be undone-XX]"
+    "loadHasMovements": "[XX-Its purchases have movements, so it cannot be undone-XX]",
+    "balanceNotFound": "[XX-Balance not found-XX]"
   }
 }

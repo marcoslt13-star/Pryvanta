@@ -1459,6 +1459,7 @@
     "discountsAbove": "Potongan lebih besar daripada nilai bruto",
     "eventNotFound": "Transaksi tidak ditemukan",
     "reverseLaterFirst": "Batalkan dulu transaksi yang lebih baru",
-    "loadHasMovements": "Pembelian ini sudah punya transaksi sehingga tidak dapat dibatalkan"
+    "loadHasMovements": "Pembelian ini sudah punya transaksi sehingga tidak dapat dibatalkan",
+    "balanceNotFound": "Saldo tidak ditemukan"
   }
 }

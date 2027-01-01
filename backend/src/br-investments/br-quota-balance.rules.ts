@@ -15,16 +15,33 @@ export interface BrLotBalance {
   incomeTax: number | null;
 }
 
+/** The totals copied from the statement; a missing one is worked out. */
+export interface BrStatedTotals {
+  gross?: number | null;
+  net?: number | null;
+}
+
+/** Shares a total by weight; the last part takes the cents, so it adds up. */
+function shareOut(total: number, weights: readonly number[]): number[] {
+  const held = sumMoney([...weights], UNIT_PLACES);
+  const parts = weights
+    .slice(0, -1)
+    .map((weight) => roundMoney((total * weight) / held, 2));
+  return [...parts, roundMoney(total - sumMoney(parts))];
+}
+
 /**
- * The balances of a fund's open purchases at one quota value. The net is known
- * only for a stock fund whose cost is known and no purchase is inside the IOF
- * period. `null` when a purchase has no quantity.
+ * The balances of a fund's open purchases at one quota value. A stated total is
+ * used as it is. A net not stated is known only for a stock fund whose cost is
+ * known and no purchase is inside the IOF period. `null` when a purchase has no
+ * quantity.
  */
 export function quotaBalances(
   lots: readonly BrLot[],
   terms: BrTaxTerms,
   quotaValue: number,
   date: string,
+  stated: BrStatedTotals = {},
 ): BrLotBalance[] | null {
   const open = lots.filter((lot) => !lot.closed);
   if (open.length === 0 || open.some((lot) => lot.quantity === null)) {
@@ -32,7 +49,12 @@ export function quotaBalances(
   }
   const quantities = open.map((lot) => lot.quantity as number);
   const held = sumMoney(quantities, UNIT_PLACES);
-  const grosses = quantities.map((q) => roundMoney(q * quotaValue));
+  const grosses =
+    stated.gross == null
+      ? quantities.map((q) => roundMoney(q * quotaValue))
+      : shareOut(roundMoney(stated.gross), quantities);
+  const nets =
+    stated.net == null ? null : shareOut(roundMoney(stated.net), quantities);
   const cost = totalOf(open.map((lot) => lot.principal));
   const young = open.some(
     (lot) =>
@@ -41,7 +63,7 @@ export function quotaBalances(
   );
   // Average cost: the gain is the position's, shared by quotas.
   const tax =
-    isEquityFund(terms) && cost !== null && !young
+    nets === null && isEquityFund(terms) && cost !== null && !young
       ? estimateEquityTax(sumMoney(grosses), cost)
       : null;
   return open.map((lot, index) => {
@@ -50,7 +72,12 @@ export function quotaBalances(
     return {
       applicationId: lot.id,
       grossBalance: grosses[index],
-      netBalance: share === null ? null : roundMoney(grosses[index] - share),
+      netBalance:
+        nets !== null
+          ? nets[index]
+          : share === null
+            ? null
+            : roundMoney(grosses[index] - share),
       incomeTax: share,
     };
   });

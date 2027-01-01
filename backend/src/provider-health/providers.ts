@@ -15,7 +15,9 @@
  * series fetch reads; TreasuryDirect publishes the auction terms and results of
  * the US Treasury securities that a series fetch reads; the Bureau of Labor
  * Statistics publishes the CPI-U levels that Treasury inflation-protected
- * securities read; Treasury's Fiscal Data API publishes the semiannual
+ * securities read; Banco Central do Brasil
+ * publishes the CDI, Selic and IPCA the Brazilian dashboard widgets show;
+ * Treasury's Fiscal Data API publishes the semiannual
  * inflation rates that Series I savings bonds read.
  *
  * The id is what goes in `provider_health.provider` and must stay stable -- it
@@ -38,6 +40,7 @@ export const TRACKED_PROVIDERS = {
   treasurydirect: "TreasuryDirect (treasurydirect.gov)",
   bls: "U.S. Bureau of Labor Statistics (api.bls.gov)",
   fiscaldata: "Fiscal Data (api.fiscaldata.treasury.gov)",
+  bcb: "Banco Central do Brasil (api.bcb.gov.br)",
 } as const;
 
 export type TrackedProviderId = keyof typeof TRACKED_PROVIDERS;

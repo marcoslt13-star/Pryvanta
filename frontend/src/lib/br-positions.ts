@@ -1,7 +1,11 @@
 import apiClient from './api';
-import { invalidateBalanceCaches } from './apiCache';
+import { dedupe, invalidateBalanceCaches } from './apiCache';
 import {
   BrBalancesData,
+  BrFundBalance,
+  BrIndexRates,
+  BrMarketRates,
+  BrMonthlyIncome,
   BrMovement,
   BrMovementData,
   BrMovementPreview,
@@ -13,14 +17,35 @@ import {
 
 const PATH = '/br-investments';
 
+interface BrPortfolioData {
+  titles: BrPortfolioTitle[];
+  events: BrMovement[];
+  balances: BrFundBalance[];
+}
+
 /** Not cached: one screen reads it, and only that screen changes it. */
 export const brPositionsApi = {
   getAll: async (): Promise<BrPosition[]> =>
     (await apiClient.get<BrPosition[]>(`${PATH}/positions`)).data,
-  getPortfolio: async (): Promise<{ titles: BrPortfolioTitle[]; events: BrMovement[] }> =>
-    (
-      await apiClient.get<{ titles: BrPortfolioTitle[]; events: BrMovement[] }>(`${PATH}/portfolio`)
-    ).data,
+  getMonthlyIncome: async (month: string, rates: BrIndexRates): Promise<BrMonthlyIncome[]> =>
+    (await apiClient.get<BrMonthlyIncome[]>(`${PATH}/monthly-income`, { params: { month, ...rates } }))
+      .data,
+  // Published at most daily; one request an hour serves every reader.
+  getMarketRates: async (): Promise<BrMarketRates> =>
+    dedupe(
+      'br-market-rates',
+      async () => (await apiClient.get<BrMarketRates>(`${PATH}/market-rates`)).data,
+      3_600_000,
+    ),
+  getPortfolio: async (): Promise<BrPortfolioData> =>
+    (await apiClient.get<BrPortfolioData>(`${PATH}/portfolio`)).data,
+  removeBalance: async (
+    key: Pick<BrFundBalance, 'assetId' | 'accountId' | 'valuationDate'>,
+  ): Promise<void> => {
+    const { assetId, accountId, valuationDate } = key;
+    await apiClient.delete(`${PATH}/balances`, { params: { assetId, accountId, valuationDate } });
+    invalidateBalanceCaches();
+  },
   preview: async (data: BrOpeningLoadData): Promise<BrOpeningPreview> =>
     (await apiClient.post<BrOpeningPreview>(`${PATH}/opening-loads/preview`, data)).data,
   confirm: async (data: BrOpeningLoadData, idempotencyKey: string): Promise<BrPosition[]> => {

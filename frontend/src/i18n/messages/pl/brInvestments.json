@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "Brazylijskie papiery wartościowe",
+    "subtitle": "Papiery i fundusze, które masz na rynku brazylijskim.",
+    "newAsset": "+ Nowy papier",
+    "searchPlaceholder": "Szukaj po nazwie, emitencie, stopie lub typie",
+    "modalTitleNew": "Nowy papier",
+    "modalTitleNewKind": "Nowy: {kind}",
+    "modalTitleEditKind": "Edytuj: {kind}",
+    "chooseKind": "Co chcesz zarejestrować?",
+    "deleteTitle": "Usuń papier",
+    "deleteMessage": "Usunąć „{name}”? Tej operacji nie można cofnąć.",
+    "disabledTitle": "Rynek brazylijski jest wyłączony",
+    "disabledText": "Włącz „Inwestycje na rynku brazylijskim” w Ustawieniach, aby rejestrować papiery.",
+    "openSettings": "Otwórz ustawienia",
+    "toasts": {
+      "loadFailed": "Nie udało się wczytać papierów",
+      "saveFailed": "Nie udało się zapisać papieru",
+      "deleteFailed": "Nie udało się usunąć papieru",
+      "created": "Papier utworzony",
+      "updated": "Papier zaktualizowany",
+      "deleted": "Papier usunięty",
+      "valuesFailed": "Nie udało się wczytać wartości i ilości. Odśwież stronę."
+    },
+    "count": "{count, plural, one {# papier} few {# papiery} many {# papierów} other {# papieru}}"
+  },
+  "list": {
+    "empty": "Brak papierów",
+    "noMatch": "Żaden papier nie pasuje do wyszukiwania",
+    "actions": "Działania",
+    "rate": "Stopa",
+    "issuer": "Emitent lub zarządzający",
+    "symbol": "Symbol",
+    "quantity": "Ilość",
+    "value": "Wartość",
+    "currency": "Waluta",
+    "valueHelp": "Saldo brutto z wyciągu, zsumowane ze wszystkich kont.",
+    "itemName": "papiery"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB, LCI lub LCA",
+      "text": "Papiery emitowane przez banki"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "Certyfikat wierzytelności agrobiznesu"
+    },
+    "fund": {
+      "title": "Fundusz inwestycyjny",
+      "text": "Posiadane fundusze"
+    }
+  },
+  "section": {
+    "title": "Papier",
+    "costs": "Koszty",
+    "yield": "Dochód",
+    "issue": "Emisja",
+    "fund": "Fundusz",
+    "tax": "Podatek",
+    "redemption": "Wykup",
+    "details": "Więcej szczegółów",
+    "optional": "(opcjonalnie)"
+  },
+  "field": {
+    "product": "Typ",
+    "name": "Nazwa",
+    "fundName": "Nazwa funduszu",
+    "yieldBase": "Oprocentowanie według",
+    "coupon": "Wypłaca odsetki co pół roku?",
+    "conversionDate": "Data konwersji",
+    "maturityDate": "Termin zapadalności",
+    "brokerFeeKind": "Czy broker pobiera opłatę?",
+    "brokerFeeAmount": "Kwota opłaty (R$)",
+    "brokerFeePercent": "Opłata brokera (%)",
+    "bankIssuer": "Emitent",
+    "securitiser": "Spółka sekurytyzacyjna",
+    "debtorName": "Spółka dłużnik",
+    "issueNumber": "Numer emisji",
+    "series": "Seria",
+    "issueDate": "Data emisji",
+    "rateForm": "Forma stopy",
+    "rate": {
+      "CDI_PERCENT": "Procent CDI (%)",
+      "CDI_PLUS": "Stopa: CDI + (% rocznie)",
+      "IPCA_PLUS": "Stopa: IPCA + (% rocznie)",
+      "SELIC_PLUS": "Stopa: Selic + (% rocznie)",
+      "PREFIXED": "Stała stopa (% rocznie)"
+    },
+    "interestPayment": "Wypłata odsetek",
+    "firstInterestDate": "Pierwsza wypłata odsetek",
+    "liquidity": "Płynność",
+    "graceEndDate": "Koniec okresu karencji",
+    "principalRepayment": "Zwrot kapitału",
+    "paymentSchedule": "Daty lub udziały rat",
+    "distributor": "Bank lub broker sprzedający",
+    "issuerRegistryNumber": "CNPJ emitenta",
+    "securitiserRegistry": "CNPJ spółki sekurytyzacyjnej",
+    "code": "Kod papieru",
+    "craCode": "Kod CRA",
+    "isin": "ISIN",
+    "nominalValue": "Wartość nominalna",
+    "dayCount": "Konwencja liczenia dni",
+    "ipcaReference": "Miesiąc odniesienia IPCA",
+    "fgcCoverage": "Objęty gwarancją FGC",
+    "guarantee": "Zabezpieczenia",
+    "trustee": "Powiernik",
+    "referenceDocument": "Dokument źródłowy",
+    "note": "Notatka",
+    "fundRegistryNumber": "CNPJ funduszu lub klasy",
+    "fundCategory": "Kategoria",
+    "fundStructure": "Czy wyciąg pokazuje klasę lub podklasę?",
+    "fundClass": "Nazwa klasy lub podklasy",
+    "taxRegime": "Klasyfikacja podatkowa",
+    "comeCotas": "Okresowy podatek funduszu (come-cotas)",
+    "quotationDays": "Wycena (dni)",
+    "settlementDays": "Płatność po wycenie (dni)",
+    "administrator": "Administrator",
+    "manager": "Zarządzający",
+    "anbimaCode": "Kod ANBIMA",
+    "benchmark": "Benchmark",
+    "riskRating": "Ocena ryzyka",
+    "adminFeePercent": "Opłata za administrowanie (% rocznie)",
+    "performanceFee": "Opłata za wyniki",
+    "startDate": "Data rozpoczęcia",
+    "currencyCode": "Waluta"
+  },
+  "hint": {
+    "conversion": "Kiedy zaczynają się miesięczne wypłaty. Wyznacza rok w nazwie.",
+    "bankIssuer": "Kto wyemitował, nie kto sprzedał.",
+    "exemption": "Decyduje o zwolnieniu z podatku dochodowego.",
+    "securitiser": "Firma, która wyemitowała CRA.",
+    "debtor": "Kto spłaca dług, jeśli wiadomo.",
+    "firstInterest": "Wyznacza miesiące kolejnych wypłat.",
+    "fgc": "Informacyjnie: nie zmienia zysku.",
+    "fundName": "Tak jak na wyciągu.",
+    "taxRegime": "Podane w regulaminie lub karcie funduszu.",
+    "quotation": "Dni do ustalenia wartości jednostki.",
+    "settlement": "Dni do wpływu pieniędzy na konto.",
+    "quotaFee": "Informacyjnie: już pobrane z jednostki.",
+    "suggestedName": "Proponowana podczas wypełniania. Możesz ją zmienić.",
+    "ownName": "Nazwa wybrana przez Ciebie.",
+    "restoreName": "Użyj propozycji"
+  },
+  "form": {
+    "back": "Wstecz",
+    "submitCreate": "Utwórz papier",
+    "submitUpdate": "Zaktualizuj papier"
+  },
+  "validation": {
+    "required": "Wypełnij to pole",
+    "cnpj": "Nieprawidłowy CNPJ",
+    "isin": "Nieprawidłowy ISIN",
+    "maturityAfterIssue": "Zapadalność musi być po dacie emisji",
+    "maturityAfterConversion": "Zapadalność musi być po dacie konwersji",
+    "interestAfterIssue": "Pierwsza wypłata musi być po dacie emisji",
+    "interestByMaturity": "Pierwsza wypłata musi nastąpić najpóźniej w terminie zapadalności",
+    "graceByMaturity": "Karencja musi się skończyć najpóźniej w terminie zapadalności",
+    "check": "Sprawdź {count, plural, one {oznaczone pole} few {# oznaczone pola} many {# oznaczonych pól} other {# oznaczonego pola}}."
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "Fundusz"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "Tesouro Prefixado z półrocznymi odsetkami",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "Tesouro IPCA+ z półrocznymi odsetkami",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "{rate}% CDI",
+    "CDI_PLUS": "CDI + {rate}%",
+    "IPCA_PLUS": "IPCA + {rate}%",
+    "SELIC_PLUS": "Selic + {rate}%",
+    "PREFIXED": "{rate}% rocznie"
+  },
+  "option": {
+    "confirm": "Do potwierdzenia",
+    "yieldBase": {
+      "IPCA": "Inflacja (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "Stała stopa (Prefixado)",
+      "RENDA_MAIS": "Emerytura (RendA+)",
+      "EDUCA_MAIS": "Edukacja (Educa+)"
+    },
+    "coupon": {
+      "NO": "Nie",
+      "YES": "Tak"
+    },
+    "brokerFeeKind": {
+      "NONE": "Bez opłaty",
+      "PERCENT_YEAR": "Procent rocznie",
+      "PERCENT_TRADE": "Procent od transakcji",
+      "FIXED": "Stała kwota"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "% CDI",
+      "CDI_PLUS": "CDI + stopa",
+      "IPCA_PLUS": "IPCA + stopa",
+      "PREFIXED": "Stała stopa"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "W terminie zapadalności",
+      "MONTHLY": "Co miesiąc",
+      "QUARTERLY": "Co kwartał",
+      "SEMIANNUAL": "Co pół roku",
+      "ANNUAL": "Co rok",
+      "OTHER": "Inne"
+    },
+    "liquidity": {
+      "AT_MATURITY": "W terminie zapadalności",
+      "DAILY": "Codzienna",
+      "AFTER_GRACE": "Po karencji"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "W terminie zapadalności",
+      "INSTALLMENTS": "W ratach"
+    },
+    "dayCount": {
+      "BUS_252": "Dni robocze (252)",
+      "CAL_360": "Dni kalendarzowe (360)",
+      "CAL_365": "Dni kalendarzowe (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "Poprzedni miesiąc",
+      "TWO_MONTHS_BEFORE": "Dwa miesiące wcześniej"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "Objęty",
+      "NOT_ELIGIBLE": "Nieobjęty"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "Dłużne",
+      "MULTIMARKET": "Mieszane",
+      "EQUITY": "Akcyjne",
+      "FX": "Waluta",
+      "OTHER": "Inne"
+    },
+    "fundStructure": {
+      "NONE": "Nie",
+      "CLASS": "Klasa",
+      "SUBCLASS": "Podklasa"
+    },
+    "taxRegime": {
+      "LONG_TERM": "Długoterminowy",
+      "SHORT_TERM": "Krótkoterminowy",
+      "EQUITY": "Akcyjne",
+      "EXEMPT": "Zwolniony lub własne zasady"
+    },
+    "comeCotas": {
+      "SUBJECT": "Podlega",
+      "NOT_SUBJECT": "Nie podlega",
+      "NOT_APPLICABLE": "Nie dotyczy"
+    }
+  },
+  "summary": {
+    "title": "Podsumowanie",
+    "noName": "Jeszcze bez nazwy",
+    "notFilled": "Nie wypełniono",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "Odsetki od",
+    "discounts": "Potrącenia od zysku netto",
+    "equityComeCotas": "Fundusz akcji zwykle nie ma podatku okresowego. Sprawdź jego regulamin."
+  },
+  "discount": {
+    "incomeTax": "Podatek dochodowy",
+    "iof": "IOF",
+    "custodyFee": "Przechowywanie B3",
+    "broker": "Broker",
+    "otherFees": "Inne opłaty",
+    "principal": "Zwrócony kapitał",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "Administrowanie i wyniki"
+  },
+  "discountText": {
+    "regressive": "Od 22,5% do 15% dochodu, zależnie od okresu każdego zakupu.",
+    "regressiveCoupon": "Od 22,5% do 15% dochodu, zależnie od okresu każdego zakupu. Pobierany także przy każdej wypłacie odsetek.",
+    "exemptUnknown": "Podaj datę emisji, aby to ustalić.",
+    "fivePercent": "5% dochodu.",
+    "exemptIfPaid": "Zwolnione, jeśli zakup też opłacono do 31 grudnia 2026. Później 5%.",
+    "iofEarly": "Tylko przy wykupie w ciągu 30 dni.",
+    "iofZero": "Stawka zerowa.",
+    "custody": "0,20% rocznie, pobierane przy sprzedaży, zapadalności lub od odsetek.",
+    "custodySelic": "0,20% rocznie od kwoty powyżej R$ 10 000 na osobę.",
+    "custodyIncome": "Własne zasady, z kwotą wolną od miesięcznego dochodu.",
+    "toConfirm": "Do potwierdzenia",
+    "brokerNone": "Bez opłat.",
+    "brokerCharges": "Jak podano w formularzu.",
+    "none": "Nie przewiduje się.",
+    "notGain": "To nie zysk: to Twoja wpłata.",
+    "fundLong": "Od 22,5% do 15% dochodu, zależnie od okresu.",
+    "fundShort": "22,5% lub 20% dochodu, zależnie od okresu.",
+    "fundEquity": "15% dochodu, przy wykupie.",
+    "fundExempt": "Zgodnie z dokumentami funduszu.",
+    "comeCotasLong": "15% w maju i listopadzie. Zmniejsza liczbę jednostek i jest odliczane od podatku przy wykupie.",
+    "comeCotasShort": "20% w maju i listopadzie. Zmniejsza liczbę jednostek i jest odliczane od podatku przy wykupie.",
+    "comeCotas": "W maju i listopadzie. Zmniejsza liczbę jednostek i jest odliczane od podatku przy wykupie.",
+    "noAdvance": "Bez zaliczki na podatek.",
+    "alreadyInQuota": "Już pobrane z jednostki. Nie odejmuje się ponownie."
+  },
+  "duplicate": {
+    "title": "Wygląda na papier, który już masz",
+    "hint": "Nadal możesz go zapisać."
+  },
+  "positions": {
+    "assetsLink": "Papiery",
+    "subtitle": "Posiadane zakupy i salda pokazywane przez instytucję.",
+    "empty": "Brak zakupów",
+    "emptyText": "Użyj „Pozycji początkowej”, aby wpisać posiadane papiery.",
+    "date": "Data zakupu",
+    "account": "Rachunek maklerski",
+    "cost": "Koszt nabycia",
+    "gross": "Saldo brutto",
+    "net": "Saldo netto",
+    "balanceDate": "Data salda",
+    "unknown": "Nie podano",
+    "aggregate": "Pozycja łączna",
+    "interest": "Otrzymane odsetki: {amount}",
+    "undo": "Cofnij",
+    "undoTitle": "Cofnij pozycję początkową",
+    "undoMessage": "Cofnąć pozycję początkową „{name}”? Zakupy i salda zostaną usunięte.",
+    "undone": "Pozycja początkowa cofnięta",
+    "undoFailed": "Nie udało się cofnąć pozycji początkowej",
+    "loadFailed": "Nie udało się wczytać zakupów",
+    "edit": "Edytuj"
+  },
+  "opening": {
+    "title": "Pozycja początkowa",
+    "asset": "Papier",
+    "account": "Rachunek maklerski",
+    "choose": "Wybierz...",
+    "mode": "Sposób wpisania",
+    "purchases": "Jeden wiersz na zakup",
+    "aggregate": "Tylko dzisiejsza suma",
+    "purchase": "Zakup {number}",
+    "integralisation": "Data wpłaty",
+    "amount": "Zainwestowana kwota",
+    "quantity": "Ilość",
+    "costs": "Koszty zakupu",
+    "interest": "Otrzymane odsetki netto",
+    "addPurchase": "+ Kolejny zakup",
+    "removePurchase": "Usuń zakup",
+    "noAccount": "Brak otwartego rachunku maklerskiego w tej walucie. Utwórz go w sekcji Konta.",
+    "review": "Sprawdź",
+    "confirm": "Potwierdź",
+    "count": "Zakupy",
+    "duplicates": "{count, plural, one {# zakup wygląda na już zarejestrowany} few {# zakupy wyglądają na już zarejestrowane} many {# zakupów wygląda na już zarejestrowane} other {# zakupu wygląda na już zarejestrowane}}",
+    "noMoney": "Żadne pieniądze nie opuszczają konta: to tylko zapis tego, co już masz.",
+    "saved": "Pozycja początkowa zapisana",
+    "saveFailed": "Nie udało się zapisać pozycji początkowej",
+    "reviewFailed": "Sprawdź wpisane dane",
+    "editTitle": "Edytuj pozycję początkową",
+    "updated": "Pozycja początkowa zaktualizowana",
+    "rate": "Umowna stopa (%)"
+  },
+  "balances": {
+    "title": "Aktualizuj salda",
+    "text": "Przepisz salda z wyciągu. Pusty zakup się nie zmienia.",
+    "date": "Data salda",
+    "save": "Zapisz salda",
+    "saved": "Salda zapisane",
+    "saveFailed": "Nie udało się zapisać sald"
+  },
+  "holdings": {
+    "netColumn": "Wartość netto",
+    "yearlyColumn": "% rocznie",
+    "taxes": "podatki {amount}",
+    "netCaption": "netto",
+    "received": "w tym otrzymane {amount}",
+    "since": "od {date}",
+    "balanceOf": "saldo z {date}",
+    "matures": "zapada {date}",
+    "missing": "Nie podano",
+    "incomplete": "Niepełne",
+    "without": "bez {names}",
+    "market": "rynek {amount}"
+  },
+  "entries": {
+    "title": "Brazylijskie papiery wartościowe",
+    "loadFailed": "Nie udało się wczytać wpisów brazylijskich papierów",
+    "action": {
+      "FEE": "Inny wydatek",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "Aktualizacja salda"
+    },
+    "opening": "pozycja początkowa",
+    "deleteTitle": "Usuń wpis",
+    "deleteMessage": "Usunąć ten wpis „{name}”? Jeśli to jedyny zakup pozycji początkowej, znikną też wpisane z nim odsetki. Pieniądze się nie przemieszczają.",
+    "deleted": "Wpis usunięty",
+    "deleteFailed": "Nie udało się usunąć wpisu",
+    "net": "netto {amount}",
+    "deleteBalanceTitle": "Usuń aktualizację salda",
+    "deleteBalanceMessage": "Usunąć saldo „{name}” z tej daty? Obowiązuje znów poprzednie saldo. Pieniądze na kontach się nie zmieniają."
+  },
+  "cards": {
+    "total": "Papiery łącznie",
+    "types": "Typy",
+    "issuers": "Emitenci",
+    "currencies": "Waluty"
+  },
+  "status": {
+    "label": "Status",
+    "all": "Wszystkie ({count})",
+    "active": "Aktywne ({count})",
+    "inactive": "Nieaktywne ({count})"
+  },
+  "movement": {
+    "heading": "Inwestycje Brazylia",
+    "title": "Papier",
+    "type": "Typ transakcji",
+    "account": "Rachunek maklerski",
+    "choose": "Wybierz...",
+    "types": {
+      "BUY": "Kup",
+      "REDEMPTION": "Wykup",
+      "MATURITY": "Termin zapadalności",
+      "INTEREST": "Odsetki",
+      "AMORTISATION": "Zwrot kapitału",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "Inne wydatki",
+      "BALANCE": "Aktualizuj saldo"
+    },
+    "date": "Data",
+    "integralisation": "Data rozliczenia emisji",
+    "quantity": "Ilość",
+    "quotas": "Jednostki",
+    "quotaValue": "Wartość jednostki",
+    "contractedRate": "Umowna stopa",
+    "purchase": "Wykupiony zakup",
+    "principal": "Zwrócony kapitał",
+    "interestWith": "Odsetki wypłacone łącznie",
+    "amount": "Kwota",
+    "gross": "Kwota brutto",
+    "taxOrEstimate": "Podatek dochodowy (puste: szacowany)",
+    "costs": "Koszty",
+    "fee": "Kwota opłaty",
+    "redeemedAll": "Wykupiłem wszystko",
+    "balanceLeft": "Pozostałe saldo brutto",
+    "balanceGross": "Saldo brutto po (opcjonalnie)",
+    "balanceNet": "Saldo netto po (opcjonalnie)",
+    "fundsFrom": "Środki z",
+    "fundsTo": "Środki na",
+    "noCash": "Tylko historia",
+    "note": "Notatka",
+    "cashIn": "Wpływa na konto: {amount}",
+    "cashOut": "Wychodzi z konta: {amount}",
+    "historyOnly": "Tylko historia, żadne konto się nie zmienia: {amount}",
+    "applied": "Zainwestowana kwota: z {before} na {after}",
+    "duplicate": "Istnieje już operacja z tą samą datą i kwotą.",
+    "quotasHeld": "Posiadane jednostki: {quotas}",
+    "quotaBalance": "Saldo brutto: {amount}",
+    "submit": "Utwórz transakcję",
+    "saved": "Operacja zapisana",
+    "saveFailed": "Nie udało się zapisać operacji",
+    "previewFailed": "Nie udało się sprawdzić tych liczb"
+  },
+  "reversal": {
+    "action": "Stornuj",
+    "title": "Stornuj operację",
+    "text": "Stornuje tę operację {name} i cofa jej pieniądze z konta. Historia zachowuje obie.",
+    "reason": "Powód",
+    "submit": "Stornuj",
+    "done": "Operacja stornowana",
+    "failed": "Nie udało się stornować operacji"
+  }
+}

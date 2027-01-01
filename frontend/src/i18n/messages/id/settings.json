@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Menampilkan ringkasan catatan rilis saat pertama kali Anda masuk setelah Pryvanta diperbarui ke versi baru. Anda selalu dapat membukanya kembali dengan mengeklik nomor versi di bagian bawah halaman ini atau di layar masuk.",
     "lockReconciledLabel": "Kunci transaksi yang direkonsiliasi",
     "lockReconciledTooltip": "Saat ini nonaktif, Pryvanta memperingatkan Anda sebelum perubahan yang akan menggeser tanggal atau jumlah transaksi yang direkonsiliasi, lalu mengizinkannya. Saat aktif, transaksi yang direkonsiliasi sama sekali tidak dapat diedit, dihapus, atau dibatalkan rekonsiliasinya. Nonaktifkan lagi untuk melakukan koreksi.",
+    "brazilMarketLabel": "Investasi pasar Brasil",
+    "brazilMarketTooltip": "Menampilkan layar CDB, LCI, LCA, Tesouro Direto, CRA, dan reksa dana pendapatan tetap di menu Alat. Mematikannya menyembunyikan layar dan data tetap tersimpan.",
     "investmentDescriptionAsCashPayeeLabel": "Tampilkan deskripsi investasi sebagai penerima baris kas",
     "investmentDescriptionAsCashPayeeTooltip": "Jika aktif, baris kas yang terhubung dengan transaksi investasi menampilkan deskripsi transaksi sebagai penerima (misalnya nama sekuritas), dan teks yang dihasilkan seperti \"Dividend: ABC 10.00\" pindah ke deskripsi baris kas. Transaksi tanpa deskripsi tetap memakai penerima yang dihasilkan. Berlaku untuk transaksi yang Anda simpan setelah opsi ini diaktifkan; baris kas yang sudah ada tidak diubah.",
     "timeFormatLabel": "Format Waktu",
@@ -935,6 +937,15 @@
         "not-attempted": "terlalu banyak seri dalam satu pemulihan; tidak dicoba",
         "other": "alasan tidak diketahui"
       },
+      "delegationRowsLost": "Entri akses bersama yang tidak dapat dipulihkan: {count}. Entri ini adalah izin, atau favorit atau pengecualian kekayaan bersih yang diatur pengguna lain pada salah satu akun Anda. Akun tidak ada di cadangan, atau berbagi telah dihapus. Bagikan lagi akun itu kepada pengguna tersebut.",
+      "delegationRowsKept": "Entri akses bersama yang dipertahankan: {count}. Orang yang berbagi akun dengan Anda tetap memiliki akses, favorit, dan pengecualian kekayaan bersih pada akun yang dipulihkan.",
+      "severedReferences": "Beberapa baris menunjuk ke data yang tidak ada di cadangan. Baris itu dipulihkan tanpa tautan tersebut:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "Transfer dari atau ke pengguna lain yang kehilangan transaksi pasangannya: {count}. Sisi pengguna lain tidak ada di cadangan Anda.",
+        "accounts_institution_id": "Akun yang kehilangan institusinya: {count}. Cadangan tidak memuatnya. Pilih lagi institusi pada akun.",
+        "budget_categories_bucket_id": "Kategori anggaran yang kehilangan bucket-nya: {count}. Kategori ini dihitung sebagai belum ditetapkan.",
+        "other": "Baris yang kehilangan tautan ({name}): {count}."
+      },
       "doneButton": "Selesai",
       "unlinkedBondSecuritiesList": "Sekuritas terdampak: {symbols}.",
       "unlinkedBondSecuritiesMore": "dan {count} lagi",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "Baris KMyMoney yang disinkronkan",
         "deliveries": "Pengiriman paket",
         "deliveryEvents": "Pembaruan status pengiriman"
-      },
-      "delegationRowsLost": "Entri akses bersama yang tidak dapat dipulihkan: {count}. Entri ini adalah izin, atau favorit atau pengecualian kekayaan bersih yang diatur pengguna lain pada salah satu akun Anda. Akun tidak ada di cadangan, atau berbagi telah dihapus. Bagikan lagi akun itu kepada pengguna tersebut.",
-      "delegationRowsKept": "Entri akses bersama yang dipertahankan: {count}. Orang yang berbagi akun dengan Anda tetap memiliki akses, favorit, dan pengecualian kekayaan bersih pada akun yang dipulihkan.",
-      "severedReferences": "Beberapa baris menunjuk ke data yang tidak ada di cadangan. Baris itu dipulihkan tanpa tautan tersebut:",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "Transfer dari atau ke pengguna lain yang kehilangan transaksi pasangannya: {count}. Sisi pengguna lain tidak ada di cadangan Anda.",
-        "accounts_institution_id": "Akun yang kehilangan institusinya: {count}. Cadangan tidak memuatnya. Pilih lagi institusi pada akun.",
-        "budget_categories_bucket_id": "Kategori anggaran yang kehilangan bucket-nya: {count}. Kategori ini dihitung sebagai belum ditetapkan.",
-        "other": "Baris yang kehilangan tautan ({name}): {count}."
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "Semua",
         "new": "Baru",
+        "possible_duplicate": "Kemungkinan duplikat",
         "duplicate": "Sudah diimpor",
         "refused": "Ditolak",
         "pending": "Tertunda",
         "before_cutoff": "Sebelum tanggal mulai",
         "withCount": "{label} ({count})",
-        "excluded": "Pengecualian",
-        "possible_duplicate": "Kemungkinan duplikat"
+        "excluded": "Pengecualian"
       },
       "outcome": {
         "new": "Baru",
+        "possible_duplicate": "Kemungkinan duplikat",
         "duplicate": "Sudah diimpor",
         "refused": "Ditolak",
         "pending": "Tertunda",
         "before_cutoff": "Sebelum tanggal mulai",
-        "excluded": "Pengecualian",
-        "possible_duplicate": "Kemungkinan duplikat"
+        "excluded": "Pengecualian"
       },
       "refusal": {
         "missing_date": "Tanpa tanggal",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "Penyedia data",
       "description": "Hubungkan bank di <bridge>SimpleFIN Bridge</bridge>, lalu tempel token penyiapan sekali pakai di sini. Akses hanya untuk membaca.",
       "openBridge": "Buka SimpleFIN Bridge",
@@ -2055,9 +2058,6 @@
       "stopTitle": "Hentikan sinkronisasi {bank}?",
       "stopBody": "Pemetaan dan transaksi yang ada tetap disimpan.",
       "stop": "Hentikan sinkronisasi",
-      "stopped": "Sinkronisasi dihentikan",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "Hubungkan kembali dengan token penyiapan baru.",
         "payment_required": "Periksa langganan SimpleFIN Bridge Anda.",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge mengembalikan data yang tidak didukung. Segarkan nanti.",
         "unavailable": "SimpleFIN tidak menjawab. Coba lagi nanti."
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "Sinkronisasi dihentikan",
       "resume": "Lanjutkan sinkronisasi",
       "lastKnownConnected": "SimpleFIN terhubung saat pemeriksaan terakhir yang berhasil."
     }

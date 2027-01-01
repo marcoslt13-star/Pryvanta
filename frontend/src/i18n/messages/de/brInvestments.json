@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "Brasilianische Wertpapiere",
+    "subtitle": "Die Wertpapiere und Fonds, die Sie am brasilianischen Markt halten.",
+    "newAsset": "+ Neues Wertpapier",
+    "searchPlaceholder": "Nach Name, Emittent, Zinssatz oder Typ suchen",
+    "modalTitleNew": "Neues Wertpapier",
+    "modalTitleNewKind": "Neu: {kind}",
+    "modalTitleEditKind": "Bearbeiten: {kind}",
+    "chooseKind": "Was möchten Sie erfassen?",
+    "deleteTitle": "Wertpapier löschen",
+    "deleteMessage": "„{name}“ löschen? Dies kann nicht rückgängig gemacht werden.",
+    "disabledTitle": "Der brasilianische Markt ist ausgeschaltet",
+    "disabledText": "Aktivieren Sie in den Einstellungen „Anlagen am brasilianischen Markt“, um Wertpapiere zu erfassen.",
+    "openSettings": "Einstellungen öffnen",
+    "toasts": {
+      "loadFailed": "Wertpapiere konnten nicht geladen werden",
+      "saveFailed": "Wertpapier konnte nicht gespeichert werden",
+      "deleteFailed": "Wertpapier konnte nicht gelöscht werden",
+      "created": "Wertpapier angelegt",
+      "updated": "Wertpapier aktualisiert",
+      "deleted": "Wertpapier gelöscht",
+      "valuesFailed": "Werte und Mengen konnten nicht geladen werden. Laden Sie die Seite neu."
+    },
+    "count": "{count, plural, one {# Wertpapier} other {# Wertpapiere}}"
+  },
+  "list": {
+    "empty": "Keine Wertpapiere",
+    "noMatch": "Kein Wertpapier passt zur Suche",
+    "actions": "Aktionen",
+    "rate": "Zinssatz",
+    "issuer": "Emittent oder Verwalter",
+    "symbol": "Symbol",
+    "quantity": "Menge",
+    "value": "Wert",
+    "currency": "Währung",
+    "valueHelp": "Bruttosaldo laut Auszug, über alle Konten summiert.",
+    "itemName": "Wertpapiere"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB, LCI oder LCA",
+      "text": "Von Banken ausgegebene Wertpapiere"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "Forderungszertifikat der Agrarwirtschaft"
+    },
+    "fund": {
+      "title": "Investmentfonds",
+      "text": "Fonds, die Sie halten"
+    }
+  },
+  "section": {
+    "title": "Wertpapier",
+    "costs": "Kosten",
+    "yield": "Ertrag",
+    "issue": "Emission",
+    "fund": "Fonds",
+    "tax": "Steuer",
+    "redemption": "Rückgabe",
+    "details": "Weitere Details",
+    "optional": "(optional)"
+  },
+  "field": {
+    "product": "Typ",
+    "name": "Name",
+    "fundName": "Fondsname",
+    "yieldBase": "Verzinst nach",
+    "coupon": "Halbjährliche Zinszahlung?",
+    "conversionDate": "Umwandlungsdatum",
+    "maturityDate": "Fälligkeit",
+    "brokerFeeKind": "Erhebt der Broker eine Gebühr?",
+    "brokerFeeAmount": "Gebührenbetrag (R$)",
+    "brokerFeePercent": "Brokergebühr (%)",
+    "bankIssuer": "Emittent",
+    "securitiser": "Verbriefungsgesellschaft",
+    "debtorName": "Schuldnerunternehmen",
+    "issueNumber": "Emissionsnummer",
+    "series": "Serie",
+    "issueDate": "Ausgabedatum",
+    "rateForm": "Zinsform",
+    "rate": {
+      "CDI_PERCENT": "Prozentsatz des CDI (%)",
+      "CDI_PLUS": "Satz: CDI + (% pro Jahr)",
+      "IPCA_PLUS": "Satz: IPCA + (% pro Jahr)",
+      "SELIC_PLUS": "Satz: Selic + (% pro Jahr)",
+      "PREFIXED": "Festzins (% pro Jahr)"
+    },
+    "interestPayment": "Zinszahlung",
+    "firstInterestDate": "Erste Zinszahlung",
+    "liquidity": "Liquidität",
+    "graceEndDate": "Ende der Sperrfrist",
+    "principalRepayment": "Kapitalrückzahlung",
+    "paymentSchedule": "Ratentermine oder -anteile",
+    "distributor": "Verkaufende Bank oder Broker",
+    "issuerRegistryNumber": "CNPJ des Emittenten",
+    "securitiserRegistry": "CNPJ der Verbriefungsgesellschaft",
+    "code": "Wertpapiercode",
+    "craCode": "CRA-Code",
+    "isin": "ISIN",
+    "nominalValue": "Nennwert",
+    "dayCount": "Zinstagemethode",
+    "ipcaReference": "IPCA-Referenzmonat",
+    "fgcCoverage": "Durch die FGC-Garantie gedeckt",
+    "guarantee": "Sicherheiten",
+    "trustee": "Treuhänder",
+    "referenceDocument": "Referenzdokument",
+    "note": "Notiz",
+    "fundRegistryNumber": "CNPJ des Fonds oder der Klasse",
+    "fundCategory": "Kategorie",
+    "fundStructure": "Zeigt der Auszug eine Klasse oder Unterklasse?",
+    "fundClass": "Name der Klasse oder Unterklasse",
+    "taxRegime": "Steuerliche Einordnung",
+    "comeCotas": "Periodische Fondssteuer (come-cotas)",
+    "quotationDays": "Bewertung (Tage)",
+    "settlementDays": "Zahlung nach Bewertung (Tage)",
+    "administrator": "Administrator",
+    "manager": "Verwalter",
+    "anbimaCode": "ANBIMA-Code",
+    "benchmark": "Vergleichsindex",
+    "riskRating": "Risikoeinstufung",
+    "adminFeePercent": "Verwaltungsgebühr (% pro Jahr)",
+    "performanceFee": "Erfolgsgebühr",
+    "startDate": "Startdatum",
+    "currencyCode": "Währung"
+  },
+  "hint": {
+    "conversion": "Beginn der Monatszahlungen. Bestimmt das Jahr im Namen.",
+    "bankIssuer": "Wer es ausgegeben hat, nicht wer es verkauft hat.",
+    "exemption": "Entscheidet über die Einkommensteuerbefreiung.",
+    "securitiser": "Das Unternehmen, das das CRA ausgegeben hat.",
+    "debtor": "Wer die Schuld zahlt, falls bekannt.",
+    "firstInterest": "Legt die Monate der späteren Zahlungen fest.",
+    "fgc": "Nur zur Information: ändert den Gewinn nicht.",
+    "fundName": "Wie im Auszug angegeben.",
+    "taxRegime": "Steht in den Bedingungen oder im Datenblatt.",
+    "quotation": "Tage bis zur Festlegung des Anteilswerts.",
+    "settlement": "Tage bis das Geld auf dem Konto ist.",
+    "quotaFee": "Nur zur Information: bereits im Anteilswert abgezogen.",
+    "suggestedName": "Wird beim Ausfüllen vorgeschlagen. Sie können ihn ändern.",
+    "ownName": "Ein selbst gewählter Name.",
+    "restoreName": "Vorschlag verwenden"
+  },
+  "form": {
+    "back": "Zurück",
+    "submitCreate": "Wertpapier anlegen",
+    "submitUpdate": "Wertpapier aktualisieren"
+  },
+  "validation": {
+    "required": "Füllen Sie dieses Feld aus",
+    "cnpj": "Keine gültige CNPJ",
+    "isin": "Keine gültige ISIN",
+    "maturityAfterIssue": "Die Fälligkeit muss nach der Ausgabe liegen",
+    "maturityAfterConversion": "Die Fälligkeit muss nach der Umwandlung liegen",
+    "interestAfterIssue": "Die erste Zahlung muss nach der Ausgabe liegen",
+    "interestByMaturity": "Die erste Zahlung muss spätestens zur Fälligkeit erfolgen",
+    "graceByMaturity": "Die Sperrfrist muss spätestens zur Fälligkeit enden",
+    "check": "Prüfen Sie {count, plural, one {das markierte Feld} other {die # markierten Felder}}."
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "Fonds"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "Tesouro Prefixado mit halbjährlichen Zinsen",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "Tesouro IPCA+ mit halbjährlichen Zinsen",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "{rate} % des CDI",
+    "CDI_PLUS": "CDI + {rate} %",
+    "IPCA_PLUS": "IPCA + {rate} %",
+    "SELIC_PLUS": "Selic + {rate} %",
+    "PREFIXED": "{rate} % pro Jahr"
+  },
+  "option": {
+    "confirm": "Zu bestätigen",
+    "yieldBase": {
+      "IPCA": "Inflation (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "Festzins (Prefixado)",
+      "RENDA_MAIS": "Altersvorsorge (RendA+)",
+      "EDUCA_MAIS": "Bildung (Educa+)"
+    },
+    "coupon": {
+      "NO": "Nein",
+      "YES": "Ja"
+    },
+    "brokerFeeKind": {
+      "NONE": "Keine Gebühr",
+      "PERCENT_YEAR": "Prozent pro Jahr",
+      "PERCENT_TRADE": "Prozent pro Transaktion",
+      "FIXED": "Fester Betrag"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "% des CDI",
+      "CDI_PLUS": "CDI + Satz",
+      "IPCA_PLUS": "IPCA + Satz",
+      "PREFIXED": "Festzins"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "Bei Fälligkeit",
+      "MONTHLY": "Monatlich",
+      "QUARTERLY": "Vierteljährlich",
+      "SEMIANNUAL": "Halbjährlich",
+      "ANNUAL": "Jährlich",
+      "OTHER": "Sonstiges"
+    },
+    "liquidity": {
+      "AT_MATURITY": "Bei Fälligkeit",
+      "DAILY": "Täglich",
+      "AFTER_GRACE": "Nach der Sperrfrist"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "Bei Fälligkeit",
+      "INSTALLMENTS": "In Raten"
+    },
+    "dayCount": {
+      "BUS_252": "Bankarbeitstage (252)",
+      "CAL_360": "Kalendertage (360)",
+      "CAL_365": "Kalendertage (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "Vormonat",
+      "TWO_MONTHS_BEFORE": "Zwei Monate davor"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "Gedeckt",
+      "NOT_ELIGIBLE": "Nicht gedeckt"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "Rentenfonds",
+      "MULTIMARKET": "Mischfonds",
+      "EQUITY": "Aktienfonds",
+      "FX": "Währung",
+      "OTHER": "Sonstiges"
+    },
+    "fundStructure": {
+      "NONE": "Nein",
+      "CLASS": "Klasse",
+      "SUBCLASS": "Unterklasse"
+    },
+    "taxRegime": {
+      "LONG_TERM": "Langfristig",
+      "SHORT_TERM": "Kurzfristig",
+      "EQUITY": "Aktienfonds",
+      "EXEMPT": "Befreit oder eigene Regel"
+    },
+    "comeCotas": {
+      "SUBJECT": "Unterliegt",
+      "NOT_SUBJECT": "Unterliegt nicht",
+      "NOT_APPLICABLE": "Nicht zutreffend"
+    }
+  },
+  "summary": {
+    "title": "Übersicht",
+    "noName": "Noch ohne Name",
+    "notFilled": "Nicht ausgefüllt",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "Zinsen auf",
+    "discounts": "Abzüge vom Nettogewinn",
+    "equityComeCotas": "Ein Aktienfonds hat meist keine periodische Steuer. Prüfen Sie seine Bedingungen."
+  },
+  "discount": {
+    "incomeTax": "Einkommensteuer",
+    "iof": "IOF",
+    "custodyFee": "B3-Verwahrung",
+    "broker": "Broker",
+    "otherFees": "Sonstige Gebühren",
+    "principal": "Zurückgezahltes Kapital",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "Verwaltung und Erfolg"
+  },
+  "discountText": {
+    "regressive": "22,5 % bis 15 % des Ertrags, je nach Haltedauer jedes Kaufs.",
+    "regressiveCoupon": "22,5 % bis 15 % des Ertrags, je nach Haltedauer jedes Kaufs. Wird auch bei jeder Zinszahlung einbehalten.",
+    "exemptUnknown": "Geben Sie das Ausgabedatum ein, um es zu erfahren.",
+    "fivePercent": "5 % des Ertrags.",
+    "exemptIfPaid": "Befreit, wenn der Kauf ebenfalls bis 31. Dezember 2026 bezahlt wurde. Danach 5 %.",
+    "iofEarly": "Nur bei Rückgabe innerhalb von 30 Tagen.",
+    "iofZero": "Nullsatz.",
+    "custody": "0,20 % pro Jahr, erhoben bei Verkauf, Fälligkeit oder Zinszahlung.",
+    "custodySelic": "0,20 % pro Jahr auf den Teil über R$ 10.000 je Person.",
+    "custodyIncome": "Eigene Regel mit Freibetrag auf das monatliche Einkommen.",
+    "toConfirm": "Zu bestätigen",
+    "brokerNone": "Keine Kosten.",
+    "brokerCharges": "Wie im Formular angegeben.",
+    "none": "Keine erwartet.",
+    "notGain": "Kein Gewinn: Es ist Ihr Einsatz.",
+    "fundLong": "22,5 % bis 15 % des Ertrags, je nach Haltedauer.",
+    "fundShort": "22,5 % oder 20 % des Ertrags, je nach Haltedauer.",
+    "fundEquity": "15 % des Ertrags, bei Rückgabe.",
+    "fundExempt": "Laut den Fondsunterlagen.",
+    "comeCotasLong": "15 % im Mai und November. Verringert Ihre Anteile und wird auf die Steuer bei Rückgabe angerechnet.",
+    "comeCotasShort": "20 % im Mai und November. Verringert Ihre Anteile und wird auf die Steuer bei Rückgabe angerechnet.",
+    "comeCotas": "Im Mai und November. Verringert Ihre Anteile und wird auf die Steuer bei Rückgabe angerechnet.",
+    "noAdvance": "Keine Vorauszahlung.",
+    "alreadyInQuota": "Bereits im Anteilswert abgezogen. Wird nicht erneut abgezogen."
+  },
+  "duplicate": {
+    "title": "Dieses Wertpapier haben Sie anscheinend schon",
+    "hint": "Sie können es trotzdem speichern."
+  },
+  "positions": {
+    "assetsLink": "Wertpapiere",
+    "subtitle": "Ihre vorhandenen Käufe und die Salden laut Ihrem Institut.",
+    "empty": "Noch keine Käufe",
+    "emptyText": "Erfassen Sie vorhandene Titel über „Anfangsbestand“.",
+    "date": "Kaufdatum",
+    "account": "Depotkonto",
+    "cost": "Einstandswert",
+    "gross": "Bruttosaldo",
+    "net": "Nettosaldo",
+    "balanceDate": "Saldodatum",
+    "unknown": "Nicht angegeben",
+    "aggregate": "Gesamtbestand",
+    "interest": "Bereits erhaltene Zinsen: {amount}",
+    "undo": "Rückgängig",
+    "undoTitle": "Anfangsbestand rückgängig machen",
+    "undoMessage": "Anfangsbestand von „{name}“ rückgängig machen? Käufe und Salden werden entfernt.",
+    "undone": "Anfangsbestand rückgängig gemacht",
+    "undoFailed": "Anfangsbestand konnte nicht rückgängig gemacht werden",
+    "loadFailed": "Ihre Käufe konnten nicht geladen werden",
+    "edit": "Bearbeiten"
+  },
+  "opening": {
+    "title": "Anfangsbestand",
+    "asset": "Wertpapier",
+    "account": "Depotkonto",
+    "choose": "Auswählen...",
+    "mode": "Art der Erfassung",
+    "purchases": "Eine Zeile pro Kauf",
+    "aggregate": "Nur die heutige Summe",
+    "purchase": "Kauf {number}",
+    "integralisation": "Einzahlungsdatum",
+    "amount": "Angelegter Betrag",
+    "quantity": "Menge",
+    "costs": "Kaufkosten",
+    "interest": "Bereits erhaltene Nettozinsen",
+    "addPurchase": "+ Weiterer Kauf",
+    "removePurchase": "Kauf entfernen",
+    "noAccount": "Kein offenes Depotkonto in dieser Währung. Legen Sie unter Konten eines an.",
+    "review": "Prüfen",
+    "confirm": "Bestätigen",
+    "count": "Käufe",
+    "duplicates": "{count, plural, one {# Kauf scheint bereits erfasst} other {# Käufe scheinen bereits erfasst}}",
+    "noMoney": "Es wird kein Geld abgebucht: Nur Ihr Bestand wird erfasst.",
+    "saved": "Anfangsbestand gespeichert",
+    "saveFailed": "Anfangsbestand konnte nicht gespeichert werden",
+    "reviewFailed": "Prüfen Sie die Eingaben",
+    "editTitle": "Anfangsbestand bearbeiten",
+    "updated": "Anfangsbestand aktualisiert",
+    "rate": "Vereinbarter Zinssatz (%)"
+  },
+  "balances": {
+    "title": "Salden aktualisieren",
+    "text": "Übernehmen Sie die Salden aus dem Auszug. Leer gelassene Käufe bleiben unverändert.",
+    "date": "Saldodatum",
+    "save": "Salden speichern",
+    "saved": "Salden gespeichert",
+    "saveFailed": "Salden konnten nicht gespeichert werden"
+  },
+  "holdings": {
+    "netColumn": "Nettowert",
+    "yearlyColumn": "% pro Jahr",
+    "taxes": "Steuern {amount}",
+    "netCaption": "netto",
+    "received": "inkl. {amount} erhalten",
+    "since": "seit {date}",
+    "balanceOf": "Saldo vom {date}",
+    "matures": "fällig {date}",
+    "missing": "Nicht angegeben",
+    "incomplete": "Unvollständig",
+    "without": "ohne {names}",
+    "market": "Markt {amount}"
+  },
+  "entries": {
+    "title": "Brasilianische Wertpapiere",
+    "loadFailed": "Buchungen der brasilianischen Wertpapiere konnten nicht geladen werden",
+    "action": {
+      "FEE": "Sonstige Ausgabe",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "Saldoaktualisierung"
+    },
+    "opening": "Anfangsbestand",
+    "deleteTitle": "Buchung löschen",
+    "deleteMessage": "Diese Buchung von „{name}“ löschen? Ist es der einzige Kauf des Anfangsbestands, werden auch die damit erfassten Zinsen gelöscht. Es fließt kein Geld.",
+    "deleted": "Buchung gelöscht",
+    "deleteFailed": "Buchung konnte nicht gelöscht werden",
+    "net": "netto {amount}",
+    "deleteBalanceTitle": "Saldoaktualisierung löschen",
+    "deleteBalanceMessage": "Den für „{name}“ an diesem Datum erfassten Saldo löschen? Der vorherige Saldo gilt wieder. Kontogeld ändert sich nicht."
+  },
+  "cards": {
+    "total": "Wertpapiere gesamt",
+    "types": "Typen",
+    "issuers": "Emittenten",
+    "currencies": "Währungen"
+  },
+  "status": {
+    "label": "Status",
+    "all": "Alle ({count})",
+    "active": "Aktiv ({count})",
+    "inactive": "Inaktiv ({count})"
+  },
+  "movement": {
+    "heading": "Anlagen Brasilien",
+    "title": "Titel",
+    "type": "Transaktionsart",
+    "account": "Depotkonto",
+    "choose": "Auswählen...",
+    "types": {
+      "BUY": "Kaufen",
+      "REDEMPTION": "Zurückgeben",
+      "MATURITY": "Fälligkeit",
+      "INTEREST": "Zinsen",
+      "AMORTISATION": "Kapitalrückzahlung",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "Sonstige Ausgaben",
+      "BALANCE": "Saldo aktualisieren"
+    },
+    "date": "Datum",
+    "integralisation": "Abwicklungsdatum der Emission",
+    "quantity": "Menge",
+    "quotas": "Anteile",
+    "quotaValue": "Anteilswert",
+    "contractedRate": "Vereinbarter Zinssatz",
+    "purchase": "Zurückgegebener Kauf",
+    "principal": "Zurückgezahltes Kapital",
+    "interestWith": "Damit gezahlte Zinsen",
+    "amount": "Betrag",
+    "gross": "Bruttobetrag",
+    "taxOrEstimate": "Einkommensteuer (leer: geschätzt)",
+    "costs": "Kosten",
+    "fee": "Gebührenbetrag",
+    "redeemedAll": "Alles zurückgegeben",
+    "balanceLeft": "Verbleibender Bruttosaldo",
+    "balanceGross": "Bruttosaldo danach (optional)",
+    "balanceNet": "Nettosaldo danach (optional)",
+    "fundsFrom": "Geld stammt aus",
+    "fundsTo": "Geld geht an",
+    "noCash": "Nur Verlauf",
+    "note": "Notiz",
+    "cashIn": "Geht auf das Konto: {amount}",
+    "cashOut": "Verlässt das Konto: {amount}",
+    "historyOnly": "Nur Verlauf, kein Konto wird geändert: {amount}",
+    "applied": "Angelegter Betrag: {before} auf {after}",
+    "duplicate": "Eine Bewegung mit gleichem Datum und Betrag existiert bereits.",
+    "quotasHeld": "Gehaltene Anteile: {quotas}",
+    "quotaBalance": "Bruttosaldo: {amount}",
+    "submit": "Transaktion erstellen",
+    "saved": "Bewegung erfasst",
+    "saveFailed": "Bewegung konnte nicht erfasst werden",
+    "previewFailed": "Diese Zahlen konnten nicht geprüft werden"
+  },
+  "reversal": {
+    "action": "Stornieren",
+    "title": "Bewegung stornieren",
+    "text": "Storniert diese Bewegung von {name} und nimmt das Geld wieder vom Konto. Der Verlauf behält beide.",
+    "reason": "Grund",
+    "submit": "Stornieren",
+    "done": "Bewegung storniert",
+    "failed": "Bewegung konnte nicht storniert werden"
+  }
+}

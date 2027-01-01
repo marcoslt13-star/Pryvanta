@@ -773,5 +773,45 @@
     "viewDiagram": "Diagramme",
     "viewTable": "Tableau"
   },
-  "accountsLoadFailed": "Impossible de charger vos comptes, ce widget ne peut donc pas être affiché. Rechargez le tableau de bord pour réessayer."
+  "accountsLoadFailed": "Impossible de charger vos comptes, ce widget ne peut donc pas être affiché. Rechargez le tableau de bord pour réessayer.",
+  "monthlyIncome": {
+    "title": "Revenus mensuels",
+    "total": "Total net",
+    "empty": "Aucun revenu ce mois-ci.",
+    "loadFailed": "Impossible de charger les revenus.",
+    "partial": "Hors du total :",
+    "realized": "réel",
+    "forecast": "prévu",
+    "mixed": "réel et prévu",
+    "perMonth": "{amount} · {percent}",
+    "other": "Revenu planifié",
+    "cdi": "CDI attendu (% par an)",
+    "ipca": "IPCA attendu (% par an)",
+    "selic": "Selic attendu (% par an)",
+    "indexHint": "Vide : le taux publié par la Banque centrale du Brésil (IPCA : 12 derniers mois).",
+    "negative": "Négatif ce mois-ci : {names}",
+    "missing": {
+      "balance": "aucun solde actuel",
+      "rate": "aucun taux contractuel",
+      "cdi": "saisissez le CDI attendu dans les réglages du widget",
+      "ipca": "saisissez l’IPCA attendu dans les réglages du widget",
+      "selic": "saisissez le Selic attendu dans les réglages du widget",
+      "date": "date d’achat ou d’émission manquante",
+      "iof": "acheté il y a moins de 30 jours (IOF non estimé)",
+      "tax": "aucune règle fiscale confirmée pour ce produit",
+      "income": "une partie des revenus n’a pas pu être convertie",
+      "scheduled": "certaines planifications n’ont pas pu être lues",
+      "exchange": "aucun taux de change"
+    }
+  },
+  "marketRates": {
+    "title": "Cours et taux",
+    "eur": "Euro",
+    "usd": "Dollar",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 mois)",
+    "unavailable": "Indisponible",
+    "loadFailed": "Impossible de charger les taux."
+  }
 }

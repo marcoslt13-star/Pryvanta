@@ -773,5 +773,45 @@
     "viewDiagram": "Diagram",
     "viewTable": "Tabel"
   },
-  "accountsLoadFailed": "Akun Anda tidak dapat dimuat, sehingga widget ini tidak dapat ditampilkan. Muat ulang dasbor untuk mencoba lagi."
+  "accountsLoadFailed": "Akun Anda tidak dapat dimuat, sehingga widget ini tidak dapat ditampilkan. Muat ulang dasbor untuk mencoba lagi.",
+  "monthlyIncome": {
+    "title": "Pendapatan bulanan",
+    "total": "Total bersih",
+    "empty": "Tidak ada pendapatan bulan ini.",
+    "loadFailed": "Pendapatan tidak dapat dimuat.",
+    "partial": "Tidak masuk total:",
+    "realized": "aktual",
+    "forecast": "perkiraan",
+    "mixed": "aktual dan perkiraan",
+    "perMonth": "{amount} · {percent}",
+    "other": "Pendapatan terjadwal",
+    "cdi": "CDI perkiraan (% per tahun)",
+    "ipca": "IPCA perkiraan (% per tahun)",
+    "selic": "Selic perkiraan (% per tahun)",
+    "indexHint": "Jika kosong, dipakai suku bunga dari Bank Sentral Brasil (IPCA: 12 bulan terakhir).",
+    "negative": "Negatif bulan ini: {names}",
+    "missing": {
+      "balance": "tidak ada saldo terkini",
+      "rate": "tidak ada suku bunga kontrak",
+      "cdi": "isi CDI perkiraan di pengaturan widget",
+      "ipca": "isi IPCA perkiraan di pengaturan widget",
+      "selic": "isi Selic perkiraan di pengaturan widget",
+      "date": "tanggal pembelian atau penerbitan tidak ada",
+      "iof": "dibeli kurang dari 30 hari (IOF tidak diperkirakan)",
+      "tax": "belum ada aturan pajak terkonfirmasi untuk produk ini",
+      "income": "sebagian pendapatan tidak dapat dikonversi",
+      "scheduled": "tidak semua jadwal dapat dibaca",
+      "exchange": "tidak ada kurs"
+    }
+  },
+  "marketRates": {
+    "title": "Kurs dan suku bunga",
+    "eur": "Euro",
+    "usd": "Dolar",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 bulan)",
+    "unavailable": "Tidak tersedia",
+    "loadFailed": "Gagal memuat suku bunga."
+  }
 }

@@ -35,11 +35,12 @@ export type BrTitleTerms = Pick<
   | "contractedRate"
   | "maturityDate"
   | "currencyCode"
+  | "issueDate"
 >;
 
 export interface BrTitleValue extends Omit<
   BrTitleTerms,
-  "product" | "currencyCode"
+  "product" | "currencyCode" | "issueDate"
 > {
   product: BrAsset["product"] | null;
   assetId: string;

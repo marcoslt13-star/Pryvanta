@@ -9,6 +9,7 @@ import {
   ParseUUIDPipe,
   Post,
   Put,
+  Query,
   Request,
   UseGuards,
 } from "@nestjs/common";
@@ -16,6 +17,7 @@ import { AuthGuard } from "@nestjs/passport";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { BrDerivedState } from "./br-derived-state";
 import { BrEventsService } from "./br-events.service";
+import { BrMarketRatesService } from "./br-market-rates.service";
 import { BrPositionsService } from "./br-positions.service";
 import {
   BrConfirmEventDto,
@@ -23,8 +25,10 @@ import {
   BrReversalDto,
 } from "./dto/br-event.dto";
 import {
+  BrBalanceKeyDto,
   BrBalancesDto,
   BrConfirmOpeningLoadDto,
+  BrMonthlyIncomeDto,
   BrOpeningLoadDto,
 } from "./dto/br-position.dto";
 
@@ -38,6 +42,7 @@ export class BrPositionsController {
     private readonly positionsService: BrPositionsService,
     private readonly eventsService: BrEventsService,
     private readonly derived: BrDerivedState,
+    private readonly marketRates: BrMarketRatesService,
   ) {}
 
   /** Every account with a title, plus any the write took one away from. */
@@ -94,6 +99,31 @@ export class BrPositionsController {
     return result;
   }
 
+  @Get("monthly-income")
+  @ApiOperation({ summary: "What each title yields in a month" })
+  async monthlyIncome(@Request() req, @Query() query: BrMonthlyIncomeDto) {
+    const { month, ...typed } = query;
+    // A rate the reader typed wins; the published one fills what is blank.
+    const index = async (name: "cdi" | "ipca" | "selic") =>
+      typed[name] ?? (await this.marketRates.index(name))?.value;
+    const [cdi, ipca, selic] = await Promise.all([
+      index("cdi"),
+      index("ipca"),
+      index("selic"),
+    ]);
+    return this.positionsService.monthlyIncome(req.user.id, month, {
+      cdi,
+      ipca,
+      selic,
+    });
+  }
+
+  @Get("market-rates")
+  @ApiOperation({ summary: "Euro, dollar, CDI, Selic and IPCA, each dated" })
+  latestMarketRates() {
+    return this.marketRates.latest();
+  }
+
   @Get("positions")
   @ApiOperation({ summary: "List the purchases and their latest balances" })
   findAll(@Request() req) {
@@ -138,6 +168,13 @@ export class BrPositionsController {
     const before = await this.accountsHeld(req.user.id);
     await this.positionsService.removeLoad(req.user.id, id);
     await this.refresh(req.user.id, before);
+  }
+
+  @Delete("balances")
+  @ApiOperation({ summary: "Remove a balance entered for a fund" })
+  async removeBalance(@Request() req, @Query() key: BrBalanceKeyDto) {
+    await this.positionsService.removeBalance(req.user.id, key);
+    await this.refresh(req.user.id);
   }
 
   @Put("balances")

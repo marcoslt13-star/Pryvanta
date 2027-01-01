@@ -634,6 +634,10 @@ issuer to undo. A US Treasury security is read the same way (provider id
 other before the one write; a redirect, a non-200, an oversized body or a
 disagreement leaves no row.
 
+### Central bank indexes (BCB)
+
+`BrMarketRatesService` reads the CDI (SGS series 4389), the Selic in force (1178) and the 12-month IPCA (13522) from `api.bcb.gov.br`. Each call is gated by the `bcb` circuit breaker. Nothing is written: the server holds no copy (the browser reuses one answer for an hour), and an unanswered call is `null`, shown as unavailable and never as a default. A rate the reader typed in the income widget wins over the published one.
+
 ### Bank sync
 
 A bank sync reads from the provider and writes only to PostgreSQL, so the

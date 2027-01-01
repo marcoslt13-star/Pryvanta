@@ -773,5 +773,45 @@
     "viewDiagram": "Diagramma",
     "viewTable": "Tabella"
   },
-  "accountsLoadFailed": "Impossibile caricare i tuoi conti, quindi questo widget non può essere mostrato. Ricarica la dashboard per riprovare."
+  "accountsLoadFailed": "Impossibile caricare i tuoi conti, quindi questo widget non può essere mostrato. Ricarica la dashboard per riprovare.",
+  "monthlyIncome": {
+    "title": "Entrate mensili",
+    "total": "Totale netto",
+    "empty": "Nessuna entrata questo mese.",
+    "loadFailed": "Impossibile caricare le entrate.",
+    "partial": "Esclusi dal totale:",
+    "realized": "effettivo",
+    "forecast": "previsto",
+    "mixed": "effettivo e previsto",
+    "perMonth": "{amount} · {percent}",
+    "other": "Entrata pianificata",
+    "cdi": "CDI previsto (% annuo)",
+    "ipca": "IPCA previsto (% annuo)",
+    "selic": "Selic previsto (% annuo)",
+    "indexHint": "Se vuoto, si usa il tasso pubblicato dalla Banca centrale del Brasile (IPCA: ultimi 12 mesi).",
+    "negative": "Negativo questo mese: {names}",
+    "missing": {
+      "balance": "nessun saldo attuale",
+      "rate": "nessun tasso contrattuale",
+      "cdi": "inserisci il CDI previsto nelle impostazioni del widget",
+      "ipca": "inserisci l’IPCA previsto nelle impostazioni del widget",
+      "selic": "inserisci il Selic previsto nelle impostazioni del widget",
+      "date": "manca la data di acquisto o di emissione",
+      "iof": "acquistato da meno di 30 giorni (IOF non stimato)",
+      "tax": "nessuna regola fiscale confermata per questo prodotto",
+      "income": "parte delle entrate non è stata convertita",
+      "scheduled": "non è stato possibile leggere tutte le pianificazioni",
+      "exchange": "nessun tasso di cambio"
+    }
+  },
+  "marketRates": {
+    "title": "Quotazioni e tassi",
+    "eur": "Euro",
+    "usd": "Dollaro",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 mesi)",
+    "unavailable": "Non disponibile",
+    "loadFailed": "Impossibile caricare i tassi."
+  }
 }

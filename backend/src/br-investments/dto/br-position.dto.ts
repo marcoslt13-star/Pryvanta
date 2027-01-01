@@ -11,6 +11,7 @@ import {
   Max,
   Min,
   ValidateNested,
+  Matches,
 } from "class-validator";
 import { IsCalendarDate } from "../../common/validators/is-calendar-date.validator";
 import { IsMoneyAmount } from "../../common/validators/is-money-amount.validator";
@@ -201,6 +202,35 @@ export class BrQuotaValueDto {
   @Min(0.00000001)
   @Max(MAX_AMOUNT)
   quotaValue: number;
+
+  @ApiPropertyOptional({ description: "As the statement shows it" })
+  @IsOptional()
+  @IsMoneyAmount()
+  @Min(0)
+  @Max(MAX_AMOUNT)
+  grossBalance?: number | null;
+
+  @ApiPropertyOptional({ description: "As the statement shows it" })
+  @IsOptional()
+  @IsMoneyAmount()
+  @Min(0)
+  @Max(MAX_AMOUNT)
+  netBalance?: number | null;
+}
+
+/** The balance of a fund on one date, to be removed. */
+export class BrBalanceKeyDto {
+  @ApiProperty()
+  @IsUUID()
+  assetId: string;
+
+  @ApiProperty()
+  @IsUUID()
+  accountId: string;
+
+  @ApiProperty()
+  @IsCalendarDate()
+  valuationDate: string;
 }
 
 export class BrBalancesDto {
@@ -222,4 +252,35 @@ export class BrBalancesDto {
   @ValidateNested({ each: true })
   @Type(() => BrQuotaValueDto)
   funds?: BrQuotaValueDto[];
+}
+
+/** The month of the dashboard's income widget and the index rates expected. */
+export class BrMonthlyIncomeDto {
+  @ApiProperty({ example: "2026-12" })
+  @Matches(/^\d{4}-(0[1-9]|1[0-2])$/)
+  month: string;
+
+  @ApiPropertyOptional({ description: "Expected yearly CDI, in percent" })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  @Max(1000)
+  cdi?: number;
+
+  @ApiPropertyOptional({ description: "Expected yearly IPCA, in percent" })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  @Max(1000)
+  ipca?: number;
+
+  @ApiPropertyOptional({ description: "Expected yearly Selic, in percent" })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  @Max(1000)
+  selic?: number;
 }

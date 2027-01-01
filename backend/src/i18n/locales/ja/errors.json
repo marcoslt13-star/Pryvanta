@@ -1459,6 +1459,7 @@
     "discountsAbove": "控除額が総額を超えています",
     "eventNotFound": "取引が見つかりません",
     "reverseLaterFirst": "先に後の取引を取り消してください",
-    "loadHasMovements": "購入に取引があるため取り消せません"
+    "loadHasMovements": "購入に取引があるため取り消せません",
+    "balanceNotFound": "残高が見つかりません"
   }
 }

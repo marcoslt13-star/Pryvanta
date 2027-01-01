@@ -28,6 +28,7 @@
   "help": "Справка",
   "userManagement": "Управление пользователями",
   "notificationSettings": "Настройки уведомлений",
+  "backups": "Резервные копии",
   "settings": "Настройки",
   "logout": "Выход",
   "closeMenu": "Закрыть меню",
@@ -36,7 +37,6 @@
   "more": "Ещё",
   "loggedOut": "Выход выполнен успешно",
   "logoutNotConfirmed": "Выход выполнен только на этом устройстве — сервер его не подтвердил. См. уведомление на экране входа.",
-  "backups": "Резервные копии",
   "sharedExpenses": "Общие расходы",
   "commandPalette": {
     "title": "Палитра команд",
@@ -98,5 +98,8 @@
     "find": "Найти что угодно",
     "balanceAccount": "Согласовать счёт",
     "importStatement": "Импортировать выписку"
-  }
+  },
+  "brAssets": "Бразильские ценные бумаги",
+  "securitiesStocks": "Акции и ETF",
+  "securitiesBrazil": "Бразилия"
 }

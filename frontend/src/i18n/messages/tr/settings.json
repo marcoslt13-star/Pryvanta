@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Pryvanta yeni bir sürüme güncellendikten sonra ilk oturum açtığınızda sürüm notlarının bir özetini gösterir. Bu sayfanın altındaki veya oturum açma ekranındaki sürüm numarasına tıklayarak istediğiniz zaman yeniden açabilirsiniz.",
     "lockReconciledLabel": "Mutabık kılınan işlemleri kilitle",
     "lockReconciledTooltip": "Bu kapalıyken Pryvanta, mutabık kılınmış bir işlemin tarihini veya tutarını değiştirecek bir düzenlemeden önce sizi uyarır ve ardından izin verir. Açıkken mutabık kılınmış işlemler hiç düzenlenemez, silinemez ve mutabakatları geri alınamaz. Bir düzeltme yapmak için tekrar kapatın.",
+    "brazilMarketLabel": "Brezilya piyasası yatırımları",
+    "brazilMarketTooltip": "CDB, LCI, LCA, Tesouro Direto, CRA ve sabit getirili fon ekranlarını Araçlar menüsünde gösterir. Kapatmak onları gizler, kayıtlarınız korunur.",
     "investmentDescriptionAsCashPayeeLabel": "Yatırım açıklamasını nakit satırının alıcısı olarak göster",
     "investmentDescriptionAsCashPayeeTooltip": "Açıkken, bir yatırım işleminin bağlı nakit satırı işlemin açıklamasını alıcı olarak gösterir (örneğin menkul kıymetin adı) ve \"Dividend: ABC 10.00\" gibi oluşturulan metin nakit satırının açıklamasına taşınır. Açıklaması olmayan işlemler oluşturulan alıcıyı korur. Bu, seçeneği açtıktan sonra kaydettiğiniz işlemler için geçerlidir; mevcut nakit satırları değiştirilmez.",
     "timeFormatLabel": "Saat Biçimi",
@@ -935,6 +937,15 @@
         "not-attempted": "tek geri yüklemede çok fazla seri var; denenmedi",
         "other": "bilinmeyen neden"
       },
+      "delegationRowsLost": "Geri yüklenemeyen paylaşılan erişim kayıtları: {count}. Bunlar izinler veya başka bir kullanıcının hesaplarınızdan biri için belirlediği favoriler ya da net değer dışı bırakmalardır. Hesap yedekte yok ya da paylaşım kaldırılmış. Hesabı bu kullanıcıyla yeniden paylaşın.",
+      "delegationRowsKept": "Korunan paylaşılan erişim kayıtları: {count}. Hesaplarınızı paylaştığınız kişiler, geri yüklenen hesaplarda erişimlerini, favorilerini ve net değer dışı bırakmalarını korur.",
+      "severedReferences": "Bazı satırlar yedekte bulunmayan verilere işaret ediyordu. Bu bağlantı olmadan geri yüklendiler:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "Eşleşen işlemini kaybeden, başka bir kullanıcıdan gelen veya ona giden transferler: {count}. Diğer kullanıcının tarafı yedeğinizde yok.",
+        "accounts_institution_id": "Kurumunu kaybeden hesaplar: {count}. Yedek onu içermiyor. Hesapta kurumu yeniden seçin.",
+        "budget_categories_bucket_id": "Kovasını kaybeden bütçe kategorileri: {count}. Atanmamış sayılırlar.",
+        "other": "Bir bağlantıyı kaybeden satırlar ({name}): {count}."
+      },
       "doneButton": "Tamam",
       "unlinkedBondSecuritiesList": "Etkilenen menkul kıymetler: {symbols}.",
       "unlinkedBondSecuritiesMore": "ve {count} tane daha",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "Eşitlenen KMyMoney satırları",
         "deliveries": "Paket teslimatları",
         "deliveryEvents": "Teslimat durumu güncellemeleri"
-      },
-      "delegationRowsLost": "Geri yüklenemeyen paylaşılan erişim kayıtları: {count}. Bunlar izinler veya başka bir kullanıcının hesaplarınızdan biri için belirlediği favoriler ya da net değer dışı bırakmalardır. Hesap yedekte yok ya da paylaşım kaldırılmış. Hesabı bu kullanıcıyla yeniden paylaşın.",
-      "delegationRowsKept": "Korunan paylaşılan erişim kayıtları: {count}. Hesaplarınızı paylaştığınız kişiler, geri yüklenen hesaplarda erişimlerini, favorilerini ve net değer dışı bırakmalarını korur.",
-      "severedReferences": "Bazı satırlar yedekte bulunmayan verilere işaret ediyordu. Bu bağlantı olmadan geri yüklendiler:",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "Eşleşen işlemini kaybeden, başka bir kullanıcıdan gelen veya ona giden transferler: {count}. Diğer kullanıcının tarafı yedeğinizde yok.",
-        "accounts_institution_id": "Kurumunu kaybeden hesaplar: {count}. Yedek onu içermiyor. Hesapta kurumu yeniden seçin.",
-        "budget_categories_bucket_id": "Kovasını kaybeden bütçe kategorileri: {count}. Atanmamış sayılırlar.",
-        "other": "Bir bağlantıyı kaybeden satırlar ({name}): {count}."
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "Tümü",
         "new": "Yeni",
+        "possible_duplicate": "Olası mükerrerler",
         "duplicate": "Zaten içe aktarılmış",
         "refused": "Reddedilen",
         "pending": "Bekleyen",
         "before_cutoff": "Başlangıç tarihinden önce",
         "withCount": "{label} ({count})",
-        "excluded": "İstisnalar",
-        "possible_duplicate": "Olası mükerrerler"
+        "excluded": "İstisnalar"
       },
       "outcome": {
         "new": "Yeni",
+        "possible_duplicate": "Olası mükerrer",
         "duplicate": "Zaten içe aktarılmış",
         "refused": "Reddedildi",
         "pending": "Bekliyor",
         "before_cutoff": "Başlangıç tarihinden önce",
-        "excluded": "İstisna",
-        "possible_duplicate": "Olası mükerrer"
+        "excluded": "İstisna"
       },
       "refusal": {
         "missing_date": "Tarih yok",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "Veri sağlayıcısı",
       "description": "Bankaları <bridge>SimpleFIN Bridge</bridge> üzerinden bağlayın, ardından tek kullanımlık kurulum belirtecini buraya yapıştırın. Erişim salt okunurdur.",
       "openBridge": "SimpleFIN Bridge'i aç",
@@ -2055,9 +2058,6 @@
       "stopTitle": "{bank} eşitlemesi durdurulsun mu?",
       "stopBody": "Mevcut eşlemeler ve işlemler korunur.",
       "stop": "Eşitlemeyi durdur",
-      "stopped": "Eşitleme durduruldu",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "Yeni bir kurulum belirteciyle yeniden bağlanın.",
         "payment_required": "SimpleFIN Bridge aboneliğinizi kontrol edin.",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge desteklenmeyen veriler döndürdü. Daha sonra yenileyin.",
         "unavailable": "SimpleFIN yanıt vermedi. Daha sonra deneyin."
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "Eşitleme durduruldu",
       "resume": "Eşitlemeyi sürdür",
       "lastKnownConnected": "Son başarılı kontrolde SimpleFIN bağlıydı."
     }

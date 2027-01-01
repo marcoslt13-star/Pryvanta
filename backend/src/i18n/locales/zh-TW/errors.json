@@ -1459,6 +1459,7 @@
     "discountsAbove": "扣除額大於總額",
     "eventNotFound": "找不到這筆交易",
     "reverseLaterFirst": "請先沖銷較晚的交易",
-    "loadHasMovements": "這些買入已有交易，無法復原"
+    "loadHasMovements": "這些買入已有交易，無法復原",
+    "balanceNotFound": "找不到餘額"
   }
 }

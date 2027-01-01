@@ -1459,6 +1459,7 @@
     "discountsAbove": "Les retenues dépassent le montant brut",
     "eventNotFound": "Mouvement introuvable",
     "reverseLaterFirst": "Annulez d’abord le mouvement plus récent",
-    "loadHasMovements": "Les achats ont des mouvements ; annulation impossible"
+    "loadHasMovements": "Les achats ont des mouvements ; annulation impossible",
+    "balanceNotFound": "Solde introuvable"
   }
 }

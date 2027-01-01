@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "Braziliaanse effecten",
+    "subtitle": "De effecten en fondsen die u op de Braziliaanse markt bezit.",
+    "newAsset": "+ Nieuw effect",
+    "searchPlaceholder": "Zoeken op naam, uitgever, rente of type",
+    "modalTitleNew": "Nieuw effect",
+    "modalTitleNewKind": "Nieuw: {kind}",
+    "modalTitleEditKind": "Bewerken: {kind}",
+    "chooseKind": "Wat wilt u registreren?",
+    "deleteTitle": "Effect verwijderen",
+    "deleteMessage": "\"{name}\" verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "disabledTitle": "De Braziliaanse markt is uitgeschakeld",
+    "disabledText": "Schakel \"Beleggingen op de Braziliaanse markt\" in bij Instellingen om uw effecten te registreren.",
+    "openSettings": "Instellingen openen",
+    "toasts": {
+      "loadFailed": "Effecten laden mislukt",
+      "saveFailed": "Effect opslaan mislukt",
+      "deleteFailed": "Effect verwijderen mislukt",
+      "created": "Effect aangemaakt",
+      "updated": "Effect bijgewerkt",
+      "deleted": "Effect verwijderd",
+      "valuesFailed": "Waarden en aantallen konden niet worden geladen. Herlaad de pagina."
+    },
+    "count": "{count, plural, one {# effect} other {# effecten}}"
+  },
+  "list": {
+    "empty": "Geen effecten",
+    "noMatch": "Geen effect komt overeen met uw zoekopdracht",
+    "actions": "Acties",
+    "rate": "Rente",
+    "issuer": "Uitgever of beheerder",
+    "symbol": "Symbool",
+    "quantity": "Aantal",
+    "value": "Waarde",
+    "currency": "Valuta",
+    "valueHelp": "Brutosaldo van uw afschrift, opgeteld over rekeningen.",
+    "itemName": "effecten"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB, LCI of LCA",
+      "text": "Door banken uitgegeven effecten"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "Vorderingencertificaat van de agrosector"
+    },
+    "fund": {
+      "title": "Beleggingsfonds",
+      "text": "Fondsen die u bezit"
+    }
+  },
+  "section": {
+    "title": "Effect",
+    "costs": "Kosten",
+    "yield": "Rendement",
+    "issue": "Uitgifte",
+    "fund": "Fonds",
+    "tax": "Belasting",
+    "redemption": "Aflossing",
+    "details": "Meer details",
+    "optional": "(optioneel)"
+  },
+  "field": {
+    "product": "Type",
+    "name": "Naam",
+    "fundName": "Fondsnaam",
+    "yieldBase": "Rendeert op basis van",
+    "coupon": "Halfjaarlijkse rente?",
+    "conversionDate": "Omzettingsdatum",
+    "maturityDate": "Vervaldatum",
+    "brokerFeeKind": "Rekent de broker kosten?",
+    "brokerFeeAmount": "Kostenbedrag (R$)",
+    "brokerFeePercent": "Brokerkosten (%)",
+    "bankIssuer": "Uitgever",
+    "securitiser": "Securitisatiemaatschappij",
+    "debtorName": "Schuldenaar",
+    "issueNumber": "Uitgiftenummer",
+    "series": "Serie",
+    "issueDate": "Uitgiftedatum",
+    "rateForm": "Rentevorm",
+    "rate": {
+      "CDI_PERCENT": "Percentage van de CDI (%)",
+      "CDI_PLUS": "Rente: CDI + (% per jaar)",
+      "IPCA_PLUS": "Rente: IPCA + (% per jaar)",
+      "SELIC_PLUS": "Rente: Selic + (% per jaar)",
+      "PREFIXED": "Vaste rente (% per jaar)"
+    },
+    "interestPayment": "Rentebetaling",
+    "firstInterestDate": "Eerste rentebetaling",
+    "liquidity": "Liquiditeit",
+    "graceEndDate": "Einde van de wachttijd",
+    "principalRepayment": "Terugbetaling van de hoofdsom",
+    "paymentSchedule": "Termijndata of -percentages",
+    "distributor": "Verkopende bank of broker",
+    "issuerRegistryNumber": "CNPJ van de uitgever",
+    "securitiserRegistry": "CNPJ van de securitisatiemaatschappij",
+    "code": "Effectencode",
+    "craCode": "CRA-code",
+    "isin": "ISIN",
+    "nominalValue": "Nominale waarde",
+    "dayCount": "Dagtelling",
+    "ipcaReference": "IPCA-referentiemaand",
+    "fgcCoverage": "Gedekt door de FGC-garantie",
+    "guarantee": "Zekerheden",
+    "trustee": "Trustee",
+    "referenceDocument": "Referentiedocument",
+    "note": "Notitie",
+    "fundRegistryNumber": "CNPJ van fonds of klasse",
+    "fundCategory": "Categorie",
+    "fundStructure": "Toont het afschrift een klasse of subklasse?",
+    "fundClass": "Naam van klasse of subklasse",
+    "taxRegime": "Fiscale indeling",
+    "comeCotas": "Periodieke fondsbelasting (come-cotas)",
+    "quotationDays": "Koersbepaling (dagen)",
+    "settlementDays": "Betaling na koersbepaling (dagen)",
+    "administrator": "Administrateur",
+    "manager": "Beheerder",
+    "anbimaCode": "ANBIMA-code",
+    "benchmark": "Benchmark",
+    "riskRating": "Risicobeoordeling",
+    "adminFeePercent": "Beheervergoeding (% per jaar)",
+    "performanceFee": "Prestatievergoeding",
+    "startDate": "Startdatum",
+    "currencyCode": "Valuta"
+  },
+  "hint": {
+    "conversion": "Wanneer de maandelijkse betalingen beginnen. Bepaalt het jaar in de naam.",
+    "bankIssuer": "Wie het uitgaf, niet wie het verkocht.",
+    "exemption": "Bepaalt de vrijstelling van inkomstenbelasting.",
+    "securitiser": "Het bedrijf dat het CRA uitgaf.",
+    "debtor": "Wie de schuld betaalt, indien bekend.",
+    "firstInterest": "Bepaalt de maanden van latere betalingen.",
+    "fgc": "Ter informatie: verandert de winst niet.",
+    "fundName": "Zoals op het afschrift.",
+    "taxRegime": "Staat in de voorwaarden of het informatieblad.",
+    "quotation": "Dagen tot de participatiewaarde wordt vastgesteld.",
+    "settlement": "Dagen tot het geld op de rekening staat.",
+    "quotaFee": "Ter informatie: al uit de participatie gehaald.",
+    "suggestedName": "Voorgesteld terwijl u invult. U kunt het wijzigen.",
+    "ownName": "Een zelfgekozen naam.",
+    "restoreName": "Voorstel gebruiken"
+  },
+  "form": {
+    "back": "Terug",
+    "submitCreate": "Effect aanmaken",
+    "submitUpdate": "Effect bijwerken"
+  },
+  "validation": {
+    "required": "Vul dit veld in",
+    "cnpj": "Geen geldige CNPJ",
+    "isin": "Geen geldige ISIN",
+    "maturityAfterIssue": "De vervaldatum moet na de uitgifte liggen",
+    "maturityAfterConversion": "De vervaldatum moet na de omzetting liggen",
+    "interestAfterIssue": "De eerste betaling moet na de uitgifte liggen",
+    "interestByMaturity": "De eerste betaling moet uiterlijk op de vervaldatum zijn",
+    "graceByMaturity": "De wachttijd moet uiterlijk op de vervaldatum eindigen",
+    "check": "Controleer {count, plural, one {het gemarkeerde veld} other {de # gemarkeerde velden}}."
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "Fonds"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "Tesouro Prefixado met halfjaarlijkse rente",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "Tesouro IPCA+ met halfjaarlijkse rente",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "{rate}% van CDI",
+    "CDI_PLUS": "CDI + {rate}%",
+    "IPCA_PLUS": "IPCA + {rate}%",
+    "SELIC_PLUS": "Selic + {rate}%",
+    "PREFIXED": "{rate}% per jaar"
+  },
+  "option": {
+    "confirm": "Te bevestigen",
+    "yieldBase": {
+      "IPCA": "Inflatie (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "Vaste rente (Prefixado)",
+      "RENDA_MAIS": "Pensioen (RendA+)",
+      "EDUCA_MAIS": "Onderwijs (Educa+)"
+    },
+    "coupon": {
+      "NO": "Nee",
+      "YES": "Ja"
+    },
+    "brokerFeeKind": {
+      "NONE": "Geen kosten",
+      "PERCENT_YEAR": "Percentage per jaar",
+      "PERCENT_TRADE": "Percentage per transactie",
+      "FIXED": "Vast bedrag"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "% van CDI",
+      "CDI_PLUS": "CDI + rente",
+      "IPCA_PLUS": "IPCA + rente",
+      "PREFIXED": "Vaste rente"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "Op vervaldatum",
+      "MONTHLY": "Maandelijks",
+      "QUARTERLY": "Per kwartaal",
+      "SEMIANNUAL": "Elk half jaar",
+      "ANNUAL": "Jaarlijks",
+      "OTHER": "Overig"
+    },
+    "liquidity": {
+      "AT_MATURITY": "Op vervaldatum",
+      "DAILY": "Dagelijks",
+      "AFTER_GRACE": "Na de wachttijd"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "Op vervaldatum",
+      "INSTALLMENTS": "In termijnen"
+    },
+    "dayCount": {
+      "BUS_252": "Werkdagen (252)",
+      "CAL_360": "Kalenderdagen (360)",
+      "CAL_365": "Kalenderdagen (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "Vorige maand",
+      "TWO_MONTHS_BEFORE": "Twee maanden eerder"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "Gedekt",
+      "NOT_ELIGIBLE": "Niet gedekt"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "Vastrentend",
+      "MULTIMARKET": "Mixfonds",
+      "EQUITY": "Aandelen",
+      "FX": "Valuta",
+      "OTHER": "Overig"
+    },
+    "fundStructure": {
+      "NONE": "Nee",
+      "CLASS": "Klasse",
+      "SUBCLASS": "Subklasse"
+    },
+    "taxRegime": {
+      "LONG_TERM": "Lange termijn",
+      "SHORT_TERM": "Korte termijn",
+      "EQUITY": "Aandelen",
+      "EXEMPT": "Vrijgesteld of eigen regel"
+    },
+    "comeCotas": {
+      "SUBJECT": "Van toepassing",
+      "NOT_SUBJECT": "Niet onderworpen",
+      "NOT_APPLICABLE": "Niet van toepassing"
+    }
+  },
+  "summary": {
+    "title": "Overzicht",
+    "noName": "Nog geen naam",
+    "notFilled": "Niet ingevuld",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "Rente op",
+    "discounts": "Inhoudingen op de nettowinst",
+    "equityComeCotas": "Een aandelenfonds heeft meestal geen periodieke belasting. Controleer de voorwaarden."
+  },
+  "discount": {
+    "incomeTax": "Inkomstenbelasting",
+    "iof": "IOF",
+    "custodyFee": "B3-bewaring",
+    "broker": "Broker",
+    "otherFees": "Overige kosten",
+    "principal": "Terugbetaalde hoofdsom",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "Beheer en prestatie"
+  },
+  "discountText": {
+    "regressive": "22,5% tot 15% van het rendement, naar aanhoudperiode per aankoop.",
+    "regressiveCoupon": "22,5% tot 15% van het rendement, naar aanhoudperiode per aankoop. Ook ingehouden bij elke rentebetaling.",
+    "exemptUnknown": "Vul de uitgiftedatum in om dit te weten.",
+    "fivePercent": "5% van het rendement.",
+    "exemptIfPaid": "Vrijgesteld als de aankoop ook uiterlijk 31 december 2026 is betaald. Daarna 5%.",
+    "iofEarly": "Alleen bij aflossing binnen 30 dagen.",
+    "iofZero": "Nultarief.",
+    "custody": "0,20% per jaar, geheven bij verkoop, op de vervaldatum of over rente.",
+    "custodySelic": "0,20% per jaar over het bedrag boven R$ 10.000 per persoon.",
+    "custodyIncome": "Eigen regel, met een vrijgestelde schijf op het maandinkomen.",
+    "toConfirm": "Te bevestigen",
+    "brokerNone": "Geen kosten.",
+    "brokerCharges": "Zoals in het formulier opgegeven.",
+    "none": "Geen verwacht.",
+    "notGain": "Geen winst: dit is uw inleg.",
+    "fundLong": "22,5% tot 15% van het rendement, naar aanhoudperiode.",
+    "fundShort": "22,5% of 20% van het rendement, naar aanhoudperiode.",
+    "fundEquity": "15% van het rendement, bij aflossing.",
+    "fundExempt": "Volgens de fondsdocumenten.",
+    "comeCotasLong": "15% in mei en november. Verlaagt uw participaties en wordt verrekend met de belasting bij aflossing.",
+    "comeCotasShort": "20% in mei en november. Verlaagt uw participaties en wordt verrekend met de belasting bij aflossing.",
+    "comeCotas": "In mei en november. Verlaagt uw participaties en wordt verrekend met de belasting bij aflossing.",
+    "noAdvance": "Geen voorheffing.",
+    "alreadyInQuota": "Al uit de participatie gehaald. Niet opnieuw afgetrokken."
+  },
+  "duplicate": {
+    "title": "Dit lijkt op een effect dat u al hebt",
+    "hint": "U kunt het toch opslaan."
+  },
+  "positions": {
+    "assetsLink": "Effecten",
+    "subtitle": "De aankopen die u al hebt en de saldi van uw instelling.",
+    "empty": "Nog geen aankopen",
+    "emptyText": "Gebruik \"Beginpositie\" om effecten in te voeren die u al hebt.",
+    "date": "Aankoopdatum",
+    "account": "Effectenrekening",
+    "cost": "Kostprijs",
+    "gross": "Brutosaldo",
+    "net": "Nettosaldo",
+    "balanceDate": "Saldodatum",
+    "unknown": "Niet opgegeven",
+    "aggregate": "Totale positie",
+    "interest": "Al ontvangen rente: {amount}",
+    "undo": "Ongedaan maken",
+    "undoTitle": "Beginpositie ongedaan maken",
+    "undoMessage": "De beginpositie van \"{name}\" ongedaan maken? Aankopen en saldi worden verwijderd.",
+    "undone": "Beginpositie ongedaan gemaakt",
+    "undoFailed": "Beginpositie ongedaan maken mislukt",
+    "loadFailed": "Uw aankopen laden mislukt",
+    "edit": "Bewerken"
+  },
+  "opening": {
+    "title": "Beginpositie",
+    "asset": "Effect",
+    "account": "Effectenrekening",
+    "choose": "Kiezen...",
+    "mode": "Hoe invoeren",
+    "purchases": "Eén regel per aankoop",
+    "aggregate": "Alleen het totaal van vandaag",
+    "purchase": "Aankoop {number}",
+    "integralisation": "Stortingsdatum",
+    "amount": "Ingelegd bedrag",
+    "quantity": "Aantal",
+    "costs": "Aankoopkosten",
+    "interest": "Al ontvangen netto rente",
+    "addPurchase": "+ Nog een aankoop",
+    "removePurchase": "Aankoop verwijderen",
+    "noAccount": "Geen open effectenrekening in deze valuta. Maak er een aan onder Rekeningen.",
+    "review": "Controleren",
+    "confirm": "Bevestigen",
+    "count": "Aankopen",
+    "duplicates": "{count, plural, one {# aankoop lijkt al geregistreerd} other {# aankopen lijken al geregistreerd}}",
+    "noMoney": "Er verlaat geen geld een rekening: dit registreert alleen wat u al hebt.",
+    "saved": "Beginpositie opgeslagen",
+    "saveFailed": "Beginpositie opslaan mislukt",
+    "reviewFailed": "Controleer de ingevoerde gegevens",
+    "editTitle": "Beginpositie bewerken",
+    "updated": "Beginpositie bijgewerkt",
+    "rate": "Afgesproken rente (%)"
+  },
+  "balances": {
+    "title": "Saldi bijwerken",
+    "text": "Neem de saldi van het afschrift over. Een leeg gelaten aankoop verandert niet.",
+    "date": "Saldodatum",
+    "save": "Saldi opslaan",
+    "saved": "Saldi opgeslagen",
+    "saveFailed": "Saldi opslaan mislukt"
+  },
+  "holdings": {
+    "netColumn": "Nettowaarde",
+    "yearlyColumn": "% per jaar",
+    "taxes": "belasting {amount}",
+    "netCaption": "netto",
+    "received": "inclusief {amount} ontvangen",
+    "since": "sinds {date}",
+    "balanceOf": "saldo van {date}",
+    "matures": "vervalt {date}",
+    "missing": "Niet opgegeven",
+    "incomplete": "Onvolledig",
+    "without": "zonder {names}",
+    "market": "markt {amount}"
+  },
+  "entries": {
+    "title": "Braziliaanse effecten",
+    "loadFailed": "Boekingen van Braziliaanse effecten laden mislukt",
+    "action": {
+      "FEE": "Overige uitgave",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "Saldo-update"
+    },
+    "opening": "beginpositie",
+    "deleteTitle": "Boeking verwijderen",
+    "deleteMessage": "Deze boeking van \"{name}\" verwijderen? Is het de enige aankoop van de beginpositie, dan verdwijnt ook de daarbij ingevoerde rente. Er verplaatst geen geld.",
+    "deleted": "Boeking verwijderd",
+    "deleteFailed": "Boeking verwijderen mislukt",
+    "net": "netto {amount}",
+    "deleteBalanceTitle": "Saldo-update verwijderen",
+    "deleteBalanceMessage": "Het voor \"{name}\" op deze datum ingevoerde saldo verwijderen? Het vorige saldo geldt weer. Rekeninggeld verandert niet."
+  },
+  "cards": {
+    "total": "Totaal effecten",
+    "types": "Typen",
+    "issuers": "Uitgevers",
+    "currencies": "Valuta's"
+  },
+  "status": {
+    "label": "Status",
+    "all": "Alle ({count})",
+    "active": "Actief ({count})",
+    "inactive": "Inactief ({count})"
+  },
+  "movement": {
+    "heading": "Beleggingen Brazilië",
+    "title": "Effect",
+    "type": "Transactietype",
+    "account": "Effectenrekening",
+    "choose": "Kiezen...",
+    "types": {
+      "BUY": "Kopen",
+      "REDEMPTION": "Aflossen",
+      "MATURITY": "Vervaldatum",
+      "INTEREST": "Rente",
+      "AMORTISATION": "Kapitaalteruggave",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "Overige uitgaven",
+      "BALANCE": "Saldo bijwerken"
+    },
+    "date": "Datum",
+    "integralisation": "Afwikkelingsdatum van de uitgifte",
+    "quantity": "Aantal",
+    "quotas": "Participaties",
+    "quotaValue": "Participatiewaarde",
+    "contractedRate": "Afgesproken rente",
+    "purchase": "Afgeloste aankoop",
+    "principal": "Terugbetaalde hoofdsom",
+    "interestWith": "Daarbij betaalde rente",
+    "amount": "Bedrag",
+    "gross": "Brutobedrag",
+    "taxOrEstimate": "Inkomstenbelasting (leeg: geschat)",
+    "costs": "Kosten",
+    "fee": "Kostenbedrag",
+    "redeemedAll": "Ik heb alles afgelost",
+    "balanceLeft": "Resterend brutosaldo",
+    "balanceGross": "Brutosaldo erna (optioneel)",
+    "balanceNet": "Nettosaldo erna (optioneel)",
+    "fundsFrom": "Geld afkomstig van",
+    "fundsTo": "Geld bestemd voor",
+    "noCash": "Alleen geschiedenis",
+    "note": "Notitie",
+    "cashIn": "Komt op de rekening: {amount}",
+    "cashOut": "Gaat van de rekening: {amount}",
+    "historyOnly": "Alleen geschiedenis, geen rekening wijzigt: {amount}",
+    "applied": "Ingelegd bedrag: {before} naar {after}",
+    "duplicate": "Er bestaat al een mutatie met dezelfde datum en hetzelfde bedrag.",
+    "quotasHeld": "Participaties in bezit: {quotas}",
+    "quotaBalance": "Brutosaldo: {amount}",
+    "submit": "Transactie aanmaken",
+    "saved": "Mutatie geregistreerd",
+    "saveFailed": "Mutatie registreren mislukt",
+    "previewFailed": "Deze cijfers konden niet worden gecontroleerd"
+  },
+  "reversal": {
+    "action": "Terugboeken",
+    "title": "Mutatie terugboeken",
+    "text": "Boekt deze mutatie van {name} terug en haalt het geld weer van de rekening. De geschiedenis bewaart beide.",
+    "reason": "Reden",
+    "submit": "Terugboeken",
+    "done": "Mutatie teruggeboekt",
+    "failed": "Mutatie terugboeken mislukt"
+  }
+}

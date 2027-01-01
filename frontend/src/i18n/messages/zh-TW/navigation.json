@@ -28,6 +28,7 @@
   "help": "說明",
   "userManagement": "使用者管理",
   "notificationSettings": "通知設定",
+  "backups": "備份",
   "settings": "設定",
   "logout": "登出",
   "closeMenu": "關閉選單",
@@ -36,7 +37,6 @@
   "more": "更多",
   "loggedOut": "已成功登出",
   "logoutNotConfirmed": "僅在此裝置上登出——伺服器未確認。請查看登入畫面上的通知。",
-  "backups": "備份",
   "sharedExpenses": "共同支出",
   "commandPalette": {
     "title": "命令面板",
@@ -98,5 +98,8 @@
     "find": "尋找任何內容",
     "balanceAccount": "核對帳戶",
     "importStatement": "匯入對帳單"
-  }
+  },
+  "brAssets": "巴西證券",
+  "securitiesStocks": "股票與 ETF",
+  "securitiesBrazil": "巴西"
 }

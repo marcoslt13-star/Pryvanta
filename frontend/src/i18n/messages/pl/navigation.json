@@ -28,6 +28,7 @@
   "help": "Pomoc",
   "userManagement": "Zarządzanie użytkownikami",
   "notificationSettings": "Ustawienia powiadomień",
+  "backups": "Kopie zapasowe",
   "settings": "Ustawienia",
   "logout": "Wyloguj",
   "closeMenu": "Zamknij menu",
@@ -36,7 +37,6 @@
   "more": "Więcej",
   "loggedOut": "Wylogowano pomyślnie",
   "logoutNotConfirmed": "Wylogowano tylko na tym urządzeniu — serwer tego nie potwierdził. Zobacz komunikat na ekranie logowania.",
-  "backups": "Kopie zapasowe",
   "sharedExpenses": "Rozliczenia",
   "commandPalette": {
     "title": "Paleta poleceń",
@@ -98,5 +98,8 @@
     "find": "Znajdź cokolwiek",
     "balanceAccount": "Uzgodnij konto",
     "importStatement": "Importuj wyciąg"
-  }
+  },
+  "brAssets": "Brazylijskie papiery wartościowe",
+  "securitiesStocks": "Akcje i ETF",
+  "securitiesBrazil": "Brazylia"
 }

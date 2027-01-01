@@ -773,5 +773,45 @@
     "viewDiagram": "Diagramm",
     "viewTable": "Tabelle"
   },
-  "accountsLoadFailed": "Ihre Konten konnten nicht geladen werden, daher kann dieses Widget nicht angezeigt werden. Laden Sie das Dashboard neu und versuchen Sie es erneut."
+  "accountsLoadFailed": "Ihre Konten konnten nicht geladen werden, daher kann dieses Widget nicht angezeigt werden. Laden Sie das Dashboard neu und versuchen Sie es erneut.",
+  "monthlyIncome": {
+    "title": "Monatliche Einnahmen",
+    "total": "Nettosumme",
+    "empty": "Keine Einnahmen in diesem Monat.",
+    "loadFailed": "Die Einnahmen konnten nicht geladen werden.",
+    "partial": "Nicht in der Summe:",
+    "realized": "tatsächlich",
+    "forecast": "Prognose",
+    "mixed": "tatsächlich und Prognose",
+    "perMonth": "{amount} · {percent}",
+    "other": "Geplante Einnahme",
+    "cdi": "Erwarteter CDI (% pro Jahr)",
+    "ipca": "Erwarteter IPCA (% pro Jahr)",
+    "selic": "Erwartete Selic (% pro Jahr)",
+    "indexHint": "Leer verwendet den von der brasilianischen Zentralbank veröffentlichten Satz (IPCA: letzte 12 Monate).",
+    "negative": "In diesem Monat negativ: {names}",
+    "missing": {
+      "balance": "kein aktueller Saldo",
+      "rate": "kein vereinbarter Zinssatz",
+      "cdi": "erwarteten CDI in den Widget-Einstellungen eingeben",
+      "ipca": "erwarteten IPCA in den Widget-Einstellungen eingeben",
+      "selic": "erwartete Selic in den Widget-Einstellungen eingeben",
+      "date": "Kauf- oder Ausgabedatum fehlt",
+      "iof": "vor weniger als 30 Tagen gekauft (IOF wird nicht geschätzt)",
+      "tax": "keine bestätigte Steuerregel für dieses Produkt",
+      "income": "ein Teil der Einnahmen konnte nicht umgerechnet werden",
+      "scheduled": "nicht alle Planungen konnten gelesen werden",
+      "exchange": "kein Wechselkurs"
+    }
+  },
+  "marketRates": {
+    "title": "Kurse und Zinssätze",
+    "eur": "Euro",
+    "usd": "Dollar",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 Monate)",
+    "unavailable": "Nicht verfügbar",
+    "loadFailed": "Die Sätze konnten nicht geladen werden."
+  }
 }

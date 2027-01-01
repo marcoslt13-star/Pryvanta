@@ -41,6 +41,8 @@ const GUARDED_DIRS = [
   // is made in `SeriesHttp.gated` (`bonds/series-http.ts`); the benchmark refresh
   // and the adapters receive that gated function and never call the network.
   "bonds",
+  // The central bank indexes of the Brazilian dashboard widgets.
+  "br-investments",
 ];
 
 /**
@@ -85,6 +87,7 @@ describe("outbound provider calls are answerable to the breaker", () => {
     expect(callers.map((file) => file.path).sort()).toEqual([
       "bank-sync/providers/enable-banking/enable-banking.client.ts",
       "bonds/series-http.ts",
+      "br-investments/br-market-rates.service.ts",
       "currencies/providers/frankfurter-v2-fx.provider.ts",
       "payees/lookup/google-places/google-places.client.ts",
       "securities/deutsche-boerse-finance.service.ts",
@@ -185,6 +188,7 @@ describe("a response is recorded in one place per client", () => {
     // Bond fetches (series, and the NBP and GUS benchmarks): one, in
     // `SeriesHttp.gated`, the door every bond request goes through.
     ["bonds/series-http.ts", 1],
+    ["br-investments/br-market-rates.service.ts", 1],
   ])("%s records an arrived response in at most %i places", (file, allowed) => {
     const source = readFileSync(join(SRC_ROOT, file), "utf8");
     const occurrences = source.split("recordSuccess(").length - 1;

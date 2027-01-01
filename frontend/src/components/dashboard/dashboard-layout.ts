@@ -160,9 +160,12 @@ export function moveIntoGap(
   return { type: 'moveTo', from, to: gapIndex > from ? gapIndex - 1 : gapIndex, width };
 }
 
-/** A widget at its default size: the width every widget starts at, and its own height floor. */
+/** The width a widget has when the reader chose none. */
+const defaultWidthOf = (id: DashboardWidgetId) => definitionOf(id)?.defaultWidth ?? DEFAULT_WIDGET_WIDTH;
+
+/** A widget at its default size: its own width and height floor. */
 export function defaultLayoutItem(id: DashboardWidgetId, key: string = id): DashboardLayoutItem {
-  return { id, key, width: DEFAULT_WIDGET_WIDTH, height: definitionOf(id)?.defaultHeight ?? 'auto' };
+  return { id, key, width: defaultWidthOf(id), height: definitionOf(id)?.defaultHeight ?? 'auto' };
 }
 
 /**
@@ -196,7 +199,7 @@ export function resolveDashboardLayout(
     const stored = isRecord(slice) ? slice : {};
     const storedWidth = stored[GRID_WIDTH_KEY];
     const storedHeight = stored[GRID_HEIGHT_KEY];
-    const width = isOneOf(WIDGET_WIDTHS, storedWidth) ? storedWidth : DEFAULT_WIDGET_WIDTH;
+    const width = isOneOf(WIDGET_WIDTHS, storedWidth) ? storedWidth : defaultWidthOf(w.id);
     return {
       id: w.id,
       key,
@@ -248,7 +251,7 @@ export function serializeDashboardLayout(
     const slice: Record<string, unknown> = isRecord(before) ? { ...before } : {};
     delete slice[GRID_WIDTH_KEY];
     delete slice[GRID_HEIGHT_KEY];
-    if (item && item.width !== DEFAULT_WIDGET_WIDTH) slice[GRID_WIDTH_KEY] = item.width;
+    if (item && item.width !== defaultWidthOf(def.id)) slice[GRID_WIDTH_KEY] = item.width;
     if (item && item.height !== def.defaultHeight) slice[GRID_HEIGHT_KEY] = item.height;
 
     const stored = isRecord(before) ? before : {};

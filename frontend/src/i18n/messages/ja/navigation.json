@@ -28,6 +28,7 @@
   "help": "ヘルプ",
   "userManagement": "ユーザー管理",
   "notificationSettings": "通知設定",
+  "backups": "バックアップ",
   "settings": "設定",
   "logout": "ログアウト",
   "closeMenu": "メニューを閉じる",
@@ -36,7 +37,6 @@
   "more": "その他",
   "loggedOut": "ログアウトしました",
   "logoutNotConfirmed": "このデバイスのみサインアウトしました — サーバーは確認していません。サインイン画面のお知らせをご覧ください。",
-  "backups": "バックアップ",
   "sharedExpenses": "共同支出",
   "commandPalette": {
     "title": "コマンドパレット",
@@ -98,5 +98,8 @@
     "find": "すべてを検索",
     "balanceAccount": "口座を照合する",
     "importStatement": "明細書をインポート"
-  }
+  },
+  "brAssets": "ブラジル証券",
+  "securitiesStocks": "株式とETF",
+  "securitiesBrazil": "ブラジル"
 }

@@ -773,5 +773,45 @@
     "viewDiagram": "Diagrama",
     "viewTable": "Tabela"
   },
-  "accountsLoadFailed": "Não foi possível carregar as suas contas, por isso este widget não pode ser mostrado. Recarregue o painel para tentar novamente."
+  "accountsLoadFailed": "Não foi possível carregar as suas contas, por isso este widget não pode ser mostrado. Recarregue o painel para tentar novamente.",
+  "monthlyIncome": {
+    "title": "Receitas mensais",
+    "total": "Total líquido",
+    "empty": "Sem receitas neste mês.",
+    "loadFailed": "Não foi possível carregar as receitas.",
+    "partial": "Fora do total:",
+    "realized": "realizado",
+    "forecast": "previsto",
+    "mixed": "realizado e previsto",
+    "perMonth": "{amount} · {percent}",
+    "other": "Receita agendada",
+    "cdi": "CDI esperado (% ao ano)",
+    "ipca": "IPCA esperado (% ao ano)",
+    "selic": "Selic esperada (% ao ano)",
+    "indexHint": "Em branco, usa a taxa publicada pelo Banco Central do Brasil (IPCA: últimos 12 meses).",
+    "negative": "Negativo neste mês: {names}",
+    "missing": {
+      "balance": "sem saldo atual",
+      "rate": "sem taxa contratada",
+      "cdi": "informe o CDI esperado na configuração do widget",
+      "ipca": "informe o IPCA esperado na configuração do widget",
+      "selic": "informe a Selic esperada na configuração do widget",
+      "date": "falta a data da compra ou da emissão",
+      "iof": "comprado há menos de 30 dias (o IOF não é estimado)",
+      "tax": "produto sem regra de imposto confirmada",
+      "income": "parte das receitas não pôde ser convertida",
+      "scheduled": "não foi possível ler todos os agendamentos",
+      "exchange": "sem taxa de câmbio"
+    }
+  },
+  "marketRates": {
+    "title": "Cotações e taxas",
+    "eur": "Euro",
+    "usd": "Dólar",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 meses)",
+    "unavailable": "Indisponível",
+    "loadFailed": "Não foi possível carregar as taxas."
+  }
 }

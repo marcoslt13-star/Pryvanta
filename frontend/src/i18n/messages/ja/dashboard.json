@@ -773,5 +773,45 @@
     "viewDiagram": "図",
     "viewTable": "テーブル"
   },
-  "accountsLoadFailed": "口座を読み込めなかったため、このウィジェットを表示できません。ダッシュボードを再読み込みして、もう一度お試しください。"
+  "accountsLoadFailed": "口座を読み込めなかったため、このウィジェットを表示できません。ダッシュボードを再読み込みして、もう一度お試しください。",
+  "monthlyIncome": {
+    "title": "月間収入",
+    "total": "手取り合計",
+    "empty": "今月の収入はありません。",
+    "loadFailed": "収入を読み込めませんでした。",
+    "partial": "合計に含まれていないもの:",
+    "realized": "実績",
+    "forecast": "予測",
+    "mixed": "実績と予測",
+    "perMonth": "{amount} · {percent}",
+    "other": "予定収入",
+    "cdi": "想定CDI(年率%)",
+    "ipca": "想定IPCA(年率%)",
+    "selic": "想定Selic(年率%)",
+    "indexHint": "空欄の場合はブラジル中央銀行の公表値を使います (IPCAは直近12か月)。",
+    "negative": "今月マイナス: {names}",
+    "missing": {
+      "balance": "現在の残高がありません",
+      "rate": "約定利率がありません",
+      "cdi": "ウィジェット設定で想定CDIを入力してください",
+      "ipca": "ウィジェット設定で想定IPCAを入力してください",
+      "selic": "ウィジェット設定で想定Selicを入力してください",
+      "date": "購入日または発行日がありません",
+      "iof": "購入から30日未満(IOFは見積もりません)",
+      "tax": "この商品の確認済み税ルールがありません",
+      "income": "一部の収入を換算できませんでした",
+      "scheduled": "予定取引をすべて読み込めませんでした",
+      "exchange": "為替レートがありません"
+    }
+  },
+  "marketRates": {
+    "title": "為替と金利",
+    "eur": "ユーロ",
+    "usd": "ドル",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12か月)",
+    "unavailable": "取得できません",
+    "loadFailed": "金利を読み込めませんでした。"
+  }
 }

@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Affiche un résumé des notes de version lors de votre première connexion après la mise à jour de Pryvanta vers une nouvelle version. Vous pouvez toujours le rouvrir en cliquant sur le numéro de version en bas de cette page ou sur l'écran de connexion.",
     "lockReconciledLabel": "Verrouiller les transactions rapprochées",
     "lockReconciledTooltip": "Lorsque cette option est désactivée, Pryvanta vous avertit avant une modification qui changerait la date ou le montant d'une transaction rapprochée, puis l'autorise. Lorsqu'elle est activée, les transactions rapprochées ne peuvent plus être modifiées, supprimées, ni voir leur rapprochement annulé. Désactivez-la à nouveau pour effectuer une correction.",
+    "brazilMarketLabel": "Placements du marché brésilien",
+    "brazilMarketTooltip": "Affiche les écrans CDB, LCI, LCA, Tesouro Direto, CRA et fonds obligataires dans le menu Outils. La désactivation les masque et conserve vos saisies.",
     "investmentDescriptionAsCashPayeeLabel": "Afficher la description de l'investissement comme bénéficiaire du mouvement de trésorerie",
     "investmentDescriptionAsCashPayeeTooltip": "Si cette option est activée, la ligne de trésorerie liée à une transaction d'investissement affiche la description de la transaction comme bénéficiaire (par exemple le nom du titre), et le texte généré, comme « Dividend: ABC 10.00 », passe dans la description de la ligne de trésorerie. Les transactions sans description conservent le bénéficiaire généré. Cela s'applique aux transactions enregistrées après l'activation ; les lignes de trésorerie existantes ne sont pas modifiées.",
     "timeFormatLabel": "Format d'heure",
@@ -935,6 +937,15 @@
         "not-attempted": "trop de séries dans une même restauration ; non tentée",
         "other": "motif inconnu"
       },
+      "delegationRowsLost": "Entrées d'accès partagé qui n'ont pas pu être restaurées : {count}. Ce sont des autorisations, ou des favoris ou exclusions du patrimoine net définis par un autre utilisateur sur l'un de vos comptes. Le compte n'est pas dans la sauvegarde, ou le partage a été supprimé. Partagez de nouveau le compte avec cet utilisateur.",
+      "delegationRowsKept": "Entrées d'accès partagé conservées : {count}. Les personnes avec qui vous partagez des comptes gardent leur accès, leurs favoris et leurs exclusions du patrimoine net sur les comptes restaurés.",
+      "severedReferences": "Certaines lignes pointaient vers des données absentes de la sauvegarde. Elles ont été restaurées sans ce lien :",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "Virements vers ou depuis un autre utilisateur qui ont perdu leur transaction jumelle : {count}. Le côté de l'autre utilisateur n'est pas dans votre sauvegarde.",
+        "accounts_institution_id": "Comptes qui ont perdu leur établissement : {count}. La sauvegarde ne le contient pas. Choisissez de nouveau l'établissement sur le compte.",
+        "budget_categories_bucket_id": "Catégories de budget qui ont perdu leur regroupement : {count}. Elles comptent comme non affectées.",
+        "other": "Lignes qui ont perdu un lien ({name}) : {count}."
+      },
       "doneButton": "Terminer",
       "unlinkedBondSecuritiesList": "Titres concernés : {symbols}.",
       "unlinkedBondSecuritiesMore": "et {count} de plus",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "Lignes KMyMoney synchronisées",
         "deliveries": "Livraisons de colis",
         "deliveryEvents": "Mises à jour du statut de livraison"
-      },
-      "delegationRowsLost": "Entrées d'accès partagé qui n'ont pas pu être restaurées : {count}. Ce sont des autorisations, ou des favoris ou exclusions du patrimoine net définis par un autre utilisateur sur l'un de vos comptes. Le compte n'est pas dans la sauvegarde, ou le partage a été supprimé. Partagez de nouveau le compte avec cet utilisateur.",
-      "delegationRowsKept": "Entrées d'accès partagé conservées : {count}. Les personnes avec qui vous partagez des comptes gardent leur accès, leurs favoris et leurs exclusions du patrimoine net sur les comptes restaurés.",
-      "severedReferences": "Certaines lignes pointaient vers des données absentes de la sauvegarde. Elles ont été restaurées sans ce lien :",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "Virements vers ou depuis un autre utilisateur qui ont perdu leur transaction jumelle : {count}. Le côté de l'autre utilisateur n'est pas dans votre sauvegarde.",
-        "accounts_institution_id": "Comptes qui ont perdu leur établissement : {count}. La sauvegarde ne le contient pas. Choisissez de nouveau l'établissement sur le compte.",
-        "budget_categories_bucket_id": "Catégories de budget qui ont perdu leur regroupement : {count}. Elles comptent comme non affectées.",
-        "other": "Lignes qui ont perdu un lien ({name}) : {count}."
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "Toutes",
         "new": "Nouvelles",
+        "possible_duplicate": "Doublons possibles",
         "duplicate": "Déjà importées",
         "refused": "Refusées",
         "pending": "En attente",
         "before_cutoff": "Avant la date de début",
         "withCount": "{label} ({count})",
-        "excluded": "Exceptions",
-        "possible_duplicate": "Doublons possibles"
+        "excluded": "Exceptions"
       },
       "outcome": {
         "new": "Nouvelle",
+        "possible_duplicate": "Doublon possible",
         "duplicate": "Déjà importée",
         "refused": "Refusée",
         "pending": "En attente",
         "before_cutoff": "Avant la date de début",
-        "excluded": "Exception",
-        "possible_duplicate": "Doublon possible"
+        "excluded": "Exception"
       },
       "refusal": {
         "missing_date": "Sans date",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "Fournisseur de données",
       "description": "Connectez vos banques dans <bridge>SimpleFIN Bridge</bridge>, puis collez ici un jeton de configuration à usage unique. L’accès est en lecture seule.",
       "openBridge": "Ouvrir SimpleFIN Bridge",
@@ -2055,9 +2058,6 @@
       "stopTitle": "Arrêter la synchronisation de {bank} ?",
       "stopBody": "Les associations et transactions existantes sont conservées.",
       "stop": "Arrêter la synchronisation",
-      "stopped": "Synchronisation arrêtée",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "Reconnectez-vous avec un nouveau jeton de configuration.",
         "payment_required": "Vérifiez votre abonnement SimpleFIN Bridge.",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge a renvoyé des données non prises en charge. Réessayez plus tard.",
         "unavailable": "SimpleFIN n’a pas répondu. Réessayez plus tard."
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "Synchronisation arrêtée",
       "resume": "Reprendre la synchronisation",
       "lastKnownConnected": "SimpleFIN était connecté lors de la dernière vérification réussie."
     }

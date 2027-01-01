@@ -28,6 +28,7 @@
   "help": "Yardım",
   "userManagement": "Kullanıcı Yönetimi",
   "notificationSettings": "Bildirim ayarları",
+  "backups": "Yedekler",
   "settings": "Ayarlar",
   "logout": "Çıkış Yap",
   "closeMenu": "Menüyü kapat",
@@ -36,7 +37,6 @@
   "more": "Daha Fazla",
   "loggedOut": "Başarıyla çıkış yapıldı",
   "logoutNotConfirmed": "Yalnızca bu cihazda oturum kapatıldı — sunucu onaylamadı. Oturum açma ekranındaki uyarıya bakın.",
-  "backups": "Yedekler",
   "sharedExpenses": "Paylaşılan Giderler",
   "commandPalette": {
     "title": "Komut paleti",
@@ -98,5 +98,8 @@
     "find": "Her şeyi bul",
     "balanceAccount": "Hesap mutabakatı yap",
     "importStatement": "Ekstre içe aktar"
-  }
+  },
+  "brAssets": "Brezilya menkul kıymetleri",
+  "securitiesStocks": "Hisseler ve ETF'ler",
+  "securitiesBrazil": "Brezilya"
 }

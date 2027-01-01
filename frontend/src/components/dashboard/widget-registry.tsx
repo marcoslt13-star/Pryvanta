@@ -50,6 +50,8 @@ const SpendingByPayeeWidget = dynamic(() => import('./SpendingByPayeeWidget').th
 const MonthlySpendingTrendWidget = dynamic(() => import('./MonthlySpendingTrendWidget').then(m => m.MonthlySpendingTrendWidget), { ssr: false, loading: WidgetSkeleton });
 const CashFlowSankeyWidget = dynamic(() => import('./CashFlowSankeyWidget').then(m => m.CashFlowSankeyWidget), { ssr: false, loading: WidgetSkeleton });
 const IncomeBySourceWidget = dynamic(() => import('./IncomeBySourceWidget').then(m => m.IncomeBySourceWidget), { ssr: false, loading: WidgetSkeleton });
+const MonthlyIncomeWidget = dynamic(() => import('./MonthlyIncomeWidget').then(m => m.MonthlyIncomeWidget), { ssr: false, loading: WidgetSkeleton });
+const MarketRatesWidget = dynamic(() => import('./MarketRatesWidget').then(m => m.MarketRatesWidget), { ssr: false, loading: WidgetSkeleton });
 const CreditUtilizationAccountsWidget = dynamic(() => import('./CreditUtilizationAccountsWidget').then(m => m.CreditUtilizationAccountsWidget), { ssr: false, loading: WidgetSkeleton });
 const CreditUtilizationTotalWidget = dynamic(() => import('./CreditUtilizationTotalWidget').then(m => m.CreditUtilizationTotalWidget), { ssr: false, loading: WidgetSkeleton });
 const SectorWeightingsWidget = dynamic(() => import('./SectorWeightingsWidget').then(m => m.SectorWeightingsWidget), { ssr: false, loading: WidgetSkeleton });
@@ -78,6 +80,8 @@ export type DashboardWidgetId =
   | 'spending-by-payee'
   | 'monthly-spending-trend'
   | 'income-by-source'
+  | 'monthly-income'
+  | 'market-rates'
   | 'credit-utilization-accounts'
   | 'credit-utilization-total'
   | 'sector-weightings'
@@ -144,6 +148,8 @@ export interface DashboardWidgetDefinition {
   defaultEnabled: boolean;
   /** The narrowest width the widget is legible at. Wider presets are always offered. */
   minWidth: Extract<WidgetWidth, 'third' | 'half'>;
+  /** The width a widget has when the reader chose none; half the grid if absent. */
+  defaultWidth?: WidgetWidth;
   /** The height floor the widget has when the reader chose none. */
   defaultHeight: WidgetHeight;
   /** Rendered for a delegate acting on behalf of the account owner. */
@@ -453,6 +459,31 @@ export const DASHBOARD_WIDGETS: DashboardWidgetDefinition[] = ([
     defaultHeight: 'standard',
     repeatable: true,
     render: (ctx, widgetKey) => <IncomeBySourceWidget widgetId={widgetKey} isLoading={ctx.isLoading} />,
+  },
+  {
+    id: 'monthly-income',
+    titleSection: 'monthlyIncome',
+    iconType: 'pie',
+    defaultEnabled: false,
+    minWidth: 'half',
+    defaultHeight: 'standard',
+    render: (ctx, widgetKey) => (
+      <MonthlyIncomeWidget widgetId={widgetKey}
+        scheduledTransactions={ctx.scheduledTransactions}
+        isLoading={ctx.isLoading}
+        scheduledError={ctx.scheduledFailed}
+      />
+    ),
+  },
+  {
+    id: 'market-rates',
+    titleSection: 'marketRates',
+    iconType: 'table',
+    defaultEnabled: false,
+    minWidth: 'half',
+    defaultWidth: 'full',
+    defaultHeight: 'auto',
+    render: (_ctx, widgetKey) => <MarketRatesWidget widgetId={widgetKey} />,
   },
   {
     id: 'credit-utilization-accounts',

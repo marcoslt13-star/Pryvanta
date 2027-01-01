@@ -225,6 +225,32 @@ describe("Brazilian opening load (integration)", () => {
     expect(await count("transactions")).toBe(0);
   });
 
+  it("does not list an edited opening balance as a balance update", async () => {
+    await db.query(`UPDATE br_assets SET product = 'FUND' WHERE id = $1`, [
+      assetId,
+    ]);
+    const [first] = await confirm();
+
+    await withUserContext(userId, () =>
+      positions.updateLoad(userId, first.loadId as string, {
+        ...load(),
+        rows: [
+          {
+            applicationId: first.id,
+            applicationDate: "2025-01-10",
+            amount: 1000,
+            netBalance: 1135,
+          },
+        ],
+      }),
+    );
+    const portfolio = await withUserContext(userId, () =>
+      movements.portfolio(userId),
+    );
+
+    expect(portfolio.balances).toEqual([]);
+  });
+
   describe("movements", () => {
     const key = (n: number) => `22222222-2222-4222-8222-22222222222${n}`;
     const redeemAll = (applicationId: string, n: number) =>

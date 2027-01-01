@@ -28,6 +28,7 @@
   "help": "Trợ giúp",
   "userManagement": "Quản lý người dùng",
   "notificationSettings": "Cài đặt thông báo",
+  "backups": "Sao lưu",
   "settings": "Cài đặt",
   "logout": "Đăng xuất",
   "closeMenu": "Đóng menu",
@@ -36,7 +37,6 @@
   "more": "Thêm",
   "loggedOut": "Đã đăng xuất thành công",
   "logoutNotConfirmed": "Chỉ đăng xuất trên thiết bị này — máy chủ chưa xác nhận. Xem thông báo trên màn hình đăng nhập.",
-  "backups": "Sao lưu",
   "sharedExpenses": "Chi phí chung",
   "commandPalette": {
     "title": "Bảng lệnh",
@@ -98,5 +98,8 @@
     "find": "Tìm mọi thứ",
     "balanceAccount": "Đối soát tài khoản",
     "importStatement": "Nhập sao kê"
-  }
+  },
+  "brAssets": "Chứng khoán Brazil",
+  "securitiesStocks": "Cổ phiếu và ETF",
+  "securitiesBrazil": "Brazil"
 }

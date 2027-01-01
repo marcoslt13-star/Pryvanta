@@ -321,6 +321,16 @@ export const WEEKEND_WEEKDAY_DEFAULT: WeekendConfig = {
 
 // The two default summary charts default to their historical windows: the pie
 // showed the past 30 days, the income/expenses bars the recent weeks.
+export interface MonthlyIncomeConfig {
+  view: 'callouts' | 'legend';
+  /** Expected yearly index rates, in percent; empty until the reader types them. */
+  cdi?: number;
+  ipca?: number;
+  selic?: number;
+}
+
+export const MONTHLY_INCOME_DEFAULT: MonthlyIncomeConfig = { view: 'callouts' };
+
 export const EXPENSES_PIE_DEFAULT: ExpensesPieConfig = {
   range: '1m',
   accountIds: [],

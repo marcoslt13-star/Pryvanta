@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Mostra un riepilogo delle note di rilascio al primo accesso dopo l'aggiornamento di Pryvanta a una nuova versione. Puoi sempre riaprirlo facendo clic sul numero di versione in fondo a questa pagina o nella schermata di accesso.",
     "lockReconciledLabel": "Blocca le transazioni riconciliate",
     "lockReconciledTooltip": "Quando è disattivato, Pryvanta avvisa prima di una modifica che sposterebbe la data o l'importo di una transazione riconciliata e poi la consente. Quando è attivo, le transazioni riconciliate non possono essere modificate, eliminate né riaperte. Disattivalo di nuovo per fare una correzione.",
+    "brazilMarketLabel": "Investimenti del mercato brasiliano",
+    "brazilMarketTooltip": "Mostra le schermate di CDB, LCI, LCA, Tesouro Direto, CRA e fondi obbligazionari nel menu Strumenti. Disattivandolo si nascondono e i dati restano.",
     "investmentDescriptionAsCashPayeeLabel": "Mostra la descrizione dell'investimento come beneficiario della riga di liquidità",
     "investmentDescriptionAsCashPayeeTooltip": "Se attivo, la riga di liquidità collegata a una transazione di investimento mostra la descrizione della transazione come beneficiario (ad esempio il nome del titolo) e il testo generato, come «Dividend: ABC 10.00», passa nella descrizione della riga di liquidità. Le transazioni senza descrizione mantengono il beneficiario generato. Vale per le transazioni salvate dopo l'attivazione; le righe di liquidità esistenti non vengono modificate.",
     "timeFormatLabel": "Formato ora",
@@ -935,6 +937,15 @@
         "not-attempted": "troppe serie in un solo ripristino; non tentata",
         "other": "motivo sconosciuto"
       },
+      "delegationRowsLost": "Voci di accesso condiviso che non è stato possibile ripristinare: {count}. Sono autorizzazioni, oppure preferiti o esclusioni dal patrimonio netto impostati da un altro utente su uno dei tuoi conti. Il conto non è nel backup, oppure la condivisione è stata rimossa. Condividi di nuovo il conto con quell'utente.",
+      "delegationRowsKept": "Voci di accesso condiviso mantenute: {count}. Le persone con cui condividi conti mantengono accesso, preferiti ed esclusioni dal patrimonio netto sui conti ripristinati.",
+      "severedReferences": "Alcune righe puntavano a dati che non sono nel backup. Sono state ripristinate senza quel collegamento:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "Trasferimenti da o verso un altro utente che hanno perso la transazione abbinata: {count}. Il lato dell'altro utente non è nel tuo backup.",
+        "accounts_institution_id": "Conti che hanno perso la propria istituzione: {count}. Il backup non la contiene. Scegli di nuovo l'istituzione nel conto.",
+        "budget_categories_bucket_id": "Categorie di budget che hanno perso il proprio gruppo: {count}. Contano come non assegnate.",
+        "other": "Righe che hanno perso un collegamento ({name}): {count}."
+      },
       "doneButton": "Fatto",
       "unlinkedBondSecuritiesList": "Titoli interessati: {symbols}.",
       "unlinkedBondSecuritiesMore": "e altri {count}",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "Righe KMyMoney sincronizzate",
         "deliveries": "Consegne di pacchi",
         "deliveryEvents": "Aggiornamenti dello stato di consegna"
-      },
-      "delegationRowsLost": "Voci di accesso condiviso che non è stato possibile ripristinare: {count}. Sono autorizzazioni, oppure preferiti o esclusioni dal patrimonio netto impostati da un altro utente su uno dei tuoi conti. Il conto non è nel backup, oppure la condivisione è stata rimossa. Condividi di nuovo il conto con quell'utente.",
-      "delegationRowsKept": "Voci di accesso condiviso mantenute: {count}. Le persone con cui condividi conti mantengono accesso, preferiti ed esclusioni dal patrimonio netto sui conti ripristinati.",
-      "severedReferences": "Alcune righe puntavano a dati che non sono nel backup. Sono state ripristinate senza quel collegamento:",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "Trasferimenti da o verso un altro utente che hanno perso la transazione abbinata: {count}. Il lato dell'altro utente non è nel tuo backup.",
-        "accounts_institution_id": "Conti che hanno perso la propria istituzione: {count}. Il backup non la contiene. Scegli di nuovo l'istituzione nel conto.",
-        "budget_categories_bucket_id": "Categorie di budget che hanno perso il proprio gruppo: {count}. Contano come non assegnate.",
-        "other": "Righe che hanno perso un collegamento ({name}): {count}."
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "Tutte",
         "new": "Nuove",
+        "possible_duplicate": "Possibili duplicati",
         "duplicate": "Già importate",
         "refused": "Rifiutate",
         "pending": "In sospeso",
         "before_cutoff": "Prima della data di inizio",
         "withCount": "{label} ({count})",
-        "excluded": "Eccezioni",
-        "possible_duplicate": "Possibili duplicati"
+        "excluded": "Eccezioni"
       },
       "outcome": {
         "new": "Nuova",
+        "possible_duplicate": "Possibile duplicato",
         "duplicate": "Già importata",
         "refused": "Rifiutata",
         "pending": "In sospeso",
         "before_cutoff": "Prima della data di inizio",
-        "excluded": "Eccezione",
-        "possible_duplicate": "Possibile duplicato"
+        "excluded": "Eccezione"
       },
       "refusal": {
         "missing_date": "Senza data",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "Fornitore di dati",
       "description": "Collega le banche in <bridge>SimpleFIN Bridge</bridge>, poi incolla qui un token di configurazione monouso. L’accesso è in sola lettura.",
       "openBridge": "Apri SimpleFIN Bridge",
@@ -2055,9 +2058,6 @@
       "stopTitle": "Interrompere la sincronizzazione di {bank}?",
       "stopBody": "Le associazioni e le transazioni esistenti vengono conservate.",
       "stop": "Interrompi sincronizzazione",
-      "stopped": "Sincronizzazione interrotta",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "Ricollega usando un nuovo token di configurazione.",
         "payment_required": "Controlla l’abbonamento SimpleFIN Bridge.",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge ha restituito dati non supportati. Aggiorna più tardi.",
         "unavailable": "SimpleFIN non ha risposto. Riprova più tardi."
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "Sincronizzazione interrotta",
       "resume": "Riprendi sincronizzazione",
       "lastKnownConnected": "SimpleFIN era connesso all’ultima verifica riuscita."
     }

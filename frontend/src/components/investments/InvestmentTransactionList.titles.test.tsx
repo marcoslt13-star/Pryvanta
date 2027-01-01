@@ -44,7 +44,8 @@ describe('InvestmentTransactionList with Brazilian titles', () => {
 
     expect(screen.getAllByRole('table')).toHaveLength(1);
     expect(screen.getByText('FUND DI')).toBeInTheDocument();
-    expect(screen.getByText('opening balance')).toBeInTheDocument();
+    expect(screen.getByText('Opening balance')).toBeInTheDocument();
+    expect(screen.queryByText('Buy')).not.toBeInTheDocument();
     expect(screen.queryByText('No investment transactions.')).not.toBeInTheDocument();
   });
 
@@ -62,5 +63,40 @@ describe('InvestmentTransactionList with Brazilian titles', () => {
     expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
     expect(screen.getByText('Delete entry')).toBeInTheDocument();
+  });
+
+  it('offers Edit and Delete on a fund balance, and says what deleting does', () => {
+    const balance = { assetId: 'a1', accountId: 'c1', valuationDate: '2026-12-31', grossBalance: 50, netBalance: 48 };
+    const entry = {
+      id: 'b1',
+      date: '2026-12-31',
+      accountId: 'c1',
+      action: 'BALANCE',
+      name: 'FUND DI',
+      currencyCode: 'BRL',
+      quantity: null,
+      price: null,
+      charges: null,
+      total: 50,
+      product: null,
+      opening: false,
+      loadId: null,
+      balance,
+    };
+
+    render(
+      <InvestmentTransactionList
+        transactions={[]}
+        accounts={[]}
+        isLoading={false}
+        onEdit={vi.fn()}
+        titles={{ failed: false, entries: [entry] } as never}
+      />,
+    );
+
+    expect(screen.getByText('Balance update')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(screen.getByText('Delete balance update')).toBeInTheDocument();
   });
 });

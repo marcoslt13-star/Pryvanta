@@ -1459,6 +1459,7 @@
     "discountsAbove": "Die Abzüge sind höher als der Bruttobetrag",
     "eventNotFound": "Bewegung nicht gefunden",
     "reverseLaterFirst": "Stornieren Sie zuerst die spätere Bewegung",
-    "loadHasMovements": "Die Käufe haben Bewegungen und können nicht rückgängig gemacht werden"
+    "loadHasMovements": "Die Käufe haben Bewegungen und können nicht rückgängig gemacht werden",
+    "balanceNotFound": "Saldo nicht gefunden"
   }
 }

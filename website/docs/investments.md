@@ -484,7 +484,9 @@ With the Brazilian market on, **+ New Transaction > Brazil investments** records
 
 A fund is redeemed at its average cost. A stock fund without come-cotas has its income tax estimated when you leave it blank; the statement's figure is the one to type when you have it.
 
-**Update balance**, the last transaction type, copies the statement's balances. For a fund it asks only for the date and the quota value.
+**Update balance**, the last transaction type, copies the statement's balances. For a fund, type the date and the quota value: **Gross** is worked out from your quotas and can be corrected to the statement's cents, and **Net** is copied from the statement. A blank net stays unknown, except for a stock fund without come-cotas, where it is estimated.
+
+Each fund update is listed under **Transactions** as **Balance update**. **Edit** changes it on the same date; **Delete** removes it and the balance before it applies again. To change the date, delete it and record it again.
 
 An account holds Brazilian securities or international investments, never both.
 
@@ -492,7 +494,7 @@ An account holds Brazilian securities or international investments, never both.
 
 On **Investments**, the securities appear in **Holdings by Account**, inside their account. **Market Value** is the gross balance from your statement and **Net Value** is what a redemption would pay today, with the taxes under it. **Gain/Loss** is net: net value, plus what you already received, less what you applied and paid. **% Per Year**, the first column, is that gain as a yearly rate, shown only after 90 days and with every date and balance known. A figure that is missing is named, never counted as zero.
 
-What you registered as already held also appears under **Transactions**: a purchase per line, and the interest already received as one line. These lines move no money, and a filtered list leaves them out.
+What you registered as already held also appears under **Transactions**: an **Opening balance** line per purchase, and the interest already received as one line. These lines move no money, and a filtered list leaves them out.
 
 Each of these lines has **Edit**, which opens the opening balance it belongs to, and **Delete**, which removes only that line.
 

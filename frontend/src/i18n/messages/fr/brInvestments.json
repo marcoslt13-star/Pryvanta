@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "Titres brésiliens",
+    "subtitle": "Les titres et fonds que vous détenez sur le marché brésilien.",
+    "newAsset": "+ Nouveau titre",
+    "searchPlaceholder": "Rechercher par nom, émetteur, taux ou type",
+    "modalTitleNew": "Nouveau titre",
+    "modalTitleNewKind": "Nouveau : {kind}",
+    "modalTitleEditKind": "Modifier : {kind}",
+    "chooseKind": "Que voulez-vous enregistrer ?",
+    "deleteTitle": "Supprimer le titre",
+    "deleteMessage": "Supprimer « {name} » ? Cette action est irréversible.",
+    "disabledTitle": "Le marché brésilien est désactivé",
+    "disabledText": "Activez « Placements du marché brésilien » dans les paramètres pour enregistrer vos titres.",
+    "openSettings": "Ouvrir les paramètres",
+    "toasts": {
+      "loadFailed": "Impossible de charger les titres",
+      "saveFailed": "Impossible d’enregistrer le titre",
+      "deleteFailed": "Impossible de supprimer le titre",
+      "created": "Titre créé",
+      "updated": "Titre mis à jour",
+      "deleted": "Titre supprimé",
+      "valuesFailed": "Impossible de charger les valeurs et quantités. Rechargez la page."
+    },
+    "count": "{count, plural, one {# titre} other {# titres}}"
+  },
+  "list": {
+    "empty": "Aucun titre",
+    "noMatch": "Aucun titre ne correspond à votre recherche",
+    "actions": "Actions",
+    "rate": "Taux",
+    "issuer": "Émetteur ou gérant",
+    "symbol": "Symbole",
+    "quantity": "Quantité",
+    "value": "Valeur",
+    "currency": "Devise",
+    "valueHelp": "Solde brut de votre relevé, cumulé sur les comptes.",
+    "itemName": "titres"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB, LCI ou LCA",
+      "text": "Titres émis par des banques"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "Certificat de créances de l’agro-industrie"
+    },
+    "fund": {
+      "title": "Fonds d’investissement",
+      "text": "Fonds que vous détenez"
+    }
+  },
+  "section": {
+    "title": "Titre",
+    "costs": "Frais",
+    "yield": "Rendement",
+    "issue": "Émission",
+    "fund": "Fonds",
+    "tax": "Impôt",
+    "redemption": "Rachat",
+    "details": "Plus de détails",
+    "optional": "(facultatif)"
+  },
+  "field": {
+    "product": "Type",
+    "name": "Nom",
+    "fundName": "Nom du fonds",
+    "yieldBase": "Indexé sur",
+    "coupon": "Verse des intérêts semestriels ?",
+    "conversionDate": "Date de conversion",
+    "maturityDate": "Échéance",
+    "brokerFeeKind": "Le courtier prélève-t-il des frais ?",
+    "brokerFeeAmount": "Montant des frais (R$)",
+    "brokerFeePercent": "Frais de courtage (%)",
+    "bankIssuer": "Émetteur",
+    "securitiser": "Société de titrisation",
+    "debtorName": "Société débitrice",
+    "issueNumber": "Numéro d’émission",
+    "series": "Série",
+    "issueDate": "Date d’émission",
+    "rateForm": "Forme du taux",
+    "rate": {
+      "CDI_PERCENT": "Pourcentage du CDI (%)",
+      "CDI_PLUS": "Taux : CDI + (% par an)",
+      "IPCA_PLUS": "Taux : IPCA + (% par an)",
+      "SELIC_PLUS": "Taux : Selic + (% par an)",
+      "PREFIXED": "Taux fixe (% par an)"
+    },
+    "interestPayment": "Paiement des intérêts",
+    "firstInterestDate": "Premier paiement d’intérêts",
+    "liquidity": "Liquidité",
+    "graceEndDate": "Fin de la période de blocage",
+    "principalRepayment": "Remboursement du capital",
+    "paymentSchedule": "Dates ou pourcentages des échéances",
+    "distributor": "Banque ou courtier vendeur",
+    "issuerRegistryNumber": "CNPJ de l’émetteur",
+    "securitiserRegistry": "CNPJ de la société de titrisation",
+    "code": "Code du titre",
+    "craCode": "Code du CRA",
+    "isin": "ISIN",
+    "nominalValue": "Valeur nominale",
+    "dayCount": "Base de calcul des jours",
+    "ipcaReference": "Mois de référence de l’IPCA",
+    "fgcCoverage": "Couvert par la garantie FGC",
+    "guarantee": "Garanties",
+    "trustee": "Agent fiduciaire",
+    "referenceDocument": "Document de référence",
+    "note": "Note",
+    "fundRegistryNumber": "CNPJ du fonds ou de la classe",
+    "fundCategory": "Catégorie",
+    "fundStructure": "Le relevé indique-t-il une classe ou sous-classe ?",
+    "fundClass": "Nom de la classe ou sous-classe",
+    "taxRegime": "Classification fiscale",
+    "comeCotas": "Impôt périodique du fonds (come-cotas)",
+    "quotationDays": "Cotation (jours)",
+    "settlementDays": "Paiement après cotation (jours)",
+    "administrator": "Administrateur",
+    "manager": "Gérant",
+    "anbimaCode": "Code ANBIMA",
+    "benchmark": "Indice de référence",
+    "riskRating": "Notation de risque",
+    "adminFeePercent": "Frais d’administration (% par an)",
+    "performanceFee": "Commission de performance",
+    "startDate": "Date de début",
+    "currencyCode": "Devise"
+  },
+  "hint": {
+    "conversion": "Début des versements mensuels. Donne l’année du nom.",
+    "bankIssuer": "Qui l’a émis, pas qui l’a vendu.",
+    "exemption": "Détermine l’exonération d’impôt sur le revenu.",
+    "securitiser": "La société qui a émis le CRA.",
+    "debtor": "Qui paie la dette, si identifié.",
+    "firstInterest": "Fixe les mois des paiements suivants.",
+    "fgc": "Pour information : ne change pas le gain.",
+    "fundName": "Tel qu’affiché sur le relevé.",
+    "taxRegime": "Indiqué dans le règlement ou la fiche.",
+    "quotation": "Jours avant la fixation de la valeur de la part.",
+    "settlement": "Jours avant l’arrivée de l’argent sur le compte.",
+    "quotaFee": "Pour information : déjà prélevé sur la part.",
+    "suggestedName": "Suggéré à la saisie. Vous pouvez le modifier.",
+    "ownName": "Un nom que vous avez choisi.",
+    "restoreName": "Utiliser la suggestion"
+  },
+  "form": {
+    "back": "Retour",
+    "submitCreate": "Créer le titre",
+    "submitUpdate": "Mettre à jour le titre"
+  },
+  "validation": {
+    "required": "Renseignez ce champ",
+    "cnpj": "CNPJ non valide",
+    "isin": "ISIN non valide",
+    "maturityAfterIssue": "L’échéance doit suivre l’émission",
+    "maturityAfterConversion": "L’échéance doit suivre la conversion",
+    "interestAfterIssue": "Le premier paiement doit suivre l’émission",
+    "interestByMaturity": "Le premier paiement doit avoir lieu au plus tard à l’échéance",
+    "graceByMaturity": "Le blocage doit se terminer au plus tard à l’échéance",
+    "check": "Vérifiez {count, plural, one {le champ signalé} other {les # champs signalés}}."
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "Fonds"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "Tesouro Prefixado à intérêts semestriels",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "Tesouro IPCA+ à intérêts semestriels",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "{rate} % du CDI",
+    "CDI_PLUS": "CDI + {rate} %",
+    "IPCA_PLUS": "IPCA + {rate} %",
+    "SELIC_PLUS": "Selic + {rate} %",
+    "PREFIXED": "{rate} % par an"
+  },
+  "option": {
+    "confirm": "À confirmer",
+    "yieldBase": {
+      "IPCA": "Inflation (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "Taux fixe (Prefixado)",
+      "RENDA_MAIS": "Retraite (RendA+)",
+      "EDUCA_MAIS": "Éducation (Educa+)"
+    },
+    "coupon": {
+      "NO": "Non",
+      "YES": "Oui"
+    },
+    "brokerFeeKind": {
+      "NONE": "Sans frais",
+      "PERCENT_YEAR": "Pourcentage par an",
+      "PERCENT_TRADE": "Pourcentage par opération",
+      "FIXED": "Montant fixe"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "% du CDI",
+      "CDI_PLUS": "CDI + taux",
+      "IPCA_PLUS": "IPCA + taux",
+      "PREFIXED": "Taux fixe"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "À l’échéance",
+      "MONTHLY": "Mensuel",
+      "QUARTERLY": "Trimestriel",
+      "SEMIANNUAL": "Tous les six mois",
+      "ANNUAL": "Annuel",
+      "OTHER": "Autre"
+    },
+    "liquidity": {
+      "AT_MATURITY": "À l’échéance",
+      "DAILY": "Quotidienne",
+      "AFTER_GRACE": "Après le blocage"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "À l’échéance",
+      "INSTALLMENTS": "Par tranches"
+    },
+    "dayCount": {
+      "BUS_252": "Jours ouvrés (252)",
+      "CAL_360": "Jours calendaires (360)",
+      "CAL_365": "Jours calendaires (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "Mois précédent",
+      "TWO_MONTHS_BEFORE": "Deux mois avant"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "Couvert",
+      "NOT_ELIGIBLE": "Non couvert"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "Obligataire",
+      "MULTIMARKET": "Multi-actifs",
+      "EQUITY": "Actions",
+      "FX": "Devise",
+      "OTHER": "Autre"
+    },
+    "fundStructure": {
+      "NONE": "Non",
+      "CLASS": "Classe",
+      "SUBCLASS": "Sous-classe"
+    },
+    "taxRegime": {
+      "LONG_TERM": "Long terme",
+      "SHORT_TERM": "Court terme",
+      "EQUITY": "Actions",
+      "EXEMPT": "Exonéré ou règle propre"
+    },
+    "comeCotas": {
+      "SUBJECT": "Soumis",
+      "NOT_SUBJECT": "Non soumis",
+      "NOT_APPLICABLE": "Sans objet"
+    }
+  },
+  "summary": {
+    "title": "Résumé",
+    "noName": "Pas encore de nom",
+    "notFilled": "Non renseigné",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "Intérêts sur",
+    "discounts": "Déductions du gain net",
+    "equityComeCotas": "Un fonds actions n’a généralement pas d’impôt périodique. Vérifiez son règlement."
+  },
+  "discount": {
+    "incomeTax": "Impôt sur le revenu",
+    "iof": "IOF",
+    "custodyFee": "Conservation B3",
+    "broker": "Courtier",
+    "otherFees": "Autres frais",
+    "principal": "Capital remboursé",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "Administration et performance"
+  },
+  "discountText": {
+    "regressive": "22,5 % à 15 % du rendement, selon la durée de détention de chaque achat.",
+    "regressiveCoupon": "22,5 % à 15 % du rendement, selon la durée de détention de chaque achat. Également retenu à chaque paiement d’intérêts.",
+    "exemptUnknown": "Saisissez la date d’émission pour le savoir.",
+    "fivePercent": "5 % du rendement.",
+    "exemptIfPaid": "Exonéré si l’achat a aussi été payé au plus tard le 31 décembre 2026. Ensuite, 5 %.",
+    "iofEarly": "Uniquement pour un rachat avant 30 jours.",
+    "iofZero": "Taux zéro.",
+    "custody": "0,20 % par an, prélevé à la vente, à l’échéance ou sur les intérêts.",
+    "custodySelic": "0,20 % par an au-delà de R$ 10 000 par personne.",
+    "custodyIncome": "Règle propre, avec une tranche exonérée sur le revenu mensuel.",
+    "toConfirm": "À confirmer",
+    "brokerNone": "Aucun frais.",
+    "brokerCharges": "Tel que saisi dans le formulaire.",
+    "none": "Aucun prévu.",
+    "notGain": "Pas un gain : c’est votre mise.",
+    "fundLong": "22,5 % à 15 % du rendement, selon la durée de détention.",
+    "fundShort": "22,5 % ou 20 % du rendement, selon la durée de détention.",
+    "fundEquity": "15 % du rendement, au rachat.",
+    "fundExempt": "Selon les documents du fonds.",
+    "comeCotasLong": "15 % en mai et novembre. Réduit vos parts et se déduit de l’impôt au rachat.",
+    "comeCotasShort": "20 % en mai et novembre. Réduit vos parts et se déduit de l’impôt au rachat.",
+    "comeCotas": "En mai et novembre. Réduit vos parts et se déduit de l’impôt au rachat.",
+    "noAdvance": "Aucun impôt anticipé.",
+    "alreadyInQuota": "Déjà prélevé sur la part. Non soustrait de nouveau."
+  },
+  "duplicate": {
+    "title": "Ce titre ressemble à un titre que vous avez déjà",
+    "hint": "Vous pouvez quand même l’enregistrer."
+  },
+  "positions": {
+    "assetsLink": "Titres",
+    "subtitle": "Les achats que vous détenez et les soldes affichés par votre établissement.",
+    "empty": "Aucun achat pour l’instant",
+    "emptyText": "Utilisez « Position initiale » pour saisir les titres que vous détenez déjà.",
+    "date": "Date d’achat",
+    "account": "Compte-titres",
+    "cost": "Prix de revient",
+    "gross": "Solde brut",
+    "net": "Solde net",
+    "balanceDate": "Date du solde",
+    "unknown": "Non renseigné",
+    "aggregate": "Position totale",
+    "interest": "Intérêts déjà reçus : {amount}",
+    "undo": "Annuler",
+    "undoTitle": "Annuler la position initiale",
+    "undoMessage": "Annuler la position initiale de « {name} » ? Ses achats et soldes sont supprimés.",
+    "undone": "Position initiale annulée",
+    "undoFailed": "Impossible d’annuler la position initiale",
+    "loadFailed": "Impossible de charger vos achats",
+    "edit": "Modifier"
+  },
+  "opening": {
+    "title": "Position initiale",
+    "asset": "Titre",
+    "account": "Compte-titres",
+    "choose": "Choisir...",
+    "mode": "Mode de saisie",
+    "purchases": "Une ligne par achat",
+    "aggregate": "Uniquement le total du jour",
+    "purchase": "Achat {number}",
+    "integralisation": "Date d’intégration",
+    "amount": "Montant investi",
+    "quantity": "Quantité",
+    "costs": "Frais d’achat",
+    "interest": "Intérêts nets déjà reçus",
+    "addPurchase": "+ Autre achat",
+    "removePurchase": "Retirer l’achat",
+    "noAccount": "Aucun compte-titres ouvert dans cette devise. Créez-en un dans Comptes.",
+    "review": "Vérifier",
+    "confirm": "Confirmer",
+    "count": "Achats",
+    "duplicates": "{count, plural, one {# achat semble déjà enregistré} other {# achats semblent déjà enregistrés}}",
+    "noMoney": "Aucun argent ne quitte un compte : ceci enregistre seulement ce que vous détenez.",
+    "saved": "Position initiale enregistrée",
+    "saveFailed": "Impossible d’enregistrer la position initiale",
+    "reviewFailed": "Vérifiez les données saisies",
+    "editTitle": "Modifier la position initiale",
+    "updated": "Position initiale mise à jour",
+    "rate": "Taux contractuel (%)"
+  },
+  "balances": {
+    "title": "Mettre à jour les soldes",
+    "text": "Recopiez les soldes du relevé. Un achat laissé vide ne change pas.",
+    "date": "Date du solde",
+    "save": "Enregistrer les soldes",
+    "saved": "Soldes enregistrés",
+    "saveFailed": "Impossible d’enregistrer les soldes"
+  },
+  "holdings": {
+    "netColumn": "Valeur nette",
+    "yearlyColumn": "% par an",
+    "taxes": "impôts {amount}",
+    "netCaption": "net",
+    "received": "dont {amount} reçus",
+    "since": "depuis le {date}",
+    "balanceOf": "solde au {date}",
+    "matures": "échéance {date}",
+    "missing": "Non renseigné",
+    "incomplete": "Incomplet",
+    "without": "sans {names}",
+    "market": "marché {amount}"
+  },
+  "entries": {
+    "title": "Titres brésiliens",
+    "loadFailed": "Impossible de charger les écritures de titres brésiliens",
+    "action": {
+      "FEE": "Autre dépense",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "Mise à jour du solde"
+    },
+    "opening": "position initiale",
+    "deleteTitle": "Supprimer l’écriture",
+    "deleteMessage": "Supprimer cette écriture de « {name} » ? S’il s’agit du seul achat de sa position initiale, les intérêts saisis avec lui sont aussi supprimés. Aucun argent n’entre ni ne sort d’un compte.",
+    "deleted": "Écriture supprimée",
+    "deleteFailed": "Impossible de supprimer l’écriture",
+    "net": "net {amount}",
+    "deleteBalanceTitle": "Supprimer la mise à jour du solde",
+    "deleteBalanceMessage": "Supprimer le solde saisi pour « {name} » à cette date ? Le solde précédent s’applique de nouveau. L’argent des comptes ne change pas."
+  },
+  "cards": {
+    "total": "Total des titres",
+    "types": "Types",
+    "issuers": "Émetteurs",
+    "currencies": "Devises"
+  },
+  "status": {
+    "label": "Statut",
+    "all": "Tous ({count})",
+    "active": "Actifs ({count})",
+    "inactive": "Inactifs ({count})"
+  },
+  "movement": {
+    "heading": "Placements Brésil",
+    "title": "Titre",
+    "type": "Type d’opération",
+    "account": "Compte-titres",
+    "choose": "Choisir...",
+    "types": {
+      "BUY": "Acheter",
+      "REDEMPTION": "Racheter",
+      "MATURITY": "Échéance",
+      "INTEREST": "Intérêts",
+      "AMORTISATION": "Remboursement de capital",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "Autres dépenses",
+      "BALANCE": "Mettre à jour le solde"
+    },
+    "date": "Date",
+    "integralisation": "Date de règlement de l’émission",
+    "quantity": "Quantité",
+    "quotas": "Parts",
+    "quotaValue": "Valeur de la part",
+    "contractedRate": "Taux contractuel",
+    "purchase": "Achat racheté",
+    "principal": "Capital remboursé",
+    "interestWith": "Intérêts versés avec",
+    "amount": "Montant",
+    "gross": "Montant brut",
+    "taxOrEstimate": "Impôt sur le revenu (vide : estimé)",
+    "costs": "Frais",
+    "fee": "Montant des frais",
+    "redeemedAll": "J’ai tout racheté",
+    "balanceLeft": "Solde brut restant",
+    "balanceGross": "Solde brut après (facultatif)",
+    "balanceNet": "Solde net après (facultatif)",
+    "fundsFrom": "Provenance des fonds",
+    "fundsTo": "Destination des fonds",
+    "noCash": "Historique seul",
+    "note": "Note",
+    "cashIn": "Entre sur le compte : {amount}",
+    "cashOut": "Sort du compte : {amount}",
+    "historyOnly": "Historique seul, aucun compte modifié : {amount}",
+    "applied": "Montant investi : de {before} à {after}",
+    "duplicate": "Une opération avec la même date et le même montant existe déjà.",
+    "quotasHeld": "Parts détenues : {quotas}",
+    "quotaBalance": "Solde brut : {amount}",
+    "submit": "Créer l’opération",
+    "saved": "Opération enregistrée",
+    "saveFailed": "Impossible d’enregistrer l’opération",
+    "previewFailed": "Impossible de vérifier ces chiffres"
+  },
+  "reversal": {
+    "action": "Contrepasser",
+    "title": "Contrepasser l’opération",
+    "text": "Contrepasse cette opération de {name} et retire son montant du compte. L’historique conserve les deux.",
+    "reason": "Motif",
+    "submit": "Contrepasser",
+    "done": "Opération contrepassée",
+    "failed": "Impossible de contrepasser l’opération"
+  }
+}

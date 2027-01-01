@@ -110,6 +110,7 @@ The widgets below are hidden by default and can be added with **Add Widget** in 
 | [Spending by Payee](#spending-by-payee) | Spending grouped by payee | Always |
 | [Monthly Spending Trend](#monthly-spending-trend) | Spending and income trended by month | Always |
 | [Income by Source](#income-by-source) | Income grouped by source, as a pie or bar chart | Always |
+| [Monthly Income](#monthly-income) | This month's scheduled and posted income beside what each Brazilian title yields | Always |
 | [Credit Utilization by Account](#credit-utilization) | Utilization for each credit account | Always |
 | [Total Credit Utilization](#credit-utilization) | Combined used vs available credit | Always |
 | [Sector Allocation](#investment-allocation-widgets) | Portfolio breakdown by sector | Investments only |
@@ -338,6 +339,15 @@ The Monthly Spending Trend widget (opt-in) trends your expenses and income month
 ![The Monthly Spending Trend widget](images/dashboard-monthly-spending-trend.png)
 
 ---
+
+## Monthly Income
+
+The Monthly Income widget (opt-in) is a donut of this month: your income, posted and still scheduled, and one slice per Brazilian title with its net yield and percentage a month. A title with a balance for both this month and the previous one shows its **actual** yield; otherwise it shows a **forecast** from the contracted rate and the CDI, IPCA or Selic. A blank rate is filled with the one published by the Central Bank of Brazil (IPCA: last 12 months); a rate you type in the widget settings wins. A forecast uses twelve equal months and calendar days and leaves out custody fees. A title that cannot be worked out is left out of the total and named under the chart with the reason.
+
+
+## Rates and quotes
+
+A full-width band with the euro and the dollar in reais, the CDI, the Selic and the 12-month IPCA, each with its date. The indexes come from the Central Bank of Brazil; a figure that cannot be obtained is shown as unavailable.
 
 ## Income by Source
 

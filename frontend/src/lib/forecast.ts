@@ -590,6 +590,35 @@ function generateAllOccurrences(
   return byId;
 }
 
+/** One money-in occurrence not posted yet. */
+export interface PendingIncome {
+  transaction: ScheduledTransaction;
+  /** In the schedule's currency; `null` while it cannot be worked out. */
+  amount: number | null;
+}
+
+/**
+ * The income still to be posted in the window, priced as the forecast prices it.
+ * Posting advances `nextDueDate`, so none of these is in a report yet.
+ */
+export function pendingIncomeOccurrences(
+  transactions: ScheduledTransaction[],
+  startDate: Date,
+  endDate: Date,
+): PendingIncome[] {
+  const byId = generateAllOccurrences(transactions, startDate, endDate);
+  return transactions
+    .filter((transaction) => !isTransfer(transaction) && !transaction.isInvestment)
+    .flatMap((transaction) =>
+      (byId.get(transaction.id) ?? [])
+        .filter((occurrence) => occurrence.unknown || occurrence.amount > 0)
+        .map((occurrence) => ({
+          transaction,
+          amount: occurrence.unknown ? null : occurrence.amount,
+        })),
+    );
+}
+
 /**
  * Every occurrence of one schedule in the window, as the day it falls on (an
  * override's date when it moved it) and the recurrence slot it came from (the

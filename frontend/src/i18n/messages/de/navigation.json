@@ -28,6 +28,7 @@
   "help": "Hilfe",
   "userManagement": "Benutzerverwaltung",
   "notificationSettings": "Benachrichtigungseinstellungen",
+  "backups": "Sicherungen",
   "settings": "Einstellungen",
   "logout": "Abmelden",
   "closeMenu": "Menü schließen",
@@ -36,7 +37,6 @@
   "more": "Mehr",
   "loggedOut": "Erfolgreich abgemeldet",
   "logoutNotConfirmed": "Nur auf diesem Gerät abgemeldet — der Server hat es nicht bestätigt. Beachten Sie den Hinweis auf dem Anmeldebildschirm.",
-  "backups": "Sicherungen",
   "sharedExpenses": "Gemeinsame Ausgaben",
   "commandPalette": {
     "title": "Befehlspalette",
@@ -98,5 +98,8 @@
     "find": "Alles finden",
     "balanceAccount": "Konto abgleichen",
     "importStatement": "Kontoauszug importieren"
-  }
+  },
+  "brAssets": "Brasilianische Wertpapiere",
+  "securitiesStocks": "Aktien und ETFs",
+  "securitiesBrazil": "Brasilien"
 }

@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "Brezilya menkul kıymetleri",
+    "subtitle": "Brezilya piyasasında sahip olduğunuz kıymetler ve fonlar.",
+    "newAsset": "+ Yeni kıymet",
+    "searchPlaceholder": "Ad, ihraççı, oran veya türe göre ara",
+    "modalTitleNew": "Yeni kıymet",
+    "modalTitleNewKind": "Yeni: {kind}",
+    "modalTitleEditKind": "Düzenle: {kind}",
+    "chooseKind": "Neyi kaydetmek istiyorsunuz?",
+    "deleteTitle": "Kıymeti sil",
+    "deleteMessage": "\"{name}\" silinsin mi? Bu işlem geri alınamaz.",
+    "disabledTitle": "Brezilya piyasası kapalı",
+    "disabledText": "Kıymet kaydetmek için Ayarlar'da \"Brezilya piyasası yatırımları\"nı açın.",
+    "openSettings": "Ayarları aç",
+    "toasts": {
+      "loadFailed": "Kıymetler yüklenemedi",
+      "saveFailed": "Kıymet kaydedilemedi",
+      "deleteFailed": "Kıymet silinemedi",
+      "created": "Kıymet oluşturuldu",
+      "updated": "Kıymet güncellendi",
+      "deleted": "Kıymet silindi",
+      "valuesFailed": "Değerler ve miktarlar yüklenemedi. Sayfayı yenileyin."
+    },
+    "count": "{count, plural, one {# kıymet} other {# kıymet}}"
+  },
+  "list": {
+    "empty": "Kıymet yok",
+    "noMatch": "Aramanızla eşleşen kıymet yok",
+    "actions": "İşlemler",
+    "rate": "Oran",
+    "issuer": "İhraççı veya yönetici",
+    "symbol": "Sembol",
+    "quantity": "Miktar",
+    "value": "Değer",
+    "currency": "Para birimi",
+    "valueHelp": "Ekstrenizdeki brüt bakiye, hesaplar toplamı.",
+    "itemName": "kıymetler"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB, LCI veya LCA",
+      "text": "Bankaların ihraç ettiği kıymetler"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "Tarım sektörü alacak sertifikası"
+    },
+    "fund": {
+      "title": "Yatırım fonu",
+      "text": "Sahip olduğunuz fonlar"
+    }
+  },
+  "section": {
+    "title": "Kıymet",
+    "costs": "Maliyetler",
+    "yield": "Getiri",
+    "issue": "İhraç",
+    "fund": "Fon",
+    "tax": "Vergi",
+    "redemption": "İtfa",
+    "details": "Daha fazla ayrıntı",
+    "optional": "(isteğe bağlı)"
+  },
+  "field": {
+    "product": "Tür",
+    "name": "Ad",
+    "fundName": "Fon adı",
+    "yieldBase": "Getiri dayanağı",
+    "coupon": "Altı ayda bir faiz öder mi?",
+    "conversionDate": "Dönüşüm tarihi",
+    "maturityDate": "Vade",
+    "brokerFeeKind": "Aracı kurum ücret alıyor mu?",
+    "brokerFeeAmount": "Ücret tutarı (R$)",
+    "brokerFeePercent": "Aracı ücreti (%)",
+    "bankIssuer": "İhraççı",
+    "securitiser": "Menkulleştirme şirketi",
+    "debtorName": "Borçlu şirket",
+    "issueNumber": "İhraç numarası",
+    "series": "Seri",
+    "issueDate": "İhraç tarihi",
+    "rateForm": "Oran biçimi",
+    "rate": {
+      "CDI_PERCENT": "CDI yüzdesi (%)",
+      "CDI_PLUS": "Oran: CDI + (yıllık %)",
+      "IPCA_PLUS": "Oran: IPCA + (yıllık %)",
+      "SELIC_PLUS": "Oran: Selic + (yıllık %)",
+      "PREFIXED": "Sabit oran (yıllık %)"
+    },
+    "interestPayment": "Faiz ödemesi",
+    "firstInterestDate": "İlk faiz ödemesi",
+    "liquidity": "Likidite",
+    "graceEndDate": "Bekleme süresi sonu",
+    "principalRepayment": "Anapara iadesi",
+    "paymentSchedule": "Taksit tarihleri veya yüzdeleri",
+    "distributor": "Satan banka veya aracı kurum",
+    "issuerRegistryNumber": "İhraççı CNPJ",
+    "securitiserRegistry": "Menkulleştirme şirketi CNPJ",
+    "code": "Kıymet kodu",
+    "craCode": "CRA kodu",
+    "isin": "ISIN",
+    "nominalValue": "Nominal değer",
+    "dayCount": "Gün sayımı",
+    "ipcaReference": "IPCA referans ayı",
+    "fgcCoverage": "FGC garantisi kapsamında",
+    "guarantee": "Teminatlar",
+    "trustee": "Yediemin",
+    "referenceDocument": "Referans belge",
+    "note": "Not",
+    "fundRegistryNumber": "Fon veya sınıf CNPJ",
+    "fundCategory": "Kategori",
+    "fundStructure": "Ekstre bir sınıf veya alt sınıf gösteriyor mu?",
+    "fundClass": "Sınıf veya alt sınıf adı",
+    "taxRegime": "Vergi sınıflandırması",
+    "comeCotas": "Dönemsel fon vergisi (come-cotas)",
+    "quotationDays": "Fiyatlama (gün)",
+    "settlementDays": "Fiyatlama sonrası ödeme (gün)",
+    "administrator": "Yönetim şirketi",
+    "manager": "Portföy yöneticisi",
+    "anbimaCode": "ANBIMA kodu",
+    "benchmark": "Karşılaştırma ölçütü",
+    "riskRating": "Risk derecesi",
+    "adminFeePercent": "Yönetim ücreti (yıllık %)",
+    "performanceFee": "Performans ücreti",
+    "startDate": "Başlangıç tarihi",
+    "currencyCode": "Para birimi"
+  },
+  "hint": {
+    "conversion": "Aylık ödemelerin başladığı zaman. Addaki yılı belirler.",
+    "bankIssuer": "Satan değil, ihraç eden.",
+    "exemption": "Gelir vergisi muafiyetini belirler.",
+    "securitiser": "CRA'yı ihraç eden şirket.",
+    "debtor": "Borcu ödeyen, biliniyorsa.",
+    "firstInterest": "Sonraki ödemelerin aylarını belirler.",
+    "fgc": "Bilgi amaçlı: kazancı değiştirmez.",
+    "fundName": "Ekstrede göründüğü gibi.",
+    "taxRegime": "Kurallarda veya bilgi formunda yazar.",
+    "quotation": "Pay değeri belirlenene kadar gün.",
+    "settlement": "Para hesaba geçene kadar gün.",
+    "quotaFee": "Bilgi amaçlı: paydan zaten düşülmüş.",
+    "suggestedName": "Doldururken önerilir. Değiştirebilirsiniz.",
+    "ownName": "Sizin seçtiğiniz bir ad.",
+    "restoreName": "Öneriyi kullan"
+  },
+  "form": {
+    "back": "Geri",
+    "submitCreate": "Kıymet oluştur",
+    "submitUpdate": "Kıymeti güncelle"
+  },
+  "validation": {
+    "required": "Bu alanı doldurun",
+    "cnpj": "Geçerli bir CNPJ değil",
+    "isin": "Geçerli bir ISIN değil",
+    "maturityAfterIssue": "Vade ihraç tarihinden sonra olmalı",
+    "maturityAfterConversion": "Vade dönüşüm tarihinden sonra olmalı",
+    "interestAfterIssue": "İlk ödeme ihraç tarihinden sonra olmalı",
+    "interestByMaturity": "İlk ödeme en geç vadede olmalı",
+    "graceByMaturity": "Bekleme süresi en geç vadede bitmeli",
+    "check": "{count, plural, one {İşaretli alanı} other {İşaretli # alanı}} kontrol edin."
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "Fon"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "Altı ayda bir faizli Tesouro Prefixado",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "Altı ayda bir faizli Tesouro IPCA+",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "CDI'nin %{rate} kadarı",
+    "CDI_PLUS": "CDI + %{rate}",
+    "IPCA_PLUS": "IPCA + %{rate}",
+    "SELIC_PLUS": "Selic + %{rate}",
+    "PREFIXED": "yıllık %{rate}"
+  },
+  "option": {
+    "confirm": "Teyit edilecek",
+    "yieldBase": {
+      "IPCA": "Enflasyon (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "Sabit oran (Prefixado)",
+      "RENDA_MAIS": "Emeklilik (RendA+)",
+      "EDUCA_MAIS": "Eğitim (Educa+)"
+    },
+    "coupon": {
+      "NO": "Hayır",
+      "YES": "Evet"
+    },
+    "brokerFeeKind": {
+      "NONE": "Ücret yok",
+      "PERCENT_YEAR": "Yıllık yüzde",
+      "PERCENT_TRADE": "İşlem başına yüzde",
+      "FIXED": "Sabit tutar"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "CDI %",
+      "CDI_PLUS": "CDI + oran",
+      "IPCA_PLUS": "IPCA + oran",
+      "PREFIXED": "Sabit oran"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "Vadede",
+      "MONTHLY": "Aylık",
+      "QUARTERLY": "Üç aylık",
+      "SEMIANNUAL": "Altı ayda bir",
+      "ANNUAL": "Yıllık",
+      "OTHER": "Diğer"
+    },
+    "liquidity": {
+      "AT_MATURITY": "Vadede",
+      "DAILY": "Günlük",
+      "AFTER_GRACE": "Bekleme süresinden sonra"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "Vadede",
+      "INSTALLMENTS": "Taksitle"
+    },
+    "dayCount": {
+      "BUS_252": "İş günü (252)",
+      "CAL_360": "Takvim günü (360)",
+      "CAL_365": "Takvim günü (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "Önceki ay",
+      "TWO_MONTHS_BEFORE": "İki ay önce"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "Kapsamda",
+      "NOT_ELIGIBLE": "Kapsam dışı"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "Sabit getirili",
+      "MULTIMARKET": "Karma",
+      "EQUITY": "Hisse senedi",
+      "FX": "Para birimi",
+      "OTHER": "Diğer"
+    },
+    "fundStructure": {
+      "NONE": "Hayır",
+      "CLASS": "Sınıf",
+      "SUBCLASS": "Alt sınıf"
+    },
+    "taxRegime": {
+      "LONG_TERM": "Uzun vadeli",
+      "SHORT_TERM": "Kısa vadeli",
+      "EQUITY": "Hisse senedi",
+      "EXEMPT": "Muaf veya özel kural"
+    },
+    "comeCotas": {
+      "SUBJECT": "Tabi",
+      "NOT_SUBJECT": "Tabi değil",
+      "NOT_APPLICABLE": "Uygulanmaz"
+    }
+  },
+  "summary": {
+    "title": "Özet",
+    "noName": "Henüz adsız",
+    "notFilled": "Doldurulmadı",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "Faiz tabanı",
+    "discounts": "Net kazançtan kesintiler",
+    "equityComeCotas": "Hisse fonunda genellikle dönemsel vergi yoktur. Kurallarını kontrol edin."
+  },
+  "discount": {
+    "incomeTax": "Gelir vergisi",
+    "iof": "IOF",
+    "custodyFee": "B3 saklama",
+    "broker": "Aracı kurum",
+    "otherFees": "Diğer ücretler",
+    "principal": "İade edilen anapara",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "Yönetim ve performans"
+  },
+  "discountText": {
+    "regressive": "Her alışın elde tutma süresine göre getirinin %22,5 ile %15'i.",
+    "regressiveCoupon": "Her alışın elde tutma süresine göre getirinin %22,5 ile %15'i. Her faiz ödemesinde de kesilir.",
+    "exemptUnknown": "Öğrenmek için ihraç tarihini girin.",
+    "fivePercent": "Getirinin %5'i.",
+    "exemptIfPaid": "Alış da 31 Aralık 2026'ya kadar ödendiyse muaf. Sonrası %5.",
+    "iofEarly": "Yalnızca 30 gün içindeki itfada.",
+    "iofZero": "Sıfır oran.",
+    "custody": "Yıllık %0,20; satışta, vadede veya faizde alınır.",
+    "custodySelic": "Kişi başı R$ 10.000 üzerine yıllık %0,20.",
+    "custodyIncome": "Aylık gelirde muaf dilimli özel kural.",
+    "toConfirm": "Teyit edilecek",
+    "brokerNone": "Ücretsiz.",
+    "brokerCharges": "Formda belirtildiği gibi.",
+    "none": "Beklenmiyor.",
+    "notGain": "Kazanç değil: yatırdığınız para.",
+    "fundLong": "Elde tutma süresine göre getirinin %22,5 ile %15'i.",
+    "fundShort": "Elde tutma süresine göre getirinin %22,5 veya %20'si.",
+    "fundEquity": "İtfada getirinin %15'i.",
+    "fundExempt": "Fon belgelerinde yazdığı gibi.",
+    "comeCotasLong": "Mayıs ve kasımda %15. Paylarınızı azaltır ve itfadaki vergiden düşülür.",
+    "comeCotasShort": "Mayıs ve kasımda %20. Paylarınızı azaltır ve itfadaki vergiden düşülür.",
+    "comeCotas": "Mayıs ve kasımda. Paylarınızı azaltır ve itfadaki vergiden düşülür.",
+    "noAdvance": "Peşin vergi yok.",
+    "alreadyInQuota": "Paydan zaten düşülmüş. Tekrar çıkarılmaz."
+  },
+  "duplicate": {
+    "title": "Bu, zaten sahip olduğunuz bir kıymete benziyor",
+    "hint": "Yine de kaydedebilirsiniz."
+  },
+  "positions": {
+    "assetsLink": "Kıymetler",
+    "subtitle": "Mevcut alışlarınız ve kurumunuzun gösterdiği bakiyeler.",
+    "empty": "Henüz alış yok",
+    "emptyText": "Elinizdeki kıymetleri \"Açılış pozisyonu\" ile girin.",
+    "date": "Alış tarihi",
+    "account": "Aracı kurum hesabı",
+    "cost": "Maliyet",
+    "gross": "Brüt bakiye",
+    "net": "Net bakiye",
+    "balanceDate": "Bakiye tarihi",
+    "unknown": "Belirtilmedi",
+    "aggregate": "Toplam pozisyon",
+    "interest": "Alınan faiz: {amount}",
+    "undo": "Geri al",
+    "undoTitle": "Açılış pozisyonunu geri al",
+    "undoMessage": "\"{name}\" açılış pozisyonu geri alınsın mı? Alışları ve bakiyeleri silinir.",
+    "undone": "Açılış pozisyonu geri alındı",
+    "undoFailed": "Açılış pozisyonu geri alınamadı",
+    "loadFailed": "Alışlarınız yüklenemedi",
+    "edit": "Düzenle"
+  },
+  "opening": {
+    "title": "Açılış pozisyonu",
+    "asset": "Kıymet",
+    "account": "Aracı kurum hesabı",
+    "choose": "Seçin...",
+    "mode": "Nasıl girilecek",
+    "purchases": "Alış başına bir satır",
+    "aggregate": "Yalnızca bugünkü toplam",
+    "purchase": "Alış {number}",
+    "integralisation": "Ödeme tarihi",
+    "amount": "Yatırılan tutar",
+    "quantity": "Miktar",
+    "costs": "Alış masrafları",
+    "interest": "Alınan net faiz",
+    "addPurchase": "+ Başka alış",
+    "removePurchase": "Alışı kaldır",
+    "noAccount": "Bu para biriminde açık aracı kurum hesabı yok. Hesaplar'dan oluşturun.",
+    "review": "İncele",
+    "confirm": "Onayla",
+    "count": "Alışlar",
+    "duplicates": "{count, plural, one {# alış zaten kayıtlı görünüyor} other {# alış zaten kayıtlı görünüyor}}",
+    "noMoney": "Hiçbir hesaptan para çıkmaz: yalnızca elinizdekini kaydeder.",
+    "saved": "Açılış pozisyonu kaydedildi",
+    "saveFailed": "Açılış pozisyonu kaydedilemedi",
+    "reviewFailed": "Girilen verileri kontrol edin",
+    "editTitle": "Açılış pozisyonunu düzenle",
+    "updated": "Açılış pozisyonu güncellendi",
+    "rate": "Sözleşme oranı (%)"
+  },
+  "balances": {
+    "title": "Bakiyeleri güncelle",
+    "text": "Bakiyeleri ekstreden kopyalayın. Boş bırakılan alış değişmez.",
+    "date": "Bakiye tarihi",
+    "save": "Bakiyeleri kaydet",
+    "saved": "Bakiyeler kaydedildi",
+    "saveFailed": "Bakiyeler kaydedilemedi"
+  },
+  "holdings": {
+    "netColumn": "Net değer",
+    "yearlyColumn": "Yıllık %",
+    "taxes": "vergiler {amount}",
+    "netCaption": "net",
+    "received": "alınan {amount} dahil",
+    "since": "{date} tarihinden beri",
+    "balanceOf": "{date} bakiyesi",
+    "matures": "vade {date}",
+    "missing": "Belirtilmedi",
+    "incomplete": "Eksik",
+    "without": "{names} hariç",
+    "market": "piyasa {amount}"
+  },
+  "entries": {
+    "title": "Brezilya menkul kıymetleri",
+    "loadFailed": "Brezilya kıymeti kayıtları yüklenemedi",
+    "action": {
+      "FEE": "Diğer gider",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "Bakiye güncellemesi"
+    },
+    "opening": "açılış pozisyonu",
+    "deleteTitle": "Kaydı sil",
+    "deleteMessage": "\"{name}\" için bu kayıt silinsin mi? Açılış pozisyonunun tek alışıysa, onunla girilen faiz de silinir. Para hareketi olmaz.",
+    "deleted": "Kayıt silindi",
+    "deleteFailed": "Kayıt silinemedi",
+    "net": "net {amount}",
+    "deleteBalanceTitle": "Bakiye güncellemesini sil",
+    "deleteBalanceMessage": "\"{name}\" için bu tarihte girilen bakiye silinsin mi? Önceki bakiye yeniden geçerli olur. Hesap parası değişmez."
+  },
+  "cards": {
+    "total": "Toplam kıymet",
+    "types": "Türler",
+    "issuers": "İhraççılar",
+    "currencies": "Para birimleri"
+  },
+  "status": {
+    "label": "Durum",
+    "all": "Tümü ({count})",
+    "active": "Etkin ({count})",
+    "inactive": "Pasif ({count})"
+  },
+  "movement": {
+    "heading": "Brezilya yatırımları",
+    "title": "Kıymet",
+    "type": "İşlem türü",
+    "account": "Aracı kurum hesabı",
+    "choose": "Seçin...",
+    "types": {
+      "BUY": "Al",
+      "REDEMPTION": "İtfa et",
+      "MATURITY": "Vade",
+      "INTEREST": "Faiz",
+      "AMORTISATION": "Sermaye iadesi",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "Diğer giderler",
+      "BALANCE": "Bakiyeyi güncelle"
+    },
+    "date": "Tarih",
+    "integralisation": "İhraç takas tarihi",
+    "quantity": "Miktar",
+    "quotas": "Paylar",
+    "quotaValue": "Pay değeri",
+    "contractedRate": "Sözleşme oranı",
+    "purchase": "İtfa edilen alış",
+    "principal": "İade edilen anapara",
+    "interestWith": "Birlikte ödenen faiz",
+    "amount": "Tutar",
+    "gross": "Brüt tutar",
+    "taxOrEstimate": "Gelir vergisi (boş: tahmini)",
+    "costs": "Maliyetler",
+    "fee": "Ücret tutarı",
+    "redeemedAll": "Tamamını itfa ettim",
+    "balanceLeft": "Kalan brüt bakiye",
+    "balanceGross": "Sonraki brüt bakiye (isteğe bağlı)",
+    "balanceNet": "Sonraki net bakiye (isteğe bağlı)",
+    "fundsFrom": "Paranın kaynağı",
+    "fundsTo": "Paranın hedefi",
+    "noCash": "Yalnızca geçmiş",
+    "note": "Not",
+    "cashIn": "Hesaba girer: {amount}",
+    "cashOut": "Hesaptan çıkar: {amount}",
+    "historyOnly": "Yalnızca geçmiş, hiçbir hesap değişmez: {amount}",
+    "applied": "Yatırılan tutar: {before} → {after}",
+    "duplicate": "Aynı tarih ve tutarda bir hareket zaten var.",
+    "quotasHeld": "Eldeki paylar: {quotas}",
+    "quotaBalance": "Brüt bakiye: {amount}",
+    "submit": "İşlem oluştur",
+    "saved": "Hareket kaydedildi",
+    "saveFailed": "Hareket kaydedilemedi",
+    "previewFailed": "Bu rakamlar kontrol edilemedi"
+  },
+  "reversal": {
+    "action": "Ters kayıt",
+    "title": "Hareketi tersine çevir",
+    "text": "{name} için bu hareketi tersine çevirir ve parasını hesaptan geri alır. Geçmiş ikisini de tutar.",
+    "reason": "Neden",
+    "submit": "Ters kayıt",
+    "done": "Hareket tersine çevrildi",
+    "failed": "Hareket tersine çevrilemedi"
+  }
+}

@@ -1459,6 +1459,7 @@
     "discountsAbove": "Le trattenute superano l’importo lordo",
     "eventNotFound": "Movimento non trovato",
     "reverseLaterFirst": "Storna prima il movimento successivo",
-    "loadHasMovements": "Gli acquisti hanno movimenti e non si può annullare"
+    "loadHasMovements": "Gli acquisti hanno movimenti e non si può annullare",
+    "balanceNotFound": "Saldo non trovato"
   }
 }

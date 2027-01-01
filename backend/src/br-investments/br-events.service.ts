@@ -13,6 +13,7 @@ import { activeEvents, BrLot, replayLots } from "./br-ledger.rules";
 import { assertBrazilMarketEnabled } from "./br-market.util";
 import { assertBalancesConsistent } from "./br-position.rules";
 import { assertAccountAccepts } from "./br-positions.service";
+import { BrFundBalance, fundBalanceList } from "./br-fund-balance.rules";
 import { quotaBalances } from "./br-quota-balance.rules";
 import { BrSummary, Flow, summarize, yearlyRate } from "./br-summary.rules";
 import {
@@ -65,6 +66,7 @@ export interface BrPortfolioTotals {
 export interface BrPortfolio {
   titles: BrPortfolioTitle[];
   events: BrPortfolioEvent[];
+  balances: BrFundBalance[];
   totals: BrPortfolioTotals;
 }
 
@@ -116,6 +118,7 @@ interface Rows {
   allocations: BrEventAllocation[];
   valuations: BrValuation[];
   loads: BrOpeningLoad[];
+  fundAssetIds: Set<string>;
 }
 
 @Injectable()
@@ -540,6 +543,13 @@ export class BrEventsService {
       allocations: await m.getRepository(BrEventAllocation).find({ where }),
       valuations: await m.getRepository(BrValuation).find({ where }),
       loads: await m.getRepository(BrOpeningLoad).find({ where }),
+      fundAssetIds: new Set(
+        (
+          await m
+            .getRepository(BrAsset)
+            .find({ where: { userId, product: "FUND" } })
+        ).map((asset) => asset.id),
+      ),
     };
   }
 
@@ -574,6 +584,7 @@ export class BrEventsService {
     const active = new Set(activeEvents(rows.events).map((e) => e.id));
     return {
       titles,
+      balances: fundBalanceList(rows, rows.fundAssetIds),
       events: rows.events
         .filter((e) => e.eventType !== "REVERSAL")
         .map((e) => ({

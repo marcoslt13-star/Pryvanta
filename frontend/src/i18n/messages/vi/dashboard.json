@@ -773,5 +773,45 @@
     "viewDiagram": "Biểu đồ",
     "viewTable": "Bảng"
   },
-  "accountsLoadFailed": "Không thể tải các tài khoản của bạn nên không thể hiển thị tiện ích này. Hãy tải lại bảng điều khiển để thử lại."
+  "accountsLoadFailed": "Không thể tải các tài khoản của bạn nên không thể hiển thị tiện ích này. Hãy tải lại bảng điều khiển để thử lại.",
+  "monthlyIncome": {
+    "title": "Thu nhập hàng tháng",
+    "total": "Tổng ròng",
+    "empty": "Không có thu nhập trong tháng này.",
+    "loadFailed": "Không thể tải thu nhập.",
+    "partial": "Không tính vào tổng:",
+    "realized": "thực tế",
+    "forecast": "dự báo",
+    "mixed": "thực tế và dự báo",
+    "perMonth": "{amount} · {percent}",
+    "other": "Thu nhập theo lịch",
+    "cdi": "CDI dự kiến (% năm)",
+    "ipca": "IPCA dự kiến (% năm)",
+    "selic": "Selic dự kiến (% năm)",
+    "indexHint": "Để trống sẽ dùng lãi suất do Ngân hàng Trung ương Brazil công bố (IPCA: 12 tháng gần nhất).",
+    "negative": "Âm trong tháng này: {names}",
+    "missing": {
+      "balance": "không có số dư hiện tại",
+      "rate": "không có lãi suất hợp đồng",
+      "cdi": "nhập CDI dự kiến trong cài đặt tiện ích",
+      "ipca": "nhập IPCA dự kiến trong cài đặt tiện ích",
+      "selic": "nhập Selic dự kiến trong cài đặt tiện ích",
+      "date": "thiếu ngày mua hoặc ngày phát hành",
+      "iof": "mua chưa đến 30 ngày (không ước tính IOF)",
+      "tax": "sản phẩm chưa có quy tắc thuế được xác nhận",
+      "income": "một phần thu nhập không quy đổi được",
+      "scheduled": "không đọc được hết các giao dịch theo lịch",
+      "exchange": "không có tỷ giá"
+    }
+  },
+  "marketRates": {
+    "title": "Tỷ giá và lãi suất",
+    "eur": "Euro",
+    "usd": "Đô la",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 tháng)",
+    "unavailable": "Không có sẵn",
+    "loadFailed": "Không tải được lãi suất."
+  }
 }

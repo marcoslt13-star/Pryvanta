@@ -773,5 +773,45 @@
     "viewDiagram": "[XX-Diagram-XX]",
     "viewTable": "[XX-Table-XX]"
   },
-  "accountsLoadFailed": "[XX-Couldn't load your accounts, so this widget can't be shown. Reload the dashboard to try again.-XX]"
+  "accountsLoadFailed": "[XX-Couldn't load your accounts, so this widget can't be shown. Reload the dashboard to try again.-XX]",
+  "monthlyIncome": {
+    "title": "[XX-Monthly income-XX]",
+    "total": "[XX-Net total-XX]",
+    "empty": "[XX-No income this month.-XX]",
+    "loadFailed": "[XX-The income could not be loaded.-XX]",
+    "partial": "[XX-Left out of the total:-XX]",
+    "realized": "[XX-actual-XX]",
+    "forecast": "[XX-forecast-XX]",
+    "mixed": "[XX-actual and forecast-XX]",
+    "perMonth": "[XX-{amount} · {percent}-XX]",
+    "other": "[XX-Scheduled income-XX]",
+    "cdi": "[XX-Expected CDI (% a year)-XX]",
+    "ipca": "[XX-Expected IPCA (% a year)-XX]",
+    "selic": "[XX-Expected Selic (% a year)-XX]",
+    "indexHint": "[XX-Blank uses the rate published by the Central Bank of Brazil (IPCA: last 12 months).-XX]",
+    "negative": "[XX-Negative this month: {names}-XX]",
+    "missing": {
+      "balance": "[XX-no current balance-XX]",
+      "rate": "[XX-no contracted rate-XX]",
+      "cdi": "[XX-enter the expected CDI in the widget settings-XX]",
+      "ipca": "[XX-enter the expected IPCA in the widget settings-XX]",
+      "selic": "[XX-enter the expected Selic in the widget settings-XX]",
+      "date": "[XX-a purchase or issue date is missing-XX]",
+      "iof": "[XX-bought less than 30 days ago (IOF is not estimated)-XX]",
+      "tax": "[XX-no confirmed tax rule for this product-XX]",
+      "income": "[XX-some income could not be converted-XX]",
+      "scheduled": "[XX-scheduled transactions could not be read in full-XX]",
+      "exchange": "[XX-no exchange rate-XX]"
+    }
+  },
+  "marketRates": {
+    "title": "[XX-Rates and quotes-XX]",
+    "eur": "[XX-Euro-XX]",
+    "usd": "[XX-Dollar-XX]",
+    "cdi": "[XX-CDI-XX]",
+    "selic": "[XX-Selic-XX]",
+    "ipca": "[XX-IPCA (12 months)-XX]",
+    "unavailable": "[XX-Unavailable-XX]",
+    "loadFailed": "[XX-Could not load the rates.-XX]"
+  }
 }

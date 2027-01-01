@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "ブラジル証券",
+    "subtitle": "ブラジル市場で保有する証券とファンド。",
+    "newAsset": "+ 新しい証券",
+    "searchPlaceholder": "名称、発行体、利率、種類で検索",
+    "modalTitleNew": "新しい証券",
+    "modalTitleNewKind": "新規: {kind}",
+    "modalTitleEditKind": "編集: {kind}",
+    "chooseKind": "何を登録しますか?",
+    "deleteTitle": "証券を削除",
+    "deleteMessage": "「{name}」を削除しますか?元に戻せません。",
+    "disabledTitle": "ブラジル市場はオフです",
+    "disabledText": "証券を登録するには設定で「ブラジル市場の投資」をオンにしてください。",
+    "openSettings": "設定を開く",
+    "toasts": {
+      "loadFailed": "証券を読み込めませんでした",
+      "saveFailed": "証券を保存できませんでした",
+      "deleteFailed": "証券を削除できませんでした",
+      "created": "証券を作成しました",
+      "updated": "証券を更新しました",
+      "deleted": "証券を削除しました",
+      "valuesFailed": "評価額と数量を読み込めませんでした。ページを再読み込みしてください。"
+    },
+    "count": "{count, plural, other {#件の証券}}"
+  },
+  "list": {
+    "empty": "証券がありません",
+    "noMatch": "検索に一致する証券がありません",
+    "actions": "操作",
+    "rate": "利率",
+    "issuer": "発行体または運用会社",
+    "symbol": "コード",
+    "quantity": "数量",
+    "value": "評価額",
+    "currency": "通貨",
+    "valueHelp": "明細の税引前残高を口座合算した値です。",
+    "itemName": "証券"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB、LCI、LCA",
+      "text": "銀行発行の証券"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "農業関連債権証書"
+    },
+    "fund": {
+      "title": "投資ファンド",
+      "text": "保有ファンド"
+    }
+  },
+  "section": {
+    "title": "証券",
+    "costs": "費用",
+    "yield": "利回り",
+    "issue": "発行",
+    "fund": "ファンド",
+    "tax": "税金",
+    "redemption": "償還",
+    "details": "詳細",
+    "optional": "(任意)"
+  },
+  "field": {
+    "product": "種類",
+    "name": "名称",
+    "fundName": "ファンド名",
+    "yieldBase": "利回りの基準",
+    "coupon": "半年ごとに利払いがありますか?",
+    "conversionDate": "転換日",
+    "maturityDate": "満期",
+    "brokerFeeKind": "証券会社の手数料はありますか?",
+    "brokerFeeAmount": "手数料額 (R$)",
+    "brokerFeePercent": "証券会社手数料 (%)",
+    "bankIssuer": "発行体",
+    "securitiser": "証券化会社",
+    "debtorName": "債務企業",
+    "issueNumber": "発行番号",
+    "series": "シリーズ",
+    "issueDate": "発行日",
+    "rateForm": "利率の形式",
+    "rate": {
+      "CDI_PERCENT": "CDIに対する割合 (%)",
+      "CDI_PLUS": "利率: CDI + (年率%)",
+      "IPCA_PLUS": "利率: IPCA + (年率%)",
+      "SELIC_PLUS": "利率: Selic + (年率%)",
+      "PREFIXED": "固定利率 (年率%)"
+    },
+    "interestPayment": "利払い",
+    "firstInterestDate": "初回利払日",
+    "liquidity": "流動性",
+    "graceEndDate": "据置期間の終了",
+    "principalRepayment": "元本返済",
+    "paymentSchedule": "分割の日付または割合",
+    "distributor": "販売した銀行・証券会社",
+    "issuerRegistryNumber": "発行体のCNPJ",
+    "securitiserRegistry": "証券化会社のCNPJ",
+    "code": "証券コード",
+    "craCode": "CRAコード",
+    "isin": "ISIN",
+    "nominalValue": "額面",
+    "dayCount": "日数計算",
+    "ipcaReference": "IPCA参照月",
+    "fgcCoverage": "FGC保証の対象",
+    "guarantee": "担保・保証",
+    "trustee": "受託者",
+    "referenceDocument": "参照資料",
+    "note": "メモ",
+    "fundRegistryNumber": "ファンドまたはクラスのCNPJ",
+    "fundCategory": "カテゴリー",
+    "fundStructure": "明細にクラスやサブクラスの表示がありますか?",
+    "fundClass": "クラス・サブクラス名",
+    "taxRegime": "税区分",
+    "comeCotas": "ファンドの定期課税 (come-cotas)",
+    "quotationDays": "基準価額確定 (日)",
+    "settlementDays": "確定後の支払い (日)",
+    "administrator": "管理会社",
+    "manager": "運用会社",
+    "anbimaCode": "ANBIMAコード",
+    "benchmark": "ベンチマーク",
+    "riskRating": "リスク格付け",
+    "adminFeePercent": "管理報酬 (年率%)",
+    "performanceFee": "成功報酬",
+    "startDate": "開始日",
+    "currencyCode": "通貨"
+  },
+  "hint": {
+    "conversion": "毎月の支払い開始時期。名称の年になります。",
+    "bankIssuer": "販売者ではなく発行者。",
+    "exemption": "所得税の非課税判定に使います。",
+    "securitiser": "CRAを発行した会社。",
+    "debtor": "判明していれば債務の支払者。",
+    "firstInterest": "以降の支払月を決めます。",
+    "fgc": "参考情報: 利益は変わりません。",
+    "fundName": "明細の表示どおり。",
+    "taxRegime": "約款やファクトシートに記載。",
+    "quotation": "基準価額が確定するまでの日数。",
+    "settlement": "入金されるまでの日数。",
+    "quotaFee": "参考情報: 基準価額から控除済み。",
+    "suggestedName": "入力中に提案されます。編集できます。",
+    "ownName": "自分で付けた名称。",
+    "restoreName": "提案を使う"
+  },
+  "form": {
+    "back": "戻る",
+    "submitCreate": "証券を作成",
+    "submitUpdate": "証券を更新"
+  },
+  "validation": {
+    "required": "この項目を入力してください",
+    "cnpj": "有効なCNPJではありません",
+    "isin": "有効なISINではありません",
+    "maturityAfterIssue": "満期は発行日より後にしてください",
+    "maturityAfterConversion": "満期は転換日より後にしてください",
+    "interestAfterIssue": "初回支払日は発行日より後にしてください",
+    "interestByMaturity": "初回支払日は満期までにしてください",
+    "graceByMaturity": "据置期間は満期までに終了してください",
+    "check": "{count, plural, other {#件の指摘項目}}を確認してください。"
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "ファンド"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "Tesouro Prefixado (半年利払い)",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "Tesouro IPCA+ (半年利払い)",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "CDIの{rate}%",
+    "CDI_PLUS": "CDI + {rate}%",
+    "IPCA_PLUS": "IPCA + {rate}%",
+    "SELIC_PLUS": "Selic + {rate}%",
+    "PREFIXED": "年{rate}%"
+  },
+  "option": {
+    "confirm": "要確認",
+    "yieldBase": {
+      "IPCA": "インフレ (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "固定利率 (Prefixado)",
+      "RENDA_MAIS": "老後資金 (RendA+)",
+      "EDUCA_MAIS": "教育資金 (Educa+)"
+    },
+    "coupon": {
+      "NO": "いいえ",
+      "YES": "はい"
+    },
+    "brokerFeeKind": {
+      "NONE": "手数料なし",
+      "PERCENT_YEAR": "年率",
+      "PERCENT_TRADE": "取引ごとの割合",
+      "FIXED": "定額"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "CDI比%",
+      "CDI_PLUS": "CDI + 利率",
+      "IPCA_PLUS": "IPCA + 利率",
+      "PREFIXED": "固定利率"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "満期時",
+      "MONTHLY": "毎月",
+      "QUARTERLY": "四半期ごと",
+      "SEMIANNUAL": "半年ごと",
+      "ANNUAL": "毎年",
+      "OTHER": "その他"
+    },
+    "liquidity": {
+      "AT_MATURITY": "満期時",
+      "DAILY": "毎日",
+      "AFTER_GRACE": "据置期間後"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "満期時",
+      "INSTALLMENTS": "分割"
+    },
+    "dayCount": {
+      "BUS_252": "営業日 (252)",
+      "CAL_360": "暦日 (360)",
+      "CAL_365": "暦日 (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "前月",
+      "TWO_MONTHS_BEFORE": "2か月前"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "対象",
+      "NOT_ELIGIBLE": "対象外"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "債券",
+      "MULTIMARKET": "バランス",
+      "EQUITY": "株式",
+      "FX": "通貨",
+      "OTHER": "その他"
+    },
+    "fundStructure": {
+      "NONE": "いいえ",
+      "CLASS": "クラス",
+      "SUBCLASS": "サブクラス"
+    },
+    "taxRegime": {
+      "LONG_TERM": "長期",
+      "SHORT_TERM": "短期",
+      "EQUITY": "株式",
+      "EXEMPT": "非課税または独自規定"
+    },
+    "comeCotas": {
+      "SUBJECT": "課税",
+      "NOT_SUBJECT": "対象外",
+      "NOT_APPLICABLE": "該当なし"
+    }
+  },
+  "summary": {
+    "title": "概要",
+    "noName": "名称未設定",
+    "notFilled": "未入力",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "利息の対象",
+    "discounts": "純利益からの控除",
+    "equityComeCotas": "株式ファンドには通常定期課税がありません。約款を確認してください。"
+  },
+  "discount": {
+    "incomeTax": "所得税",
+    "iof": "IOF",
+    "custodyFee": "B3保管料",
+    "broker": "証券会社",
+    "otherFees": "その他手数料",
+    "principal": "返済元本",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "管理・成功報酬"
+  },
+  "discountText": {
+    "regressive": "各購入の保有期間に応じて利益の22.5%から15%。",
+    "regressiveCoupon": "各購入の保有期間に応じて利益の22.5%から15%。利払いのたびにも源泉徴収されます。",
+    "exemptUnknown": "確認するには発行日を入力してください。",
+    "fivePercent": "利益の5%。",
+    "exemptIfPaid": "購入の払込も2026年12月31日までなら非課税。以後は5%。",
+    "iofEarly": "30日以内の償還のみ。",
+    "iofZero": "税率ゼロ。",
+    "custody": "年0.20%。売却、満期、利払い時に徴収。",
+    "custodySelic": "1人あたりR$ 10,000超の部分に年0.20%。",
+    "custodyIncome": "独自の規定で、月収に非課税枠があります。",
+    "toConfirm": "要確認",
+    "brokerNone": "費用なし。",
+    "brokerCharges": "フォームの入力どおり。",
+    "none": "予定なし。",
+    "notGain": "利益ではなく投資した元本です。",
+    "fundLong": "保有期間に応じて利益の22.5%から15%。",
+    "fundShort": "保有期間に応じて利益の22.5%または20%。",
+    "fundEquity": "償還時に利益の15%。",
+    "fundExempt": "ファンドの書類によります。",
+    "comeCotasLong": "5月と11月に15%。口数が減り、償還時の税額から差し引かれます。",
+    "comeCotasShort": "5月と11月に20%。口数が減り、償還時の税額から差し引かれます。",
+    "comeCotas": "5月と11月。口数が減り、償還時の税額から差し引かれます。",
+    "noAdvance": "前払い税はありません。",
+    "alreadyInQuota": "基準価額から控除済み。再度は差し引きません。"
+  },
+  "duplicate": {
+    "title": "すでに保有している証券のようです",
+    "hint": "そのまま保存することもできます。"
+  },
+  "positions": {
+    "assetsLink": "証券",
+    "subtitle": "保有中の購入分と金融機関が示す残高。",
+    "empty": "購入はまだありません",
+    "emptyText": "保有中の証券は「開始残高」で登録してください。",
+    "date": "購入日",
+    "account": "証券口座",
+    "cost": "取得原価",
+    "gross": "税引前残高",
+    "net": "手取り残高",
+    "balanceDate": "残高日",
+    "unknown": "未入力",
+    "aggregate": "合計ポジション",
+    "interest": "受取済み利息: {amount}",
+    "undo": "取り消す",
+    "undoTitle": "開始残高を取り消す",
+    "undoMessage": "「{name}」の開始残高を取り消しますか?購入と残高が削除されます。",
+    "undone": "開始残高を取り消しました",
+    "undoFailed": "開始残高を取り消せませんでした",
+    "loadFailed": "購入を読み込めませんでした",
+    "edit": "編集"
+  },
+  "opening": {
+    "title": "開始残高",
+    "asset": "証券",
+    "account": "証券口座",
+    "choose": "選択...",
+    "mode": "入力方法",
+    "purchases": "購入ごとに1行",
+    "aggregate": "本日の合計のみ",
+    "purchase": "購入 {number}",
+    "integralisation": "払込日",
+    "amount": "投資額",
+    "quantity": "数量",
+    "costs": "購入費用",
+    "interest": "受取済みの手取り利息",
+    "addPurchase": "+ 購入を追加",
+    "removePurchase": "購入を削除",
+    "noAccount": "この通貨の開設中の証券口座がありません。口座画面で作成してください。",
+    "review": "確認",
+    "confirm": "確定",
+    "count": "購入",
+    "duplicates": "{count, plural, other {#件の購入は登録済みのようです}}",
+    "noMoney": "口座から資金は出ません。保有内容を記録するだけです。",
+    "saved": "開始残高を保存しました",
+    "saveFailed": "開始残高を保存できませんでした",
+    "reviewFailed": "入力内容を確認してください",
+    "editTitle": "開始残高を編集",
+    "updated": "開始残高を更新しました",
+    "rate": "約定利率 (%)"
+  },
+  "balances": {
+    "title": "残高を更新",
+    "text": "明細の残高を転記してください。空欄の購入は変わりません。",
+    "date": "残高日",
+    "save": "残高を保存",
+    "saved": "残高を保存しました",
+    "saveFailed": "残高を保存できませんでした"
+  },
+  "holdings": {
+    "netColumn": "純評価額",
+    "yearlyColumn": "年率%",
+    "taxes": "税 {amount}",
+    "netCaption": "手取り",
+    "received": "受取済み{amount}を含む",
+    "since": "{date}から",
+    "balanceOf": "{date}の残高",
+    "matures": "満期 {date}",
+    "missing": "未入力",
+    "incomplete": "不完全",
+    "without": "{names}を除く",
+    "market": "時価 {amount}"
+  },
+  "entries": {
+    "title": "ブラジル証券",
+    "loadFailed": "ブラジル証券の記録を読み込めませんでした",
+    "action": {
+      "FEE": "その他の支出",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "残高更新"
+    },
+    "opening": "開始残高",
+    "deleteTitle": "記録を削除",
+    "deleteMessage": "「{name}」のこの記録を削除しますか?開始残高で唯一の購入の場合、併せて入力した利息も削除されます。資金は動きません。",
+    "deleted": "記録を削除しました",
+    "deleteFailed": "記録を削除できませんでした",
+    "net": "手取り {amount}",
+    "deleteBalanceTitle": "残高更新を削除",
+    "deleteBalanceMessage": "「{name}」のこの日の残高を削除しますか?以前の残高が再び適用されます。口座の資金は変わりません。"
+  },
+  "cards": {
+    "total": "証券合計",
+    "types": "種類",
+    "issuers": "発行体",
+    "currencies": "通貨"
+  },
+  "status": {
+    "label": "状態",
+    "all": "すべて ({count})",
+    "active": "有効 ({count})",
+    "inactive": "無効 ({count})"
+  },
+  "movement": {
+    "heading": "ブラジル投資",
+    "title": "銘柄",
+    "type": "取引の種類",
+    "account": "証券口座",
+    "choose": "選択...",
+    "types": {
+      "BUY": "購入",
+      "REDEMPTION": "償還",
+      "MATURITY": "満期",
+      "INTEREST": "利息",
+      "AMORTISATION": "資本払戻し",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "その他の支出",
+      "BALANCE": "残高を更新"
+    },
+    "date": "日付",
+    "integralisation": "発行の決済日",
+    "quantity": "数量",
+    "quotas": "口数",
+    "quotaValue": "基準価額",
+    "contractedRate": "約定利率",
+    "purchase": "償還する購入",
+    "principal": "返済元本",
+    "interestWith": "同時に支払われた利息",
+    "amount": "金額",
+    "gross": "税引前金額",
+    "taxOrEstimate": "所得税 (空欄: 見積もり)",
+    "costs": "費用",
+    "fee": "手数料額",
+    "redeemedAll": "全額償還した",
+    "balanceLeft": "残りの税引前残高",
+    "balanceGross": "取引後の税引前残高 (任意)",
+    "balanceNet": "取引後の手取り残高 (任意)",
+    "fundsFrom": "資金元",
+    "fundsTo": "資金先",
+    "noCash": "履歴のみ",
+    "note": "メモ",
+    "cashIn": "口座に入金: {amount}",
+    "cashOut": "口座から出金: {amount}",
+    "historyOnly": "履歴のみ、口座は変わりません: {amount}",
+    "applied": "投資額: {before}から{after}",
+    "duplicate": "同じ日付と金額の取引がすでにあります。",
+    "quotasHeld": "保有口数: {quotas}",
+    "quotaBalance": "税引前残高: {amount}",
+    "submit": "取引を作成",
+    "saved": "取引を記録しました",
+    "saveFailed": "取引を記録できませんでした",
+    "previewFailed": "この数値を確認できませんでした"
+  },
+  "reversal": {
+    "action": "取り消し",
+    "title": "取引を取り消す",
+    "text": "{name}のこの取引を取り消し、資金を口座から戻します。履歴には両方残ります。",
+    "reason": "理由",
+    "submit": "取り消し",
+    "done": "取引を取り消しました",
+    "failed": "取引を取り消せませんでした"
+  }
+}

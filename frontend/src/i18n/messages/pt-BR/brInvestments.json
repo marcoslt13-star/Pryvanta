@@ -392,13 +392,17 @@
     "loadFailed": "Não foi possível carregar os lançamentos dos títulos do Brasil",
     "action": {
       "FEE": "Outras despesas",
-      "COME_COTAS": "Come-cotas"
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "Atualização de saldo"
     },
     "opening": "posição inicial",
     "deleteTitle": "Excluir lançamento",
     "deleteMessage": "Excluir este lançamento de \"{name}\"? Se for a única compra dessa posição inicial, os juros informados junto também serão excluídos. O dinheiro das contas não muda.",
     "deleted": "Lançamento excluído",
-    "deleteFailed": "Falha ao excluir o lançamento"
+    "deleteFailed": "Falha ao excluir o lançamento",
+    "net": "líquido {amount}",
+    "deleteBalanceTitle": "Excluir atualização de saldo",
+    "deleteBalanceMessage": "Excluir o saldo informado para \"{name}\" nesta data? Volta a valer o saldo anterior. O dinheiro das contas não muda."
   },
   "cards": {
     "total": "Total de Títulos",

@@ -1459,6 +1459,7 @@
     "discountsAbove": "공제액이 총액보다 큽니다",
     "eventNotFound": "거래를 찾을 수 없습니다",
     "reverseLaterFirst": "나중 거래를 먼저 취소하세요",
-    "loadHasMovements": "매수에 거래가 있어 취소할 수 없습니다"
+    "loadHasMovements": "매수에 거래가 있어 취소할 수 없습니다",
+    "balanceNotFound": "잔액을 찾을 수 없습니다"
   }
 }

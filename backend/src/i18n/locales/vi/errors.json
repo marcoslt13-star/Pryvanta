@@ -1459,6 +1459,7 @@
     "discountsAbove": "Các khoản khấu trừ lớn hơn số tiền gộp",
     "eventNotFound": "Không tìm thấy giao dịch",
     "reverseLaterFirst": "Hãy đảo giao dịch sau trước",
-    "loadHasMovements": "Các giao dịch mua đã có biến động nên không thể hoàn tác"
+    "loadHasMovements": "Các giao dịch mua đã có biến động nên không thể hoàn tác",
+    "balanceNotFound": "Không tìm thấy số dư"
   }
 }

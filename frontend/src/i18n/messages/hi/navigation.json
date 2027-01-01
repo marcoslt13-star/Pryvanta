@@ -28,6 +28,7 @@
   "help": "मदद",
   "userManagement": "उपयोगकर्ता प्रबंधन",
   "notificationSettings": "सूचना सेटिंग्स",
+  "backups": "बैकअप",
   "settings": "सेटिंग्स",
   "logout": "लॉगआउट",
   "closeMenu": "मेनू बंद करें",
@@ -36,7 +37,6 @@
   "more": "और",
   "loggedOut": "सफलतापूर्वक लॉगआउट हुए",
   "logoutNotConfirmed": "केवल इस डिवाइस पर साइन आउट हुआ — सर्वर ने पुष्टि नहीं की। साइन-इन स्क्रीन पर सूचना देखें।",
-  "backups": "बैकअप",
   "sharedExpenses": "साझा खर्च",
   "commandPalette": {
     "title": "कमांड पैलेट",
@@ -98,5 +98,8 @@
     "find": "कुछ भी खोजें",
     "balanceAccount": "किसी खाते का समाधान करें",
     "importStatement": "स्टेटमेंट आयात करें"
-  }
+  },
+  "brAssets": "ब्राज़ीलियाई प्रतिभूतियाँ",
+  "securitiesStocks": "शेयर और ETF",
+  "securitiesBrazil": "ब्राज़ील"
 }

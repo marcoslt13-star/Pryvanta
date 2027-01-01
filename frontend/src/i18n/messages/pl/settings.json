@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Wyświetla podsumowanie informacji o wydaniu przy pierwszym logowaniu po zaktualizowaniu Pryvanta do nowej wersji. Zawsze możesz otworzyć je ponownie, klikając numer wersji na dole tej strony lub na ekranie logowania.",
     "lockReconciledLabel": "Zablokuj uzgodnione transakcje",
     "lockReconciledTooltip": "Gdy ta opcja jest wyłączona, Pryvanta ostrzega przed edycją, która zmieniłaby datę lub kwotę uzgodnionej transakcji, a potem ją dopuszcza. Gdy jest włączona, uzgodnionych transakcji nie można w ogóle edytować, usuwać ani cofać ich uzgodnienia. Wyłącz ją ponownie, aby wprowadzić poprawkę.",
+    "brazilMarketLabel": "Inwestycje na rynku brazylijskim",
+    "brazilMarketTooltip": "Pokazuje ekrany CDB, LCI, LCA, Tesouro Direto, CRA i funduszy dłużnych w menu Narzędzia. Wyłączenie ukrywa je i zachowuje zapisane dane.",
     "investmentDescriptionAsCashPayeeLabel": "Pokazuj opis inwestycji jako odbiorcę wpisu gotówkowego",
     "investmentDescriptionAsCashPayeeTooltip": "Gdy opcja jest włączona, powiązany wpis gotówkowy transakcji inwestycyjnej pokazuje opis transakcji jako odbiorcę (na przykład nazwę papieru wartościowego), a wygenerowany tekst, taki jak „Dividend: ABC 10.00”, trafia do opisu wpisu gotówkowego. Transakcje bez opisu zachowują wygenerowanego odbiorcę. Dotyczy to transakcji zapisanych po włączeniu opcji; istniejące wpisy gotówkowe nie są zmieniane.",
     "timeFormatLabel": "Format czasu",
@@ -935,6 +937,15 @@
         "not-attempted": "w jednym przywracaniu było zbyt wiele serii; nie podjęto próby",
         "other": "nieznana przyczyna"
       },
+      "delegationRowsLost": "Wpisy udostępnionego dostępu, których nie udało się przywrócić: {count}. Są to uprawnienia albo ulubione lub wyłączenia z wartości netto, które inny użytkownik ustawił na jednym z Twoich kont. Konta nie ma w kopii zapasowej albo udostępnienie usunięto. Udostępnij konto temu użytkownikowi ponownie.",
+      "delegationRowsKept": "Wpisy udostępnionego dostępu, które zachowano: {count}. Osoby, którym udostępniasz konta, zachowują dostęp, ulubione i wyłączenia z wartości netto na przywróconych kontach.",
+      "severedReferences": "Niektóre wiersze wskazywały dane, których nie ma w kopii zapasowej. Przywrócono je bez tego powiązania:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "Przelewy od innego użytkownika lub do niego, które utraciły sparowaną transakcję: {count}. Strony drugiego użytkownika nie ma w Twojej kopii zapasowej.",
+        "accounts_institution_id": "Konta, które utraciły instytucję: {count}. Kopia zapasowa jej nie zawiera. Wybierz instytucję na koncie ponownie.",
+        "budget_categories_bucket_id": "Kategorie budżetu, które utraciły koszyk: {count}. Liczą się jako nieprzypisane.",
+        "other": "Wiersze, które utraciły powiązanie ({name}): {count}."
+      },
       "doneButton": "Gotowe",
       "unlinkedBondSecuritiesList": "Dotyczy papierów wartościowych: {symbols}.",
       "unlinkedBondSecuritiesMore": "i jeszcze {count}",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "Zsynchronizowane wiersze KMyMoney",
         "deliveries": "Dostawy paczek",
         "deliveryEvents": "Aktualizacje statusu dostawy"
-      },
-      "delegationRowsLost": "Wpisy udostępnionego dostępu, których nie udało się przywrócić: {count}. Są to uprawnienia albo ulubione lub wyłączenia z wartości netto, które inny użytkownik ustawił na jednym z Twoich kont. Konta nie ma w kopii zapasowej albo udostępnienie usunięto. Udostępnij konto temu użytkownikowi ponownie.",
-      "delegationRowsKept": "Wpisy udostępnionego dostępu, które zachowano: {count}. Osoby, którym udostępniasz konta, zachowują dostęp, ulubione i wyłączenia z wartości netto na przywróconych kontach.",
-      "severedReferences": "Niektóre wiersze wskazywały dane, których nie ma w kopii zapasowej. Przywrócono je bez tego powiązania:",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "Przelewy od innego użytkownika lub do niego, które utraciły sparowaną transakcję: {count}. Strony drugiego użytkownika nie ma w Twojej kopii zapasowej.",
-        "accounts_institution_id": "Konta, które utraciły instytucję: {count}. Kopia zapasowa jej nie zawiera. Wybierz instytucję na koncie ponownie.",
-        "budget_categories_bucket_id": "Kategorie budżetu, które utraciły koszyk: {count}. Liczą się jako nieprzypisane.",
-        "other": "Wiersze, które utraciły powiązanie ({name}): {count}."
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "Wszystkie",
         "new": "Nowe",
+        "possible_duplicate": "Możliwe duplikaty",
         "duplicate": "Już zaimportowane",
         "refused": "Odrzucone",
         "pending": "Oczekujące",
         "before_cutoff": "Przed datą początkową",
         "withCount": "{label} ({count})",
-        "excluded": "Wyjątki",
-        "possible_duplicate": "Możliwe duplikaty"
+        "excluded": "Wyjątki"
       },
       "outcome": {
         "new": "Nowa",
+        "possible_duplicate": "Możliwy duplikat",
         "duplicate": "Już zaimportowana",
         "refused": "Odrzucona",
         "pending": "Oczekująca",
         "before_cutoff": "Przed datą początkową",
-        "excluded": "Wyjątek",
-        "possible_duplicate": "Możliwy duplikat"
+        "excluded": "Wyjątek"
       },
       "refusal": {
         "missing_date": "Brak daty",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "Dostawca danych",
       "description": "Połącz banki w <bridge>SimpleFIN Bridge</bridge>, a następnie wklej tutaj jednorazowy token konfiguracji. Dostęp jest tylko do odczytu.",
       "openBridge": "Otwórz SimpleFIN Bridge",
@@ -2055,9 +2058,6 @@
       "stopTitle": "Zatrzymać synchronizację {bank}?",
       "stopBody": "Istniejące powiązania i transakcje zostają zachowane.",
       "stop": "Zatrzymaj synchronizację",
-      "stopped": "Synchronizacja zatrzymana",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "Połącz ponownie, używając nowego tokenu konfiguracji.",
         "payment_required": "Sprawdź subskrypcję SimpleFIN Bridge.",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge zwrócił nieobsługiwane dane. Odśwież później.",
         "unavailable": "SimpleFIN nie odpowiedział. Spróbuj później."
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "Synchronizacja zatrzymana",
       "resume": "Wznów synchronizację",
       "lastKnownConnected": "Podczas ostatniej udanej kontroli SimpleFIN był połączony."
     }

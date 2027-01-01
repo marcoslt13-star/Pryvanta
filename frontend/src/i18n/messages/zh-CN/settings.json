@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "在 Pryvanta 更新到新版本后，您首次登录时显示版本说明摘要。您随时可以通过点击本页面底部或登录界面上的版本号重新打开它。",
     "lockReconciledLabel": "锁定已对账交易",
     "lockReconciledTooltip": "关闭时，如果某项修改会改变已对账交易的日期或金额，Pryvanta 会先提醒你，然后仍允许修改。开启时，已对账交易完全不能编辑、删除或取消对账。要更正请再次关闭。",
+    "brazilMarketLabel": "巴西市场投资",
+    "brazilMarketTooltip": "在“工具”菜单中显示 CDB、LCI、LCA、Tesouro Direto、CRA 和固定收益基金页面。关闭后页面隐藏,已登记内容保留。",
     "investmentDescriptionAsCashPayeeLabel": "将投资说明显示为现金记录的收款方",
     "investmentDescriptionAsCashPayeeTooltip": "开启后，投资交易关联的现金记录会将交易说明（例如证券名称）显示为收款方，而“Dividend: ABC 10.00”之类的自动生成文本会移到现金记录的说明中。没有说明的交易仍使用自动生成的收款方。仅适用于开启后保存的交易；已有的现金记录不会更改。",
     "timeFormatLabel": "时间格式",
@@ -935,6 +937,15 @@
         "not-attempted": "一次恢复中的系列过多；未尝试",
         "other": "原因未知"
       },
+      "delegationRowsLost": "无法恢复的共享访问条目：{count} 个。它们是其他用户在您某个账户上设置的授权、收藏或净资产排除。该账户不在备份中，或共享已被移除。请重新与该用户共享此账户。",
+      "delegationRowsKept": "已保留的共享访问条目：{count} 个。与您共享账户的人在已恢复的账户上保留其访问权限、收藏和净资产排除。",
+      "severedReferences": "有些行指向备份中不存在的数据。它们已在没有该链接的情况下恢复：",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "失去配对交易的跨用户转账：{count} 笔。对方用户一侧不在您的备份中。",
+        "accounts_institution_id": "失去所属机构的账户：{count} 个。备份中不包含该机构。请在账户上重新选择机构。",
+        "budget_categories_bucket_id": "失去分组的预算类别：{count} 个。它们按未分配计算。",
+        "other": "失去链接的行（{name}）：{count} 行。"
+      },
       "doneButton": "完成",
       "unlinkedBondSecuritiesList": "受影响的证券:{symbols}。",
       "unlinkedBondSecuritiesMore": "以及另外 {count} 个",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "已同步的 KMyMoney 行",
         "deliveries": "包裹配送",
         "deliveryEvents": "配送状态更新"
-      },
-      "delegationRowsLost": "无法恢复的共享访问条目：{count} 个。它们是其他用户在您某个账户上设置的授权、收藏或净资产排除。该账户不在备份中，或共享已被移除。请重新与该用户共享此账户。",
-      "delegationRowsKept": "已保留的共享访问条目：{count} 个。与您共享账户的人在已恢复的账户上保留其访问权限、收藏和净资产排除。",
-      "severedReferences": "有些行指向备份中不存在的数据。它们已在没有该链接的情况下恢复：",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "失去配对交易的跨用户转账：{count} 笔。对方用户一侧不在您的备份中。",
-        "accounts_institution_id": "失去所属机构的账户：{count} 个。备份中不包含该机构。请在账户上重新选择机构。",
-        "budget_categories_bucket_id": "失去分组的预算类别：{count} 个。它们按未分配计算。",
-        "other": "失去链接的行（{name}）：{count} 行。"
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "全部",
         "new": "新增",
+        "possible_duplicate": "可能重复",
         "duplicate": "已导入",
         "refused": "已拒绝",
         "pending": "待处理",
         "before_cutoff": "早于开始日期",
         "withCount": "{label} ({count})",
-        "excluded": "例外",
-        "possible_duplicate": "可能重复"
+        "excluded": "例外"
       },
       "outcome": {
         "new": "新增",
+        "possible_duplicate": "可能重复",
         "duplicate": "已导入",
         "refused": "已拒绝",
         "pending": "待处理",
         "before_cutoff": "早于开始日期",
-        "excluded": "例外",
-        "possible_duplicate": "可能重复"
+        "excluded": "例外"
       },
       "refusal": {
         "missing_date": "无日期",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "数据提供商",
       "description": "在 <bridge>SimpleFIN Bridge</bridge> 中连接银行，然后在此粘贴一次性设置令牌。访问权限为只读。",
       "openBridge": "打开 SimpleFIN Bridge",
@@ -2055,9 +2058,6 @@
       "stopTitle": "停止同步 {bank}？",
       "stopBody": "保留现有映射和交易。",
       "stop": "停止同步",
-      "stopped": "已停止同步",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "请使用新的设置令牌重新连接。",
         "payment_required": "请检查您的 SimpleFIN Bridge 订阅。",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge 返回了不受支持的数据。请稍后刷新。",
         "unavailable": "SimpleFIN 未响应。请稍后重试。"
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "已停止同步",
       "resume": "恢复同步",
       "lastKnownConnected": "上次成功检查时 SimpleFIN 已连接。"
     }

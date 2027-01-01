@@ -10,12 +10,18 @@ import {
   AccountType,
 } from "../accounts/entities/account.entity";
 import { withScopedDb } from "../common/db/scoped-db";
-import { moneyDecimalsFor, roundMoney } from "../common/round.util";
+import { moneyDecimalsFor, roundMoney, sumMoney } from "../common/round.util";
 import { Currency } from "../currencies/entities/currency.entity";
 import { tr } from "../i18n/translate";
 import { InvestmentTransaction } from "../securities/entities/investment-transaction.entity";
 import { replayLots } from "./br-ledger.rules";
 import { assertBrazilMarketEnabled } from "./br-market.util";
+import { loadBrRows } from "./br-market-value";
+import {
+  BrIndexRates,
+  BrMonthlyIncome,
+  monthlyIncome,
+} from "./br-monthly-income.rules";
 import {
   assertBalancesConsistent,
   assertNotInFuture,
@@ -24,8 +30,10 @@ import {
   openingTotals,
   toOpeningRows,
 } from "./br-position.rules";
+import { enteredValuations } from "./br-fund-balance.rules";
 import { quotaBalances } from "./br-quota-balance.rules";
 import {
+  BrBalanceKeyDto,
   BrBalancesDto,
   BrConfirmOpeningLoadDto,
   BrOpeningLoadDto,
@@ -117,6 +125,25 @@ export async function assertAccountAccepts(
 @Injectable()
 export class BrPositionsService {
   constructor(private readonly dataSource: DataSource) {}
+
+  monthlyIncome(
+    userId: string,
+    month: string,
+    rates: BrIndexRates,
+  ): Promise<BrMonthlyIncome[]> {
+    return withScopedDb(this.dataSource, async (m) => {
+      await assertBrazilMarketEnabled(m, userId);
+      const held = await m
+        .getRepository(BrApplication)
+        .find({ where: { userId }, select: { accountId: true } });
+      const accountIds = [...new Set(held.map((row) => row.accountId))];
+      return monthlyIncome(
+        await loadBrRows(m, userId, accountIds),
+        month,
+        rates,
+      );
+    });
+  }
 
   findAll(userId: string): Promise<BrPosition[]> {
     return withScopedDb(this.dataSource, async (m) => {
@@ -317,7 +344,8 @@ export class BrPositionsService {
               incomeTax,
               iof,
               custodyFee,
-              createdAt: new Date(),
+              // Still the opening's balance, not one entered on its own.
+              createdAt: load.createdAt,
             },
             ["applicationId", "valuationDate"],
           );
@@ -424,6 +452,41 @@ export class BrPositionsService {
     });
   }
 
+  /**
+   * Removes the balance entered for a fund on a date; the one before it applies
+   * again. Balances written by a movement or an opening load are not touched.
+   */
+  removeBalance(userId: string, key: BrBalanceKeyDto): Promise<void> {
+    return withScopedDb(this.dataSource, async (m) => {
+      await assertBrazilMarketEnabled(m, userId);
+      const where = {
+        userId,
+        assetId: key.assetId,
+        accountId: key.accountId,
+      };
+      const applications = await m.getRepository(BrApplication).find({ where });
+      const valuations = m.getRepository(BrValuation);
+      const entered = enteredValuations({
+        applications,
+        valuations: await valuations.find({
+          where: {
+            userId,
+            valuationDate: key.valuationDate,
+            applicationId: In(applications.map((a) => a.id)),
+          },
+        }),
+        events: await m.getRepository(BrEvent).find({ where }),
+        loads: await m.getRepository(BrOpeningLoad).find({ where }),
+      });
+      if (entered.length === 0) {
+        throw new NotFoundException(
+          tr("errors.brInvestments.balanceNotFound", "Balance not found"),
+        );
+      }
+      await valuations.delete({ userId, id: In(entered.map((v) => v.id)) });
+    });
+  }
+
   private async fundBalances(
     m: EntityManager,
     userId: string,
@@ -472,6 +535,7 @@ export class BrPositionsService {
       asset,
       fund.quotaValue,
       input.valuationDate,
+      { gross: fund.grossBalance, net: fund.netBalance },
     );
     if (balances === null) {
       throw new BadRequestException(
@@ -481,6 +545,12 @@ export class BrPositionsService {
         ),
       );
     }
+    const gross = sumMoney(balances.map((balance) => balance.grossBalance));
+    assertBalancesConsistent(
+      gross,
+      fund.netBalance == null ? null : roundMoney(fund.netBalance),
+      asset.product,
+    );
     return balances.map((balance) => ({
       ...balance,
       userId,

@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "Chứng khoán Brazil",
+    "subtitle": "Chứng khoán và quỹ bạn nắm giữ trên thị trường Brazil.",
+    "newAsset": "+ Chứng khoán mới",
+    "searchPlaceholder": "Tìm theo tên, tổ chức phát hành, lãi suất hoặc loại",
+    "modalTitleNew": "Chứng khoán mới",
+    "modalTitleNewKind": "Mới: {kind}",
+    "modalTitleEditKind": "Sửa: {kind}",
+    "chooseKind": "Bạn muốn đăng ký gì?",
+    "deleteTitle": "Xóa chứng khoán",
+    "deleteMessage": "Xóa \"{name}\"? Không thể hoàn tác.",
+    "disabledTitle": "Thị trường Brazil đang tắt",
+    "disabledText": "Bật \"Đầu tư thị trường Brazil\" trong Cài đặt để đăng ký chứng khoán.",
+    "openSettings": "Mở Cài đặt",
+    "toasts": {
+      "loadFailed": "Không tải được chứng khoán",
+      "saveFailed": "Không lưu được chứng khoán",
+      "deleteFailed": "Không xóa được chứng khoán",
+      "created": "Đã tạo chứng khoán",
+      "updated": "Đã cập nhật chứng khoán",
+      "deleted": "Đã xóa chứng khoán",
+      "valuesFailed": "Không tải được giá trị và số lượng. Hãy tải lại trang."
+    },
+    "count": "{count, plural, other {# chứng khoán}}"
+  },
+  "list": {
+    "empty": "Không có chứng khoán",
+    "noMatch": "Không có chứng khoán phù hợp",
+    "actions": "Thao tác",
+    "rate": "Lãi suất",
+    "issuer": "Tổ chức phát hành hoặc quản lý",
+    "symbol": "Mã",
+    "quantity": "Số lượng",
+    "value": "Giá trị",
+    "currency": "Tiền tệ",
+    "valueHelp": "Số dư gộp trên sao kê, cộng các tài khoản.",
+    "itemName": "chứng khoán"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB, LCI hoặc LCA",
+      "text": "Chứng khoán do ngân hàng phát hành"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "Chứng chỉ khoản phải thu nông nghiệp"
+    },
+    "fund": {
+      "title": "Quỹ đầu tư",
+      "text": "Quỹ bạn nắm giữ"
+    }
+  },
+  "section": {
+    "title": "Chứng khoán",
+    "costs": "Chi phí",
+    "yield": "Lợi suất",
+    "issue": "Phát hành",
+    "fund": "Quỹ",
+    "tax": "Thuế",
+    "redemption": "Tất toán",
+    "details": "Chi tiết thêm",
+    "optional": "(không bắt buộc)"
+  },
+  "field": {
+    "product": "Loại",
+    "name": "Tên",
+    "fundName": "Tên quỹ",
+    "yieldBase": "Sinh lời theo",
+    "coupon": "Trả lãi nửa năm?",
+    "conversionDate": "Ngày chuyển đổi",
+    "maturityDate": "Đáo hạn",
+    "brokerFeeKind": "Công ty môi giới có thu phí?",
+    "brokerFeeAmount": "Số tiền phí (R$)",
+    "brokerFeePercent": "Phí môi giới (%)",
+    "bankIssuer": "Tổ chức phát hành",
+    "securitiser": "Công ty chứng khoán hóa",
+    "debtorName": "Công ty vay nợ",
+    "issueNumber": "Số đợt phát hành",
+    "series": "Sê-ri",
+    "issueDate": "Ngày phát hành",
+    "rateForm": "Dạng lãi suất",
+    "rate": {
+      "CDI_PERCENT": "Phần trăm CDI (%)",
+      "CDI_PLUS": "Lãi: CDI + (% năm)",
+      "IPCA_PLUS": "Lãi: IPCA + (% năm)",
+      "SELIC_PLUS": "Lãi: Selic + (% năm)",
+      "PREFIXED": "Lãi cố định (% năm)"
+    },
+    "interestPayment": "Trả lãi",
+    "firstInterestDate": "Kỳ trả lãi đầu",
+    "liquidity": "Thanh khoản",
+    "graceEndDate": "Hết thời gian chờ",
+    "principalRepayment": "Hoàn trả gốc",
+    "paymentSchedule": "Ngày hoặc tỷ lệ trả góp",
+    "distributor": "Ngân hàng hoặc môi giới bán",
+    "issuerRegistryNumber": "CNPJ tổ chức phát hành",
+    "securitiserRegistry": "CNPJ công ty chứng khoán hóa",
+    "code": "Mã chứng khoán",
+    "craCode": "Mã CRA",
+    "isin": "ISIN",
+    "nominalValue": "Mệnh giá",
+    "dayCount": "Cách đếm ngày",
+    "ipcaReference": "Tháng tham chiếu IPCA",
+    "fgcCoverage": "Được FGC bảo đảm",
+    "guarantee": "Tài sản bảo đảm",
+    "trustee": "Đại diện ủy thác",
+    "referenceDocument": "Tài liệu tham chiếu",
+    "note": "Ghi chú",
+    "fundRegistryNumber": "CNPJ quỹ hoặc lớp",
+    "fundCategory": "Danh mục",
+    "fundStructure": "Sao kê có ghi lớp hoặc lớp phụ?",
+    "fundClass": "Tên lớp hoặc lớp phụ",
+    "taxRegime": "Phân loại thuế",
+    "comeCotas": "Thuế định kỳ của quỹ (come-cotas)",
+    "quotationDays": "Định giá (ngày)",
+    "settlementDays": "Thanh toán sau định giá (ngày)",
+    "administrator": "Đơn vị quản trị",
+    "manager": "Đơn vị quản lý",
+    "anbimaCode": "Mã ANBIMA",
+    "benchmark": "Chỉ số tham chiếu",
+    "riskRating": "Xếp hạng rủi ro",
+    "adminFeePercent": "Phí quản trị (% năm)",
+    "performanceFee": "Phí hiệu quả",
+    "startDate": "Ngày bắt đầu",
+    "currencyCode": "Tiền tệ"
+  },
+  "hint": {
+    "conversion": "Khi bắt đầu trả hằng tháng. Quyết định năm trong tên.",
+    "bankIssuer": "Ai phát hành, không phải ai bán.",
+    "exemption": "Quyết định việc miễn thuế thu nhập.",
+    "securitiser": "Công ty phát hành CRA.",
+    "debtor": "Ai trả nợ, nếu biết.",
+    "firstInterest": "Xác định tháng của các kỳ sau.",
+    "fgc": "Để tham khảo: không đổi lợi nhuận.",
+    "fundName": "Như ghi trên sao kê.",
+    "taxRegime": "Ghi trong điều lệ hoặc bản thông tin.",
+    "quotation": "Số ngày đến khi định giá chứng chỉ quỹ.",
+    "settlement": "Số ngày đến khi tiền về tài khoản.",
+    "quotaFee": "Để tham khảo: đã trừ trong giá chứng chỉ.",
+    "suggestedName": "Gợi ý khi bạn nhập. Bạn có thể sửa.",
+    "ownName": "Tên do bạn đặt.",
+    "restoreName": "Dùng gợi ý"
+  },
+  "form": {
+    "back": "Quay lại",
+    "submitCreate": "Tạo chứng khoán",
+    "submitUpdate": "Cập nhật chứng khoán"
+  },
+  "validation": {
+    "required": "Hãy điền ô này",
+    "cnpj": "CNPJ không hợp lệ",
+    "isin": "ISIN không hợp lệ",
+    "maturityAfterIssue": "Đáo hạn phải sau ngày phát hành",
+    "maturityAfterConversion": "Đáo hạn phải sau ngày chuyển đổi",
+    "interestAfterIssue": "Kỳ trả đầu phải sau ngày phát hành",
+    "interestByMaturity": "Kỳ trả đầu chậm nhất vào đáo hạn",
+    "graceByMaturity": "Thời gian chờ phải hết chậm nhất vào đáo hạn",
+    "check": "Kiểm tra {count, plural, other {# ô được đánh dấu}}."
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "Quỹ"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "Tesouro Prefixado trả lãi nửa năm",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "Tesouro IPCA+ trả lãi nửa năm",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "{rate}% của CDI",
+    "CDI_PLUS": "CDI + {rate}%",
+    "IPCA_PLUS": "IPCA + {rate}%",
+    "SELIC_PLUS": "Selic + {rate}%",
+    "PREFIXED": "{rate}% một năm"
+  },
+  "option": {
+    "confirm": "Cần xác nhận",
+    "yieldBase": {
+      "IPCA": "Lạm phát (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "Lãi cố định (Prefixado)",
+      "RENDA_MAIS": "Hưu trí (RendA+)",
+      "EDUCA_MAIS": "Giáo dục (Educa+)"
+    },
+    "coupon": {
+      "NO": "Không",
+      "YES": "Có"
+    },
+    "brokerFeeKind": {
+      "NONE": "Không phí",
+      "PERCENT_YEAR": "Phần trăm một năm",
+      "PERCENT_TRADE": "Phần trăm mỗi giao dịch",
+      "FIXED": "Số tiền cố định"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "% của CDI",
+      "CDI_PLUS": "CDI + lãi",
+      "IPCA_PLUS": "IPCA + lãi",
+      "PREFIXED": "Lãi cố định"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "Khi đáo hạn",
+      "MONTHLY": "Hằng tháng",
+      "QUARTERLY": "Hằng quý",
+      "SEMIANNUAL": "Sáu tháng một lần",
+      "ANNUAL": "Hằng năm",
+      "OTHER": "Khác"
+    },
+    "liquidity": {
+      "AT_MATURITY": "Khi đáo hạn",
+      "DAILY": "Hằng ngày",
+      "AFTER_GRACE": "Sau thời gian chờ"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "Khi đáo hạn",
+      "INSTALLMENTS": "Trả góp"
+    },
+    "dayCount": {
+      "BUS_252": "Ngày làm việc (252)",
+      "CAL_360": "Ngày lịch (360)",
+      "CAL_365": "Ngày lịch (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "Tháng trước",
+      "TWO_MONTHS_BEFORE": "Hai tháng trước"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "Được bảo đảm",
+      "NOT_ELIGIBLE": "Không được bảo đảm"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "Thu nhập cố định",
+      "MULTIMARKET": "Hỗn hợp",
+      "EQUITY": "Cổ phiếu",
+      "FX": "Tiền tệ",
+      "OTHER": "Khác"
+    },
+    "fundStructure": {
+      "NONE": "Không",
+      "CLASS": "Lớp",
+      "SUBCLASS": "Lớp phụ"
+    },
+    "taxRegime": {
+      "LONG_TERM": "Dài hạn",
+      "SHORT_TERM": "Ngắn hạn",
+      "EQUITY": "Cổ phiếu",
+      "EXEMPT": "Miễn thuế hoặc quy định riêng"
+    },
+    "comeCotas": {
+      "SUBJECT": "Chịu thuế",
+      "NOT_SUBJECT": "Không chịu",
+      "NOT_APPLICABLE": "Không áp dụng"
+    }
+  },
+  "summary": {
+    "title": "Tóm tắt",
+    "noName": "Chưa có tên",
+    "notFilled": "Chưa điền",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "Lãi tính trên",
+    "discounts": "Khoản trừ khỏi lợi nhuận ròng",
+    "equityComeCotas": "Quỹ cổ phiếu thường không có thuế định kỳ. Hãy xem điều lệ."
+  },
+  "discount": {
+    "incomeTax": "Thuế thu nhập",
+    "iof": "IOF",
+    "custodyFee": "Lưu ký B3",
+    "broker": "Môi giới",
+    "otherFees": "Phí khác",
+    "principal": "Gốc được hoàn",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "Quản trị và hiệu quả"
+  },
+  "discountText": {
+    "regressive": "22,5% đến 15% lợi suất, theo thời gian nắm giữ từng lần mua.",
+    "regressiveCoupon": "22,5% đến 15% lợi suất, theo thời gian nắm giữ từng lần mua. Cũng khấu trừ mỗi kỳ trả lãi.",
+    "exemptUnknown": "Nhập ngày phát hành để biết.",
+    "fivePercent": "5% lợi suất.",
+    "exemptIfPaid": "Miễn nếu việc mua cũng thanh toán chậm nhất 31/12/2026. Sau đó 5%.",
+    "iofEarly": "Chỉ khi tất toán trong 30 ngày.",
+    "iofZero": "Thuế suất 0.",
+    "custody": "0,20% một năm, thu khi bán, đáo hạn hoặc trên lãi.",
+    "custodySelic": "0,20% một năm trên phần vượt R$ 10.000 mỗi người.",
+    "custodyIncome": "Quy định riêng, có ngưỡng miễn trên thu nhập tháng.",
+    "toConfirm": "Cần xác nhận",
+    "brokerNone": "Không thu phí.",
+    "brokerCharges": "Theo thông tin trong biểu mẫu.",
+    "none": "Không dự kiến.",
+    "notGain": "Không phải lãi: đây là vốn bạn bỏ ra.",
+    "fundLong": "22,5% đến 15% lợi suất, theo thời gian nắm giữ.",
+    "fundShort": "22,5% hoặc 20% lợi suất, theo thời gian nắm giữ.",
+    "fundEquity": "15% lợi suất, khi tất toán.",
+    "fundExempt": "Theo tài liệu của quỹ.",
+    "comeCotasLong": "15% vào tháng 5 và 11. Làm giảm số chứng chỉ và được trừ vào thuế khi tất toán.",
+    "comeCotasShort": "20% vào tháng 5 và 11. Làm giảm số chứng chỉ và được trừ vào thuế khi tất toán.",
+    "comeCotas": "Vào tháng 5 và 11. Làm giảm số chứng chỉ và được trừ vào thuế khi tất toán.",
+    "noAdvance": "Không thu thuế trước.",
+    "alreadyInQuota": "Đã trừ trong giá chứng chỉ. Không trừ lần nữa."
+  },
+  "duplicate": {
+    "title": "Có vẻ bạn đã có chứng khoán này",
+    "hint": "Bạn vẫn có thể lưu."
+  },
+  "positions": {
+    "assetsLink": "Chứng khoán",
+    "subtitle": "Các lần mua hiện có và số dư tổ chức hiển thị.",
+    "empty": "Chưa có lần mua nào",
+    "emptyText": "Dùng \"Số dư đầu kỳ\" để nhập chứng khoán bạn đang có.",
+    "date": "Ngày mua",
+    "account": "Tài khoản môi giới",
+    "cost": "Giá vốn",
+    "gross": "Số dư gộp",
+    "net": "Số dư ròng",
+    "balanceDate": "Ngày số dư",
+    "unknown": "Chưa khai",
+    "aggregate": "Tổng vị thế",
+    "interest": "Lãi đã nhận: {amount}",
+    "undo": "Hoàn tác",
+    "undoTitle": "Hoàn tác số dư đầu kỳ",
+    "undoMessage": "Hoàn tác số dư đầu kỳ của \"{name}\"? Các lần mua và số dư sẽ bị xóa.",
+    "undone": "Đã hoàn tác số dư đầu kỳ",
+    "undoFailed": "Không hoàn tác được số dư đầu kỳ",
+    "loadFailed": "Không tải được các lần mua",
+    "edit": "Sửa"
+  },
+  "opening": {
+    "title": "Số dư đầu kỳ",
+    "asset": "Chứng khoán",
+    "account": "Tài khoản môi giới",
+    "choose": "Chọn...",
+    "mode": "Cách nhập",
+    "purchases": "Mỗi lần mua một dòng",
+    "aggregate": "Chỉ tổng hôm nay",
+    "purchase": "Lần mua {number}",
+    "integralisation": "Ngày nộp tiền",
+    "amount": "Số tiền đầu tư",
+    "quantity": "Số lượng",
+    "costs": "Chi phí mua",
+    "interest": "Lãi ròng đã nhận",
+    "addPurchase": "+ Thêm lần mua",
+    "removePurchase": "Bỏ lần mua",
+    "noAccount": "Không có tài khoản môi giới đang mở bằng tiền này. Tạo trong mục Tài khoản.",
+    "review": "Xem lại",
+    "confirm": "Xác nhận",
+    "count": "Các lần mua",
+    "duplicates": "{count, plural, other {# lần mua có vẻ đã được ghi}}",
+    "noMoney": "Không có tiền rời tài khoản: chỉ ghi lại những gì bạn đang có.",
+    "saved": "Đã lưu số dư đầu kỳ",
+    "saveFailed": "Không lưu được số dư đầu kỳ",
+    "reviewFailed": "Kiểm tra dữ liệu đã nhập",
+    "editTitle": "Sửa số dư đầu kỳ",
+    "updated": "Đã cập nhật số dư đầu kỳ",
+    "rate": "Lãi suất hợp đồng (%)"
+  },
+  "balances": {
+    "title": "Cập nhật số dư",
+    "text": "Chép số dư từ sao kê. Lần mua để trống không đổi.",
+    "date": "Ngày số dư",
+    "save": "Lưu số dư",
+    "saved": "Đã lưu số dư",
+    "saveFailed": "Không lưu được số dư"
+  },
+  "holdings": {
+    "netColumn": "Giá trị ròng",
+    "yearlyColumn": "% một năm",
+    "taxes": "thuế {amount}",
+    "netCaption": "ròng",
+    "received": "gồm {amount} đã nhận",
+    "since": "từ {date}",
+    "balanceOf": "số dư ngày {date}",
+    "matures": "đáo hạn {date}",
+    "missing": "Chưa khai",
+    "incomplete": "Chưa đầy đủ",
+    "without": "không gồm {names}",
+    "market": "thị trường {amount}"
+  },
+  "entries": {
+    "title": "Chứng khoán Brazil",
+    "loadFailed": "Không tải được bút toán chứng khoán Brazil",
+    "action": {
+      "FEE": "Chi phí khác",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "Cập nhật số dư"
+    },
+    "opening": "số dư đầu kỳ",
+    "deleteTitle": "Xóa bút toán",
+    "deleteMessage": "Xóa bút toán này của \"{name}\"? Nếu là lần mua duy nhất của số dư đầu kỳ, lãi nhập cùng cũng bị xóa. Không có tiền di chuyển.",
+    "deleted": "Đã xóa bút toán",
+    "deleteFailed": "Không xóa được bút toán",
+    "net": "ròng {amount}",
+    "deleteBalanceTitle": "Xóa cập nhật số dư",
+    "deleteBalanceMessage": "Xóa số dư đã nhập cho \"{name}\" vào ngày này? Số dư trước lại có hiệu lực. Tiền tài khoản không đổi."
+  },
+  "cards": {
+    "total": "Tổng chứng khoán",
+    "types": "Loại",
+    "issuers": "Tổ chức phát hành",
+    "currencies": "Tiền tệ"
+  },
+  "status": {
+    "label": "Trạng thái",
+    "all": "Tất cả ({count})",
+    "active": "Đang hoạt động ({count})",
+    "inactive": "Ngừng ({count})"
+  },
+  "movement": {
+    "heading": "Đầu tư Brazil",
+    "title": "Chứng khoán",
+    "type": "Loại giao dịch",
+    "account": "Tài khoản môi giới",
+    "choose": "Chọn...",
+    "types": {
+      "BUY": "Mua",
+      "REDEMPTION": "Tất toán",
+      "MATURITY": "Đáo hạn",
+      "INTEREST": "Lãi",
+      "AMORTISATION": "Hoàn vốn",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "Chi phí khác",
+      "BALANCE": "Cập nhật số dư"
+    },
+    "date": "Ngày",
+    "integralisation": "Ngày thanh toán đợt phát hành",
+    "quantity": "Số lượng",
+    "quotas": "Chứng chỉ quỹ",
+    "quotaValue": "Giá chứng chỉ",
+    "contractedRate": "Lãi suất hợp đồng",
+    "purchase": "Lần mua được tất toán",
+    "principal": "Gốc được hoàn",
+    "interestWith": "Lãi trả kèm",
+    "amount": "Số tiền",
+    "gross": "Số tiền gộp",
+    "taxOrEstimate": "Thuế thu nhập (trống: ước tính)",
+    "costs": "Chi phí",
+    "fee": "Số tiền phí",
+    "redeemedAll": "Tôi đã tất toán hết",
+    "balanceLeft": "Số dư gộp còn lại",
+    "balanceGross": "Số dư gộp sau đó (không bắt buộc)",
+    "balanceNet": "Số dư ròng sau đó (không bắt buộc)",
+    "fundsFrom": "Tiền từ",
+    "fundsTo": "Tiền đến",
+    "noCash": "Chỉ lịch sử",
+    "note": "Ghi chú",
+    "cashIn": "Vào tài khoản: {amount}",
+    "cashOut": "Rời tài khoản: {amount}",
+    "historyOnly": "Chỉ lịch sử, không tài khoản nào đổi: {amount}",
+    "applied": "Số tiền đầu tư: {before} thành {after}",
+    "duplicate": "Đã có giao dịch cùng ngày và số tiền.",
+    "quotasHeld": "Chứng chỉ đang giữ: {quotas}",
+    "quotaBalance": "Số dư gộp: {amount}",
+    "submit": "Tạo giao dịch",
+    "saved": "Đã ghi giao dịch",
+    "saveFailed": "Không ghi được giao dịch",
+    "previewFailed": "Không kiểm tra được các số này"
+  },
+  "reversal": {
+    "action": "Đảo bút toán",
+    "title": "Đảo giao dịch",
+    "text": "Đảo giao dịch này của {name} và rút tiền khỏi tài khoản. Lịch sử giữ cả hai.",
+    "reason": "Lý do",
+    "submit": "Đảo bút toán",
+    "done": "Đã đảo giao dịch",
+    "failed": "Không đảo được giao dịch"
+  }
+}

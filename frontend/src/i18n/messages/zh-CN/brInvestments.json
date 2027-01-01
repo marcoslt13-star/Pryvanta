@@ -1,0 +1,478 @@
+{
+  "page": {
+    "title": "巴西证券",
+    "subtitle": "您在巴西市场持有的证券和基金。",
+    "newAsset": "+ 新建证券",
+    "searchPlaceholder": "按名称、发行方、利率或类型搜索",
+    "modalTitleNew": "新建证券",
+    "modalTitleNewKind": "新建:{kind}",
+    "modalTitleEditKind": "编辑:{kind}",
+    "chooseKind": "您要登记什么?",
+    "deleteTitle": "删除证券",
+    "deleteMessage": "删除“{name}”?此操作无法撤销。",
+    "disabledTitle": "巴西市场已关闭",
+    "disabledText": "请在设置中开启“巴西市场投资”后登记证券。",
+    "openSettings": "打开设置",
+    "toasts": {
+      "loadFailed": "无法加载证券",
+      "saveFailed": "无法保存证券",
+      "deleteFailed": "无法删除证券",
+      "created": "证券已创建",
+      "updated": "证券已更新",
+      "deleted": "证券已删除",
+      "valuesFailed": "无法加载价值和数量。请刷新页面。"
+    },
+    "count": "{count, plural, other {# 只证券}}"
+  },
+  "list": {
+    "empty": "没有证券",
+    "noMatch": "没有符合搜索的证券",
+    "actions": "操作",
+    "rate": "利率",
+    "issuer": "发行方或管理人",
+    "symbol": "代码",
+    "quantity": "数量",
+    "value": "价值",
+    "currency": "币种",
+    "valueHelp": "对账单税前余额,各账户合计。",
+    "itemName": "证券"
+  },
+  "kind": {
+    "treasury": {
+      "title": "Tesouro Direto",
+      "text": "Selic, Prefixado, IPCA+, RendA+ and Educa+"
+    },
+    "bank": {
+      "title": "CDB、LCI 或 LCA",
+      "text": "银行发行的证券"
+    },
+    "cra": {
+      "title": "CRA",
+      "text": "农业应收账款凭证"
+    },
+    "fund": {
+      "title": "投资基金",
+      "text": "您持有的基金"
+    }
+  },
+  "section": {
+    "title": "证券",
+    "costs": "费用",
+    "yield": "收益",
+    "issue": "发行",
+    "fund": "基金",
+    "tax": "税",
+    "redemption": "赎回",
+    "details": "更多详情",
+    "optional": "(可选)"
+  },
+  "field": {
+    "product": "类型",
+    "name": "名称",
+    "fundName": "基金名称",
+    "yieldBase": "收益基准",
+    "coupon": "是否每半年付息?",
+    "conversionDate": "转换日期",
+    "maturityDate": "到期日",
+    "brokerFeeKind": "券商是否收费?",
+    "brokerFeeAmount": "费用金额 (R$)",
+    "brokerFeePercent": "券商费率 (%)",
+    "bankIssuer": "发行方",
+    "securitiser": "证券化公司",
+    "debtorName": "债务公司",
+    "issueNumber": "发行编号",
+    "series": "系列",
+    "issueDate": "发行日期",
+    "rateForm": "利率形式",
+    "rate": {
+      "CDI_PERCENT": "CDI 百分比 (%)",
+      "CDI_PLUS": "利率:CDI + (年 %)",
+      "IPCA_PLUS": "利率:IPCA + (年 %)",
+      "SELIC_PLUS": "利率:Selic + (年 %)",
+      "PREFIXED": "固定利率 (年 %)"
+    },
+    "interestPayment": "付息方式",
+    "firstInterestDate": "首次付息日",
+    "liquidity": "流动性",
+    "graceEndDate": "锁定期结束日",
+    "principalRepayment": "本金返还",
+    "paymentSchedule": "分期日期或比例",
+    "distributor": "销售银行或券商",
+    "issuerRegistryNumber": "发行方 CNPJ",
+    "securitiserRegistry": "证券化公司 CNPJ",
+    "code": "证券代码",
+    "craCode": "CRA 代码",
+    "isin": "ISIN",
+    "nominalValue": "面值",
+    "dayCount": "计息天数",
+    "ipcaReference": "IPCA 参考月份",
+    "fgcCoverage": "受 FGC 担保",
+    "guarantee": "担保措施",
+    "trustee": "受托人",
+    "referenceDocument": "参考文件",
+    "note": "备注",
+    "fundRegistryNumber": "基金或类别 CNPJ",
+    "fundCategory": "类别",
+    "fundStructure": "对账单是否显示类别或子类别?",
+    "fundClass": "类别或子类别名称",
+    "taxRegime": "税务分类",
+    "comeCotas": "基金定期征税 (come-cotas)",
+    "quotationDays": "估值(天)",
+    "settlementDays": "估值后付款(天)",
+    "administrator": "行政管理人",
+    "manager": "投资管理人",
+    "anbimaCode": "ANBIMA 代码",
+    "benchmark": "业绩基准",
+    "riskRating": "风险评级",
+    "adminFeePercent": "管理费 (年 %)",
+    "performanceFee": "业绩报酬",
+    "startDate": "起始日期",
+    "currencyCode": "币种"
+  },
+  "hint": {
+    "conversion": "每月支付开始时间。决定名称中的年份。",
+    "bankIssuer": "发行者,而非销售者。",
+    "exemption": "决定是否免征所得税。",
+    "securitiser": "发行 CRA 的公司。",
+    "debtor": "偿债方(如已知)。",
+    "firstInterest": "确定后续付款月份。",
+    "fgc": "仅供参考:不影响收益。",
+    "fundName": "与对账单一致。",
+    "taxRegime": "见基金章程或说明书。",
+    "quotation": "份额净值确定前的天数。",
+    "settlement": "资金到账前的天数。",
+    "quotaFee": "仅供参考:已从份额中扣除。",
+    "suggestedName": "填写时自动建议,可修改。",
+    "ownName": "您自定义的名称。",
+    "restoreName": "使用建议"
+  },
+  "form": {
+    "back": "返回",
+    "submitCreate": "创建证券",
+    "submitUpdate": "更新证券"
+  },
+  "validation": {
+    "required": "请填写此项",
+    "cnpj": "CNPJ 无效",
+    "isin": "ISIN 无效",
+    "maturityAfterIssue": "到期日必须晚于发行日",
+    "maturityAfterConversion": "到期日必须晚于转换日",
+    "interestAfterIssue": "首次付款必须晚于发行日",
+    "interestByMaturity": "首次付款不得晚于到期日",
+    "graceByMaturity": "锁定期不得晚于到期日结束",
+    "check": "请检查{count, plural, other {标记的 # 项}}。"
+  },
+  "product": {
+    "CDB": "CDB",
+    "LCI": "LCI",
+    "LCA": "LCA",
+    "TESOURO_DIRETO": "Tesouro Direto",
+    "CRA": "CRA",
+    "FUND": "基金"
+  },
+  "titleKind": {
+    "SELIC": "Tesouro Selic",
+    "PREFIXADO": "Tesouro Prefixado",
+    "PREFIXADO_JUROS": "每半年付息的 Tesouro Prefixado",
+    "IPCA": "Tesouro IPCA+",
+    "IPCA_JUROS": "每半年付息的 Tesouro IPCA+",
+    "RENDA_MAIS": "Tesouro RendA+",
+    "EDUCA_MAIS": "Tesouro Educa+"
+  },
+  "rateShow": {
+    "CDI_PERCENT": "CDI 的 {rate}%",
+    "CDI_PLUS": "CDI + {rate}%",
+    "IPCA_PLUS": "IPCA + {rate}%",
+    "SELIC_PLUS": "Selic + {rate}%",
+    "PREFIXED": "年 {rate}%"
+  },
+  "option": {
+    "confirm": "待确认",
+    "yieldBase": {
+      "IPCA": "通胀 (IPCA+)",
+      "SELIC": "Selic",
+      "PREFIXADO": "固定利率 (Prefixado)",
+      "RENDA_MAIS": "养老 (RendA+)",
+      "EDUCA_MAIS": "教育 (Educa+)"
+    },
+    "coupon": {
+      "NO": "否",
+      "YES": "是"
+    },
+    "brokerFeeKind": {
+      "NONE": "无费用",
+      "PERCENT_YEAR": "年费率",
+      "PERCENT_TRADE": "按笔费率",
+      "FIXED": "固定金额"
+    },
+    "rateForm": {
+      "CDI_PERCENT": "CDI %",
+      "CDI_PLUS": "CDI + 利率",
+      "IPCA_PLUS": "IPCA + 利率",
+      "PREFIXED": "固定利率"
+    },
+    "interestPayment": {
+      "AT_MATURITY": "到期时",
+      "MONTHLY": "每月",
+      "QUARTERLY": "每季度",
+      "SEMIANNUAL": "每半年",
+      "ANNUAL": "每年",
+      "OTHER": "其他"
+    },
+    "liquidity": {
+      "AT_MATURITY": "到期时",
+      "DAILY": "每日",
+      "AFTER_GRACE": "锁定期后"
+    },
+    "principalRepayment": {
+      "AT_MATURITY": "到期时",
+      "INSTALLMENTS": "分期"
+    },
+    "dayCount": {
+      "BUS_252": "工作日 (252)",
+      "CAL_360": "自然日 (360)",
+      "CAL_365": "自然日 (365)"
+    },
+    "ipcaReference": {
+      "PREVIOUS_MONTH": "上月",
+      "TWO_MONTHS_BEFORE": "两个月前"
+    },
+    "fgcCoverage": {
+      "ELIGIBLE": "受担保",
+      "NOT_ELIGIBLE": "不受担保"
+    },
+    "fundCategory": {
+      "FIXED_INCOME": "固定收益",
+      "MULTIMARKET": "混合",
+      "EQUITY": "股票",
+      "FX": "币种",
+      "OTHER": "其他"
+    },
+    "fundStructure": {
+      "NONE": "否",
+      "CLASS": "类别",
+      "SUBCLASS": "子类别"
+    },
+    "taxRegime": {
+      "LONG_TERM": "长期",
+      "SHORT_TERM": "短期",
+      "EQUITY": "股票",
+      "EXEMPT": "免税或特殊规则"
+    },
+    "comeCotas": {
+      "SUBJECT": "适用",
+      "NOT_SUBJECT": "不适用",
+      "NOT_APPLICABLE": "不涉及"
+    }
+  },
+  "summary": {
+    "title": "摘要",
+    "noName": "尚无名称",
+    "notFilled": "未填写",
+    "treasury": "Tesouro Nacional",
+    "interestOn": "利息基数",
+    "discounts": "净收益扣减项",
+    "equityComeCotas": "股票基金通常没有定期征税。请查看章程。"
+  },
+  "discount": {
+    "incomeTax": "所得税",
+    "iof": "IOF",
+    "custodyFee": "B3 托管费",
+    "broker": "券商",
+    "otherFees": "其他费用",
+    "principal": "返还本金",
+    "comeCotasTax": "Come-cotas",
+    "fundFees": "管理费与业绩报酬"
+  },
+  "discountText": {
+    "regressive": "按每笔买入的持有期,收益的 22.5% 至 15%。",
+    "regressiveCoupon": "按每笔买入的持有期,收益的 22.5% 至 15%。每次付息时也会代扣。",
+    "exemptUnknown": "输入发行日期后即可确定。",
+    "fivePercent": "收益的 5%。",
+    "exemptIfPaid": "如买入款也在 2026 年 12 月 31 日前支付则免税,之后为 5%。",
+    "iofEarly": "仅限 30 天内赎回。",
+    "iofZero": "零税率。",
+    "custody": "年 0.20%,在卖出、到期或付息时收取。",
+    "custodySelic": "每人超过 R$ 10,000 的部分年 0.20%。",
+    "custodyIncome": "特殊规则,月收入有免税额度。",
+    "toConfirm": "待确认",
+    "brokerNone": "不收费。",
+    "brokerCharges": "以表单填写为准。",
+    "none": "预计没有。",
+    "notGain": "不是收益:这是您投入的本金。",
+    "fundLong": "按持有期,收益的 22.5% 至 15%。",
+    "fundShort": "按持有期,收益的 22.5% 或 20%。",
+    "fundEquity": "赎回时收益的 15%。",
+    "fundExempt": "以基金文件为准。",
+    "comeCotasLong": "5 月和 11 月征收 15%。会减少您的份额,并抵扣赎回时的税款。",
+    "comeCotasShort": "5 月和 11 月征收 20%。会减少您的份额,并抵扣赎回时的税款。",
+    "comeCotas": "5 月和 11 月征收。会减少您的份额,并抵扣赎回时的税款。",
+    "noAdvance": "无预缴税。",
+    "alreadyInQuota": "已从份额中扣除,不再重复扣减。"
+  },
+  "duplicate": {
+    "title": "您似乎已有此证券",
+    "hint": "仍可保存。"
+  },
+  "positions": {
+    "assetsLink": "证券",
+    "subtitle": "您已持有的买入记录及机构显示的余额。",
+    "empty": "暂无买入记录",
+    "emptyText": "使用“期初持仓”录入已持有的证券。",
+    "date": "买入日期",
+    "account": "证券账户",
+    "cost": "成本",
+    "gross": "税前余额",
+    "net": "税后余额",
+    "balanceDate": "余额日期",
+    "unknown": "未提供",
+    "aggregate": "总持仓",
+    "interest": "已收利息:{amount}",
+    "undo": "撤销",
+    "undoTitle": "撤销期初持仓",
+    "undoMessage": "撤销“{name}”的期初持仓?其买入记录和余额将被删除。",
+    "undone": "期初持仓已撤销",
+    "undoFailed": "无法撤销期初持仓",
+    "loadFailed": "无法加载买入记录",
+    "edit": "编辑"
+  },
+  "opening": {
+    "title": "期初持仓",
+    "asset": "证券",
+    "account": "证券账户",
+    "choose": "请选择...",
+    "mode": "录入方式",
+    "purchases": "每笔买入一行",
+    "aggregate": "仅今日总额",
+    "purchase": "买入 {number}",
+    "integralisation": "缴款日期",
+    "amount": "投资金额",
+    "quantity": "数量",
+    "costs": "买入费用",
+    "interest": "已收税后利息",
+    "addPurchase": "+ 再添一笔",
+    "removePurchase": "移除买入",
+    "noAccount": "没有该币种的有效证券账户。请在“账户”中创建。",
+    "review": "核对",
+    "confirm": "确认",
+    "count": "买入记录",
+    "duplicates": "{count, plural, other {# 笔买入似乎已登记}}",
+    "noMoney": "不会有资金转出账户:仅记录您已持有的内容。",
+    "saved": "期初持仓已保存",
+    "saveFailed": "无法保存期初持仓",
+    "reviewFailed": "请检查录入数据",
+    "editTitle": "编辑期初持仓",
+    "updated": "期初持仓已更新",
+    "rate": "约定利率 (%)"
+  },
+  "balances": {
+    "title": "更新余额",
+    "text": "照对账单填写余额。留空的买入不变。",
+    "date": "余额日期",
+    "save": "保存余额",
+    "saved": "余额已保存",
+    "saveFailed": "无法保存余额"
+  },
+  "holdings": {
+    "netColumn": "净值",
+    "yearlyColumn": "年 %",
+    "taxes": "税 {amount}",
+    "netCaption": "税后",
+    "received": "含已收 {amount}",
+    "since": "自 {date}",
+    "balanceOf": "{date} 余额",
+    "matures": "{date} 到期",
+    "missing": "未提供",
+    "incomplete": "不完整",
+    "without": "不含 {names}",
+    "market": "市值 {amount}"
+  },
+  "entries": {
+    "title": "巴西证券",
+    "loadFailed": "无法加载巴西证券记录",
+    "action": {
+      "FEE": "其他支出",
+      "COME_COTAS": "Come-cotas",
+      "BALANCE": "余额更新"
+    },
+    "opening": "期初持仓",
+    "deleteTitle": "删除记录",
+    "deleteMessage": "删除“{name}”的这条记录?如果它是期初持仓的唯一买入,随之录入的利息也会删除。不涉及资金进出。",
+    "deleted": "记录已删除",
+    "deleteFailed": "无法删除记录",
+    "net": "税后 {amount}",
+    "deleteBalanceTitle": "删除余额更新",
+    "deleteBalanceMessage": "删除“{name}”在该日期录入的余额?将恢复之前的余额。账户资金不变。"
+  },
+  "cards": {
+    "total": "证券总数",
+    "types": "类型",
+    "issuers": "发行方",
+    "currencies": "币种"
+  },
+  "status": {
+    "label": "状态",
+    "all": "全部 ({count})",
+    "active": "启用 ({count})",
+    "inactive": "停用 ({count})"
+  },
+  "movement": {
+    "heading": "巴西投资",
+    "title": "证券",
+    "type": "交易类型",
+    "account": "证券账户",
+    "choose": "请选择...",
+    "types": {
+      "BUY": "买入",
+      "REDEMPTION": "赎回",
+      "MATURITY": "到期日",
+      "INTEREST": "利息",
+      "AMORTISATION": "资本返还",
+      "COME_COTAS": "Come-cotas",
+      "FEE": "其他支出",
+      "BALANCE": "更新余额"
+    },
+    "date": "日期",
+    "integralisation": "发行结算日",
+    "quantity": "数量",
+    "quotas": "份额",
+    "quotaValue": "份额净值",
+    "contractedRate": "约定利率",
+    "purchase": "赎回的买入记录",
+    "principal": "返还本金",
+    "interestWith": "随同支付的利息",
+    "amount": "金额",
+    "gross": "税前金额",
+    "taxOrEstimate": "所得税(留空则估算)",
+    "costs": "费用",
+    "fee": "费用金额",
+    "redeemedAll": "已全部赎回",
+    "balanceLeft": "剩余税前余额",
+    "balanceGross": "之后税前余额(可选)",
+    "balanceNet": "之后税后余额(可选)",
+    "fundsFrom": "资金来源",
+    "fundsTo": "资金去向",
+    "noCash": "仅记历史",
+    "note": "备注",
+    "cashIn": "转入账户:{amount}",
+    "cashOut": "转出账户:{amount}",
+    "historyOnly": "仅记历史,账户不变:{amount}",
+    "applied": "投资金额:{before} 变为 {after}",
+    "duplicate": "已存在日期和金额相同的交易。",
+    "quotasHeld": "持有份额:{quotas}",
+    "quotaBalance": "税前余额:{amount}",
+    "submit": "创建交易",
+    "saved": "交易已记录",
+    "saveFailed": "无法记录交易",
+    "previewFailed": "无法核对这些数字"
+  },
+  "reversal": {
+    "action": "冲销",
+    "title": "冲销交易",
+    "text": "冲销 {name} 的此笔交易,并将资金从账户退回。历史记录两者都保留。",
+    "reason": "原因",
+    "submit": "冲销",
+    "done": "交易已冲销",
+    "failed": "无法冲销交易"
+  }
+}

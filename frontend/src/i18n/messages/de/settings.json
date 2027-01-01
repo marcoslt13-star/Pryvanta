@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Zeigt eine Zusammenfassung der Versionshinweise an, wenn Sie sich zum ersten Mal anmelden, nachdem Pryvanta auf eine neue Version aktualisiert wurde. Sie können sie jederzeit erneut öffnen, indem Sie auf die Versionsnummer unten auf dieser Seite oder auf dem Anmeldebildschirm klicken.",
     "lockReconciledLabel": "Abgeglichene Buchungen sperren",
     "lockReconciledTooltip": "Solange dies deaktiviert ist, warnt Pryvanta vor einer Änderung, die das Datum oder den Betrag einer abgeglichenen Buchung verschieben würde, und lässt sie dann zu. Solange es aktiviert ist, können abgeglichene Buchungen überhaupt nicht bearbeitet, gelöscht oder wieder geöffnet werden. Deaktivieren Sie es erneut, um eine Korrektur vorzunehmen.",
+    "brazilMarketLabel": "Anlagen am brasilianischen Markt",
+    "brazilMarketTooltip": "Zeigt die Ansichten für CDB, LCI, LCA, Tesouro Direto, CRA und Rentenfonds im Menü Werkzeuge. Beim Ausschalten werden sie verborgen, Erfasstes bleibt erhalten.",
     "investmentDescriptionAsCashPayeeLabel": "Anlagebeschreibung als Zahlungsempfänger des Verrechnungskontos anzeigen",
     "investmentDescriptionAsCashPayeeTooltip": "Wenn aktiviert, zeigt die verknüpfte Geldbuchung einer Anlagetransaktion die Beschreibung der Transaktion als Zahlungsempfänger an (zum Beispiel den Namen des Wertpapiers); der erzeugte Text wie „Dividend: ABC 10.00“ wechselt in die Beschreibung der Geldbuchung. Transaktionen ohne Beschreibung behalten den erzeugten Zahlungsempfänger. Dies gilt für Transaktionen, die Sie nach dem Aktivieren speichern; bestehende Geldbuchungen werden nicht geändert.",
     "timeFormatLabel": "Zeitformat",
@@ -935,6 +937,15 @@
         "not-attempted": "zu viele Serien in einer Wiederherstellung; nicht versucht",
         "other": "unbekannter Grund"
       },
+      "delegationRowsLost": "Einträge für geteilten Zugriff, die nicht wiederhergestellt werden konnten: {count}. Es sind Freigaben oder Favoriten bzw. Nettovermögen-Ausschlüsse, die ein anderer Nutzer für eines Ihrer Konten gesetzt hat. Das Konto ist nicht in der Sicherung, oder die Freigabe wurde entfernt. Geben Sie das Konto für diesen Nutzer erneut frei.",
+      "delegationRowsKept": "Einträge für geteilten Zugriff, die erhalten blieben: {count}. Personen, für die Sie Konten freigeben, behalten Zugriff, Favoriten und Nettovermögen-Ausschlüsse auf den wiederhergestellten Konten.",
+      "severedReferences": "Einige Zeilen verwiesen auf Daten, die nicht in der Sicherung sind. Sie wurden ohne diese Verknüpfung wiederhergestellt:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "Überweisungen von oder zu einem anderen Nutzer, die ihre Gegenbuchung verloren haben: {count}. Die Seite des anderen Nutzers ist nicht in Ihrer Sicherung.",
+        "accounts_institution_id": "Konten, die ihr Institut verloren haben: {count}. Die Sicherung enthält es nicht. Wählen Sie das Institut am Konto erneut aus.",
+        "budget_categories_bucket_id": "Budgetkategorien, die ihren Bucket verloren haben: {count}. Sie gelten als nicht zugeordnet.",
+        "other": "Zeilen, die eine Verknüpfung verloren haben ({name}): {count}."
+      },
       "doneButton": "Fertig",
       "unlinkedBondSecuritiesList": "Betroffene Wertpapiere: {symbols}.",
       "unlinkedBondSecuritiesMore": "und {count} weitere",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "Synchronisierte KMyMoney-Zeilen",
         "deliveries": "Paketlieferungen",
         "deliveryEvents": "Lieferstatus-Aktualisierungen"
-      },
-      "delegationRowsLost": "Einträge für geteilten Zugriff, die nicht wiederhergestellt werden konnten: {count}. Es sind Freigaben oder Favoriten bzw. Nettovermögen-Ausschlüsse, die ein anderer Nutzer für eines Ihrer Konten gesetzt hat. Das Konto ist nicht in der Sicherung, oder die Freigabe wurde entfernt. Geben Sie das Konto für diesen Nutzer erneut frei.",
-      "delegationRowsKept": "Einträge für geteilten Zugriff, die erhalten blieben: {count}. Personen, für die Sie Konten freigeben, behalten Zugriff, Favoriten und Nettovermögen-Ausschlüsse auf den wiederhergestellten Konten.",
-      "severedReferences": "Einige Zeilen verwiesen auf Daten, die nicht in der Sicherung sind. Sie wurden ohne diese Verknüpfung wiederhergestellt:",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "Überweisungen von oder zu einem anderen Nutzer, die ihre Gegenbuchung verloren haben: {count}. Die Seite des anderen Nutzers ist nicht in Ihrer Sicherung.",
-        "accounts_institution_id": "Konten, die ihr Institut verloren haben: {count}. Die Sicherung enthält es nicht. Wählen Sie das Institut am Konto erneut aus.",
-        "budget_categories_bucket_id": "Budgetkategorien, die ihren Bucket verloren haben: {count}. Sie gelten als nicht zugeordnet.",
-        "other": "Zeilen, die eine Verknüpfung verloren haben ({name}): {count}."
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "Alle",
         "new": "Neu",
+        "possible_duplicate": "Mögliche Duplikate",
         "duplicate": "Bereits importiert",
         "refused": "Abgelehnt",
         "pending": "Ausstehend",
         "before_cutoff": "Vor dem Startdatum",
         "withCount": "{label} ({count})",
-        "excluded": "Ausnahmen",
-        "possible_duplicate": "Mögliche Duplikate"
+        "excluded": "Ausnahmen"
       },
       "outcome": {
         "new": "Neu",
+        "possible_duplicate": "Mögliches Duplikat",
         "duplicate": "Bereits importiert",
         "refused": "Abgelehnt",
         "pending": "Ausstehend",
         "before_cutoff": "Vor dem Startdatum",
-        "excluded": "Ausnahme",
-        "possible_duplicate": "Mögliches Duplikat"
+        "excluded": "Ausnahme"
       },
       "refusal": {
         "missing_date": "Kein Datum",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "Datenanbieter",
       "description": "Verbinden Sie Banken in <bridge>SimpleFIN Bridge</bridge> und fügen Sie hier ein einmaliges Einrichtungstoken ein. Der Zugriff ist schreibgeschützt.",
       "openBridge": "SimpleFIN Bridge öffnen",
@@ -2055,9 +2058,6 @@
       "stopTitle": "Synchronisierung von {bank} stoppen?",
       "stopBody": "Bestehende Zuordnungen und Transaktionen bleiben erhalten.",
       "stop": "Synchronisierung stoppen",
-      "stopped": "Synchronisierung gestoppt",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "Verbinden Sie sich mit einem neuen Einrichtungstoken erneut.",
         "payment_required": "Prüfen Sie Ihr SimpleFIN-Bridge-Abonnement.",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge hat nicht unterstützte Daten zurückgegeben. Aktualisieren Sie später.",
         "unavailable": "SimpleFIN hat nicht geantwortet. Versuchen Sie es später."
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "Synchronisierung gestoppt",
       "resume": "Synchronisierung fortsetzen",
       "lastKnownConnected": "Bei der letzten erfolgreichen Prüfung war SimpleFIN verbunden."
     }

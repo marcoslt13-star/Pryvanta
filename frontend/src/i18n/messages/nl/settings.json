@@ -163,6 +163,8 @@
     "showWhatsNewTooltip": "Toont een samenvatting van de release-opmerkingen de eerste keer dat je je aanmeldt nadat Pryvanta is bijgewerkt naar een nieuwe versie. Je kunt het altijd opnieuw openen door op het versienummer onder aan deze pagina of op het aanmeldscherm te klikken.",
     "lockReconciledLabel": "Afgestemde transacties vergrendelen",
     "lockReconciledTooltip": "Zolang dit uit staat, waarschuwt Pryvanta vóór een bewerking die de datum of het bedrag van een afgestemde transactie zou verschuiven, en staat die daarna toe. Zolang het aan staat, kunnen afgestemde transacties helemaal niet worden bewerkt, verwijderd of ongedaan gemaakt. Zet het weer uit om een correctie te maken.",
+    "brazilMarketLabel": "Beleggingen op de Braziliaanse markt",
+    "brazilMarketTooltip": "Toont de schermen voor CDB, LCI, LCA, Tesouro Direto, CRA en obligatiefondsen in het menu Extra. Uitschakelen verbergt ze en behoudt wat u hebt geregistreerd.",
     "investmentDescriptionAsCashPayeeLabel": "Beschrijving van de belegging tonen als begunstigde van de kasboeking",
     "investmentDescriptionAsCashPayeeTooltip": "Indien ingeschakeld toont de gekoppelde kasboeking van een beleggingstransactie de beschrijving van de transactie als begunstigde (bijvoorbeeld de naam van het effect), en verhuist de gegenereerde tekst, zoals \"Dividend: ABC 10.00\", naar de beschrijving van de kasboeking. Transacties zonder beschrijving behouden de gegenereerde begunstigde. Dit geldt voor transacties die u opslaat nadat u dit hebt ingeschakeld; bestaande kasboekingen worden niet gewijzigd.",
     "timeFormatLabel": "Tijdnotatie",
@@ -935,6 +937,15 @@
         "not-attempted": "te veel series in één herstelactie; niet geprobeerd",
         "other": "onbekende reden"
       },
+      "delegationRowsLost": "Items voor gedeelde toegang die niet konden worden hersteld: {count}. Dit zijn machtigingen, of favorieten of uitsluitingen van het nettovermogen die een andere gebruiker op een van uw rekeningen heeft ingesteld. De rekening staat niet in de back-up, of het delen is verwijderd. Deel de rekening opnieuw met die gebruiker.",
+      "delegationRowsKept": "Items voor gedeelde toegang die bewaard zijn: {count}. Mensen met wie u rekeningen deelt, behouden hun toegang, favorieten en uitsluitingen van het nettovermogen op de herstelde rekeningen.",
+      "severedReferences": "Sommige rijen verwezen naar gegevens die niet in de back-up staan. Ze zijn hersteld zonder die koppeling:",
+      "severedReferenceKind": {
+        "transactions_linked_transaction_id": "Overboekingen van of naar een andere gebruiker die hun gekoppelde transactie kwijt zijn: {count}. De kant van de andere gebruiker staat niet in uw back-up.",
+        "accounts_institution_id": "Rekeningen die hun instelling kwijt zijn: {count}. De back-up bevat die niet. Kies de instelling opnieuw bij de rekening.",
+        "budget_categories_bucket_id": "Budgetcategorieën die hun bucket kwijt zijn: {count}. Ze tellen als niet toegewezen.",
+        "other": "Rijen die een koppeling kwijt zijn ({name}): {count}."
+      },
       "doneButton": "Gereed",
       "unlinkedBondSecuritiesList": "Betrokken effecten: {symbols}.",
       "unlinkedBondSecuritiesMore": "en nog {count}",
@@ -974,15 +985,6 @@
         "kmySyncTransactionRows": "Gesynchroniseerde KMyMoney-regels",
         "deliveries": "Pakketbezorgingen",
         "deliveryEvents": "Bezorgstatusupdates"
-      },
-      "delegationRowsLost": "Items voor gedeelde toegang die niet konden worden hersteld: {count}. Dit zijn machtigingen, of favorieten of uitsluitingen van het nettovermogen die een andere gebruiker op een van uw rekeningen heeft ingesteld. De rekening staat niet in de back-up, of het delen is verwijderd. Deel de rekening opnieuw met die gebruiker.",
-      "delegationRowsKept": "Items voor gedeelde toegang die bewaard zijn: {count}. Mensen met wie u rekeningen deelt, behouden hun toegang, favorieten en uitsluitingen van het nettovermogen op de herstelde rekeningen.",
-      "severedReferences": "Sommige rijen verwezen naar gegevens die niet in de back-up staan. Ze zijn hersteld zonder die koppeling:",
-      "severedReferenceKind": {
-        "transactions_linked_transaction_id": "Overboekingen van of naar een andere gebruiker die hun gekoppelde transactie kwijt zijn: {count}. De kant van de andere gebruiker staat niet in uw back-up.",
-        "accounts_institution_id": "Rekeningen die hun instelling kwijt zijn: {count}. De back-up bevat die niet. Kies de instelling opnieuw bij de rekening.",
-        "budget_categories_bucket_id": "Budgetcategorieën die hun bucket kwijt zijn: {count}. Ze tellen als niet toegewezen.",
-        "other": "Rijen die een koppeling kwijt zijn ({name}): {count}."
       }
     },
     "storedBackups": {
@@ -1958,22 +1960,22 @@
       "filter": {
         "all": "Alle",
         "new": "Nieuw",
+        "possible_duplicate": "Mogelijke duplicaten",
         "duplicate": "Al geïmporteerd",
         "refused": "Geweigerd",
         "pending": "In behandeling",
         "before_cutoff": "Vóór de begindatum",
         "withCount": "{label} ({count})",
-        "excluded": "Uitzonderingen",
-        "possible_duplicate": "Mogelijke duplicaten"
+        "excluded": "Uitzonderingen"
       },
       "outcome": {
         "new": "Nieuw",
+        "possible_duplicate": "Mogelijk duplicaat",
         "duplicate": "Al geïmporteerd",
         "refused": "Geweigerd",
         "pending": "In behandeling",
         "before_cutoff": "Vóór de begindatum",
-        "excluded": "Uitzondering",
-        "possible_duplicate": "Mogelijk duplicaat"
+        "excluded": "Uitzondering"
       },
       "refusal": {
         "missing_date": "Geen datum",
@@ -2034,6 +2036,7 @@
       }
     },
     "simplefin": {
+      "title": "SimpleFIN",
       "provider": "Gegevensprovider",
       "description": "Verbind banken in <bridge>SimpleFIN Bridge</bridge> en plak hier een eenmalig insteltoken. De toegang is alleen-lezen.",
       "openBridge": "SimpleFIN Bridge openen",
@@ -2055,9 +2058,6 @@
       "stopTitle": "Synchronisatie van {bank} stoppen?",
       "stopBody": "Bestaande koppelingen en transacties blijven behouden.",
       "stop": "Synchronisatie stoppen",
-      "stopped": "Synchronisatie gestopt",
-      "title": "SimpleFIN",
-      "enableBanking": "Enable Banking",
       "errors": {
         "unauthorized": "Verbind opnieuw met een nieuw insteltoken.",
         "payment_required": "Controleer uw SimpleFIN Bridge-abonnement.",
@@ -2068,6 +2068,8 @@
         "invalid_response": "Bridge gaf niet-ondersteunde gegevens terug. Vernieuw later.",
         "unavailable": "SimpleFIN antwoordde niet. Probeer het later opnieuw."
       },
+      "enableBanking": "Enable Banking",
+      "stopped": "Synchronisatie gestopt",
       "resume": "Synchronisatie hervatten",
       "lastKnownConnected": "SimpleFIN was verbonden bij de laatste geslaagde controle."
     }

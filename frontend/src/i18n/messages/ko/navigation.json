@@ -28,6 +28,7 @@
   "help": "도움말",
   "userManagement": "사용자 관리",
   "notificationSettings": "알림 설정",
+  "backups": "백업",
   "settings": "설정",
   "logout": "로그아웃",
   "closeMenu": "메뉴 닫기",
@@ -36,7 +37,6 @@
   "more": "더보기",
   "loggedOut": "성공적으로 로그아웃되었습니다",
   "logoutNotConfirmed": "이 기기에서만 로그아웃되었습니다 — 서버가 확인하지 않았습니다. 로그인 화면의 알림을 확인하세요.",
-  "backups": "백업",
   "sharedExpenses": "공동 지출",
   "commandPalette": {
     "title": "명령 팔레트",
@@ -98,5 +98,8 @@
     "find": "무엇이든 찾기",
     "balanceAccount": "계정 조정하기",
     "importStatement": "명세서 가져오기"
-  }
+  },
+  "brAssets": "브라질 증권",
+  "securitiesStocks": "주식 및 ETF",
+  "securitiesBrazil": "브라질"
 }

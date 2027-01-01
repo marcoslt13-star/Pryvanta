@@ -1459,6 +1459,7 @@
     "discountsAbove": "扣除额大于总额",
     "eventNotFound": "未找到该操作",
     "reverseLaterFirst": "请先冲销较晚的操作",
-    "loadHasMovements": "这些买入已有操作，无法撤销"
+    "loadHasMovements": "这些买入已有操作，无法撤销",
+    "balanceNotFound": "未找到余额"
   }
 }

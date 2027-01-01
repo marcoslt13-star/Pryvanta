@@ -28,6 +28,7 @@
   "help": "Ajuda",
   "userManagement": "Gestão de utilizadores",
   "notificationSettings": "Definições de notificações",
+  "backups": "Cópias de segurança",
   "settings": "Definições",
   "logout": "Terminar sessão",
   "closeMenu": "Fechar menu",
@@ -36,7 +37,6 @@
   "more": "Mais",
   "loggedOut": "Sessão terminada com sucesso",
   "logoutNotConfirmed": "Sessão terminada apenas neste dispositivo — o servidor não confirmou. Veja o aviso no ecrã de início de sessão.",
-  "backups": "Cópias de segurança",
   "sharedExpenses": "Despesas partilhadas",
   "commandPalette": {
     "title": "Paleta de comandos",
@@ -98,5 +98,8 @@
     "find": "Procurar qualquer coisa",
     "balanceAccount": "Reconciliar uma conta",
     "importStatement": "Importar um extrato"
-  }
+  },
+  "brAssets": "Títulos do Brasil",
+  "securitiesStocks": "Ações e ETFs",
+  "securitiesBrazil": "Brasil"
 }

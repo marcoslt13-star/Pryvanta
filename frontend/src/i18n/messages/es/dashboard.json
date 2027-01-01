@@ -773,5 +773,45 @@
     "viewDiagram": "Diagrama",
     "viewTable": "Tabla"
   },
-  "accountsLoadFailed": "No se pudieron cargar tus cuentas, por lo que no se puede mostrar este widget. Recarga el panel para intentarlo de nuevo."
+  "accountsLoadFailed": "No se pudieron cargar tus cuentas, por lo que no se puede mostrar este widget. Recarga el panel para intentarlo de nuevo.",
+  "monthlyIncome": {
+    "title": "Ingresos mensuales",
+    "total": "Total neto",
+    "empty": "Sin ingresos este mes.",
+    "loadFailed": "No se pudieron cargar los ingresos.",
+    "partial": "Fuera del total:",
+    "realized": "real",
+    "forecast": "previsto",
+    "mixed": "real y previsto",
+    "perMonth": "{amount} · {percent}",
+    "other": "Ingreso programado",
+    "cdi": "CDI esperado (% anual)",
+    "ipca": "IPCA esperado (% anual)",
+    "selic": "Selic esperada (% anual)",
+    "indexHint": "En blanco se usa la tasa publicada por el Banco Central de Brasil (IPCA: últimos 12 meses).",
+    "negative": "Negativo este mes: {names}",
+    "missing": {
+      "balance": "sin saldo actual",
+      "rate": "sin tasa contratada",
+      "cdi": "indique el CDI esperado en los ajustes del widget",
+      "ipca": "indique el IPCA esperado en los ajustes del widget",
+      "selic": "indique la Selic esperada en los ajustes del widget",
+      "date": "falta la fecha de compra o de emisión",
+      "iof": "comprado hace menos de 30 días (no se estima el IOF)",
+      "tax": "producto sin regla fiscal confirmada",
+      "income": "parte de los ingresos no se pudo convertir",
+      "scheduled": "no se pudieron leer todas las programaciones",
+      "exchange": "sin tipo de cambio"
+    }
+  },
+  "marketRates": {
+    "title": "Cotizaciones y tasas",
+    "eur": "Euro",
+    "usd": "Dólar",
+    "cdi": "CDI",
+    "selic": "Selic",
+    "ipca": "IPCA (12 meses)",
+    "unavailable": "No disponible",
+    "loadFailed": "No se pudieron cargar las tasas."
+  }
 }

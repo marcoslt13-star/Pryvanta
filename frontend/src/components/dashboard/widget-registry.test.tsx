@@ -100,7 +100,7 @@ describe('widget-registry', () => {
   });
 
   it('every widget declares a valid minWidth and defaultHeight', () => {
-    expect(DASHBOARD_WIDGETS).toHaveLength(28);
+    expect(DASHBOARD_WIDGETS).toHaveLength(30);
     for (const w of DASHBOARD_WIDGETS) {
       expect(['third', 'half'], w.id).toContain(w.minWidth);
       expect([...WIDGET_HEIGHTS], w.id).toContain(w.defaultHeight);
@@ -286,6 +286,8 @@ describe('widget-registry', () => {
       'spending-by-payee',
       'monthly-spending-trend',
       'income-by-source',
+      'monthly-income',
+      'market-rates',
       'credit-utilization-accounts',
       'credit-utilization-total',
       'sector-weightings',
