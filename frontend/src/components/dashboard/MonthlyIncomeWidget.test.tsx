@@ -151,4 +151,36 @@ describe('MonthlyIncomeWidget', () => {
     expect(await screen.findByText('Rentals: Rent')).toBeInTheDocument();
     expect(screen.queryByText('Rentals: Condo refund')).not.toBeInTheDocument();
   });
+
+  it('lists the titles by type and joins the other income into one line', async () => {
+    vi.mocked(brPositionsApi.getMonthlyIncome).mockResolvedValue([
+      line({ assetId: 't', name: 'Tesouro Selic', product: 'TESOURO_DIRETO', amount: 900 }),
+      line({ assetId: 'c', name: 'CDB Small', product: 'CDB', amount: 100 }),
+      line({ assetId: 'd', name: 'CDB Big', product: 'CDB', amount: 200 }),
+    ] as never);
+
+    render(<MonthlyIncomeWidget isLoading={false} scheduledTransactions={[splitRent]} />);
+
+    expect(await screen.findByText('Other income')).toBeInTheDocument();
+    const names = screen.getAllByRole('listitem').map((item) => item.textContent ?? '');
+    expect(names.map((text) => text.replace(/R\$.*$/, ''))).toEqual([
+      'CDB Big',
+      'CDB Small',
+      'Tesouro Selic',
+    ]);
+    expect(screen.queryByText('Rentals: Rent')).not.toBeInTheDocument();
+  });
+
+  it('joins a title held twice into one line with the yield of both', async () => {
+    vi.mocked(brPositionsApi.getMonthlyIncome).mockResolvedValue([
+      line({ accountId: 'x', name: 'Selic 2031', product: 'TESOURO_DIRETO', amount: 90, base: 10000 }),
+      line({ accountId: 'y', name: 'Selic 2031', product: 'TESOURO_DIRETO', amount: 30, base: 5000 }),
+    ] as never);
+
+    render(<MonthlyIncomeWidget isLoading={false} scheduledTransactions={[]} />);
+
+    const rows = await screen.findAllByRole('listitem');
+    expect(rows).toHaveLength(1);
+    expect(rows[0].textContent).toMatch(/Selic 2031.*120.*0[.,]80%.*100%/);
+  });
 });

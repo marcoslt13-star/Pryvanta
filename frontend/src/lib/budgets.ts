@@ -12,6 +12,7 @@ import {
   HealthScoreResult,
   SeasonalPattern,
   FlexGroupStatus,
+  MonthClosing,
   DashboardBudgetSummary,
   CategoryBudgetStatus,
   SavingsRatePoint,
@@ -359,6 +360,13 @@ export const budgetsApi = {
   },
 
   // Dashboard
+  getMonthClosing: async (): Promise<MonthClosing> => {
+    return dedupe<MonthClosing>('budgets:month-closing', async () => {
+      const response = await apiClient.get<MonthClosing>('/budgets/month-closing');
+      return response.data;
+    });
+  },
+
   getDashboardSummary: async (): Promise<DashboardBudgetSummary | null> => {
     return dedupe<DashboardBudgetSummary | null>(
       'budgets:dashboard',

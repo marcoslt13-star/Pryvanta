@@ -24,6 +24,8 @@ export interface BrMonthlyIncome {
   assetId: string;
   accountId: string;
   name: string;
+  /** What the reader groups titles by; `null` when the asset row is gone. */
+  product: BrProduct | null;
   currencyCode: string;
   basis: "REALIZED" | "FORECAST";
   /** Net of income tax; `null` when `missing` says why. */
@@ -240,6 +242,7 @@ export function monthlyIncome(
       const head = {
         ...title,
         name: asset?.name ?? "",
+        product: asset?.product ?? null,
         currencyCode: asset?.currencyCode ?? "BRL",
       };
       const done = realised(rows, title, month);

@@ -1,5 +1,6 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { BudgetsController } from "./budgets.controller";
+import { MonthClosingService } from "./month-closing.service";
 import { BudgetsService } from "./budgets.service";
 import { BudgetPeriodService } from "./budget-period.service";
 import { BudgetGeneratorService } from "./budget-generator.service";
@@ -101,6 +102,10 @@ describe("BudgetsController", () => {
         {
           provide: BudgetAnnualReportService,
           useValue: mockBudgetAnnualReportService,
+        },
+        {
+          provide: MonthClosingService,
+          useValue: { getMonthClosing: jest.fn() },
         },
       ],
     }).compile();

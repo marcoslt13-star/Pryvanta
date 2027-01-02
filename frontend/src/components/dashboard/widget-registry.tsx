@@ -50,6 +50,7 @@ const SpendingByPayeeWidget = dynamic(() => import('./SpendingByPayeeWidget').th
 const MonthlySpendingTrendWidget = dynamic(() => import('./MonthlySpendingTrendWidget').then(m => m.MonthlySpendingTrendWidget), { ssr: false, loading: WidgetSkeleton });
 const CashFlowSankeyWidget = dynamic(() => import('./CashFlowSankeyWidget').then(m => m.CashFlowSankeyWidget), { ssr: false, loading: WidgetSkeleton });
 const IncomeBySourceWidget = dynamic(() => import('./IncomeBySourceWidget').then(m => m.IncomeBySourceWidget), { ssr: false, loading: WidgetSkeleton });
+const MonthClosingWidget = dynamic(() => import('./MonthClosingWidget').then(m => m.MonthClosingWidget), { ssr: false, loading: WidgetSkeleton });
 const MonthlyIncomeWidget = dynamic(() => import('./MonthlyIncomeWidget').then(m => m.MonthlyIncomeWidget), { ssr: false, loading: WidgetSkeleton });
 const MarketRatesWidget = dynamic(() => import('./MarketRatesWidget').then(m => m.MarketRatesWidget), { ssr: false, loading: WidgetSkeleton });
 const CreditUtilizationAccountsWidget = dynamic(() => import('./CreditUtilizationAccountsWidget').then(m => m.CreditUtilizationAccountsWidget), { ssr: false, loading: WidgetSkeleton });
@@ -81,6 +82,7 @@ export type DashboardWidgetId =
   | 'monthly-spending-trend'
   | 'income-by-source'
   | 'monthly-income'
+  | 'month-closing'
   | 'market-rates'
   | 'credit-utilization-accounts'
   | 'credit-utilization-total'
@@ -408,6 +410,15 @@ export const DASHBOARD_WIDGETS: DashboardWidgetDefinition[] = ([
     minWidth: 'third',
     defaultHeight: 'compact',
     render: (ctx) => <BudgetStatusWidget isLoading={ctx.isLoading} />,
+  },
+  {
+    id: 'month-closing',
+    titleSection: 'monthClosing',
+    iconType: 'bar',
+    defaultEnabled: false,
+    minWidth: 'half',
+    defaultHeight: 'standard',
+    render: (ctx, widgetKey) => <MonthClosingWidget widgetId={widgetKey} isLoading={ctx.isLoading} />,
   },
   {
     id: 'insights',

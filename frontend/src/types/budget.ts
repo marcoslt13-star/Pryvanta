@@ -910,3 +910,42 @@ export interface HealthScoreHistoryPoint {
   score: number;
   label: string;
 }
+
+/** One spending group of the month closing (`GET /budgets/month-closing`). */
+export interface MonthClosingCategory {
+  key: string;
+  categoryId: string | null;
+  /** `null` for spending with no category. */
+  name: string | null;
+  /** Each is `null` while a row of it could not be converted or priced. */
+  paid: number | null;
+  pending: number | null;
+  total: number | null;
+  knownTotal: number;
+  limit: number | null;
+  limitKind: 'budget' | 'average' | null;
+}
+
+/** This month's income against this month's bills; account balances play no part. */
+export interface MonthClosing {
+  month: string;
+  today: string;
+  daysInMonth: number;
+  currency: string;
+  income: { total: number | null; known: number; received: number | null; expected: number | null };
+  expense: {
+    total: number | null;
+    known: number;
+    paid: number | null;
+    pending: number | null;
+    /** The part of `pending` that is past its date. */
+    overdue: number | null;
+  };
+  /** `null` while either side is incomplete. */
+  result: number | null;
+  runOutDay: number | null;
+  timeline: { day: number; total: number }[];
+  categories: MonthClosingCategory[];
+  budgetLimitTotal: number | null;
+  missing: { schedules: string[]; currencies: string[] };
+}

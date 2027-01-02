@@ -23,6 +23,7 @@ import {
 import { AuthGuard } from "@nestjs/passport";
 import { Throttle } from "@nestjs/throttler";
 import { BudgetsService } from "./budgets.service";
+import { MonthClosingService } from "./month-closing.service";
 import { BudgetPeriodService } from "./budget-period.service";
 import { BudgetGeneratorService } from "./budget-generator.service";
 import { BudgetReportsService } from "./budget-reports.service";
@@ -72,6 +73,7 @@ export class BudgetsController {
     private readonly budgetBucketsService: BudgetBucketsService,
     private readonly budgetPlanService: BudgetPlanService,
     private readonly budgetAnnualReportService: BudgetAnnualReportService,
+    private readonly monthClosingService: MonthClosingService,
   ) {}
 
   @Post()
@@ -81,6 +83,16 @@ export class BudgetsController {
   @ApiResponse({ status: 401, description: "Unauthorized" })
   create(@Request() req, @Body() createBudgetDto: CreateBudgetDto) {
     return this.budgetsService.create(req.user.id, createBudgetDto);
+  }
+
+  @Get("month-closing")
+  @ApiOperation({
+    summary: "This month's income against this month's bills",
+  })
+  @ApiResponse({ status: 200, description: "Month closing figures" })
+  @ApiResponse({ status: 401, description: "Unauthorized" })
+  getMonthClosing(@Request() req) {
+    return this.monthClosingService.getMonthClosing(req.user.id);
   }
 
   @Get()

@@ -110,7 +110,8 @@ The widgets below are hidden by default and can be added with **Add Widget** in 
 | [Spending by Payee](#spending-by-payee) | Spending grouped by payee | Always |
 | [Monthly Spending Trend](#monthly-spending-trend) | Spending and income trended by month | Always |
 | [Income by Source](#income-by-source) | Income grouped by source, as a pie or bar chart | Always |
-| [Monthly Income](#monthly-income) | This month's scheduled and posted income beside what each Brazilian title yields | Always |
+| [Monthly Income](#monthly-income) | What each Brazilian title yields this month, beside your other income | Always |
+| [Month Closing](#month-closing) | Whether this month's income pays this month's bills | Always |
 | [Credit Utilization by Account](#credit-utilization) | Utilization for each credit account | Always |
 | [Total Credit Utilization](#credit-utilization) | Combined used vs available credit | Always |
 | [Sector Allocation](#investment-allocation-widgets) | Portfolio breakdown by sector | Investments only |
@@ -342,7 +343,18 @@ The Monthly Spending Trend widget (opt-in) trends your expenses and income month
 
 ## Monthly Income
 
-The Monthly Income widget (opt-in) is a donut of this month: your income, posted and still scheduled, and one slice per Brazilian title with its net yield and percentage a month. A title with a balance for both this month and the previous one shows its **actual** yield; otherwise it shows a **forecast** from the contracted rate and the CDI, IPCA or Selic. A blank rate is filled with the one published by the Central Bank of Brazil (IPCA: last 12 months); a rate you type in the widget settings wins. A forecast uses twelve equal months and calendar days and leaves out custody fees. A title that cannot be worked out is left out of the total and named under the chart with the reason. A scheduled split counts line by line: only its income-category lines, each under its own category. **Income sources** in the widget settings leaves a category (a reimbursement, say) out of the chart and its total.
+The Monthly Income widget (opt-in) shows this month's total, then a donut of the Brazilian titles by type (CDB, LCI, LCA, Treasury, CRA, funds), each slice labelled with its share of what the titles yielded. Below it the titles are listed under their type, largest first, with their net value, their yield for the month and their share. A title held twice, or in two accounts, is one line. All other income, posted and still scheduled, is one figure, **Other income**. With no title the donut shows the income sources instead. A title with a balance for both this month and the previous one shows its **actual** yield; otherwise it shows a **forecast** from the contracted rate and the CDI, IPCA or Selic. A blank rate is filled with the one published by the Central Bank of Brazil (IPCA: last 12 months); a rate you type in the widget settings wins. A forecast uses twelve equal months and calendar days and leaves out custody fees. A title that cannot be worked out is left out of the total and named under the list with the reason. A scheduled split counts line by line: only its income-category lines, each under its own category. **Income sources** in the widget settings leaves a category (a reimbursement, say) out of the total.
+
+
+## Month Closing
+
+The Month Closing widget (opt-in) answers whether what you receive this month pays this month's bills. Your account balances are **not** counted.
+
+- The result is the month's income, received and still expected, less the month's bills, paid and still due. A bill with no amount, or in a currency with no exchange rate, leaves the result unknown and is named.
+- A card purchase counts on the day its statement is due. Transfers between your own accounts do not count; payments into a loan or mortgage do. An overdue scheduled bill counts today.
+- The chart adds up spending through the month against your income: solid for what was paid, dashed for what is still due, with the day spending passes income. Everyday spending you have not made yet is not forecast.
+- Each category is compared with its line in your active monthly [budget](budgets.md), or, without one, with its average over the last three months. You are told when the budget lines add up to more than the month's income.
+- Scheduled investment transactions are not included. Only bills registered in Bills & Deposits can be forecast.
 
 
 ## Rates and quotes

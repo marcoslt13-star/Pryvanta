@@ -100,7 +100,7 @@ describe('widget-registry', () => {
   });
 
   it('every widget declares a valid minWidth and defaultHeight', () => {
-    expect(DASHBOARD_WIDGETS).toHaveLength(30);
+    expect(DASHBOARD_WIDGETS).toHaveLength(31);
     for (const w of DASHBOARD_WIDGETS) {
       expect(['third', 'half'], w.id).toContain(w.minWidth);
       expect([...WIDGET_HEIGHTS], w.id).toContain(w.defaultHeight);

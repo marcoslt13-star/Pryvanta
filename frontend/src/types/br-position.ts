@@ -1,3 +1,4 @@
+import type { BrProduct } from './br-asset';
 /** `null` is "not informed", never zero. */
 export interface BrValuation {
   valuationDate: string;
@@ -194,6 +195,7 @@ export interface BrMonthlyIncome {
   assetId: string;
   accountId: string;
   name: string;
+  product: BrProduct | null;
   currencyCode: string;
   basis: 'REALIZED' | 'FORECAST';
   amount: number | null;

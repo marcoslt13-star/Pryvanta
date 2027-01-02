@@ -30,6 +30,8 @@ import { BudgetActivityReportsService } from "./budget-activity-reports.service"
 import { BudgetPlanService } from "./budget-plan.service";
 import { BudgetAnnualReportService } from "./budget-annual-report.service";
 import { BudgetsController } from "./budgets.controller";
+import { MonthClosingService } from "./month-closing.service";
+import { ReportCurrencyService } from "../built-in-reports/report-currency.service";
 import { NotificationsModule } from "../notifications/notifications.module";
 import { ActionHistoryModule } from "../action-history/action-history.module";
 import { ScheduledTransactionsModule } from "../scheduled-transactions/scheduled-transactions.module";
@@ -83,6 +85,9 @@ import { NotificationCenterModule } from "../notification-center/notification-ce
     BudgetBucketReportsService,
     BudgetPlanService,
     BudgetAnnualReportService,
+    MonthClosingService,
+    // Stateless over DataSource and CurrenciesModule, as built-in reports use it.
+    ReportCurrencyService,
   ],
   controllers: [BudgetsController],
   exports: [
